@@ -1,0 +1,73 @@
+{
+ "series": "EJT",
+ "catalog": "Self-priming Sewage Pump",
+ "updated": "2026-10-23",
+ "source": "EJT Performance Curve (Excel, Gorman-Rupp T-Series) — affinity-law invariant model",
+ "note": "แสดงเฉพาะรุ่นที่เปิดจำหน่ายปัจจุบัน (EJT3 / EJT4 / EJT6 / EJT10) — ค่าเป็นจุด BEP ที่ความเร็วสูงสุด",
+ "models": [
+  {
+   "name": "EJT3",
+   "pumpModel": "T3A3S-B",
+   "impeller_mm": 222,
+   "solids_mm": 63.5,
+   "size": "3\" (76 mm) NPT / Flange",
+   "available": true,
+   "nMin": 650,
+   "nMax": 2150,
+   "speeds": 16,
+   "q_m3h": 82.5,
+   "h_m": 38.8,
+   "eta": 51.6,
+   "p_kw": 16.9,
+   "npsh_m": 4.33
+  },
+  {
+   "name": "EJT4",
+   "pumpModel": "T4A3S-B",
+   "impeller_mm": 247.7,
+   "solids_mm": 76.2,
+   "size": "4\" x 4\" (102 mm x 102 mm) NPT / Flange",
+   "available": true,
+   "nMin": 650,
+   "nMax": 1950,
+   "speeds": 14,
+   "q_m3h": 109.9,
+   "h_m": 38,
+   "eta": 52.4,
+   "p_kw": 21.8,
+   "npsh_m": 3.92
+  },
+  {
+   "name": "EJT6",
+   "pumpModel": "T6A3S-B",
+   "impeller_mm": 314.5,
+   "solids_mm": 76.2,
+   "size": "6\" x 6\" (152 mm x 152 mm) Flanged",
+   "available": true,
+   "nMin": 650,
+   "nMax": 1550,
+   "speeds": 10,
+   "q_m3h": 180.3,
+   "h_m": 35.1,
+   "eta": 79.4,
+   "p_kw": 21.7,
+   "npsh_m": 3.03
+  },
+  {
+   "name": "EJT10",
+   "pumpModel": "T10A-B",
+   "impeller_mm": 374.7,
+   "solids_mm": 76.2,
+   "size": "10\" x 10\" (254 mm x 254 mm)",
+   "available": true,
+   "nMin": 650,
+   "nMax": 1450,
+   "speeds": 9,
+   "q_m3h": 473,
+   "h_m": 41.5,
+   "eta": 80.1,
+   "p_kw": 66.7,
+   "npsh_m": 5.62
+  }
+ ]
+}

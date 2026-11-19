@@ -1,0 +1,8 @@
+*.pptx
+*.pdf
+scripts/
+site.config.json
+series_template.html
+_publish/
+.DS_Store
+Thumbs.db

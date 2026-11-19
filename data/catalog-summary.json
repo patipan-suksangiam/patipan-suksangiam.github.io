@@ -1,0 +1,9874 @@
+{
+ "_about": "สรุปฐานข้อมูลปั๊มที่โปรแกรมเลือกปั๊มใช้ (ที่มา: db_v2.json ฝังใน selector.html)",
+ "unitNote": "Q เป็น L/s, H เป็น m; ขนาดคูณ 3.6 เพื่อเป็น m³/h",
+ "totalGroups": 29,
+ "totalSizes": 1275,
+ "lastUpdated": "2026-10-27T00:00:00+07:00",
+ "groups": [
+  {
+   "groupId": "S2",
+   "modelName": "EA(1450)",
+   "catalogName": "End Suction Pump EN733",
+   "flowUnit": "L/s",
+   "sizeCount": 47,
+   "qBepRange_Ls": [
+    2.32,
+    360.556
+   ],
+   "hBepRange_m": [
+    5.2,
+    97.6
+   ],
+   "materials": [
+    "CBSM",
+    "CB85SM",
+    "S304S304S304M",
+    "S316S316S316M",
+    "CCSP",
+    "CBSP",
+    "CB85SP",
+    "S304S304S304P",
+    "S316S316S316P",
+    "CCSM",
+    "CS304SM",
+    "QBSM",
+    "QC45M",
+    "QB85SM",
+    "QBSP"
+   ],
+   "seals": [
+    "Carbon/SiC/Viton",
+    "Carbon/Ceramic/Viton",
+    "Graphite Packing"
+   ],
+   "connections": [
+    "GB/T17241.6 PN16"
+   ],
+   "withDrawing": 47,
+   "sizes": [
+    {
+     "name": "EA32/13",
+     "speed_rpm": 1450.0,
+     "qBep_Ls": 2.32,
+     "hBep_m": 5.9,
+     "curves": 6
+    },
+    {
+     "name": "EA32/16",
+     "speed_rpm": 1450.0,
+     "qBep_Ls": 3.089,
+     "hBep_m": 9.17,
+     "curves": 7
+    },
+    {
+     "name": "EA32/20",
+     "speed_rpm": 1450.0,
+     "qBep_Ls": 2.753,
+     "hBep_m": 13.79,
+     "curves": 7
+    },
+    {
+     "name": "EA32/26",
+     "speed_rpm": 1450.0,
+     "qBep_Ls": 4.494999999999999,
+     "hBep_m": 18.78,
+     "curves": 8
+    },
+    {
+     "name": "EA40/13",
+     "speed_rpm": 1450.0,
+     "qBep_Ls": 4.2250000000000005,
+     "hBep_m": 5.95,
+     "curves": 6
+    },
+    {
+     "name": "EA40/16",
+     "speed_rpm": 1450.0,
+     "qBep_Ls": 4.143,
+     "hBep_m": 8.83,
+     "curves": 7
+    },
+    {
+     "name": "EA40/20",
+     "speed_rpm": 1450.0,
+     "qBep_Ls": 4.1579999999999995,
+     "hBep_m": 14.05,
+     "curves": 7
+    },
+    {
+     "name": "EA40/26",
+     "speed_rpm": 1450.0,
+     "qBep_Ls": 8.166666666666666,
+     "hBep_m": 19.6,
+     "curves": 8
+    },
+    {
+     "name": "EA40/32",
+     "speed_rpm": 1450.0,
+     "qBep_Ls": 5.987,
+     "hBep_m": 33.81,
+     "curves": 7
+    },
+    {
+     "name": "EA50/13",
+     "speed_rpm": 1450.0,
+     "qBep_Ls": 8.205,
+     "hBep_m": 6.22,
+     "curves": 5
+    },
+    {
+     "name": "EA50/16",
+     "speed_rpm": 1450.0,
+     "qBep_Ls": 10.42,
+     "hBep_m": 9.25,
+     "curves": 5
+    },
+    {
+     "name": "EA50/20",
+     "speed_rpm": 1450.0,
+     "qBep_Ls": 8.692,
+     "hBep_m": 13.95,
+     "curves": 6
+    },
+    {
+     "name": "EA50/26",
+     "speed_rpm": 1450.0,
+     "qBep_Ls": 11.222222222222221,
+     "hBep_m": 22.1,
+     "curves": 8
+    },
+    {
+     "name": "EA50/32",
+     "speed_rpm": 1450.0,
+     "qBep_Ls": 13.002,
+     "hBep_m": 31.91,
+     "curves": 7
+    },
+    {
+     "name": "EA65/13",
+     "speed_rpm": 1450.0,
+     "qBep_Ls": 14.249999999999998,
+     "hBep_m": 5.2,
+     "curves": 4
+    },
+    {
+     "name": "EA65/16",
+     "speed_rpm": 1450.0,
+     "qBep_Ls": 16.805555555555554,
+     "hBep_m": 8.6,
+     "curves": 7
+    },
+    {
+     "name": "EA65/20",
+     "speed_rpm": 1450.0,
+     "qBep_Ls": 18.829,
+     "hBep_m": 13.74,
+     "curves": 4
+    },
+    {
+     "name": "EA65/26",
+     "speed_rpm": 1450.0,
+     "qBep_Ls": 20.52777777777778,
+     "hBep_m": 21.4,
+     "curves": 8
+    },
+    {
+     "name": "EA65/32",
+     "speed_rpm": 1450.0,
+     "qBep_Ls": 19.77777777777778,
+     "hBep_m": 34.1,
+     "curves": 7
+    },
+    {
+     "name": "EA80/16",
+     "speed_rpm": 1450.0,
+     "qBep_Ls": 22.055555555555557,
+     "hBep_m": 8.6,
+     "curves": 6
+    },
+    {
+     "name": "EA80/20",
+     "speed_rpm": 1450.0,
+     "qBep_Ls": 26.414,
+     "hBep_m": 14.21,
+     "curves": 7
+    },
+    {
+     "name": "EA80/26",
+     "speed_rpm": 1450.0,
+     "qBep_Ls": 28.455,
+     "hBep_m": 20.33,
+     "curves": 8
+    },
+    {
+     "name": "EA80/32",
+     "speed_rpm": 1450.0,
+     "qBep_Ls": 38.157,
+     "hBep_m": 30.07,
+     "curves": 7
+    },
+    {
+     "name": "EA80/40",
+     "speed_rpm": 1450.0,
+     "qBep_Ls": 28.86111111111111,
+     "hBep_m": 50.1,
+     "curves": 8
+    },
+    {
+     "name": "EA100/16",
+     "speed_rpm": 1450.0,
+     "qBep_Ls": 32.156,
+     "hBep_m": 7.53,
+     "curves": 5
+    },
+    {
+     "name": "EA100/20",
+     "speed_rpm": 1450.0,
+     "qBep_Ls": 41.809000000000005,
+     "hBep_m": 12.46,
+     "curves": 7
+    },
+    {
+     "name": "EA100/26",
+     "speed_rpm": 1450.0,
+     "qBep_Ls": 42.971999999999994,
+     "hBep_m": 21.7,
+     "curves": 8
+    },
+    {
+     "name": "EA100/32",
+     "speed_rpm": 1450.0,
+     "qBep_Ls": 43.448,
+     "hBep_m": 34.84,
+     "curves": 7
+    },
+    {
+     "name": "EA100/40",
+     "speed_rpm": 1450.0,
+     "qBep_Ls": 40.574999999999996,
+     "hBep_m": 53.44,
+     "curves": 8
+    },
+    {
+     "name": "EA125/20",
+     "speed_rpm": 1450.0,
+     "qBep_Ls": 65.503,
+     "hBep_m": 11.19,
+     "curves": 5
+    },
+    {
+     "name": "EA125/26",
+     "speed_rpm": 1450.0,
+     "qBep_Ls": 62.227,
+     "hBep_m": 22.59,
+     "curves": 8
+    },
+    {
+     "name": "EA125/32",
+     "speed_rpm": 1450.0,
+     "qBep_Ls": 66.196,
+     "hBep_m": 30.64,
+     "curves": 7
+    },
+    {
+     "name": "EA125/40",
+     "speed_rpm": 1450.0,
+     "qBep_Ls": 66.94444444444444,
+     "hBep_m": 52.8,
+     "curves": 8
+    },
+    {
+     "name": "EA125/50",
+     "speed_rpm": 1450.0,
+     "qBep_Ls": 101.16666666666666,
+     "hBep_m": 97.6,
+     "curves": 7
+    },
+    {
+     "name": "EA150/20",
+     "speed_rpm": 1450.0,
+     "qBep_Ls": 111.065,
+     "hBep_m": 9.52,
+     "curves": 6
+    },
+    {
+     "name": "EA150/26",
+     "speed_rpm": 1450.0,
+     "qBep_Ls": 93.898,
+     "hBep_m": 21.35,
+     "curves": 7
+    },
+    {
+     "name": "EA150/32",
+     "speed_rpm": 1450.0,
+     "qBep_Ls": 99.97599999999998,
+     "hBep_m": 34.32,
+     "curves": 7
+    },
+    {
+     "name": "EA150/40",
+     "speed_rpm": 1450.0,
+     "qBep_Ls": 103.439,
+     "hBep_m": 48.45,
+     "curves": 8
+    },
+    {
+     "name": "EA150/50",
+     "speed_rpm": 1450.0,
+     "qBep_Ls": 138.21099999999998,
+     "hBep_m": 93.24,
+     "curves": 7
+    },
+    {
+     "name": "EA200/26",
+     "speed_rpm": 1450.0,
+     "qBep_Ls": 125.16666666666667,
+     "hBep_m": 15.5,
+     "curves": 4
+    },
+    {
+     "name": "EA200/32",
+     "speed_rpm": 1450.0,
+     "qBep_Ls": 186.481,
+     "hBep_m": 25.74,
+     "curves": 7
+    },
+    {
+     "name": "EA200/40",
+     "speed_rpm": 1450.0,
+     "qBep_Ls": 234.091,
+     "hBep_m": 45.21,
+     "curves": 8
+    },
+    {
+     "name": "EA200/50",
+     "speed_rpm": 1450.0,
+     "qBep_Ls": 240.0,
+     "hBep_m": 80.5,
+     "curves": 7
+    },
+    {
+     "name": "EA250/32",
+     "speed_rpm": 1450.0,
+     "qBep_Ls": 277.769,
+     "hBep_m": 24.66,
+     "curves": 7
+    },
+    {
+     "name": "EA250/40",
+     "speed_rpm": 1450.0,
+     "qBep_Ls": 233.91699999999997,
+     "hBep_m": 44.63,
+     "curves": 8
+    },
+    {
+     "name": "EA250/50",
+     "speed_rpm": 1450.0,
+     "qBep_Ls": 289.43,
+     "hBep_m": 80.19,
+     "curves": 7
+    },
+    {
+     "name": "EA300/40",
+     "speed_rpm": 1450.0,
+     "qBep_Ls": 360.556,
+     "hBep_m": 41.4,
+     "curves": 7
+    }
+   ]
+  },
+  {
+   "groupId": "S18",
+   "modelName": "EA(1750)",
+   "catalogName": "End Suction Pump EN733",
+   "flowUnit": "L/s",
+   "sizeCount": 42,
+   "qBepRange_Ls": [
+    2.639,
+    335.25
+   ],
+   "hBepRange_m": [
+    7.6,
+    77.8
+   ],
+   "materials": [
+    "CBSM",
+    "CB85SM",
+    "S304S304S304M",
+    "S316S316S316M",
+    "CCSP",
+    "CBSP",
+    "CB85SP",
+    "S304S304S304P",
+    "S316S316S316P",
+    "CCSM",
+    "CS304SM",
+    "QBSM",
+    "QC45M",
+    "QB85SM",
+    "QBSP"
+   ],
+   "seals": [],
+   "connections": [
+    "GB/T17241.6 PN16"
+   ],
+   "withDrawing": 42,
+   "sizes": [
+    {
+     "name": "EA32/13",
+     "speed_rpm": 1750.0,
+     "qBep_Ls": 2.638888888888889,
+     "hBep_m": 8.9,
+     "curves": 6
+    },
+    {
+     "name": "EA32/16",
+     "speed_rpm": 1750.0,
+     "qBep_Ls": 3.7222222222222223,
+     "hBep_m": 13.4,
+     "curves": 7
+    },
+    {
+     "name": "EA32/20",
+     "speed_rpm": 1750.0,
+     "qBep_Ls": 3.333333333333333,
+     "hBep_m": 20.1,
+     "curves": 7
+    },
+    {
+     "name": "EA32/26",
+     "speed_rpm": 1750.0,
+     "qBep_Ls": 5.416666666666667,
+     "hBep_m": 27.4,
+     "curves": 8
+    },
+    {
+     "name": "EA40/13",
+     "speed_rpm": 1750.0,
+     "qBep_Ls": 5.111111111111111,
+     "hBep_m": 8.7,
+     "curves": 6
+    },
+    {
+     "name": "EA40/16",
+     "speed_rpm": 1750.0,
+     "qBep_Ls": 5.0,
+     "hBep_m": 12.9,
+     "curves": 7
+    },
+    {
+     "name": "EA40/20",
+     "speed_rpm": 1750.0,
+     "qBep_Ls": 5.027777777777778,
+     "hBep_m": 20.5,
+     "curves": 7
+    },
+    {
+     "name": "EA40/26",
+     "speed_rpm": 1750.0,
+     "qBep_Ls": 7.027777777777778,
+     "hBep_m": 29.7,
+     "curves": 8
+    },
+    {
+     "name": "EA40/32",
+     "speed_rpm": 1750.0,
+     "qBep_Ls": 7.222222222222222,
+     "hBep_m": 49.2,
+     "curves": 7
+    },
+    {
+     "name": "EA50/13",
+     "speed_rpm": 1750.0,
+     "qBep_Ls": 9.88888888888889,
+     "hBep_m": 9.1,
+     "curves": 5
+    },
+    {
+     "name": "EA50/16",
+     "speed_rpm": 1750.0,
+     "qBep_Ls": 12.583333333333332,
+     "hBep_m": 13.5,
+     "curves": 6
+    },
+    {
+     "name": "EA50/20",
+     "speed_rpm": 1750.0,
+     "qBep_Ls": 10.499999999999998,
+     "hBep_m": 20.3,
+     "curves": 6
+    },
+    {
+     "name": "EA50/26",
+     "speed_rpm": 1750.0,
+     "qBep_Ls": 13.555555555555554,
+     "hBep_m": 32.2,
+     "curves": 8
+    },
+    {
+     "name": "EA50/32",
+     "speed_rpm": 1750.0,
+     "qBep_Ls": 15.694444444444445,
+     "hBep_m": 46.5,
+     "curves": 7
+    },
+    {
+     "name": "EA65/13",
+     "speed_rpm": 1750.0,
+     "qBep_Ls": 17.194444444444443,
+     "hBep_m": 7.6,
+     "curves": 4
+    },
+    {
+     "name": "EA65/16",
+     "speed_rpm": 1750.0,
+     "qBep_Ls": 20.5,
+     "hBep_m": 10.7,
+     "curves": 7
+    },
+    {
+     "name": "EA65/20",
+     "speed_rpm": 1750.0,
+     "qBep_Ls": 22.72222222222222,
+     "hBep_m": 20.0,
+     "curves": 4
+    },
+    {
+     "name": "EA65/26",
+     "speed_rpm": 1750.0,
+     "qBep_Ls": 24.77777777777778,
+     "hBep_m": 31.2,
+     "curves": 8
+    },
+    {
+     "name": "EA65/32",
+     "speed_rpm": 1750.0,
+     "qBep_Ls": 23.86111111111111,
+     "hBep_m": 49.7,
+     "curves": 7
+    },
+    {
+     "name": "EA80/16",
+     "speed_rpm": 1750.0,
+     "qBep_Ls": 26.61111111111111,
+     "hBep_m": 12.5,
+     "curves": 6
+    },
+    {
+     "name": "EA80/20",
+     "speed_rpm": 1750.0,
+     "qBep_Ls": 31.888888888888886,
+     "hBep_m": 20.7,
+     "curves": 7
+    },
+    {
+     "name": "EA80/26",
+     "speed_rpm": 1750.0,
+     "qBep_Ls": 34.33333333333333,
+     "hBep_m": 29.6,
+     "curves": 8
+    },
+    {
+     "name": "EA80/32",
+     "speed_rpm": 1750.0,
+     "qBep_Ls": 46.05555555555556,
+     "hBep_m": 43.8,
+     "curves": 7
+    },
+    {
+     "name": "EA80/40",
+     "speed_rpm": 1750.0,
+     "qBep_Ls": 34.833333333333336,
+     "hBep_m": 73.0,
+     "curves": 8
+    },
+    {
+     "name": "EA100/16",
+     "speed_rpm": 1750.0,
+     "qBep_Ls": 38.80555555555555,
+     "hBep_m": 11.0,
+     "curves": 5
+    },
+    {
+     "name": "EA100/20",
+     "speed_rpm": 1750.0,
+     "qBep_Ls": 50.472222222222214,
+     "hBep_m": 18.1,
+     "curves": 7
+    },
+    {
+     "name": "EA100/26",
+     "speed_rpm": 1750.0,
+     "qBep_Ls": 51.86111111111111,
+     "hBep_m": 31.6,
+     "curves": 8
+    },
+    {
+     "name": "EA100/32",
+     "speed_rpm": 1750.0,
+     "qBep_Ls": 52.44444444444444,
+     "hBep_m": 50.7,
+     "curves": 7
+    },
+    {
+     "name": "EA100/40",
+     "speed_rpm": 1750.0,
+     "qBep_Ls": 48.97222222222222,
+     "hBep_m": 77.8,
+     "curves": 8
+    },
+    {
+     "name": "EA125/20",
+     "speed_rpm": 1750.0,
+     "qBep_Ls": 79.05555555555556,
+     "hBep_m": 16.3,
+     "curves": 5
+    },
+    {
+     "name": "EA125/26",
+     "speed_rpm": 1750.0,
+     "qBep_Ls": 75.1111111111111,
+     "hBep_m": 32.9,
+     "curves": 8
+    },
+    {
+     "name": "EA125/32",
+     "speed_rpm": 1750.0,
+     "qBep_Ls": 79.8888888888889,
+     "hBep_m": 44.6,
+     "curves": 7
+    },
+    {
+     "name": "EA125/40",
+     "speed_rpm": 1750.0,
+     "qBep_Ls": 80.80555555555554,
+     "hBep_m": 76.9,
+     "curves": 8
+    },
+    {
+     "name": "EA150/20",
+     "speed_rpm": 1750.0,
+     "qBep_Ls": 134.05555555555557,
+     "hBep_m": 13.9,
+     "curves": 6
+    },
+    {
+     "name": "EA150/26",
+     "speed_rpm": 1750.0,
+     "qBep_Ls": 113.33333333333333,
+     "hBep_m": 31.1,
+     "curves": 7
+    },
+    {
+     "name": "EA150/32",
+     "speed_rpm": 1750.0,
+     "qBep_Ls": 120.66666666666666,
+     "hBep_m": 50.0,
+     "curves": 7
+    },
+    {
+     "name": "EA150/40",
+     "speed_rpm": 1750.0,
+     "qBep_Ls": 124.833,
+     "hBep_m": 70.6,
+     "curves": 6
+    },
+    {
+     "name": "EA200/26",
+     "speed_rpm": 1750.0,
+     "qBep_Ls": 127.27777777777777,
+     "hBep_m": 26.0,
+     "curves": 5
+    },
+    {
+     "name": "EA200/32",
+     "speed_rpm": 1750.0,
+     "qBep_Ls": 225.05555555555557,
+     "hBep_m": 37.5,
+     "curves": 7
+    },
+    {
+     "name": "EA200/40",
+     "speed_rpm": 1750.0,
+     "qBep_Ls": 282.52777777777777,
+     "hBep_m": 65.9,
+     "curves": 8
+    },
+    {
+     "name": "EA250/32",
+     "speed_rpm": 1750.0,
+     "qBep_Ls": 335.25,
+     "hBep_m": 35.9,
+     "curves": 7
+    },
+    {
+     "name": "EA250/40",
+     "speed_rpm": 1750.0,
+     "qBep_Ls": 248.083,
+     "hBep_m": 51.9,
+     "curves": 5
+    }
+   ]
+  },
+  {
+   "groupId": "S4",
+   "modelName": "EA(2900)",
+   "catalogName": "End Suction Pump EN733",
+   "flowUnit": "L/s",
+   "sizeCount": 28,
+   "qBepRange_Ls": [
+    4.123,
+    111.282
+   ],
+   "hBepRange_m": [
+    20.5,
+    131.11
+   ],
+   "materials": [
+    "CBSM",
+    "CB85SM",
+    "S304S304S304M",
+    "S316S316S316M",
+    "CCSP",
+    "CBSP",
+    "CB85SP",
+    "S304S304S304P",
+    "S316S316S316P",
+    "CCSM",
+    "CS304SM",
+    "QBSM",
+    "QC45M",
+    "QB85SM",
+    "QBSP"
+   ],
+   "seals": [
+    "Carbon/SiC/Viton",
+    "Carbon/Ceramic/Viton",
+    "Graphite Packing"
+   ],
+   "connections": [
+    "GB/T17241.6 PN16"
+   ],
+   "withDrawing": 27,
+   "sizes": [
+    {
+     "name": "EA32/13",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 4.123,
+     "hBep_m": 24.09,
+     "curves": 6
+    },
+    {
+     "name": "EA32/16",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 5.038888888888889,
+     "hBep_m": 39.15,
+     "curves": 7
+    },
+    {
+     "name": "EA32/20",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 5.79,
+     "hBep_m": 53.32,
+     "curves": 7
+    },
+    {
+     "name": "EA32/26",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 7.547999999999999,
+     "hBep_m": 80.83,
+     "curves": 8
+    },
+    {
+     "name": "EA40/13",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 10.018999999999998,
+     "hBep_m": 21.17,
+     "curves": 6
+    },
+    {
+     "name": "EA40/16",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 7.5,
+     "hBep_m": 35.9,
+     "curves": 7
+    },
+    {
+     "name": "EA40/20",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 8.632,
+     "hBep_m": 54.93,
+     "curves": 7
+    },
+    {
+     "name": "EA40/26",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 16.305555555555557,
+     "hBep_m": 77.4,
+     "curves": 7
+    },
+    {
+     "name": "EA40/32G",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 12.99,
+     "hBep_m": 127.41,
+     "curves": 7
+    },
+    {
+     "name": "EA50/13",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 18.501,
+     "hBep_m": 22.14,
+     "curves": 5
+    },
+    {
+     "name": "EA50/16",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 21.263,
+     "hBep_m": 36.1,
+     "curves": 6
+    },
+    {
+     "name": "EA50/20",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 16.901,
+     "hBep_m": 55.79,
+     "curves": 6
+    },
+    {
+     "name": "EA50/26",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 20.534,
+     "hBep_m": 85.65,
+     "curves": 8
+    },
+    {
+     "name": "EA50/32G",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 21.932000000000002,
+     "hBep_m": 131.11,
+     "curves": 7
+    },
+    {
+     "name": "EA65/13",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 27.5,
+     "hBep_m": 20.5,
+     "curves": 4
+    },
+    {
+     "name": "EA65/16",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 34.86111111111111,
+     "hBep_m": 33.1,
+     "curves": 7
+    },
+    {
+     "name": "EA65/20",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 32.056,
+     "hBep_m": 57.9,
+     "curves": 4
+    },
+    {
+     "name": "EA65/26",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 38.2,
+     "hBep_m": 84.4,
+     "curves": 8
+    },
+    {
+     "name": "EA65/32G",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 47.375,
+     "hBep_m": 120.85,
+     "curves": 7
+    },
+    {
+     "name": "EA80/16",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 42.754,
+     "hBep_m": 32.74,
+     "curves": 6
+    },
+    {
+     "name": "EA80/20",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 53.32,
+     "hBep_m": 51.05,
+     "curves": 7
+    },
+    {
+     "name": "EA80/26",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 56.937,
+     "hBep_m": 78.83,
+     "curves": 8
+    },
+    {
+     "name": "EA80/32G",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 66.80499999999999,
+     "hBep_m": 124.56,
+     "curves": 7
+    },
+    {
+     "name": "EA100/16",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 62.80555555555555,
+     "hBep_m": 28.5,
+     "curves": 5
+    },
+    {
+     "name": "EA100/20",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 70.924,
+     "hBep_m": 52.63,
+     "curves": 7
+    },
+    {
+     "name": "EA100/26",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 75.111,
+     "hBep_m": 73.1,
+     "curves": 6
+    },
+    {
+     "name": "EA100/26H",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 88.865,
+     "hBep_m": 82.64,
+     "curves": 8
+    },
+    {
+     "name": "EA125/20",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 111.282,
+     "hBep_m": 45.63,
+     "curves": 5
+    }
+   ]
+  },
+  {
+   "groupId": "S26",
+   "modelName": "EA(3500)",
+   "catalogName": "End Suction Pump EN733",
+   "flowUnit": "L/s",
+   "sizeCount": 19,
+   "qBepRange_Ls": [
+    4.972,
+    89.139
+   ],
+   "hBepRange_m": [
+    30.9,
+    122.9
+   ],
+   "materials": [
+    "CBSM",
+    "CB85SM",
+    "S304S304S304M",
+    "S316S316S316M",
+    "CCSP",
+    "CBSP",
+    "CB85SP",
+    "S304S304S304P",
+    "S316S316S316P",
+    "CCSM",
+    "CS304SM",
+    "QBSM",
+    "QC45M",
+    "QB85SM",
+    "QBSP"
+   ],
+   "seals": [
+    "Carbon/SiC/Viton",
+    "Carbon/Ceramic/Viton",
+    "Graphite Packing"
+   ],
+   "connections": [
+    "GB/T17241.6 PN16"
+   ],
+   "withDrawing": 19,
+   "sizes": [
+    {
+     "name": "EA32/13",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 4.972222222222221,
+     "hBep_m": 35.1,
+     "curves": 6
+    },
+    {
+     "name": "EA32/16",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 6.083333333333333,
+     "hBep_m": 57.1,
+     "curves": 7
+    },
+    {
+     "name": "EA32/20",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 6.972222222222222,
+     "hBep_m": 77.7,
+     "curves": 7
+    },
+    {
+     "name": "EA32/26",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 9.11111111111111,
+     "hBep_m": 117.7,
+     "curves": 8
+    },
+    {
+     "name": "EA40/13",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 12.083333333333332,
+     "hBep_m": 30.9,
+     "curves": 6
+    },
+    {
+     "name": "EA40/16",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 9.055555555555555,
+     "hBep_m": 52.3,
+     "curves": 7
+    },
+    {
+     "name": "EA40/20",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 10.416666666666666,
+     "hBep_m": 80.0,
+     "curves": 7
+    },
+    {
+     "name": "EA40/26",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 14.5,
+     "hBep_m": 104.0,
+     "curves": 7
+    },
+    {
+     "name": "EA50/13",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 22.333333333333336,
+     "hBep_m": 32.3,
+     "curves": 5
+    },
+    {
+     "name": "EA50/16",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 25.666666666666668,
+     "hBep_m": 52.6,
+     "curves": 6
+    },
+    {
+     "name": "EA50/20",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 20.38888888888889,
+     "hBep_m": 81.2,
+     "curves": 6
+    },
+    {
+     "name": "EA65/13",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 28.694444444444443,
+     "hBep_m": 32.4,
+     "curves": 4
+    },
+    {
+     "name": "EA65/16",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 34.0,
+     "hBep_m": 47.3,
+     "curves": 7
+    },
+    {
+     "name": "EA65/26",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 46.083333333333336,
+     "hBep_m": 122.9,
+     "curves": 8
+    },
+    {
+     "name": "EA80/16",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 51.611111111111114,
+     "hBep_m": 47.6,
+     "curves": 6
+    },
+    {
+     "name": "EA80/20",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 64.33333333333333,
+     "hBep_m": 74.3,
+     "curves": 7
+    },
+    {
+     "name": "EA80/26",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 50.471999999999994,
+     "hBep_m": 94.7,
+     "curves": 5
+    },
+    {
+     "name": "EA100/16",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 89.13888888888889,
+     "hBep_m": 35.4,
+     "curves": 5
+    },
+    {
+     "name": "EA100/20",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 77.91699999999999,
+     "hBep_m": 57.7,
+     "curves": 5
+    }
+   ]
+  },
+  {
+   "groupId": "S33",
+   "modelName": "EAZ(1450)",
+   "catalogName": "Close-coupled Pump",
+   "flowUnit": "L/s",
+   "sizeCount": 37,
+   "qBepRange_Ls": [
+    2.177,
+    111.065
+   ],
+   "hBepRange_m": [
+    5.2,
+    53.44
+   ],
+   "materials": [
+    "CBSM",
+    "CB85SM",
+    "S304S304S304M",
+    "S316S316S316M",
+    "CCSM",
+    "CS304SM",
+    "QBSM"
+   ],
+   "seals": [],
+   "connections": [
+    "GB/T17241.6 PN16"
+   ],
+   "withDrawing": 37,
+   "sizes": [
+    {
+     "name": "EAZ32/13",
+     "speed_rpm": 1450.0,
+     "qBep_Ls": 2.177,
+     "hBep_m": 6.08,
+     "curves": 6
+    },
+    {
+     "name": "EAZ32/16",
+     "speed_rpm": 1450.0,
+     "qBep_Ls": 3.089,
+     "hBep_m": 9.17,
+     "curves": 7
+    },
+    {
+     "name": "EAZ32/20",
+     "speed_rpm": 1450.0,
+     "qBep_Ls": 2.753,
+     "hBep_m": 13.79,
+     "curves": 7
+    },
+    {
+     "name": "EAZ32/26",
+     "speed_rpm": 1450.0,
+     "qBep_Ls": 4.494999999999999,
+     "hBep_m": 18.78,
+     "curves": 8
+    },
+    {
+     "name": "EAZ40/13",
+     "speed_rpm": 1450.0,
+     "qBep_Ls": 4.2250000000000005,
+     "hBep_m": 5.95,
+     "curves": 6
+    },
+    {
+     "name": "EAZ40/16",
+     "speed_rpm": 1450.0,
+     "qBep_Ls": 4.143,
+     "hBep_m": 8.83,
+     "curves": 7
+    },
+    {
+     "name": "EAZ40/20",
+     "speed_rpm": 1450.0,
+     "qBep_Ls": 4.1579999999999995,
+     "hBep_m": 14.05,
+     "curves": 7
+    },
+    {
+     "name": "EAZ40/26",
+     "speed_rpm": 1450.0,
+     "qBep_Ls": 5.821,
+     "hBep_m": 20.4,
+     "curves": 8
+    },
+    {
+     "name": "EAZ40/32",
+     "speed_rpm": 1450.0,
+     "qBep_Ls": 5.987,
+     "hBep_m": 33.81,
+     "curves": 7
+    },
+    {
+     "name": "EAZ50/13",
+     "speed_rpm": 1450.0,
+     "qBep_Ls": 8.205,
+     "hBep_m": 6.22,
+     "curves": 5
+    },
+    {
+     "name": "EAZ50/16",
+     "speed_rpm": 1450.0,
+     "qBep_Ls": 10.42,
+     "hBep_m": 9.25,
+     "curves": 6
+    },
+    {
+     "name": "EAZ50/20",
+     "speed_rpm": 1450.0,
+     "qBep_Ls": 8.692,
+     "hBep_m": 13.95,
+     "curves": 6
+    },
+    {
+     "name": "EAZ50/26",
+     "speed_rpm": 1450.0,
+     "qBep_Ls": 11.222222222222221,
+     "hBep_m": 22.1,
+     "curves": 8
+    },
+    {
+     "name": "EAZ50/32",
+     "speed_rpm": 1450.0,
+     "qBep_Ls": 13.002,
+     "hBep_m": 31.91,
+     "curves": 7
+    },
+    {
+     "name": "EAZ65/13",
+     "speed_rpm": 1450.0,
+     "qBep_Ls": 14.249999999999998,
+     "hBep_m": 5.2,
+     "curves": 4
+    },
+    {
+     "name": "EAZ65/16",
+     "speed_rpm": 1450.0,
+     "qBep_Ls": 16.98,
+     "hBep_m": 7.32,
+     "curves": 7
+    },
+    {
+     "name": "EAZ65/20",
+     "speed_rpm": 1450.0,
+     "qBep_Ls": 18.829,
+     "hBep_m": 13.74,
+     "curves": 4
+    },
+    {
+     "name": "EAZ65/26",
+     "speed_rpm": 1450.0,
+     "qBep_Ls": 20.52777777777778,
+     "hBep_m": 21.4,
+     "curves": 8
+    },
+    {
+     "name": "EAZ65/32",
+     "speed_rpm": 1450.0,
+     "qBep_Ls": 19.77777777777778,
+     "hBep_m": 34.1,
+     "curves": 7
+    },
+    {
+     "name": "EAZ80/16",
+     "speed_rpm": 1450.0,
+     "qBep_Ls": 22.055555555555557,
+     "hBep_m": 8.6,
+     "curves": 6
+    },
+    {
+     "name": "EAZ80/20",
+     "speed_rpm": 1450.0,
+     "qBep_Ls": 26.414,
+     "hBep_m": 14.21,
+     "curves": 7
+    },
+    {
+     "name": "EAZ80/26",
+     "speed_rpm": 1450.0,
+     "qBep_Ls": 28.455,
+     "hBep_m": 20.33,
+     "curves": 8
+    },
+    {
+     "name": "EAZ80/32",
+     "speed_rpm": 1450.0,
+     "qBep_Ls": 38.157,
+     "hBep_m": 30.07,
+     "curves": 7
+    },
+    {
+     "name": "EAZ80/40",
+     "speed_rpm": 1450.0,
+     "qBep_Ls": 28.86111111111111,
+     "hBep_m": 50.1,
+     "curves": 8
+    },
+    {
+     "name": "EAZ100/16",
+     "speed_rpm": 1450.0,
+     "qBep_Ls": 32.156,
+     "hBep_m": 7.53,
+     "curves": 5
+    },
+    {
+     "name": "EAZ100/20",
+     "speed_rpm": 1450.0,
+     "qBep_Ls": 41.809000000000005,
+     "hBep_m": 12.46,
+     "curves": 7
+    },
+    {
+     "name": "EAZ100/26",
+     "speed_rpm": 1450.0,
+     "qBep_Ls": 42.97222222222222,
+     "hBep_m": 21.7,
+     "curves": 8
+    },
+    {
+     "name": "EAZ100/32",
+     "speed_rpm": 1450.0,
+     "qBep_Ls": 43.448,
+     "hBep_m": 34.84,
+     "curves": 7
+    },
+    {
+     "name": "EAZ100/40",
+     "speed_rpm": 1450.0,
+     "qBep_Ls": 40.574999999999996,
+     "hBep_m": 53.44,
+     "curves": 8
+    },
+    {
+     "name": "EAZ125/20",
+     "speed_rpm": 1450.0,
+     "qBep_Ls": 65.503,
+     "hBep_m": 11.19,
+     "curves": 5
+    },
+    {
+     "name": "EAZ125/26",
+     "speed_rpm": 1450.0,
+     "qBep_Ls": 62.227,
+     "hBep_m": 22.59,
+     "curves": 8
+    },
+    {
+     "name": "EAZ125/32",
+     "speed_rpm": 1450.0,
+     "qBep_Ls": 66.196,
+     "hBep_m": 30.64,
+     "curves": 7
+    },
+    {
+     "name": "EAZ125/40",
+     "speed_rpm": 1450.0,
+     "qBep_Ls": 66.94444444444444,
+     "hBep_m": 52.8,
+     "curves": 8
+    },
+    {
+     "name": "EAZ150/20",
+     "speed_rpm": 1450.0,
+     "qBep_Ls": 111.065,
+     "hBep_m": 9.52,
+     "curves": 6
+    },
+    {
+     "name": "EAZ150/26",
+     "speed_rpm": 1450.0,
+     "qBep_Ls": 93.898,
+     "hBep_m": 21.35,
+     "curves": 7
+    },
+    {
+     "name": "EAZ150/32",
+     "speed_rpm": 1450.0,
+     "qBep_Ls": 99.97599999999998,
+     "hBep_m": 34.32,
+     "curves": 7
+    },
+    {
+     "name": "EAZ150/40",
+     "speed_rpm": 1450.0,
+     "qBep_Ls": 103.439,
+     "hBep_m": 48.45,
+     "curves": 8
+    }
+   ]
+  },
+  {
+   "groupId": "S38",
+   "modelName": "EAZ(1750)",
+   "catalogName": "Close-coupled Pump",
+   "flowUnit": "L/s",
+   "sizeCount": 36,
+   "qBepRange_Ls": [
+    2.639,
+    134.056
+   ],
+   "hBepRange_m": [
+    7.6,
+    77.8
+   ],
+   "materials": [
+    "CBSM",
+    "CB85SM",
+    "S304S304S304M",
+    "S316S316S316M",
+    "CCSM",
+    "CS304SM",
+    "QBSM"
+   ],
+   "seals": [],
+   "connections": [
+    "GB/T17241.6 PN16"
+   ],
+   "withDrawing": 0,
+   "sizes": [
+    {
+     "name": "EAZ32/13",
+     "speed_rpm": 1750.0,
+     "qBep_Ls": 2.638888888888889,
+     "hBep_m": 8.9,
+     "curves": 6
+    },
+    {
+     "name": "EAZ32/16",
+     "speed_rpm": 1750.0,
+     "qBep_Ls": 3.7222222222222223,
+     "hBep_m": 13.4,
+     "curves": 7
+    },
+    {
+     "name": "EAZ32/20",
+     "speed_rpm": 1750.0,
+     "qBep_Ls": 3.333333333333333,
+     "hBep_m": 20.1,
+     "curves": 7
+    },
+    {
+     "name": "EAZ32/26",
+     "speed_rpm": 1750.0,
+     "qBep_Ls": 5.416666666666667,
+     "hBep_m": 27.4,
+     "curves": 8
+    },
+    {
+     "name": "EAZ40/13",
+     "speed_rpm": 1750.0,
+     "qBep_Ls": 5.111111111111111,
+     "hBep_m": 8.7,
+     "curves": 6
+    },
+    {
+     "name": "EAZ40/16",
+     "speed_rpm": 1750.0,
+     "qBep_Ls": 5.0,
+     "hBep_m": 12.9,
+     "curves": 7
+    },
+    {
+     "name": "EAZ40/20",
+     "speed_rpm": 1750.0,
+     "qBep_Ls": 5.027777777777778,
+     "hBep_m": 20.5,
+     "curves": 7
+    },
+    {
+     "name": "EAZ40/26",
+     "speed_rpm": 1750.0,
+     "qBep_Ls": 7.027777777777778,
+     "hBep_m": 29.7,
+     "curves": 8
+    },
+    {
+     "name": "EAZ40/32",
+     "speed_rpm": 1750.0,
+     "qBep_Ls": 7.222222222222222,
+     "hBep_m": 49.2,
+     "curves": 7
+    },
+    {
+     "name": "EAZ50/13",
+     "speed_rpm": 1750.0,
+     "qBep_Ls": 9.88888888888889,
+     "hBep_m": 9.1,
+     "curves": 5
+    },
+    {
+     "name": "EAZ50/16",
+     "speed_rpm": 1750.0,
+     "qBep_Ls": 12.583333333333332,
+     "hBep_m": 13.5,
+     "curves": 6
+    },
+    {
+     "name": "EAZ50/20",
+     "speed_rpm": 1750.0,
+     "qBep_Ls": 10.499999999999998,
+     "hBep_m": 20.3,
+     "curves": 6
+    },
+    {
+     "name": "EAZ50/26",
+     "speed_rpm": 1750.0,
+     "qBep_Ls": 13.555555555555554,
+     "hBep_m": 32.2,
+     "curves": 8
+    },
+    {
+     "name": "EAZ50/32",
+     "speed_rpm": 1750.0,
+     "qBep_Ls": 15.694444444444445,
+     "hBep_m": 46.5,
+     "curves": 7
+    },
+    {
+     "name": "EAZ65/13",
+     "speed_rpm": 1750.0,
+     "qBep_Ls": 17.194444444444443,
+     "hBep_m": 7.6,
+     "curves": 4
+    },
+    {
+     "name": "EAZ65/16",
+     "speed_rpm": 1750.0,
+     "qBep_Ls": 20.5,
+     "hBep_m": 10.7,
+     "curves": 7
+    },
+    {
+     "name": "EAZ65/20",
+     "speed_rpm": 1750.0,
+     "qBep_Ls": 22.72222222222222,
+     "hBep_m": 20.0,
+     "curves": 4
+    },
+    {
+     "name": "EAZ65/26",
+     "speed_rpm": 1750.0,
+     "qBep_Ls": 24.77777777777778,
+     "hBep_m": 31.2,
+     "curves": 8
+    },
+    {
+     "name": "EAZ65/32",
+     "speed_rpm": 1750.0,
+     "qBep_Ls": 23.86111111111111,
+     "hBep_m": 49.7,
+     "curves": 7
+    },
+    {
+     "name": "EAZ80/16",
+     "speed_rpm": 1750.0,
+     "qBep_Ls": 26.61111111111111,
+     "hBep_m": 12.5,
+     "curves": 6
+    },
+    {
+     "name": "EAZ80/20",
+     "speed_rpm": 1750.0,
+     "qBep_Ls": 31.888888888888886,
+     "hBep_m": 20.7,
+     "curves": 7
+    },
+    {
+     "name": "EAZ80/26",
+     "speed_rpm": 1750.0,
+     "qBep_Ls": 34.33333333333333,
+     "hBep_m": 29.6,
+     "curves": 8
+    },
+    {
+     "name": "EAZ80/32",
+     "speed_rpm": 1750.0,
+     "qBep_Ls": 46.05555555555556,
+     "hBep_m": 43.8,
+     "curves": 7
+    },
+    {
+     "name": "EAZ80/40",
+     "speed_rpm": 1750.0,
+     "qBep_Ls": 34.833333333333336,
+     "hBep_m": 73.0,
+     "curves": 8
+    },
+    {
+     "name": "EAZ100/16",
+     "speed_rpm": 1750.0,
+     "qBep_Ls": 38.80555555555555,
+     "hBep_m": 11.0,
+     "curves": 5
+    },
+    {
+     "name": "EAZ100/20",
+     "speed_rpm": 1750.0,
+     "qBep_Ls": 50.472222222222214,
+     "hBep_m": 18.1,
+     "curves": 7
+    },
+    {
+     "name": "EAZ100/26",
+     "speed_rpm": 1750.0,
+     "qBep_Ls": 51.86111111111111,
+     "hBep_m": 31.6,
+     "curves": 8
+    },
+    {
+     "name": "EAZ100/32",
+     "speed_rpm": 1750.0,
+     "qBep_Ls": 52.44444444444444,
+     "hBep_m": 50.7,
+     "curves": 7
+    },
+    {
+     "name": "EAZ100/40",
+     "speed_rpm": 1750.0,
+     "qBep_Ls": 48.97222222222222,
+     "hBep_m": 77.8,
+     "curves": 8
+    },
+    {
+     "name": "EAZ125/20",
+     "speed_rpm": 1750.0,
+     "qBep_Ls": 79.05555555555556,
+     "hBep_m": 16.3,
+     "curves": 5
+    },
+    {
+     "name": "EAZ125/26",
+     "speed_rpm": 1750.0,
+     "qBep_Ls": 75.1111111111111,
+     "hBep_m": 32.9,
+     "curves": 8
+    },
+    {
+     "name": "EAZ125/32",
+     "speed_rpm": 1750.0,
+     "qBep_Ls": 79.8888888888889,
+     "hBep_m": 44.6,
+     "curves": 7
+    },
+    {
+     "name": "EAZ125/40",
+     "speed_rpm": 1750.0,
+     "qBep_Ls": 71.16666666666666,
+     "hBep_m": 63.8,
+     "curves": 6
+    },
+    {
+     "name": "EAZ150/20",
+     "speed_rpm": 1750.0,
+     "qBep_Ls": 134.05555555555557,
+     "hBep_m": 13.9,
+     "curves": 6
+    },
+    {
+     "name": "EAZ150/26",
+     "speed_rpm": 1750.0,
+     "qBep_Ls": 113.33333333333333,
+     "hBep_m": 31.1,
+     "curves": 7
+    },
+    {
+     "name": "EAZ150/32",
+     "speed_rpm": 1750.0,
+     "qBep_Ls": 120.66666666666666,
+     "hBep_m": 50.0,
+     "curves": 7
+    }
+   ]
+  },
+  {
+   "groupId": "S35",
+   "modelName": "EAZ(2900)",
+   "catalogName": "Close-coupled Pump",
+   "flowUnit": "L/s",
+   "sizeCount": 27,
+   "qBepRange_Ls": [
+    4.123,
+    111.282
+   ],
+   "hBepRange_m": [
+    21.17,
+    131.11
+   ],
+   "materials": [
+    "CBSM",
+    "CB85SM",
+    "S304S304S304M",
+    "S316S316S316M",
+    "CCSM",
+    "CS304SM",
+    "QBSM"
+   ],
+   "seals": [],
+   "connections": [
+    "GB/T17241.6 PN16"
+   ],
+   "withDrawing": 0,
+   "sizes": [
+    {
+     "name": "EAZ32/13",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 4.123,
+     "hBep_m": 24.09,
+     "curves": 6
+    },
+    {
+     "name": "EAZ32/16",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 5.038888888888889,
+     "hBep_m": 39.15,
+     "curves": 7
+    },
+    {
+     "name": "EAZ32/20",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 5.79,
+     "hBep_m": 53.32,
+     "curves": 7
+    },
+    {
+     "name": "EAZ32/26",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 7.547999999999999,
+     "hBep_m": 80.83,
+     "curves": 8
+    },
+    {
+     "name": "EAZ40/13",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 10.018999999999998,
+     "hBep_m": 21.17,
+     "curves": 6
+    },
+    {
+     "name": "EAZ40/16",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 7.5,
+     "hBep_m": 35.9,
+     "curves": 7
+    },
+    {
+     "name": "EAZ40/20",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 8.632,
+     "hBep_m": 54.93,
+     "curves": 7
+    },
+    {
+     "name": "EAZ40/26",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 10.478,
+     "hBep_m": 83.14,
+     "curves": 8
+    },
+    {
+     "name": "EAZ40/32",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 12.99,
+     "hBep_m": 127.41,
+     "curves": 7
+    },
+    {
+     "name": "EAZ50/13",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 18.501,
+     "hBep_m": 22.14,
+     "curves": 5
+    },
+    {
+     "name": "EAZ50/16",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 21.263,
+     "hBep_m": 36.1,
+     "curves": 6
+    },
+    {
+     "name": "EAZ50/20",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 16.901,
+     "hBep_m": 55.79,
+     "curves": 6
+    },
+    {
+     "name": "EAZ50/26",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 20.534,
+     "hBep_m": 85.65,
+     "curves": 8
+    },
+    {
+     "name": "EAZ50/32",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 21.932000000000002,
+     "hBep_m": 131.11,
+     "curves": 7
+    },
+    {
+     "name": "EAZ65/13",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 23.777,
+     "hBep_m": 22.23,
+     "curves": 4
+    },
+    {
+     "name": "EAZ65/16",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 28.179999999999996,
+     "hBep_m": 32.51,
+     "curves": 7
+    },
+    {
+     "name": "EAZ65/20",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 32.056,
+     "hBep_m": 57.9,
+     "curves": 4
+    },
+    {
+     "name": "EAZ65/26",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 38.2,
+     "hBep_m": 84.4,
+     "curves": 8
+    },
+    {
+     "name": "EAZ65/32",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 47.375,
+     "hBep_m": 120.85,
+     "curves": 7
+    },
+    {
+     "name": "EAZ80/16",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 42.754,
+     "hBep_m": 32.74,
+     "curves": 6
+    },
+    {
+     "name": "EAZ80/20",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 53.32,
+     "hBep_m": 51.05,
+     "curves": 7
+    },
+    {
+     "name": "EAZ80/26",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 56.937,
+     "hBep_m": 78.83,
+     "curves": 8
+    },
+    {
+     "name": "EAZ80/32",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 51.666666666666664,
+     "hBep_m": 94.0,
+     "curves": 4
+    },
+    {
+     "name": "EAZ100/16",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 73.857,
+     "hBep_m": 24.33,
+     "curves": 5
+    },
+    {
+     "name": "EAZ100/20",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 70.924,
+     "hBep_m": 52.63,
+     "curves": 7
+    },
+    {
+     "name": "EAZ100/26",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 88.865,
+     "hBep_m": 82.64,
+     "curves": 8
+    },
+    {
+     "name": "EAZ125/20",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 111.282,
+     "hBep_m": 45.63,
+     "curves": 5
+    }
+   ]
+  },
+  {
+   "groupId": "S37",
+   "modelName": "EAZ(3500)",
+   "catalogName": "Close-coupled Pump",
+   "flowUnit": "L/s",
+   "sizeCount": 19,
+   "qBepRange_Ls": [
+    4.972,
+    89.139
+   ],
+   "hBepRange_m": [
+    30.9,
+    122.9
+   ],
+   "materials": [
+    "CBSM",
+    "CB85SM",
+    "S304S304S304M",
+    "S316S316S316M",
+    "CCSM",
+    "CS304SM",
+    "QBSM"
+   ],
+   "seals": [],
+   "connections": [
+    "GB/T17241.6 PN16"
+   ],
+   "withDrawing": 19,
+   "sizes": [
+    {
+     "name": "EAZ32/13",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 4.972222222222221,
+     "hBep_m": 35.1,
+     "curves": 6
+    },
+    {
+     "name": "EAZ32/16",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 6.083333333333333,
+     "hBep_m": 57.1,
+     "curves": 7
+    },
+    {
+     "name": "EAZ32/20",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 6.972222222222222,
+     "hBep_m": 77.7,
+     "curves": 7
+    },
+    {
+     "name": "EAZ32/26",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 9.11111111111111,
+     "hBep_m": 117.7,
+     "curves": 8
+    },
+    {
+     "name": "EAZ40/13",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 12.083333333333332,
+     "hBep_m": 30.9,
+     "curves": 6
+    },
+    {
+     "name": "EAZ40/16",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 9.055555555555555,
+     "hBep_m": 52.3,
+     "curves": 7
+    },
+    {
+     "name": "EAZ40/20",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 10.416666666666666,
+     "hBep_m": 80.0,
+     "curves": 7
+    },
+    {
+     "name": "EAZ40/26",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 14.5,
+     "hBep_m": 104.0,
+     "curves": 7
+    },
+    {
+     "name": "EAZ50/13",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 22.333333333333336,
+     "hBep_m": 32.3,
+     "curves": 5
+    },
+    {
+     "name": "EAZ50/16",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 25.666666666666668,
+     "hBep_m": 52.6,
+     "curves": 6
+    },
+    {
+     "name": "EAZ50/20",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 20.38888888888889,
+     "hBep_m": 81.2,
+     "curves": 6
+    },
+    {
+     "name": "EAZ65/13",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 28.694444444444443,
+     "hBep_m": 32.4,
+     "curves": 4
+    },
+    {
+     "name": "EAZ65/16",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 34.0,
+     "hBep_m": 47.3,
+     "curves": 7
+    },
+    {
+     "name": "EAZ65/26",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 46.083333333333336,
+     "hBep_m": 122.9,
+     "curves": 8
+    },
+    {
+     "name": "EAZ80/16",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 51.611111111111114,
+     "hBep_m": 47.6,
+     "curves": 6
+    },
+    {
+     "name": "EAZ80/20",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 64.33333333333333,
+     "hBep_m": 74.3,
+     "curves": 7
+    },
+    {
+     "name": "EAZ80/26",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 50.471999999999994,
+     "hBep_m": 94.7,
+     "curves": 5
+    },
+    {
+     "name": "EAZ100/16",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 89.13888888888889,
+     "hBep_m": 35.4,
+     "curves": 5
+    },
+    {
+     "name": "EAZ100/20",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 77.91699999999999,
+     "hBep_m": 57.7,
+     "curves": 5
+    }
+   ]
+  },
+  {
+   "groupId": "S12",
+   "modelName": "EH(1450)",
+   "catalogName": "End Suction Pump ISO2858",
+   "flowUnit": "L/s",
+   "sizeCount": 32,
+   "qBepRange_Ls": [
+    3.75,
+    212.333
+   ],
+   "hBepRange_m": [
+    8.5,
+    93.24
+   ],
+   "materials": [
+    "CCSM",
+    "QCSM",
+    "CBSM",
+    "QBSM",
+    "CBSM(复制)",
+    "CBSM(复制)",
+    "CB85SM",
+    "CC45P",
+    "CBSP",
+    "CB85SP"
+   ],
+   "seals": [
+    "Carbon/SiC/Viton",
+    "Graphite Packing"
+   ],
+   "connections": [
+    "GB/T17241.6 PN16"
+   ],
+   "withDrawing": 32,
+   "sizes": [
+    {
+     "name": "EH50-32-160",
+     "speed_rpm": 1450.0,
+     "qBep_Ls": 3.75,
+     "hBep_m": 9.6,
+     "curves": 6
+    },
+    {
+     "name": "EH50-32-200",
+     "speed_rpm": 1450.0,
+     "qBep_Ls": 4.444444444444445,
+     "hBep_m": 15.7,
+     "curves": 2
+    },
+    {
+     "name": "EH65-40-200",
+     "speed_rpm": 1450.0,
+     "qBep_Ls": 9.277777777777777,
+     "hBep_m": 12.9,
+     "curves": 6
+    },
+    {
+     "name": "EH65-40-250",
+     "speed_rpm": 1450.0,
+     "qBep_Ls": 8.722222222222221,
+     "hBep_m": 21.0,
+     "curves": 6
+    },
+    {
+     "name": "EH65-40-315",
+     "speed_rpm": 1450.0,
+     "qBep_Ls": 10.333333333333334,
+     "hBep_m": 32.6,
+     "curves": 5
+    },
+    {
+     "name": "EH65-50-160",
+     "speed_rpm": 1450.0,
+     "qBep_Ls": 8.88888888888889,
+     "hBep_m": 8.8,
+     "curves": 6
+    },
+    {
+     "name": "EH80-50-200",
+     "speed_rpm": 1450.0,
+     "qBep_Ls": 11.888888888888888,
+     "hBep_m": 15.0,
+     "curves": 6
+    },
+    {
+     "name": "EH80-50-250",
+     "speed_rpm": 1450.0,
+     "qBep_Ls": 13.88888888888889,
+     "hBep_m": 22.4,
+     "curves": 6
+    },
+    {
+     "name": "EH80-50-315",
+     "speed_rpm": 1450.0,
+     "qBep_Ls": 13.666666666666668,
+     "hBep_m": 35.0,
+     "curves": 6
+    },
+    {
+     "name": "EH80-65-160",
+     "speed_rpm": 1450.0,
+     "qBep_Ls": 12.417,
+     "hBep_m": 9.8,
+     "curves": 6
+    },
+    {
+     "name": "EH100-65-200",
+     "speed_rpm": 1450.0,
+     "qBep_Ls": 19.77777777777778,
+     "hBep_m": 15.0,
+     "curves": 6
+    },
+    {
+     "name": "EH100-65-250",
+     "speed_rpm": 1450.0,
+     "qBep_Ls": 23.444,
+     "hBep_m": 23.3,
+     "curves": 6
+    },
+    {
+     "name": "EH100-65-315",
+     "speed_rpm": 1450.0,
+     "qBep_Ls": 26.925,
+     "hBep_m": 33.4,
+     "curves": 4
+    },
+    {
+     "name": "EH100-80-160",
+     "speed_rpm": 1450.0,
+     "qBep_Ls": 18.277777777777775,
+     "hBep_m": 8.5,
+     "curves": 6
+    },
+    {
+     "name": "EH125-80-200",
+     "speed_rpm": 1430.0,
+     "qBep_Ls": 28.499999999999996,
+     "hBep_m": 14.5,
+     "curves": 6
+    },
+    {
+     "name": "EH125-80-250",
+     "speed_rpm": 1440.0,
+     "qBep_Ls": 32.49166666666667,
+     "hBep_m": 22.84,
+     "curves": 3
+    },
+    {
+     "name": "EH125-80-315",
+     "speed_rpm": 1450.0,
+     "qBep_Ls": 36.0,
+     "hBep_m": 35.4,
+     "curves": 5
+    },
+    {
+     "name": "EH125-80-400",
+     "speed_rpm": 1460.0,
+     "qBep_Ls": 40.775,
+     "hBep_m": 55.965,
+     "curves": 7
+    },
+    {
+     "name": "EH125-100-200",
+     "speed_rpm": 1440.0,
+     "qBep_Ls": 39.47222222222222,
+     "hBep_m": 13.5,
+     "curves": 4
+    },
+    {
+     "name": "EH125-100-250N",
+     "speed_rpm": 1450.0,
+     "qBep_Ls": 46.806,
+     "hBep_m": 21.6,
+     "curves": 6
+    },
+    {
+     "name": "EH125-100-315",
+     "speed_rpm": 1450.0,
+     "qBep_Ls": 49.30555555555556,
+     "hBep_m": 33.0,
+     "curves": 6
+    },
+    {
+     "name": "EH125-100-400",
+     "speed_rpm": 1450.0,
+     "qBep_Ls": 51.86111111111111,
+     "hBep_m": 59.48,
+     "curves": 7
+    },
+    {
+     "name": "EH125-100-500",
+     "speed_rpm": 1480.0,
+     "qBep_Ls": 59.15,
+     "hBep_m": 84.62,
+     "curves": 7
+    },
+    {
+     "name": "EH150-125-250",
+     "speed_rpm": 1450.0,
+     "qBep_Ls": 65.10833333333333,
+     "hBep_m": 21.29,
+     "curves": 6
+    },
+    {
+     "name": "EH150-125-315",
+     "speed_rpm": 1460.0,
+     "qBep_Ls": 81.59722222222221,
+     "hBep_m": 34.09,
+     "curves": 6
+    },
+    {
+     "name": "EH150-125-400",
+     "speed_rpm": 1470.0,
+     "qBep_Ls": 86.22222222222221,
+     "hBep_m": 58.8,
+     "curves": 7
+    },
+    {
+     "name": "EH150-125-500",
+     "speed_rpm": 1450.0,
+     "qBep_Ls": 105.00277777777777,
+     "hBep_m": 89.54,
+     "curves": 7
+    },
+    {
+     "name": "EH200-150-315",
+     "speed_rpm": 1470.0,
+     "qBep_Ls": 110.08333333333333,
+     "hBep_m": 32.2,
+     "curves": 6
+    },
+    {
+     "name": "EH200-150-400",
+     "speed_rpm": 1480.0,
+     "qBep_Ls": 135.4138888888889,
+     "hBep_m": 51.73,
+     "curves": 6
+    },
+    {
+     "name": "EH200-150-500",
+     "speed_rpm": 1450.0,
+     "qBep_Ls": 138.2111111111111,
+     "hBep_m": 93.24,
+     "curves": 7
+    },
+    {
+     "name": "EH250-200-315",
+     "speed_rpm": 1480.0,
+     "qBep_Ls": 189.89166666666668,
+     "hBep_m": 29.94,
+     "curves": 6
+    },
+    {
+     "name": "EH250-200-400",
+     "speed_rpm": 1480.0,
+     "qBep_Ls": 212.33333333333331,
+     "hBep_m": 54.4,
+     "curves": 6
+    }
+   ]
+  },
+  {
+   "groupId": "S47",
+   "modelName": "EH(1750)",
+   "catalogName": "End Suction Pump ISO2858",
+   "flowUnit": "L/s",
+   "sizeCount": 33,
+   "qBepRange_Ls": [
+    4.5,
+    254.806
+   ],
+   "hBepRange_m": [
+    12.2,
+    134.3
+   ],
+   "materials": [
+    "CCSM",
+    "QCSM",
+    "CBSM",
+    "QBSM",
+    "CBSM(复制)",
+    "CBSM(复制)",
+    "CB85SM",
+    "CC45P",
+    "CBSP",
+    "CB85SP"
+   ],
+   "seals": [],
+   "connections": [
+    "GB/T17241.6 PN16"
+   ],
+   "withDrawing": 33,
+   "sizes": [
+    {
+     "name": "EH50-32-160",
+     "speed_rpm": 1740.0,
+     "qBep_Ls": 4.5,
+     "hBep_m": 13.8,
+     "curves": 6
+    },
+    {
+     "name": "EH50-32-200",
+     "speed_rpm": 1740.0,
+     "qBep_Ls": 5.333333333333333,
+     "hBep_m": 22.6,
+     "curves": 2
+    },
+    {
+     "name": "EH65-40-200",
+     "speed_rpm": 1740.0,
+     "qBep_Ls": 11.13888888888889,
+     "hBep_m": 18.6,
+     "curves": 6
+    },
+    {
+     "name": "EH65-40-250",
+     "speed_rpm": 1740.0,
+     "qBep_Ls": 10.472222222222223,
+     "hBep_m": 30.2,
+     "curves": 6
+    },
+    {
+     "name": "EH65-40-315",
+     "speed_rpm": 1740.0,
+     "qBep_Ls": 12.38888888888889,
+     "hBep_m": 46.9,
+     "curves": 5
+    },
+    {
+     "name": "EH65-50-160",
+     "speed_rpm": 1740.0,
+     "qBep_Ls": 10.666666666666666,
+     "hBep_m": 12.7,
+     "curves": 6
+    },
+    {
+     "name": "EH80-50-200",
+     "speed_rpm": 1740.0,
+     "qBep_Ls": 14.277777777777777,
+     "hBep_m": 21.6,
+     "curves": 6
+    },
+    {
+     "name": "EH80-50-250",
+     "speed_rpm": 1740.0,
+     "qBep_Ls": 16.666666666666668,
+     "hBep_m": 32.3,
+     "curves": 6
+    },
+    {
+     "name": "EH80-50-315",
+     "speed_rpm": 1740.0,
+     "qBep_Ls": 16.38888888888889,
+     "hBep_m": 50.4,
+     "curves": 6
+    },
+    {
+     "name": "EH80-65-160",
+     "speed_rpm": 1740.0,
+     "qBep_Ls": 14.88888888888889,
+     "hBep_m": 14.1,
+     "curves": 6
+    },
+    {
+     "name": "EH100-65-200",
+     "speed_rpm": 1740.0,
+     "qBep_Ls": 23.722222222222225,
+     "hBep_m": 21.6,
+     "curves": 6
+    },
+    {
+     "name": "EH100-65-250",
+     "speed_rpm": 1740.0,
+     "qBep_Ls": 28.138888888888886,
+     "hBep_m": 33.6,
+     "curves": 6
+    },
+    {
+     "name": "EH100-65-315",
+     "speed_rpm": 1740.0,
+     "qBep_Ls": 32.30555555555556,
+     "hBep_m": 48.1,
+     "curves": 4
+    },
+    {
+     "name": "EH100-80-160",
+     "speed_rpm": 1740.0,
+     "qBep_Ls": 21.944444444444443,
+     "hBep_m": 12.2,
+     "curves": 6
+    },
+    {
+     "name": "EH125-80-200",
+     "speed_rpm": 1716.0,
+     "qBep_Ls": 34.19444444444444,
+     "hBep_m": 20.9,
+     "curves": 6
+    },
+    {
+     "name": "EH125-80-250",
+     "speed_rpm": 1728.0,
+     "qBep_Ls": 39.0,
+     "hBep_m": 32.9,
+     "curves": 3
+    },
+    {
+     "name": "EH125-80-315",
+     "speed_rpm": 1740.0,
+     "qBep_Ls": 43.19444444444444,
+     "hBep_m": 51.0,
+     "curves": 5
+    },
+    {
+     "name": "EH125-80-400",
+     "speed_rpm": 1752.0,
+     "qBep_Ls": 48.916666666666664,
+     "hBep_m": 80.6,
+     "curves": 7
+    },
+    {
+     "name": "EH125-100-200",
+     "speed_rpm": 1728.0,
+     "qBep_Ls": 47.36111111111111,
+     "hBep_m": 19.4,
+     "curves": 4
+    },
+    {
+     "name": "EH125-100-250",
+     "speed_rpm": 1750.0,
+     "qBep_Ls": 55.361111111111114,
+     "hBep_m": 32.8,
+     "curves": 6
+    },
+    {
+     "name": "EH125-100-250N",
+     "speed_rpm": 1740.0,
+     "qBep_Ls": 56.166666666666664,
+     "hBep_m": 31.1,
+     "curves": 6
+    },
+    {
+     "name": "EH125-100-315",
+     "speed_rpm": 1740.0,
+     "qBep_Ls": 59.166666666666664,
+     "hBep_m": 47.5,
+     "curves": 6
+    },
+    {
+     "name": "EH125-100-400",
+     "speed_rpm": 1740.0,
+     "qBep_Ls": 62.22222222222222,
+     "hBep_m": 85.7,
+     "curves": 7
+    },
+    {
+     "name": "EH125-100-500",
+     "speed_rpm": 1776.0,
+     "qBep_Ls": 70.97222222222221,
+     "hBep_m": 121.9,
+     "curves": 7
+    },
+    {
+     "name": "EH150-125-250",
+     "speed_rpm": 1740.0,
+     "qBep_Ls": 78.13888888888889,
+     "hBep_m": 30.7,
+     "curves": 6
+    },
+    {
+     "name": "EH150-125-315",
+     "speed_rpm": 1752.0,
+     "qBep_Ls": 97.91666666666666,
+     "hBep_m": 49.1,
+     "curves": 6
+    },
+    {
+     "name": "EH150-125-400",
+     "speed_rpm": 1764.0,
+     "qBep_Ls": 103.47222222222221,
+     "hBep_m": 84.7,
+     "curves": 7
+    },
+    {
+     "name": "EH150-125-500",
+     "speed_rpm": 1740.0,
+     "qBep_Ls": 126.0,
+     "hBep_m": 128.9,
+     "curves": 7
+    },
+    {
+     "name": "EH200-150-315",
+     "speed_rpm": 1764.0,
+     "qBep_Ls": 132.11111111111111,
+     "hBep_m": 46.4,
+     "curves": 6
+    },
+    {
+     "name": "EH200-150-400",
+     "speed_rpm": 1776.0,
+     "qBep_Ls": 162.5,
+     "hBep_m": 74.5,
+     "curves": 6
+    },
+    {
+     "name": "EH200-150-500",
+     "speed_rpm": 1740.0,
+     "qBep_Ls": 165.86111111111111,
+     "hBep_m": 134.3,
+     "curves": 7
+    },
+    {
+     "name": "EH250-200-315",
+     "speed_rpm": 1776.0,
+     "qBep_Ls": 227.8611111111111,
+     "hBep_m": 43.1,
+     "curves": 6
+    },
+    {
+     "name": "EH250-200-400",
+     "speed_rpm": 1776.0,
+     "qBep_Ls": 254.80555555555554,
+     "hBep_m": 78.3,
+     "curves": 6
+    }
+   ]
+  },
+  {
+   "groupId": "S14",
+   "modelName": "EH(2950)",
+   "catalogName": "End Suction Pump ISO2858",
+   "flowUnit": "L/s",
+   "sizeCount": 20,
+   "qBepRange_Ls": [
+    7.417,
+    100.5
+   ],
+   "hBepRange_m": [
+    34.4,
+    146.3
+   ],
+   "materials": [
+    "CCSM",
+    "QCSM",
+    "CBSM",
+    "QBSM",
+    "CBSM(复制)",
+    "CBSM(复制)",
+    "CB85SM",
+    "CC45P",
+    "CBSP",
+    "CB85SP"
+   ],
+   "seals": [
+    "Carbon/SiC/Viton",
+    "Graphite Packing"
+   ],
+   "connections": [
+    "GB/T17241.6 PN16"
+   ],
+   "withDrawing": 20,
+   "sizes": [
+    {
+     "name": "EH50-32-160",
+     "speed_rpm": 2880.0,
+     "qBep_Ls": 7.416666666666666,
+     "hBep_m": 39.9,
+     "curves": 6
+    },
+    {
+     "name": "EH50-32-200",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 9.48611111111111,
+     "hBep_m": 58.68,
+     "curves": 6
+    },
+    {
+     "name": "EH65-40-200",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 14.583,
+     "hBep_m": 58.6,
+     "curves": 6
+    },
+    {
+     "name": "EH65-40-250",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 16.558,
+     "hBep_m": 89.41,
+     "curves": 6
+    },
+    {
+     "name": "EH65-40-315",
+     "speed_rpm": 2940.0,
+     "qBep_Ls": 17.058333333333334,
+     "hBep_m": 141.59,
+     "curves": 5
+    },
+    {
+     "name": "EH65-50-160",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 16.416999999999998,
+     "hBep_m": 36.0,
+     "curves": 6
+    },
+    {
+     "name": "EH80-50-200",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 26.25,
+     "hBep_m": 59.3,
+     "curves": 6
+    },
+    {
+     "name": "EH80-50-250",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 32.694,
+     "hBep_m": 84.4,
+     "curves": 6
+    },
+    {
+     "name": "EH80-50-315",
+     "speed_rpm": 2950.0,
+     "qBep_Ls": 25.7,
+     "hBep_m": 146.3,
+     "curves": 6
+    },
+    {
+     "name": "EH80-65-160",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 24.083333333333332,
+     "hBep_m": 39.3,
+     "curves": 6
+    },
+    {
+     "name": "EH100-65-200",
+     "speed_rpm": 2930.0,
+     "qBep_Ls": 41.96666666666667,
+     "hBep_m": 64.22,
+     "curves": 6
+    },
+    {
+     "name": "EH100-65-250",
+     "speed_rpm": 2950.0,
+     "qBep_Ls": 47.83333333333333,
+     "hBep_m": 91.5,
+     "curves": 6
+    },
+    {
+     "name": "EH100-65-315",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 45.38333333333333,
+     "hBep_m": 141.45,
+     "curves": 4
+    },
+    {
+     "name": "EH100-80-160",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 35.47222222222222,
+     "hBep_m": 34.4,
+     "curves": 6
+    },
+    {
+     "name": "EH125-80-200",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 55.953,
+     "hBep_m": 58.75,
+     "curves": 6
+    },
+    {
+     "name": "EH125-80-250",
+     "speed_rpm": 2960.0,
+     "qBep_Ls": 67.52222222222223,
+     "hBep_m": 92.11,
+     "curves": 3
+    },
+    {
+     "name": "EH125-80-315",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 72.52777777777779,
+     "hBep_m": 134.5,
+     "curves": 5
+    },
+    {
+     "name": "EH125-100-200",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 78.417,
+     "hBep_m": 53.7,
+     "curves": 6
+    },
+    {
+     "name": "EH125-100-250N",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 100.5,
+     "hBep_m": 83.8,
+     "curves": 6
+    },
+    {
+     "name": "EH125-100-315",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 98.13900000000001,
+     "hBep_m": 128.2,
+     "curves": 6
+    }
+   ]
+  },
+  {
+   "groupId": "S48",
+   "modelName": "EH(3500)",
+   "catalogName": "End Suction Pump ISO2858",
+   "flowUnit": "L/s",
+   "sizeCount": 16,
+   "qBepRange_Ls": [
+    8.889,
+    120.611
+   ],
+   "hBepRange_m": [
+    49.5,
+    137.6
+   ],
+   "materials": [
+    "CCSM",
+    "QCSM",
+    "CBSM",
+    "QBSM",
+    "CBSM(复制)",
+    "CBSM(复制)",
+    "CB85SM",
+    "CC45P",
+    "CBSP",
+    "CB85SP"
+   ],
+   "seals": [],
+   "connections": [
+    "GB/T17241.6 PN16"
+   ],
+   "withDrawing": 16,
+   "sizes": [
+    {
+     "name": "EH50-32-160",
+     "speed_rpm": 3456.0,
+     "qBep_Ls": 8.88888888888889,
+     "hBep_m": 57.5,
+     "curves": 6
+    },
+    {
+     "name": "EH50-32-200",
+     "speed_rpm": 3480.0,
+     "qBep_Ls": 11.38888888888889,
+     "hBep_m": 84.5,
+     "curves": 6
+    },
+    {
+     "name": "EH65-40-200",
+     "speed_rpm": 3480.0,
+     "qBep_Ls": 17.5,
+     "hBep_m": 84.4,
+     "curves": 6
+    },
+    {
+     "name": "EH65-40-250",
+     "speed_rpm": 3480.0,
+     "qBep_Ls": 19.86111111111111,
+     "hBep_m": 128.8,
+     "curves": 6
+    },
+    {
+     "name": "EH65-50-160",
+     "speed_rpm": 3480.0,
+     "qBep_Ls": 19.694444444444446,
+     "hBep_m": 51.8,
+     "curves": 6
+    },
+    {
+     "name": "EH80-50-200",
+     "speed_rpm": 3480.0,
+     "qBep_Ls": 31.5,
+     "hBep_m": 85.4,
+     "curves": 6
+    },
+    {
+     "name": "EH80-50-250",
+     "speed_rpm": 3480.0,
+     "qBep_Ls": 39.22222222222222,
+     "hBep_m": 121.5,
+     "curves": 6
+    },
+    {
+     "name": "EH80-65-160",
+     "speed_rpm": 3480.0,
+     "qBep_Ls": 28.88888888888889,
+     "hBep_m": 56.6,
+     "curves": 6
+    },
+    {
+     "name": "EH100-65-200",
+     "speed_rpm": 3516.0,
+     "qBep_Ls": 50.361111111111114,
+     "hBep_m": 92.5,
+     "curves": 6
+    },
+    {
+     "name": "EH100-65-250",
+     "speed_rpm": 3540.0,
+     "qBep_Ls": 57.388888888888886,
+     "hBep_m": 131.8,
+     "curves": 6
+    },
+    {
+     "name": "EH100-80-160",
+     "speed_rpm": 3480.0,
+     "qBep_Ls": 42.55555555555555,
+     "hBep_m": 49.5,
+     "curves": 6
+    },
+    {
+     "name": "EH125-80-200",
+     "speed_rpm": 3480.0,
+     "qBep_Ls": 67.13888888888889,
+     "hBep_m": 84.6,
+     "curves": 6
+    },
+    {
+     "name": "EH125-80-250",
+     "speed_rpm": 3552.0,
+     "qBep_Ls": 81.02777777777777,
+     "hBep_m": 132.6,
+     "curves": 3
+    },
+    {
+     "name": "EH125-100-200",
+     "speed_rpm": 3480.0,
+     "qBep_Ls": 94.11111111111111,
+     "hBep_m": 77.3,
+     "curves": 6
+    },
+    {
+     "name": "EH125-100-250",
+     "speed_rpm": 3552.0,
+     "qBep_Ls": 99.97222222222221,
+     "hBep_m": 137.6,
+     "curves": 6
+    },
+    {
+     "name": "EH125-100-250N",
+     "speed_rpm": 3480.0,
+     "qBep_Ls": 120.6111111111111,
+     "hBep_m": 120.7,
+     "curves": 6
+    }
+   ]
+  },
+  {
+   "groupId": "S8",
+   "modelName": "EJ",
+   "catalogName": "Self-priming Sewage Pump",
+   "flowUnit": "L/s",
+   "sizeCount": 11,
+   "qBepRange_Ls": [
+    4.972,
+    178.5
+   ],
+   "hBepRange_m": [
+    15.5,
+    46.2
+   ],
+   "materials": [
+    "CQ45M",
+    "CS304S304M",
+    "CB85SM",
+    "CS316S316M"
+   ],
+   "seals": [],
+   "connections": [
+    "GB/T17241.6 PN16"
+   ],
+   "withDrawing": 9,
+   "sizes": [
+    {
+     "name": "EJ40-110",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 4.972,
+     "hBep_m": 15.7,
+     "curves": 5
+    },
+    {
+     "name": "EJ50-120",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 8.916666666666666,
+     "hBep_m": 15.5,
+     "curves": 5
+    },
+    {
+     "name": "EJ80-140",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 13.75,
+     "hBep_m": 26.9,
+     "curves": 5
+    },
+    {
+     "name": "EJ80-215",
+     "speed_rpm": 2000.0,
+     "qBep_Ls": 15.166666666666666,
+     "hBep_m": 21.9,
+     "curves": 4
+    },
+    {
+     "name": "EJ100-160",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 28.805555555555557,
+     "hBep_m": 23.0,
+     "curves": 2
+    },
+    {
+     "name": "EJ100-160A",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 26.305555555555557,
+     "hBep_m": 20.9,
+     "curves": 2
+    },
+    {
+     "name": "EJ100-250",
+     "speed_rpm": 2000.0,
+     "qBep_Ls": 37.083333333333336,
+     "hBep_m": 27.2,
+     "curves": 4
+    },
+    {
+     "name": "EJ150-250",
+     "speed_rpm": 2000.0,
+     "qBep_Ls": 72.25,
+     "hBep_m": 19.6,
+     "curves": 4
+    },
+    {
+     "name": "EJ150-400",
+     "speed_rpm": 1750.0,
+     "qBep_Ls": 97.25,
+     "hBep_m": 46.2,
+     "curves": 4
+    },
+    {
+     "name": "EJ200-300",
+     "speed_rpm": 1750.0,
+     "qBep_Ls": 100.83333333333333,
+     "hBep_m": 21.4,
+     "curves": 4
+    },
+    {
+     "name": "EJT10",
+     "speed_rpm": 1450.0,
+     "qBep_Ls": 178.5,
+     "hBep_m": 31.7,
+     "curves": 5
+    }
+   ]
+  },
+  {
+   "groupId": "S6",
+   "modelName": "EGM(1450)",
+   "catalogName": "Inline Pump",
+   "flowUnit": "L/s",
+   "sizeCount": 36,
+   "qBepRange_Ls": [
+    2.517,
+    101.131
+   ],
+   "hBepRange_m": [
+    4.97,
+    54.42
+   ],
+   "materials": [
+    "CBSM",
+    "CB85SM",
+    "CS304SM",
+    "CCSM"
+   ],
+   "seals": [],
+   "connections": [
+    "GB/T17241.6 PN16"
+   ],
+   "withDrawing": 36,
+   "sizes": [
+    {
+     "name": "EGM40-3213",
+     "speed_rpm": 1450.0,
+     "qBep_Ls": 2.905555555555556,
+     "hBep_m": 5.15,
+     "curves": 3
+    },
+    {
+     "name": "EGM50-3216",
+     "speed_rpm": 1450.0,
+     "qBep_Ls": 3.511111111111111,
+     "hBep_m": 8.45,
+     "curves": 3
+    },
+    {
+     "name": "EGM50-3220",
+     "speed_rpm": 1450.0,
+     "qBep_Ls": 2.5166666666666666,
+     "hBep_m": 15.51,
+     "curves": 3
+    },
+    {
+     "name": "EGM50-3226",
+     "speed_rpm": 1450.0,
+     "qBep_Ls": 4.722222222222222,
+     "hBep_m": 21.4,
+     "curves": 3
+    },
+    {
+     "name": "EGM65-4013",
+     "speed_rpm": 1450.0,
+     "qBep_Ls": 5.977777777777778,
+     "hBep_m": 5.24,
+     "curves": 3
+    },
+    {
+     "name": "EGM65-4016",
+     "speed_rpm": 1450.0,
+     "qBep_Ls": 4.277777777777778,
+     "hBep_m": 8.9,
+     "curves": 3
+    },
+    {
+     "name": "EGM65-4020",
+     "speed_rpm": 1450.0,
+     "qBep_Ls": 4.3277777777777775,
+     "hBep_m": 13.26,
+     "curves": 5
+    },
+    {
+     "name": "EGM65-4026",
+     "speed_rpm": 1450.0,
+     "qBep_Ls": 6.722222222222221,
+     "hBep_m": 18.02,
+     "curves": 4
+    },
+    {
+     "name": "EGM65-4032",
+     "speed_rpm": 1450.0,
+     "qBep_Ls": 5.330555555555556,
+     "hBep_m": 33.96,
+     "curves": 4
+    },
+    {
+     "name": "EGM65-5013",
+     "speed_rpm": 1450.0,
+     "qBep_Ls": 9.9,
+     "hBep_m": 4.97,
+     "curves": 3
+    },
+    {
+     "name": "EGM65-5016",
+     "speed_rpm": 1450.0,
+     "qBep_Ls": 8.744444444444444,
+     "hBep_m": 9.85,
+     "curves": 3
+    },
+    {
+     "name": "EGM65-5020",
+     "speed_rpm": 1450.0,
+     "qBep_Ls": 8.877777777777778,
+     "hBep_m": 13.63,
+     "curves": 7
+    },
+    {
+     "name": "EGM65-5026",
+     "speed_rpm": 1450.0,
+     "qBep_Ls": 11.183333333333332,
+     "hBep_m": 21.55,
+     "curves": 8
+    },
+    {
+     "name": "EGM65-5032",
+     "speed_rpm": 1450.0,
+     "qBep_Ls": 15.23611111111111,
+     "hBep_m": 29.77,
+     "curves": 7
+    },
+    {
+     "name": "EGM80-6513",
+     "speed_rpm": 1450.0,
+     "qBep_Ls": 12.266666666666666,
+     "hBep_m": 5.3,
+     "curves": 3
+    },
+    {
+     "name": "EGM80-6516",
+     "speed_rpm": 1450.0,
+     "qBep_Ls": 14.416666666666666,
+     "hBep_m": 8.5,
+     "curves": 3
+    },
+    {
+     "name": "EGM80-6520",
+     "speed_rpm": 1450.0,
+     "qBep_Ls": 14.96111111111111,
+     "hBep_m": 13.99,
+     "curves": 7
+    },
+    {
+     "name": "EGM80-6526",
+     "speed_rpm": 1450.0,
+     "qBep_Ls": 19.686111111111114,
+     "hBep_m": 21.08,
+     "curves": 8
+    },
+    {
+     "name": "EGM80-6532",
+     "speed_rpm": 1450.0,
+     "qBep_Ls": 21.71388888888889,
+     "hBep_m": 30.96,
+     "curves": 7
+    },
+    {
+     "name": "EGM100-8016",
+     "speed_rpm": 1450.0,
+     "qBep_Ls": 20.694444444444443,
+     "hBep_m": 8.3,
+     "curves": 3
+    },
+    {
+     "name": "EGM100-8020",
+     "speed_rpm": 1450.0,
+     "qBep_Ls": 30.06388888888889,
+     "hBep_m": 12.86,
+     "curves": 7
+    },
+    {
+     "name": "EGM100-8026",
+     "speed_rpm": 1450.0,
+     "qBep_Ls": 25.741666666666667,
+     "hBep_m": 21.43,
+     "curves": 8
+    },
+    {
+     "name": "EGM100-8032",
+     "speed_rpm": 1450.0,
+     "qBep_Ls": 28.583333333333336,
+     "hBep_m": 33.7,
+     "curves": 7
+    },
+    {
+     "name": "EGM100-8040",
+     "speed_rpm": 1450.0,
+     "qBep_Ls": 26.192,
+     "hBep_m": 38.22,
+     "curves": 3
+    },
+    {
+     "name": "EGM125-10016",
+     "speed_rpm": 1450.0,
+     "qBep_Ls": 26.302777777777777,
+     "hBep_m": 8.45,
+     "curves": 3
+    },
+    {
+     "name": "EGM125-10020",
+     "speed_rpm": 1450.0,
+     "qBep_Ls": 42.394444444444446,
+     "hBep_m": 13.02,
+     "curves": 7
+    },
+    {
+     "name": "EGM125-10026",
+     "speed_rpm": 1450.0,
+     "qBep_Ls": 49.416666666666664,
+     "hBep_m": 20.13,
+     "curves": 3
+    },
+    {
+     "name": "EGM125-10032",
+     "speed_rpm": 1450.0,
+     "qBep_Ls": 33.25,
+     "hBep_m": 36.83,
+     "curves": 3
+    },
+    {
+     "name": "EGM125-10040",
+     "speed_rpm": 1450.0,
+     "qBep_Ls": 41.24166666666667,
+     "hBep_m": 52.44,
+     "curves": 3
+    },
+    {
+     "name": "EGM150-12520",
+     "speed_rpm": 1450.0,
+     "qBep_Ls": 59.84166666666667,
+     "hBep_m": 11.68,
+     "curves": 3
+    },
+    {
+     "name": "EGM150-12526",
+     "speed_rpm": 1450.0,
+     "qBep_Ls": 66.53333333333333,
+     "hBep_m": 21.27,
+     "curves": 3
+    },
+    {
+     "name": "EGM150-12532",
+     "speed_rpm": 1450.0,
+     "qBep_Ls": 67.46388888888889,
+     "hBep_m": 31.57,
+     "curves": 4
+    },
+    {
+     "name": "EGM150-12540",
+     "speed_rpm": 1450.0,
+     "qBep_Ls": 65.52499999999999,
+     "hBep_m": 54.42,
+     "curves": 3
+    },
+    {
+     "name": "EGM200-15020",
+     "speed_rpm": 1450.0,
+     "qBep_Ls": 101.13055555555555,
+     "hBep_m": 10.62,
+     "curves": 3
+    },
+    {
+     "name": "EGM200-15026",
+     "speed_rpm": 1450.0,
+     "qBep_Ls": 80.946,
+     "hBep_m": 20.93,
+     "curves": 3
+    },
+    {
+     "name": "EGM200-15032",
+     "speed_rpm": 1450.0,
+     "qBep_Ls": 96.83333333333334,
+     "hBep_m": 34.8,
+     "curves": 7
+    }
+   ]
+  },
+  {
+   "groupId": "S51",
+   "modelName": "EGM(1750)",
+   "catalogName": "Inline Pump",
+   "flowUnit": "L/s",
+   "sizeCount": 36,
+   "qBepRange_Ls": [
+    3.028,
+    122.056
+   ],
+   "hBepRange_m": [
+    7.2,
+    79.3
+   ],
+   "materials": [
+    "CBSM",
+    "CB85SM",
+    "CS304SM",
+    "CCSM"
+   ],
+   "seals": [],
+   "connections": [
+    "GB/T17241.6 PN16"
+   ],
+   "withDrawing": 36,
+   "sizes": [
+    {
+     "name": "EGM40-3213",
+     "speed_rpm": 1750.0,
+     "qBep_Ls": 3.5,
+     "hBep_m": 7.5,
+     "curves": 3
+    },
+    {
+     "name": "EGM50-3216",
+     "speed_rpm": 1750.0,
+     "qBep_Ls": 4.25,
+     "hBep_m": 12.3,
+     "curves": 3
+    },
+    {
+     "name": "EGM50-3220",
+     "speed_rpm": 1750.0,
+     "qBep_Ls": 3.0277777777777777,
+     "hBep_m": 22.6,
+     "curves": 3
+    },
+    {
+     "name": "EGM50-3226",
+     "speed_rpm": 1750.0,
+     "qBep_Ls": 5.694444444444445,
+     "hBep_m": 31.2,
+     "curves": 3
+    },
+    {
+     "name": "EGM65-4013",
+     "speed_rpm": 1750.0,
+     "qBep_Ls": 7.222222222222222,
+     "hBep_m": 7.6,
+     "curves": 3
+    },
+    {
+     "name": "EGM65-4016",
+     "speed_rpm": 1750.0,
+     "qBep_Ls": 5.166666666666667,
+     "hBep_m": 13.0,
+     "curves": 3
+    },
+    {
+     "name": "EGM65-4020",
+     "speed_rpm": 1750.0,
+     "qBep_Ls": 5.222222222222222,
+     "hBep_m": 19.3,
+     "curves": 5
+    },
+    {
+     "name": "EGM65-4026",
+     "speed_rpm": 1750.0,
+     "qBep_Ls": 8.11111111111111,
+     "hBep_m": 26.2,
+     "curves": 4
+    },
+    {
+     "name": "EGM65-4032",
+     "speed_rpm": 1750.0,
+     "qBep_Ls": 6.444444444444444,
+     "hBep_m": 49.5,
+     "curves": 4
+    },
+    {
+     "name": "EGM65-5013",
+     "speed_rpm": 1750.0,
+     "qBep_Ls": 11.944444444444445,
+     "hBep_m": 7.2,
+     "curves": 3
+    },
+    {
+     "name": "EGM65-5016",
+     "speed_rpm": 1750.0,
+     "qBep_Ls": 10.555555555555555,
+     "hBep_m": 14.3,
+     "curves": 3
+    },
+    {
+     "name": "EGM65-5020",
+     "speed_rpm": 1750.0,
+     "qBep_Ls": 10.722222222222223,
+     "hBep_m": 19.9,
+     "curves": 7
+    },
+    {
+     "name": "EGM65-5026",
+     "speed_rpm": 1750.0,
+     "qBep_Ls": 13.5,
+     "hBep_m": 31.4,
+     "curves": 8
+    },
+    {
+     "name": "EGM65-5032",
+     "speed_rpm": 1750.0,
+     "qBep_Ls": 18.38888888888889,
+     "hBep_m": 43.4,
+     "curves": 7
+    },
+    {
+     "name": "EGM80-6513",
+     "speed_rpm": 1750.0,
+     "qBep_Ls": 14.805555555555554,
+     "hBep_m": 7.7,
+     "curves": 3
+    },
+    {
+     "name": "EGM80-6516",
+     "speed_rpm": 1750.0,
+     "qBep_Ls": 17.38888888888889,
+     "hBep_m": 12.4,
+     "curves": 3
+    },
+    {
+     "name": "EGM80-6520",
+     "speed_rpm": 1750.0,
+     "qBep_Ls": 18.055555555555554,
+     "hBep_m": 20.4,
+     "curves": 7
+    },
+    {
+     "name": "EGM80-6526",
+     "speed_rpm": 1750.0,
+     "qBep_Ls": 23.75,
+     "hBep_m": 30.7,
+     "curves": 8
+    },
+    {
+     "name": "EGM80-6532",
+     "speed_rpm": 1750.0,
+     "qBep_Ls": 26.194444444444443,
+     "hBep_m": 45.1,
+     "curves": 7
+    },
+    {
+     "name": "EGM100-8016",
+     "speed_rpm": 1750.0,
+     "qBep_Ls": 24.97222222222222,
+     "hBep_m": 12.1,
+     "curves": 3
+    },
+    {
+     "name": "EGM100-8020",
+     "speed_rpm": 1750.0,
+     "qBep_Ls": 36.27777777777778,
+     "hBep_m": 18.7,
+     "curves": 7
+    },
+    {
+     "name": "EGM100-8026",
+     "speed_rpm": 1750.0,
+     "qBep_Ls": 31.055555555555554,
+     "hBep_m": 31.2,
+     "curves": 8
+    },
+    {
+     "name": "EGM100-8032",
+     "speed_rpm": 1750.0,
+     "qBep_Ls": 38.61111111111111,
+     "hBep_m": 42.6,
+     "curves": 6
+    },
+    {
+     "name": "EGM100-8040",
+     "speed_rpm": 1750.0,
+     "qBep_Ls": 31.61111111111111,
+     "hBep_m": 55.7,
+     "curves": 3
+    },
+    {
+     "name": "EGM125-10016",
+     "speed_rpm": 1750.0,
+     "qBep_Ls": 31.75,
+     "hBep_m": 12.3,
+     "curves": 3
+    },
+    {
+     "name": "EGM125-10020",
+     "speed_rpm": 1750.0,
+     "qBep_Ls": 51.166666666666664,
+     "hBep_m": 19.0,
+     "curves": 7
+    },
+    {
+     "name": "EGM125-10026",
+     "speed_rpm": 1750.0,
+     "qBep_Ls": 59.638888888888886,
+     "hBep_m": 29.3,
+     "curves": 3
+    },
+    {
+     "name": "EGM125-10032",
+     "speed_rpm": 1750.0,
+     "qBep_Ls": 40.138888888888886,
+     "hBep_m": 53.6,
+     "curves": 3
+    },
+    {
+     "name": "EGM125-10040",
+     "speed_rpm": 1750.0,
+     "qBep_Ls": 49.77777777777777,
+     "hBep_m": 76.4,
+     "curves": 3
+    },
+    {
+     "name": "EGM150-12520",
+     "speed_rpm": 1750.0,
+     "qBep_Ls": 72.22222222222221,
+     "hBep_m": 17.0,
+     "curves": 3
+    },
+    {
+     "name": "EGM150-12526",
+     "speed_rpm": 1750.0,
+     "qBep_Ls": 80.30555555555556,
+     "hBep_m": 31.0,
+     "curves": 3
+    },
+    {
+     "name": "EGM150-12532",
+     "speed_rpm": 1750.0,
+     "qBep_Ls": 81.41666666666667,
+     "hBep_m": 46.0,
+     "curves": 4
+    },
+    {
+     "name": "EGM150-12540",
+     "speed_rpm": 1750.0,
+     "qBep_Ls": 79.08333333333333,
+     "hBep_m": 79.3,
+     "curves": 3
+    },
+    {
+     "name": "EGM200-15020",
+     "speed_rpm": 1750.0,
+     "qBep_Ls": 122.05555555555554,
+     "hBep_m": 15.5,
+     "curves": 3
+    },
+    {
+     "name": "EGM200-15026",
+     "speed_rpm": 1750.0,
+     "qBep_Ls": 97.69444444444444,
+     "hBep_m": 30.5,
+     "curves": 3
+    },
+    {
+     "name": "EGM200-15032",
+     "speed_rpm": 1750.0,
+     "qBep_Ls": 117.22222222222221,
+     "hBep_m": 48.7,
+     "curves": 3
+    }
+   ]
+  },
+  {
+   "groupId": "S5",
+   "modelName": "EGM(2900)",
+   "catalogName": "Inline Pump",
+   "flowUnit": "L/s",
+   "sizeCount": 27,
+   "qBepRange_Ls": [
+    4.528,
+    79.161
+   ],
+   "hBepRange_m": [
+    20.2,
+    141.08
+   ],
+   "materials": [
+    "CBSM",
+    "CB85SM",
+    "CS304SM",
+    "CCSM"
+   ],
+   "seals": [],
+   "connections": [
+    "GB/T17241.6 PN16"
+   ],
+   "withDrawing": 27,
+   "sizes": [
+    {
+     "name": "EGM40-3213",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 4.527777777777778,
+     "hBep_m": 22.51,
+     "curves": 3
+    },
+    {
+     "name": "EGM50-3216",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 6.055555555555555,
+     "hBep_m": 36.2,
+     "curves": 3
+    },
+    {
+     "name": "EGM50-3220",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 6.4527777777777775,
+     "hBep_m": 55.77,
+     "curves": 3
+    },
+    {
+     "name": "EGM50-3226",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 10.833333333333334,
+     "hBep_m": 80.05,
+     "curves": 3
+    },
+    {
+     "name": "EGM65-4013",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 8.463888888888889,
+     "hBep_m": 23.61,
+     "curves": 3
+    },
+    {
+     "name": "EGM65-4016",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 8.494444444444444,
+     "hBep_m": 35.34,
+     "curves": 3
+    },
+    {
+     "name": "EGM65-4020",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 10.299999999999999,
+     "hBep_m": 48.85,
+     "curves": 5
+    },
+    {
+     "name": "EGM65-4026",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 13.136111111111111,
+     "hBep_m": 73.89,
+     "curves": 5
+    },
+    {
+     "name": "EGM65-4032",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 10.88888888888889,
+     "hBep_m": 134.91,
+     "curves": 4
+    },
+    {
+     "name": "EGM65-5013",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 13.655555555555555,
+     "hBep_m": 23.97,
+     "curves": 3
+    },
+    {
+     "name": "EGM65-5016",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 17.36111111111111,
+     "hBep_m": 38.8,
+     "curves": 3
+    },
+    {
+     "name": "EGM65-5020",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 18.4,
+     "hBep_m": 53.4,
+     "curves": 7
+    },
+    {
+     "name": "EGM65-5026",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 21.363888888888887,
+     "hBep_m": 87.11,
+     "curves": 8
+    },
+    {
+     "name": "EGM65-5032",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 21.663888888888888,
+     "hBep_m": 141.08,
+     "curves": 7
+    },
+    {
+     "name": "EGM80-6513",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 24.02777777777778,
+     "hBep_m": 20.2,
+     "curves": 3
+    },
+    {
+     "name": "EGM80-6516",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 24.725,
+     "hBep_m": 35.31,
+     "curves": 3
+    },
+    {
+     "name": "EGM80-6520",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 28.15,
+     "hBep_m": 56.64,
+     "curves": 7
+    },
+    {
+     "name": "EGM80-6526",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 35.85,
+     "hBep_m": 88.75,
+     "curves": 6
+    },
+    {
+     "name": "EGM80-6532",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 35.18611111111111,
+     "hBep_m": 138.96,
+     "curves": 7
+    },
+    {
+     "name": "EGM100-8016",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 37.90555555555556,
+     "hBep_m": 33.6,
+     "curves": 3
+    },
+    {
+     "name": "EGM100-8020",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 48.388999999999996,
+     "hBep_m": 54.07,
+     "curves": 7
+    },
+    {
+     "name": "EGM100-8026",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 52.925,
+     "hBep_m": 83.53,
+     "curves": 8
+    },
+    {
+     "name": "EGM100-8032",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 49.05833333333334,
+     "hBep_m": 99.53,
+     "curves": 4
+    },
+    {
+     "name": "EGM125-10016",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 51.06666666666666,
+     "hBep_m": 33.82,
+     "curves": 4
+    },
+    {
+     "name": "EGM125-10020",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 62.39999999999999,
+     "hBep_m": 54.23,
+     "curves": 7
+    },
+    {
+     "name": "EGM125-10026",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 72.11111111111111,
+     "hBep_m": 62.71,
+     "curves": 2
+    },
+    {
+     "name": "EGM150-12520",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 79.16111111111111,
+     "hBep_m": 49.9,
+     "curves": 3
+    }
+   ]
+  },
+  {
+   "groupId": "S46",
+   "modelName": "EGM(3500)",
+   "catalogName": "Inline Pump",
+   "flowUnit": "L/s",
+   "sizeCount": 20,
+   "qBepRange_Ls": [
+    5.472,
+    75.306
+   ],
+   "hBepRange_m": [
+    29.4,
+    129.3
+   ],
+   "materials": [
+    "CBSM",
+    "CB85SM",
+    "CS304SM",
+    "CCSM"
+   ],
+   "seals": [],
+   "connections": [
+    "GB/T17241.6 PN16"
+   ],
+   "withDrawing": 20,
+   "sizes": [
+    {
+     "name": "EGM40-3213",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 5.472222222222222,
+     "hBep_m": 32.8,
+     "curves": 3
+    },
+    {
+     "name": "EGM50-3216",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 8.666666666666666,
+     "hBep_m": 48.4,
+     "curves": 3
+    },
+    {
+     "name": "EGM50-3220",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 7.777777777777778,
+     "hBep_m": 81.2,
+     "curves": 3
+    },
+    {
+     "name": "EGM50-3226",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 13.083333333333334,
+     "hBep_m": 116.6,
+     "curves": 3
+    },
+    {
+     "name": "EGM65-4013",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 10.222222222222221,
+     "hBep_m": 34.4,
+     "curves": 3
+    },
+    {
+     "name": "EGM65-4016",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 10.25,
+     "hBep_m": 51.5,
+     "curves": 3
+    },
+    {
+     "name": "EGM65-4020",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 12.444444444444443,
+     "hBep_m": 71.2,
+     "curves": 5
+    },
+    {
+     "name": "EGM65-4026",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 15.86111111111111,
+     "hBep_m": 107.6,
+     "curves": 5
+    },
+    {
+     "name": "EGM65-5013",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 16.47222222222222,
+     "hBep_m": 34.9,
+     "curves": 3
+    },
+    {
+     "name": "EGM65-5016",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 25.555555555555554,
+     "hBep_m": 51.6,
+     "curves": 3
+    },
+    {
+     "name": "EGM65-5020",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 22.194444444444446,
+     "hBep_m": 77.8,
+     "curves": 7
+    },
+    {
+     "name": "EGM80-6513",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 29.0,
+     "hBep_m": 29.4,
+     "curves": 3
+    },
+    {
+     "name": "EGM80-6516",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 29.833333333333336,
+     "hBep_m": 51.4,
+     "curves": 3
+    },
+    {
+     "name": "EGM80-6520",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 33.97222222222222,
+     "hBep_m": 82.5,
+     "curves": 7
+    },
+    {
+     "name": "EGM80-6526",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 43.27777777777778,
+     "hBep_m": 129.3,
+     "curves": 6
+    },
+    {
+     "name": "EGM100-8016",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 45.74999999999999,
+     "hBep_m": 48.9,
+     "curves": 3
+    },
+    {
+     "name": "EGM100-8020",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 58.388888888888886,
+     "hBep_m": 78.8,
+     "curves": 7
+    },
+    {
+     "name": "EGM100-8026",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 63.888888888888886,
+     "hBep_m": 121.7,
+     "curves": 7
+    },
+    {
+     "name": "EGM125-10016",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 61.638888888888886,
+     "hBep_m": 49.3,
+     "curves": 3
+    },
+    {
+     "name": "EGM125-10020",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 75.30555555555556,
+     "hBep_m": 79.0,
+     "curves": 7
+    }
+   ]
+  },
+  {
+   "groupId": "S3",
+   "modelName": "ES(1480)",
+   "catalogName": "Double Suction Pump",
+   "flowUnit": "L/s",
+   "sizeCount": 32,
+   "qBepRange_Ls": [
+    12.222,
+    797.722
+   ],
+   "hBepRange_m": [
+    16.0,
+    169.31
+   ],
+   "materials": [
+    "CS304SM",
+    "QS304SM",
+    "CS304S304M",
+    "CBSM",
+    "CB85SM",
+    "CC45P",
+    "CBSP",
+    "CB85SP"
+   ],
+   "seals": [
+    "Carbon/SiC/Viton",
+    "Graphite Packing"
+   ],
+   "connections": [
+    "GB/T17241.6 PN16"
+   ],
+   "withDrawing": 31,
+   "sizes": [
+    {
+     "name": "ES50-242",
+     "speed_rpm": 1450.0,
+     "qBep_Ls": 12.222222222222221,
+     "hBep_m": 17.4,
+     "curves": 6
+    },
+    {
+     "name": "ES50-340",
+     "speed_rpm": 1450.0,
+     "qBep_Ls": 17.444,
+     "hBep_m": 36.5,
+     "curves": 6
+    },
+    {
+     "name": "ES80-210",
+     "speed_rpm": 1480.0,
+     "qBep_Ls": 31.028,
+     "hBep_m": 16.0,
+     "curves": 5
+    },
+    {
+     "name": "ES80-270",
+     "speed_rpm": 1480.0,
+     "qBep_Ls": 44.611000000000004,
+     "hBep_m": 22.7,
+     "curves": 5
+    },
+    {
+     "name": "ES80-370",
+     "speed_rpm": 1480.0,
+     "qBep_Ls": 47.194,
+     "hBep_m": 36.2,
+     "curves": 5
+    },
+    {
+     "name": "ES100-250",
+     "speed_rpm": 1480.0,
+     "qBep_Ls": 43.36111111111111,
+     "hBep_m": 23.2,
+     "curves": 5
+    },
+    {
+     "name": "ES100-310",
+     "speed_rpm": 1480.0,
+     "qBep_Ls": 56.888999999999996,
+     "hBep_m": 35.3,
+     "curves": 5
+    },
+    {
+     "name": "ES100-375",
+     "speed_rpm": 1480.0,
+     "qBep_Ls": 51.52777777777778,
+     "hBep_m": 57.1,
+     "curves": 5
+    },
+    {
+     "name": "ES125-230",
+     "speed_rpm": 1480.0,
+     "qBep_Ls": 75.77777777777779,
+     "hBep_m": 17.5,
+     "curves": 5
+    },
+    {
+     "name": "ES125-290",
+     "speed_rpm": 1480.0,
+     "qBep_Ls": 75.0,
+     "hBep_m": 29.7,
+     "curves": 6
+    },
+    {
+     "name": "ES125-365",
+     "speed_rpm": 1480.0,
+     "qBep_Ls": 103.617,
+     "hBep_m": 49.35,
+     "curves": 5
+    },
+    {
+     "name": "ES125-500",
+     "speed_rpm": 1480.0,
+     "qBep_Ls": 73.69444444444444,
+     "hBep_m": 82.1,
+     "curves": 5
+    },
+    {
+     "name": "ES150-290",
+     "speed_rpm": 1480.0,
+     "qBep_Ls": 126.27499999999999,
+     "hBep_m": 22.06,
+     "curves": 5
+    },
+    {
+     "name": "ES150-360",
+     "speed_rpm": 1480.0,
+     "qBep_Ls": 140.306,
+     "hBep_m": 35.62,
+     "curves": 5
+    },
+    {
+     "name": "ES150-460",
+     "speed_rpm": 1480.0,
+     "qBep_Ls": 151.753,
+     "hBep_m": 64.83,
+     "curves": 5
+    },
+    {
+     "name": "ES150-605",
+     "speed_rpm": 1480.0,
+     "qBep_Ls": 160.153,
+     "hBep_m": 103.28,
+     "curves": 5
+    },
+    {
+     "name": "ES200-250",
+     "speed_rpm": 1480.0,
+     "qBep_Ls": 178.27777777777777,
+     "hBep_m": 21.0,
+     "curves": 5
+    },
+    {
+     "name": "ES200-320",
+     "speed_rpm": 1480.0,
+     "qBep_Ls": 175.18599999999998,
+     "hBep_m": 32.71,
+     "curves": 5
+    },
+    {
+     "name": "ES200-420",
+     "speed_rpm": 1480.0,
+     "qBep_Ls": 208.339,
+     "hBep_m": 51.85,
+     "curves": 5
+    },
+    {
+     "name": "ES200-520",
+     "speed_rpm": 1480.0,
+     "qBep_Ls": 225.464,
+     "hBep_m": 93.59,
+     "curves": 5
+    },
+    {
+     "name": "ES200-670",
+     "speed_rpm": 1480.0,
+     "qBep_Ls": 219.581,
+     "hBep_m": 148.06,
+     "curves": 5
+    },
+    {
+     "name": "ES250-370",
+     "speed_rpm": 1480.0,
+     "qBep_Ls": 313.861,
+     "hBep_m": 38.12,
+     "curves": 4
+    },
+    {
+     "name": "ES250-480",
+     "speed_rpm": 1480.0,
+     "qBep_Ls": 337.33333333333337,
+     "hBep_m": 69.3,
+     "curves": 5
+    },
+    {
+     "name": "ES250-600",
+     "speed_rpm": 1480.0,
+     "qBep_Ls": 361.75,
+     "hBep_m": 123.4,
+     "curves": 5
+    },
+    {
+     "name": "ES300-300",
+     "speed_rpm": 1480.0,
+     "qBep_Ls": 309.342,
+     "hBep_m": 23.38,
+     "curves": 5
+    },
+    {
+     "name": "ES300-435",
+     "speed_rpm": 1480.0,
+     "qBep_Ls": 441.092,
+     "hBep_m": 59.29,
+     "curves": 5
+    },
+    {
+     "name": "ES300-560",
+     "speed_rpm": 1480.0,
+     "qBep_Ls": 427.75,
+     "hBep_m": 109.5,
+     "curves": 5
+    },
+    {
+     "name": "ES300-700",
+     "speed_rpm": 1480.0,
+     "qBep_Ls": 520.439,
+     "hBep_m": 169.31,
+     "curves": 5
+    },
+    {
+     "name": "ES350-360",
+     "speed_rpm": 1480.0,
+     "qBep_Ls": 493.094,
+     "hBep_m": 28.62,
+     "curves": 5
+    },
+    {
+     "name": "ES350-430",
+     "speed_rpm": 1480.0,
+     "qBep_Ls": 683.5,
+     "hBep_m": 47.0,
+     "curves": 4
+    },
+    {
+     "name": "ES350-510",
+     "speed_rpm": 1480.0,
+     "qBep_Ls": 797.722,
+     "hBep_m": 75.2,
+     "curves": 5
+    },
+    {
+     "name": "ES350-575",
+     "speed_rpm": 1480.0,
+     "qBep_Ls": 760.722,
+     "hBep_m": 106.7,
+     "curves": 5
+    }
+   ]
+  },
+  {
+   "groupId": "S30",
+   "modelName": "ES(980)",
+   "catalogName": "Double Suction Pump",
+   "flowUnit": "L/s",
+   "sizeCount": 15,
+   "qBepRange_Ls": [
+    116.0,
+    528.222
+   ],
+   "hBepRange_m": [
+    10.3,
+    74.2
+   ],
+   "materials": [
+    "CS304SM",
+    "QS304SM",
+    "CS304S304M",
+    "CBSM",
+    "CB85SM",
+    "CC45P",
+    "CBSP",
+    "CB85SP"
+   ],
+   "seals": [
+    "Carbon/SiC/Viton",
+    "Graphite Packing"
+   ],
+   "connections": [
+    "GB/T17241.6 PN16"
+   ],
+   "withDrawing": 15,
+   "sizes": [
+    {
+     "name": "ES200-320",
+     "speed_rpm": 980.0,
+     "qBep_Ls": 116.0,
+     "hBep_m": 14.3,
+     "curves": 5
+    },
+    {
+     "name": "ES200-420",
+     "speed_rpm": 980.0,
+     "qBep_Ls": 137.94400000000002,
+     "hBep_m": 22.7,
+     "curves": 5
+    },
+    {
+     "name": "ES200-520",
+     "speed_rpm": 980.0,
+     "qBep_Ls": 149.306,
+     "hBep_m": 41.0,
+     "curves": 5
+    },
+    {
+     "name": "ES200-670",
+     "speed_rpm": 980.0,
+     "qBep_Ls": 145.38899999999998,
+     "hBep_m": 64.9,
+     "curves": 5
+    },
+    {
+     "name": "ES250-370",
+     "speed_rpm": 980.0,
+     "qBep_Ls": 207.833,
+     "hBep_m": 16.7,
+     "curves": 4
+    },
+    {
+     "name": "ES250-480",
+     "speed_rpm": 980.0,
+     "qBep_Ls": 267.778,
+     "hBep_m": 27.4,
+     "curves": 5
+    },
+    {
+     "name": "ES250-600",
+     "speed_rpm": 980.0,
+     "qBep_Ls": 239.528,
+     "hBep_m": 54.1,
+     "curves": 5
+    },
+    {
+     "name": "ES300-300",
+     "speed_rpm": 980.0,
+     "qBep_Ls": 204.833,
+     "hBep_m": 10.3,
+     "curves": 5
+    },
+    {
+     "name": "ES300-435",
+     "speed_rpm": 980.0,
+     "qBep_Ls": 292.083,
+     "hBep_m": 26.0,
+     "curves": 5
+    },
+    {
+     "name": "ES300-560",
+     "speed_rpm": 980.0,
+     "qBep_Ls": 393.27799999999996,
+     "hBep_m": 41.0,
+     "curves": 5
+    },
+    {
+     "name": "ES300-700",
+     "speed_rpm": 980.0,
+     "qBep_Ls": 344.611,
+     "hBep_m": 74.2,
+     "curves": 5
+    },
+    {
+     "name": "ES350-360",
+     "speed_rpm": 980.0,
+     "qBep_Ls": 326.5,
+     "hBep_m": 12.5,
+     "curves": 5
+    },
+    {
+     "name": "ES350-430",
+     "speed_rpm": 980.0,
+     "qBep_Ls": 452.58299999999997,
+     "hBep_m": 20.6,
+     "curves": 4
+    },
+    {
+     "name": "ES350-510",
+     "speed_rpm": 980.0,
+     "qBep_Ls": 528.2222222222222,
+     "hBep_m": 33.0,
+     "curves": 5
+    },
+    {
+     "name": "ES350-575",
+     "speed_rpm": 980.0,
+     "qBep_Ls": 503.722,
+     "hBep_m": 46.8,
+     "curves": 5
+    }
+   ]
+  },
+  {
+   "groupId": "S29",
+   "modelName": "ES(1180)",
+   "catalogName": "Double Suction Pump",
+   "flowUnit": "L/s",
+   "sizeCount": 15,
+   "qBepRange_Ls": [
+    139.667,
+    750.556
+   ],
+   "hBepRange_m": [
+    14.9,
+    107.6
+   ],
+   "materials": [
+    "CS304SM",
+    "QS304SM",
+    "CS304S304M",
+    "CBSM",
+    "CB85SM",
+    "CC45P",
+    "CBSP",
+    "CB85SP"
+   ],
+   "seals": [
+    "Carbon/SiC/Viton",
+    "Graphite Packing"
+   ],
+   "connections": [
+    "GB/T17241.6 PN16"
+   ],
+   "withDrawing": 15,
+   "sizes": [
+    {
+     "name": "ES200-320",
+     "speed_rpm": 1180.0,
+     "qBep_Ls": 139.667,
+     "hBep_m": 20.8,
+     "curves": 5
+    },
+    {
+     "name": "ES200-420",
+     "speed_rpm": 1180.0,
+     "qBep_Ls": 166.111,
+     "hBep_m": 33.0,
+     "curves": 5
+    },
+    {
+     "name": "ES200-520",
+     "speed_rpm": 1180.0,
+     "qBep_Ls": 179.75,
+     "hBep_m": 59.5,
+     "curves": 5
+    },
+    {
+     "name": "ES200-670",
+     "speed_rpm": 1180.0,
+     "qBep_Ls": 175.083,
+     "hBep_m": 94.1,
+     "curves": 5
+    },
+    {
+     "name": "ES250-370",
+     "speed_rpm": 1180.0,
+     "qBep_Ls": 250.25,
+     "hBep_m": 24.2,
+     "curves": 4
+    },
+    {
+     "name": "ES250-480",
+     "speed_rpm": 1180.0,
+     "qBep_Ls": 322.417,
+     "hBep_m": 39.8,
+     "curves": 5
+    },
+    {
+     "name": "ES250-600",
+     "speed_rpm": 1180.0,
+     "qBep_Ls": 288.41700000000003,
+     "hBep_m": 78.4,
+     "curves": 5
+    },
+    {
+     "name": "ES300-300",
+     "speed_rpm": 1180.0,
+     "qBep_Ls": 246.63899999999998,
+     "hBep_m": 14.9,
+     "curves": 5
+    },
+    {
+     "name": "ES300-435",
+     "speed_rpm": 1180.0,
+     "qBep_Ls": 351.694,
+     "hBep_m": 37.7,
+     "curves": 5
+    },
+    {
+     "name": "ES300-560",
+     "speed_rpm": 1180.0,
+     "qBep_Ls": 473.528,
+     "hBep_m": 59.4,
+     "curves": 5
+    },
+    {
+     "name": "ES300-700",
+     "speed_rpm": 1180.0,
+     "qBep_Ls": 414.94399999999996,
+     "hBep_m": 107.6,
+     "curves": 5
+    },
+    {
+     "name": "ES350-360",
+     "speed_rpm": 1180.0,
+     "qBep_Ls": 393.139,
+     "hBep_m": 18.2,
+     "curves": 5
+    },
+    {
+     "name": "ES350-430",
+     "speed_rpm": 1180.0,
+     "qBep_Ls": 544.9444444444445,
+     "hBep_m": 29.9,
+     "curves": 5
+    },
+    {
+     "name": "ES350-510",
+     "speed_rpm": 1180.0,
+     "qBep_Ls": 750.5555555555555,
+     "hBep_m": 42.1,
+     "curves": 5
+    },
+    {
+     "name": "ES350-575",
+     "speed_rpm": 1180.0,
+     "qBep_Ls": 606.5277777777777,
+     "hBep_m": 67.8,
+     "curves": 5
+    }
+   ]
+  },
+  {
+   "groupId": "S28",
+   "modelName": "ES(1780)",
+   "catalogName": "Double Suction Pump",
+   "flowUnit": "L/s",
+   "sizeCount": 30,
+   "qBepRange_Ls": [
+    26.639,
+    1132.222
+   ],
+   "hBepRange_m": [
+    19.0,
+    178.5
+   ],
+   "materials": [
+    "CS304SM",
+    "QS304SM",
+    "CS304S304M",
+    "CBSM",
+    "CB85SM",
+    "CC45P",
+    "CBSP",
+    "CB85SP"
+   ],
+   "seals": [
+    "Carbon/SiC/Viton",
+    "Graphite Packing"
+   ],
+   "connections": [
+    "GB/T17241.6 PN16"
+   ],
+   "withDrawing": 30,
+   "sizes": [
+    {
+     "name": "ES50-340",
+     "speed_rpm": 1780.0,
+     "qBep_Ls": 26.639,
+     "hBep_m": 49.2,
+     "curves": 4
+    },
+    {
+     "name": "ES80-210",
+     "speed_rpm": 1780.0,
+     "qBep_Ls": 37.306000000000004,
+     "hBep_m": 23.2,
+     "curves": 5
+    },
+    {
+     "name": "ES80-210N",
+     "speed_rpm": 1750.0,
+     "qBep_Ls": 30.5,
+     "hBep_m": 19.0,
+     "curves": 5
+    },
+    {
+     "name": "ES80-270",
+     "speed_rpm": 1780.0,
+     "qBep_Ls": 53.639,
+     "hBep_m": 32.9,
+     "curves": 6
+    },
+    {
+     "name": "ES80-370",
+     "speed_rpm": 1780.0,
+     "qBep_Ls": 56.75,
+     "hBep_m": 52.4,
+     "curves": 5
+    },
+    {
+     "name": "ES100-250",
+     "speed_rpm": 1780.0,
+     "qBep_Ls": 65.25,
+     "hBep_m": 29.8,
+     "curves": 5
+    },
+    {
+     "name": "ES100-310",
+     "speed_rpm": 1780.0,
+     "qBep_Ls": 68.417,
+     "hBep_m": 51.1,
+     "curves": 5
+    },
+    {
+     "name": "ES100-375",
+     "speed_rpm": 1780.0,
+     "qBep_Ls": 67.806,
+     "hBep_m": 79.7,
+     "curves": 5
+    },
+    {
+     "name": "ES125-230",
+     "speed_rpm": 1780.0,
+     "qBep_Ls": 99.25,
+     "hBep_m": 24.0,
+     "curves": 5
+    },
+    {
+     "name": "ES125-290",
+     "speed_rpm": 1780.0,
+     "qBep_Ls": 91.528,
+     "hBep_m": 42.7,
+     "curves": 5
+    },
+    {
+     "name": "ES125-365",
+     "speed_rpm": 1780.0,
+     "qBep_Ls": 124.611,
+     "hBep_m": 71.4,
+     "curves": 5
+    },
+    {
+     "name": "ES125-500",
+     "speed_rpm": 1780.0,
+     "qBep_Ls": 91.194,
+     "hBep_m": 117.8,
+     "curves": 5
+    },
+    {
+     "name": "ES150-290",
+     "speed_rpm": 1780.0,
+     "qBep_Ls": 151.86100000000002,
+     "hBep_m": 31.9,
+     "curves": 5
+    },
+    {
+     "name": "ES150-360",
+     "speed_rpm": 1780.0,
+     "qBep_Ls": 168.75,
+     "hBep_m": 51.5,
+     "curves": 5
+    },
+    {
+     "name": "ES150-460",
+     "speed_rpm": 1780.0,
+     "qBep_Ls": 182.5,
+     "hBep_m": 93.8,
+     "curves": 5
+    },
+    {
+     "name": "ES150-605",
+     "speed_rpm": 1780.0,
+     "qBep_Ls": 192.611,
+     "hBep_m": 149.4,
+     "curves": 5
+    },
+    {
+     "name": "ES200-250",
+     "speed_rpm": 1780.0,
+     "qBep_Ls": 227.0,
+     "hBep_m": 29.3,
+     "curves": 5
+    },
+    {
+     "name": "ES200-320",
+     "speed_rpm": 1780.0,
+     "qBep_Ls": 210.694,
+     "hBep_m": 47.3,
+     "curves": 5
+    },
+    {
+     "name": "ES200-420",
+     "speed_rpm": 1780.0,
+     "qBep_Ls": 250.583,
+     "hBep_m": 75.0,
+     "curves": 5
+    },
+    {
+     "name": "ES200-520",
+     "speed_rpm": 1780.0,
+     "qBep_Ls": 271.167,
+     "hBep_m": 135.4,
+     "curves": 5
+    },
+    {
+     "name": "ES250-370",
+     "speed_rpm": 1780.0,
+     "qBep_Ls": 377.47200000000004,
+     "hBep_m": 55.1,
+     "curves": 4
+    },
+    {
+     "name": "ES250-480",
+     "speed_rpm": 1780.0,
+     "qBep_Ls": 486.361,
+     "hBep_m": 90.5,
+     "curves": 5
+    },
+    {
+     "name": "ES250-600",
+     "speed_rpm": 1780.0,
+     "qBep_Ls": 435.08299999999997,
+     "hBep_m": 178.5,
+     "curves": 5
+    },
+    {
+     "name": "ES300-300",
+     "speed_rpm": 1780.0,
+     "qBep_Ls": 372.056,
+     "hBep_m": 33.8,
+     "curves": 5
+    },
+    {
+     "name": "ES300-435",
+     "speed_rpm": 1780.0,
+     "qBep_Ls": 530.5,
+     "hBep_m": 85.8,
+     "curves": 5
+    },
+    {
+     "name": "ES300-560",
+     "speed_rpm": 1780.0,
+     "qBep_Ls": 714.306,
+     "hBep_m": 135.2,
+     "curves": 5
+    },
+    {
+     "name": "ES350-360",
+     "speed_rpm": 1780.0,
+     "qBep_Ls": 593.056,
+     "hBep_m": 41.4,
+     "curves": 5
+    },
+    {
+     "name": "ES350-430",
+     "speed_rpm": 1780.0,
+     "qBep_Ls": 822.056,
+     "hBep_m": 68.0,
+     "curves": 5
+    },
+    {
+     "name": "ES350-510",
+     "speed_rpm": 1780.0,
+     "qBep_Ls": 1132.222,
+     "hBep_m": 95.8,
+     "curves": 5
+    },
+    {
+     "name": "ES350-575",
+     "speed_rpm": 1780.0,
+     "qBep_Ls": 914.9169999999999,
+     "hBep_m": 154.3,
+     "curves": 5
+    }
+   ]
+  },
+  {
+   "groupId": "S40",
+   "modelName": "ES(2980)",
+   "catalogName": "Double Suction Pump",
+   "flowUnit": "L/s",
+   "sizeCount": 10,
+   "qBepRange_Ls": [
+    58.639,
+    212.694
+   ],
+   "hBepRange_m": [
+    62.6,
+    206.0
+   ],
+   "materials": [
+    "CS304SM",
+    "QS304SM",
+    "CS304S304M",
+    "CBSM",
+    "CB85SM",
+    "CC45P",
+    "CBSP",
+    "CB85SP"
+   ],
+   "seals": [],
+   "connections": [
+    "GB/T17241.6 PN16"
+   ],
+   "withDrawing": 10,
+   "sizes": [
+    {
+     "name": "ES80-210",
+     "speed_rpm": 2980.0,
+     "qBep_Ls": 58.639,
+     "hBep_m": 62.6,
+     "curves": 4
+    },
+    {
+     "name": "ES80-270",
+     "speed_rpm": 2980.0,
+     "qBep_Ls": 59.694,
+     "hBep_m": 99.5,
+     "curves": 3
+    },
+    {
+     "name": "ES80-370",
+     "speed_rpm": 2980.0,
+     "qBep_Ls": 78.083,
+     "hBep_m": 163.4,
+     "curves": 4
+    },
+    {
+     "name": "ES100-250",
+     "speed_rpm": 2980.0,
+     "qBep_Ls": 76.38888888888889,
+     "hBep_m": 90.7,
+     "curves": 5
+    },
+    {
+     "name": "ES100-310G",
+     "speed_rpm": 2980.0,
+     "qBep_Ls": 120.0,
+     "hBep_m": 139.8,
+     "curves": 4
+    },
+    {
+     "name": "ES100-375G",
+     "speed_rpm": 2980.0,
+     "qBep_Ls": 92.91666666666667,
+     "hBep_m": 206.0,
+     "curves": 4
+    },
+    {
+     "name": "ES125-230",
+     "speed_rpm": 2980.0,
+     "qBep_Ls": 143.667,
+     "hBep_m": 68.3,
+     "curves": 3
+    },
+    {
+     "name": "ES125-290",
+     "speed_rpm": 2980.0,
+     "qBep_Ls": 141.333,
+     "hBep_m": 109.4,
+     "curves": 5
+    },
+    {
+     "name": "ES125-365G",
+     "speed_rpm": 2980.0,
+     "qBep_Ls": 147.75,
+     "hBep_m": 178.7,
+     "curves": 5
+    },
+    {
+     "name": "ES150-290",
+     "speed_rpm": 2980.0,
+     "qBep_Ls": 212.694,
+     "hBep_m": 93.6,
+     "curves": 4
+    }
+   ]
+  },
+  {
+   "groupId": "S44",
+   "modelName": "ES(3580)",
+   "catalogName": "Double Suction Pump",
+   "flowUnit": "L/s",
+   "sizeCount": 5,
+   "qBepRange_Ls": [
+    70.444,
+    172.583
+   ],
+   "hBepRange_m": [
+    90.3,
+    157.9
+   ],
+   "materials": [
+    "CS304SM",
+    "QS304SM",
+    "CS304S304M",
+    "CBSM",
+    "CB85SM",
+    "CC45P",
+    "CBSP",
+    "CB85SP"
+   ],
+   "seals": [],
+   "connections": [
+    "GB/T17241.6 PN16"
+   ],
+   "withDrawing": 5,
+   "sizes": [
+    {
+     "name": "ES80-210",
+     "speed_rpm": 3580.0,
+     "qBep_Ls": 70.44444444444444,
+     "hBep_m": 90.3,
+     "curves": 4
+    },
+    {
+     "name": "ES80-270",
+     "speed_rpm": 3580.0,
+     "qBep_Ls": 71.72222222222221,
+     "hBep_m": 143.6,
+     "curves": 3
+    },
+    {
+     "name": "ES100-250",
+     "speed_rpm": 3580.0,
+     "qBep_Ls": 91.778,
+     "hBep_m": 130.9,
+     "curves": 5
+    },
+    {
+     "name": "ES125-230",
+     "speed_rpm": 3580.0,
+     "qBep_Ls": 172.58333333333331,
+     "hBep_m": 98.6,
+     "curves": 3
+    },
+    {
+     "name": "ES125-290",
+     "speed_rpm": 3580.0,
+     "qBep_Ls": 169.7777777777778,
+     "hBep_m": 157.9,
+     "curves": 5
+    }
+   ]
+  },
+  {
+   "groupId": "S60",
+   "modelName": "FDL",
+   "catalogName": "Vertical Multi-stage Pump",
+   "flowUnit": "L/s",
+   "sizeCount": 425,
+   "qBepRange_Ls": [
+    0.278,
+    70.833
+   ],
+   "hBepRange_m": [
+    8.0,
+    280.0
+   ],
+   "materials": [
+    "FDL"
+   ],
+   "seals": [],
+   "connections": [
+    "DIN PN25"
+   ],
+   "withDrawing": 425,
+   "sizes": [
+    {
+     "name": "FDL1-2",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 0.2777777777777778,
+     "hBep_m": 10.5,
+     "curves": 1
+    },
+    {
+     "name": "FDL1-3",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 0.2777777777777778,
+     "hBep_m": 16.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL1-4",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 0.2777777777777778,
+     "hBep_m": 21.5,
+     "curves": 1
+    },
+    {
+     "name": "FDL1-5",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 0.2777777777777778,
+     "hBep_m": 27.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL1-6",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 0.2777777777777778,
+     "hBep_m": 32.5,
+     "curves": 1
+    },
+    {
+     "name": "FDL1-7",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 0.2777777777777778,
+     "hBep_m": 38.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL1-8",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 0.2777777777777778,
+     "hBep_m": 43.5,
+     "curves": 1
+    },
+    {
+     "name": "FDL1-9",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 0.2777777777777778,
+     "hBep_m": 49.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL1-10",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 0.2777777777777778,
+     "hBep_m": 55.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL1-11",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 0.2777777777777778,
+     "hBep_m": 61.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL1-12",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 0.2777777777777778,
+     "hBep_m": 67.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL1-13",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 0.2777777777777778,
+     "hBep_m": 73.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL1-14",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 0.2777777777777778,
+     "hBep_m": 78.5,
+     "curves": 1
+    },
+    {
+     "name": "FDL1-15",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 0.2777777777777778,
+     "hBep_m": 84.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL1-16",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 0.2777777777777778,
+     "hBep_m": 89.5,
+     "curves": 1
+    },
+    {
+     "name": "FDL1-17",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 0.2777777777777778,
+     "hBep_m": 95.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL1-18",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 0.2777777777777778,
+     "hBep_m": 100.5,
+     "curves": 1
+    },
+    {
+     "name": "FDL1-19",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 0.2777777777777778,
+     "hBep_m": 106.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL1-20",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 0.2777777777777778,
+     "hBep_m": 111.5,
+     "curves": 1
+    },
+    {
+     "name": "FDL1-21",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 0.2777777777777778,
+     "hBep_m": 117.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL1-22",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 0.2777777777777778,
+     "hBep_m": 122.5,
+     "curves": 1
+    },
+    {
+     "name": "FDL1-23",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 0.2777777777777778,
+     "hBep_m": 128.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL1-24",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 0.2777777777777778,
+     "hBep_m": 133.5,
+     "curves": 1
+    },
+    {
+     "name": "FDL1-25",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 0.2777777777777778,
+     "hBep_m": 139.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL1-26",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 0.2777777777777778,
+     "hBep_m": 144.5,
+     "curves": 1
+    },
+    {
+     "name": "FDL1-27",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 0.2777777777777778,
+     "hBep_m": 150.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL1-28",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 0.2777777777777778,
+     "hBep_m": 155.5,
+     "curves": 1
+    },
+    {
+     "name": "FDL1-29",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 0.2777777777777778,
+     "hBep_m": 161.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL1-30",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 0.2777777777777778,
+     "hBep_m": 167.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL1-31",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 0.2777777777777778,
+     "hBep_m": 173.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL1-32",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 0.2777777777777778,
+     "hBep_m": 180.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL1-33",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 0.2777777777777778,
+     "hBep_m": 186.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL1-34",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 0.2777777777777778,
+     "hBep_m": 192.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL1-35",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 0.2777777777777778,
+     "hBep_m": 197.5,
+     "curves": 1
+    },
+    {
+     "name": "FDL1-36",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 0.2777777777777778,
+     "hBep_m": 203.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL1-37",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 0.2777777777777778,
+     "hBep_m": 209.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL1-38",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 0.2777777777777778,
+     "hBep_m": 215.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL1-39",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 0.2777777777777778,
+     "hBep_m": 220.5,
+     "curves": 1
+    },
+    {
+     "name": "FDL1-40",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 0.2777777777777778,
+     "hBep_m": 226.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL1-41",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 0.2777777777777778,
+     "hBep_m": 231.5,
+     "curves": 1
+    },
+    {
+     "name": "FDL1-42",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 0.2777777777777778,
+     "hBep_m": 237.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL2-2",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 0.5555555555555556,
+     "hBep_m": 15.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL2-3",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 0.5555555555555556,
+     "hBep_m": 22.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL2-4",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 0.5555555555555556,
+     "hBep_m": 30.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL2-5",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 0.5555555555555556,
+     "hBep_m": 37.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL2-6",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 0.5555555555555556,
+     "hBep_m": 45.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL2-7",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 0.5555555555555556,
+     "hBep_m": 52.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL2-8",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 0.5555555555555556,
+     "hBep_m": 59.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL2-9",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 0.5555555555555556,
+     "hBep_m": 67.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL2-10",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 0.5555555555555556,
+     "hBep_m": 74.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL2-11",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 0.5555555555555556,
+     "hBep_m": 82.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL2-12",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 0.5555555555555556,
+     "hBep_m": 90.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL2-13",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 0.5555555555555556,
+     "hBep_m": 98.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL2-14",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 0.5555555555555556,
+     "hBep_m": 105.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL2-15",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 0.5555555555555556,
+     "hBep_m": 112.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL2-16",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 0.5555555555555556,
+     "hBep_m": 120.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL2-17",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 0.5555555555555556,
+     "hBep_m": 128.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL2-18",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 0.5555555555555556,
+     "hBep_m": 136.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL2-19",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 0.5555555555555556,
+     "hBep_m": 143.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL2-20",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 0.5555555555555556,
+     "hBep_m": 150.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL2-21",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 0.5555555555555556,
+     "hBep_m": 157.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL2-22",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 0.5555555555555556,
+     "hBep_m": 165.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL2-23",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 0.5555555555555556,
+     "hBep_m": 173.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL2-24",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 0.5555555555555556,
+     "hBep_m": 181.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL2-25",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 0.5555555555555556,
+     "hBep_m": 189.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL2-26",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 0.5555555555555556,
+     "hBep_m": 198.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL3-2",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 0.8333333333333333,
+     "hBep_m": 11.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL3-3",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 0.8333333333333333,
+     "hBep_m": 17.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL3-4",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 0.8333333333333333,
+     "hBep_m": 23.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL3-5",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 0.8333333333333333,
+     "hBep_m": 29.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL3-6",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 0.8333333333333333,
+     "hBep_m": 35.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL3-7",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 0.8333333333333333,
+     "hBep_m": 41.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL3-8",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 0.8333333333333333,
+     "hBep_m": 47.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL3-9",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 0.8333333333333333,
+     "hBep_m": 53.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL3-10",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 0.8333333333333333,
+     "hBep_m": 59.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL3-11",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 0.8333333333333333,
+     "hBep_m": 65.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL3-12",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 0.8333333333333333,
+     "hBep_m": 71.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL3-13",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 0.8333333333333333,
+     "hBep_m": 77.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL3-14",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 0.8333333333333333,
+     "hBep_m": 83.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL3-15",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 0.8333333333333333,
+     "hBep_m": 90.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL3-16",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 0.8333333333333333,
+     "hBep_m": 96.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL3-17",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 0.8333333333333333,
+     "hBep_m": 102.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL3-18",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 0.8333333333333333,
+     "hBep_m": 108.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL3-19",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 0.8333333333333333,
+     "hBep_m": 114.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL3-20",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 0.8333333333333333,
+     "hBep_m": 120.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL3-21",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 0.8333333333333333,
+     "hBep_m": 126.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL3-22",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 0.8333333333333333,
+     "hBep_m": 132.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL3-23",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 0.8333333333333333,
+     "hBep_m": 138.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL3-24",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 0.8333333333333333,
+     "hBep_m": 144.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL3-25",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 0.8333333333333333,
+     "hBep_m": 150.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL3-26",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 0.8333333333333333,
+     "hBep_m": 156.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL3-27",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 0.8333333333333333,
+     "hBep_m": 162.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL3-28",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 0.8333333333333333,
+     "hBep_m": 168.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL3-29",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 0.8333333333333333,
+     "hBep_m": 175.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL3-30",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 0.8333333333333333,
+     "hBep_m": 181.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL3-31",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 0.8333333333333333,
+     "hBep_m": 187.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL4-2",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 1.1111111111111112,
+     "hBep_m": 15.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL4-3",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 1.1111111111111112,
+     "hBep_m": 24.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL4-4",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 1.1111111111111112,
+     "hBep_m": 32.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL4-5",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 1.1111111111111112,
+     "hBep_m": 40.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL4-6",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 1.1111111111111112,
+     "hBep_m": 48.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL4-7",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 1.1111111111111112,
+     "hBep_m": 56.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL4-8",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 1.1111111111111112,
+     "hBep_m": 64.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL4-9",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 1.1111111111111112,
+     "hBep_m": 72.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL4-10",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 1.1111111111111112,
+     "hBep_m": 81.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL4-11",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 1.1111111111111112,
+     "hBep_m": 88.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL4-12",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 1.1111111111111112,
+     "hBep_m": 95.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL4-13",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 1.1111111111111112,
+     "hBep_m": 103.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL4-14",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 1.1111111111111112,
+     "hBep_m": 112.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL4-15",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 1.1111111111111112,
+     "hBep_m": 120.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL4-16",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 1.1111111111111112,
+     "hBep_m": 129.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL4-17",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 1.1111111111111112,
+     "hBep_m": 137.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL4-18",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 1.1111111111111112,
+     "hBep_m": 145.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL4-19",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 1.1111111111111112,
+     "hBep_m": 153.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL4-20",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 1.1111111111111112,
+     "hBep_m": 161.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL4-21",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 1.1111111111111112,
+     "hBep_m": 169.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL4-22",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 1.1111111111111112,
+     "hBep_m": 178.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL5-2",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 1.3888888888888888,
+     "hBep_m": 11.5,
+     "curves": 1
+    },
+    {
+     "name": "FDL5-3",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 1.3888888888888888,
+     "hBep_m": 17.5,
+     "curves": 1
+    },
+    {
+     "name": "FDL5-4",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 1.3888888888888888,
+     "hBep_m": 24.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL5-5",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 1.3888888888888888,
+     "hBep_m": 30.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL5-6",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 1.3888888888888888,
+     "hBep_m": 37.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL5-7",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 1.3888888888888888,
+     "hBep_m": 42.5,
+     "curves": 1
+    },
+    {
+     "name": "FDL5-8",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 1.3888888888888888,
+     "hBep_m": 49.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL5-9",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 1.3888888888888888,
+     "hBep_m": 55.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL5-10",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 1.3888888888888888,
+     "hBep_m": 62.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL5-11",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 1.3888888888888888,
+     "hBep_m": 68.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL5-12",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 1.3888888888888888,
+     "hBep_m": 74.5,
+     "curves": 1
+    },
+    {
+     "name": "FDL5-13",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 1.3888888888888888,
+     "hBep_m": 80.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL5-14",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 1.3888888888888888,
+     "hBep_m": 87.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL5-15",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 1.3888888888888888,
+     "hBep_m": 93.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL5-16",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 1.3888888888888888,
+     "hBep_m": 99.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL5-17",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 1.3888888888888888,
+     "hBep_m": 105.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL5-18",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 1.3888888888888888,
+     "hBep_m": 111.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL5-19",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 1.3888888888888888,
+     "hBep_m": 117.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL5-20",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 1.3888888888888888,
+     "hBep_m": 124.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL5-21",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 1.3888888888888888,
+     "hBep_m": 130.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL5-22",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 1.3888888888888888,
+     "hBep_m": 136.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL5-23",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 1.3888888888888888,
+     "hBep_m": 142.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL5-24",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 1.3888888888888888,
+     "hBep_m": 149.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL5-25",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 1.3888888888888888,
+     "hBep_m": 155.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL5-26",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 1.3888888888888888,
+     "hBep_m": 161.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL5-27",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 1.3888888888888888,
+     "hBep_m": 168.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL5-28",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 1.3888888888888888,
+     "hBep_m": 174.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL5-29",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 1.3888888888888888,
+     "hBep_m": 180.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL5-30",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 1.3888888888888888,
+     "hBep_m": 186.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL5-31",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 1.3888888888888888,
+     "hBep_m": 193.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL5-32",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 1.3888888888888888,
+     "hBep_m": 200.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL5-33",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 1.3888888888888888,
+     "hBep_m": 206.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL8-2",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 2.2222222222222223,
+     "hBep_m": 18.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL8-2/1",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 2.2222222222222223,
+     "hBep_m": 9.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL8-3",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 2.2222222222222223,
+     "hBep_m": 27.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL8-4",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 2.2222222222222223,
+     "hBep_m": 36.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL8-5",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 2.2222222222222223,
+     "hBep_m": 45.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL8-6",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 2.2222222222222223,
+     "hBep_m": 54.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL8-7",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 2.2222222222222223,
+     "hBep_m": 63.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL8-8",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 2.2222222222222223,
+     "hBep_m": 73.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL8-9",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 2.2222222222222223,
+     "hBep_m": 82.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL8-10",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 2.2222222222222223,
+     "hBep_m": 92.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL8-11",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 2.2222222222222223,
+     "hBep_m": 101.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL8-12",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 2.2222222222222223,
+     "hBep_m": 111.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL8-13",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 2.2222222222222223,
+     "hBep_m": 120.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL8-14",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 2.2222222222222223,
+     "hBep_m": 130.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL8-15",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 2.2222222222222223,
+     "hBep_m": 139.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL8-16",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 2.2222222222222223,
+     "hBep_m": 148.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL8-17",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 2.2222222222222223,
+     "hBep_m": 157.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL8-18",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 2.2222222222222223,
+     "hBep_m": 167.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL8-19",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 2.2222222222222223,
+     "hBep_m": 176.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL8-20",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 2.2222222222222223,
+     "hBep_m": 186.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL10-1",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 2.7777777777777777,
+     "hBep_m": 8.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL10-2",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 2.7777777777777777,
+     "hBep_m": 16.5,
+     "curves": 1
+    },
+    {
+     "name": "FDL10-3",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 2.7777777777777777,
+     "hBep_m": 25.5,
+     "curves": 1
+    },
+    {
+     "name": "FDL10-4",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 2.7777777777777777,
+     "hBep_m": 34.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL10-5",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 2.7777777777777777,
+     "hBep_m": 43.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL10-6",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 2.7777777777777777,
+     "hBep_m": 52.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL10-7",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 2.7777777777777777,
+     "hBep_m": 62.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL10-8",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 2.7777777777777777,
+     "hBep_m": 71.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL10-9",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 2.7777777777777777,
+     "hBep_m": 80.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL10-10",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 2.7777777777777777,
+     "hBep_m": 89.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL10-11",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 2.7777777777777777,
+     "hBep_m": 98.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL10-12",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 2.7777777777777777,
+     "hBep_m": 107.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL10-13",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 2.7777777777777777,
+     "hBep_m": 116.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL10-14",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 2.7777777777777777,
+     "hBep_m": 125.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL10-15",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 2.7777777777777777,
+     "hBep_m": 134.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL10-16",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 2.7777777777777777,
+     "hBep_m": 143.5,
+     "curves": 1
+    },
+    {
+     "name": "FDL10-17",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 2.7777777777777777,
+     "hBep_m": 153.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL10-18",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 2.7777777777777777,
+     "hBep_m": 162.5,
+     "curves": 1
+    },
+    {
+     "name": "FDL10-19",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 2.7777777777777777,
+     "hBep_m": 172.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL10-20",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 2.7777777777777777,
+     "hBep_m": 181.5,
+     "curves": 1
+    },
+    {
+     "name": "FDL10-21",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 2.7777777777777777,
+     "hBep_m": 191.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL10-22",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 2.7777777777777777,
+     "hBep_m": 201.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL12-2",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 3.333333333333333,
+     "hBep_m": 20.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL12-3",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 3.333333333333333,
+     "hBep_m": 30.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL12-4",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 3.333333333333333,
+     "hBep_m": 40.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL12-5",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 3.333333333333333,
+     "hBep_m": 50.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL12-6",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 3.333333333333333,
+     "hBep_m": 60.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL12-7",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 3.333333333333333,
+     "hBep_m": 70.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL12-8",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 3.333333333333333,
+     "hBep_m": 80.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL12-9",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 3.333333333333333,
+     "hBep_m": 91.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL12-10",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 3.333333333333333,
+     "hBep_m": 101.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL12-11",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 3.333333333333333,
+     "hBep_m": 111.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL12-12",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 3.333333333333333,
+     "hBep_m": 121.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL12-13",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 3.333333333333333,
+     "hBep_m": 131.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL12-14",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 3.333333333333333,
+     "hBep_m": 141.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL12-15",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 3.333333333333333,
+     "hBep_m": 151.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL12-16",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 3.333333333333333,
+     "hBep_m": 162.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL12-17",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 3.333333333333333,
+     "hBep_m": 172.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL12-18",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 3.333333333333333,
+     "hBep_m": 183.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL15-1",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 4.166666666666667,
+     "hBep_m": 11.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL15-2",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 4.166666666666667,
+     "hBep_m": 22.5,
+     "curves": 1
+    },
+    {
+     "name": "FDL15-3",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 4.166666666666667,
+     "hBep_m": 34.5,
+     "curves": 1
+    },
+    {
+     "name": "FDL15-4",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 4.166666666666667,
+     "hBep_m": 47.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL15-5",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 4.166666666666667,
+     "hBep_m": 58.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL15-6",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 4.166666666666667,
+     "hBep_m": 69.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL15-7",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 4.166666666666667,
+     "hBep_m": 81.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL15-8",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 4.166666666666667,
+     "hBep_m": 93.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL15-9",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 4.166666666666667,
+     "hBep_m": 106.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL15-10",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 4.166666666666667,
+     "hBep_m": 118.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL15-11",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 4.166666666666667,
+     "hBep_m": 130.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL15-12",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 4.166666666666667,
+     "hBep_m": 142.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL15-13",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 4.166666666666667,
+     "hBep_m": 154.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL15-14",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 4.166666666666667,
+     "hBep_m": 165.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL15-15",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 4.166666666666667,
+     "hBep_m": 177.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL15-16",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 4.166666666666667,
+     "hBep_m": 189.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL15-17",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 4.166666666666667,
+     "hBep_m": 201.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL15-18",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 4.166666666666667,
+     "hBep_m": 213.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL20-1",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 5.555555555555555,
+     "hBep_m": 10.5,
+     "curves": 1
+    },
+    {
+     "name": "FDL20-2",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 5.555555555555555,
+     "hBep_m": 23.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL20-3",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 5.555555555555555,
+     "hBep_m": 35.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL20-4",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 5.555555555555555,
+     "hBep_m": 47.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL20-5",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 5.555555555555555,
+     "hBep_m": 58.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL20-6",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 5.555555555555555,
+     "hBep_m": 70.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL20-7",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 5.555555555555555,
+     "hBep_m": 82.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL20-8",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 5.555555555555555,
+     "hBep_m": 95.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL20-9",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 5.555555555555555,
+     "hBep_m": 107.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL20-10",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 5.555555555555555,
+     "hBep_m": 119.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL20-11",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 5.555555555555555,
+     "hBep_m": 131.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL20-12",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 5.555555555555555,
+     "hBep_m": 143.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL20-13",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 5.555555555555555,
+     "hBep_m": 155.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL20-14",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 5.555555555555555,
+     "hBep_m": 168.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL20-15",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 5.555555555555555,
+     "hBep_m": 180.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL20-16",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 5.555555555555555,
+     "hBep_m": 192.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL20-17",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 5.555555555555555,
+     "hBep_m": 205.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL25-1",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 6.944444444444445,
+     "hBep_m": 15.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL25-2",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 6.944444444444445,
+     "hBep_m": 30.5,
+     "curves": 1
+    },
+    {
+     "name": "FDL25-3",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 6.944444444444445,
+     "hBep_m": 48.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL25-4",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 6.944444444444445,
+     "hBep_m": 64.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL25-5",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 6.944444444444445,
+     "hBep_m": 80.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL25-6",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 6.944444444444445,
+     "hBep_m": 96.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL25-7",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 6.944444444444445,
+     "hBep_m": 112.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL25-8",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 6.944444444444445,
+     "hBep_m": 128.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL25-9",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 6.944444444444445,
+     "hBep_m": 144.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL25-10",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 6.944444444444445,
+     "hBep_m": 160.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL25-11",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 6.944444444444445,
+     "hBep_m": 176.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL25-12",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 6.944444444444445,
+     "hBep_m": 192.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL32-1",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 8.88888888888889,
+     "hBep_m": 13.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL32-1-1",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 8.88888888888889,
+     "hBep_m": 9.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL32-2",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 8.88888888888889,
+     "hBep_m": 27.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL32-2-2",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 8.88888888888889,
+     "hBep_m": 20.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL32-3",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 8.88888888888889,
+     "hBep_m": 40.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL32-3-2",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 8.88888888888889,
+     "hBep_m": 33.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL32-4",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 8.88888888888889,
+     "hBep_m": 53.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL32-4-2",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 8.88888888888889,
+     "hBep_m": 46.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL32-5",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 8.88888888888889,
+     "hBep_m": 67.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL32-5-2",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 8.88888888888889,
+     "hBep_m": 60.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL32-6",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 8.88888888888889,
+     "hBep_m": 81.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL32-6-2",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 8.88888888888889,
+     "hBep_m": 74.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL32-7",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 8.88888888888889,
+     "hBep_m": 95.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL32-7-2",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 8.88888888888889,
+     "hBep_m": 88.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL32-8",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 8.88888888888889,
+     "hBep_m": 109.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL32-8-2",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 8.88888888888889,
+     "hBep_m": 102.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL32-9",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 8.88888888888889,
+     "hBep_m": 124.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL32-9-2",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 8.88888888888889,
+     "hBep_m": 117.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL32-10",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 8.88888888888889,
+     "hBep_m": 138.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL32-10-2",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 8.88888888888889,
+     "hBep_m": 131.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL32-11",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 8.88888888888889,
+     "hBep_m": 153.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL32-11-2",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 8.88888888888889,
+     "hBep_m": 146.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL32-12",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 8.88888888888889,
+     "hBep_m": 167.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL32-12-2",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 8.88888888888889,
+     "hBep_m": 160.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL32-13",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 8.88888888888889,
+     "hBep_m": 181.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL32-13-2",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 8.88888888888889,
+     "hBep_m": 174.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL32-14",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 8.88888888888889,
+     "hBep_m": 196.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL32-14-2",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 8.88888888888889,
+     "hBep_m": 189.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL32-15",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 8.88888888888889,
+     "hBep_m": 210.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL32-15-2",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 8.88888888888889,
+     "hBep_m": 203.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL32-16",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 8.88888888888889,
+     "hBep_m": 225.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL32-16-2",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 8.88888888888889,
+     "hBep_m": 218.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL42-1",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 11.666666666666666,
+     "hBep_m": 20.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL42-1-1",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 11.666666666666666,
+     "hBep_m": 16.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL42-2",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 11.666666666666666,
+     "hBep_m": 41.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL42-2-2",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 11.666666666666666,
+     "hBep_m": 32.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL42-3",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 11.666666666666666,
+     "hBep_m": 61.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL42-3-2",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 11.666666666666666,
+     "hBep_m": 52.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL42-4",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 11.666666666666666,
+     "hBep_m": 81.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL42-4-2",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 11.666666666666666,
+     "hBep_m": 73.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL42-5",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 11.666666666666666,
+     "hBep_m": 101.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL42-5-2",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 11.666666666666666,
+     "hBep_m": 93.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL42-6",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 11.666666666666666,
+     "hBep_m": 122.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL42-6-2",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 11.666666666666666,
+     "hBep_m": 113.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL42-7",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 11.666666666666666,
+     "hBep_m": 142.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL42-7-2",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 11.666666666666666,
+     "hBep_m": 134.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL42-8",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 11.666666666666666,
+     "hBep_m": 162.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL42-8-2",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 11.666666666666666,
+     "hBep_m": 154.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL42-9",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 11.666666666666666,
+     "hBep_m": 183.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL42-9-2",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 11.666666666666666,
+     "hBep_m": 174.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL42-10",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 11.666666666666666,
+     "hBep_m": 203.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL42-10-2",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 11.666666666666666,
+     "hBep_m": 194.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL42-11",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 11.666666666666666,
+     "hBep_m": 225.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL42-11-2",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 11.666666666666666,
+     "hBep_m": 217.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL42-12",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 11.666666666666666,
+     "hBep_m": 247.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL42-12-2",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 11.666666666666666,
+     "hBep_m": 238.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL42-13-2",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 11.666666666666666,
+     "hBep_m": 259.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL65-1",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 18.055555555555554,
+     "hBep_m": 20.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL65-1-1",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 18.055555555555554,
+     "hBep_m": 13.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL65-2",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 18.055555555555554,
+     "hBep_m": 40.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL65-2-1",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 18.055555555555554,
+     "hBep_m": 33.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL65-2-2",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 18.055555555555554,
+     "hBep_m": 26.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL65-3",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 18.055555555555554,
+     "hBep_m": 60.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL65-3-1",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 18.055555555555554,
+     "hBep_m": 53.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL65-3-2",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 18.055555555555554,
+     "hBep_m": 46.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL65-4",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 18.055555555555554,
+     "hBep_m": 80.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL65-4-1",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 18.055555555555554,
+     "hBep_m": 73.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL65-4-2",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 18.055555555555554,
+     "hBep_m": 66.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL65-5",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 18.055555555555554,
+     "hBep_m": 102.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL65-5-1",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 18.055555555555554,
+     "hBep_m": 95.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL65-5-2",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 18.055555555555554,
+     "hBep_m": 88.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL65-6",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 18.055555555555554,
+     "hBep_m": 124.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL65-6-1",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 18.055555555555554,
+     "hBep_m": 117.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL65-6-2",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 18.055555555555554,
+     "hBep_m": 110.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL65-7",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 18.055555555555554,
+     "hBep_m": 146.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL65-7-1",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 18.055555555555554,
+     "hBep_m": 139.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL65-7-2",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 18.055555555555554,
+     "hBep_m": 132.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL65-8-1",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 18.055555555555554,
+     "hBep_m": 161.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL65-8-2",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 18.055555555555554,
+     "hBep_m": 154.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL85-1",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 23.61111111111111,
+     "hBep_m": 20.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL85-1-1",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 23.61111111111111,
+     "hBep_m": 14.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL85-2",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 23.61111111111111,
+     "hBep_m": 41.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL85-2-2",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 23.61111111111111,
+     "hBep_m": 30.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL85-3",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 23.61111111111111,
+     "hBep_m": 64.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL85-3-2",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 23.61111111111111,
+     "hBep_m": 52.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL85-4",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 23.61111111111111,
+     "hBep_m": 86.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL85-4-2",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 23.61111111111111,
+     "hBep_m": 75.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL85-5",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 23.61111111111111,
+     "hBep_m": 110.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL85-5-2",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 23.61111111111111,
+     "hBep_m": 98.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL85-6",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 23.61111111111111,
+     "hBep_m": 134.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL85-6-2",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 23.61111111111111,
+     "hBep_m": 122.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL95-1",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 26.38888888888889,
+     "hBep_m": 22.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL95-1-1",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 26.38888888888889,
+     "hBep_m": 16.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL95-2",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 26.38888888888889,
+     "hBep_m": 45.5,
+     "curves": 1
+    },
+    {
+     "name": "FDL95-2-2",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 26.38888888888889,
+     "hBep_m": 32.5,
+     "curves": 1
+    },
+    {
+     "name": "FDL95-3",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 26.38888888888889,
+     "hBep_m": 69.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL95-3-2",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 26.38888888888889,
+     "hBep_m": 55.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL95-4",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 26.38888888888889,
+     "hBep_m": 93.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL95-5",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 26.38888888888889,
+     "hBep_m": 116.5,
+     "curves": 1
+    },
+    {
+     "name": "FDL95-6",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 26.38888888888889,
+     "hBep_m": 140.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL95-7",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 26.38888888888889,
+     "hBep_m": 163.5,
+     "curves": 1
+    },
+    {
+     "name": "FDL95-8-2",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 26.38888888888889,
+     "hBep_m": 173.5,
+     "curves": 1
+    },
+    {
+     "name": "FDL125-1",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 34.72222222222222,
+     "hBep_m": 25.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL125-2",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 34.72222222222222,
+     "hBep_m": 50.5,
+     "curves": 1
+    },
+    {
+     "name": "FDL125-2-1",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 34.72222222222222,
+     "hBep_m": 42.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL125-2-2",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 34.72222222222222,
+     "hBep_m": 33.5,
+     "curves": 1
+    },
+    {
+     "name": "FDL125-3",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 34.72222222222222,
+     "hBep_m": 77.5,
+     "curves": 1
+    },
+    {
+     "name": "FDL125-3-1",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 34.72222222222222,
+     "hBep_m": 68.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL125-4",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 34.72222222222222,
+     "hBep_m": 103.5,
+     "curves": 1
+    },
+    {
+     "name": "FDL125-4-2",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 34.72222222222222,
+     "hBep_m": 85.5,
+     "curves": 1
+    },
+    {
+     "name": "FDL125-5",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 34.72222222222222,
+     "hBep_m": 129.5,
+     "curves": 1
+    },
+    {
+     "name": "FDL125-6",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 34.72222222222222,
+     "hBep_m": 155.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL125-7",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 34.72222222222222,
+     "hBep_m": 181.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL125-8",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 34.72222222222222,
+     "hBep_m": 207.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL125-9",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 34.72222222222222,
+     "hBep_m": 233.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL125-9-2",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 34.72222222222222,
+     "hBep_m": 214.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL125-10",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 34.72222222222222,
+     "hBep_m": 259.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL155-1",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 43.05555555555556,
+     "hBep_m": 28.5,
+     "curves": 1
+    },
+    {
+     "name": "FDL155-1-1",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 43.05555555555556,
+     "hBep_m": 19.5,
+     "curves": 1
+    },
+    {
+     "name": "FDL155-2",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 43.05555555555556,
+     "hBep_m": 57.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL155-2-2",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 43.05555555555556,
+     "hBep_m": 39.5,
+     "curves": 1
+    },
+    {
+     "name": "FDL155-3",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 43.05555555555556,
+     "hBep_m": 86.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL155-3-2",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 43.05555555555556,
+     "hBep_m": 68.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL155-4-1",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 43.05555555555556,
+     "hBep_m": 105.5,
+     "curves": 1
+    },
+    {
+     "name": "FDL155-5",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 43.05555555555556,
+     "hBep_m": 143.5,
+     "curves": 1
+    },
+    {
+     "name": "FDL155-5-2",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 43.05555555555556,
+     "hBep_m": 125.5,
+     "curves": 1
+    },
+    {
+     "name": "FDL155-6",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 43.05555555555556,
+     "hBep_m": 172.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL155-7",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 43.05555555555556,
+     "hBep_m": 200.5,
+     "curves": 1
+    },
+    {
+     "name": "FDL155-8-2",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 43.05555555555556,
+     "hBep_m": 211.5,
+     "curves": 1
+    },
+    {
+     "name": "FDL185-1",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 51.388888888888886,
+     "hBep_m": 35.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL185-1-1",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 51.388888888888886,
+     "hBep_m": 29.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL185-2",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 51.388888888888886,
+     "hBep_m": 70.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL185-2-2",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 51.388888888888886,
+     "hBep_m": 58.5,
+     "curves": 1
+    },
+    {
+     "name": "FDL185-3",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 51.388888888888886,
+     "hBep_m": 105.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL185-3-3",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 51.388888888888886,
+     "hBep_m": 88.5,
+     "curves": 1
+    },
+    {
+     "name": "FDL185-4",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 51.388888888888886,
+     "hBep_m": 140.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL185-4-3",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 51.388888888888886,
+     "hBep_m": 123.5,
+     "curves": 1
+    },
+    {
+     "name": "FDL185-5",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 51.388888888888886,
+     "hBep_m": 175.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL185-5-3",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 51.388888888888886,
+     "hBep_m": 158.5,
+     "curves": 1
+    },
+    {
+     "name": "FDL185-6",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 51.388888888888886,
+     "hBep_m": 210.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL185-6-3",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 51.388888888888886,
+     "hBep_m": 193.5,
+     "curves": 1
+    },
+    {
+     "name": "FDL185-7",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 51.388888888888886,
+     "hBep_m": 245.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL185-7-3",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 51.388888888888886,
+     "hBep_m": 228.5,
+     "curves": 1
+    },
+    {
+     "name": "FDL185-8",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 51.388888888888886,
+     "hBep_m": 280.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL185-8-3",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 51.388888888888886,
+     "hBep_m": 263.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL215-1",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 59.72222222222222,
+     "hBep_m": 41.5,
+     "curves": 1
+    },
+    {
+     "name": "FDL215-1-1",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 59.72222222222222,
+     "hBep_m": 29.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL215-2",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 59.72222222222222,
+     "hBep_m": 83.5,
+     "curves": 1
+    },
+    {
+     "name": "FDL215-2-1",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 59.72222222222222,
+     "hBep_m": 70.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL215-2-2",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 59.72222222222222,
+     "hBep_m": 58.5,
+     "curves": 1
+    },
+    {
+     "name": "FDL215-3",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 59.72222222222222,
+     "hBep_m": 126.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL215-3-2",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 59.72222222222222,
+     "hBep_m": 99.5,
+     "curves": 1
+    },
+    {
+     "name": "FDL215-4",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 59.72222222222222,
+     "hBep_m": 168.5,
+     "curves": 1
+    },
+    {
+     "name": "FDL215-4-2",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 59.72222222222222,
+     "hBep_m": 143.5,
+     "curves": 1
+    },
+    {
+     "name": "FDL215-5",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 59.72222222222222,
+     "hBep_m": 211.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL215-5-2",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 59.72222222222222,
+     "hBep_m": 186.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL215-6",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 59.72222222222222,
+     "hBep_m": 253.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL215-6-3",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 59.72222222222222,
+     "hBep_m": 216.5,
+     "curves": 1
+    },
+    {
+     "name": "FDL215-7-2",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 59.72222222222222,
+     "hBep_m": 271.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL255-1",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 70.83333333333333,
+     "hBep_m": 42.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL255-1-1",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 70.83333333333333,
+     "hBep_m": 30.5,
+     "curves": 1
+    },
+    {
+     "name": "FDL255-2",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 70.83333333333333,
+     "hBep_m": 84.5,
+     "curves": 1
+    },
+    {
+     "name": "FDL255-2-2",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 70.83333333333333,
+     "hBep_m": 62.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL255-3",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 70.83333333333333,
+     "hBep_m": 127.5,
+     "curves": 1
+    },
+    {
+     "name": "FDL255-3-2",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 70.83333333333333,
+     "hBep_m": 104.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL255-4",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 70.83333333333333,
+     "hBep_m": 170.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL255-4-2",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 70.83333333333333,
+     "hBep_m": 147.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL255-5",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 70.83333333333333,
+     "hBep_m": 212.5,
+     "curves": 1
+    },
+    {
+     "name": "FDL255-5-3",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 70.83333333333333,
+     "hBep_m": 178.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL255-6-2",
+     "speed_rpm": 2900.0,
+     "qBep_Ls": 70.83333333333333,
+     "hBep_m": 232.0,
+     "curves": 1
+    }
+   ]
+  },
+  {
+   "groupId": "S61",
+   "modelName": "FDL · 60 Hz",
+   "catalogName": "Vertical Multi-stage Pump",
+   "flowUnit": "L/s",
+   "sizeCount": 253,
+   "qBepRange_Ls": [
+    0.278,
+    55.556
+   ],
+   "hBepRange_m": [
+    12.0,
+    253.5
+   ],
+   "materials": [
+    "FDL"
+   ],
+   "seals": [],
+   "connections": [
+    "DIN PN25"
+   ],
+   "withDrawing": 218,
+   "sizes": [
+    {
+     "name": "FDL1-2",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 0.2777777777777778,
+     "hBep_m": 16.6,
+     "curves": 1
+    },
+    {
+     "name": "FDL1-3",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 0.2777777777777778,
+     "hBep_m": 25.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL1-4",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 0.2777777777777778,
+     "hBep_m": 33.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL1-5",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 0.2777777777777778,
+     "hBep_m": 41.5,
+     "curves": 1
+    },
+    {
+     "name": "FDL1-6",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 0.2777777777777778,
+     "hBep_m": 50.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL1-7",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 0.2777777777777778,
+     "hBep_m": 58.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL1-8",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 0.2777777777777778,
+     "hBep_m": 66.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL1-9",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 0.2777777777777778,
+     "hBep_m": 75.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL1-10",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 0.2777777777777778,
+     "hBep_m": 83.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL1-11",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 0.2777777777777778,
+     "hBep_m": 91.5,
+     "curves": 1
+    },
+    {
+     "name": "FDL1-12",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 0.2777777777777778,
+     "hBep_m": 100.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL1-13",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 0.2777777777777778,
+     "hBep_m": 109.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL1-14",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 0.2777777777777778,
+     "hBep_m": 117.5,
+     "curves": 1
+    },
+    {
+     "name": "FDL1-15",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 0.2777777777777778,
+     "hBep_m": 126.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL1-16",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 0.2777777777777778,
+     "hBep_m": 134.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL1-17",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 0.2777777777777778,
+     "hBep_m": 142.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL1-18",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 0.2777777777777778,
+     "hBep_m": 150.5,
+     "curves": 1
+    },
+    {
+     "name": "FDL1-19",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 0.2777777777777778,
+     "hBep_m": 159.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL1-20",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 0.2777777777777778,
+     "hBep_m": 168.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL1-21",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 0.2777777777777778,
+     "hBep_m": 177.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL1-22",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 0.2777777777777778,
+     "hBep_m": 185.5,
+     "curves": 1
+    },
+    {
+     "name": "FDL1-23",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 0.2777777777777778,
+     "hBep_m": 194.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL1-24",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 0.2777777777777778,
+     "hBep_m": 202.5,
+     "curves": 1
+    },
+    {
+     "name": "FDL1-25",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 0.2777777777777778,
+     "hBep_m": 211.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL1-26",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 0.2777777777777778,
+     "hBep_m": 220.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL1-27",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 0.2777777777777778,
+     "hBep_m": 228.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL1-28",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 0.2777777777777778,
+     "hBep_m": 236.5,
+     "curves": 1
+    },
+    {
+     "name": "FDL1-29",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 0.2777777777777778,
+     "hBep_m": 245.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL1-30",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 0.2777777777777778,
+     "hBep_m": 253.5,
+     "curves": 1
+    },
+    {
+     "name": "FDL2-2",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 0.5555555555555556,
+     "hBep_m": 22.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL2-3",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 0.5555555555555556,
+     "hBep_m": 33.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL2-4",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 0.5555555555555556,
+     "hBep_m": 45.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL2-5",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 0.5555555555555556,
+     "hBep_m": 57.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL2-6",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 0.5555555555555556,
+     "hBep_m": 69.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL2-7",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 0.5555555555555556,
+     "hBep_m": 81.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL2-8",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 0.5555555555555556,
+     "hBep_m": 92.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL2-9",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 0.5555555555555556,
+     "hBep_m": 104.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL2-10",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 0.5555555555555556,
+     "hBep_m": 116.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL2-11",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 0.5555555555555556,
+     "hBep_m": 128.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL2-12",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 0.5555555555555556,
+     "hBep_m": 140.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL2-13",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 0.5555555555555556,
+     "hBep_m": 152.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL2-14",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 0.5555555555555556,
+     "hBep_m": 164.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL2-15",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 0.5555555555555556,
+     "hBep_m": 176.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL2-16",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 0.5555555555555556,
+     "hBep_m": 188.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL2-17",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 0.5555555555555556,
+     "hBep_m": 200.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL2-18",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 0.5555555555555556,
+     "hBep_m": 212.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL3-2",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 0.8333333333333333,
+     "hBep_m": 17.7,
+     "curves": 1
+    },
+    {
+     "name": "FDL3-3",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 0.8333333333333333,
+     "hBep_m": 27.6,
+     "curves": 1
+    },
+    {
+     "name": "FDL3-4",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 0.8333333333333333,
+     "hBep_m": 37.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL3-5",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 0.8333333333333333,
+     "hBep_m": 45.5,
+     "curves": 1
+    },
+    {
+     "name": "FDL3-6",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 0.8333333333333333,
+     "hBep_m": 55.5,
+     "curves": 1
+    },
+    {
+     "name": "FDL3-7",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 0.8333333333333333,
+     "hBep_m": 65.5,
+     "curves": 1
+    },
+    {
+     "name": "FDL3-8",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 0.8333333333333333,
+     "hBep_m": 75.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL3-9",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 0.8333333333333333,
+     "hBep_m": 85.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL3-10",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 0.8333333333333333,
+     "hBep_m": 93.5,
+     "curves": 1
+    },
+    {
+     "name": "FDL3-11",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 0.8333333333333333,
+     "hBep_m": 103.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL3-12",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 0.8333333333333333,
+     "hBep_m": 112.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL3-13",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 0.8333333333333333,
+     "hBep_m": 122.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL3-14",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 0.8333333333333333,
+     "hBep_m": 131.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL3-15",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 0.8333333333333333,
+     "hBep_m": 142.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL3-16",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 0.8333333333333333,
+     "hBep_m": 152.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL3-17",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 0.8333333333333333,
+     "hBep_m": 161.5,
+     "curves": 1
+    },
+    {
+     "name": "FDL3-18",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 0.8333333333333333,
+     "hBep_m": 171.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL3-19",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 0.8333333333333333,
+     "hBep_m": 179.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL3-20",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 0.8333333333333333,
+     "hBep_m": 189.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL3-21",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 0.8333333333333333,
+     "hBep_m": 199.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL3-22",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 0.8333333333333333,
+     "hBep_m": 207.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL3-23",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 0.8333333333333333,
+     "hBep_m": 218.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL4-2",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 1.1111111111111112,
+     "hBep_m": 23.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL4-3",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 1.1111111111111112,
+     "hBep_m": 36.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL4-4",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 1.1111111111111112,
+     "hBep_m": 48.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL4-5",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 1.1111111111111112,
+     "hBep_m": 60.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL4-6",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 1.1111111111111112,
+     "hBep_m": 72.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL4-7",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 1.1111111111111112,
+     "hBep_m": 84.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL4-8",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 1.1111111111111112,
+     "hBep_m": 95.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL4-9",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 1.1111111111111112,
+     "hBep_m": 107.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL4-10",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 1.1111111111111112,
+     "hBep_m": 120.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL4-11",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 1.1111111111111112,
+     "hBep_m": 132.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL4-12",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 1.1111111111111112,
+     "hBep_m": 145.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL4-13",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 1.1111111111111112,
+     "hBep_m": 157.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL4-14",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 1.1111111111111112,
+     "hBep_m": 170.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL4-15",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 1.1111111111111112,
+     "hBep_m": 174.8,
+     "curves": 1
+    },
+    {
+     "name": "FDL4-16",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 1.1111111111111112,
+     "hBep_m": 196.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL5-2",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 1.3888888888888888,
+     "hBep_m": 17.7,
+     "curves": 1
+    },
+    {
+     "name": "FDL5-3",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 1.3888888888888888,
+     "hBep_m": 27.6,
+     "curves": 1
+    },
+    {
+     "name": "FDL5-4",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 1.3888888888888888,
+     "hBep_m": 37.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL5-5",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 1.3888888888888888,
+     "hBep_m": 47.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL5-6",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 1.3888888888888888,
+     "hBep_m": 57.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL5-7",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 1.3888888888888888,
+     "hBep_m": 65.5,
+     "curves": 1
+    },
+    {
+     "name": "FDL5-8",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 1.3888888888888888,
+     "hBep_m": 75.5,
+     "curves": 1
+    },
+    {
+     "name": "FDL5-9",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 1.3888888888888888,
+     "hBep_m": 85.5,
+     "curves": 1
+    },
+    {
+     "name": "FDL5-10",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 1.3888888888888888,
+     "hBep_m": 95.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL5-11",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 1.3888888888888888,
+     "hBep_m": 104.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL5-12",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 1.3888888888888888,
+     "hBep_m": 115.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL5-13",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 1.3888888888888888,
+     "hBep_m": 124.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL5-14",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 1.3888888888888888,
+     "hBep_m": 134.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL5-15",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 1.3888888888888888,
+     "hBep_m": 144.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL5-16",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 1.3888888888888888,
+     "hBep_m": 153.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL5-17",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 1.3888888888888888,
+     "hBep_m": 161.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL5-18",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 1.3888888888888888,
+     "hBep_m": 171.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL5-19",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 1.3888888888888888,
+     "hBep_m": 180.5,
+     "curves": 1
+    },
+    {
+     "name": "FDL5-20",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 1.3888888888888888,
+     "hBep_m": 190.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL5-21",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 1.3888888888888888,
+     "hBep_m": 199.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL5-22",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 1.3888888888888888,
+     "hBep_m": 208.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL5-23",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 1.3888888888888888,
+     "hBep_m": 218.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL8-2",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 2.2222222222222223,
+     "hBep_m": 26.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL8-2-1",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 2.2222222222222223,
+     "hBep_m": 12.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL8-3",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 2.2222222222222223,
+     "hBep_m": 40.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL8-4",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 2.2222222222222223,
+     "hBep_m": 54.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL8-5",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 2.2222222222222223,
+     "hBep_m": 68.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL8-6",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 2.2222222222222223,
+     "hBep_m": 82.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL8-7",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 2.2222222222222223,
+     "hBep_m": 96.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL8-8",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 2.2222222222222223,
+     "hBep_m": 110.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL8-9",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 2.2222222222222223,
+     "hBep_m": 125.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL8-10",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 2.2222222222222223,
+     "hBep_m": 140.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL8-11",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 2.2222222222222223,
+     "hBep_m": 153.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL8-12",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 2.2222222222222223,
+     "hBep_m": 167.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL8-13",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 2.2222222222222223,
+     "hBep_m": 181.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL8-14",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 2.2222222222222223,
+     "hBep_m": 195.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL10-1",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 2.7777777777777777,
+     "hBep_m": 13.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL10-2",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 2.7777777777777777,
+     "hBep_m": 27.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL10-3",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 2.7777777777777777,
+     "hBep_m": 40.5,
+     "curves": 1
+    },
+    {
+     "name": "FDL10-4",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 2.7777777777777777,
+     "hBep_m": 54.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL10-5",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 2.7777777777777777,
+     "hBep_m": 68.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL10-6",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 2.7777777777777777,
+     "hBep_m": 82.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL10-7",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 2.7777777777777777,
+     "hBep_m": 98.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL10-8",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 2.7777777777777777,
+     "hBep_m": 112.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL10-9",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 2.7777777777777777,
+     "hBep_m": 126.5,
+     "curves": 1
+    },
+    {
+     "name": "FDL10-10",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 2.7777777777777777,
+     "hBep_m": 139.5,
+     "curves": 1
+    },
+    {
+     "name": "FDL10-11",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 2.7777777777777777,
+     "hBep_m": 153.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL10-12",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 2.7777777777777777,
+     "hBep_m": 169.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL10-13",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 2.7777777777777777,
+     "hBep_m": 185.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL10-14",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 2.7777777777777777,
+     "hBep_m": 197.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL10-15",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 2.7777777777777777,
+     "hBep_m": 212.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL12-1",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 3.333333333333333,
+     "hBep_m": 14.5,
+     "curves": 1
+    },
+    {
+     "name": "FDL12-2",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 3.333333333333333,
+     "hBep_m": 32.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL12-3",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 3.333333333333333,
+     "hBep_m": 48.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL12-4",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 3.333333333333333,
+     "hBep_m": 64.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL12-5",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 3.333333333333333,
+     "hBep_m": 80.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL12-6",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 3.333333333333333,
+     "hBep_m": 96.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL12-7",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 3.333333333333333,
+     "hBep_m": 112.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL12-8",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 3.333333333333333,
+     "hBep_m": 128.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL12-9",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 3.333333333333333,
+     "hBep_m": 144.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL12-10",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 3.333333333333333,
+     "hBep_m": 161.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL12-11",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 3.333333333333333,
+     "hBep_m": 177.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL12-12",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 3.333333333333333,
+     "hBep_m": 193.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL12-13",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 3.333333333333333,
+     "hBep_m": 209.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL12-14",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 3.333333333333333,
+     "hBep_m": 225.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL15-1",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 4.166666666666667,
+     "hBep_m": 16.9,
+     "curves": 1
+    },
+    {
+     "name": "FDL15-2",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 4.166666666666667,
+     "hBep_m": 35.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL15-3",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 4.166666666666667,
+     "hBep_m": 53.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL15-4",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 4.166666666666667,
+     "hBep_m": 71.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL15-5",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 4.166666666666667,
+     "hBep_m": 88.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL15-6",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 4.166666666666667,
+     "hBep_m": 107.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL15-7",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 4.166666666666667,
+     "hBep_m": 126.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL15-8",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 4.166666666666667,
+     "hBep_m": 144.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL15-9",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 4.166666666666667,
+     "hBep_m": 164.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL15-10",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 4.166666666666667,
+     "hBep_m": 182.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL15-11",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 4.166666666666667,
+     "hBep_m": 200.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL15-12",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 4.166666666666667,
+     "hBep_m": 219.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL20-1",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 5.555555555555555,
+     "hBep_m": 17.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL20-2",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 5.555555555555555,
+     "hBep_m": 35.5,
+     "curves": 1
+    },
+    {
+     "name": "FDL20-3",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 5.555555555555555,
+     "hBep_m": 54.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL20-4",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 5.555555555555555,
+     "hBep_m": 73.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL20-5",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 5.555555555555555,
+     "hBep_m": 91.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL20-6",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 5.555555555555555,
+     "hBep_m": 110.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL20-7",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 5.555555555555555,
+     "hBep_m": 128.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL20-8",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 5.555555555555555,
+     "hBep_m": 147.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL20-9",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 5.555555555555555,
+     "hBep_m": 167.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL20-10",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 5.555555555555555,
+     "hBep_m": 186.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL32-1",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 8.88888888888889,
+     "hBep_m": 23.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL32-1-1",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 8.88888888888889,
+     "hBep_m": 17.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL32-2",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 8.88888888888889,
+     "hBep_m": 45.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL32-2-2",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 8.88888888888889,
+     "hBep_m": 35.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL32-3",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 8.88888888888889,
+     "hBep_m": 67.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL32-3-2",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 8.88888888888889,
+     "hBep_m": 57.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL32-4",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 8.88888888888889,
+     "hBep_m": 91.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL32-4-2",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 8.88888888888889,
+     "hBep_m": 81.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL32-5",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 8.88888888888889,
+     "hBep_m": 112.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL32-5-2",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 8.88888888888889,
+     "hBep_m": 102.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL32-6",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 8.88888888888889,
+     "hBep_m": 136.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL32-6-2",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 8.88888888888889,
+     "hBep_m": 126.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL32-7",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 8.88888888888889,
+     "hBep_m": 159.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL32-7-2",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 8.88888888888889,
+     "hBep_m": 149.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL32-8",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 8.88888888888889,
+     "hBep_m": 181.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL32-8-2",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 8.88888888888889,
+     "hBep_m": 172.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL32-9",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 8.88888888888889,
+     "hBep_m": 204.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL32-9-2",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 8.88888888888889,
+     "hBep_m": 194.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL32-10-2",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 8.88888888888889,
+     "hBep_m": 217.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL42-1",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 11.666666666666666,
+     "hBep_m": 31.5,
+     "curves": 1
+    },
+    {
+     "name": "FDL42-1-1",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 11.666666666666666,
+     "hBep_m": 26.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL42-2",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 11.666666666666666,
+     "hBep_m": 63.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL42-2-2",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 11.666666666666666,
+     "hBep_m": 52.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL42-3",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 11.666666666666666,
+     "hBep_m": 95.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL42-3-2",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 11.666666666666666,
+     "hBep_m": 83.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL42-4",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 11.666666666666666,
+     "hBep_m": 126.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL42-4-2",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 11.666666666666666,
+     "hBep_m": 115.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL42-5",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 11.666666666666666,
+     "hBep_m": 158.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL42-5-2",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 11.666666666666666,
+     "hBep_m": 146.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL42-6",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 11.666666666666666,
+     "hBep_m": 190.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL42-6-2",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 11.666666666666666,
+     "hBep_m": 178.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL42-7",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 11.666666666666666,
+     "hBep_m": 221.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL42-7-2",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 11.666666666666666,
+     "hBep_m": 210.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL65-1",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 18.055555555555554,
+     "hBep_m": 32.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL65-1-1",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 18.055555555555554,
+     "hBep_m": 22.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL65-2",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 18.055555555555554,
+     "hBep_m": 64.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL65-2-2",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 18.055555555555554,
+     "hBep_m": 44.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL65-3",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 18.055555555555554,
+     "hBep_m": 96.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL65-3-2",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 18.055555555555554,
+     "hBep_m": 76.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL65-4",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 18.055555555555554,
+     "hBep_m": 130.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL65-4-2",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 18.055555555555554,
+     "hBep_m": 110.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL65-5-2",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 18.055555555555554,
+     "hBep_m": 144.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL85-1",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 23.61111111111111,
+     "hBep_m": 31.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL85-1-1",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 23.61111111111111,
+     "hBep_m": 24.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL85-2",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 23.61111111111111,
+     "hBep_m": 66.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL85-2-1",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 23.61111111111111,
+     "hBep_m": 59.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL85-2-2",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 23.61111111111111,
+     "hBep_m": 51.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL85-3",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 23.61111111111111,
+     "hBep_m": 102.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL85-3-1",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 23.61111111111111,
+     "hBep_m": 94.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL85-3-2",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 23.61111111111111,
+     "hBep_m": 85.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL85-4-2",
+     "speed_rpm": 3500.0,
+     "qBep_Ls": 23.61111111111111,
+     "hBep_m": 124.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL120-1",
+     "speed_rpm": 3540.0,
+     "qBep_Ls": 33.333333333333336,
+     "hBep_m": 28.8,
+     "curves": 1
+    },
+    {
+     "name": "FDL120-1-1",
+     "speed_rpm": 3540.0,
+     "qBep_Ls": 33.333333333333336,
+     "hBep_m": 22.5,
+     "curves": 1
+    },
+    {
+     "name": "FDL120-2",
+     "speed_rpm": 3540.0,
+     "qBep_Ls": 33.333333333333336,
+     "hBep_m": 62.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL120-2-1",
+     "speed_rpm": 3540.0,
+     "qBep_Ls": 33.333333333333336,
+     "hBep_m": 53.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL120-2-2",
+     "speed_rpm": 3540.0,
+     "qBep_Ls": 33.333333333333336,
+     "hBep_m": 44.8,
+     "curves": 1
+    },
+    {
+     "name": "FDL120-3",
+     "speed_rpm": 3540.0,
+     "qBep_Ls": 33.333333333333336,
+     "hBep_m": 94.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL120-3-1",
+     "speed_rpm": 3540.0,
+     "qBep_Ls": 33.333333333333336,
+     "hBep_m": 84.4,
+     "curves": 1
+    },
+    {
+     "name": "FDL120-3-2",
+     "speed_rpm": 3540.0,
+     "qBep_Ls": 33.333333333333336,
+     "hBep_m": 74.5,
+     "curves": 1
+    },
+    {
+     "name": "FDL120-4",
+     "speed_rpm": 3540.0,
+     "qBep_Ls": 33.333333333333336,
+     "hBep_m": 125.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL120-4-1",
+     "speed_rpm": 3540.0,
+     "qBep_Ls": 33.333333333333336,
+     "hBep_m": 116.5,
+     "curves": 1
+    },
+    {
+     "name": "FDL120-4-2",
+     "speed_rpm": 3540.0,
+     "qBep_Ls": 33.333333333333336,
+     "hBep_m": 105.5,
+     "curves": 1
+    },
+    {
+     "name": "FDL120-5-2",
+     "speed_rpm": 3540.0,
+     "qBep_Ls": 33.333333333333336,
+     "hBep_m": 139.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL150-1",
+     "speed_rpm": 3540.0,
+     "qBep_Ls": 41.666666666666664,
+     "hBep_m": 30.7,
+     "curves": 1
+    },
+    {
+     "name": "FDL150-1-1",
+     "speed_rpm": 3540.0,
+     "qBep_Ls": 41.666666666666664,
+     "hBep_m": 22.3,
+     "curves": 1
+    },
+    {
+     "name": "FDL150-2",
+     "speed_rpm": 3540.0,
+     "qBep_Ls": 41.666666666666664,
+     "hBep_m": 65.5,
+     "curves": 1
+    },
+    {
+     "name": "FDL150-2-1",
+     "speed_rpm": 3540.0,
+     "qBep_Ls": 41.666666666666664,
+     "hBep_m": 56.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL150-2-2",
+     "speed_rpm": 3540.0,
+     "qBep_Ls": 41.666666666666664,
+     "hBep_m": 48.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL150-3",
+     "speed_rpm": 3540.0,
+     "qBep_Ls": 41.666666666666664,
+     "hBep_m": 99.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL150-3-1",
+     "speed_rpm": 3540.0,
+     "qBep_Ls": 41.666666666666664,
+     "hBep_m": 89.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL150-3-2",
+     "speed_rpm": 3540.0,
+     "qBep_Ls": 41.666666666666664,
+     "hBep_m": 80.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL150-4-2",
+     "speed_rpm": 3540.0,
+     "qBep_Ls": 41.666666666666664,
+     "hBep_m": 112.5,
+     "curves": 1
+    },
+    {
+     "name": "FDL200-1",
+     "speed_rpm": 3540.0,
+     "qBep_Ls": 55.55555555555556,
+     "hBep_m": 52.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL200-1-A",
+     "speed_rpm": 3540.0,
+     "qBep_Ls": 55.55555555555556,
+     "hBep_m": 38.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL200-1-B",
+     "speed_rpm": 3540.0,
+     "qBep_Ls": 55.55555555555556,
+     "hBep_m": 33.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL200-2",
+     "speed_rpm": 3540.0,
+     "qBep_Ls": 55.55555555555556,
+     "hBep_m": 105.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL200-2-2A",
+     "speed_rpm": 3540.0,
+     "qBep_Ls": 55.55555555555556,
+     "hBep_m": 77.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL200-2-2B",
+     "speed_rpm": 3540.0,
+     "qBep_Ls": 55.55555555555556,
+     "hBep_m": 66.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL200-2-A",
+     "speed_rpm": 3540.0,
+     "qBep_Ls": 55.55555555555556,
+     "hBep_m": 91.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL200-2-B",
+     "speed_rpm": 3540.0,
+     "qBep_Ls": 55.55555555555556,
+     "hBep_m": 86.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL200-3-2A",
+     "speed_rpm": 3540.0,
+     "qBep_Ls": 55.55555555555556,
+     "hBep_m": 130.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL200-3-2B",
+     "speed_rpm": 3540.0,
+     "qBep_Ls": 55.55555555555556,
+     "hBep_m": 119.0,
+     "curves": 1
+    },
+    {
+     "name": "FDL200-3-A-B",
+     "speed_rpm": 3540.0,
+     "qBep_Ls": 55.55555555555556,
+     "hBep_m": 124.0,
+     "curves": 1
+    }
+   ]
+  },
+  {
+   "groupId": "S65",
+   "modelName": "EJT3 (2150 rpm)",
+   "catalogName": "EJT Self-priming Sewage Pump",
+   "flowUnit": "L/s",
+   "sizeCount": 1,
+   "qBepRange_Ls": [
+    22.984,
+    22.984
+   ],
+   "hBepRange_m": [
+    38.79,
+    38.79
+   ],
+   "materials": [
+    "CC",
+    "DC"
+   ],
+   "seals": [
+    "Carbon/SiC/Viton"
+   ],
+   "connections": [
+    "GB/T17241.6 PN16"
+   ],
+   "withDrawing": 0,
+   "sizes": [
+    {
+     "name": "EJT3",
+     "speed_rpm": 2150.0,
+     "qBep_Ls": 22.9839,
+     "hBep_m": 38.792,
+     "curves": 16
+    }
+   ]
+  },
+  {
+   "groupId": "S65",
+   "modelName": "EJT4 (1950 rpm)",
+   "catalogName": "EJT Self-priming Sewage Pump",
+   "flowUnit": "L/s",
+   "sizeCount": 1,
+   "qBepRange_Ls": [
+    30.593,
+    30.593
+   ],
+   "hBepRange_m": [
+    38.03,
+    38.03
+   ],
+   "materials": [
+    "CC",
+    "DC"
+   ],
+   "seals": [
+    "Carbon/SiC/Viton"
+   ],
+   "connections": [
+    "GB/T17241.6 PN16"
+   ],
+   "withDrawing": 0,
+   "sizes": [
+    {
+     "name": "EJT4",
+     "speed_rpm": 1950.0,
+     "qBep_Ls": 30.5925,
+     "hBep_m": 38.027,
+     "curves": 14
+    }
+   ]
+  },
+  {
+   "groupId": "S65",
+   "modelName": "EJT6 (1550 rpm)",
+   "catalogName": "EJT Self-priming Sewage Pump",
+   "flowUnit": "L/s",
+   "sizeCount": 1,
+   "qBepRange_Ls": [
+    50.215,
+    50.215
+   ],
+   "hBepRange_m": [
+    35.09,
+    35.09
+   ],
+   "materials": [
+    "CC",
+    "DC"
+   ],
+   "seals": [
+    "Carbon/SiC/Viton"
+   ],
+   "connections": [
+    "GB/T17241.6 PN16"
+   ],
+   "withDrawing": 0,
+   "sizes": [
+    {
+     "name": "EJT6",
+     "speed_rpm": 1550.0,
+     "qBep_Ls": 50.2147,
+     "hBep_m": 35.092,
+     "curves": 10
+    }
+   ]
+  },
+  {
+   "groupId": "S65",
+   "modelName": "EJT10 (1450 rpm)",
+   "catalogName": "EJT Self-priming Sewage Pump",
+   "flowUnit": "L/s",
+   "sizeCount": 1,
+   "qBepRange_Ls": [
+    131.331,
+    131.331
+   ],
+   "hBepRange_m": [
+    41.52,
+    41.52
+   ],
+   "materials": [
+    "CC",
+    "DC"
+   ],
+   "seals": [
+    "Carbon/SiC/Viton"
+   ],
+   "connections": [
+    "GB/T17241.6 PN16"
+   ],
+   "withDrawing": 0,
+   "sizes": [
+    {
+     "name": "EJT10",
+     "speed_rpm": 1450.0,
+     "qBep_Ls": 131.3306,
+     "hBep_m": 41.52,
+     "curves": 9
+    }
+   ]
+  }
+ ]
+}

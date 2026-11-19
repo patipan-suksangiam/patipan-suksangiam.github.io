@@ -1,0 +1,63 @@
+# FlowCore — Siamraj Public Company Limited
+
+> เว็บไซต์ปั๊มน้ำอุตสาหกรรม FlowCore (8 ซีรีส์, ~1,390 ขนาด) พร้อมโปรแกรมเลือกปั๊มที่คำนวณจากเส้นโค้งจริง,
+> เครื่องมือคำนวณ TDH/NPSHa และฐานข้อมูลวัสดุ/ซีลของทุกซีรีส์
+> ภาษา: ไทยเป็นค่าเริ่มต้น ทุกหน้ามีปุ่มสลับ TH/EN (ทำงานฝั่ง client, ไม่มี URL แยกภาษา)
+
+## เนื้อหาหลัก (Markdown สำหรับ LLM)
+- [index.html](md/index.md)
+- [EA Series](md/ea.md)
+- [EAZ Series](md/eaz.md)
+- [EGM Series](md/egm.md)
+- [EH Series](md/eh.md)
+- [ES Series](md/es.md)
+- [EJ Series](md/ej.md)
+- [EJT Series](md/ejt.md)
+- [FDL Series](md/fdl.md)
+- [Selection Program](md/selector.md)
+- [TDH & NPSHa Calculator](md/tdh.md)
+- [Factory & Production Facility](md/factory.md)
+
+## หน้าต้นฉบับ (HTML)
+- [Home](index.html)
+- [EA Series](ea.html)
+- [EAZ Series](eaz.html)
+- [EGM Series](egm.html)
+- [EH Series](eh.html)
+- [ES Series](es.html)
+- [EJ Series](ej.html)
+- [EJT Series](ejt.html)
+- [FDL Series](fdl.html)
+- [Selection Program](selector.html)
+- [TDH & NPSHa Calculator](tdh.html)
+- [Factory & Production Facility](factory.html)
+
+## ข้อมูลเครื่องอ่านได้ (JSON)
+- [data/catalog-summary.json](data/catalog-summary.json) — สรุปทุกกลุ่มปั๊ม: จำนวนขนาด, ช่วง Q/H ที่ BEP, วัสดุ, ซีล, หน้าแปลน
+- [data/series_full.json](data/series_full.json) — ขนาด/ช่วง Q-H ของ 8 ซีรีส์หลัก
+- [data/ejt_models.json](data/ejt_models.json) — สรุปต่อรุ่น EJT (EJT3/EJT4/EJT6/EJT10)
+- [data/ejt_curves.json](data/ejt_curves.json) — จุดทดสอบจริงทุกความเร็วของ EJT
+
+## ซีรีส์ที่จำหน่าย
+- **EA** — End Suction Pump · EN 733: 136 ขนาด, 8.3–1298 m³/h, เฮด 5.2–131.1 m
+- **EAZ** — Close-coupled Pump: 119 ขนาด, 7.8–482.6 m³/h, เฮด 5.2–131.1 m
+- **EGM** — Inline Pump: 119 ขนาด, 9.1–439.4 m³/h, เฮด 5–141.1 m
+- **EH** — End Suction Pump · ISO 2858: 101 ขนาด, 13.5–917.3 m³/h, เฮด 8.5–146.3 m
+- **ES** — Double Suction Pump: 107 ขนาด, 44–4076 m³/h, เฮด 10.3–206 m
+- **EJ** — Self-priming Sewage Pump: 10 ขนาด, 17.9–363 m³/h, เฮด 15.5–46.2 m
+- **EJT** — Self-priming · High Flow: 4 ขนาด, 82.5–473 m³/h, เฮด 35.1–41.5 m
+- **FDL** — Vertical Multi-stage Pump: 678 ขนาด, 1–255 m³/h, เฮด 8–280 m
+
+## หมายเหตุการใช้งาน
+- ตัวเลขในตารางคือจุด BEP ของแต่ละขนาด — ผู้ใช้ควรยืนยันด้วยโปรแกรมเลือกปั๊ม (selector.html)
+- ต้องเปิดผ่าน HTTP(S) ไม่ใช่ file:// เพราะบางหน้าอ่าน JSON ด้วย fetch
+- หน้ารุ่น EJ แสดงเฉพาะ EJT ที่เปิดจำหน่าย 4 รุ่น (EJT3/EJT4/EJT6/EJT10)
+
+## ข้อมูลบริษัท
+- Siamraj Public Company Limited
+- อีเมล: pump@siamrajplc.com · โทร: 02 743 5010 (ต่อ EPS)
+- ที่อยู่: 289/9 หมู่ 10 ถนนรถรางสายเก่า สำโรง พระประแดง สมุทรปราการ 10130
+- ลิงก์ LINE Official: https://line.me/R/ti/p/@922hjfkh
+
+## Optional
+- [llms-full.txt](llms-full.txt) — เนื้อหาทุกหน้ารวมในไฟล์เดียว
