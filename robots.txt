@@ -52,4 +52,4 @@ Allow: /
 #   /md/             — Markdown ต่อหน้า
 #   /data/*.json     — ข้อมูลปั๊มแบบเครื่องอ่านได้
 
-Sitemap: https://patipan-suksangiam.github.io/sitemap.xml
+Sitemap: https://www.flowcore-waterpump.com/sitemap.xml
