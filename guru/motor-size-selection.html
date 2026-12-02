@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>เลือกขนาดมอเตอร์ปั๊มหอยโข่ง: ทำไม BHP บนเส้นโค้งไม่ใช่คำตอบสุดท้าย | Pump Guru — FlowCore</title>
+<meta name="description" content="BHP = (TDH × อัตราการไหล × ความถ่วงจำเพาะ) ÷ (3960 × ประสิทธิภาพ) แต่ของจริงเกินได้หลายทางพร้อมกัน — TDH ที่เทสต์เกินได้ 8% ใบพัดเกินได้ถึง 20% ซีลกินเพิ่ม 1–2 hp ของเหลวหนืดตอนสตาร์ท และปั๊มที่สึก วิธีเลือกมอเตอร์ให้พอดีโดยไม่ต้องเผื่อทั้งระบบ">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+<style>
+.art-hero{padding:44px 0 8px;background:linear-gradient(180deg,#F4F7F9 0%,#fff 100%);border-bottom:1px solid var(--line)}
+.art-hero .eyebrow{display:inline-block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--aqua);font-weight:600;margin-bottom:12px}
+.art-hero h1{font-size:clamp(26px,3.4vw,40px);line-height:1.28;max-width:900px;color:var(--navy)}
+.art-meta{display:flex;flex-wrap:wrap;gap:18px;margin-top:18px;font-size:13px;color:var(--muted)}
+.art-meta .pill{background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-weight:600;color:var(--navy)}
+.crumb{font-size:13px;color:var(--muted);padding:16px 0 0}
+.crumb a{color:var(--blue)}
+.art-wrap{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:48px;padding:36px 0 64px;align-items:start}
+@media(max-width:900px){.art-wrap{grid-template-columns:1fr;gap:24px} aside.toc{display:none}}
+article.prose{max-width:760px;font-size:16.5px}
+article.prose h2{margin:38px 0 14px;font-size:clamp(20px,2.2vw,26px);line-height:1.35;color:var(--navy);scroll-margin-top:90px}
+article.prose h3{margin:26px 0 10px;font-size:18px;color:var(--navy)}
+article.prose p{margin:0 0 16px}
+article.prose>p:first-of-type{font-size:17.5px;background:#F4F7F9;border-left:3px solid var(--aqua);padding:16px 20px;border-radius:0 4px 4px 0}
+article.prose ul,article.prose ol{margin:0 0 18px 22px}
+article.prose li{margin-bottom:8px}
+article.prose blockquote{margin:0 0 18px;padding:12px 18px;border-left:3px solid var(--blue-brand);background:#F4F7F9;color:#33475a}
+article.prose code{font-family:"IBM Plex Mono",monospace;font-size:.92em;background:#EEF3F7;padding:1px 6px;border-radius:3px}
+article.prose pre{background:#0F2233;color:#E8F0F6;padding:16px;border-radius:5px;overflow-x:auto;margin:0 0 18px}
+article.prose pre code{background:none;color:inherit;padding:0}
+.tblwrap{overflow-x:auto;margin:0 0 22px;border:1px solid var(--line);border-radius:5px}
+article.prose table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:420px}
+article.prose th{background:var(--navy);color:#fff;text-align:left;padding:10px 14px;font-weight:600}
+article.prose td{padding:9px 14px;border-top:1px solid var(--line)}
+article.prose tbody tr:nth-child(even){background:#FAFCFD}
+aside.toc{position:sticky;top:96px;font-size:13.5px;border-left:1px solid var(--line);padding-left:18px}
+aside.toc b{display:block;margin-bottom:10px;color:var(--navy);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+aside.toc a{display:block;padding:5px 0;color:var(--muted);line-height:1.45;border-left:2px solid transparent;padding-left:10px;margin-left:-12px}
+aside.toc a:hover{color:var(--blue);border-left-color:var(--aqua)}
+.authorbox{margin:40px 0 0;padding:20px;border:1px solid var(--line);border-radius:6px;background:#fff;display:flex;gap:16px;align-items:flex-start}
+.authorbox .av{flex:0 0 52px;height:52px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:18px}
+.authorbox h4{font-size:15px;color:var(--navy);margin-bottom:4px}
+.authorbox p{font-size:13.5px;color:var(--muted);margin:0}
+.cta-art{margin:36px 0 0;padding:26px;border-radius:6px;background:var(--navy);color:#fff}
+.cta-art h3{color:#fff;margin:0 0 8px;font-size:20px}
+.cta-art p{color:#C9D6E2;font-size:14.5px;margin:0 0 16px}
+.cta-art .btn-art{display:inline-flex;align-items:center;height:42px;padding:0 20px;border-radius:4px;background:var(--aqua);color:#fff;font-weight:600;font-size:14.5px;margin-right:10px}
+.cta-art a.alt{color:#fff;text-decoration:underline;font-size:14.5px}
+.tags{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-size:12.5px;background:#EEF3F7;color:#33475a;border-radius:999px;padding:4px 12px}
+.art-band{background:#EEF3F7;border-bottom:1px solid var(--line);overflow:hidden}
+.art-band img{display:block;width:100%;height:clamp(190px,26vw,360px);object-fit:cover;object-position:center 18%}
+.poster{margin:40px 0 0;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fff}
+.poster img{display:block;width:100%;height:auto}
+.poster figcaption{font-size:13px;color:var(--muted);padding:10px 14px;border-top:1px solid var(--line);background:#FAFCFD}
+.fig{margin:0 0 22px}
+.fig img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:5px}
+.fig figcaption{font-size:13px;color:var(--muted);padding-top:8px}
+.peers{margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+.peers b{display:block;margin-bottom:8px;color:var(--navy);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.peers a{display:block;padding:4px 0;color:var(--muted);font-size:13px;line-height:1.45}
+.peers a:hover{color:var(--blue)}
+</style>
+<!-- ai-layer:start (generated by scripts/build_ai_layer.py) -->
+<!-- AI/LLM layer: llms.txt · llms-full.txt · md/ · JSON-LD -->
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta name="author" content="Siamraj Public Company Limited">
+<link rel="alternate" type="text/markdown" href="../md/guru/motor-size-selection.md">
+<link rel="canonical" href="https://www.flowcore-waterpump.com/guru/motor-size-selection.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="FlowCore — Siamraj PLC">
+<meta property="og:title" content="เลือกขนาดมอเตอร์ปั๊มหอยโข่ง: ทำไม BHP บนเส้นโค้งไม่ใช่คำตอบสุดท้าย | Pump Guru — FlowCore">
+<meta property="og:description" content="BHP = (TDH × อัตราการไหล × ความถ่วงจำเพาะ) ÷ (3960 × ประสิทธิภาพ) แต่ของจริงเกินได้หลายทางพร้อมกัน — TDH ที่เทสต์เกินได้ 8% ใบพัดเกินได้ถึง 20% ซีลกินเพิ่ม 1–2 hp ของเหลวหนืดตอนสตาร์ท และปั๊มที่สึก วิธีเลือกมอเตอร์ให้พอดีโดยไม่ต้องเผื่อทั้งระบบ">
+<meta property="og:url" content="https://www.flowcore-waterpump.com/guru/motor-size-selection.html">
+<meta property="og:image" content="https://www.flowcore-waterpump.com/guru/img/motor-size-selection.jpg">
+<meta name="twitter:image" content="https://www.flowcore-waterpump.com/guru/img/motor-size-selection.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="เลือกขนาดมอเตอร์ปั๊มหอยโข่ง: ทำไม BHP บนเส้นโค้งไม่ใช่คำตอบสุดท้าย | Pump Guru — FlowCore">
+<meta name="twitter:description" content="BHP = (TDH × อัตราการไหล × ความถ่วงจำเพาะ) ÷ (3960 × ประสิทธิภาพ) แต่ของจริงเกินได้หลายทางพร้อมกัน — TDH ที่เทสต์เกินได้ 8% ใบพัดเกินได้ถึง 20% ซีลกินเพิ่ม 1–2 hp ของเหลวหนืดตอนสตาร์ท และปั๊มที่สึก วิธีเลือกมอเตอร์ให้พอดีโดยไม่ต้องเผื่อทั้งระบบ">
+<link rel="alternate" type="application/rss+xml" title="Pump Guru — FlowCore" href="https://www.flowcore-waterpump.com/feed.xml">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://www.flowcore-waterpump.com/#organization",
+   "name": "Siamraj Public Company Limited",
+   "alternateName": "FlowCore",
+   "email": "pump@siamrajplc.com",
+   "telephone": "02 743 5010",
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "289/9 Moo 10, Old Rain Way Road, Samrong, Phrapradaeng, Samutprakarn 10130",
+    "addressLocality": "Samut Prakan",
+    "addressCountry": "TH"
+   },
+   "url": "https://www.flowcore-waterpump.com/"
+  },
+  {
+   "@type": "BlogPosting",
+   "headline": "เลือกขนาดมอเตอร์ปั๊มหอยโข่ง: ทำไม BHP บนเส้นโค้งไม่ใช่คำตอบสุดท้าย",
+   "description": "BHP = (TDH × อัตราการไหล × ความถ่วงจำเพาะ) ÷ (3960 × ประสิทธิภาพ) แต่ของจริงเกินได้หลายทางพร้อมกัน — TDH ที่เทสต์เกินได้ 8% ใบพัดเกินได้ถึง 20% ซีลกินเพิ่ม 1–2 hp ของเหลวหนืดตอนสตาร์ท และปั๊มที่สึก วิธีเลือกมอเตอร์ให้พอดีโดยไม่ต้องเผื่อทั้งระบบ",
+   "inLanguage": "th-TH",
+   "datePublished": "2026-12-08",
+   "dateModified": "2026-12-08",
+   "author": {
+    "@type": "Person",
+    "name": "ปฏิภาณ สุขเสงี่ยม",
+    "jobTitle": "Sales Engineer — EPS, Siamraj Public Company Limited",
+    "worksFor": {
+     "@id": "https://www.flowcore-waterpump.com/#organization"
+    }
+   },
+   "publisher": {
+    "@id": "https://www.flowcore-waterpump.com/#organization"
+   },
+   "articleSection": "เลือกปั๊ม & Hydraulics",
+   "keywords": "เลือกขนาดมอเตอร์ปั๊มหอยโข่งอย่างไร",
+   "isPartOf": {
+    "@id": "https://www.flowcore-waterpump.com/guru/#blog"
+   },
+   "audience": {
+    "@type": "Audience",
+    "audienceType": "Thai engineers and maintenance technicians",
+    "geographicArea": {
+     "@type": "Country",
+     "name": "Thailand"
+    }
+   },
+   "about": [
+    {
+     "@type": "Thing",
+     "name": "Centrifugal pump"
+    },
+    {
+     "@type": "Thing",
+     "name": "Net positive suction head"
+    }
+   ],
+   "image": [
+    "https://www.flowcore-waterpump.com/guru/img/motor-size-selection.jpg"
+   ],
+   "@id": "https://www.flowcore-waterpump.com/guru/motor-size-selection.html#article",
+   "url": "https://www.flowcore-waterpump.com/guru/motor-size-selection.html",
+   "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://www.flowcore-waterpump.com/guru/motor-size-selection.html"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "inLanguage": "th-TH",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "เลือกมอเตอร์ให้ปั๊มควรเผื่อกี่เปอร์เซ็นต์",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "ไม่มีตัวเลขเดียวที่ใช้ได้ทุกงานครับ ถ้าถามเอาคำตอบเร็ว ๆ ในทางปฏิบัติผมเริ่มจาก BHP ที่จุดไหลสูงสุดของระบบ บวกกำลังซีล 1–2 hp แล้วจึงปัดขึ้นขนาดมาตรฐานถัดไป แต่ถ้าเป็นปั๊มที่ TDH มี tolerance สูงหรือของเหลวหนืดและมี cold start การเผื่อ 10% แบบเหมารวมอาจไม่พอ เพราะเฉพาะของเหลวหนืดก็กินไป 8–20% แล้ว"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "ทำไมมอเตอร์ที่เลือกจาก BHP ปลายเส้นโค้งยัง overload",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "เพราะกำลังที่ปลายเส้นโค้งก็ยังเป็นค่าจากเส้นโค้งที่พิมพ์ไว้ ซึ่งมี tolerance และไม่ได้รวมกำลังซีลกับของเหลวที่หนืดขึ้นตอนสตาร์ท อีกทั้งระบบจริงที่เผื่อ safety factor ไว้สูงอาจตัดกับเส้นโค้งที่เลยจุดปลายเส้นไปแล้ว กำลังจริงตอนนั้นจึงสูงกว่าค่าปลายเส้นที่ใช้เลือกมอเตอร์"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "ใบพัด oversized ทำให้ต้องเปลี่ยนมอเตอร์ไหม",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "ไม่จำเป็นเสมอไปครับ ถ้าผลทดสอบออกมาสูงกว่าสเปก ผู้ผลิตเจียรแต่งลดขนาดใบพัดลงได้โดยไม่ต้องหล่อใหม่ ซึ่งแก้ทั้งเรื่องเฮดและกำลังในคราวเดียว แต่ถ้าระบบต้องใช้เฮดสูงตามที่ทดสอบได้จริงและมอเตอร์ที่ติดตั้งไว้ไม่พอ คำตอบก็คือต้องเปลี่ยนมอเตอร์พร้อมสตาร์ทเตอร์และสายไฟ ซึ่งเป็นค่าใช้จ่ายที่ควรถูกคิดตั้งแต่ตอนเลือกขนาดครั้งแรก"
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://www.flowcore-waterpump.com/index.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Pump Guru — เลือกขนาดมอเตอร์ปั๊มหอยโข่ง: ทำไม BHP บนเส้นโค้งไม่ใช่คำตอบสุดท้าย",
+     "item": "https://www.flowcore-waterpump.com/guru/motor-size-selection.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<!-- ai-layer:end -->
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="../index.html"><img src="../flowcore-logo.png" alt="FlowCore"></a>
+    <nav class="nav-links">
+      <a href="../index.html#products">ผลิตภัณฑ์</a>
+      <a href="../selector.html">โปรแกรมเลือกปั๊ม</a>
+      <a href="../tdh.html">คำนวณ TDH</a>
+      <a href="index.html">Pump Guru</a>
+      <a href="../index.html#contact">ติดต่อ</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-ghost" href="../index.html#contact">ขอใบเสนอราคา</a>
+      <a class="btn btn-primary" href="../selector.html">เลือกปั๊ม</a>
+    </div>
+  </div>
+</header>
+
+<div class="art-hero"><div class="wrap">
+<div class="crumb"><a href="../index.html">หน้าแรก</a> › <a href="index.html">Pump Guru</a> › <a href="index.html#c-sizing">เลือกปั๊ม &amp; Hydraulics</a></div>
+<span class="eyebrow" style="margin-top:18px">เลือกปั๊ม &amp; Hydraulics</span>
+<h1>เลือกขนาดมอเตอร์ปั๊มหอยโข่ง: ทำไม BHP บนเส้นโค้งไม่ใช่คำตอบสุดท้าย</h1>
+<div class="art-meta">
+<span class="pill">เลือกปั๊ม &amp; Hydraulics</span>
+<span>อ่านประมาณ 11 นาที</span>
+<span>โดย ปฏิภาณ สุขเสงี่ยม</span>
+<span>ปรับปรุง 2026-12-08</span>
+</div>
+</div></div>
+<div class="art-band"><img src="img/motor-size-selection.jpg" alt="เลือกขนาดมอเตอร์ปั๊มหอยโข่ง: ทำไม BHP บนเส้นโค้งไม่ใช่คำตอบสุดท้าย" fetchpriority="high"></div>
+<div class="wrap art-wrap">
+<article class="prose">
+<p><strong>ตอบสั้น:</strong> BHP ที่ผู้ผลิตเขียนบนเส้นโค้งคือค่าที่จุดออกแบบ คำนวณจาก TDH × อัตราการไหล × ความถ่วงจำเพาะ ÷ (3960 × ประสิทธิภาพ) แต่ตอนเดินจริงมีอย่างน้อย 4 ทางที่ทำให้กำลังที่มอเตอร์ต้องแบกสูงกว่านั้น — ใบพัดที่เทสต์เกินได้ถึง 20%, ซีลเชิงกลที่กินเพิ่ม 1–2 hp, ของเหลวที่หนืดขึ้นตอนสตาร์ท และปั๊มที่สึกจนต้องไหลมากขึ้น วิธีที่ได้ผลจริงคือไล่ทีละปัจจัยของระบบนั้น แล้วค่อยปัดขึ้นขนาดมอเตอร์มาตรฐาน ไม่ใช่บวก margin ก้อนเดียวทั้งระบบ</p>
+<h2 id="h-bhp-บนเส้นโค้งคำนวณจากอะไร">BHP บนเส้นโค้งคำนวณจากอะไร</h2>
+<p>สมการที่ปั๊มทุกตัวใช้เหมือนกันคือ</p>
+<p><code>BHP = (TDH × Q × SG) ÷ (3960 × η)</code></p>
+<p>โดย TDH คือเฮดรวมที่ปั๊มต้องสร้าง (ft), Q คืออัตราการไหล (gpm), SG คือความถ่วงจำเพาะของของเหลว, η คือประสิทธิภาพปั๊มที่จุดนั้น และ 3960 คือค่าคงที่ที่รวมหน่วยทั้งหมดไว้แล้ว ถ้าคิดเป็นหน่วยเมตริกใช้ <code>P (kW) = (9.81 × Q [m³/s] × H [m] × SG) ÷ η</code></p>
+<p>อ่านสมการนี้ให้ดี ๆ จะเห็นว่ามันไม่มีตัวแปรเรื่องอุณหภูมิ ไม่มีเรื่องความหนืด ไม่มีเรื่องซีล และไม่มีเรื่องอายุปั๊มอยู่ในนั้นเลย — ทุกอย่างที่อยู่นอกสมการคือสิ่งที่ต้องเติมเข้าไปเองตอนเลือกมอเตอร์</p>
+<div class="tblwrap"><table><thead><tr><th>ตัวแปร</th><th>หน่วยอังกฤษ</th><th>หน่วยเมตริก</th><th>ผลต่อกำลังเมื่อค่าสูงขึ้น</th></tr></thead><tbody><tr><td>TDH (เฮดรวม)</td><td>ft</td><td>m</td><td>เพิ่มตามสัดส่วนตรง</td></tr><tr><td>Q (อัตราการไหล)</td><td>gpm</td><td>m³/s</td><td>เพิ่มตามสัดส่วนตรง</td></tr><tr><td>SG (ความถ่วงจำเพาะ)</td><td>–</td><td>–</td><td>เพิ่มตามสัดส่วนตรง</td></tr><tr><td>η (ประสิทธิภาพ)</td><td>เศษส่วน</td><td>เศษส่วน</td><td>ลดลงแบบผกผัน</td></tr></tbody></table></div>
+<h2 id="h-ทำไม-bhp-จริงถึงเกินค่าบนเส้นโค้ง-4-ทางที่เจอบ่อย">ทำไม BHP จริงถึงเกินค่าบนเส้นโค้ง — 4 ทางที่เจอบ่อย</h2>
+<h3>1. TDH ที่เทสต์จริงเกินได้ 8% และใบพัดเกินได้ถึง 20%</h3>
+<p>มาตรฐานของ Hydraulic Institute ยอมให้ TDH ที่ทดสอบได้เกินค่าที่จุดออกแบบได้มากถึง 8% และเวลาทดสอบใบพัดใหม่ ๆ ค่าที่ได้อาจเกินข้อมูลที่พิมพ์ในเส้นโค้งได้ถึง 20% แม้จะไม่ใช่กรณีปกติ</p>
+<p>เหตุผลที่ผู้ผลิตยอมให้เป็นแบบนี้เพราะเขาไม่รู้ล่วงหน้าว่าใบพัดแต่ละลูกจะหล่อออกมาได้เฮดเท่าไร ถ้าทำใบพัดเล็กเกินไปแล้วต้องหล่อใหม่เป็นงานใหญ่และแพง โดยเฉพาะเมื่อเป็นวัสดุ alloy ราคาสูง เขาจึงพิมพ์เส้นโค้งที่ต่ำกว่าที่ทำได้จริงเล็กน้อย แล้วรอผลทดสอบก่อนส่งของ</p>
+<p>ผลต่อคนเลือกมอเตอร์คือ: ค่า BHP บนกระดาษมี tolerance เดียวกันกับ TDH และรับประกันก็ต่อเมื่อมีการทดสอบจริงเท่านั้น ถ้าคุณไม่ขอผลทดสอบ ให้ถือว่าตัวเลข BHP ที่ได้นั้นเป็น "ค่าต่ำสุดที่น่าจะเป็น" ไม่ใช่ค่ากลาง</p>
+<h3>2. ซีลเชิงกลกินกำลังที่ไม่มีอยู่ในเส้นโค้ง</h3>
+<p>เส้นโค้งที่ผู้ผลิตส่งมาไม่ได้เผื่อกำลังสำหรับหมุนซีลเชิงกลที่ถูกโหลดตามสภาวะจริงของกระบวนการ สำหรับปั๊มแบบ ANSI ที่ใช้ double mechanical seal และมี buffer fluid อัดแรงดัน กำลังส่วนนี้กินเพิ่มได้ 1–2 hp และเป็นตัวเลขที่ต้องบวกเพิ่มจาก BHP บนเส้นโค้ง</p>
+<p>ผลกระทบชัดที่สุดกับปั๊มเล็ก — ติดตั้งที่ 25 hp ลงมา ซีล 1–2 hp คิดเป็นสัดส่วนที่มากจนเปลี่ยนขนาดมอเตอร์ได้ทั้งขั้น และต้องระวังอีกจุด: ถ้าหน้างานไปอัดแรงดัน buffer สูงกว่าที่ระบุในตอนเลือกมอเตอร์ มอเตอร์จะ overload ในภาวะที่ไม่มีใครคาดคิดตอนออกแบบ</p>
+<h3>3. ของเหลว: ความถ่วงจำเพาะสูงขึ้น และความหนืดที่เพิ่มตอนสตาร์ท</h3>
+<p>SG คูณตรงเข้าไปในสมการ BHP ดังนั้นของเหลวที่มี SG สูงกว่าที่ออกแบบไว้ 10% ก็กินกำลังเพิ่ม 10% ทันที คำถามที่ต้องถามให้ชัดคือ มีของเหลวอื่นไหลผ่านปั๊มตอน start-up หรือ shutdown ไหม เช่นน้ำใช้ล้างไลน์ ที่หนักกว่าน้ำที่เดินปกติ</p>
+<p>ความหนืดก็เหมือนกัน แต่หลอกกว่าตรงที่มันเปลี่ยนตามอุณหภูมิ ระบบที่ออกแบบไว้ที่อุณหภูมิกระบวนการอาจมีของเหลวเย็นกว่านั้นตอนสตาร์ท (ท่อยังไม่ร้อน) ความหนืดที่สูงขึ้นทำให้ BHP เพิ่มขึ้นในระดับ 8–20% ตามแต่ชนิดของเหลว ตาม correction factor ของ Hydraulic Institute</p>
+<h3>4. ปั๊มสึก และจุดทำงานที่เลื่อนไปทางขวา</h3>
+<p>ในเรือนปั๊มมีการไหลวนกลับภายในตลอดเวลา พอระยะห่างภายในกว้างขึ้นตามการสึก อัตราการไหลวนกลับก็เพิ่มขึ้น ถ้าระบบปลายทางยังต้องการอัตราการไหลเท่าเดิม ปั๊มต้องจ่ายมากขึ้นเพื่อชดเชยส่วนที่วนกลับไป — และกำลังที่ใช้ก็เพิ่มตาม</p>
+<p>อีกกรณีที่พบบ่อยคือเส้นโค้งระบบที่วางแผนไว้ด้วย safety factor สูง ๆ แล้วตัดกับเส้นโค้งปั๊มที่จุดไหลมากกว่าที่ออกแบบ บางระบบตัดกับเส้นโค้งเลยปลายเส้นที่ผู้ผลิตพิมพ์ไว้ด้วยซ้ำ ในกรณีนั้นกำลังจริงจะสูงกว่า "กำลังที่ปลายเส้นโค้ง" ซึ่งเป็นค่าที่คนส่วนใหญ่ใช้เลือกมอเตอร์อยู่แล้ว</p>
+<h2 id="h-ตารางสรุป-ปัจจัยที่ทำให้-bhp-สูงกว่าที่คำนวณ">ตารางสรุป: ปัจจัยที่ทำให้ BHP สูงกว่าที่คำนวณ</h2>
+<div class="tblwrap"><table><thead><tr><th>ปัจจัย</th><th>ผลต่อ BHP</th><th>สิ่งที่ต้องทำตอนเลือกมอเตอร์</th></tr></thead><tbody><tr><td>ใบพัดที่เทสต์ได้เกินข้อมูลที่พิมพ์ (HI ยอมให้ TDH เกิน 8%, ใบพัดเกินได้ถึง 20%)</td><td>+8% ถึง +20%</td><td>ขอผลทดสอบจริงรายตัว หรือใช้กำลังที่จุดปลายเส้นโค้งแทนจุดออกแบบ</td></tr><tr><td>ซีลเชิงกล โดยเฉพาะ double seal ที่มี buffer อัดแรงดัน</td><td>+1 ถึง +2 hp</td><td>ขอค่า seal drag horsepower จากผู้ขายปั๊มและผู้ขายซีลเป็นลายลักษณ์อักษร</td></tr><tr><td>ของเหลวหนืดขึ้นตอน cold start-up</td><td>+8% ถึง +20%</td><td>คำนวณ BHP ที่อุณหภูมิต่ำสุดที่ปั๊มจะเจอ ไม่ใช่ที่อุณหภูมิออกแบบ</td></tr><tr><td>ความถ่วงจำเพาะสูงขึ้นชั่วคราว (flush, ล้างไลน์, ของเหลวอื่นตอนสตาร์ท)</td><td>เพิ่มตามอัตราส่วน SG</td><td>ถามให้ชัดว่ามีของเหลวอะไรไหลผ่านปั๊มบ้างตลอดทั้งรอบการทำงาน</td></tr><tr><td>ปั๊มสึก ระยะห่างภายในกว้างขึ้น</td><td>เพิ่มตามอัตราการไหลที่ต้องชดเชย</td><td>อย่าใช้กำลังที่ปลายเส้นโค้งเป็นเพดานของมอเตอร์</td></tr></tbody></table></div>
+<h2 id="h-กรณีศึกษา-เส้นโค้งบอก-7-5-hp-แต่เลือกมอเตอร์-10-hp-ก็ยัง-tri">กรณีศึกษา: เส้นโค้งบอก 7.5 hp แต่เลือกมอเตอร์ 10 hp ก็ยัง trip</h2>
+<p>สมมติปั๊มหนึ่งมี BHP ที่จุดออกแบบ 7.5 hp ตามเส้นโค้ง ถ้าเลือกมอเตอร์ 10 hp ตรง ๆ ก็ดูเหมือนเหลือ margin 33% แต่ไล่ทีละขั้นจะเห็นภาพคนละแบบ</p>
+<ol><li>BHP จุดออกแบบ 7.5 hp</li><li>บวกกำลังซีล ANSI ที่ไม่ได้อยู่ในเส้นโค้ง 1.5 hp → 9.0 hp (มอเตอร์ 10 hp ยังไหว แต่เหลือ margin แค่ 10%)</li><li>ถ้า TDH ที่ทดสอบได้เกิน 8% → BHP 8.1 hp + ซีล 1.5 hp = 9.6 hp (ใช้มอเตอร์ 10 hp ที่ 96% ของพิกัด)</li><li>ถ้าตอนสตาร์ทของเหลวเย็นและหนืดขึ้นอีก 8% → 10.4 hp → overload และ trip ที่มอเตอร์ 10 hp</li><li>ถ้าใบพัดที่ได้เกินข้อมูลที่พิมพ์ 20% → BHP 9.0 hp + ซีล 1.5 hp = 10.5 hp → trip ตั้งแต่เดินครั้งแรก</li></ol>
+<p>จะเห็นว่าขั้นตอนที่ 3–5 ไม่ได้เกิดพร้อมกันทุกงาน แต่ไม่มีใครรู้ก่อนทดสอบว่าอันไหนจะเกิด การเลือก 10 hp แบบไม่ถามอะไรเลยจึงเป็นการเดาที่มีโอกาสพลาดสูง และการแก้ทีหลังมักจบที่เปลี่ยนมอเตอร์ เปลี่ยนสตาร์ทเตอร์ และเดินสายไฟใหม่ ซึ่งแพงกว่าการถามให้ครบตอนขอใบเสนอราคามาก</p>
+<h2 id="h-เช็กลิสต์-6-ข้อก่อนเซ็นสั่งมอเตอร์">เช็กลิสต์ 6 ข้อก่อนเซ็นสั่งมอเตอร์</h2>
+<ol><li>ใช้ BHP ที่อัตราการไหลสูงสุดที่ระบบเป็นไปได้ ไม่ใช่ที่จุดออกแบบ</li><li>ขอ TDH tolerance และผลทดสอบจริงของปั๊มตัวที่จะส่งมอบ ถ้าเป็นไปได้</li><li>บวก seal drag horsepower ให้ชัด (1–2 hp สำหรับ ANSI, double seal ต้องถามผู้ผลิต)</li><li>ถามเรื่องของเหลวตอน start-up และ shutdown ทั้ง SG และอุณหภูมิต่ำสุด</li><li>คิดเรื่องปั๊มสึกไว้ก่อน — อย่าใช้กำลังที่ปลายเส้นโค้งเป็นเพดาน</li><li>อย่าแก้ทุกอย่างด้วยการเผื่อขนาดมอเตอร์ เพราะมอเตอร์ใหญ่เกินจะทำให้เดินห่าง BEP กินไฟมากขึ้น และต้องขยายทั้งสตาร์ทเตอร์และสายไฟตามไปด้วย</li></ol>
+<p>oversizing ไม่ใช่การกันเหนียวฟรี — มันมีราคาที่ต้องจ่ายทั้งค่าตัวมอเตอร์ ค่าไฟที่เพิ่มตอนเดินบางโหลด และพื้นที่ในตู้ไฟ การเผื่อที่ถูกต้องคือการรู้ว่ากำลังหายไปทางไหนบ้าง แล้วเผื่อเฉพาะทางนั้น</p>
+<h2 id="h-คำถามที่พบบ่อย">คำถามที่พบบ่อย</h2>
+<h3>เลือกมอเตอร์ให้ปั๊มควรเผื่อกี่เปอร์เซ็นต์</h3>
+<p>ไม่มีตัวเลขเดียวที่ใช้ได้ทุกงานครับ ถ้าถามเอาคำตอบเร็ว ๆ ในทางปฏิบัติผมเริ่มจาก BHP ที่จุดไหลสูงสุดของระบบ บวกกำลังซีล 1–2 hp แล้วจึงปัดขึ้นขนาดมาตรฐานถัดไป แต่ถ้าเป็นปั๊มที่ TDH มี tolerance สูงหรือของเหลวหนืดและมี cold start การเผื่อ 10% แบบเหมารวมอาจไม่พอ เพราะเฉพาะของเหลวหนืดก็กินไป 8–20% แล้ว</p>
+<h3>ทำไมมอเตอร์ที่เลือกจาก BHP ปลายเส้นโค้งยัง overload</h3>
+<p>เพราะกำลังที่ปลายเส้นโค้งก็ยังเป็นค่าจากเส้นโค้งที่พิมพ์ไว้ ซึ่งมี tolerance และไม่ได้รวมกำลังซีลกับของเหลวที่หนืดขึ้นตอนสตาร์ท อีกทั้งระบบจริงที่เผื่อ safety factor ไว้สูงอาจตัดกับเส้นโค้งที่เลยจุดปลายเส้นไปแล้ว กำลังจริงตอนนั้นจึงสูงกว่าค่าปลายเส้นที่ใช้เลือกมอเตอร์</p>
+<h3>ใบพัด oversized ทำให้ต้องเปลี่ยนมอเตอร์ไหม</h3>
+<p>ไม่จำเป็นเสมอไปครับ ถ้าผลทดสอบออกมาสูงกว่าสเปก ผู้ผลิตเจียรแต่งลดขนาดใบพัดลงได้โดยไม่ต้องหล่อใหม่ ซึ่งแก้ทั้งเรื่องเฮดและกำลังในคราวเดียว แต่ถ้าระบบต้องใช้เฮดสูงตามที่ทดสอบได้จริงและมอเตอร์ที่ติดตั้งไว้ไม่พอ คำตอบก็คือต้องเปลี่ยนมอเตอร์พร้อมสตาร์ทเตอร์และสายไฟ ซึ่งเป็นค่าใช้จ่ายที่ควรถูกคิดตั้งแต่ตอนเลือกขนาดครั้งแรก</p>
+<h2 id="h-แหล่งอ้างอิง">แหล่งอ้างอิง</h2>
+<ul><li>Robert J. Hart (DuPont), "Motor Size Selection for Centrifugal Pumps", The Pump Handbook Series</li><li>Hydraulic Institute Standards — ค่าเผื่อ TDH ที่ยอมให้เกินจุดออกแบบ และ viscosity correction factors</li><li>FlowCore — เส้นโค้งทดสอบจริงของซีรีส์ EA (<a href="../ea.html">ดูขนาดและเส้นโค้งทั้งซีรีส์</a> · <a href="../selector.html">เลือกปั๊มด้วยโปรแกรม</a>)</li></ul>
+<figure class="poster"><a href="img/motor-size-selection.jpg" target="_blank" rel="noopener"><img src="img/motor-size-selection.jpg" alt="โปสเตอร์สรุป: เลือกขนาดมอเตอร์ปั๊มหอยโข่ง: ทำไม BHP บนเส้นโค้งไม่ใช่คำตอบสุดท้าย" loading="lazy"></a><figcaption>โปสเตอร์สรุปบทความ — คลิกเพื่อเปิดรูปเต็ม</figcaption></figure>
+<!-- /prose -->
+<div class="authorbox">
+<div class="av">ป</div>
+<div>
+<h4>ปฏิภาณ สุขเสงี่ยม</h4>
+<p>Sales Engineer — EPS, Siamraj Public Company Limited — เขียนจากงานเลือกปั๊มและแก้ปัญหาหน้างานจริง</p>
+</div></div>
+<div class="cta-art">
+<h3>ให้ทีมวิศวกรช่วยตรวจระบบคุณไหม</h3>
+<p>ส่งข้อมูลท่อดูด ระดับน้ำ และอัตราการไหลมาให้ทีมวิศวกร FlowCore ตรวจ NPSH กับจุดทำงานให้ — ตอบกลับภายในวันทำการ</p>
+<a class="btn-art" href="../index.html#contact">ขอใบเสนอราคา</a>
+<a class="alt" href="../selector.html">ลองเลือกปั๊มเอง</a>
+</div>
+<div class="tags"><span>มอเตอร์</span><span>BHP</span><span>oversizing</span><span>ซีลเชิงกล</span><span>ความหนืด</span><span>เลือกปั๊ม &amp; Hydraulics</span></div>
+</article>
+<aside class="toc"><b>ในบทความนี้</b><a href="#h-bhp-บนเส้นโค้งคำนวณจากอะไร">BHP บนเส้นโค้งคำนวณจากอะไร</a><a href="#h-ทำไม-bhp-จริงถึงเกินค่าบนเส้นโค้ง-4-ทางที่เจอบ่อย">ทำไม BHP จริงถึงเกินค่าบนเส้นโค้ง — 4 ทางที่เจอบ่อย</a><a href="#h-ตารางสรุป-ปัจจัยที่ทำให้-bhp-สูงกว่าที่คำนวณ">ตารางสรุป: ปัจจัยที่ทำให้ BHP สูงกว่าที่คำนวณ</a><a href="#h-กรณีศึกษา-เส้นโค้งบอก-7-5-hp-แต่เลือกมอเตอร์-10-hp-ก็ยัง-tri">กรณีศึกษา: เส้นโค้งบอก 7.5 hp แต่เลือกมอเตอร์ 10 hp ก็ยัง trip</a><a href="#h-เช็กลิสต์-6-ข้อก่อนเซ็นสั่งมอเตอร์">เช็กลิสต์ 6 ข้อก่อนเซ็นสั่งมอเตอร์</a><a href="#h-คำถามที่พบบ่อย">คำถามที่พบบ่อย</a><a href="#h-แหล่งอ้างอิง">แหล่งอ้างอิง</a><div class="peers"><b>บทความในหมวดเดียวกัน</b><a href="pump-curve-operating-point.html">อ่านเส้นโค้งปั๊มและหา Operating Point: ทำไมจุดทำงานถึงไม่ตรงที่ออกแบบ</a><a href="minimum-flow-5-elements.html">อัตราการไหลขั้นต่ำของปั๊ม: 5 องค์ประกอบที่กำหนดว่าปั๊มเดินต่ำสุดได้เท่าไร</a><a href="oversized-pump-trim.html">ปั๊ม oversized แก้อย่างไร: คำนวณเงินที่หายไป แล้วลดขนาดใบพัด</a><a href="viscosity-effects.html">ของเหลวหนืดทำให้ปั๊มหอยโข่งจ่ายน้อยลงแค่ไหน</a></div></aside>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="fbottom" style="border-top:1px solid var(--line);margin-top:40px;padding:22px 0;font-size:13px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px">
+      <span>© 2026 Siamraj Public Company Limited · FlowCore</span>
+      <span>ตัวเลขเส้นโค้งอ้างอิงจากผลทดสอบผู้ผลิต · ควรยืนยันด้วยโปรแกรมเลือกปั๊ม</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

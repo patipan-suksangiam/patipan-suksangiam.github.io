@@ -22,6 +22,7 @@
 - [Pump Guru — เจียรแต่งขอบใบพัด: overfiling vs underfiling ต่างกันตรงไหน](md/guru/impeller-vane-trimming.md)
 - [Pump Guru — Recirculation ในปั๊ม: อาการ เกณฑ์ค่า S และการดัดแปลงเรือนปั๊ม](md/guru/internal-recirculation.md)
 - [Pump Guru — อัตราการไหลขั้นต่ำของปั๊ม: 5 องค์ประกอบที่กำหนดว่าปั๊มเดินต่ำสุดได้เท่าไร](md/guru/minimum-flow-5-elements.md)
+- [Pump Guru — เลือกขนาดมอเตอร์ปั๊มหอยโข่ง: ทำไม BHP บนเส้นโค้งไม่ใช่คำตอบสุดท้าย](md/guru/motor-size-selection.md)
 - [Pump Guru — NPSHr ไม่คงที่ — ทำไมปั๊มที่เลือกผ่านตอนแรก ยังคาวิเตทตอนเดินจริง](md/guru/npsh-margin-cavitation.md)
 - [Pump Guru — ปั๊ม oversized แก้อย่างไร: คำนวณเงินที่หายไป แล้วลดขนาดใบพัด](md/guru/oversized-pump-trim.md)
 - [Pump Guru — อ่านเส้นโค้งปั๊มและหา Operating Point: ทำไมจุดทำงานถึงไม่ตรงที่ออกแบบ](md/guru/pump-curve-operating-point.md)
@@ -52,6 +53,7 @@
 - [Pump Guru — เจียรแต่งขอบใบพัด: overfiling vs underfiling ต่างกันตรงไหน](guru/impeller-vane-trimming.html)
 - [Pump Guru — Recirculation ในปั๊ม: อาการ เกณฑ์ค่า S และการดัดแปลงเรือนปั๊ม](guru/internal-recirculation.html)
 - [Pump Guru — อัตราการไหลขั้นต่ำของปั๊ม: 5 องค์ประกอบที่กำหนดว่าปั๊มเดินต่ำสุดได้เท่าไร](guru/minimum-flow-5-elements.html)
+- [Pump Guru — เลือกขนาดมอเตอร์ปั๊มหอยโข่ง: ทำไม BHP บนเส้นโค้งไม่ใช่คำตอบสุดท้าย](guru/motor-size-selection.html)
 - [Pump Guru — NPSHr ไม่คงที่ — ทำไมปั๊มที่เลือกผ่านตอนแรก ยังคาวิเตทตอนเดินจริง](guru/npsh-margin-cavitation.html)
 - [Pump Guru — ปั๊ม oversized แก้อย่างไร: คำนวณเงินที่หายไป แล้วลดขนาดใบพัด](guru/oversized-pump-trim.html)
 - [Pump Guru — อ่านเส้นโค้งปั๊มและหา Operating Point: ทำไมจุดทำงานถึงไม่ตรงที่ออกแบบ](guru/pump-curve-operating-point.html)
@@ -73,6 +75,7 @@
 - [เจียรแต่งขอบใบพัด: overfiling vs underfiling ต่างกันตรงไหน](md/guru/impeller-vane-trimming.md) · [impeller-vane-trimming.html](guru/impeller-vane-trimming.html) — เลือกปั๊ม & Hydraulics, เผยแพร่ 2026-12-08
 - [Recirculation ในปั๊ม: อาการ เกณฑ์ค่า S และการดัดแปลงเรือนปั๊ม](md/guru/internal-recirculation.md) · [internal-recirculation.html](guru/internal-recirculation.html) — อาการเสีย & ซ่อมบำรุง, เผยแพร่ 2026-12-08
 - [อัตราการไหลขั้นต่ำของปั๊ม: 5 องค์ประกอบที่กำหนดว่าปั๊มเดินต่ำสุดได้เท่าไร](md/guru/minimum-flow-5-elements.md) · [minimum-flow-5-elements.html](guru/minimum-flow-5-elements.html) — เลือกปั๊ม & Hydraulics, เผยแพร่ 2026-12-08
+- [เลือกขนาดมอเตอร์ปั๊มหอยโข่ง: ทำไม BHP บนเส้นโค้งไม่ใช่คำตอบสุดท้าย](md/guru/motor-size-selection.md) · [motor-size-selection.html](guru/motor-size-selection.html) — เลือกปั๊ม & Hydraulics, เผยแพร่ 2026-12-08
 - [NPSHr ไม่คงที่ — ทำไมปั๊มที่เลือกผ่านตอนแรก ยังคาวิเตทตอนเดินจริง](md/guru/npsh-margin-cavitation.md) · [npsh-margin-cavitation.html](guru/npsh-margin-cavitation.html) — NPSH & Cavitation, เผยแพร่ 2026-12-08
 - [ปั๊ม oversized แก้อย่างไร: คำนวณเงินที่หายไป แล้วลดขนาดใบพัด](md/guru/oversized-pump-trim.md) · [oversized-pump-trim.html](guru/oversized-pump-trim.html) — เลือกปั๊ม & Hydraulics, เผยแพร่ 2026-12-08
 - [อ่านเส้นโค้งปั๊มและหา Operating Point: ทำไมจุดทำงานถึงไม่ตรงที่ออกแบบ](md/guru/pump-curve-operating-point.md) · [pump-curve-operating-point.html](guru/pump-curve-operating-point.html) — เลือกปั๊ม & Hydraulics, เผยแพร่ 2026-12-08

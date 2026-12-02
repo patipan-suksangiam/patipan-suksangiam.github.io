@@ -151,6 +151,36 @@ aside.toc a:hover{color:var(--blue);border-left-color:var(--aqua)}
    }
   },
   {
+   "@type": "FAQPage",
+   "inLanguage": "th-TH",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "ปั๊มสั่นในแนวแกนความถี่ต่ำ ทั้งที่ใบพัดยังสมดุล ควรดูตรงไหน",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "ให้ไปวัด Gap \"A\" ระหว่างแผ่นขอบใบพัดกับเรือนปั๊มก่อนครับ ถ้าระยะนี้ห่างเกิน 0.050 นิ้ว (50 mils) จะเกิด eddy flows ที่ทำให้สั่นในแนวแกนความถี่ต่ำ ค่าที่แนะนำคือคุมไว้ที่ 0.050 นิ้ว การแก้จึงเป็นการปรับระยะมากกว่าไปยุ่งกับใบพัด"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "อยากได้เฮดเพิ่มขึ้น 5% ต้องแต่งขอบด้านไหน",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "ใช้ underfiling คือตะไบเนื้อโลหะออกจากด้านใต้ของขอบใบพัดครับ วิธีนี้ขยายพื้นที่ทางออกของช่องไหล ทำให้เฮดขึ้นได้ประมาณ 5% ณ จุด BEP และประสิทธิภาพขึ้นเล็กน้อย ข้อแลกเปลี่ยนคือปลายใบพัดจะบางลง จึงต้องคุมความหนาไว้ไม่ให้ต่ำกว่า 1/8 นิ้ว"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "เจียรปลายใบพัดบางได้แค่ไหนถึงจะยังปลอดภัย",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "ขอบเขตขึ้นกับว่าแต่งด้านไหนครับ Overfiling ต้องเหลือความหนาปลายใบพัดสูงสุดไม่เกิน 3/8 นิ้ว ส่วน underfiling ห้ามต่ำกว่า 1/8 นิ้ว (0.125 นิ้ว) เด็ดขาด และต้องระวังเป็นพิเศษในปั๊มพลังงานสูงที่เกิน 200 HP หรือมีเฮดต่อสเตจเกิน 650 ฟุต เพราะปลายใบพัดรับทั้ง static stress และ dynamic stress สูง"
+     }
+    }
+   ]
+  },
+  {
    "@type": "BreadcrumbList",
    "itemListElement": [
     {
@@ -197,7 +227,7 @@ aside.toc a:hover{color:var(--blue);border-left-color:var(--aqua)}
 <h1>เจียรแต่งขอบใบพัด: overfiling vs underfiling ต่างกันตรงไหน</h1>
 <div class="art-meta">
 <span class="pill">เลือกปั๊ม &amp; Hydraulics</span>
-<span>อ่านประมาณ 10 นาที</span>
+<span>อ่านประมาณ 12 นาที</span>
 <span>โดย ปฏิภาณ สุขเสงี่ยม</span>
 <span>ปรับปรุง 2026-12-08</span>
 </div>
@@ -239,7 +269,15 @@ aside.toc a:hover{color:var(--blue);border-left-color:var(--aqua)}
 <ul><li>เลือกเทคนิคให้ตรงเป้าหมาย:</li><li>เลือกใช้ Overfiling เมื่อทำการตัดแต่งเส้นผ่านศูนย์กลางใบพัดแล้วต้องการแก้ไขมุมทางออกใบพัดให้คืนสู่สเปกเดิมและลด Hydraulic Hammer</li></ul>
 <ul><li>เลือกใช้ Underfiling เมื่อต้องการเพิ่ม Head ของปั๊มขึ้นประมาณ 5% ณ จุด BEP</li><li>รักษาความหนาขั้นต่ำเพื่อความปลอดภัย: ห้ามเจียรแต่งปลายใบพัดจนมีความหนาน้อยกว่า 1/8 นิ้ว ในการทำ Underfiling โดยเด็ดขาด โดยเฉพาะในปั๊มพลังงานสูง (&gt; 200 HP และ &gt; 650 feet head/stage) เพื่อป้องกันใบพัดแตกหักเสียหายจากความเค้น Static และ Dynamic Stress</li></ul>
 <blockquote>ข้อสังเกตสำคัญ: การปรับเปลี่ยนมุมและความหนาบริเวณปลายใบพัดอย่างถูกต้องและแม่นยำ มิใช่เพียงแค่การปรับแต่งมิติตามหลักกลศาสตร์เคุณั้น แต่คือหัวใจสำคัญของการลดพลังงานสูญเสียทางไฮดรอลิกส์ เพิ่มประสิทธิภาพการส่งจ่ายน้ำ และยืดอายุการใช้งานของปั๊มหอยโข่งอย่างยั่งยืน</blockquote>
+<h2 id="h-คำถามที่พบบ่อย">คำถามที่พบบ่อย</h2>
+<h3>ปั๊มสั่นในแนวแกนความถี่ต่ำ ทั้งที่ใบพัดยังสมดุล ควรดูตรงไหน</h3>
+<p>ให้ไปวัด Gap "A" ระหว่างแผ่นขอบใบพัดกับเรือนปั๊มก่อนครับ ถ้าระยะนี้ห่างเกิน 0.050 นิ้ว (50 mils) จะเกิด eddy flows ที่ทำให้สั่นในแนวแกนความถี่ต่ำ ค่าที่แนะนำคือคุมไว้ที่ 0.050 นิ้ว การแก้จึงเป็นการปรับระยะมากกว่าไปยุ่งกับใบพัด</p>
+<h3>อยากได้เฮดเพิ่มขึ้น 5% ต้องแต่งขอบด้านไหน</h3>
+<p>ใช้ underfiling คือตะไบเนื้อโลหะออกจากด้านใต้ของขอบใบพัดครับ วิธีนี้ขยายพื้นที่ทางออกของช่องไหล ทำให้เฮดขึ้นได้ประมาณ 5% ณ จุด BEP และประสิทธิภาพขึ้นเล็กน้อย ข้อแลกเปลี่ยนคือปลายใบพัดจะบางลง จึงต้องคุมความหนาไว้ไม่ให้ต่ำกว่า 1/8 นิ้ว</p>
+<h3>เจียรปลายใบพัดบางได้แค่ไหนถึงจะยังปลอดภัย</h3>
+<p>ขอบเขตขึ้นกับว่าแต่งด้านไหนครับ Overfiling ต้องเหลือความหนาปลายใบพัดสูงสุดไม่เกิน 3/8 นิ้ว ส่วน underfiling ห้ามต่ำกว่า 1/8 นิ้ว (0.125 นิ้ว) เด็ดขาด และต้องระวังเป็นพิเศษในปั๊มพลังงานสูงที่เกิน 200 HP หรือมีเฮดต่อสเตจเกิน 650 ฟุต เพราะปลายใบพัดรับทั้ง static stress และ dynamic stress สูง</p>
 <figure class="poster"><a href="img/impeller-vane-trimming.jpg" target="_blank" rel="noopener"><img src="img/impeller-vane-trimming.jpg" alt="โปสเตอร์สรุป: เจียรแต่งขอบใบพัด: overfiling vs underfiling ต่างกันตรงไหน" loading="lazy"></a><figcaption>โปสเตอร์สรุปบทความ — คลิกเพื่อเปิดรูปเต็ม</figcaption></figure>
+<!-- /prose -->
 <div class="authorbox">
 <div class="av">ป</div>
 <div>
@@ -254,7 +292,7 @@ aside.toc a:hover{color:var(--blue);border-left-color:var(--aqua)}
 </div>
 <div class="tags"><span>Impeller Trim</span><span>Vane</span><span>Filing</span><span>สั่นสะเทือน</span><span>เลือกปั๊ม &amp; Hydraulics</span></div>
 </article>
-<aside class="toc"><b>ในบทความนี้</b><a href="#h-บทนำและปรากฏการณ์พื้นฐานทางไฮดรอลิกส์-introduction-hydraulic">บทนำและปรากฏการณ์พื้นฐานทางไฮดรอลิกส์ (Introduction &amp; Hydraulic Phenomena)</a><a href="#h-เจาะลึกเทคนิคการเจียรแต่งขอบใบพัดปั๊ม-impeller-vane-edge-mod">เจาะลึกเทคนิคการเจียรแต่งขอบใบพัดปั๊ม (Impeller Vane Edge Modification Techniques)</a><a href="#h-สรุปการเปรียบเทียบเชิงสังเคราะห์-overfiling-vs-underfiling">สรุปการเปรียบเทียบเชิงสังเคราะห์: Overfiling vs. Underfiling</a><a href="#h-ข้อสรุปและข้อควรปฏิบัติสำหรับช่างเทคนิค-summary-practical-ke">ข้อสรุปและข้อควรปฏิบัติสำหรับช่างเทคนิค (Summary &amp; Practical Key Takeaways)</a><div class="peers"><b>บทความในหมวดเดียวกัน</b><a href="pump-curve-operating-point.html">อ่านเส้นโค้งปั๊มและหา Operating Point: ทำไมจุดทำงานถึงไม่ตรงที่ออกแบบ</a><a href="minimum-flow-5-elements.html">อัตราการไหลขั้นต่ำของปั๊ม: 5 องค์ประกอบที่กำหนดว่าปั๊มเดินต่ำสุดได้เท่าไร</a><a href="oversized-pump-trim.html">ปั๊ม oversized แก้อย่างไร: คำนวณเงินที่หายไป แล้วลดขนาดใบพัด</a><a href="viscosity-effects.html">ของเหลวหนืดทำให้ปั๊มหอยโข่งจ่ายน้อยลงแค่ไหน</a></div></aside>
+<aside class="toc"><b>ในบทความนี้</b><a href="#h-บทนำและปรากฏการณ์พื้นฐานทางไฮดรอลิกส์-introduction-hydraulic">บทนำและปรากฏการณ์พื้นฐานทางไฮดรอลิกส์ (Introduction &amp; Hydraulic Phenomena)</a><a href="#h-เจาะลึกเทคนิคการเจียรแต่งขอบใบพัดปั๊ม-impeller-vane-edge-mod">เจาะลึกเทคนิคการเจียรแต่งขอบใบพัดปั๊ม (Impeller Vane Edge Modification Techniques)</a><a href="#h-สรุปการเปรียบเทียบเชิงสังเคราะห์-overfiling-vs-underfiling">สรุปการเปรียบเทียบเชิงสังเคราะห์: Overfiling vs. Underfiling</a><a href="#h-ข้อสรุปและข้อควรปฏิบัติสำหรับช่างเทคนิค-summary-practical-ke">ข้อสรุปและข้อควรปฏิบัติสำหรับช่างเทคนิค (Summary &amp; Practical Key Takeaways)</a><a href="#h-คำถามที่พบบ่อย">คำถามที่พบบ่อย</a><div class="peers"><b>บทความในหมวดเดียวกัน</b><a href="pump-curve-operating-point.html">อ่านเส้นโค้งปั๊มและหา Operating Point: ทำไมจุดทำงานถึงไม่ตรงที่ออกแบบ</a><a href="minimum-flow-5-elements.html">อัตราการไหลขั้นต่ำของปั๊ม: 5 องค์ประกอบที่กำหนดว่าปั๊มเดินต่ำสุดได้เท่าไร</a><a href="oversized-pump-trim.html">ปั๊ม oversized แก้อย่างไร: คำนวณเงินที่หายไป แล้วลดขนาดใบพัด</a><a href="viscosity-effects.html">ของเหลวหนืดทำให้ปั๊มหอยโข่งจ่ายน้อยลงแค่ไหน</a></div></aside>
 </div>
 
 <footer>

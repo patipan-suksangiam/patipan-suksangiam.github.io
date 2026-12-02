@@ -151,6 +151,36 @@ aside.toc a:hover{color:var(--blue);border-left-color:var(--aqua)}
    }
   },
   {
+   "@type": "FAQPage",
+   "inLanguage": "th-TH",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "โรเตอร์เพิ่งถ่วงสมดุลมา แต่พอต่อ coupling กลับเข้าไปแล้วปั๊มสั่นหนัก เกิดจากอะไร",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "ปัญหาอยู่ที่ coupling มากกว่าตัวโรเตอร์ครับ API 610 7th Edition ข้อ 3.2.7 ยอมให้ coupling ตาม AGMA 515.02 Class 8 มีความเยื้องศูนย์ได้ถึง 2,000 µin ซึ่งที่ 3,600 rpm เทียบเท่าเกรด G-19.2 ขณะที่โรเตอร์ปั๊มเองถูกกำหนดด้วยเกณฑ์ RUB = 4W/N ที่เทียบเท่า G-0.67 ต่างกันเกือบ 60 เท่าเมื่อคิดรวมระบบ สมดุลของเครื่องจึงเปลี่ยนทันทีทุกครั้งที่ถอดประกอบ"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "ปั๊มที่หมุน 3,600 rpm ควรใช้เกณฑ์ถ่วงสมดุลตัวไหน",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "ถ้าเป็นงานปั๊มตาม API 610 7th Edition เกณฑ์คือ RUB = 4W/N ซึ่งเทียบเท่าเกรด G-0.67 ครับ เข้มงวดกว่า ISO 1940 ที่แนะนำ G-6.3 และ G-2.5 สำหรับชิ้นส่วนปั๊มทั่วไปอยู่มาก ถ้าคู่สัญญาอ้างแค่ว่าให้ตาม ISO 1940 ควรถามกลับให้ชัดว่าใช้เกรดไหนและที่ความเร็วรอบเท่าไร"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "จะรู้ได้ยังไงว่าโรเตอร์ตัวนี้ถ่วงสมดุล 2 ระนาบพอ หรือต้องหลายระนาบ",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "ดูที่ความเร็วใช้งานเทียบกับความเร็ววิกฤตลำดับที่หนึ่งครับ ถ้าทำงานต่ำกว่า (ω < ωn) ถือเป็น rigid rotor ถ่วง 2 ระนาบก็ครอบคลุมทุกความเร็วใช้งาน แต่ถ้าทำงานสูงกว่านั้นโรเตอร์จะแอ่นตัว ต้องใช้ตั้งแต่ 3 ระนาบขึ้นไปตาม ISO 5406 และ ISO 5343 พร้อมคุม amplification factor ไม่ให้เกิน 3.75"
+     }
+    }
+   ]
+  },
+  {
    "@type": "BreadcrumbList",
    "itemListElement": [
     {
@@ -197,7 +227,7 @@ aside.toc a:hover{color:var(--blue);border-left-color:var(--aqua)}
 <h1>เกณฑ์ถ่วงสมดุลโรเตอร์: เลือก UFM / SEM / SCVM ให้ตรงงาน</h1>
 <div class="art-meta">
 <span class="pill">มาตรฐาน วัสดุ &amp; ซีล</span>
-<span>อ่านประมาณ 18 นาที</span>
+<span>อ่านประมาณ 20 นาที</span>
 <span>โดย ปฏิภาณ สุขเสงี่ยม</span>
 <span>ปรับปรุง 2026-12-08</span>
 </div>
@@ -240,8 +270,7 @@ aside.toc a:hover{color:var(--blue);border-left-color:var(--aqua)}
 <p>เนื่องจากพฤติกรรมของโรเตอร์มีความแตกต่างกันตามสภาวะทางพลศาสตร์ อุตสาหกรรมจึงได้พัฒนาเกณฑ์มาตรฐานหลักขึ้นมา 3 แนวทางเพื่อใช้กำหนดขอบเขตความไม่สมดุลที่ยอมรับได้</p>
 <h2 id="h-3-วิธีหลักในการกำหนดเกณฑ์มาตรฐานการถ่วงสมดุล-three-major-bal">3 วิธีหลักในการกำหนดเกณฑ์มาตรฐานการถ่วงสมดุล (Three Major Balancing Criteria Methods)</h2>
 <p>อุตสาหกรรมเครื่องจักรหมุนใช้เกณฑ์มาตรฐานในการถ่วงสมดุล 3 วิธีหลัก ซึ่งมีปรัชญาและสูตรคำนวณทางวิศวกรรมที่แตกต่างกันอย่างชัดเจน:</p>
-<p>Method (UFM) Method (SEM) Method (SCVM)</p>
-<p>(เช่น API 610 6th Ed) (เช่น AGMA 515.02) (เช่น ISO 1940, API 610 7th Ed)</p>
+<div class="tblwrap"><table><thead><tr><th>วิธี</th><th>มาตรฐานตัวอย่าง</th><th>เกณฑ์หลักที่ใช้กำหนด</th></tr></thead><tbody><tr><td>Unbalanced Force Method (UFM)</td><td>API 610 6th Ed</td><td>จำกัดแรงไม่สมดุล <code>UBF = 0.10 W</code></td></tr><tr><td>Specified Eccentricity Method (SEM)</td><td>AGMA 515.02</td><td>จำกัดระยะเยื้องศูนย์ <code>e</code> ให้คงที่ทุกความเร็วรอบ</td></tr><tr><td>Specified Circular Velocity Method (SCVM)</td><td>ISO 1940, API 610 7th Ed</td><td>จำกัดความเร็วเชิงวงกลมด้วย <code>RUB = 4W/N</code></td></tr></tbody></table></div>
 <h3>Unbalanced Force Method (UFM) - วิธีควบคุมแรงไม่สมดุล</h3>
 <ul><li>หลักการและปรัชญา: จำกัดความไม่สมดุลตกค้างเพื่อไม่ให้เกิดแรงพลศาสตร์หนีศูนย์กลาง (<code>UBF</code>) เกินกว่าเปอร์เซ็นต์ที่กำหนดของน้ำหนักสถิตโรเตอร์ (<code>W</code>)</li><li>มาตรฐานอ้างอิง: API Standard 610 6th Edition กำหนดให้แรงไม่สมดุลสูงสุดไม่เกิน 10% ของน้ำหนักสถิตโรเตอร์ (<code>UBF = 0.10 W</code>)</li></ul>
 <ul><li>นัยสำคัญ: มุ่งเน้นการปกป้องตลับลูกปืนโดยตรง ทำให้ค่าความไม่สมดุลตกค้างที่ยอมรับได้ถูกจำกัดอย่างเข้มงวดตามพฤติกรรม <code>1/N^2</code> เมื่อความเร็วรอบสูงขึ้น</li></ul>
@@ -263,7 +292,15 @@ aside.toc a:hover{color:var(--blue);border-left-color:var(--aqua)}
 <h3>ข้อคิดทองคำ 3: เลือกใช้เกณฑ์มาตรฐานให้ตรงกับคุณลักษณะงานวิศวกรรม</h3>
 <ul><li>UFM (API 610 6th): เหมาะสำหรับงานที่ต้องการจำกัดแรงกระแทกสลักและตลับลูกปืน (<code>UBF \propto 1/N^2</code>)</li><li>SEM (AGMA 515.02): เหมาะสำหรับชิ้นส่วนประกอบและ Coupling ที่อิงกับค่าความเผื่อทางการผลิต (<code>e</code> คงที่)</li></ul>
 <ul><li>SCVM (ISO 1940 / API 610 7th): อิงความเค้นและความเหมือนกันทางกลศาสตร์ โดย API 610 7th Ed มอบเกรด G-0.67 เพื่อความน่าเชื่อถือและความเสถียรสูงสุดในการใช้งานระยะยาว</li></ul>
+<h2 id="h-คำถามที่พบบ่อย">คำถามที่พบบ่อย</h2>
+<h3>โรเตอร์เพิ่งถ่วงสมดุลมา แต่พอต่อ coupling กลับเข้าไปแล้วปั๊มสั่นหนัก เกิดจากอะไร</h3>
+<p>ปัญหาอยู่ที่ coupling มากกว่าตัวโรเตอร์ครับ API 610 7th Edition ข้อ 3.2.7 ยอมให้ coupling ตาม AGMA 515.02 Class 8 มีความเยื้องศูนย์ได้ถึง 2,000 µin ซึ่งที่ 3,600 rpm เทียบเท่าเกรด G-19.2 ขณะที่โรเตอร์ปั๊มเองถูกกำหนดด้วยเกณฑ์ RUB = 4W/N ที่เทียบเท่า G-0.67 ต่างกันเกือบ 60 เท่าเมื่อคิดรวมระบบ สมดุลของเครื่องจึงเปลี่ยนทันทีทุกครั้งที่ถอดประกอบ</p>
+<h3>ปั๊มที่หมุน 3,600 rpm ควรใช้เกณฑ์ถ่วงสมดุลตัวไหน</h3>
+<p>ถ้าเป็นงานปั๊มตาม API 610 7th Edition เกณฑ์คือ RUB = 4W/N ซึ่งเทียบเท่าเกรด G-0.67 ครับ เข้มงวดกว่า ISO 1940 ที่แนะนำ G-6.3 และ G-2.5 สำหรับชิ้นส่วนปั๊มทั่วไปอยู่มาก ถ้าคู่สัญญาอ้างแค่ว่าให้ตาม ISO 1940 ควรถามกลับให้ชัดว่าใช้เกรดไหนและที่ความเร็วรอบเท่าไร</p>
+<h3>จะรู้ได้ยังไงว่าโรเตอร์ตัวนี้ถ่วงสมดุล 2 ระนาบพอ หรือต้องหลายระนาบ</h3>
+<p>ดูที่ความเร็วใช้งานเทียบกับความเร็ววิกฤตลำดับที่หนึ่งครับ ถ้าทำงานต่ำกว่า (ω &lt; ωn) ถือเป็น rigid rotor ถ่วง 2 ระนาบก็ครอบคลุมทุกความเร็วใช้งาน แต่ถ้าทำงานสูงกว่านั้นโรเตอร์จะแอ่นตัว ต้องใช้ตั้งแต่ 3 ระนาบขึ้นไปตาม ISO 5406 และ ISO 5343 พร้อมคุม amplification factor ไม่ให้เกิน 3.75</p>
 <figure class="poster"><a href="img/rotor-balancing-criteria.jpg" target="_blank" rel="noopener"><img src="img/rotor-balancing-criteria.jpg" alt="โปสเตอร์สรุป: เกณฑ์ถ่วงสมดุลโรเตอร์: เลือก UFM / SEM / SCVM ให้ตรงงาน" loading="lazy"></a><figcaption>โปสเตอร์สรุปบทความ — คลิกเพื่อเปิดรูปเต็ม</figcaption></figure>
+<!-- /prose -->
 <div class="authorbox">
 <div class="av">ป</div>
 <div>
@@ -278,7 +315,7 @@ aside.toc a:hover{color:var(--blue);border-left-color:var(--aqua)}
 </div>
 <div class="tags"><span>Balancing</span><span>ISO 1940</span><span>API 610</span><span>สั่นสะเทือน</span><span>มาตรฐาน วัสดุ &amp; ซีล</span></div>
 </article>
-<aside class="toc"><b>ในบทความนี้</b><a href="#h-บทนำและความสำคัญของการถ่วงสมดุล-introduction-system-perspect">บทนำและความสำคัญของการถ่วงสมดุล (Introduction &amp; System Perspective)</a><a href="#h-ถอดรหัสคำศัพท์พื้นฐาน-4-คำสำคัญของการถ่วงสมดุล-core-terminol">ถอดรหัสคำศัพท์พื้นฐาน 4 คำสำคัญของการถ่วงสมดุล (Core Terminology &amp; Definitions)</a><a href="#h-การเปรียบเทียบเชิงลึก-rigid-rotor-vs-flexible-rotor-rotor-cl">การเปรียบเทียบเชิงลึก: Rigid Rotor vs. Flexible Rotor (Rotor Classification Comparison)</a><a href="#h-3-วิธีหลักในการกำหนดเกณฑ์มาตรฐานการถ่วงสมดุล-three-major-bal">3 วิธีหลักในการกำหนดเกณฑ์มาตรฐานการถ่วงสมดุล (Three Major Balancing Criteria Methods)</a><a href="#h-สรุปประเด็นสำคัญสำหรับผู้เริ่มต้น-key-takeaways-for-beginner">สรุปประเด็นสำคัญสำหรับผู้เริ่มต้น (Key Takeaways for Beginners)</a></aside>
+<aside class="toc"><b>ในบทความนี้</b><a href="#h-บทนำและความสำคัญของการถ่วงสมดุล-introduction-system-perspect">บทนำและความสำคัญของการถ่วงสมดุล (Introduction &amp; System Perspective)</a><a href="#h-ถอดรหัสคำศัพท์พื้นฐาน-4-คำสำคัญของการถ่วงสมดุล-core-terminol">ถอดรหัสคำศัพท์พื้นฐาน 4 คำสำคัญของการถ่วงสมดุล (Core Terminology &amp; Definitions)</a><a href="#h-การเปรียบเทียบเชิงลึก-rigid-rotor-vs-flexible-rotor-rotor-cl">การเปรียบเทียบเชิงลึก: Rigid Rotor vs. Flexible Rotor (Rotor Classification Comparison)</a><a href="#h-3-วิธีหลักในการกำหนดเกณฑ์มาตรฐานการถ่วงสมดุล-three-major-bal">3 วิธีหลักในการกำหนดเกณฑ์มาตรฐานการถ่วงสมดุล (Three Major Balancing Criteria Methods)</a><a href="#h-สรุปประเด็นสำคัญสำหรับผู้เริ่มต้น-key-takeaways-for-beginner">สรุปประเด็นสำคัญสำหรับผู้เริ่มต้น (Key Takeaways for Beginners)</a><a href="#h-คำถามที่พบบ่อย">คำถามที่พบบ่อย</a></aside>
 </div>
 
 <footer>

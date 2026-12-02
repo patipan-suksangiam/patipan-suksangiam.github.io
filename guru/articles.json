@@ -16,7 +16,7 @@
    "date_modified": "2026-12-08",
    "author": "ปฏิภาณ สุขเสงี่ยม",
    "role": "Sales Engineer — EPS, Siamraj Public Company Limited",
-   "read_min": 16,
+   "read_min": 18,
    "file": "guru/bearing-preload-dacb.html"
   },
   {
@@ -33,7 +33,7 @@
    "date_modified": "2026-12-08",
    "author": "ปฏิภาณ สุขเสงี่ยม",
    "role": "Sales Engineer — EPS, Siamraj Public Company Limited",
-   "read_min": 11,
+   "read_min": 12,
    "file": "guru/cavitation-two-stages.html"
   },
   {
@@ -50,7 +50,7 @@
    "date_modified": "2026-12-08",
    "author": "ปฏิภาณ สุขเสงี่ยม",
    "role": "Sales Engineer — EPS, Siamraj Public Company Limited",
-   "read_min": 10,
+   "read_min": 12,
    "file": "guru/impeller-vane-trimming.html"
   },
   {
@@ -67,7 +67,7 @@
    "date_modified": "2026-12-08",
    "author": "ปฏิภาณ สุขเสงี่ยม",
    "role": "Sales Engineer — EPS, Siamraj Public Company Limited",
-   "read_min": 14,
+   "read_min": 16,
    "file": "guru/internal-recirculation.html"
   },
   {
@@ -84,8 +84,25 @@
    "date_modified": "2026-12-08",
    "author": "ปฏิภาณ สุขเสงี่ยม",
    "role": "Sales Engineer — EPS, Siamraj Public Company Limited",
-   "read_min": 25,
+   "read_min": 27,
    "file": "guru/minimum-flow-5-elements.html"
+  },
+  {
+   "slug": "motor-size-selection",
+   "title": "เลือกขนาดมอเตอร์ปั๊มหอยโข่ง: ทำไม BHP บนเส้นโค้งไม่ใช่คำตอบสุดท้าย",
+   "description": "BHP = (TDH × อัตราการไหล × ความถ่วงจำเพาะ) ÷ (3960 × ประสิทธิภาพ) แต่ของจริงเกินได้หลายทางพร้อมกัน — TDH ที่เทสต์เกินได้ 8% ใบพัดเกินได้ถึง 20% ซีลกินเพิ่ม 1–2 hp ของเหลวหนืดตอนสตาร์ท และปั๊มที่สึก วิธีเลือกมอเตอร์ให้พอดีโดยไม่ต้องเผื่อทั้งระบบ",
+   "cluster": "sizing",
+   "cluster_label": "เลือกปั๊ม & Hydraulics",
+   "primary_query": "เลือกขนาดมอเตอร์ปั๊มหอยโข่งอย่างไร",
+   "cover": "img/motor-size-selection.jpg",
+   "tags": "มอเตอร์,BHP,oversizing,ซีลเชิงกล,ความหนืด",
+   "order": "8",
+   "date_published": "2026-12-08",
+   "date_modified": "2026-12-08",
+   "author": "ปฏิภาณ สุขเสงี่ยม",
+   "role": "Sales Engineer — EPS, Siamraj Public Company Limited",
+   "read_min": 11,
+   "file": "guru/motor-size-selection.html"
   },
   {
    "slug": "npsh-margin-cavitation",
@@ -116,7 +133,7 @@
    "date_modified": "2026-12-08",
    "author": "ปฏิภาณ สุขเสงี่ยม",
    "role": "Sales Engineer — EPS, Siamraj Public Company Limited",
-   "read_min": 19,
+   "read_min": 21,
    "file": "guru/oversized-pump-trim.html"
   },
   {
@@ -133,7 +150,7 @@
    "date_modified": "2026-12-08",
    "author": "ปฏิภาณ สุขเสงี่ยม",
    "role": "Sales Engineer — EPS, Siamraj Public Company Limited",
-   "read_min": 11,
+   "read_min": 13,
    "file": "guru/pump-curve-operating-point.html"
   },
   {
@@ -150,7 +167,7 @@
    "date_modified": "2026-12-08",
    "author": "ปฏิภาณ สุขเสงี่ยม",
    "role": "Sales Engineer — EPS, Siamraj Public Company Limited",
-   "read_min": 17,
+   "read_min": 18,
    "file": "guru/pump-efficiency-bep.html"
   },
   {
@@ -167,7 +184,7 @@
    "date_modified": "2026-12-08",
    "author": "ปฏิภาณ สุขเสงี่ยม",
    "role": "Sales Engineer — EPS, Siamraj Public Company Limited",
-   "read_min": 18,
+   "read_min": 20,
    "file": "guru/rotor-balancing-criteria.html"
   },
   {
@@ -184,7 +201,7 @@
    "date_modified": "2026-12-08",
    "author": "ปฏิภาณ สุขเสงี่ยม",
    "role": "Sales Engineer — EPS, Siamraj Public Company Limited",
-   "read_min": 17,
+   "read_min": 19,
    "file": "guru/rpm-npshr-affinity.html"
   },
   {
@@ -201,7 +218,7 @@
    "date_modified": "2026-12-08",
    "author": "ปฏิภาณ สุขเสงี่ยม",
    "role": "Sales Engineer — EPS, Siamraj Public Company Limited",
-   "read_min": 12,
+   "read_min": 13,
    "file": "guru/shutoff-head-estimate.html"
   },
   {
@@ -218,7 +235,7 @@
    "date_modified": "2026-12-08",
    "author": "ปฏิภาณ สุขเสงี่ยม",
    "role": "Sales Engineer — EPS, Siamraj Public Company Limited",
-   "read_min": 20,
+   "read_min": 21,
    "file": "guru/suction-piping-5-rules.html"
   },
   {
@@ -235,7 +252,7 @@
    "date_modified": "2026-12-08",
    "author": "ปฏิภาณ สุขเสงี่ยม",
    "role": "Sales Engineer — EPS, Siamraj Public Company Limited",
-   "read_min": 11,
+   "read_min": 13,
    "file": "guru/venting-air-lock.html"
   },
   {
@@ -252,7 +269,7 @@
    "date_modified": "2026-12-08",
    "author": "ปฏิภาณ สุขเสงี่ยม",
    "role": "Sales Engineer — EPS, Siamraj Public Company Limited",
-   "read_min": 19,
+   "read_min": 20,
    "file": "guru/viscosity-effects.html"
   }
  ]

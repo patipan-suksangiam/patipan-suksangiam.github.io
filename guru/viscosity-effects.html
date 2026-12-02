@@ -151,6 +151,36 @@ aside.toc a:hover{color:var(--blue);border-left-color:var(--aqua)}
    }
   },
   {
+   "@type": "FAQPage",
+   "inLanguage": "th-TH",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "ปั๊มสำหรับน้ำมันหนืดจ่ายได้น้อยกว่ากราฟในแคตตาล็อก ทำไมเป็นแบบนั้น",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "กราฟในแคตตาล็อกทดสอบด้วยน้ำทั้งนั้น พอความหนืดสูงขึ้น แรงฉุดความเสียดทานบนใบพัดจะทำให้ Q, H และประสิทธิภาพลดลงพร้อมกัน ขณะที่กำลังที่ต้องใช้เพิ่มขึ้นจาก disk friction loss ถ้าเอาคราฟน้ำไปใช้กับของเหลวหนืดตรง ๆ ก็จะประเมินกำลังต่ำเกินจริงและมอเตอร์มีสิทธิ์ overload ครับ"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "จะเลือกปั๊มให้ของเหลวหนืด ต้องเริ่มคำนวณจากอะไรก่อน",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "เริ่มจากหาตัวปรับแก้ C_Q, C_H1.0 และ C_η จาก nomogram หรือสมการ pseudocapacity ของ Hydraulic Institute แล้วแปลงสภาวะหนืดกลับเป็นสภาวะน้ำด้วย Q_water = Q/C_Q และ H_water = H/C_H1.0 จากนั้นจึงเลือกปั๊มจากกราฟน้ำแล้วค่อยคำนวณกำลังจริงกลับมาที่สภาวะหนืดครับ"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "ความหนืดสูงสุดที่ปั๊มหนึ่งตัวรับได้ ดูจากอะไร",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "ดูที่ขนาดท่อทางส่งเป็นหลัก ตามสมการ Viscosity_max = 300 × (D_outlet - 1) ซึ่งให้หน่วยเป็น SSU และ D เป็นนิ้ว ปั๊มขนาดเล็กจะไวต่อของไหลหนืดมากกว่าปั๊มใหญ่เพราะช่องทางการไหลภายในแคบกว่า ถ้าความหนืดเกินขีดนี้ควรพิจารณาปั๊มชนิดอื่นครับ"
+     }
+    }
+   ]
+  },
+  {
    "@type": "BreadcrumbList",
    "itemListElement": [
     {
@@ -197,7 +227,7 @@ aside.toc a:hover{color:var(--blue);border-left-color:var(--aqua)}
 <h1>ของเหลวหนืดทำให้ปั๊มหอยโข่งจ่ายน้อยลงแค่ไหน</h1>
 <div class="art-meta">
 <span class="pill">เลือกปั๊ม &amp; Hydraulics</span>
-<span>อ่านประมาณ 19 นาที</span>
+<span>อ่านประมาณ 20 นาที</span>
 <span>โดย ปฏิภาณ สุขเสงี่ยม</span>
 <span>ปรับปรุง 2026-12-08</span>
 </div>
@@ -268,7 +298,15 @@ aside.toc a:hover{color:var(--blue);border-left-color:var(--aqua)}
 <ul><li>คำนวณหาตัวปรับแก้ (<code>C_{H1.0}, C_Q, C_\eta</code>): จาก Nomogram ของ Hydraulic Institute Standards หรือสมการพหุนาม Pseudocapacity</li><li>แปลงสภาวะการทำงานของของไหลหนืด ให้เป็นสภาวะน้ำมาตรฐาน (Water-based Equivalent): <code>H_{water} = \frac{H_{viscous\ service}}{C_{H1.0}}</code> <code>Q_{water} = \frac{Q_{viscous\ service}}{C_Q}</code> (ข้อสังเกต: ที่สภาวะออกแบบมาตรฐาน ณ จุด BEP หรือ 100% Capacity ต้องใช้ตัวปรับแก้ <code>C_{H1.0}</code> โดยเฉพาะในการคำนวณ <code>H_{water}</code>)</li></ul>
 <ul><li>เลือกปั๊มจากกราฟน้ำมาตรฐาน: ค้นหาปั๊มในแคตตาล็อกที่มีคุณสมบัติตาม <code>H_{water}</code> และ <code>Q_{water}</code> จากนั้นอ่านค่าประสิทธิภาพบนน้ำ (<code>\eta_{water}</code>)</li><li>คำนวณประสิทธิภาพจริงและกำลังแรงม้าที่ต้องใช้ในสภาวะหนืด: <code>\eta_{viscous\ service} = \eta_{water} × C_\eta</code> <code>HP_{viscous\ service} = \frac{Q_{viscous\ service} × H_{viscous\ service} × sp\ gr}{3,960 × \eta_{viscous\ service}}</code></li></ul>
 <p>(หมายเหตุ: <code>sp\ gr</code> คือ ค่าถ่วงจำเพาะ หรือ Specific Gravity ของของไหลหนืด และวิศวกรต้องตรวจสอบกำลังที่ต้องใช้ ณ สภาวะ Off-design หรือสภาวะเริ่มต้นระบบ Start-up อยู่เสมอ เพื่อป้องกันปัญหามอเตอร์ไหม้หรือทริป)</p>
+<h2 id="h-คำถามที่พบบ่อย">คำถามที่พบบ่อย</h2>
+<h3>ปั๊มสำหรับน้ำมันหนืดจ่ายได้น้อยกว่ากราฟในแคตตาล็อก ทำไมเป็นแบบนั้น</h3>
+<p>กราฟในแคตตาล็อกทดสอบด้วยน้ำทั้งนั้น พอความหนืดสูงขึ้น แรงฉุดความเสียดทานบนใบพัดจะทำให้ Q, H และประสิทธิภาพลดลงพร้อมกัน ขณะที่กำลังที่ต้องใช้เพิ่มขึ้นจาก disk friction loss ถ้าเอาคราฟน้ำไปใช้กับของเหลวหนืดตรง ๆ ก็จะประเมินกำลังต่ำเกินจริงและมอเตอร์มีสิทธิ์ overload ครับ</p>
+<h3>จะเลือกปั๊มให้ของเหลวหนืด ต้องเริ่มคำนวณจากอะไรก่อน</h3>
+<p>เริ่มจากหาตัวปรับแก้ <code>C_Q</code>, <code>C_H1.0</code> และ <code>C_η</code> จาก nomogram หรือสมการ pseudocapacity ของ Hydraulic Institute แล้วแปลงสภาวะหนืดกลับเป็นสภาวะน้ำด้วย <code>Q_water = Q/C_Q</code> และ <code>H_water = H/C_H1.0</code> จากนั้นจึงเลือกปั๊มจากกราฟน้ำแล้วค่อยคำนวณกำลังจริงกลับมาที่สภาวะหนืดครับ</p>
+<h3>ความหนืดสูงสุดที่ปั๊มหนึ่งตัวรับได้ ดูจากอะไร</h3>
+<p>ดูที่ขนาดท่อทางส่งเป็นหลัก ตามสมการ <code>Viscosity_max = 300 × (D_outlet - 1)</code> ซึ่งให้หน่วยเป็น SSU และ D เป็นนิ้ว ปั๊มขนาดเล็กจะไวต่อของไหลหนืดมากกว่าปั๊มใหญ่เพราะช่องทางการไหลภายในแคบกว่า ถ้าความหนืดเกินขีดนี้ควรพิจารณาปั๊มชนิดอื่นครับ</p>
 <figure class="poster"><a href="img/viscosity-effects.jpg" target="_blank" rel="noopener"><img src="img/viscosity-effects.jpg" alt="โปสเตอร์สรุป: ของเหลวหนืดทำให้ปั๊มหอยโข่งจ่ายน้อยลงแค่ไหน" loading="lazy"></a><figcaption>โปสเตอร์สรุปบทความ — คลิกเพื่อเปิดรูปเต็ม</figcaption></figure>
+<!-- /prose -->
 <div class="authorbox">
 <div class="av">ป</div>
 <div>
@@ -283,7 +321,7 @@ aside.toc a:hover{color:var(--blue);border-left-color:var(--aqua)}
 </div>
 <div class="tags"><span>ความหนืด</span><span>Viscosity</span><span>HI 9.6.7</span><span>เลือกปั๊ม</span><span>เลือกปั๊ม &amp; Hydraulics</span></div>
 </article>
-<aside class="toc"><b>ในบทความนี้</b><a href="#h-ปูพื้นฐานความหนืด-หัวใจสำคัญของการไหล-understanding-viscosit">ปูพื้นฐานความหนืด: หัวใจสำคัญของการไหล (Understanding Viscosity Basics)</a><a href="#h-การจำแนกประเภทของไหลตามพฤติกรรมความหนืด-classification-of-li">การจำแนกประเภทของไหลตามพฤติกรรมความหนืด (Classification of Liquid Types)</a><a href="#h-ถอดรหัสผลกระทบของความหนืดต่อปั๊มหอยโข่ง-viscosity-effects-on">ถอดรหัสผลกระทบของความหนืดต่อปั๊มหอยโข่ง (Viscosity Effects on Centrifugal Pumps)</a><a href="#h-สรุปประเด็นสำคัญสำหรับผู้อ่าน-key-takeaways-conceptual-summa">สรุปประเด็นสำคัญสำหรับผู้อ่าน (Key Takeaways &amp; Conceptual Summary)</a><div class="peers"><b>บทความในหมวดเดียวกัน</b><a href="pump-curve-operating-point.html">อ่านเส้นโค้งปั๊มและหา Operating Point: ทำไมจุดทำงานถึงไม่ตรงที่ออกแบบ</a><a href="minimum-flow-5-elements.html">อัตราการไหลขั้นต่ำของปั๊ม: 5 องค์ประกอบที่กำหนดว่าปั๊มเดินต่ำสุดได้เท่าไร</a><a href="oversized-pump-trim.html">ปั๊ม oversized แก้อย่างไร: คำนวณเงินที่หายไป แล้วลดขนาดใบพัด</a><a href="pump-efficiency-bep.html">ประสิทธิภาพปั๊ม: BEP, specific speed และการสูญเสีย 3 ทาง</a></div></aside>
+<aside class="toc"><b>ในบทความนี้</b><a href="#h-ปูพื้นฐานความหนืด-หัวใจสำคัญของการไหล-understanding-viscosit">ปูพื้นฐานความหนืด: หัวใจสำคัญของการไหล (Understanding Viscosity Basics)</a><a href="#h-การจำแนกประเภทของไหลตามพฤติกรรมความหนืด-classification-of-li">การจำแนกประเภทของไหลตามพฤติกรรมความหนืด (Classification of Liquid Types)</a><a href="#h-ถอดรหัสผลกระทบของความหนืดต่อปั๊มหอยโข่ง-viscosity-effects-on">ถอดรหัสผลกระทบของความหนืดต่อปั๊มหอยโข่ง (Viscosity Effects on Centrifugal Pumps)</a><a href="#h-สรุปประเด็นสำคัญสำหรับผู้อ่าน-key-takeaways-conceptual-summa">สรุปประเด็นสำคัญสำหรับผู้อ่าน (Key Takeaways &amp; Conceptual Summary)</a><a href="#h-คำถามที่พบบ่อย">คำถามที่พบบ่อย</a><div class="peers"><b>บทความในหมวดเดียวกัน</b><a href="pump-curve-operating-point.html">อ่านเส้นโค้งปั๊มและหา Operating Point: ทำไมจุดทำงานถึงไม่ตรงที่ออกแบบ</a><a href="minimum-flow-5-elements.html">อัตราการไหลขั้นต่ำของปั๊ม: 5 องค์ประกอบที่กำหนดว่าปั๊มเดินต่ำสุดได้เท่าไร</a><a href="oversized-pump-trim.html">ปั๊ม oversized แก้อย่างไร: คำนวณเงินที่หายไป แล้วลดขนาดใบพัด</a><a href="pump-efficiency-bep.html">ประสิทธิภาพปั๊ม: BEP, specific speed และการสูญเสีย 3 ทาง</a></div></aside>
 </div>
 
 <footer>
