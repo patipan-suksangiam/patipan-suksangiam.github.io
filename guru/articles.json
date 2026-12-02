@@ -1,0 +1,21 @@
+{
+ "_comment": "สร้างโดย scripts/build_guru.py — ห้ามแก้ด้วยมือ",
+ "language": "th-TH",
+ "articles": [
+  {
+   "slug": "npsh-margin-cavitation",
+   "title": "NPSHr ไม่คงที่ — ทำไมปั๊มที่เลือกผ่านตอนแรก ยังคาวิเตทตอนเดินจริง",
+   "description": "NPSHr ของปั๊มเพิ่มขึ้นตามอัตราการไหล ตัวอย่างจริงจากเส้นโค้ง EA32-13 ที่ NPSHr ขึ้นจาก 1.71 เป็น 3.00 m และวิธีเผื่อ margin ตาม HI 9.6.1 / API 610",
+   "cluster": "npsh",
+   "cluster_label": "NPSH & Cavitation",
+   "primary_query": "npsh margin เท่าไหร่",
+   "series": "EA",
+   "date_published": "2026-12-08",
+   "date_modified": "2026-12-08",
+   "author": "ปฏิภาณ สุขเสงี่ยม",
+   "role": "Sales Engineer — EPS, Siamraj Public Company Limited",
+   "read_min": 9,
+   "file": "guru/npsh-margin-cavitation.html"
+  }
+ ]
+}

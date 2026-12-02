@@ -17,6 +17,8 @@
 - [Selection Program](md/selector.md)
 - [TDH & NPSHa Calculator](md/tdh.md)
 - [Factory & Production Facility](md/factory.md)
+- [Pump Guru — NPSHr ไม่คงที่ — ทำไมปั๊มที่เลือกผ่านตอนแรก ยังคาวิเตทตอนเดินจริง](md/guru/npsh-margin-cavitation.md)
+- [Pump Guru](md/guru/index.md)
 
 ## หน้าต้นฉบับ (HTML)
 - [Home](index.html)
@@ -31,6 +33,14 @@
 - [Selection Program](selector.html)
 - [TDH & NPSHa Calculator](tdh.html)
 - [Factory & Production Facility](factory.html)
+- [Pump Guru — NPSHr ไม่คงที่ — ทำไมปั๊มที่เลือกผ่านตอนแรก ยังคาวิเตทตอนเดินจริง](guru/npsh-margin-cavitation.html)
+- [Pump Guru](guru/index.html)
+
+## Pump Guru — บทความเทคนิค (ภาษาไทย)
+
+> บทความเจาะลึกเรื่องปั๊มหอยโข่งสำหรับวิศวกรไทย (เนื้อหาภาษาไทย ตัวเลขเส้นโค้งจริงของ FlowCore)
+
+- [NPSHr ไม่คงที่ — ทำไมปั๊มที่เลือกผ่านตอนแรก ยังคาวิเตทตอนเดินจริง](md/guru/npsh-margin-cavitation.md) · [npsh-margin-cavitation.html](guru/npsh-margin-cavitation.html) — NPSH & Cavitation, เผยแพร่ 2026-12-08
 
 ## ข้อมูลเครื่องอ่านได้ (JSON)
 - [data/catalog-summary.json](data/catalog-summary.json) — สรุปทุกกลุ่มปั๊ม: จำนวนขนาด, ช่วง Q/H ที่ BEP, วัสดุ, ซีล, หน้าแปลน

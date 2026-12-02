@@ -50,6 +50,7 @@ Allow: /
 #   /llms.txt        — สรุปโครงสร้าง + ลิงก์ทุกหน้า
 #   /llms-full.txt   — เนื้อหาทุกหน้ารวมกัน
 #   /md/             — Markdown ต่อหน้า
+#   /feed.xml        — RSS ของบทความ Pump Guru
 #   /data/*.json     — ข้อมูลปั๊มแบบเครื่องอ่านได้
 
 Sitemap: https://www.flowcore-waterpump.com/sitemap.xml

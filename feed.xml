@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Pump Guru — FlowCore</title>
+    <link>https://www.flowcore-waterpump.com/guru/index.html</link>
+    <description>บทความเทคนิคปั๊มหอยโข่งสำหรับวิศวกรไทย โดย Siamraj Public Company Limited</description>
+    <language>th-th</language>
+    <atom:link href="https://www.flowcore-waterpump.com/feed.xml" rel="self" type="application/rss+xml"/>
+    <lastBuildDate>Tue, 08 Dec 2026 09:00:00 +0700</lastBuildDate>
+    <item>
+      <title>NPSHr ไม่คงที่ — ทำไมปั๊มที่เลือกผ่านตอนแรก ยังคาวิเตทตอนเดินจริง</title>
+      <link>https://www.flowcore-waterpump.com/guru/npsh-margin-cavitation.html</link>
+      <guid isPermaLink="true">https://www.flowcore-waterpump.com/guru/npsh-margin-cavitation.html</guid>
+      <description>NPSHr ของปั๊มเพิ่มขึ้นตามอัตราการไหล ตัวอย่างจริงจากเส้นโค้ง EA32-13 ที่ NPSHr ขึ้นจาก 1.71 เป็น 3.00 m และวิธีเผื่อ margin ตาม HI 9.6.1 / API 610</description>
+      <category>NPSH &amp; Cavitation</category>
+      <pubDate>Tue, 08 Dec 2026 09:00:00 +0700</pubDate>
+    </item>
+  </channel>
+</rss>
