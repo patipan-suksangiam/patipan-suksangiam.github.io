@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>5 กฎออกแบบท่อทางดูด ที่ตัดปัญหา NPSH ก่อนปั๊มเข้าระบบ | Pump Guru — FlowCore</title>
+<meta name="description" content="NPSH margin, แรงเสียดทานท่อดูด, ห้ามข้องอที่หน้าแปลนดูด, การกันอากาศเข้า และการรับน้ำหนักท่อ พร้อมสูตร NPSHA ที่ใช้ตรวจหน้างาน">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+<style>
+.art-hero{padding:44px 0 8px;background:linear-gradient(180deg,#F4F7F9 0%,#fff 100%);border-bottom:1px solid var(--line)}
+.art-hero .eyebrow{display:inline-block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--aqua);font-weight:600;margin-bottom:12px}
+.art-hero h1{font-size:clamp(26px,3.4vw,40px);line-height:1.28;max-width:900px;color:var(--navy)}
+.art-meta{display:flex;flex-wrap:wrap;gap:18px;margin-top:18px;font-size:13px;color:var(--muted)}
+.art-meta .pill{background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-weight:600;color:var(--navy)}
+.crumb{font-size:13px;color:var(--muted);padding:16px 0 0}
+.crumb a{color:var(--blue)}
+.art-wrap{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:48px;padding:36px 0 64px;align-items:start}
+@media(max-width:900px){.art-wrap{grid-template-columns:1fr;gap:24px} aside.toc{display:none}}
+article.prose{max-width:760px;font-size:16.5px}
+article.prose h2{margin:38px 0 14px;font-size:clamp(20px,2.2vw,26px);line-height:1.35;color:var(--navy);scroll-margin-top:90px}
+article.prose h3{margin:26px 0 10px;font-size:18px;color:var(--navy)}
+article.prose p{margin:0 0 16px}
+article.prose>p:first-of-type{font-size:17.5px;background:#F4F7F9;border-left:3px solid var(--aqua);padding:16px 20px;border-radius:0 4px 4px 0}
+article.prose ul,article.prose ol{margin:0 0 18px 22px}
+article.prose li{margin-bottom:8px}
+article.prose blockquote{margin:0 0 18px;padding:12px 18px;border-left:3px solid var(--blue-brand);background:#F4F7F9;color:#33475a}
+article.prose code{font-family:"IBM Plex Mono",monospace;font-size:.92em;background:#EEF3F7;padding:1px 6px;border-radius:3px}
+article.prose pre{background:#0F2233;color:#E8F0F6;padding:16px;border-radius:5px;overflow-x:auto;margin:0 0 18px}
+article.prose pre code{background:none;color:inherit;padding:0}
+.tblwrap{overflow-x:auto;margin:0 0 22px;border:1px solid var(--line);border-radius:5px}
+article.prose table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:420px}
+article.prose th{background:var(--navy);color:#fff;text-align:left;padding:10px 14px;font-weight:600}
+article.prose td{padding:9px 14px;border-top:1px solid var(--line)}
+article.prose tbody tr:nth-child(even){background:#FAFCFD}
+aside.toc{position:sticky;top:96px;font-size:13.5px;border-left:1px solid var(--line);padding-left:18px}
+aside.toc b{display:block;margin-bottom:10px;color:var(--navy);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+aside.toc a{display:block;padding:5px 0;color:var(--muted);line-height:1.45;border-left:2px solid transparent;padding-left:10px;margin-left:-12px}
+aside.toc a:hover{color:var(--blue);border-left-color:var(--aqua)}
+.authorbox{margin:40px 0 0;padding:20px;border:1px solid var(--line);border-radius:6px;background:#fff;display:flex;gap:16px;align-items:flex-start}
+.authorbox .av{flex:0 0 52px;height:52px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:18px}
+.authorbox h4{font-size:15px;color:var(--navy);margin-bottom:4px}
+.authorbox p{font-size:13.5px;color:var(--muted);margin:0}
+.cta-art{margin:36px 0 0;padding:26px;border-radius:6px;background:var(--navy);color:#fff}
+.cta-art h3{color:#fff;margin:0 0 8px;font-size:20px}
+.cta-art p{color:#C9D6E2;font-size:14.5px;margin:0 0 16px}
+.cta-art .btn-art{display:inline-flex;align-items:center;height:42px;padding:0 20px;border-radius:4px;background:var(--aqua);color:#fff;font-weight:600;font-size:14.5px;margin-right:10px}
+.cta-art a.alt{color:#fff;text-decoration:underline;font-size:14.5px}
+.tags{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-size:12.5px;background:#EEF3F7;color:#33475a;border-radius:999px;padding:4px 12px}
+.art-band{background:#EEF3F7;border-bottom:1px solid var(--line);overflow:hidden}
+.art-band img{display:block;width:100%;height:clamp(190px,26vw,360px);object-fit:cover;object-position:center 18%}
+.poster{margin:40px 0 0;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fff}
+.poster img{display:block;width:100%;height:auto}
+.poster figcaption{font-size:13px;color:var(--muted);padding:10px 14px;border-top:1px solid var(--line);background:#FAFCFD}
+.fig{margin:0 0 22px}
+.fig img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:5px}
+.fig figcaption{font-size:13px;color:var(--muted);padding-top:8px}
+.peers{margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+.peers b{display:block;margin-bottom:8px;color:var(--navy);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.peers a{display:block;padding:4px 0;color:var(--muted);font-size:13px;line-height:1.45}
+.peers a:hover{color:var(--blue)}
+</style>
+<!-- ai-layer:start (generated by scripts/build_ai_layer.py) -->
+<!-- AI/LLM layer: llms.txt · llms-full.txt · md/ · JSON-LD -->
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta name="author" content="Siamraj Public Company Limited">
+<link rel="alternate" type="text/markdown" href="../md/guru/suction-piping-5-rules.md">
+<link rel="canonical" href="https://www.flowcore-waterpump.com/guru/suction-piping-5-rules.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="FlowCore — Siamraj PLC">
+<meta property="og:title" content="5 กฎออกแบบท่อทางดูด ที่ตัดปัญหา NPSH ก่อนปั๊มเข้าระบบ | Pump Guru — FlowCore">
+<meta property="og:description" content="NPSH margin, แรงเสียดทานท่อดูด, ห้ามข้องอที่หน้าแปลนดูด, การกันอากาศเข้า และการรับน้ำหนักท่อ พร้อมสูตร NPSHA ที่ใช้ตรวจหน้างาน">
+<meta property="og:url" content="https://www.flowcore-waterpump.com/guru/suction-piping-5-rules.html">
+<meta property="og:image" content="https://www.flowcore-waterpump.com/guru/img/suction-piping-5-rules.jpg">
+<meta name="twitter:image" content="https://www.flowcore-waterpump.com/guru/img/suction-piping-5-rules.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="5 กฎออกแบบท่อทางดูด ที่ตัดปัญหา NPSH ก่อนปั๊มเข้าระบบ | Pump Guru — FlowCore">
+<meta name="twitter:description" content="NPSH margin, แรงเสียดทานท่อดูด, ห้ามข้องอที่หน้าแปลนดูด, การกันอากาศเข้า และการรับน้ำหนักท่อ พร้อมสูตร NPSHA ที่ใช้ตรวจหน้างาน">
+<link rel="alternate" type="application/rss+xml" title="Pump Guru — FlowCore" href="https://www.flowcore-waterpump.com/feed.xml">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://www.flowcore-waterpump.com/#organization",
+   "name": "Siamraj Public Company Limited",
+   "alternateName": "FlowCore",
+   "email": "pump@siamrajplc.com",
+   "telephone": "02 743 5010",
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "289/9 Moo 10, Old Rain Way Road, Samrong, Phrapradaeng, Samutprakarn 10130",
+    "addressLocality": "Samut Prakan",
+    "addressCountry": "TH"
+   },
+   "url": "https://www.flowcore-waterpump.com/"
+  },
+  {
+   "@type": "BlogPosting",
+   "headline": "5 กฎออกแบบท่อทางดูด ที่ตัดปัญหา NPSH ก่อนปั๊มเข้าระบบ",
+   "description": "NPSH margin, แรงเสียดทานท่อดูด, ห้ามข้องอที่หน้าแปลนดูด, การกันอากาศเข้า และการรับน้ำหนักท่อ พร้อมสูตร NPSHA ที่ใช้ตรวจหน้างาน",
+   "inLanguage": "th-TH",
+   "datePublished": "2026-12-08",
+   "dateModified": "2026-12-08",
+   "author": {
+    "@type": "Person",
+    "name": "ปฏิภาณ สุขเสงี่ยม",
+    "jobTitle": "Sales Engineer — EPS, Siamraj Public Company Limited",
+    "worksFor": {
+     "@id": "https://www.flowcore-waterpump.com/#organization"
+    }
+   },
+   "publisher": {
+    "@id": "https://www.flowcore-waterpump.com/#organization"
+   },
+   "articleSection": "การติดตั้ง & ระบบท่อ",
+   "keywords": "ออกแบบท่อทางดูดปั๊มหอยโข่งอย่างไร",
+   "isPartOf": {
+    "@id": "https://www.flowcore-waterpump.com/guru/#blog"
+   },
+   "audience": {
+    "@type": "Audience",
+    "audienceType": "Thai engineers and maintenance technicians",
+    "geographicArea": {
+     "@type": "Country",
+     "name": "Thailand"
+    }
+   },
+   "about": [
+    {
+     "@type": "Thing",
+     "name": "Centrifugal pump"
+    },
+    {
+     "@type": "Thing",
+     "name": "Net positive suction head"
+    }
+   ],
+   "image": [
+    "https://www.flowcore-waterpump.com/guru/img/suction-piping-5-rules.jpg"
+   ],
+   "@id": "https://www.flowcore-waterpump.com/guru/suction-piping-5-rules.html#article",
+   "url": "https://www.flowcore-waterpump.com/guru/suction-piping-5-rules.html",
+   "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://www.flowcore-waterpump.com/guru/suction-piping-5-rules.html"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://www.flowcore-waterpump.com/index.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Pump Guru — 5 กฎออกแบบท่อทางดูด ที่ตัดปัญหา NPSH ก่อนปั๊มเข้าระบบ",
+     "item": "https://www.flowcore-waterpump.com/guru/suction-piping-5-rules.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<!-- ai-layer:end -->
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="../index.html"><img src="../flowcore-logo.png" alt="FlowCore"></a>
+    <nav class="nav-links">
+      <a href="../index.html#products">ผลิตภัณฑ์</a>
+      <a href="../selector.html">โปรแกรมเลือกปั๊ม</a>
+      <a href="../tdh.html">คำนวณ TDH</a>
+      <a href="index.html">Pump Guru</a>
+      <a href="../index.html#contact">ติดต่อ</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-ghost" href="../index.html#contact">ขอใบเสนอราคา</a>
+      <a class="btn btn-primary" href="../selector.html">เลือกปั๊ม</a>
+    </div>
+  </div>
+</header>
+
+<div class="art-hero"><div class="wrap">
+<div class="crumb"><a href="../index.html">หน้าแรก</a> › <a href="index.html">Pump Guru</a> › <a href="index.html#c-install">การติดตั้ง &amp; ระบบท่อ</a></div>
+<span class="eyebrow" style="margin-top:18px">การติดตั้ง &amp; ระบบท่อ</span>
+<h1>5 กฎออกแบบท่อทางดูด ที่ตัดปัญหา NPSH ก่อนปั๊มเข้าระบบ</h1>
+<div class="art-meta">
+<span class="pill">การติดตั้ง &amp; ระบบท่อ</span>
+<span>อ่านประมาณ 20 นาที</span>
+<span>โดย ปฏิภาณ สุขเสงี่ยม</span>
+<span>ปรับปรุง 2026-12-08</span>
+</div>
+</div></div>
+<div class="art-band"><img src="img/suction-piping-5-rules.jpg" alt="5 กฎออกแบบท่อทางดูด ที่ตัดปัญหา NPSH ก่อนปั๊มเข้าระบบ" fetchpriority="high"></div>
+<div class="wrap art-wrap">
+<article class="prose">
+<p><strong>ตอบสั้น:</strong> ทางดูดที่ดีต้องส่งของเหลวเข้าริมใบพัดแบบเต็มท่อ ราบเรียบ และเหลือแรงดันเผื่อ — 5 กฎในบทความนี้ (NPSH พอ, ลดแรงเสียดทาน, ไม่มีข้องอที่หน้าแปลนดูด, กันอากาศเข้า, รับน้ำหนักท่อ) คือเช็กลิสต์ที่ควรตรวจก่อนปั๊มตัวแรกเข้าท่อ</p>
+<h2 id="h-บทนำ-อุปมาอุปไมย-ควอเตอร์แบ็กกับผู้รับลูก-introduction-the-q">บทนำ: อุปมาอุปไมย "ควอเตอร์แบ็กกับผู้รับลูก" (Introduction &amp; The Quarterback Analogy)</h2>
+<p>ในการแข่งขันอเมริกันฟุตบอล หากปีกรับลูก (Wide Receiver) มีความเร็วเยี่ยมและมีมือที่จับลูกได้มั่นคง สิ่งเดียวที่เขาต้องการจากควอเตอร์แบ็ก (Quarterback) คือ "การขว้างลูกให้อย่างแม่นยำและได้จังหวะ" เพื่อให้ทีมสามารถทำระยะและเดินหน้าไปสู่การทำทัชดาวน์ได้สำเร็จ</p>
+<p>ในทางวิศวกรรมการไหล ปรากฏการณ์นี้ไม่ต่างอะไรกับการทำงานของ ปั๊มเหวี่ยง (Centrifugal Pump) และระบบท่อทางดูด หากตัวปั๊มมีความเร็วรอบและขนาดที่ถูกต้องเหมาะสม สิ่งเดียวที่ปั๊มต้องการจากระบบทางดูดก็คือ การส่งมอบของเหลวด้วยแรงดันที่ถูกต้อง และมี สภาวะการไหลแบบราบเรียบ (Laminar Flow) เข้าสู่ปากทางเข้าใบพัด (Impeller Eye)</p>
+<p>🏈 อุปมาอุปไมยระบบทางดูดของปั๊มกับอเมริกันฟุตบอล</p>
+<ul><li>Quarterback (ผู้ส่งลูก): ระบบท่อทางดูดและผู้ออกแบบระบบ (Suction Piping System &amp; System Designer)</li><li>Wide Receiver (ผู้รับลูก): ใบพัดปั๊ม (Pump Impeller)</li></ul>
+<ul><li>The Pass (ลูกส่ง): สภาวะการไหลและแรงดันของของเหลวที่ส่งเข้าสู่ปั๊ม (Pressure &amp; Flow Characteristics)</li></ul>
+<p>หากควอเตอร์แบ็กขว้างลูกพลาดเป้า ผิดจังหวะ หรือลูกหมุนควงสว่างในอากาศ ปีกรับลูกก็ยากที่จะรับลูกไว้ได้ และเมื่อเล่นพลาด ควอเตอร์แบ็กย่อมรู้ตัวดีว่าเป็นความผิดพลาดในการส่งของตนเอง และจะไม่โทษปีกรับลูก ทว่าในทางวิศวกรรมกลับมักตรงกันข้าม! วิศวกรผู้รับบท "ควอเตอร์แบ็ก" มักจะกล่าวโทษตัวปั๊มว่าเป็นสาเหตุของปัญหา ทั้งที่ในความจริงเกิดจากการจัดส่งสภาวะของเหลวทางฝั่งดูดที่ไม่ราบเรียบและมีแรงดันไม่ดีพอ</p>
+<p>หัวใจสำคัญของการออกแบบฝั่งดูดคือการสร้างสภาวะแรงดันที่เพียงพอและควบคุมของเหลวให้ไหลแบบราบเรียบ (Laminar Flow) ก่อนพุ่งเข้าสู่ใบพัด หากฝั่งดูดปั่นป่วน ใบพัดปั๊มย่อมไม่สามารถทำงานตามประสิทธิภาพที่ระบุไว้ได้ ดังนั้น เพื่อให้ปั๊มทำงานได้อย่างมีเสถียรภาพ เงียบ และปราศจากปัญหาการชำรุดก่อนเวลาอันควร เรามาเจาะลึก 5 หลักการทองคำในการจัดการสภาวะทางดูดของปั๊ม ที่วิศวกรและผู้ติดตั้งทุกคนต้องยึดถือปฏิบัติอย่างเคร่งครัด</p>
+<h2 id="h-เจาะลึก-5-หลักการสำคัญในการจัดการทางดูดปั๊ม-the-5-golden-rul">เจาะลึก 5 หลักการสำคัญในการจัดการทางดูดปั๊ม (The 5 Golden Rules Deep Dive)</h2>
+<h3>หลักการที่ 1: จัดหาค่า NPSH ให้เพียงพอและมีระยะเผื่อ (Rule #1: Provide Sufficient NPSH)</h3>
+<p>ใบพัดปั๊มทุกตัวต้องการพลังงานแรงดันขั้นต่ำในของเหลวเพื่อพยุงให้ของเหลวไหลเข้าสู่ใบพัดโดยไม่เกิด การเกิดโพรงไอ (Cavitation) ค่าแรงดันขั้นต่ำที่ตัวปั๊มต้องการนี้เรียกว่า Net Positive Suction Head Required (NPSHR) ซึ่งเป็นคุณลักษณะเฉพาะทางไฮดรอลิกที่กำหนดโดยผู้ผลิตปั๊ม</p>
+<p>ในทางกลับกัน ค่า Net Positive Suction Head Available (NPSHA) คือค่าพลังงานแรงดันสุทธิที่มีอยู่จริงในระบบ ณ หน้าแปลนทางดูดของปั๊ม ซึ่งเป็นผลลัพธ์โดยตรงจากการออกแบบระบบท่อ ถัง และสภาวะแวดล้อมโดยผู้ออกแบบ</p>
+<p>ข้อผิดพลาดที่ร้ายแรงที่สุด: ผู้ออกแบบระบบมักพยายามออกแบบให้ค่า NPSHA มีค่าเท่ากับ NPSHR ที่จุดออกแบบพอดี (Design Point) โดยไม่มี "ระยะเผื่อความผิดพลาด" (Margin for Error) ให้แก่ระบบ ตัวปั๊ม หรือสภาวะการทำงานจริง ซึ่งนำไปสู่การเกิด Cavitation ค่าบำรุงรักษาที่สูงลิ่ว และความเสียหายต่อใบพัดปั๊มในระยะยาว</p>
+<p>ในการคำนวณค่า NPSHA สำหรับระบบเปิด (Open System) สามารถคำนวณจากสภาวะทางกายภาพของระบบได้ตามสูตร:</p>
+<p><code>NPSHA = Ha + Hs - Hvp - Hf</code></p>
+<p>และหากทำการวัดค่าในหน้างานจริงขณะปั๊มทำงาน สามารถคำนวณหาค่า NPSHA จากค่าเกจวัดแรงดันที่หน้าแปลนทางดูดได้ดังนี้:</p>
+<p><code>NPSHA = Ha + Hg + (V^2 / 2g) - Hvp</code></p>
+<p>(หมายเหตุ: ในสูตรวัดหน้างาน จำเป็นต้องบวกค่า Velocity Head (<code>V^2 / 2g</code>) กลับเข้าไปด้วยเสมอ เนื่องจากเกจวัดแรงดัน (<code>H_g</code>) อ่านได้เพียงแรงดันสถิต (Static Pressure) โดยไม่รวมพลังงานความเร็วของการไหลที่เกิดขึ้นในท่อ)</p>
+<div class="tblwrap"><table><thead><tr><th>ตัวแปร</th><th>ความหมายทางวิศวกรรม</th><th>การประยุกต์ใช้ในทางปฏิบัติและผลกระทบต่อ NPSHA</th></tr></thead><tbody><tr><td><code>H_a</code></td><td>แรงดันที่ผิวหน้าของของเหลวในถัง (Atmospheric/Surface Pressure)</td><td>เป็นแรงดันบรรยากาศในระบบเปิด (หรือแรงดันในถังปิด) ทำหน้าที่ เพิ่ม ค่า NPSHA</td></tr><tr><td><code>H_s</code></td><td>ระยะความสูงตามแนวตั้งจากระดับผิวหน้าของเหลวถึงจุดศูนย์กลางใบพัด</td><td>• Suction Head (บวก): ผิวของเหลวอยู่สูงกว่าปั๊ม จะ เพิ่ม ค่า NPSHA • Suction Lift (ลบ): ผิวของเหลวอยู่ต่ำกว่าปั๊ม จะ ลด ค่า NPSHA</td></tr><tr><td><code>H_{vp}</code></td><td>แรงดันไอของของเหลว ณ อุณหภูมิใช้งาน (Vapor Pressure)</td><td>ของเหลวที่มีอุณหภูมิสูงจะมีค่า <code>H_{vp}</code> สูง ซึ่งจะ ลด ค่า NPSHA ลงอย่างมาก</td></tr><tr><td><code>H_f</code></td><td>ความสูญเสียจากแรงเสียดทานในท่อทางดูด (Friction Losses)</td><td>แรงเสียดทานจากความยาวท่อ ข้องอ และวาล์ว จะ ลด ค่า NPSHA โดยตรง</td></tr></tbody></table></div>
+<p>การเชื่อมโยงสู่หลักการถัดไป: จากสูตรคำนวณ จะเห็นว่าความสูญเสียจากแรงเสียดทาน (<code>H_f</code>) เป็นตัวแปรฝั่งระบบที่หักลบค่า NPSHA โดยตรง ดังนั้นการบริหารจัดการท่อเพื่อลดค่า <code>H_f</code> ให้ต่ำที่สุด จึงนำไปสู่หลักการทองคำข้อที่ 2</p>
+<h3>หลักการที่ 2: ลดความสูญเสียจากแรงเสียดทานในท่อ (Rule #2: Reduce Friction Losses)</h3>
+<p>เพื่อลดความสูญเสียจากแรงเสียดทาน (<code>H_f</code>) ในท่อทางดูดให้น้อยที่สุด เพื่อรักษาค่า NPSHA ให้อยู่ในระดับสูงและปลอดภัย ผู้ออกแบบต้องควบคุม 2 ปัจจัยหลักในการติดตั้ง:</p>
+<ul><li>ระยะห่างระหว่างปั๊มกับถัง: วางตำแหน่งปั๊มให้อยู่ ใกล้กับถังจ่ายของเหลวมากที่สุดเท่าที่เป็นไปได้ เพื่อให้สายท่อทางดูดมีความยาวสั้นที่สุด ช่วยลดแรงเสียดทานสะสม แต่ทั้งนี้ต้องเว้นระยะท่อตรงให้เพียงพอต่อการจัดวางตามหลักปฏิบัติทางวิศวกรรม</li><li>ขนาดท่อและความเร็วการไหล (Linear Velocity): เลือกใช้ขนาดเส้นผ่านศูนย์กลางท่อทางดูดที่ใหญ่กว่าขนาดหน้าแปลนทางดูดของปั๊ม เพื่อลดความเร็วการไหลของเหลวในท่อ</li></ul>
+<ul><li>ในหลากหลายอุตสาหกรรม มีเกณฑ์มาตรฐานการออกแบบโดยควบคุมความเร็วการไหลในท่อทางดูด ไม่ให้เกิน 5 ฟุต/วินาที (5 ft./sec.) เพื่อจำกัดแรงเสียดทาน (แม้ว่าเกณฑ์นี้อาจต้องปรับเปลี่ยนตามความหนืดและคุณสมบัติของของเหลวแต่ละชนิดก็ตาม)</li></ul>
+<p>การเชื่อมโยงสู่หลักการถัดไป: การควบคุมความเร็วและขนาดท่อเป็นเพียงมิติหนึ่งของการลดแรงเสียดทาน รูปทรงทางเรขาคณิตและการจัดวางทิศทางท่อก่อนเข้าหน้าแปลนปั๊ม ก็เป็นอีกมิติสำคัญที่จะตัดสินว่าของเหลวจะเข้าสู่ใบพัดอย่างราบเรียบหรือไม่ ดังเช่นเรื่องข้องอในหลักการข้อที่ 3</p>
+<h3>หลักการที่ 3: ห้ามติดตั้งข้องอ (Elbow) ที่หน้าแปลนทางดูดโดยตรง (Rule #3: No Elbows on the Suction Flange)</h3>
+<p>ในวงการวิศวกรรมอาจมีการถกเถียงถึงรูปแบบการต่อข้องอเข้ากับหน้าแปลนทางดูดของปั๊มว่ามีทิศทางใดบ้างที่พอจะยอมรับได้ แต่คำตอบทางวิศวกรรมไฮดรอลิกที่ถูกต้องและเด็ดขาดที่สุดคือ "ไม่มีรูปแบบใดที่ยอมรับได้เลย!"</p>
+<p>การติดตั้งข้องอที่หน้าแปลนทางดูดโดยตรงจะทำให้เกิดการไหลที่ไม่สม่ำเสมอ (Uneven Flow) และเกิดกระแสหมุนวนก่อนเข้าสู่ปากทางเข้าใบพัด (Impeller Eye) เสมอ</p>
+<div class="tblwrap"><table><thead><tr><th>รูปแบบการติดตั้งที่ผิดพลาด (Wrong Practice)</th><th>ผลกระทบทางวิศวกรรม (Consequences)</th><th>วิธีแก้ไขมาตรฐาน (Correct Solution)</th></tr></thead><tbody><tr><td>ติดตั้งข้องอ 1 ตัว ที่หน้าแปลนทางดูดของปั๊มทั่วไป</td><td>เกิดการไหลปั่นป่วน (Turbulence) และการดึงอากาศ/ไอระเหยเข้าสู่ใบพัด ส่งผลให้ใบพัดชำรุดเสียหายจาก Cavitation และเกิดแรงสั่นสะเทือน</td><td>ติดตั้ง ท่อตรง (Straight Run of Pipe) ความยาวเท่ากับ 5 ถึง 10 เท่าของเส้นผ่านศูนย์กลางท่อ (<code>5-10D</code>) ก่อนถึงหน้าแปลนทางดูด เพื่อสลายความปั่นป่วน ขจัดสภาวะการไหลที่ไม่สม่ำเสมอ (Uneven flow) และคืนสภาวะการไหลแบบราบเรียบ (Laminar Flow) เข้าสู่ใบพัด (ท่อขนาดใหญ่ใช้ตัวคูณน้อย เช่น <code>5D</code> ท่อขนาดเล็กใช้ตัวคูณมาก เช่น <code>10D</code>)</td></tr><tr><td>ติดตั้งข้องอในแนวระนาบ (Horizontal Plane) ที่หน้าทางเข้าของปั๊มแบบ Double Suction</td><td>การไหลที่ไม่เท่ากันจะแยกเข้าสู่ปากใบพัดทั้งสองฝั่ง ทำลายสมดุลไฮดรอลิก (Hydraulic Balance) ของชุดโรเตอร์ ส่งผลให้: • กรณีใช้ Packing: ตลับลูกปืน (Bearing) รับภาระเกินและพังเสียหายก่อนกำหนดอย่างต่อเนื่อง • กรณีใช้ Mechanical Seal: ซีลจะพังเสียหายแทนตลับลูกปืน ด้วยความถี่ที่บ่อยครั้งกว่า</td><td></td></tr><tr><td>ติดตั้งข้องอ 2 ตัวต่อกัน ในทิศทางตั้งฉากกัน (Planes at Right Angles)</td><td>เกิดปรากฏการณ์ควงสว่างหรือการหมุนวน (Spinning Effect) ของของเหลวพุ่งเข้าสู่ใบพัด ก่อให้เกิดความปั่นป่วนรุนแรง ประสิทธิภาพปั๊มลดลง และเกิดการสั่นสะเทือนสูง</td><td></td></tr></tbody></table></div>
+<p>การเชื่อมโยงสู่หลักการถัดไป: นอกเหนือจากความปั่นป่วนของสายธารของเหลวที่เกิดจากฟิตติ้งและข้องอแล้ว ตัวการร้ายแฝงอีกประการหนึ่งที่สามารถสร้างความเสียหายแก่ใบพัดปั๊มได้มหาศาลก็คือ "อากาศและไอระเหย" ซึ่งจะกล่าวถึงในหลักการข้อที่ 4</p>
+<h3>หลักการที่ 4: ป้องกันอากาศหรือไอระเหยเข้าสู่ท่อทางดูด (Rule #4: Stop Air or Vapor Entering the Suction Line)</h3>
+<p>หากมีอากาศหรือไอระเหยหลุดเข้ามาในท่อทางดูดและถูกส่งผ่านเข้าสู่ใบพัด จะก่อให้เกิดผลกระทบเลวร้ายเช่นเดียวกับการเกิด Cavitation และในระบบที่มีการยกทางดูด (Suction Lift) ถุงอากาศสะสมนี้อาจเป็นสาเหตุให้ปั๊มสูญเสียแรงดูด (Lose Prime) จนไม่สามารถสูบน้ำได้</p>
+<p>สภาวะแวดล้อมที่เสี่ยงต่อการเกิดถุงอากาศสูง: ระบบท่อทางดูดที่มีสภาวะยกทางดูด (Suction Lift) และ ระบบที่ของเหลวมีอากาศหรือไอระเหยปะปนอยู่มาก (Pumpage contains a significant amount of entrained air or vapor)</p>
+<p>ผู้ออกแบบต้องป้องกันจุดเสี่ยง 3 ประการต่อไปนี้อย่างเคร่งครัด:</p>
+<ul><li>จุดสูง (High Spots) และข้อลดขนาดท่อ: จุดสูงในแนวท่อจะกลายเป็นที่สะสมของถุงอากาศ (Air Pocket)</li><li>วิธีแก้ไข: หากต้องลดขนาดท่อทางดูดก่อนเข้าหน้าแปลนปั๊ม ห้ามใช้ข้อลดศูนย์ร่วม (Concentric Reducer) เพราะส่วนเรียวโค้งด้านบนจะกลายเป็นจุดดักอากาศ ให้ใช้ ข้อลดเยื้องศูนย์ (Eccentric Reducer) โดยวางด้านบนให้ราบ (Flat Side Uppermost) เสมอ เพื่อให้อากาศลอยผ่านไปได้โดยไม่เกิดถุงอากาศสะสม</li></ul>
+<ul><li>การเกิดน้ำวน (Vortices) ในถังหรือบ่อพัก (Sump): น้ำวนจากผิวน้ำจะหมุนดูดเอาอากาศภายนอกเข้าสู่ท่อทางดูด</li><li>วิธีแก้ไข: จัดให้มี ระยะจมมิด (Submergence) ของปลายท่อทางดูดใต้ระดับผิวน้ำอย่างเพียงพอ การใช้ปลายท่อแบบ ปากแตร (Bell-mouth) จะช่วยลดระยะความลึกในการจมที่ต้องการลงได้</li></ul>
+<ul><li>📌 ข้อสังเกตเชิงลึก (Pedagogical Nuance): "ระยะจมมิด (Submergence Depth) เป็นอิสระและไม่เกี่ยวข้องโดยสิ้นเชิงกับค่า NPSHR ของปั๊ม" (วิศวกรผู้เริ่มต้นมักสับสนว่าเป็นค่าเดียวกัน แต่ Submergence มีไว้เพื่อป้องกันน้ำวนดึงอากาศ ไม่ใช่ค่าแรงดันไฮดรอลิก NPSHR)</li><li>⚠️ ข้อระวังสำหรับถังปิด (Closed Tanks): การเกิดน้ำวนในถังปิด (Closed Tank) จะทำการวิเคราะห์และหาสาเหตุของปัญหา (Troubleshoot) ได้ยากกว่าถังเปิดมาก เนื่องจากไม่สามารถมองเห็นปรากฏการณ์น้ำวนด้วยตาเปล่าจากภายนอก</li></ul>
+<ul><li>อากาศปนมาจากน้ำไหลเข้าถัง (Inflow Entrainment): ของเหลวที่ตกลงมาจากท่อเข้าถังจะดึงอากาศติดเข้าไปในเนื้อของเหลว</li><li>วิธีแก้ไข: ออกแบบจัดวางตำแหน่งท่อเข้า (Inflow) ให้ห่างจากปลายท่อทางดูดของปั๊ม หรือติดตั้ง แผ่นกั้น (Baffles) ในบ่อพักเพื่อกั้นไม่ให้อากาศที่ปะปนมากับ Inflow หลุดเข้าไปยังปากท่อทางดูด</li></ul>
+<p>การเชื่อมโยงสู่หลักการถัดไป: เมื่อควบคุมสภาวะแรงดัน ทิศทางการไหล และป้องกันอากาศภายในท่อเรียบร้อยแล้ว ขั้นตอนสุดท้ายคือการจัดการกับโครงสร้างทางกายภาพภายนอกและแรงเค้นทางกลที่ท่อกระทำต่อปั๊มในหลักการข้อที่ 5</p>
+<h3>หลักการที่ 5: การจัดแนวท่อและการรับน้ำหนักอย่างถูกต้อง (Rule #5: Correct Piping Alignment &amp; Support)</h3>
+<p>หน้าแปลนท่อทางดูดและหน้าแปลนปั๊มต้องได้รับการจัดแนว (Alignment) อย่างแม่นยำก่อนที่จะทำการ ขันสลักเกลียว (Bolts) ยึดเข้าด้วยกัน และอุปกรณ์ท่อ วาล์ว ตลอดจนฟิตติ้งทั้งหมด ต้องได้รับการรองรับน้ำหนักอย่างเป็นอิสระ (Independently Supported) เพื่อไม่ให้เกิดแรงดึง แรงรั้ง หรือแรงกดทับลงบนตัวเรือนปั๊ม (Pump Casing)</p>
+<p>ความเค้น (Stress) ที่ส่งผ่านจากท่อไปยังตัวเรือนปั๊มจะทำให้โครงสร้างปั๊มบิดเบี้ยว ลดโอกาสที่ปั๊มจะทำงานได้ตามปกติอย่างมหาศาล ก่อให้เกิดภาวะขาดสมดุลไฮดรอลิก เพิ่มภาระต่อเพลา สร้างแรงสั่นสะเทือนสูง และทำให้ Mechanical Seal หรือตลับลูกปืนเสียหายก่อนเวลาอันควร</p>
+<ul><li>ข้อกำหนดจากผู้ผลิต (Flange Forces &amp; Moments): ในสภาวะการทำงานบางประเภท ผู้ผลิตปั๊มอาจมีการกำหนดค่าแรงกดและแรงบิดสูงสุดที่หน้าแปลนรับได้ (Maximum acceptable levels of forces and moments on pump flanges) ซึ่งผู้ออกแบบท่อต้องคำนวณไม่ให้เกินเกณฑ์นี้</li></ul>
+<p>⚠️ ข้อควรระวังเรื่องความเค้นจากความร้อน (Thermal Expansion Strain)</p>
+<p>ในระบบการทำงานที่มีอุณหภูมิสูง ท่อจะเกิดการขยายตัวตามอุณหภูมิ (Thermal Growth) ทำให้เกิดการเสียแนวและส่งแรงเค้นมหาศาลไปยังปั๊ม ผู้ออกแบบมักแก้ปัญหาโดยใส่ ข้อต่อขยายจากความร้อน (Thermal Expansion Joints) เข้าไปในระบบท่อ</p>
+<p>ทว่าข้อผิดพลาดที่พบบ่อยคือ: หากปลายของข้อต่อขยายฝั่งที่อยู่ใกล้กับปั๊ม ไม่ได้ถูกยึดสมอ (Anchored) อย่างมั่นคง วัตถุประสงค์ในการป้องกันแรงเค้นจะล้มเหลวทันที! เพราะแรงดันและแรงเค้นจากความขยายตัวของท่อจะยังคงถูกส่งผ่านข้อต่อขยายเข้าสู่หน้าแปลนปั๊มอยู่ดี</p>
+<h2 id="h-สรุปบทเรียนและชุดความคิดสำหรับผู้เริ่มต้น-summary-matrix-min">สรุปบทเรียนและชุดความคิดสำหรับผู้เริ่มต้น (Summary Matrix &amp; Mindset)</h2>
+<p>เพื่อสรุปทบทวนเนื้อหาทั้งหมดให้สามารถนำไปประยุกต์ใช้งานหน้างานได้อย่างรวดเร็ว ผู้อ่านสามารถสรุปหลักการ 5 ข้อ และกฎเหล็กข้อที่ 6 ผ่านตารางและชุดความคิดต่อไปนี้:</p>
+<p>ตารางสรุป 5 หลักการทองคำในการจัดสภาวะทางดูดปั๊ม (Summary Matrix)</p>
+<div class="tblwrap"><table><thead><tr><th>หลักการ (Principle)</th><th>ข้อผิดพลาดที่มักพบ (Common Mistake)</th><th>วิธีการแก้ไข / มาตรฐาน (Best Practice)</th></tr></thead><tbody><tr><td>1. NPSH เพียงพอ</td><td>ออกแบบให้ NPSHA เท่ากับ NPSHR โดยไม่มีระยะเผื่อ</td><td>ออกแบบให้ NPSHA &gt; NPSHR เสมอ โดยเผื่อ Margin สำหรับความผิดพลาด</td></tr><tr><td>2. ลดแรงเสียดทาน (<code>H_f</code>)</td><td>วางปั๊มไกลถัง หรือใช้ท่อขนาดเล็กจนความเร็วไหลสูงเกินไป</td><td>วางปั๊มใกล้ถัง และใช้ท่อขนาดใหญ่ขึ้นเพื่อคุมความเร็วการไหล (<code>\le 5</code> ft./sec.)</td></tr><tr><td>3. งดข้องอหน้าแปลนดูด</td><td>ติดข้องอตรงเข้าหน้าแปลนทางดูด หรือติดข้องอ 2 ตัวตั้งฉากกัน</td><td>ติดตั้งท่อตรงยาว <code>5 - 10D</code> ก่อนเข้าหน้าแปลนปั๊ม เพื่อสร้างสภาวะ Laminar Flow</td></tr><tr><td>4. ป้องกันอากาศ/ไอระเหย</td><td>มีจุดสูง, ใช้ข้อลด concentric, เกิดน้ำวนดึงอากาศเข้า</td><td>ใช้ Eccentric Reducer (ด้านบนราบ), เพิ่ม Submergence/ใส่ Bell-mouth, ติด Baffle</td></tr><tr><td>5. จัดแนวและรับน้ำหนักท่อ</td><td>ใช้ปั๊มเป็นจุดรับน้ำหนักท่อ หรือขันยึดหน้าแปลนที่ไม่ตรงแนว</td><td>ท่อต้องมีโครงสร้างรับน้ำหนักอิสระ ยึดสมอ (Anchor) ข้อต่อขยายฝั่งปั๊มให้แน่นหนา</td></tr></tbody></table></div>
+<p>💡 กฎข้อที่ 6 และชุดความคิดทางวิศวกรรม (The Mindset)</p>
+<p>เมื่อระบบปั๊มในโรงงานเกิดปัญหา วิศวกรและผู้ปฏิบัติงานมักจะมองข้ามการตรวจสอบท่อทางดูดไปอย่างสิ้นเชิง เนื่องจากมีปัจจัยและสมมติฐานมากมายที่อธิบายว่าทำไมซีลหรือตลับลูกปืนถึงพัง และมักสรุปเอาเองง่าย ๆ ว่า "ปั๊มคุณภาพไม่ดี" ทั้งที่ความจริงต้นเหตุเกิดจากการออกแบบและต่อท่อทางดูดที่ผิดหลักวิศวกรรม</p>
+<p>บ่อยครั้งที่มีคำโต้แย้งว่า ปั๊มหลายตัวที่ต่อท่อผิดหลักการยังคงทำงานได้ "เป็นที่น่าพอใจ" (Satisfactory) คำกล่าวนี้ต้องทำความเข้าใจใหม่ว่า คำว่าทำงานได้น่าพึงพอใจเป็นเรื่องสัมพัทธ์ (Satisfactory operation is a relative term) สิ่งที่ยึดถือว่ายอมรับได้ในโรงงานแห่งหนึ่ง อาจเป็นเรื่องที่ไม่สามารถยอมรับได้เลยในอีกโรงงานแห่งหนึ่ง</p>
+<p>ยิ่งไปกว่านั้น การที่ปั๊มซึ่งต่อท่อผิดยังคงทำงานได้ ไม่ได้แปลว่าการต่อท่อนั้นถูกต้อง... มันแปลว่าคุณแค่นโชคดีเคุณั้น! (It merely makes it lucky.)</p>
+<p>📌 กฎข้อที่ 6 (Rule #6)</p>
+<p>"WHEN RULES 1 TO 5 HAVE BEEN IGNORED, FOLLOW RULES 1 TO 5." (เมื่อใดก็ตามที่กฎข้อ 1 ถึง 5 ถูกมองข้ามหรือฝ่าฝืน จงกลับไปทำตามกฎข้อ 1 ถึง 5 ใหม่ทั้งหมด!)</p>
+<p>บทสรุปสำหรับผู้เริ่มต้น: ท่อทางฝั่งดูดมีความสำคัญและความละเอียดอ่อนกว่าท่อทางฝั่งจ่าย (Discharge) อย่างมหาศาล หากคุณทำข้อผิดพลาดทางฝั่งจ่าย คุณยังพอจะชดเชยได้ด้วยการเลือกปั๊มที่เพิ่มกำลังหรือเพิ่ม Head แต่หากเกิดข้อผิดพลาดทางฝั่งดูด มันจะเป็นบ่อเกิดของปัญหาเรื้อรัง การสั่นสะเทือน และค่าใช้จ่ายในการซ่อมแซมที่สูงลิบลิ่วโดยที่ไม่สามารถแก้ไขได้ด้วยการเปลี่ยนปั๊ม... ดังนั้น เมื่อใดที่ปั๊มของคุณทำงานได้ไม่ดี จงอย่าเพิ่งโทษผู้รับลูก (Pump) แต่จงกลับไปตรวจสอบการขว้างลูกของควอเตอร์แบ็ก (Suction Design) เสียก่อน!</p>
+<p>thumb_upGood report</p>
+<figure class="poster"><a href="img/suction-piping-5-rules.jpg" target="_blank" rel="noopener"><img src="img/suction-piping-5-rules.jpg" alt="โปสเตอร์สรุป: 5 กฎออกแบบท่อทางดูด ที่ตัดปัญหา NPSH ก่อนปั๊มเข้าระบบ" loading="lazy"></a><figcaption>โปสเตอร์สรุปบทความ — คลิกเพื่อเปิดรูปเต็ม</figcaption></figure>
+<div class="authorbox">
+<div class="av">ป</div>
+<div>
+<h4>ปฏิภาณ สุขเสงี่ยม</h4>
+<p>Sales Engineer — EPS, Siamraj Public Company Limited — เขียนจากงานเลือกปั๊มและแก้ปัญหาหน้างานจริง</p>
+</div></div>
+<div class="cta-art">
+<h3>ให้ทีมวิศวกรช่วยตรวจระบบคุณไหม</h3>
+<p>ส่งข้อมูลท่อดูด ระดับน้ำ และอัตราการไหลมาให้ทีมวิศวกร FlowCore ตรวจ NPSH กับจุดทำงานให้ — ตอบกลับภายในวันทำการ</p>
+<a class="btn-art" href="../index.html#contact">ขอใบเสนอราคา</a>
+<a class="alt" href="../selector.html">ลองเลือกปั๊มเอง</a>
+</div>
+<div class="tags"><span>ท่อทางดูด</span><span>NPSH</span><span>Friction Loss</span><span>ติดตั้ง</span><span>การติดตั้ง &amp; ระบบท่อ</span></div>
+</article>
+<aside class="toc"><b>ในบทความนี้</b><a href="#h-บทนำ-อุปมาอุปไมย-ควอเตอร์แบ็กกับผู้รับลูก-introduction-the-q">บทนำ: อุปมาอุปไมย "ควอเตอร์แบ็กกับผู้รับลูก" (Introduction &amp; The Quarterback Analogy)</a><a href="#h-เจาะลึก-5-หลักการสำคัญในการจัดการทางดูดปั๊ม-the-5-golden-rul">เจาะลึก 5 หลักการสำคัญในการจัดการทางดูดปั๊ม (The 5 Golden Rules Deep Dive)</a><a href="#h-สรุปบทเรียนและชุดความคิดสำหรับผู้เริ่มต้น-summary-matrix-min">สรุปบทเรียนและชุดความคิดสำหรับผู้เริ่มต้น (Summary Matrix &amp; Mindset)</a></aside>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="fbottom" style="border-top:1px solid var(--line);margin-top:40px;padding:22px 0;font-size:13px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px">
+      <span>© 2026 Siamraj Public Company Limited · FlowCore</span>
+      <span>ตัวเลขเส้นโค้งอ้างอิงจากผลทดสอบผู้ผลิต · ควรยืนยันด้วยโปรแกรมเลือกปั๊ม</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

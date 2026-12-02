@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ของเหลวหนืดทำให้ปั๊มหอยโข่งจ่ายน้อยลงแค่ไหน | Pump Guru — FlowCore</title>
+<meta name="description" content="Newtonian vs non-Newtonian, ผลของความหนืดต่ออัตราการไหล เฮด และประสิทธิภาพ และหลักการแก้เส้นโค้งตาม Hydraulic Institute (HI 9.6.7)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+<style>
+.art-hero{padding:44px 0 8px;background:linear-gradient(180deg,#F4F7F9 0%,#fff 100%);border-bottom:1px solid var(--line)}
+.art-hero .eyebrow{display:inline-block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--aqua);font-weight:600;margin-bottom:12px}
+.art-hero h1{font-size:clamp(26px,3.4vw,40px);line-height:1.28;max-width:900px;color:var(--navy)}
+.art-meta{display:flex;flex-wrap:wrap;gap:18px;margin-top:18px;font-size:13px;color:var(--muted)}
+.art-meta .pill{background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-weight:600;color:var(--navy)}
+.crumb{font-size:13px;color:var(--muted);padding:16px 0 0}
+.crumb a{color:var(--blue)}
+.art-wrap{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:48px;padding:36px 0 64px;align-items:start}
+@media(max-width:900px){.art-wrap{grid-template-columns:1fr;gap:24px} aside.toc{display:none}}
+article.prose{max-width:760px;font-size:16.5px}
+article.prose h2{margin:38px 0 14px;font-size:clamp(20px,2.2vw,26px);line-height:1.35;color:var(--navy);scroll-margin-top:90px}
+article.prose h3{margin:26px 0 10px;font-size:18px;color:var(--navy)}
+article.prose p{margin:0 0 16px}
+article.prose>p:first-of-type{font-size:17.5px;background:#F4F7F9;border-left:3px solid var(--aqua);padding:16px 20px;border-radius:0 4px 4px 0}
+article.prose ul,article.prose ol{margin:0 0 18px 22px}
+article.prose li{margin-bottom:8px}
+article.prose blockquote{margin:0 0 18px;padding:12px 18px;border-left:3px solid var(--blue-brand);background:#F4F7F9;color:#33475a}
+article.prose code{font-family:"IBM Plex Mono",monospace;font-size:.92em;background:#EEF3F7;padding:1px 6px;border-radius:3px}
+article.prose pre{background:#0F2233;color:#E8F0F6;padding:16px;border-radius:5px;overflow-x:auto;margin:0 0 18px}
+article.prose pre code{background:none;color:inherit;padding:0}
+.tblwrap{overflow-x:auto;margin:0 0 22px;border:1px solid var(--line);border-radius:5px}
+article.prose table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:420px}
+article.prose th{background:var(--navy);color:#fff;text-align:left;padding:10px 14px;font-weight:600}
+article.prose td{padding:9px 14px;border-top:1px solid var(--line)}
+article.prose tbody tr:nth-child(even){background:#FAFCFD}
+aside.toc{position:sticky;top:96px;font-size:13.5px;border-left:1px solid var(--line);padding-left:18px}
+aside.toc b{display:block;margin-bottom:10px;color:var(--navy);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+aside.toc a{display:block;padding:5px 0;color:var(--muted);line-height:1.45;border-left:2px solid transparent;padding-left:10px;margin-left:-12px}
+aside.toc a:hover{color:var(--blue);border-left-color:var(--aqua)}
+.authorbox{margin:40px 0 0;padding:20px;border:1px solid var(--line);border-radius:6px;background:#fff;display:flex;gap:16px;align-items:flex-start}
+.authorbox .av{flex:0 0 52px;height:52px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:18px}
+.authorbox h4{font-size:15px;color:var(--navy);margin-bottom:4px}
+.authorbox p{font-size:13.5px;color:var(--muted);margin:0}
+.cta-art{margin:36px 0 0;padding:26px;border-radius:6px;background:var(--navy);color:#fff}
+.cta-art h3{color:#fff;margin:0 0 8px;font-size:20px}
+.cta-art p{color:#C9D6E2;font-size:14.5px;margin:0 0 16px}
+.cta-art .btn-art{display:inline-flex;align-items:center;height:42px;padding:0 20px;border-radius:4px;background:var(--aqua);color:#fff;font-weight:600;font-size:14.5px;margin-right:10px}
+.cta-art a.alt{color:#fff;text-decoration:underline;font-size:14.5px}
+.tags{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-size:12.5px;background:#EEF3F7;color:#33475a;border-radius:999px;padding:4px 12px}
+.art-band{background:#EEF3F7;border-bottom:1px solid var(--line);overflow:hidden}
+.art-band img{display:block;width:100%;height:clamp(190px,26vw,360px);object-fit:cover;object-position:center 18%}
+.poster{margin:40px 0 0;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fff}
+.poster img{display:block;width:100%;height:auto}
+.poster figcaption{font-size:13px;color:var(--muted);padding:10px 14px;border-top:1px solid var(--line);background:#FAFCFD}
+.fig{margin:0 0 22px}
+.fig img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:5px}
+.fig figcaption{font-size:13px;color:var(--muted);padding-top:8px}
+.peers{margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+.peers b{display:block;margin-bottom:8px;color:var(--navy);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.peers a{display:block;padding:4px 0;color:var(--muted);font-size:13px;line-height:1.45}
+.peers a:hover{color:var(--blue)}
+</style>
+<!-- ai-layer:start (generated by scripts/build_ai_layer.py) -->
+<!-- AI/LLM layer: llms.txt · llms-full.txt · md/ · JSON-LD -->
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta name="author" content="Siamraj Public Company Limited">
+<link rel="alternate" type="text/markdown" href="../md/guru/viscosity-effects.md">
+<link rel="canonical" href="https://www.flowcore-waterpump.com/guru/viscosity-effects.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="FlowCore — Siamraj PLC">
+<meta property="og:title" content="ของเหลวหนืดทำให้ปั๊มหอยโข่งจ่ายน้อยลงแค่ไหน | Pump Guru — FlowCore">
+<meta property="og:description" content="Newtonian vs non-Newtonian, ผลของความหนืดต่ออัตราการไหล เฮด และประสิทธิภาพ และหลักการแก้เส้นโค้งตาม Hydraulic Institute (HI 9.6.7)">
+<meta property="og:url" content="https://www.flowcore-waterpump.com/guru/viscosity-effects.html">
+<meta property="og:image" content="https://www.flowcore-waterpump.com/guru/img/viscosity-effects.jpg">
+<meta name="twitter:image" content="https://www.flowcore-waterpump.com/guru/img/viscosity-effects.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ของเหลวหนืดทำให้ปั๊มหอยโข่งจ่ายน้อยลงแค่ไหน | Pump Guru — FlowCore">
+<meta name="twitter:description" content="Newtonian vs non-Newtonian, ผลของความหนืดต่ออัตราการไหล เฮด และประสิทธิภาพ และหลักการแก้เส้นโค้งตาม Hydraulic Institute (HI 9.6.7)">
+<link rel="alternate" type="application/rss+xml" title="Pump Guru — FlowCore" href="https://www.flowcore-waterpump.com/feed.xml">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://www.flowcore-waterpump.com/#organization",
+   "name": "Siamraj Public Company Limited",
+   "alternateName": "FlowCore",
+   "email": "pump@siamrajplc.com",
+   "telephone": "02 743 5010",
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "289/9 Moo 10, Old Rain Way Road, Samrong, Phrapradaeng, Samutprakarn 10130",
+    "addressLocality": "Samut Prakan",
+    "addressCountry": "TH"
+   },
+   "url": "https://www.flowcore-waterpump.com/"
+  },
+  {
+   "@type": "BlogPosting",
+   "headline": "ของเหลวหนืดทำให้ปั๊มหอยโข่งจ่ายน้อยลงแค่ไหน",
+   "description": "Newtonian vs non-Newtonian, ผลของความหนืดต่ออัตราการไหล เฮด และประสิทธิภาพ และหลักการแก้เส้นโค้งตาม Hydraulic Institute (HI 9.6.7)",
+   "inLanguage": "th-TH",
+   "datePublished": "2026-12-08",
+   "dateModified": "2026-12-08",
+   "author": {
+    "@type": "Person",
+    "name": "ปฏิภาณ สุขเสงี่ยม",
+    "jobTitle": "Sales Engineer — EPS, Siamraj Public Company Limited",
+    "worksFor": {
+     "@id": "https://www.flowcore-waterpump.com/#organization"
+    }
+   },
+   "publisher": {
+    "@id": "https://www.flowcore-waterpump.com/#organization"
+   },
+   "articleSection": "เลือกปั๊ม & Hydraulics",
+   "keywords": "ปั๊มกับของเหลวหนืดต้องแก้เส้นโค้งอย่างไร",
+   "isPartOf": {
+    "@id": "https://www.flowcore-waterpump.com/guru/#blog"
+   },
+   "audience": {
+    "@type": "Audience",
+    "audienceType": "Thai engineers and maintenance technicians",
+    "geographicArea": {
+     "@type": "Country",
+     "name": "Thailand"
+    }
+   },
+   "about": [
+    {
+     "@type": "Thing",
+     "name": "Centrifugal pump"
+    },
+    {
+     "@type": "Thing",
+     "name": "Net positive suction head"
+    }
+   ],
+   "image": [
+    "https://www.flowcore-waterpump.com/guru/img/viscosity-effects.jpg"
+   ],
+   "@id": "https://www.flowcore-waterpump.com/guru/viscosity-effects.html#article",
+   "url": "https://www.flowcore-waterpump.com/guru/viscosity-effects.html",
+   "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://www.flowcore-waterpump.com/guru/viscosity-effects.html"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://www.flowcore-waterpump.com/index.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Pump Guru — ของเหลวหนืดทำให้ปั๊มหอยโข่งจ่ายน้อยลงแค่ไหน",
+     "item": "https://www.flowcore-waterpump.com/guru/viscosity-effects.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<!-- ai-layer:end -->
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="../index.html"><img src="../flowcore-logo.png" alt="FlowCore"></a>
+    <nav class="nav-links">
+      <a href="../index.html#products">ผลิตภัณฑ์</a>
+      <a href="../selector.html">โปรแกรมเลือกปั๊ม</a>
+      <a href="../tdh.html">คำนวณ TDH</a>
+      <a href="index.html">Pump Guru</a>
+      <a href="../index.html#contact">ติดต่อ</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-ghost" href="../index.html#contact">ขอใบเสนอราคา</a>
+      <a class="btn btn-primary" href="../selector.html">เลือกปั๊ม</a>
+    </div>
+  </div>
+</header>
+
+<div class="art-hero"><div class="wrap">
+<div class="crumb"><a href="../index.html">หน้าแรก</a> › <a href="index.html">Pump Guru</a> › <a href="index.html#c-sizing">เลือกปั๊ม &amp; Hydraulics</a></div>
+<span class="eyebrow" style="margin-top:18px">เลือกปั๊ม &amp; Hydraulics</span>
+<h1>ของเหลวหนืดทำให้ปั๊มหอยโข่งจ่ายน้อยลงแค่ไหน</h1>
+<div class="art-meta">
+<span class="pill">เลือกปั๊ม &amp; Hydraulics</span>
+<span>อ่านประมาณ 19 นาที</span>
+<span>โดย ปฏิภาณ สุขเสงี่ยม</span>
+<span>ปรับปรุง 2026-12-08</span>
+</div>
+</div></div>
+<div class="art-band"><img src="img/viscosity-effects.jpg" alt="ของเหลวหนืดทำให้ปั๊มหอยโข่งจ่ายน้อยลงแค่ไหน" fetchpriority="high"></div>
+<div class="wrap art-wrap">
+<article class="prose">
+<p><strong>ตอบสั้น:</strong> ความหนืดสูงทำให้ปั๊มหอยโข่งจ่ายน้อยลง เฮดลดลง และกินกำลังเพลาเพิ่มขึ้นพร้อมกัน — บทความนี้แยกพฤติกรรมของไหลนิวโตเนียนกับไม่ใช่นิวโตเนียน และวิธีปรับเส้นโค้งตามหลัก Hydraulic Institute ก่อนเลือกปั๊มให้ของเหลวที่ไม่ใช่น้ำ</p>
+<h2 id="h-ปูพื้นฐานความหนืด-หัวใจสำคัญของการไหล-understanding-viscosit">ปูพื้นฐานความหนืด: หัวใจสำคัญของการไหล (Understanding Viscosity Basics)</h2>
+<p>ในการเลือกขนาดปั๊มสำหรับแอปพลิเคชันใหม่ หรือการประเมินประสิทธิภาพของปั๊มหอยโข่ง (Centrifugal Pump) ที่มีอยู่เดิม การเข้าใจ "ความหนืด (Viscosity)" ของของไหล ถือเป็นปราการด่านแรกและมีความสำคัญสูงสุดทางวิศวกรรมการไหล</p>
+<p>สาเหตุหลักที่วิศวกรต้องให้ความสำคัญกับความหนืดอย่างมาก เนื่องจากกราฟแสดงสมรรถนะปั๊ม (Performance Curves) ที่ปรากฏในแคตตาล็อกของผู้ผลิต (Vendor Catalogs) แทบทั้งหมด ถูกทดสอบและสร้างขึ้นโดยใช้น้ำเป็นสารมาตรฐาน ซึ่งกราฟเหล่านี้นำไปใช้งานได้แม่นยำก็ต่อเมื่อของไหลในระบบมีความหนืดต่ำหรือใกล้เคียงกับน้ำเคุณั้น แต่ในกระบวนการอุตสาหกรรมจริง ของไหลหลายชนิด เช่น น้ำมันดิบเข้มข้น (Heavy Crude Oils) มีความหนืดสูงกว่าน้ำอย่างมหาศาล ความหนืดที่เพิ่มขึ้นนี้จะสร้างแรงฉุดจากความเสียดทาน (Friction Drag) บนใบพัดปั๊ม ส่งผลให้ปั๊มต้องใช้กำลังเครื่องจักร (Horsepower) เพิ่มขึ้นเพื่อเอาชนะแรงฉุด และทำให้ทั้งอัตราการไหล (Capacity - <code>Q</code>) แรงดันส่ง (Head - <code>H</code>) และประสิทธิภาพ (Efficiency - <code>\eta</code>) ของปั๊มลดลงอย่างมีนัยสำคัญ</p>
+<p>เพื่อการวิเคราะห์และคำนวณทางวิศวกรรมที่แม่นยำ เราจำเป็นต้องแยกแยะประเภทของความหนืดออกเป็น 2 รูปแบบหลัก ดังแสดงในตารางเปรียบเทียบด้านล่าง:</p>
+<p>ตารางเปรียบเทียบประเภทของความหนืด (Viscosity Types)</p>
+<div class="tblwrap"><table><thead><tr><th>Dynamic (Absolute) Viscosity</th><th>Kinematic Viscosity</th></tr></thead><tbody><tr><td>นิยามพื้นฐาน: แรงต้านทานการไหลภายในของของไหลที่เกิดขึ้นเนื่องจากแรงเฉือน (Shear stress) ระหว่างชั้นของของไหลที่เคลื่อนที่ผ่านกัน</td><td>นิยามพื้นฐาน: อัตราส่วนระหว่างความหนืดสัมบูรณ์ (Absolute Viscosity) ต่อความหนาแน่นมวล (Mass Density) ของของไหลนั้นๆ ซึ่งสะท้อนความสามารถในการไหลภายใต้แรงโน้มถ่วง</td></tr><tr><td>หน่วยวัดที่ใช้: Centipoise (cP), แรง <code>×</code> เวลา / พื้นที่<code>^2</code> (Force <code>×</code> time / length<code>^2</code>) เช่น <code>lbf · s / in^2</code> หรือ Reyn</td><td>หน่วยวัดที่ใช้: Centistokes (cSt), SSU (Saybolt Seconds Universal), พื้นที่<code>^2</code> / เวลา (Length<code>^2</code> / time) เช่น <code>in^2/s</code> หรือ <code>m^2/s</code></td></tr><tr><td>สูตรความสัมพันธ์: <code>\bullet\ 1\ cP = 1.45 × 10^{-7}\ lbf · s / in^2</code> <code>\bullet\ 1\ Reyn = 1\ lbf · s / in^2</code></td><td>สูตรความสัมพันธ์: <code>\bullet\ Kinematic\ Viscosity = Absolute\ Viscosity/Mass\ Density</code> <code>\bullet\ 1\ cSt = cP × sp\ gr</code> <code>\bullet\ 1\ cSt = 0.22 × SSU - (180/SSU)</code></td></tr></tbody></table></div>
+<p>(หมายเหตุ: <code>sp\ gr</code> คือ ค่าถ่วงจำเพาะ หรือ Specific Gravity ของของไหล)</p>
+<p>ปัจจัยภายนอกที่มีผลกระทบต่อความหนืด</p>
+<p>การระบุค่าความหนืดเพื่อนำไปใช้ออกแบบระบบปั๊มอย่างถูกต้อง จำเป็นต้องพิจารณาปัจจัยแวดล้อมทางกายภาพ 2 ประการ ได้แก่:</p>
+<ul><li>อุณหภูมิ (Temperature): อุณหภูมิมีอิทธิพลอย่างรุนแรงต่อความหนืดของของไหลส่วนใหญ่ ความสัมพันธ์นี้อยู่ในรูปแบบสมการ Semi-logarithmic: <code>\mu = A · B^{1/T}</code> (โดยที่ <code>\mu</code> คือ Absolute Viscosity, <code>A</code> และ <code>B</code> คือค่าคงที่เฉพาะของของไหล, <code>T</code> คือ อุณหภูมิสัมบูรณ์ หรือ Absolute Temperature) จุดเน้นย้ำสำหรับวิศวกร: การพล็อตสมการนี้ต้องการจุดข้อมูลอย่างน้อย 2 จุด และในการออกแบบใช้งานจริง วิศวกรต้องทราบทั้ง อุณหภูมิการทำงานปกติ (Normal operating temperature) และ อุณหภูมิต่ำสุดที่อาจเกิดขึ้นขณะเริ่มต้นระบบ (Start-up) หรือสภาวะ Off-design อื่นๆ เพราะหากอุณหภูมิลดต่ำลง ความหนืดจะพุ่งสูงขึ้นอย่างรวดเร็ว จนอาจทำให้มอเตอร์ปั๊มทำงานเกินกำลัง (Overload) ขณะ Start-up ได้</li><li>ความกดดัน (Pressure): ผลกระทบของแรงดันต่อความหนืดของของไหลส่วนใหญ่มีค่าน้อยมากอย่างมีนัยสำคัญ เมื่อเปรียบเทียบกับอุณหภูมิ ตัวอย่างเช่น ในน้ำมันแร่ (Mineral oils) การเพิ่มความดันสูงถึง 33 bars (480 psi) ส่งผลให้ความหนืดเปลี่ยนแปลงเท่ากับการลดลงของอุณหภูมิเพียง 1 °C เคุณั้น</li></ul>
+<p>เมื่อเราเข้าใจคุณลักษณะพื้นฐานและปัจจัยที่มีผลต่อความหนืดแล้ว ก้าวสำคัญต่อไปคือการทำความเข้าใจว่าของไหลแต่ละชนิดในธรรมชาติและอุตสาหกรรมตอบสนองต่อแรงเฉือนอย่างไร ซึ่งส่งผลโดยตรงต่อการเลือกใช้งานปั๊ม</p>
+<h2 id="h-การจำแนกประเภทของไหลตามพฤติกรรมความหนืด-classification-of-li">การจำแนกประเภทของไหลตามพฤติกรรมความหนืด (Classification of Liquid Types)</h2>
+<p>ของไหลในกระบวนการอุตสาหกรรมสามารถจำแนกออกเป็น 5 ประเภทหลัก ตามลักษณะพฤติกรรมความหนืดต่ออัตราแรงเฉือน (Shear rate) โดยแบ่งออกเป็น 2 กลุ่มใหญ่ ดังนี้:</p>
+<h3>Newtonian Fluids (ของไหลแบบนิวโตเนียน)</h3>
+<p>เป็นของไหลที่มีค่าความหนืด คงที่ ไม่ขึ้นอยู่กับอัตราแรงเฉือน (Shear rate) โดยอัตราแรงเฉือนจะแปรผันตรงเป็นเส้นตรง (Linearly proportional) กับความเค้นเฉือน (Shear stress)</p>
+<ul><li>ตัวอย่างในชีวิตจริง/อุตสาหกรรม: น้ำ (Water) และ น้ำมันดิบใส/น้ำมันหล่อลื่นเบา (Oil)</li><li>ข้อสรุปสำคัญทางวิศวกรรมปั๊ม (So What?): คำนวณหาค่าความสูญเสียและปรับแก้สมรรถนะปั๊มได้ง่าย เนื่องจากความหนืดคงที่ตลอดทุกความเร็วรอบปั๊ม</li></ul>
+<h3>Non-Newtonian Fluids (ของไหลแบบไม่ใช่นิวโตเนียน)</h3>
+<p>เป็นของไหลที่ความสัมพันธ์ระหว่างอัตราแรงเฉือนและความเค้นเฉือน ไม่เป็นเส้นตรง (Nonlinear) สามารถจำแนกย่อยตามพฤติกรรมการไหลได้ 4 ประเภท:</p>
+<ul><li>Bingham-plastic: จะไม่มีการไหลเกิดขึ้นเลยจนกว่าแรงเฉือนจะสูงถึงระดับเริ่มต้น (Threshold shear stress หรือ Yield stress) แต่เมื่อพ้นจุดนี้ไปแล้ว ความหนืดปรากฏจะลดลงเมื่ออัตราแรงเฉือนเพิ่มขึ้น</li><li>ตัวอย่าง: ซอสมะเขือเทศ (Catsup) และ ของไหลผสมของแข็ง (Slurries)</li></ul>
+<ul><li>ข้อสรุปสำคัญทางวิศวกรรมปั๊ม (So What?): ปั๊มต้องสร้างแรงดันเริ่มต้น (Startup Pressure) ให้สูงพอที่จะข้ามผ่าน Yield Stress ให้ได้ มิฉะนั้นของไหลจะติดขัดอยู่ภายในเรือนปั๊มและท่อส่ง ไม่เกิดการไหลขึ้นเลย</li><li>Dilatant: ความหนืดจะ เพิ่มขึ้น เมื่ออัตราแรงเฉือนเพิ่มสูงขึ้น (Shear-thickening)</li></ul>
+<ul><li>ตัวอย่าง: ส่วนผสมขนมหวาน (Candy mixtures), โคลนเลน (Clay slurries), และ ทรายดูด (Quicksand)</li><li>ข้อสรุปสำคัญทางวิศวกรรมปั๊ม (So What?): ยิ่งเพิ่มความเร็วรอบปั๊ม หรือยิ่งใช้ใบพัดหมุนเร็ว ของไหลจะยิ่งหนืดและแข็งตัวขึ้น ซึ่งอาจส่งผลให้ใบพัดติดขัด (Stall) หรือมอเตอร์เกิดการ Overload อย่างรุนแรงได้</li></ul>
+<ul><li>Pseudo-plastic: ความหนืดจะ ลดลง เมื่ออัตราแรงเฉือนเพิ่มขึ้น (Shear-thinning) คล้ายกับ Bingham-plastic แต่แตกต่างสำคัญตรงที่ ไม่มี ค่าแรงเฉือนครากเริ่มต้น (Yield stress)</li><li>ตัวอย่าง: สารอิมัลชัน (Emulsions)</li></ul>
+<ul><li>ข้อสรุปสำคัญทางวิศวกรรมปั๊ม (So What?): การเพิ่มความเร็วรอบปั๊มจะช่วยลดความหนืดของสารลง ทำให้ไหลผ่านปั๊มได้สะดวกขึ้นกว่าสภาวะหยุดนิ่ง</li><li>Thixotropic: ความหนืดจะ ลดลงจนถึงระดับต่ำสุด เมื่อได้รับแรงเฉือนอย่างต่อเนื่องตามระยะเวลา โดยค่าความหนืด ณ อัตราแรงเฉือนใดๆ จะขึ้นอยู่กับระยะเวลาและสภาวะการกวนก่อนหน้า (Time-dependent)</li></ul>
+<ul><li>ตัวอย่าง: ยางมะตอย (Asphalt), สีทาบ้าน (Paint), น้ำเชื่อมเข้มข้น (Molasses), และ โคลนเจาะสมอ (Drilling mud)</li><li>ข้อสรุปสำคัญทางวิศวกรรมปั๊ม (So What?): ความต้านทานการไหลจะลดลงเมื่อปั๊มทำงานไปสักระยะ แต่ต้องระวังช่วงการหยุดพักเครื่อง (Shutdown) เพราะสารอาจคืนตัวกลับมาหนืดเข้มข้น ทำให้เกิดปัญหาในการ Restart ระบบใหม่</li></ul>
+<p>สรุปประเภทของไหลและพฤติกรรมความหนืด</p>
+<div class="tblwrap"><table><thead><tr><th>ประเภทของไหล</th><th>พฤติกรรมความหนืดต่อแรงเฉือน</th><th>ตัวอย่างในชีวิตจริง / อุตสาหกรรม</th></tr></thead><tbody><tr><td>Newtonian</td><td>ความหนืดคงที่ ไม่ขึ้นกับ Shear rate (ความสัมพันธ์เป็นเส้นตรง)</td><td>น้ำ (Water), น้ำมัน (Oil)</td></tr><tr><td>Bingham-plastic</td><td>ไม่ไหลจนกว่าจะถึง Threshold shear stress จากนั้นความหนืดจะลดลงเมื่อ Shear rate เพิ่มขึ้น</td><td>ซอสมะเขือเทศ (Catsup), ของไหลผสมของแข็ง (Slurries)</td></tr><tr><td>Dilatant</td><td>ความหนืดเพิ่มขึ้นเมื่อ Shear rate เพิ่มขึ้น</td><td>ส่วนผสมขนมหวาน (Candy mixtures), โคลนเลน (Clay slurries), ทรายดูด (Quicksand)</td></tr><tr><td>Pseudo-plastic</td><td>ความหนืดลดลงเมื่อ Shear rate เพิ่มขึ้น โดยไม่มี Yield stress ที่แน่นอน</td><td>สารอิมัลชัน (Emulsions)</td></tr><tr><td>Thixotropic</td><td>ความหนืดลดลงจนถึงระดับต่ำสุดเมื่อ Shear rate เพิ่มขึ้น ขึ้นอยู่กับระยะเวลาและสภาวะก่อนหน้า</td><td>ยางมะตอย (Asphalt), สีทาบ้าน (Paint), น้ำเชื่อมเข้มข้น (Molasses), โคลนเจาะสมอ (Drilling mud)</td></tr></tbody></table></div>
+<p>พฤติกรรมความหนืดอันซับซ้อนเหล่านี้ เป็นตัวการสำคัญที่เข้ามารบกวนกลไกการทำงานภายในเรือนปั๊มหอยโข่ง ซึ่งเราจะมาถอดรหัสผลกระทบทางวิศวกรรมในหัวข้อถัดไป</p>
+<h2 id="h-ถอดรหัสผลกระทบของความหนืดต่อปั๊มหอยโข่ง-viscosity-effects-on">ถอดรหัสผลกระทบของความหนืดต่อปั๊มหอยโข่ง (Viscosity Effects on Centrifugal Pumps)</h2>
+<p>ในตำราคลาสสิก Centrifugal and Axial Flow Pumps โดย A.J. Stepanoff ได้วิเคราะห์ความสูญเสีย (Losses) ที่เกิดขึ้นภายในปั๊มหอยโข่งออกเป็น 4 กลุ่มหลัก ได้แก่:</p>
+<ul><li>ความสูญเสียทางกล (Mechanical losses)</li><li>ความสูญเสียที่ใบพัด (Impeller losses)</li></ul>
+<ul><li>ความสูญเสียจากการรั่วซึม (Leakage losses)</li><li>ความสูญเสียจากแรงฉุดความเสียดทานของจานใบพัด (Disk friction losses)</li></ul>
+<p>กลไกความสูญเสียจากแรงฉุดความเสียดทานของจานใบพัด (Disk Friction Loss)</p>
+<p>Stepanoff ระบุว่า Disk friction loss คือความสูญเสียทางกลภายนอกที่สำคัญที่สุด โดยเฉพาะอย่างยิ่งสำหรับปั๊มที่ออกแบบให้มีค่า ความเร็วจำเพาะต่ำ (Low specific speeds)</p>
+<p>Visual Mental Model: ลองจินตนาการถึงการหมุนจานหรือโบกมือในน้ำเปล่า เปรียบเทียบกับการหมุนจานใน "น้ำเชื่อมหรือน้ำมันดิบเข้มข้น" ของไหลที่หนืดจัดจะเกาะติดและสร้างแรงฉุดหนืด (Viscous Drag Force) มหาศาลต้านการหมุนของจานใบพัดปั๊ม ทำให้มอเตอร์ต้องสิ้นเปลืองกำลังมหาศาลไปกับการเอาชนะแรงฉุดที่ผิวจานใบพัด แทนที่จะนำพลังงานไปใช้สร้างแรงดันน้ำ</p>
+<p>สมการทางฟิสิกส์ที่ Stepanoff และ Pfleiderer (อ้างอิงงานวิจัยของ Zumbusch และ Schultz-Grunow) ใช้คำนวณกำลังที่สูญเสียจาก Disk Friction มีดังนี้:</p>
+<p>สมการของ Stepanoff: <code>(hp)_d = K · n^3 · D^5</code> (โดยที่ <code>K</code> คือ ค่าคงที่ของพื้นที่, <code>n</code> คือ ความเร็วรอบการทำงานของปั๊ม, <code>D</code> คือ เส้นผ่านศูนย์กลางใบพัด)</p>
+<p>สมการของ Pfleiderer: <code>(hp)_d = K · D^2 · \gamma · u^3</code> (โดยที่ <code>K</code> คือ ค่าคงที่ซึ่งขึ้นอยู่กับ Reynolds number, <code>D</code> คือ เส้นผ่านศูนย์กลางใบพัด, <code>\gamma</code> คือ ความหนาแน่นของของไหล, <code>u</code> คือ ความเร็วปลายใบพัด หรือ Impeller tip speed)</p>
+<p>นอกจากนี้ การลดระยะห่าง (Clearance) ระหว่างเรือนปั๊ม (Stationary casing) กับจานใบพัด รวมถึงการปรับแต่งความเรียบผิว (Surface finish) ของทั้งส่วนหมุนและส่วนอยู่กับที่ สามารถช่วยลดกำลังสูญเสียจาก Disk friction ลงได้อย่างมีนัยสำคัญ</p>
+<p>ข้อจำกัดและการตอบสนองตามขนาดของปั๊ม (Pump Size Sensitivity)</p>
+<p>ในหนังสือ Centrifugal Pumps โดย V. Lobanoff และ R. Ross ได้เน้นย้ำถึงข้อเท็จจริงทางกายภาพที่สำคัญว่า:</p>
+<p>"ปั๊มขนาดเล็กจะไวต่อผลกระทบของของไหลหนืดมากกว่าปั๊มขนาดใหญ่เสมอ" เนื่องจากช่องทางการไหลภายใน (Internal flow passages) ของปั๊มขนาดเล็กมีสัดส่วนที่ใหญ่กว่าเมื่อเทียบกับขนาดโดยรวมของปั๊ม ทำให้พื้นที่ผิวสัมผัสต่อปริมาตรการไหลสูงกว่า การสูญเสียจากความหนืดจึงรุนแรงกว่า</p>
+<p>นอกจากนี้ Lobanoff &amp; Ross ได้อ้างอิงงานวิจัยของ C.B. Petersen ที่เสนอสูตรประมาณค่าความหนืดสูงสุดที่ยึดตามขนาดท่อทางส่ง (Discharge nozzle size):</p>
+<p><code>Viscosity_{max} = 300 · (D_{outlet\ nozzle} - 1)</code></p>
+<p>(โดยที่ <code>Viscosity_{max}</code> มีหน่วยเป็น SSU และ <code>D_{outlet\ nozzle}</code> คือ เส้นผ่านศูนย์กลางท่อทางส่ง มีหน่วยเป็นนิ้ว)</p>
+<p>ตัวแปรประสิทธิภาพเมื่อเจอน้ำมันหนืด และมาตรฐาน Hydraulic Institute Standards</p>
+<p>เมื่อปั๊มต้องทำงานกับของไหลหนืด ผลกระทบเชิงสมรรถนะเมื่อเทียบกับน้ำ จะเป็นดังนี้:</p>
+<ul><li>อัตราการไหล (Capacity - Q): ลดลง (ปรับแก้ด้วยตัวคูณ <code>C_Q</code>)</li><li>เฮด/แรงดัน (Head - H): ลดลง (ปรับแก้ด้วยตัวคูณ <code>C_H</code>)</li></ul>
+<ul><li>ประสิทธิภาพ (Efficiency - <code>\eta</code>): ลดลงอย่างมาก (ปรับแก้ด้วยตัวคูณ <code>C_\eta</code>)</li><li>กำลังที่ต้องใช้ (Horsepower - HP): เพิ่มขึ้นสูงมาก</li></ul>
+<p>มาตรฐาน Hydraulic Institute Standards ได้เสนอกราฟ Nomogram (Figures 71 และ 72) และได้รับการแปลงเป็นสมการพหุนาม (Polynomial Equations) เพื่อให้คำนวณผ่านโปรแกรมตารางการทำงานได้ง่าย โดยกำหนดตัวแปร Pseudocapacity (<code>P</code>) ดังนี้:</p>
+<p><code>Pseudocapacity = 1.95 · (V)^{0.5} [ 0.04739 · (H)^{0.257} · (Q)^{0.51} - 0.5 ]</code></p>
+<p>(โดยที่ <code>V</code> คือ ความหนืดในหน่วย cSt, <code>H</code> คือ Head rise per stage ที่จุด BEP ในหน่วย feet, <code>Q</code> คือ Capacity ที่จุด BEP ในหน่วย gpm)</p>
+<p>สัมประสิทธิ์ตัวปรับแก้ (<code>C_x</code>) คำนวณจากสมการพหุนาม: <code>C_x = D_{x1} + D_{x2}P + D_{x3}P^2 + D_{x4}P^3 + D_{x5}P^4 + D_{x6}P^5</code></p>
+<p>ทำไมต้องมีสัมประสิทธิ์ <code>C_H</code> แยกตาม % BEP (<code>C_{H0.6}, C_{H0.8}, C_{H1.0}, C_{H1.2}</code>)? เหตุผลที่มาตรฐาน Hydraulic Institute ต้องแยกค่า <code>C_H</code> ตามอัตราการไหล ณ % of BEP capacity เนื่องจากเมื่อของไหลมีความหนืดสูงขึ้น เส้นกราฟ Head-Capacity จะไม่ได้ลดลงเป็นสัดส่วนที่เท่ากันตลอดทั้งเส้น แต่เส้นกราฟจะมีความชันเปลี่ยนไปและแบนลง การใช้อัตราส่วนที่จุดทำงานจริง (<code>60\%, 80\%, 100\%, 120\%</code> of BEP) จึงช่วยให้การปรับแก้เส้นกราฟสมรรถนะปั๊มบนของไหลหนืดมีความแม่นยำสูงสุด</p>
+<p>การเข้าใจกลไกคำนวณเหล่านี้ จะนำเราไปสู่ขั้นตอนปฏิบัติในการเลือกปั๊มให้ถูกต้องในการทำงานจริง</p>
+<h2 id="h-สรุปประเด็นสำคัญสำหรับผู้อ่าน-key-takeaways-conceptual-summa">สรุปประเด็นสำคัญสำหรับผู้อ่าน (Key Takeaways &amp; Conceptual Summary)</h2>
+<p>เพื่อเป็นหลักยึดทางความคิดสำหรับวิศวกรในการประเมินและเลือกใช้ปั๊มหอยโข่งกับของไหลหนืด ขอสรุปประเด็นหัวใจสำคัญ 3 ประการดังนี้:</p>
+<ul><li>กราฟผู้ผลิตอิง "น้ำ" เป็นมาตรฐานเสมอ: กราฟสมรรถนะปั๊มทดสอบจากน้ำ เมื่อนำไปใช้กับของไหลหนืด ค่า <code>Q</code>, <code>H</code>, และ <code>\eta</code> จะลดลงทั้งหมด ในขณะที่กำลังแรงม้า (<code>HP</code>) จะพุ่งสูงขึ้นเนื่องจาก Disk friction loss</li><li>ปั๊มขนาดเล็กเปราะบางต่อความหนืดมากกว่า: ด้วยสัดส่วนช่องทางการไหลภายในต่อขนาดปั๊มที่ใหญ่กว่า ปั๊มขนาดเล็กจึงสูญเสียประสิทธิภาพจากความหนืดรุนแรงกว่าปั๊มใหญ่ โดยมีขีดจำกัดความหนืดสูงสุดตามสมการ <code>Viscosity_{max} = 300(D_{outlet\ nozzle} - 1)</code> SSU</li></ul>
+<ul><li>แปลงสภาวะหนืดกลับเป็นสภาวะน้ำก่อนเลือกปั๊มเสมอ: ห้ามนำค่า <code>Q</code> และ <code>H</code> ของของไหลหนืดไปเลือกปั๊มจากแคตตาล็อกตรงๆ แต่ต้องคำนวณหาตัวปรับแก้ (<code>C_{H1.0}, C_Q</code>) เพื่อแปลงเป็นสภาวะน้ำเทียบเท่า (<code>Q_{water}, H_{water}</code>) ก่อน แล้วจึงเลือกปั๊มและคำนวณกำลังภาระจริง</li></ul>
+<p>ขั้นตอนปฏิบัติในการเลือกปั๊มสำหรับของไหลหนืด (Pump Selection Procedure)</p>
+<ul><li>คำนวณหาตัวปรับแก้ (<code>C_{H1.0}, C_Q, C_\eta</code>): จาก Nomogram ของ Hydraulic Institute Standards หรือสมการพหุนาม Pseudocapacity</li><li>แปลงสภาวะการทำงานของของไหลหนืด ให้เป็นสภาวะน้ำมาตรฐาน (Water-based Equivalent): <code>H_{water} = \frac{H_{viscous\ service}}{C_{H1.0}}</code> <code>Q_{water} = \frac{Q_{viscous\ service}}{C_Q}</code> (ข้อสังเกต: ที่สภาวะออกแบบมาตรฐาน ณ จุด BEP หรือ 100% Capacity ต้องใช้ตัวปรับแก้ <code>C_{H1.0}</code> โดยเฉพาะในการคำนวณ <code>H_{water}</code>)</li></ul>
+<ul><li>เลือกปั๊มจากกราฟน้ำมาตรฐาน: ค้นหาปั๊มในแคตตาล็อกที่มีคุณสมบัติตาม <code>H_{water}</code> และ <code>Q_{water}</code> จากนั้นอ่านค่าประสิทธิภาพบนน้ำ (<code>\eta_{water}</code>)</li><li>คำนวณประสิทธิภาพจริงและกำลังแรงม้าที่ต้องใช้ในสภาวะหนืด: <code>\eta_{viscous\ service} = \eta_{water} × C_\eta</code> <code>HP_{viscous\ service} = \frac{Q_{viscous\ service} × H_{viscous\ service} × sp\ gr}{3,960 × \eta_{viscous\ service}}</code></li></ul>
+<p>(หมายเหตุ: <code>sp\ gr</code> คือ ค่าถ่วงจำเพาะ หรือ Specific Gravity ของของไหลหนืด และวิศวกรต้องตรวจสอบกำลังที่ต้องใช้ ณ สภาวะ Off-design หรือสภาวะเริ่มต้นระบบ Start-up อยู่เสมอ เพื่อป้องกันปัญหามอเตอร์ไหม้หรือทริป)</p>
+<figure class="poster"><a href="img/viscosity-effects.jpg" target="_blank" rel="noopener"><img src="img/viscosity-effects.jpg" alt="โปสเตอร์สรุป: ของเหลวหนืดทำให้ปั๊มหอยโข่งจ่ายน้อยลงแค่ไหน" loading="lazy"></a><figcaption>โปสเตอร์สรุปบทความ — คลิกเพื่อเปิดรูปเต็ม</figcaption></figure>
+<div class="authorbox">
+<div class="av">ป</div>
+<div>
+<h4>ปฏิภาณ สุขเสงี่ยม</h4>
+<p>Sales Engineer — EPS, Siamraj Public Company Limited — เขียนจากงานเลือกปั๊มและแก้ปัญหาหน้างานจริง</p>
+</div></div>
+<div class="cta-art">
+<h3>ให้ทีมวิศวกรช่วยตรวจระบบคุณไหม</h3>
+<p>ส่งข้อมูลท่อดูด ระดับน้ำ และอัตราการไหลมาให้ทีมวิศวกร FlowCore ตรวจ NPSH กับจุดทำงานให้ — ตอบกลับภายในวันทำการ</p>
+<a class="btn-art" href="../index.html#contact">ขอใบเสนอราคา</a>
+<a class="alt" href="../selector.html">ลองเลือกปั๊มเอง</a>
+</div>
+<div class="tags"><span>ความหนืด</span><span>Viscosity</span><span>HI 9.6.7</span><span>เลือกปั๊ม</span><span>เลือกปั๊ม &amp; Hydraulics</span></div>
+</article>
+<aside class="toc"><b>ในบทความนี้</b><a href="#h-ปูพื้นฐานความหนืด-หัวใจสำคัญของการไหล-understanding-viscosit">ปูพื้นฐานความหนืด: หัวใจสำคัญของการไหล (Understanding Viscosity Basics)</a><a href="#h-การจำแนกประเภทของไหลตามพฤติกรรมความหนืด-classification-of-li">การจำแนกประเภทของไหลตามพฤติกรรมความหนืด (Classification of Liquid Types)</a><a href="#h-ถอดรหัสผลกระทบของความหนืดต่อปั๊มหอยโข่ง-viscosity-effects-on">ถอดรหัสผลกระทบของความหนืดต่อปั๊มหอยโข่ง (Viscosity Effects on Centrifugal Pumps)</a><a href="#h-สรุปประเด็นสำคัญสำหรับผู้อ่าน-key-takeaways-conceptual-summa">สรุปประเด็นสำคัญสำหรับผู้อ่าน (Key Takeaways &amp; Conceptual Summary)</a><div class="peers"><b>บทความในหมวดเดียวกัน</b><a href="pump-curve-operating-point.html">อ่านเส้นโค้งปั๊มและหา Operating Point: ทำไมจุดทำงานถึงไม่ตรงที่ออกแบบ</a><a href="minimum-flow-5-elements.html">อัตราการไหลขั้นต่ำของปั๊ม: 5 องค์ประกอบที่กำหนดว่าปั๊มเดินต่ำสุดได้เท่าไร</a><a href="oversized-pump-trim.html">ปั๊ม oversized แก้อย่างไร: คำนวณเงินที่หายไป แล้วลดขนาดใบพัด</a><a href="pump-efficiency-bep.html">ประสิทธิภาพปั๊ม: BEP, specific speed และการสูญเสีย 3 ทาง</a></div></aside>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="fbottom" style="border-top:1px solid var(--line);margin-top:40px;padding:22px 0;font-size:13px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px">
+      <span>© 2026 Siamraj Public Company Limited · FlowCore</span>
+      <span>ตัวเลขเส้นโค้งอ้างอิงจากผลทดสอบผู้ผลิต · ควรยืนยันด้วยโปรแกรมเลือกปั๊ม</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

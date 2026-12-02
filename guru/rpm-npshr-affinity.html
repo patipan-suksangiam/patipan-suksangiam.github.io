@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>เพิ่มความเร็วรอบปั๊ม: Q ขึ้นเท่าไร H ขึ้นเท่าไร และ NPSHr พุ่งแค่ไหน | Pump Guru — FlowCore</title>
+<meta name="description" content="Affinity laws พร้อมตัวเลขจริง 750 → 1,050 rpm (NPSHr 17.8 → 34.9 ft), สูตร specific speed และ 3 ทางลดอัตราการสูบเกิน">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+<style>
+.art-hero{padding:44px 0 8px;background:linear-gradient(180deg,#F4F7F9 0%,#fff 100%);border-bottom:1px solid var(--line)}
+.art-hero .eyebrow{display:inline-block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--aqua);font-weight:600;margin-bottom:12px}
+.art-hero h1{font-size:clamp(26px,3.4vw,40px);line-height:1.28;max-width:900px;color:var(--navy)}
+.art-meta{display:flex;flex-wrap:wrap;gap:18px;margin-top:18px;font-size:13px;color:var(--muted)}
+.art-meta .pill{background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-weight:600;color:var(--navy)}
+.crumb{font-size:13px;color:var(--muted);padding:16px 0 0}
+.crumb a{color:var(--blue)}
+.art-wrap{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:48px;padding:36px 0 64px;align-items:start}
+@media(max-width:900px){.art-wrap{grid-template-columns:1fr;gap:24px} aside.toc{display:none}}
+article.prose{max-width:760px;font-size:16.5px}
+article.prose h2{margin:38px 0 14px;font-size:clamp(20px,2.2vw,26px);line-height:1.35;color:var(--navy);scroll-margin-top:90px}
+article.prose h3{margin:26px 0 10px;font-size:18px;color:var(--navy)}
+article.prose p{margin:0 0 16px}
+article.prose>p:first-of-type{font-size:17.5px;background:#F4F7F9;border-left:3px solid var(--aqua);padding:16px 20px;border-radius:0 4px 4px 0}
+article.prose ul,article.prose ol{margin:0 0 18px 22px}
+article.prose li{margin-bottom:8px}
+article.prose blockquote{margin:0 0 18px;padding:12px 18px;border-left:3px solid var(--blue-brand);background:#F4F7F9;color:#33475a}
+article.prose code{font-family:"IBM Plex Mono",monospace;font-size:.92em;background:#EEF3F7;padding:1px 6px;border-radius:3px}
+article.prose pre{background:#0F2233;color:#E8F0F6;padding:16px;border-radius:5px;overflow-x:auto;margin:0 0 18px}
+article.prose pre code{background:none;color:inherit;padding:0}
+.tblwrap{overflow-x:auto;margin:0 0 22px;border:1px solid var(--line);border-radius:5px}
+article.prose table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:420px}
+article.prose th{background:var(--navy);color:#fff;text-align:left;padding:10px 14px;font-weight:600}
+article.prose td{padding:9px 14px;border-top:1px solid var(--line)}
+article.prose tbody tr:nth-child(even){background:#FAFCFD}
+aside.toc{position:sticky;top:96px;font-size:13.5px;border-left:1px solid var(--line);padding-left:18px}
+aside.toc b{display:block;margin-bottom:10px;color:var(--navy);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+aside.toc a{display:block;padding:5px 0;color:var(--muted);line-height:1.45;border-left:2px solid transparent;padding-left:10px;margin-left:-12px}
+aside.toc a:hover{color:var(--blue);border-left-color:var(--aqua)}
+.authorbox{margin:40px 0 0;padding:20px;border:1px solid var(--line);border-radius:6px;background:#fff;display:flex;gap:16px;align-items:flex-start}
+.authorbox .av{flex:0 0 52px;height:52px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:18px}
+.authorbox h4{font-size:15px;color:var(--navy);margin-bottom:4px}
+.authorbox p{font-size:13.5px;color:var(--muted);margin:0}
+.cta-art{margin:36px 0 0;padding:26px;border-radius:6px;background:var(--navy);color:#fff}
+.cta-art h3{color:#fff;margin:0 0 8px;font-size:20px}
+.cta-art p{color:#C9D6E2;font-size:14.5px;margin:0 0 16px}
+.cta-art .btn-art{display:inline-flex;align-items:center;height:42px;padding:0 20px;border-radius:4px;background:var(--aqua);color:#fff;font-weight:600;font-size:14.5px;margin-right:10px}
+.cta-art a.alt{color:#fff;text-decoration:underline;font-size:14.5px}
+.tags{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-size:12.5px;background:#EEF3F7;color:#33475a;border-radius:999px;padding:4px 12px}
+.art-band{background:#EEF3F7;border-bottom:1px solid var(--line);overflow:hidden}
+.art-band img{display:block;width:100%;height:clamp(190px,26vw,360px);object-fit:cover;object-position:center 18%}
+.poster{margin:40px 0 0;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fff}
+.poster img{display:block;width:100%;height:auto}
+.poster figcaption{font-size:13px;color:var(--muted);padding:10px 14px;border-top:1px solid var(--line);background:#FAFCFD}
+.fig{margin:0 0 22px}
+.fig img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:5px}
+.fig figcaption{font-size:13px;color:var(--muted);padding-top:8px}
+.peers{margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+.peers b{display:block;margin-bottom:8px;color:var(--navy);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.peers a{display:block;padding:4px 0;color:var(--muted);font-size:13px;line-height:1.45}
+.peers a:hover{color:var(--blue)}
+</style>
+<!-- ai-layer:start (generated by scripts/build_ai_layer.py) -->
+<!-- AI/LLM layer: llms.txt · llms-full.txt · md/ · JSON-LD -->
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta name="author" content="Siamraj Public Company Limited">
+<link rel="alternate" type="text/markdown" href="../md/guru/rpm-npshr-affinity.md">
+<link rel="canonical" href="https://www.flowcore-waterpump.com/guru/rpm-npshr-affinity.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="FlowCore — Siamraj PLC">
+<meta property="og:title" content="เพิ่มความเร็วรอบปั๊ม: Q ขึ้นเท่าไร H ขึ้นเท่าไร และ NPSHr พุ่งแค่ไหน | Pump Guru — FlowCore">
+<meta property="og:description" content="Affinity laws พร้อมตัวเลขจริง 750 → 1,050 rpm (NPSHr 17.8 → 34.9 ft), สูตร specific speed และ 3 ทางลดอัตราการสูบเกิน">
+<meta property="og:url" content="https://www.flowcore-waterpump.com/guru/rpm-npshr-affinity.html">
+<meta property="og:image" content="https://www.flowcore-waterpump.com/guru/img/rpm-npshr-affinity.jpg">
+<meta name="twitter:image" content="https://www.flowcore-waterpump.com/guru/img/rpm-npshr-affinity.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="เพิ่มความเร็วรอบปั๊ม: Q ขึ้นเท่าไร H ขึ้นเท่าไร และ NPSHr พุ่งแค่ไหน | Pump Guru — FlowCore">
+<meta name="twitter:description" content="Affinity laws พร้อมตัวเลขจริง 750 → 1,050 rpm (NPSHr 17.8 → 34.9 ft), สูตร specific speed และ 3 ทางลดอัตราการสูบเกิน">
+<link rel="alternate" type="application/rss+xml" title="Pump Guru — FlowCore" href="https://www.flowcore-waterpump.com/feed.xml">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://www.flowcore-waterpump.com/#organization",
+   "name": "Siamraj Public Company Limited",
+   "alternateName": "FlowCore",
+   "email": "pump@siamrajplc.com",
+   "telephone": "02 743 5010",
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "289/9 Moo 10, Old Rain Way Road, Samrong, Phrapradaeng, Samutprakarn 10130",
+    "addressLocality": "Samut Prakan",
+    "addressCountry": "TH"
+   },
+   "url": "https://www.flowcore-waterpump.com/"
+  },
+  {
+   "@type": "BlogPosting",
+   "headline": "เพิ่มความเร็วรอบปั๊ม: Q ขึ้นเท่าไร H ขึ้นเท่าไร และ NPSHr พุ่งแค่ไหน",
+   "description": "Affinity laws พร้อมตัวเลขจริง 750 → 1,050 rpm (NPSHr 17.8 → 34.9 ft), สูตร specific speed และ 3 ทางลดอัตราการสูบเกิน",
+   "inLanguage": "th-TH",
+   "datePublished": "2026-12-08",
+   "dateModified": "2026-12-08",
+   "author": {
+    "@type": "Person",
+    "name": "ปฏิภาณ สุขเสงี่ยม",
+    "jobTitle": "Sales Engineer — EPS, Siamraj Public Company Limited",
+    "worksFor": {
+     "@id": "https://www.flowcore-waterpump.com/#organization"
+    }
+   },
+   "publisher": {
+    "@id": "https://www.flowcore-waterpump.com/#organization"
+   },
+   "articleSection": "NPSH & Cavitation",
+   "keywords": "เพิ่มความเร็วรอบปั๊มมีผลต่อ NPSHr อย่างไร",
+   "isPartOf": {
+    "@id": "https://www.flowcore-waterpump.com/guru/#blog"
+   },
+   "audience": {
+    "@type": "Audience",
+    "audienceType": "Thai engineers and maintenance technicians",
+    "geographicArea": {
+     "@type": "Country",
+     "name": "Thailand"
+    }
+   },
+   "about": [
+    {
+     "@type": "Thing",
+     "name": "Centrifugal pump"
+    },
+    {
+     "@type": "Thing",
+     "name": "Net positive suction head"
+    }
+   ],
+   "image": [
+    "https://www.flowcore-waterpump.com/guru/img/rpm-npshr-affinity.jpg"
+   ],
+   "@id": "https://www.flowcore-waterpump.com/guru/rpm-npshr-affinity.html#article",
+   "url": "https://www.flowcore-waterpump.com/guru/rpm-npshr-affinity.html",
+   "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://www.flowcore-waterpump.com/guru/rpm-npshr-affinity.html"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://www.flowcore-waterpump.com/index.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Pump Guru — เพิ่มความเร็วรอบปั๊ม: Q ขึ้นเท่าไร H ขึ้นเท่าไร และ NPSHr พุ่งแค่ไหน",
+     "item": "https://www.flowcore-waterpump.com/guru/rpm-npshr-affinity.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<!-- ai-layer:end -->
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="../index.html"><img src="../flowcore-logo.png" alt="FlowCore"></a>
+    <nav class="nav-links">
+      <a href="../index.html#products">ผลิตภัณฑ์</a>
+      <a href="../selector.html">โปรแกรมเลือกปั๊ม</a>
+      <a href="../tdh.html">คำนวณ TDH</a>
+      <a href="index.html">Pump Guru</a>
+      <a href="../index.html#contact">ติดต่อ</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-ghost" href="../index.html#contact">ขอใบเสนอราคา</a>
+      <a class="btn btn-primary" href="../selector.html">เลือกปั๊ม</a>
+    </div>
+  </div>
+</header>
+
+<div class="art-hero"><div class="wrap">
+<div class="crumb"><a href="../index.html">หน้าแรก</a> › <a href="index.html">Pump Guru</a> › <a href="index.html#c-npsh">NPSH &amp; Cavitation</a></div>
+<span class="eyebrow" style="margin-top:18px">NPSH &amp; Cavitation</span>
+<h1>เพิ่มความเร็วรอบปั๊ม: Q ขึ้นเท่าไร H ขึ้นเท่าไร และ NPSHr พุ่งแค่ไหน</h1>
+<div class="art-meta">
+<span class="pill">NPSH &amp; Cavitation</span>
+<span>อ่านประมาณ 17 นาที</span>
+<span>โดย ปฏิภาณ สุขเสงี่ยม</span>
+<span>ปรับปรุง 2026-12-08</span>
+</div>
+</div></div>
+<div class="art-band"><img src="img/rpm-npshr-affinity.jpg" alt="เพิ่มความเร็วรอบปั๊ม: Q ขึ้นเท่าไร H ขึ้นเท่าไร และ NPSHr พุ่งแค่ไหน" fetchpriority="high"></div>
+<div class="wrap art-wrap">
+<article class="prose">
+<p><strong>ตอบสั้น:</strong> เพิ่มความเร็วรอบปั๊ม: อัตราการไหลขึ้นตามสัดส่วน เฮดขึ้นตามกำลังสอง แต่ NPSHr ก็เพิ่มตามกำลังสองเช่นกัน — ในกรณีศึกษา NPSHr กระโดดจาก 17.8 เป็น 34.9 ft บทความนี้ให้สมการ ตัวเลขที่ใช้คำนวณ และ 3 ทางลดอัตราการสูบเกิน</p>
+<h2 id="h-ความสัมพันธ์พื้นฐานระหว่าง-ความเร็วรอบ-rpm-อัตราการไหล-gpm-แ">ความสัมพันธ์พื้นฐานระหว่าง ความเร็วรอบ (RPM), อัตราการไหล (GPM) และ แรงดันรวม (Total Head)</h2>
+<p>ในการทำงานกับปั๊มหอยโข่ง เมื่อเราต้องการปรับเปลี่ยนสมรรถนะการทำงาน การเปลี่ยนความเร็วรอบของมอเตอร์ (<code>N</code> มีหน่วยเป็น rpm - Revolutions Per Minute) คือวิธีที่สะดวกรวดเร็วที่สุด แต่ก่อนที่เราจะทำการคำนวณ สิ่งสำคัญคือต้องเข้าใจแนวคิดเชิงความสัมพันธ์ตาม "กฎความสัมพันธ์ของปั๊ม" (Pump Affinity Laws) เสียก่อน</p>
+<p>เมื่อพิจารณาปั๊มหอยโข่งตัวเดิมที่มีขนาดใบพัดคงที่ การเปลี่ยนแปลงความเร็วรอบจะส่งผลต่อพารามิเตอร์หลัก 2 ตัวที่มีพฤติกรรมแตกต่างกันโดยสิ้นเชิง:</p>
+<ul><li>อัตราการไหล (<code>Q</code> มีหน่วยเป็น gpm - Gallons Per Minute): มีความสัมพันธ์เป็น อัตราส่วนเส้นตรงโดยตรง (Directly Proportional) กับความเร็วรอบ หากเพิ่มความเร็วรอบขึ้น 1.4 เท่า อัตราการไหลจะเพิ่มขึ้น 1.4 เท่าเช่นกัน</li><li>แรงดันรวม (<code>H</code> มีหน่วยเป็น ft - Feet of Head): มีความสัมพันธ์ตาม อัตราส่วนยกกำลังสอง (Square Ratio) ของความเร็วรอบ การเพิ่มความเร็วรอบเพียงเล็กน้อยจึงส่งผลให้แรงดันของปั๊มพุ่งสูงขึ้นอย่างมหาศาล เนื่องจากพลังงานจลน์ที่ใบพัดถ่ายเทให้กับของเหลวนั้นแปรผันตามกำลังสองของความเร็วเชิงเส้นที่ปลายใบพัด</li></ul>
+<p>เราสามารถสรุปความสัมพันธ์ดังกล่าวออกเป็นสมการคำนวณพื้นฐานได้ดังนี้:</p>
+<h3>สมการความสัมพันธ์ของอัตราการไหล:</h3>
+<p><code>Q2 = Q1 * (N2 / N1)</code></p>
+<h2 id="h-สมการความสัมพันธ์ของแรงดันรวม">สมการความสัมพันธ์ของแรงดันรวม:</h2>
+<p><code>H2 = H1 * (N2 / N1)^2</code></p>
+<p>เพื่อให็เห็นภาพการนำไปประยุกต์ใช้ ลองมาพิจารณากรณีศึกษาตัวอย่างจากโรงงานจริง โดยคำนวณเปรียบเทียบสภาวะการทำงานเมื่อทำการอัพเกรดมอเตอร์:</p>
+<div class="tblwrap"><table><thead><tr><th>สภาวะการทำงาน</th><th>ข้อมูลสมรรถนะของปั๊ม (Pump Performance Data)</th></tr></thead><tbody><tr><td>สภาวะเดิม (Original Application)</td><td>มอเตอร์ความเร็วรอบ <code>N_1 = 750 rpm</code>, อัตราการไหล <code>Q_1 = 1,000 gpm</code>, แรงดันรวม <code>H_1 = 80 ft</code></td></tr><tr><td>สภาวะใหม่ที่คำนวณ (New Application)</td><td>เปลี่ยนมอเตอร์เป็นความเร็วรอบ <code>N_2 = 1,050 rpm</code>, อัตราการไหลใหม่ <code>Q_2 = 1,400 gpm</code>, แรงดันรวมใหม่ <code>H_2 = 156.8 ft</code> (ปัดเป็น <code>157 ft</code>)*</td></tr></tbody></table></div>
+<p>*หมายเหตุเชิงเทคนิค: ตามสมการกฎความสัมพันธ์ ค่าแรงดันรวมใหม่ที่คำนวณได้ถูกต้องทางคณิตศาสตร์คือ $H_2 = 80 × (1,050 / 750)^2 = 80 × (1.4)^2 = 80 × 1.96 = 156.8 ft<code> (หรือประมาณ </code>157 ft<code>) ทั้งนี้ ในเอกสารอ้างอิงทางวิศวกรรมดั้งเดิมบางฉบับอาจระบุตัวเลขไว้ที่ </code>151 ft$ ซึ่งเกิดจากการปัดเศษตัวเลขหรือข้อผิดพลาดในการพิมพ์ยุคก่อน ผู้อ่านจึงคววยึดหลักการคำนวณตามสูตรทางคณิตศาสตร์ที่ <code>156.8 - 157 ft</code> เป็นหลักเพื่อความแม่นยำ</p>
+<p>ข้อสังเกตสำคัญสำหรับผู้เริ่มต้น: ให้สังเกตว่าเมื่อเราเพิ่มความเร็วรอบจาก <code>750 rpm</code> เป็น <code>1,050 rpm</code> (คิดเป็นสัดส่วนเพิ่มขึ้น <code>1.4</code> เท่า หรือ <code>40\%</code>) อัตราการไหลจะเพิ่มขึ้นจาก <code>1,000 gpm</code> เป็น <code>1,400 gpm</code> (<code>1.4</code> เท่าตามสัดส่วนเส้นตรง) แต่แรงดันรวมกลับพุ่งสูงขึ้นจาก <code>80 ft</code> ไปถึง <code>156.8 ft</code> (เพิ่มขึ้นถึง <code>1.4^2 = 1.96</code> เท่า หรือเกือบ 2 เท่าตัว!)</p>
+<p>แม้การคำนวณอัตราการไหลและแรงดันตามกฎความสัมพันธ์จะดูเรียบง่ายและเป็นไปได้ในทางทฤษฎี แต่ปั๊มจะทำงานในสภาวะใหม่ได้จริงโดยไม่เสียหายหรือไม่นั้น ขึ้นอยู่กับปัจจัยพลังงานทางฝั่งขาเข้าที่เรียกว่า NPSHR ซึ่งเราจะไปเจาะลึกกันในเซกชันถัดไปครับ</p>
+<h3>ทำความเข้าใจ Net Positive Suction Head Required (NPSHR) และ Suction Specific Speed (<code>S</code>)</h3>
+<p>ในการออกแบบระบบปั๊ม ของเหลวไม่สามารถไหลเข้าตัวปั๊มได้เองโดยปราศจากพลังงานขับดันภายนอก ก่อนที่ปั๊มจะส่งแรงดันออกทางฝั่งขาออก ของเหลวฝั่งขาเข้าจะต้องมีพลังงานความดันเพียงพอที่จะเคลื่อนที่เข้าสู่ ทางเข้าใบพัด (Impeller Eye) พลังงานฝั่งขาเข้านี้มีศัพท์ทางวิศวกรรมที่สำคัญมากคือ Net Positive Suction Head Required (NPSHR)</p>
+<p>NPSHR คืออะไร?</p>
+<p>NPSHR คือ ระดับพลังงานความดันฝั่งดูดขั้นต่ำที่ปั๊มต้องการ ณ อัตราการไหลหนึ่งๆ เพื่อขับดันของเหลวให้ไหลผ่านขอบใบพัดขาเข้า (Inlet Vane Edge) ด้วยความเร็วและแรงดันที่เพียงพอ โดยไม่ทำให้ความดันของของเหลวบริเวณนั้นลดต่ำลงจนแตะหรือต่ำกว่า ความดันไอ (Vapor Pressure) ของของเหลวนั้น (ความดันไอ คือ ความดันที่ของเหลว ณ อุณหภูมิขณะนั้นเริ่มเดือดหรือเปลี่ยนสถานะกลายเป็นไอ)</p>
+<p>นอกจากนี้ เราจำเป็นต้องแยกแยะระหว่าง NPSHR กับ NPSHA (Net Positive Suction Head Available):</p>
+<ul><li>NPSHR: คือพลังงานความดันขั้นต่ำที่ ตัวปั๊มต้องการ (ระบุโดยผู้ผลิตปั๊ม)</li><li>NPSHA: คือพลังงานความดันจริงที่ ระบบท่อและระดับของเหลวฝั่งดูดจัดหาให้ ได้ ณ หน้าแปลนทางดูดของปั๊ม</li></ul>
+<p>สำหรับการคำนวณหาค่า NPSHR ในสภาวะเดิมของปั๊มกรณีศึกษา ซึ่งทำงานในสภาวะยกฝั่งดูด (Suction Lift คือ ระดับน้ำอยู่ต่ำกว่าปั๊ม <code>15.0 ft</code>) ณ ระดับน้ำทะเล สามารถสรุปขั้นตอนได้ดังนี้:</p>
+<h3>ขั้นตอนการคำนวณค่า NPSHR ในสภาวะเดิม (Original Application):</h3>
+<ul><li>ความดันบรรยากาศสัมบูรณ์ (Barometric pressure, abs.) = <code>33.9 ft</code></li><li>ลบด้วย ความดันไอของน้ำ ณ อุณหภูมิใช้งาน (Vapor pressure of water) = <code>1.1 ft</code></li></ul>
+<ul><li>ลบด้วย ระยะยกฝั่งดูด (Suction lift) = <code>15.0 ft</code></li><li>ผลลัพธ์: <code>NPSHR = 33.9 - 1.1 - 15.0 = 17.8 ft</code></li></ul>
+<p>การเชื่อมโยงด้วย Suction Specific Speed (<code>S</code>)</p>
+<p>ในทางวิศวกรรมเครื่องกล ค่า NPSHR มีความสัมพันธ์โดยตรงกับความเร็วรอบและอัตราการไหล ผ่านค่าดรรชนีเฉพาะทางอุทกศาสตร์ที่เรียกว่า Suction Specific Speed (<code>S</code>) ตามสมการ:</p>
+<p><code>S = \frac{N × Q^{0.5}}{NPSHR^{0.75}}</code></p>
+<p>เมื่อนำข้อมูลสภาวะเดิม (<code>N = 750 rpm</code>, <code>Q = 1,000 gpm</code>, <code>NPSHR = 17.8 ft</code>) มาแทนค่าในสมการ: <code>S = \frac{750 × \sqrt{1,000}}{17.8^{0.75}} = 750 × 31.6228/8.6548 \approx 2,737</code></p>
+<p>เนื่องจากค่า Suction Specific Speed (<code>S = 2,737</code>) เป็น ค่าคงที่ประจำตัวเรือนปั๊ม เมื่อเราปรับเพิ่มความเร็วรอบเป็น <code>N_2 = 1,050 rpm</code> และได้อัตราการไหลใหม่ <code>Q_2 = 1,400 gpm</code> เราสามารถจัดรูปสมการเพื่อหาค่า NPSHR ใหม่ที่ปั๊มต้องการได้ ซึ่งพบว่าค่า NPSHR พุ่งสูงขึ้นจาก <code>17.8 ft</code> ไปเป็น <code>34.9 ft</code>!</p>
+<p>ทำไม NPSHR ที่ <code>34.9 ft</code> จึงทำให้ระบบเดิมทำงานไม่ได้? (Physical Limitation)</p>
+<p>ณ ระดับน้ำทะเล พลังงานสถิตสูงสุดที่บรรยากาศสามารถให้ได้หลังจากหักความดันไอของน้ำแล้วคือ <code>33.9 - 1.1 = 32.8 ft</code> แต่ปั๊มสภาวะใหม่ต้องการ NPSHR สูงถึง <code>34.9 ft</code> ซึ่งเกินกว่าแรงดันบรรยากาศจะจ่ายให้ได้ (<code>32.8 ft &lt; 34.9 ft</code>) ดังนั้น ระบบจึง ไม่สามารถทำงานในสภาวะยกฝั่งดูด (Suction Lift) ได้อีกต่อไป แต่ต้องเปลี่ยนไปใช้สภาวะ "แรงดันบวกฝั่งดูด" (Positive Suction Head) โดยต้องมีระดับน้ำอยู่สูงกว่าปั๊มเพื่อเพิ่มแรงดันฝั่งเข้าแทน ดังการคำนวณนี้:</p>
+<h3>ขั้นตอนการคำนวณสภาวะฝั่งดูดใหม่ (เมื่อต้องการ NPSHR = 34.9 ft):</h3>
+<ul><li>ความดันบรรยากาศสัมบูรณ์ (Barometric pressure, abs.) = <code>33.9 ft</code></li><li>ลบด้วย ความดันไอของน้ำ (Vapor pressure of water) = <code>1.1 ft</code></li></ul>
+<ul><li>บวกด้วย แรงดันบวกฝั่งดูดที่ระบบต้องจ่ายเพิ่ม (Positive suction head) = <code>2.1 ft</code></li><li>ผลลัพธ์: <code>NPSHR = 33.9 - 1.1 + 2.1 = 34.9 ft</code></li></ul>
+<h3>สรุปผลกระทบเมื่อเพิ่ม RPM และ GPM ต่อพลังงานฝั่งดูด (NPSHR):</h3>
+<ul><li>ความเร็วของเหลวที่ทางเข้าใบพัดสูงขึ้น: เมื่อหมุนเร็วขึ้น ของเหลวต้องเร่งความเร็วเข้าสู่ Impeller Eye อย่างรวดเร็ว ส่งผลให้ความดันสถิต ณ จุดนั้นลดวูบลงอย่างหนัก</li><li>ความต้องการ NPSHR พุ่งสูงขึ้นอย่างก้าวกระโดด: จาก <code>17.8 ft</code> กลายเป็น <code>34.9 ft</code> (สูงขึ้นเกือบ 2 เท่า)</li></ul>
+<ul><li>บังคับเปลี่ยนโครงสร้างระบบฝั่งดูด: หากไม่สามารถยกถังน้ำให้สูงขึ้น <code>2.1 ft</code> เหนือแนวปั๊มเพื่อสร้าง Positive Head ได้ ระบบจะไม่สามารถจ่ายน้ำได้ตามสเปกใหม่</li></ul>
+<p>หากระบบไม่สามารถส่งมอบพลังงานฝั่งดูดที่มีอยู่จริง (NPSHA) ให้เพียงพอกับค่า NPSHR ที่เพิ่มขึ้นนี้ จะนำไปสู่ปัญหาขั้นรุนแรงที่ทำลายปั๊มอย่างรวดเร็ว นั่นคือ "ปรากฏการณ์โพรงอากาศ" หรือ Cavitation</p>
+<h2 id="h-ปรากฏการณ์โพรงอากาศ-cavitation-และข้อควรระวังในการใช้งาน">ปรากฏการณ์โพรงอากาศ (Cavitation) และข้อควรระวังในการใช้งาน</h2>
+<p>ปรากฏการณ์โพรงอากาศ (Cavitation) เกิดขึ้นเมื่อพลังงานความดันฝั่งดูดที่มีอยู่จริงในระบบน้อยกว่าพลังงานความดันที่ปั๊มต้องการ (<code>NPSHA &lt; NPSHR</code>) ส่งผลให้ความดันของเหลว ณ ทางเข้าใบพัดลดต่ำลงจนตกไปอยู่ในระดับความดันไอ (Vapor Pressure) น้ำในบริเวณนั้นจะเริ่มเดือดกลายเป็นฟองอากาศ (Vapor Bubbles) เล็กๆ มหาศาล และเมื่อฟองอากาศเหล่านี้ถูกพัดตามการไหลไปยังบริเวณที่มีความดันสูงกว่าภายในใบพัด ฟองอากาศจะ ยุบตัว/ยุบซบลงอย่างรุนแรง (Implode) เกิดเป็นคลื่นกระแทกขนาดจิ๋ว (Micro-jets) แรงดันสูงกระทบพื้นผิวโลหะ</p>
+<p>เมื่อเกิด Cavitation จะส่งผลกระทบที่รุนแรงและเด่นชัด 3 ประการ ได้แก่:</p>
+<ul><li>อัตราการไหลและประสิทธิภาพลดลงอย่างรวดเร็ว (Capacity Drop): ฟองไอจำนวนมากขวางทางไหลของน้ำ ทำให้ปั๊มไม่สามารถทำอัตราการไหลและแรงดันได้ตามเส้นโค้งสมรรถนะ</li><li>เกิดการสั่นสะเทือนและเสียงดังรุนแรง (Vibration &amp; Noise): ปั๊มจะทำงานไม่มั่นคง เกิดการสั่นสะเทือนสูง และมีเสียงดังผิดปกติคล้ายมี "ก้อนกรวดวิ่งชนอยู่ข้างในเรือนปั๊ม"</li></ul>
+<ul><li>ชิ้นส่วนภายในเสียหายอย่างหนัก (Internal Component Damage): แรงกระแทกจากการซบตัวของฟองอากาศจะกัดกร่อนโลหะใบพัด (Impeller Pitting) จนเป็นรูพรุน เพลาอาจคด และซีลหรือตลับลูกปืนชำรุดเสียหาย</li></ul>
+<p>⚠️ ข้อควรระวังสำคัญที่สุด (Critical Warning) ห้ามทำการหรี่วาล์วทางฝั่งดูด (Throttle the pump suction) หรือการทำงานแบบ "in the break" โดยเด็ดขาด! การหรี่วาล์วฝั่งดูดเป็นการเพิ่มความต้านทานและลดความดันฝั่งเข้าโดยตรง ซึ่งเป็นการบังคับให้ปั๊มลดอัตราการไหลผ่านการเกิด Cavitation รุนแรง การกระทำนี้นอกจากจะไร้ประสิทธิภาพแล้ว ยังเป็นการทำลายใบพัดและชิ้นส่วนภายในปั๊มให้เสียหายในระยะเวลาอันสั้น</p>
+<p>| แนวทางการลดอัตราการไหลของปั๊มอย่างถูกต้อง |</p>
+<p>| 1. Adjustable-speed drives (VFD) --&gt; ปรับเปลี่ยนเส้นโค้งปั๊ม (Pump Curve) |</p>
+<p>| 2. Throttle Discharge Valve --&gt; ปรับเปลี่ยนเส้นโค้งระบบ (System Curve) |</p>
+<p>| 3. Impeller Trimming --&gt; ปรับลดเส้นโค้งปั๊มถาวร (Lower Pump Curve) |</p>
+<p>การวิเคราะห์ทางเลือกในการลดอัตราการไหล (Capacity Reduction Options)</p>
+<p>ในกรณีที่เรามีปั๊มขนาดใหญ่เกินจำเป็น และต้องการลดอัตราการไหลลงอย่างปลอดภัยตามหลักวิศวกรรม สามารถเลือกใช้วิธีต่อไปนี้:</p>
+<h3>การใช้ชุดปรับความเร็วรอบมอเตอร์ (Adjustable-Speed Drives / VFD):</h3>
+<ul><li>หลักการ: ปรับลดรอบหมุนของมอเตอร์ลงโดยตรง เหมาะสำหรับระบบที่ต้องการอัตราการไหลเปลี่ยนแปลงบ่อย</li><li>ผลต่อกราฟ: ปรับเลื่อนเส้นโค้งสมรรถนะปั๊ม (Pump Head-Capacity Curve) ลงมาด้านล่าง เป็นวิธีที่ประหยัดพลังงานไฟฟ้าได้สูงสุด</li></ul>
+<h3>การหรี่วาล์วทางฝั่งขาออก (Throttle Discharge Valve):</h3>
+<ul><li>หลักการ: เป็นวิธีที่นิยมที่สุดในปฏิบัติงาน โดยการหรี่วาล์วฝั่งขาออกเป็นการสร้างแรงเสียดทานเทียม (Artificial Friction Loss) เพิ่มเข้าไปในระบบ</li><li>ผลต่อกราฟ: ทำให้ เส้นโค้งความต้องการของระบบ (System-Head Curve) มีความชันสูงขึ้น ไปตัดกับเส้นโค้งสมรรถนะปั๊มเดิมที่จุดทำงานใหม่ซึ่งมีอัตราการไหลลดลง วิธีนี้ปลอดภัยต่อฝั่งดูดและช่วยลดกำลังไฟฟ้าลงได้เล็กน้อย</li></ul>
+<h3>การตัดลดขนาดใบพัด (Impeller Trimming):</h3>
+<ul><li>หลักการ: การกลึงตัดเส้นผ่าศูนย์กลางใบพัดให้เล็กลง เหมาะสำหรับกรณีที่ยืนยันแล้วว่าต้องการลดอัตราการไหลลงอย่างถาวร</li><li>ผลต่อกราฟ: เป็นการปรับลด เส้นโค้งสมรรถนะปั๊ม (Pump Curve) ลงมาโดยตรง โดยไม่เพิ่มแรงเสียดทานในระบบ จึงประหยัดพลังงานได้มากกว่าการหรี่วาล์วฝั่งขาออก</li></ul>
+<p>เมื่อเราเข้าใจทั้งสมการ กฎความสัมพันธ์ ข้อจำกัดของ NPSHR และกลไก Cavitation แล้ว เรามาสรุปภาพรวมทั้งหมดเพื่อนำไปใช้ในงานจริงกันครับ</p>
+<h2 id="h-สรุปภาพรวมและข้อควรจำสำหรับผู้เริ่มต้น-summary-practical-key">สรุปภาพรวมและข้อควรจำสำหรับผู้เริ่มต้น (Summary &amp; Practical Key Takeaways)</h2>
+<p>เพื่อสรุปเนื้อหาและกรณีศึกษาเปรียบเทียบการเปลี่ยนแปลงของปั๊มเมื่อเพิ่มความเร็วรอบมอเตอร์จาก <code>750 rpm</code> เป็น <code>1,050 rpm</code> สามารถสรุปพารามิเตอร์สำคัญได้ดังตารางต่อไปนี้:</p>
+<div class="tblwrap"><table><thead><tr><th>พารามิเตอร์ (Parameter)</th><th>สภาวะเดิม (Original Application)</th><th>สภาวะใหม่ที่คำนวณ (New Application)</th></tr></thead><tbody><tr><td>ความเร็วรอบมอเตอร์ (<code>N</code>)</td><td><code>750 rpm</code></td><td><code>1,050 rpm</code></td></tr><tr><td>อัตราการไหล (<code>Q</code>)</td><td><code>1,000 gpm</code></td><td><code>1,400 gpm</code></td></tr><tr><td>แรงดันรวม (<code>H</code>)</td><td><code>80 ft</code></td><td><code>156.8 ft</code> (หรือประมาณ <code>157 ft</code>)*</td></tr><tr><td>ค่า NPSHR ที่ปั๊มต้องการ</td><td><code>17.8 ft</code> (สภาวะ Suction Lift <code>15 ft</code>)</td><td><code>34.9 ft</code> (ต้องการ Positive Head <code>2.1 ft</code>)</td></tr></tbody></table></div>
+<p>*คำนวณตามกฎความสัมพันธ์ <code>H_2 = 80 × (1,050/750)^2 = 156.8 ft</code> (เอกสารอ้างอิงบางฉบับระบุ <code>151 ft</code>)</p>
+<p>📋 กฎเหล็ก 3 ข้อสำหรับวิศวกรผู้เริ่มต้นในการประเมินระบบปั๊ม</p>
+<ul><li>ตระหนักถึงผลกระทบยกกำลังสองของแรงดันเสมอ: การเพิ่มความเร็วรอบมอเตอร์ (<code>N</code>) จะทำให้อัตราการไหล (<code>Q</code>) เพิ่มขึ้นแบบเส้นตรง แต่แรงดันรวม (<code>H</code>) จะเพิ่มขึ้นตาม อัตราส่วนกำลังสอง เสมอ ต้องตรวจสอบโครงสร้างท่อและวาล์วฝั่งขาออกว่าสามารถรองรับแรงดันที่พุ่งสูงขึ้นได้หรือไม่</li><li>ประเมินค่า NPSHR ใหม่ทุกครั้งเมื่อเปลี่ยนสภาวะการทำงาน: อย่าสมมติว่าปั๊มตัวเดิมจะทำงานได้เมื่อเพิ่มรอบความเร็ว ค่า NPSHR จะเพิ่มขึ้นอย่างมากตามสมการ Suction Specific Speed (<code>S</code>) ต้องตรวจสอบเสมอว่าพลังงานฝั่งดูดที่มีจริง (<code>NPSHA</code>) ยังคงมากกว่า <code>NPSHR</code> ใหม่หรือไม่</li></ul>
+<ul><li>ป้องกัน Cavitation และปฏิเสธการหรี่วาล์วฝั่งดูดอย่างเด็ดขาด: หากต้องการลดอัตราการไหลของปั๊ม ให้เลือกใช้การปรับความเร็วรอบ (VFD), การหรี่วาล์วฝั่งขาออก (Discharge Throttling) หรือการตัดขนาดใบพัด (Impeller Trimming) เคุณั้น ห้ามหรี่วาล์วฝั่งดูดโดยเด็ดขาดเพื่อปกป้องใบพัดและชิ้นส่วนภายในปั๊มจากความเสียหาย</li></ul>
+<p>หวังว่าบทความนี้จะช่วยให้ทุกคุณมองเห็นภาพรวมทางวิศวกรรมของการทำงานของปั๊มหอยโข่งได้อย่างชัดเจนขึ้นครับ การเป็นนักออกแบบระบบการไหลที่ดีไม่ได้ขึ้นอยู่กับแค่การเลือกปั๊มที่จ่ายน้ำได้แรงที่สุด แต่คือการเข้าใจสมดุลพลังงานทั้งฝั่งทางเข้าและทางออก เพื่อให้ระบบทำงานได้อย่างมีประสิทธิภาพ มั่นคง และมีอายุการใช้งานที่ยาวนานที่สุด ขอให้ทุกคุณสนุกกับการเรียนรู้และนำวิชาการไหลไปประยุกต์ใช้ในงานจริงได้อย่างมั่นใจครับ!</p>
+<p>thumb_upGood report thumb_downBad report</p>
+<figure class="poster"><a href="img/rpm-npshr-affinity.jpg" target="_blank" rel="noopener"><img src="img/rpm-npshr-affinity.jpg" alt="โปสเตอร์สรุป: เพิ่มความเร็วรอบปั๊ม: Q ขึ้นเท่าไร H ขึ้นเท่าไร และ NPSHr พุ่งแค่ไหน" loading="lazy"></a><figcaption>โปสเตอร์สรุปบทความ — คลิกเพื่อเปิดรูปเต็ม</figcaption></figure>
+<div class="authorbox">
+<div class="av">ป</div>
+<div>
+<h4>ปฏิภาณ สุขเสงี่ยม</h4>
+<p>Sales Engineer — EPS, Siamraj Public Company Limited — เขียนจากงานเลือกปั๊มและแก้ปัญหาหน้างานจริง</p>
+</div></div>
+<div class="cta-art">
+<h3>ให้ทีมวิศวกรช่วยตรวจระบบคุณไหม</h3>
+<p>ส่งข้อมูลท่อดูด ระดับน้ำ และอัตราการไหลมาให้ทีมวิศวกร FlowCore ตรวจ NPSH กับจุดทำงานให้ — ตอบกลับภายในวันทำการ</p>
+<a class="btn-art" href="../index.html#contact">ขอใบเสนอราคา</a>
+<a class="alt" href="../selector.html">ลองเลือกปั๊มเอง</a>
+</div>
+<div class="tags"><span>Affinity Laws</span><span>NPSHr</span><span>VFD</span><span>Specific Speed</span><span>NPSH &amp; Cavitation</span></div>
+</article>
+<aside class="toc"><b>ในบทความนี้</b><a href="#h-ความสัมพันธ์พื้นฐานระหว่าง-ความเร็วรอบ-rpm-อัตราการไหล-gpm-แ">ความสัมพันธ์พื้นฐานระหว่าง ความเร็วรอบ (RPM), อัตราการไหล (GPM) และ แรงดันรวม (Total Head)</a><a href="#h-สมการความสัมพันธ์ของแรงดันรวม">สมการความสัมพันธ์ของแรงดันรวม:</a><a href="#h-ปรากฏการณ์โพรงอากาศ-cavitation-และข้อควรระวังในการใช้งาน">ปรากฏการณ์โพรงอากาศ (Cavitation) และข้อควรระวังในการใช้งาน</a><a href="#h-สรุปภาพรวมและข้อควรจำสำหรับผู้เริ่มต้น-summary-practical-key">สรุปภาพรวมและข้อควรจำสำหรับผู้เริ่มต้น (Summary &amp; Practical Key Takeaways)</a><div class="peers"><b>บทความในหมวดเดียวกัน</b><a href="cavitation-two-stages.html">คาวิเทชันในปั๊มหอยโข่ง: 2 ระยะของฟองไอ และสัญญาณเตือนที่ได้ยินก่อนปั๊มพัง</a><a href="npsh-margin-cavitation.html">NPSHr ไม่คงที่ — ทำไมปั๊มที่เลือกผ่านตอนแรก ยังคาวิเตทตอนเดินจริง</a></div></aside>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="fbottom" style="border-top:1px solid var(--line);margin-top:40px;padding:22px 0;font-size:13px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px">
+      <span>© 2026 Siamraj Public Company Limited · FlowCore</span>
+      <span>ตัวเลขเส้นโค้งอ้างอิงจากผลทดสอบผู้ผลิต · ควรยืนยันด้วยโปรแกรมเลือกปั๊ม</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recirculation ในปั๊ม: อาการ เกณฑ์ค่า S และการดัดแปลงเรือนปั๊ม | Pump Guru — FlowCore</title>
+<meta name="description" content="Suction vs discharge recirculation, เกณฑ์อัตราการไหลต่ำสุดตามค่า S, bulk-head ring / projections / annular rings พร้อมตารางเปรียบเทียบ">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+<style>
+.art-hero{padding:44px 0 8px;background:linear-gradient(180deg,#F4F7F9 0%,#fff 100%);border-bottom:1px solid var(--line)}
+.art-hero .eyebrow{display:inline-block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--aqua);font-weight:600;margin-bottom:12px}
+.art-hero h1{font-size:clamp(26px,3.4vw,40px);line-height:1.28;max-width:900px;color:var(--navy)}
+.art-meta{display:flex;flex-wrap:wrap;gap:18px;margin-top:18px;font-size:13px;color:var(--muted)}
+.art-meta .pill{background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-weight:600;color:var(--navy)}
+.crumb{font-size:13px;color:var(--muted);padding:16px 0 0}
+.crumb a{color:var(--blue)}
+.art-wrap{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:48px;padding:36px 0 64px;align-items:start}
+@media(max-width:900px){.art-wrap{grid-template-columns:1fr;gap:24px} aside.toc{display:none}}
+article.prose{max-width:760px;font-size:16.5px}
+article.prose h2{margin:38px 0 14px;font-size:clamp(20px,2.2vw,26px);line-height:1.35;color:var(--navy);scroll-margin-top:90px}
+article.prose h3{margin:26px 0 10px;font-size:18px;color:var(--navy)}
+article.prose p{margin:0 0 16px}
+article.prose>p:first-of-type{font-size:17.5px;background:#F4F7F9;border-left:3px solid var(--aqua);padding:16px 20px;border-radius:0 4px 4px 0}
+article.prose ul,article.prose ol{margin:0 0 18px 22px}
+article.prose li{margin-bottom:8px}
+article.prose blockquote{margin:0 0 18px;padding:12px 18px;border-left:3px solid var(--blue-brand);background:#F4F7F9;color:#33475a}
+article.prose code{font-family:"IBM Plex Mono",monospace;font-size:.92em;background:#EEF3F7;padding:1px 6px;border-radius:3px}
+article.prose pre{background:#0F2233;color:#E8F0F6;padding:16px;border-radius:5px;overflow-x:auto;margin:0 0 18px}
+article.prose pre code{background:none;color:inherit;padding:0}
+.tblwrap{overflow-x:auto;margin:0 0 22px;border:1px solid var(--line);border-radius:5px}
+article.prose table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:420px}
+article.prose th{background:var(--navy);color:#fff;text-align:left;padding:10px 14px;font-weight:600}
+article.prose td{padding:9px 14px;border-top:1px solid var(--line)}
+article.prose tbody tr:nth-child(even){background:#FAFCFD}
+aside.toc{position:sticky;top:96px;font-size:13.5px;border-left:1px solid var(--line);padding-left:18px}
+aside.toc b{display:block;margin-bottom:10px;color:var(--navy);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+aside.toc a{display:block;padding:5px 0;color:var(--muted);line-height:1.45;border-left:2px solid transparent;padding-left:10px;margin-left:-12px}
+aside.toc a:hover{color:var(--blue);border-left-color:var(--aqua)}
+.authorbox{margin:40px 0 0;padding:20px;border:1px solid var(--line);border-radius:6px;background:#fff;display:flex;gap:16px;align-items:flex-start}
+.authorbox .av{flex:0 0 52px;height:52px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:18px}
+.authorbox h4{font-size:15px;color:var(--navy);margin-bottom:4px}
+.authorbox p{font-size:13.5px;color:var(--muted);margin:0}
+.cta-art{margin:36px 0 0;padding:26px;border-radius:6px;background:var(--navy);color:#fff}
+.cta-art h3{color:#fff;margin:0 0 8px;font-size:20px}
+.cta-art p{color:#C9D6E2;font-size:14.5px;margin:0 0 16px}
+.cta-art .btn-art{display:inline-flex;align-items:center;height:42px;padding:0 20px;border-radius:4px;background:var(--aqua);color:#fff;font-weight:600;font-size:14.5px;margin-right:10px}
+.cta-art a.alt{color:#fff;text-decoration:underline;font-size:14.5px}
+.tags{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-size:12.5px;background:#EEF3F7;color:#33475a;border-radius:999px;padding:4px 12px}
+.art-band{background:#EEF3F7;border-bottom:1px solid var(--line);overflow:hidden}
+.art-band img{display:block;width:100%;height:clamp(190px,26vw,360px);object-fit:cover;object-position:center 18%}
+.poster{margin:40px 0 0;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fff}
+.poster img{display:block;width:100%;height:auto}
+.poster figcaption{font-size:13px;color:var(--muted);padding:10px 14px;border-top:1px solid var(--line);background:#FAFCFD}
+.fig{margin:0 0 22px}
+.fig img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:5px}
+.fig figcaption{font-size:13px;color:var(--muted);padding-top:8px}
+.peers{margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+.peers b{display:block;margin-bottom:8px;color:var(--navy);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.peers a{display:block;padding:4px 0;color:var(--muted);font-size:13px;line-height:1.45}
+.peers a:hover{color:var(--blue)}
+</style>
+<!-- ai-layer:start (generated by scripts/build_ai_layer.py) -->
+<!-- AI/LLM layer: llms.txt · llms-full.txt · md/ · JSON-LD -->
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta name="author" content="Siamraj Public Company Limited">
+<link rel="alternate" type="text/markdown" href="../md/guru/internal-recirculation.md">
+<link rel="canonical" href="https://www.flowcore-waterpump.com/guru/internal-recirculation.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="FlowCore — Siamraj PLC">
+<meta property="og:title" content="Recirculation ในปั๊ม: อาการ เกณฑ์ค่า S และการดัดแปลงเรือนปั๊ม | Pump Guru — FlowCore">
+<meta property="og:description" content="Suction vs discharge recirculation, เกณฑ์อัตราการไหลต่ำสุดตามค่า S, bulk-head ring / projections / annular rings พร้อมตารางเปรียบเทียบ">
+<meta property="og:url" content="https://www.flowcore-waterpump.com/guru/internal-recirculation.html">
+<meta property="og:image" content="https://www.flowcore-waterpump.com/guru/img/internal-recirculation.jpg">
+<meta name="twitter:image" content="https://www.flowcore-waterpump.com/guru/img/internal-recirculation.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Recirculation ในปั๊ม: อาการ เกณฑ์ค่า S และการดัดแปลงเรือนปั๊ม | Pump Guru — FlowCore">
+<meta name="twitter:description" content="Suction vs discharge recirculation, เกณฑ์อัตราการไหลต่ำสุดตามค่า S, bulk-head ring / projections / annular rings พร้อมตารางเปรียบเทียบ">
+<link rel="alternate" type="application/rss+xml" title="Pump Guru — FlowCore" href="https://www.flowcore-waterpump.com/feed.xml">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://www.flowcore-waterpump.com/#organization",
+   "name": "Siamraj Public Company Limited",
+   "alternateName": "FlowCore",
+   "email": "pump@siamrajplc.com",
+   "telephone": "02 743 5010",
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "289/9 Moo 10, Old Rain Way Road, Samrong, Phrapradaeng, Samutprakarn 10130",
+    "addressLocality": "Samut Prakan",
+    "addressCountry": "TH"
+   },
+   "url": "https://www.flowcore-waterpump.com/"
+  },
+  {
+   "@type": "BlogPosting",
+   "headline": "Recirculation ในปั๊ม: อาการ เกณฑ์ค่า S และการดัดแปลงเรือนปั๊ม",
+   "description": "Suction vs discharge recirculation, เกณฑ์อัตราการไหลต่ำสุดตามค่า S, bulk-head ring / projections / annular rings พร้อมตารางเปรียบเทียบ",
+   "inLanguage": "th-TH",
+   "datePublished": "2026-12-08",
+   "dateModified": "2026-12-08",
+   "author": {
+    "@type": "Person",
+    "name": "ปฏิภาณ สุขเสงี่ยม",
+    "jobTitle": "Sales Engineer — EPS, Siamraj Public Company Limited",
+    "worksFor": {
+     "@id": "https://www.flowcore-waterpump.com/#organization"
+    }
+   },
+   "publisher": {
+    "@id": "https://www.flowcore-waterpump.com/#organization"
+   },
+   "articleSection": "อาการเสีย & ซ่อมบำรุง",
+   "keywords": "internal recirculation ในปั๊มหอยโข่งแก้อย่างไร",
+   "isPartOf": {
+    "@id": "https://www.flowcore-waterpump.com/guru/#blog"
+   },
+   "audience": {
+    "@type": "Audience",
+    "audienceType": "Thai engineers and maintenance technicians",
+    "geographicArea": {
+     "@type": "Country",
+     "name": "Thailand"
+    }
+   },
+   "about": [
+    {
+     "@type": "Thing",
+     "name": "Centrifugal pump"
+    },
+    {
+     "@type": "Thing",
+     "name": "Net positive suction head"
+    }
+   ],
+   "image": [
+    "https://www.flowcore-waterpump.com/guru/img/internal-recirculation.jpg"
+   ],
+   "@id": "https://www.flowcore-waterpump.com/guru/internal-recirculation.html#article",
+   "url": "https://www.flowcore-waterpump.com/guru/internal-recirculation.html",
+   "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://www.flowcore-waterpump.com/guru/internal-recirculation.html"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://www.flowcore-waterpump.com/index.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Pump Guru — Recirculation ในปั๊ม: อาการ เกณฑ์ค่า S และการดัดแปลงเรือนปั๊ม",
+     "item": "https://www.flowcore-waterpump.com/guru/internal-recirculation.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<!-- ai-layer:end -->
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="../index.html"><img src="../flowcore-logo.png" alt="FlowCore"></a>
+    <nav class="nav-links">
+      <a href="../index.html#products">ผลิตภัณฑ์</a>
+      <a href="../selector.html">โปรแกรมเลือกปั๊ม</a>
+      <a href="../tdh.html">คำนวณ TDH</a>
+      <a href="index.html">Pump Guru</a>
+      <a href="../index.html#contact">ติดต่อ</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-ghost" href="../index.html#contact">ขอใบเสนอราคา</a>
+      <a class="btn btn-primary" href="../selector.html">เลือกปั๊ม</a>
+    </div>
+  </div>
+</header>
+
+<div class="art-hero"><div class="wrap">
+<div class="crumb"><a href="../index.html">หน้าแรก</a> › <a href="index.html">Pump Guru</a> › <a href="index.html#c-troubleshoot">อาการเสีย &amp; ซ่อมบำรุง</a></div>
+<span class="eyebrow" style="margin-top:18px">อาการเสีย &amp; ซ่อมบำรุง</span>
+<h1>Recirculation ในปั๊ม: อาการ เกณฑ์ค่า S และการดัดแปลงเรือนปั๊ม</h1>
+<div class="art-meta">
+<span class="pill">อาการเสีย &amp; ซ่อมบำรุง</span>
+<span>อ่านประมาณ 14 นาที</span>
+<span>โดย ปฏิภาณ สุขเสงี่ยม</span>
+<span>ปรับปรุง 2026-12-08</span>
+</div>
+</div></div>
+<div class="art-band"><img src="img/internal-recirculation.jpg" alt="Recirculation ในปั๊ม: อาการ เกณฑ์ค่า S และการดัดแปลงเรือนปั๊ม" fetchpriority="high"></div>
+<div class="wrap art-wrap">
+<article class="prose">
+<p><strong>ตอบสั้น:</strong> การไหลย้อนกลับภายในปั๊ม (recirculation) เกิดตอนปั๊มเดินต่ำกว่าอัตราการไหลที่ออกแบบมาก ๆ — ฝั่งดูดกับฝั่งจ่ายมีกลไกคนละแบบและแก้คนละวิธี บทความนี้เทียบเกณฑ์ค่า S และการดัดแปลงเรือนปั๊ม 3 แบบที่ใช้กันจริง</p>
+<h2 id="h-บทนำและที่มาของปัญหา-การไหลย้อนกลับภายในปั๊มหอยโข่ง-introduc">บทนำและที่มาของปัญหา: การไหลย้อนกลับภายในปั๊มหอยโข่ง (Introduction to Internal Recirculation)</h2>
+<p>ปรากฏการณ์การไหลย้อนกลับภายใน (Internal Recirculation) เป็นปัญหาทางไฮดรอลิกเชิงลึกที่เกิดขึ้นเมื่อปั๊มหอยโข่ง (Centrifugal Pumps) ต้องทำงาน ณ อัตราการไหลที่ลดลงจากจุดออกแบบ (Reduced flows) โดยปรากฏการณ์นี้สามารถเกิดขึ้นได้ใน 2 บริเวณหลัก ได้แก่ บริเวณทางเข้าฝั่งดูด (Suction Area) และบริเวณทางออกฝั่งจ่าย (Discharge Area) ของใบพัด (Impeller)</p>
+<p>การไหลย้อนกลับภายในมักสัมพันธ์กับปั๊มที่มีค่าความเร็วจำเพาะฝั่งดูดสูง (High Suction Specific Speed, <code>S</code>) ซึ่งมักได้รับการออกแบบให้มีขนาดเส้นผ่านศูนย์กลางตาใบพัดใหญ่เป็นพิเศษ (Excessively Large Impeller Eye Diameter) เพื่อลดค่า NPSH ที่ต้องการ ณ จุดออกแบบ แต่เมื่อปั๊มต้องทำงาน ณ อัตราการไหลต่ำ ทิศทางการไหลของของไหลจะไม่สอดคล้องกับมุมใบพัด ก่อให้เกิดวงวนการไหลย้อนกลับ (Recirculation Vortex) ซึ่งส่งผลกระทบอย่างรุนแรงต่อเสถียรภาพและอายุการใช้งานของปั๊ม ได้แก่:</p>
+<ul><li>การกระพือของแรงดัน (Pulsations): เกิดคลื่นความดันกระพืออย่างรุนแรงทั้งในท่อฝั่งดูดและฝั่งจ่าย</li><li>การสั่นสะเทือนและเสียงดัง (Vibration and Noise): เกิดระดับการสั่นสะเทือนสูง และมีเสียงดังผิดปกติอย่างเด่นชัด โดยเฉพาะเสียงกระแทกความถี่ต่ำแบบสุ่ม (Random low frequency banging)</li></ul>
+<ul><li>การกัดกร่อนและชำรุดของเนื้อวัสดุใบพัด: สร้างความเสียหายต่อเนื้อวัสดุของใบพัดในลักษณะที่คล้ายคลึงกับการเกิดโพรงคลื่น (Cavitation) แบบดั้งเดิม แต่เกิดขึ้นในตำแหน่งหรือบริเวณที่ต่างออกไปของใบพัด</li></ul>
+<h3>ข้อสังเกตสำคัญ: Internal Recirculation as the Governing Factor</h3>
+<p>ในการออกแบบระบบปั๊ม ปัจจัยพื้นฐานที่ใช้กำหนดอัตราการไหลขั้นต่ำที่ยอมรับได้ (Minimum Flow) มี 4 ประการหลัก ได้แก่ การเพิ่มขึ้นของอุณหภูมิของไหล (Temperature rise), แรงผลักในแนวรัศมี (Radial thrust), การป้องกันมอเตอร์ขับ overload ในปั๊ม High Specific Speed, และการระบายแก๊สที่ปะปนในของไหล</p>
+<p>อย่างไรก็ตาม สำหรับปั๊มสมัยใหม่ ปรากฏการณ์การไหลย้อนกลับภายใน (Internal Recirculation) ได้กลายมาเป็นปัจจัยวิกฤตหลัก (Governing Factor) ที่ใช้กำหนดอัตราการไหลขั้นต่ำที่แนะนำในการทำงาน (Recommended Minimum Operating Capacity) เนื่องจากระดับเสียง การสั่นสะเทือน และแรงดันกระพือจากการไหลย้อนกลับจะสร้างความเสียหายต่อทางกลอย่างรุนแรงก่อนที่ปัจจัยด้านอุณหภูมิหรือแรงผลักในแนวรัศมีจะส่งผลกระทบ</p>
+<p>เมื่อการปรับเปลี่ยนสภาวะการดำเนินงานของระบบไม่สามารถทำได้ การดัดแปลงปรับแต่งโครงสร้างทางกล (Minor Shop Alterations) จึงเป็นโซลูชันสำคัญ โดยจำแนกตามตำแหน่งที่เกิดปัญหา ซึ่งเริ่มต้นจากโซลูชันการดัดแปลงชิ้นส่วนในฝั่งดูด</p>
+<h2 id="h-การดัดแปลงชิ้นส่วนฝั่งดูด-suction-side-modification-bulk-hea">การดัดแปลงชิ้นส่วนฝั่งดูด (Suction-Side Modification): Bulk-head Ring</h2>
+<p>เมื่อผลการวิเคราะห์สเปกตรัมการสั่นสะเทือนและแรงดันกระพือระบุว่า ปัญหาการไหลย้อนกลับเกิดขึ้นที่บริเวณตาใบพัดฝั่งดูด (Suction Recirculation) โซลูชันทางกลที่นำมาใช้แก้ไขคือการติดตั้ง Bulk-head Ring</p>
+<p><em>แผนผัง: วงแหวน Bulk-head มีขอบยื่น (Apron) ครอบเหลื่อมตาใบพัด — ดูภาพรวมได้ที่โปสเตอร์สรุปท้ายบทความ</em></p>
+<p>รายละเอียด กลไกทางกายภาพ และเงื่อนไขของการดัดแปลงฝั่งดูด มีดังนี้:</p>
+<ul><li>ลักษณะโครงสร้างและการติดตั้ง (Design Feature):</li><li>เป็นการประกอบวงแหวนพิเศษที่มีลักษณะเป็นขอบยื่นหรือผ้ากันเปื้อน (Apron) ติดตั้งเข้ากับเรือนปั๊ม โดยให้ตัว Apron ยื่นออกไปครอบหรือเหลื่อมบริเวณทางเข้าตาใบพัด (Impeller Eye)</li></ul>
+<ul><li>กลไกการทำงานทางกายภาพ (Physical Mechanism):</li><li>ณ อัตราการไหลต่ำ ของไหลบริเวณขอบนอกของตาใบพัดจะมีแรงเหวี่ยงหมุนวนและพยายามไหลย้อนกลับออกไปทางท่อดูด การยื่นขอบ Apron ของ Bulk-head Ring เข้าไปครอบตาใบพัดจะทำหน้าที่เป็นแผงกั้นทางกล (Physical Barrier) ที่ช่วยตัดและสลายวงวนการไหลย้อนกลับ (Recirculation Vortex Loop) ป้องกันไม่ให้แกนกลางของวงวนขยายตัวออกไปก่อรบกวนกระแสของไหลหลักที่กำลังเข้าสู่ตาใบพัด</li></ul>
+<ul><li>ประโยชน์หลัก (Primary Benefits):</li><li>ช่วย ลดอัตราการไหลขั้นต่ำที่ยอมรับได้ สำหรับการไหลย้อนกลับฝั่งดูด (Lowering Minimum Acceptable Flow)</li></ul>
+<ul><li>ช่วยขจัดผลกระทบที่ไม่พึงประสงค์อันเกิดจากการที่เส้นผ่านศูนย์กลางของตาใบพัดมีขนาดใหญ่เกินไป (Excessively Large Impeller Eye Diameter) ซึ่งเป็นข้อจำกัดหลักในปั๊มที่มีค่า Suction Specific Speed (<code>S</code>) สูง</li><li>ข้อจำกัดและข้อแลกเปลี่ยน (Trade-off &amp; Constraints):</li></ul>
+<ul><li>การติดตั้ง Bulk-head Ring จะทำให้พื้นที่หน้าตัดทางเข้าตาใบพัดลดลง ส่งผลให้ ค่า NPSH ที่ต้องการ (Required NPSH หรือ <code>NPSH_R</code>) ของปั๊มปรับตัวสูงขึ้น</li><li>เงื่อนไขวิกฤต: การดัดแปลงวิธีนี้จะสามารถทำได้ก็ต่อเมื่อระบบมี ระยะเผื่อ (Margin) ระหว่างค่า NPSH ที่มีอยู่ในระบบ (Available NPSH หรือ <code>NPSH_A</code>) และค่า Required NPSH มากพอเคุณั้น</li></ul>
+<p>Engineering Insight / Pro-Tip: ก่อนตัดสินใจสั่งปรับแต่งชิ้นส่วน (Shop Alteration) โดยการเพิ่ม Bulk-head Ring ในโรงงาน วิศวกรต้องทำการตรวจสอบค่า <code>NPSH_A</code> จากสภาวะติดตั้งจริงในสนามอย่างแม่นยำ หากระยะ Margin (<code>NPSH_A - NPSH_R</code>) มีน้อยเกินไป การติดตั้ง Bulk-head Ring จะเปลี่ยนปัญหาจากการสั่นสะเทือนเพราะ Recirculation ไปเป็นปัญหา Cavitation รุนแรงแทน</p>
+<p>เมื่อพิจารณาการแก้ไขปัญหาในฝั่งดูดเรียบร้อยแล้ว ในกรณีที่การไหลย้อนกลับเกิดขึ้นบริเวณปลายใบพัดทางออกฝั่งจ่าย การดัดแปลงทางกลจะเปลี่ยนไปใช้กลไกการควบคุมแรงในแนวแกน</p>
+<h2 id="h-การดัดแปลงชิ้นส่วนฝั่งจ่าย-discharge-side-modification-proje">การดัดแปลงชิ้นส่วนฝั่งจ่าย (Discharge-Side Modification): Projections &amp; Annular Rings</h2>
+<p>สำหรับปัญหาการไหลย้อนกลับภายในที่เกิดขึ้นบริเวณทางออกฝั่งจ่าย (Discharge Recirculation) กลไกของปัญหาจะเกี่ยวข้องกับพลศาสตร์ของไหลบริเวณช่องว่างระหว่างใบพัดและเรือนปั๊ม ซึ่งส่งผลกระทบโดยตรงต่อเสถียรภาพในแนวแกน (Axial Dynamics) โซลูชันทางกลจึงแบ่งออกเป็น 2 รูปแบบหลัก:</p>
+<h3>การเพิ่มส่วนยื่นจากผนังเรือนปั๊ม (Projections from Casing Wall)</h3>
+<ul><li>ลักษณะทางกลและกลไก (Design &amp; Physical Mechanism): เป็นการสร้างชิ้นส่วนยื่น (Projections) ออกมาจากบริเวณผนังเรือนปั๊ม (Casing Wall) เข้าหาขอบทางออกของใบพัด ทำหน้าที่เป็นตัวสลายกระแส vortex (Flow Spoiler) ที่เกิดขึ้นบริเวณปลายใบพัด ณ อัตราการไหลต่ำ</li><li>ผลลัพธ์ทางกล (Mechanical Effect): ช่วยบรรเทาความปั่นป่วนจากการไหลย้อนกลับฝั่งจ่าย และช่วยลดความไม่สมดุลของแรงในแนวแกน (Axial Unbalance)</li></ul>
+<h3>การติดตั้งวงแหวน Annular Rings (Addition of Annular Rings)</h3>
+<ul><li>ลักษณะทางกลและกลไก (Design &amp; Physical Mechanism): เป็นการเพิ่มวงแหวนแบบ Annular Rings จำนวน 2 วง ติดตั้งเข้ากับแผ่นขอบใบพัดด้านนอก (Impeller Outer Shrouds) ทั้งฝั่งหน้าและฝั่งหลัง</li><li>กลไกการยึดเสถียรภาพแรงแนวแกน (Axial Force Dynamics): ณ อัตราการไหลต่ำ การไหลย้อนกลับฝั่งจ่ายทำให้เกิดการกระจายตัวของความดันที่ไม่เท่ากันบนแผ่นขอบใบพัดด้านหน้าและด้านหลัง (Front and Rear Shrouds) ส่งผลให้เกิดแรงกระพือในแนวแกนกระทำต่อโรเตอร์ การติดตั้ง Annular Rings จะช่วยสร้างช่องแคบจำกัดการไหล (Hydraulic Restriction Gap) ที่ขอบใบพัด ปรับสมดุลความดันไฮดรอลิกในช่องว่างข้างใบพัดทั้งสองด้าน</li></ul>
+<ul><li>ผลลัพธ์ทางกล (Mechanical Effect): ช่วยยับยั้งและลดการเคลื่อนที่ในแนวแกนของโรเตอร์ (Axial Movement of Rotor) ได้อย่างมีประสิทธิภาพ</li></ul>
+<p>Engineering Insight / Pro-Tip: ในการติดตั้ง Annular Rings วิศวกรเครื่องกลต้องตรวจสอบและควบคุมระยะห่าง (Clearance) ระหว่าง Annular Rings กับโครงสร้างเรือนปั๊มให้เป็นไปตามค่ามาตรฐานอย่างเคร่งครัด เนื่องจากระยะ Clearance ที่ห่างเกินไปจากการสึกหรอจะทำให้ประสิทธิภาพในการควบคุมการเคลื่อนตัวในแนวแกนของโรเตอร์ลดลงอย่างมีนัยสำคัญ</p>
+<p>เพื่อเปรียบเทียบโครงสร้าง ข้อดี และข้อจำกัดของโซลูชันทั้งหมดอย่างเป็นระบบ ตารางเปรียบเทียบเชิงวิเคราะห์ในหัวข้อถัดไปจะสรุปประเด็นสำคัญทั้งหมดไว้ร่วมกัน</p>
+<h2 id="h-ตารางเปรียบเทียบเชิงวิเคราะห์-โซลูชันฝั่งดูด-vs-โซลูชันฝั่งจ">ตารางเปรียบเทียบเชิงวิเคราะห์: โซลูชันฝั่งดูด vs. โซลูชันฝั่งจ่าย (Comparative Matrix)</h2>
+<div class="tblwrap"><table><thead><tr><th>ด้านการดัดแปลง (Side of Modification)</th><th>อุปกรณ์ทางกลที่ใช้ (Mechanical Solution)</th><th>ลักษณะการติดตั้ง (Installation/Design Feature)</th><th>ผลกระทบต่อ NPSH (Effect on NPSH)</th><th>ผลกระทบต่อแกนโรเตอร์/แรงแนวแกน (Effect on Rotor Axial Movement/Balance)</th><th>เงื่อนไขสำคัญในการเลือกใช้ (Key Prerequisites/Constraints)</th></tr></thead><tbody><tr><td>ฝั่งดูด (Suction Side)</td><td>Bulk-head Ring</td><td>มีขอบยื่น/ผ้ากันเปื้อน (Apron) ยื่นครอบบริเวณตาใบพัด (Impeller Eye)</td><td>เพิ่มค่า Required NPSH (<code>NPSH_R</code>)</td><td>ไม่มีผลกระทบโดยตรงต่อแรงแนวแกน</td><td>ต้องมีระยะเผื่อ NPSH Margin (<code>NPSH_A - NPSH_R</code>) ที่เพียงพอ</td></tr><tr><td>ฝั่งจ่าย (Discharge Side)</td><td>Projections from Casing Wall</td><td>เพิ่มส่วนยื่นออกจากผนังเรือนปั๊ม (Casing Wall) บริเวณทางออกใบพัด</td><td>ไม่มีผลกระทบโดยตรง*</td><td>ช่วยลดความไม่สมดุลของแรงในแนวแกน (Axial Unbalance)</td><td>ใช้เมื่อการไหลย้อนกลับฝั่งจ่ายสร้างความไม่สมดุลของแรงดันแนวแกน</td></tr><tr><td>ฝั่งจ่าย (Discharge Side)</td><td>Annular Rings</td><td>ติดตั้งวงแหวน Annular เข้ากับแผ่นขอบใบพัดด้านนอก (Impeller Outer Shrouds) ทั้ง 2 ด้าน</td><td>ไม่มีผลกระทบโดยตรง*</td><td>ช่วยลดการเคลื่อนที่ในแนวแกนของโรเตอร์ (Axial Movement of Rotor)</td><td>ใช้เมื่อเกิดการเคลื่อนตัวในแนวแกนของโรเตอร์ และต้องคุมระยะ Clearance</td></tr></tbody></table></div>
+<p>*หมายเหตุ: โซลูชันฝั่งจ่าย (Projections และ Annular Rings) ไม่มีผลกระทบโดยตรงต่อ Required NPSH เนื่องจากค่า Required NPSH (<code>NPSH_R</code>) ของปั๊มหอยโข่งถูกกำหนดโดยสภาวะทางไฮดรอลิกและลักษณะการไหลบริเวณทางเข้าตาใบพัดฝั่งดูด (Impeller Eye) เป็นหลัก</p>
+<h2 id="h-สรุปประเด็นเรียนรู้สำคัญสำหรับผู้เริ่มต้น-key-takeaways-for-">สรุปประเด็นเรียนรู้สำคัญสำหรับผู้เริ่มต้น (Key Takeaways for Aspiring Learners)</h2>
+<ul><li>ตำแหน่งการเกิดปัญหาคือตัวกำหนดอุปกรณ์ทางกล (Diagnostics Dictates Solution): การสั่นสะเทือนและเสียงดังจาก Internal Recirculation จำเป็นต้องได้รับการวินิจฉัยอย่างแน่ชัดว่าเป็น Suction หรือ Discharge Recirculation เนื่องจากกลไกทางไฮดรอลิกแตกต่างกันโดยสิ้นเชิง ส่งผลให้อุปกรณ์ที่ใช้ดัดแปลง (Bulk-head Ring สำหรับฝั่งดูด vs. Projections/Annular Rings สำหรับฝั่งจ่าย) มีโครงสร้างและตำแหน่งติดตั้งที่ต่างกันอย่างชัดเจน</li><li>การดัดแปลงฝั่งดูดมีข้อแลกเปลี่ยนด้าน NPSH (The NPSH Trade-off Rule): การติดตั้ง Bulk-head Ring ช่วยลดอัตราการไหลขั้นต่ำฝั่งดูดและขจัดปัญหาจากตาใบพัดที่โตเกินไปในปั๊ม High Suction Specific Speed (<code>S</code>) ได้ดี แต่ต้องแลกมาด้วยค่า Required NPSH ที่สูงขึ้น เสมอ การเลือกใช้วิธีนี้จึงต้องมั่นใจว่าระบบมี NPSH Margin เหลือเพียงพอ</li></ul>
+<ul><li>การดัดแปลงฝั่งจ่ายมุ่งเน้นการยึดเสถียรภาพทางพลศาสตร์ของโรเตอร์ (Focus on Rotor Axial Stability): โซลูชันฝั่งจ่ายทั้งการเพิ่ม Projections จากผนังเรือนปั๊ม และการใส่ Annular Rings ที่แผ่นขอบใบพัด ทำหน้าที่สำคัญในการสลายวงวนความดันปั่นป่วนฝั่งจ่าย จึงช่วยลดแรงไม่สมดุลในแนวแกน (Axial Unbalance) และยับยั้งการเคลื่อนตัวในแนวแกนของโรเตอร์ (Axial Movement of Rotor) ได้อย่างตรงจุด</li></ul>
+<figure class="poster"><a href="img/internal-recirculation.jpg" target="_blank" rel="noopener"><img src="img/internal-recirculation.jpg" alt="โปสเตอร์สรุป: Recirculation ในปั๊ม: อาการ เกณฑ์ค่า S และการดัดแปลงเรือนปั๊ม" loading="lazy"></a><figcaption>โปสเตอร์สรุปบทความ — คลิกเพื่อเปิดรูปเต็ม</figcaption></figure>
+<div class="authorbox">
+<div class="av">ป</div>
+<div>
+<h4>ปฏิภาณ สุขเสงี่ยม</h4>
+<p>Sales Engineer — EPS, Siamraj Public Company Limited — เขียนจากงานเลือกปั๊มและแก้ปัญหาหน้างานจริง</p>
+</div></div>
+<div class="cta-art">
+<h3>ให้ทีมวิศวกรช่วยตรวจระบบคุณไหม</h3>
+<p>ส่งข้อมูลท่อดูด ระดับน้ำ และอัตราการไหลมาให้ทีมวิศวกร FlowCore ตรวจ NPSH กับจุดทำงานให้ — ตอบกลับภายในวันทำการ</p>
+<a class="btn-art" href="../index.html#contact">ขอใบเสนอราคา</a>
+<a class="alt" href="../selector.html">ลองเลือกปั๊มเอง</a>
+</div>
+<div class="tags"><span>Recirculation</span><span>อัตราการไหลต่ำ</span><span>ดัดแปลงปั๊ม</span><span>ค่า S</span><span>อาการเสีย &amp; ซ่อมบำรุง</span></div>
+</article>
+<aside class="toc"><b>ในบทความนี้</b><a href="#h-บทนำและที่มาของปัญหา-การไหลย้อนกลับภายในปั๊มหอยโข่ง-introduc">บทนำและที่มาของปัญหา: การไหลย้อนกลับภายในปั๊มหอยโข่ง (Introduction to Internal Recirculation)</a><a href="#h-การดัดแปลงชิ้นส่วนฝั่งดูด-suction-side-modification-bulk-hea">การดัดแปลงชิ้นส่วนฝั่งดูด (Suction-Side Modification): Bulk-head Ring</a><a href="#h-การดัดแปลงชิ้นส่วนฝั่งจ่าย-discharge-side-modification-proje">การดัดแปลงชิ้นส่วนฝั่งจ่าย (Discharge-Side Modification): Projections &amp; Annular Rings</a><a href="#h-ตารางเปรียบเทียบเชิงวิเคราะห์-โซลูชันฝั่งดูด-vs-โซลูชันฝั่งจ">ตารางเปรียบเทียบเชิงวิเคราะห์: โซลูชันฝั่งดูด vs. โซลูชันฝั่งจ่าย (Comparative Matrix)</a><a href="#h-สรุปประเด็นเรียนรู้สำคัญสำหรับผู้เริ่มต้น-key-takeaways-for-">สรุปประเด็นเรียนรู้สำคัญสำหรับผู้เริ่มต้น (Key Takeaways for Aspiring Learners)</a><div class="peers"><b>บทความในหมวดเดียวกัน</b><a href="bearing-preload-dacb.html">ตลับลูกปืน DACB: วางทิศทางและตั้ง Preload ให้ไม่พังก่อนกำหนด</a><a href="venting-air-lock.html">ไล่อากาศในปั๊ม: ทำไม "primed" แล้วยังมีลมค้างในเรือนปั๊ม</a></div></aside>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="fbottom" style="border-top:1px solid var(--line);margin-top:40px;padding:22px 0;font-size:13px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px">
+      <span>© 2026 Siamraj Public Company Limited · FlowCore</span>
+      <span>ตัวเลขเส้นโค้งอ้างอิงจากผลทดสอบผู้ผลิต · ควรยืนยันด้วยโปรแกรมเลือกปั๊ม</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

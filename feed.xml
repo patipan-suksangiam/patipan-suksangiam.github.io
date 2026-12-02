@@ -8,11 +8,123 @@
     <atom:link href="https://www.flowcore-waterpump.com/feed.xml" rel="self" type="application/rss+xml"/>
     <lastBuildDate>Tue, 08 Dec 2026 09:00:00 +0700</lastBuildDate>
     <item>
+      <title>ตลับลูกปืน DACB: วางทิศทางและตั้ง Preload ให้ไม่พังก่อนกำหนด</title>
+      <link>https://www.flowcore-waterpump.com/guru/bearing-preload-dacb.html</link>
+      <guid isPermaLink="true">https://www.flowcore-waterpump.com/guru/bearing-preload-dacb.html</guid>
+      <description>การระบุฝั่งตลับลูกปืน, รูปแบบการจัดวาง 4 แบบ, กลไก ball skid, วิธีสร้าง preload และขั้นตอน run-in / heat run หลังติดตั้งที่ตรวจได้จริง</description>
+      <category>อาการเสีย &amp; ซ่อมบำรุง</category>
+      <pubDate>Tue, 08 Dec 2026 09:00:00 +0700</pubDate>
+    </item>
+    <item>
+      <title>คาวิเทชันในปั๊มหอยโข่ง: 2 ระยะของฟองไอ และสัญญาณเตือนที่ได้ยินก่อนปั๊มพัง</title>
+      <link>https://www.flowcore-waterpump.com/guru/cavitation-two-stages.html</link>
+      <guid isPermaLink="true">https://www.flowcore-waterpump.com/guru/cavitation-two-stages.html</guid>
+      <description>ความดันตกต่ำกว่าความดันไอทำให้เกิดฟองที่ตาใบพัด แล้วยุบตัวกัดเนื้อโลหะ ตารางเทียบ 2 ระยะ ผลต่อเพลา ซีล ตลับลูกปืน และกฎ NPSHA &gt; NPSHR</description>
+      <category>NPSH &amp; Cavitation</category>
+      <pubDate>Tue, 08 Dec 2026 09:00:00 +0700</pubDate>
+    </item>
+    <item>
+      <title>เจียรแต่งขอบใบพัด: overfiling vs underfiling ต่างกันตรงไหน</title>
+      <link>https://www.flowcore-waterpump.com/guru/impeller-vane-trimming.html</link>
+      <guid isPermaLink="true">https://www.flowcore-waterpump.com/guru/impeller-vane-trimming.html</guid>
+      <description>สาเหตุสั่นสะเทือนและเสียงดัง เทคนิคแต่งขอบหน้า-ขอบหลัง และตารางเทียบผลต่อเฮด กำลังและประสิทธิภาพ</description>
+      <category>เลือกปั๊ม &amp; Hydraulics</category>
+      <pubDate>Tue, 08 Dec 2026 09:00:00 +0700</pubDate>
+    </item>
+    <item>
+      <title>Recirculation ในปั๊ม: อาการ เกณฑ์ค่า S และการดัดแปลงเรือนปั๊ม</title>
+      <link>https://www.flowcore-waterpump.com/guru/internal-recirculation.html</link>
+      <guid isPermaLink="true">https://www.flowcore-waterpump.com/guru/internal-recirculation.html</guid>
+      <description>Suction vs discharge recirculation, เกณฑ์อัตราการไหลต่ำสุดตามค่า S, bulk-head ring / projections / annular rings พร้อมตารางเปรียบเทียบ</description>
+      <category>อาการเสีย &amp; ซ่อมบำรุง</category>
+      <pubDate>Tue, 08 Dec 2026 09:00:00 +0700</pubDate>
+    </item>
+    <item>
+      <title>อัตราการไหลขั้นต่ำของปั๊ม: 5 องค์ประกอบที่กำหนดว่าปั๊มเดินต่ำสุดได้เท่าไร</title>
+      <link>https://www.flowcore-waterpump.com/guru/minimum-flow-5-elements.html</link>
+      <guid isPermaLink="true">https://www.flowcore-waterpump.com/guru/minimum-flow-5-elements.html</guid>
+      <description>Temperature rise, stable flow, thrust, NPSH และ recirculation — 5 ตัวกำหนด minimum flow พร้อมกรณีปั๊มแนวตั้งและอาการ hunting ที่เจอหน้างาน</description>
+      <category>เลือกปั๊ม &amp; Hydraulics</category>
+      <pubDate>Tue, 08 Dec 2026 09:00:00 +0700</pubDate>
+    </item>
+    <item>
       <title>NPSHr ไม่คงที่ — ทำไมปั๊มที่เลือกผ่านตอนแรก ยังคาวิเตทตอนเดินจริง</title>
       <link>https://www.flowcore-waterpump.com/guru/npsh-margin-cavitation.html</link>
       <guid isPermaLink="true">https://www.flowcore-waterpump.com/guru/npsh-margin-cavitation.html</guid>
       <description>NPSHr ของปั๊มเพิ่มขึ้นตามอัตราการไหล ตัวอย่างจริงจากเส้นโค้ง EA32-13 ที่ NPSHr ขึ้นจาก 1.71 เป็น 3.00 m และวิธีเผื่อ margin ตาม HI 9.6.1 / API 610</description>
       <category>NPSH &amp; Cavitation</category>
+      <pubDate>Tue, 08 Dec 2026 09:00:00 +0700</pubDate>
+    </item>
+    <item>
+      <title>ปั๊ม oversized แก้อย่างไร: คำนวณเงินที่หายไป แล้วลดขนาดใบพัด</title>
+      <link>https://www.flowcore-waterpump.com/guru/oversized-pump-trim.html</link>
+      <guid isPermaLink="true">https://www.flowcore-waterpump.com/guru/oversized-pump-trim.html</guid>
+      <description>กรณีศึกษา 3,000 GPM @ 200 ft ที่ระบบต้องการจริง 2,700 GPM @ 175 ft — คำนวณ BHP ที่ประหยัดได้จริง และทางแก้ 3 แนวทางสำหรับปั๊มที่ติดตั้งไปแล้ว</description>
+      <category>เลือกปั๊ม &amp; Hydraulics</category>
+      <pubDate>Tue, 08 Dec 2026 09:00:00 +0700</pubDate>
+    </item>
+    <item>
+      <title>อ่านเส้นโค้งปั๊มและหา Operating Point: ทำไมจุดทำงานถึงไม่ตรงที่ออกแบบ</title>
+      <link>https://www.flowcore-waterpump.com/guru/pump-curve-operating-point.html</link>
+      <guid isPermaLink="true">https://www.flowcore-waterpump.com/guru/pump-curve-operating-point.html</guid>
+      <description>เทียบ Centrifugal กับ Positive Displacement, 3 องค์ประกอบของ system curve, จุดตัดของเส้นโค้ง และเหตุที่ทำให้จุดทำงานเลื่อนไปจากที่คำนวณไว้</description>
+      <category>เลือกปั๊ม &amp; Hydraulics</category>
+      <pubDate>Tue, 08 Dec 2026 09:00:00 +0700</pubDate>
+    </item>
+    <item>
+      <title>ประสิทธิภาพปั๊ม: BEP, specific speed และการสูญเสีย 3 ทาง</title>
+      <link>https://www.flowcore-waterpump.com/guru/pump-efficiency-bep.html</link>
+      <guid isPermaLink="true">https://www.flowcore-waterpump.com/guru/pump-efficiency-bep.html</guid>
+      <description>การสูญเสียทางไฮดรอลิก ทางกล และการรั่วไหลภายใน พร้อมคำนวณ whp / bhp / ehp จากกรณีจริงและวิเคราะห์จุดคุ้มทุน</description>
+      <category>เลือกปั๊ม &amp; Hydraulics</category>
+      <pubDate>Tue, 08 Dec 2026 09:00:00 +0700</pubDate>
+    </item>
+    <item>
+      <title>เกณฑ์ถ่วงสมดุลโรเตอร์: เลือก UFM / SEM / SCVM ให้ตรงงาน</title>
+      <link>https://www.flowcore-waterpump.com/guru/rotor-balancing-criteria.html</link>
+      <guid isPermaLink="true">https://www.flowcore-waterpump.com/guru/rotor-balancing-criteria.html</guid>
+      <description>Rigid vs flexible rotor, คำศัพท์ที่ต้องรู้ และ 3 วิธีกำหนดเกณฑ์ตาม API 610 / AGMA 515.02 / ISO 1940 พร้อมสมการเทียบให้เห็นความต่าง</description>
+      <category>มาตรฐาน วัสดุ &amp; ซีล</category>
+      <pubDate>Tue, 08 Dec 2026 09:00:00 +0700</pubDate>
+    </item>
+    <item>
+      <title>เพิ่มความเร็วรอบปั๊ม: Q ขึ้นเท่าไร H ขึ้นเท่าไร และ NPSHr พุ่งแค่ไหน</title>
+      <link>https://www.flowcore-waterpump.com/guru/rpm-npshr-affinity.html</link>
+      <guid isPermaLink="true">https://www.flowcore-waterpump.com/guru/rpm-npshr-affinity.html</guid>
+      <description>Affinity laws พร้อมตัวเลขจริง 750 → 1,050 rpm (NPSHr 17.8 → 34.9 ft), สูตร specific speed และ 3 ทางลดอัตราการสูบเกิน</description>
+      <category>NPSH &amp; Cavitation</category>
+      <pubDate>Tue, 08 Dec 2026 09:00:00 +0700</pubDate>
+    </item>
+    <item>
+      <title>ประเมิน Shutoff Head ก่อนเลือกปั๊ม (และซีลรับแรงดันนั้นได้ไหม)</title>
+      <link>https://www.flowcore-waterpump.com/guru/shutoff-head-estimate.html</link>
+      <guid isPermaLink="true">https://www.flowcore-waterpump.com/guru/shutoff-head-estimate.html</guid>
+      <description>กฎ 1,800 RPM ฐาน, กฎเพิ่มความเร็วรอบ, กฎปั๊มหลายสเตจ, การแปลงเฮดเป็น psi และรูปแบบหล่อลื่นซีล 4 แบบที่ทนแรงดันได้ต่างกัน</description>
+      <category>เลือกปั๊ม &amp; Hydraulics</category>
+      <pubDate>Tue, 08 Dec 2026 09:00:00 +0700</pubDate>
+    </item>
+    <item>
+      <title>5 กฎออกแบบท่อทางดูด ที่ตัดปัญหา NPSH ก่อนปั๊มเข้าระบบ</title>
+      <link>https://www.flowcore-waterpump.com/guru/suction-piping-5-rules.html</link>
+      <guid isPermaLink="true">https://www.flowcore-waterpump.com/guru/suction-piping-5-rules.html</guid>
+      <description>NPSH margin, แรงเสียดทานท่อดูด, ห้ามข้องอที่หน้าแปลนดูด, การกันอากาศเข้า และการรับน้ำหนักท่อ พร้อมสูตร NPSHA ที่ใช้ตรวจหน้างาน</description>
+      <category>การติดตั้ง &amp; ระบบท่อ</category>
+      <pubDate>Tue, 08 Dec 2026 09:00:00 +0700</pubDate>
+    </item>
+    <item>
+      <title>ไล่อากาศในปั๊ม: ทำไม &quot;primed&quot; แล้วยังมีลมค้างในเรือนปั๊ม</title>
+      <link>https://www.flowcore-waterpump.com/guru/venting-air-lock.html</link>
+      <guid isPermaLink="true">https://www.flowcore-waterpump.com/guru/venting-air-lock.html</guid>
+      <description>ทำไมก๊าซไปเกาะที่เพลา ผลต่อ mechanical seal ระบบ flooded suction และขั้นตอนไล่อากาศในระบบปิดที่ไล่ยาก</description>
+      <category>อาการเสีย &amp; ซ่อมบำรุง</category>
+      <pubDate>Tue, 08 Dec 2026 09:00:00 +0700</pubDate>
+    </item>
+    <item>
+      <title>ของเหลวหนืดทำให้ปั๊มหอยโข่งจ่ายน้อยลงแค่ไหน</title>
+      <link>https://www.flowcore-waterpump.com/guru/viscosity-effects.html</link>
+      <guid isPermaLink="true">https://www.flowcore-waterpump.com/guru/viscosity-effects.html</guid>
+      <description>Newtonian vs non-Newtonian, ผลของความหนืดต่ออัตราการไหล เฮด และประสิทธิภาพ และหลักการแก้เส้นโค้งตาม Hydraulic Institute (HI 9.6.7)</description>
+      <category>เลือกปั๊ม &amp; Hydraulics</category>
       <pubDate>Tue, 08 Dec 2026 09:00:00 +0700</pubDate>
     </item>
   </channel>

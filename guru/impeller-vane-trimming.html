@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>เจียรแต่งขอบใบพัด: overfiling vs underfiling ต่างกันตรงไหน | Pump Guru — FlowCore</title>
+<meta name="description" content="สาเหตุสั่นสะเทือนและเสียงดัง เทคนิคแต่งขอบหน้า-ขอบหลัง และตารางเทียบผลต่อเฮด กำลังและประสิทธิภาพ">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+<style>
+.art-hero{padding:44px 0 8px;background:linear-gradient(180deg,#F4F7F9 0%,#fff 100%);border-bottom:1px solid var(--line)}
+.art-hero .eyebrow{display:inline-block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--aqua);font-weight:600;margin-bottom:12px}
+.art-hero h1{font-size:clamp(26px,3.4vw,40px);line-height:1.28;max-width:900px;color:var(--navy)}
+.art-meta{display:flex;flex-wrap:wrap;gap:18px;margin-top:18px;font-size:13px;color:var(--muted)}
+.art-meta .pill{background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-weight:600;color:var(--navy)}
+.crumb{font-size:13px;color:var(--muted);padding:16px 0 0}
+.crumb a{color:var(--blue)}
+.art-wrap{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:48px;padding:36px 0 64px;align-items:start}
+@media(max-width:900px){.art-wrap{grid-template-columns:1fr;gap:24px} aside.toc{display:none}}
+article.prose{max-width:760px;font-size:16.5px}
+article.prose h2{margin:38px 0 14px;font-size:clamp(20px,2.2vw,26px);line-height:1.35;color:var(--navy);scroll-margin-top:90px}
+article.prose h3{margin:26px 0 10px;font-size:18px;color:var(--navy)}
+article.prose p{margin:0 0 16px}
+article.prose>p:first-of-type{font-size:17.5px;background:#F4F7F9;border-left:3px solid var(--aqua);padding:16px 20px;border-radius:0 4px 4px 0}
+article.prose ul,article.prose ol{margin:0 0 18px 22px}
+article.prose li{margin-bottom:8px}
+article.prose blockquote{margin:0 0 18px;padding:12px 18px;border-left:3px solid var(--blue-brand);background:#F4F7F9;color:#33475a}
+article.prose code{font-family:"IBM Plex Mono",monospace;font-size:.92em;background:#EEF3F7;padding:1px 6px;border-radius:3px}
+article.prose pre{background:#0F2233;color:#E8F0F6;padding:16px;border-radius:5px;overflow-x:auto;margin:0 0 18px}
+article.prose pre code{background:none;color:inherit;padding:0}
+.tblwrap{overflow-x:auto;margin:0 0 22px;border:1px solid var(--line);border-radius:5px}
+article.prose table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:420px}
+article.prose th{background:var(--navy);color:#fff;text-align:left;padding:10px 14px;font-weight:600}
+article.prose td{padding:9px 14px;border-top:1px solid var(--line)}
+article.prose tbody tr:nth-child(even){background:#FAFCFD}
+aside.toc{position:sticky;top:96px;font-size:13.5px;border-left:1px solid var(--line);padding-left:18px}
+aside.toc b{display:block;margin-bottom:10px;color:var(--navy);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+aside.toc a{display:block;padding:5px 0;color:var(--muted);line-height:1.45;border-left:2px solid transparent;padding-left:10px;margin-left:-12px}
+aside.toc a:hover{color:var(--blue);border-left-color:var(--aqua)}
+.authorbox{margin:40px 0 0;padding:20px;border:1px solid var(--line);border-radius:6px;background:#fff;display:flex;gap:16px;align-items:flex-start}
+.authorbox .av{flex:0 0 52px;height:52px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:18px}
+.authorbox h4{font-size:15px;color:var(--navy);margin-bottom:4px}
+.authorbox p{font-size:13.5px;color:var(--muted);margin:0}
+.cta-art{margin:36px 0 0;padding:26px;border-radius:6px;background:var(--navy);color:#fff}
+.cta-art h3{color:#fff;margin:0 0 8px;font-size:20px}
+.cta-art p{color:#C9D6E2;font-size:14.5px;margin:0 0 16px}
+.cta-art .btn-art{display:inline-flex;align-items:center;height:42px;padding:0 20px;border-radius:4px;background:var(--aqua);color:#fff;font-weight:600;font-size:14.5px;margin-right:10px}
+.cta-art a.alt{color:#fff;text-decoration:underline;font-size:14.5px}
+.tags{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-size:12.5px;background:#EEF3F7;color:#33475a;border-radius:999px;padding:4px 12px}
+.art-band{background:#EEF3F7;border-bottom:1px solid var(--line);overflow:hidden}
+.art-band img{display:block;width:100%;height:clamp(190px,26vw,360px);object-fit:cover;object-position:center 18%}
+.poster{margin:40px 0 0;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fff}
+.poster img{display:block;width:100%;height:auto}
+.poster figcaption{font-size:13px;color:var(--muted);padding:10px 14px;border-top:1px solid var(--line);background:#FAFCFD}
+.fig{margin:0 0 22px}
+.fig img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:5px}
+.fig figcaption{font-size:13px;color:var(--muted);padding-top:8px}
+.peers{margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+.peers b{display:block;margin-bottom:8px;color:var(--navy);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.peers a{display:block;padding:4px 0;color:var(--muted);font-size:13px;line-height:1.45}
+.peers a:hover{color:var(--blue)}
+</style>
+<!-- ai-layer:start (generated by scripts/build_ai_layer.py) -->
+<!-- AI/LLM layer: llms.txt · llms-full.txt · md/ · JSON-LD -->
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta name="author" content="Siamraj Public Company Limited">
+<link rel="alternate" type="text/markdown" href="../md/guru/impeller-vane-trimming.md">
+<link rel="canonical" href="https://www.flowcore-waterpump.com/guru/impeller-vane-trimming.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="FlowCore — Siamraj PLC">
+<meta property="og:title" content="เจียรแต่งขอบใบพัด: overfiling vs underfiling ต่างกันตรงไหน | Pump Guru — FlowCore">
+<meta property="og:description" content="สาเหตุสั่นสะเทือนและเสียงดัง เทคนิคแต่งขอบหน้า-ขอบหลัง และตารางเทียบผลต่อเฮด กำลังและประสิทธิภาพ">
+<meta property="og:url" content="https://www.flowcore-waterpump.com/guru/impeller-vane-trimming.html">
+<meta property="og:image" content="https://www.flowcore-waterpump.com/guru/img/impeller-vane-trimming.jpg">
+<meta name="twitter:image" content="https://www.flowcore-waterpump.com/guru/img/impeller-vane-trimming.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="เจียรแต่งขอบใบพัด: overfiling vs underfiling ต่างกันตรงไหน | Pump Guru — FlowCore">
+<meta name="twitter:description" content="สาเหตุสั่นสะเทือนและเสียงดัง เทคนิคแต่งขอบหน้า-ขอบหลัง และตารางเทียบผลต่อเฮด กำลังและประสิทธิภาพ">
+<link rel="alternate" type="application/rss+xml" title="Pump Guru — FlowCore" href="https://www.flowcore-waterpump.com/feed.xml">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://www.flowcore-waterpump.com/#organization",
+   "name": "Siamraj Public Company Limited",
+   "alternateName": "FlowCore",
+   "email": "pump@siamrajplc.com",
+   "telephone": "02 743 5010",
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "289/9 Moo 10, Old Rain Way Road, Samrong, Phrapradaeng, Samutprakarn 10130",
+    "addressLocality": "Samut Prakan",
+    "addressCountry": "TH"
+   },
+   "url": "https://www.flowcore-waterpump.com/"
+  },
+  {
+   "@type": "BlogPosting",
+   "headline": "เจียรแต่งขอบใบพัด: overfiling vs underfiling ต่างกันตรงไหน",
+   "description": "สาเหตุสั่นสะเทือนและเสียงดัง เทคนิคแต่งขอบหน้า-ขอบหลัง และตารางเทียบผลต่อเฮด กำลังและประสิทธิภาพ",
+   "inLanguage": "th-TH",
+   "datePublished": "2026-12-08",
+   "dateModified": "2026-12-08",
+   "author": {
+    "@type": "Person",
+    "name": "ปฏิภาณ สุขเสงี่ยม",
+    "jobTitle": "Sales Engineer — EPS, Siamraj Public Company Limited",
+    "worksFor": {
+     "@id": "https://www.flowcore-waterpump.com/#organization"
+    }
+   },
+   "publisher": {
+    "@id": "https://www.flowcore-waterpump.com/#organization"
+   },
+   "articleSection": "เลือกปั๊ม & Hydraulics",
+   "keywords": "เจียรแต่งขอบใบพัดปั๊มอย่างไร",
+   "isPartOf": {
+    "@id": "https://www.flowcore-waterpump.com/guru/#blog"
+   },
+   "audience": {
+    "@type": "Audience",
+    "audienceType": "Thai engineers and maintenance technicians",
+    "geographicArea": {
+     "@type": "Country",
+     "name": "Thailand"
+    }
+   },
+   "about": [
+    {
+     "@type": "Thing",
+     "name": "Centrifugal pump"
+    },
+    {
+     "@type": "Thing",
+     "name": "Net positive suction head"
+    }
+   ],
+   "image": [
+    "https://www.flowcore-waterpump.com/guru/img/impeller-vane-trimming.jpg"
+   ],
+   "@id": "https://www.flowcore-waterpump.com/guru/impeller-vane-trimming.html#article",
+   "url": "https://www.flowcore-waterpump.com/guru/impeller-vane-trimming.html",
+   "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://www.flowcore-waterpump.com/guru/impeller-vane-trimming.html"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://www.flowcore-waterpump.com/index.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Pump Guru — เจียรแต่งขอบใบพัด: overfiling vs underfiling ต่างกันตรงไหน",
+     "item": "https://www.flowcore-waterpump.com/guru/impeller-vane-trimming.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<!-- ai-layer:end -->
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="../index.html"><img src="../flowcore-logo.png" alt="FlowCore"></a>
+    <nav class="nav-links">
+      <a href="../index.html#products">ผลิตภัณฑ์</a>
+      <a href="../selector.html">โปรแกรมเลือกปั๊ม</a>
+      <a href="../tdh.html">คำนวณ TDH</a>
+      <a href="index.html">Pump Guru</a>
+      <a href="../index.html#contact">ติดต่อ</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-ghost" href="../index.html#contact">ขอใบเสนอราคา</a>
+      <a class="btn btn-primary" href="../selector.html">เลือกปั๊ม</a>
+    </div>
+  </div>
+</header>
+
+<div class="art-hero"><div class="wrap">
+<div class="crumb"><a href="../index.html">หน้าแรก</a> › <a href="index.html">Pump Guru</a> › <a href="index.html#c-sizing">เลือกปั๊ม &amp; Hydraulics</a></div>
+<span class="eyebrow" style="margin-top:18px">เลือกปั๊ม &amp; Hydraulics</span>
+<h1>เจียรแต่งขอบใบพัด: overfiling vs underfiling ต่างกันตรงไหน</h1>
+<div class="art-meta">
+<span class="pill">เลือกปั๊ม &amp; Hydraulics</span>
+<span>อ่านประมาณ 10 นาที</span>
+<span>โดย ปฏิภาณ สุขเสงี่ยม</span>
+<span>ปรับปรุง 2026-12-08</span>
+</div>
+</div></div>
+<div class="art-band"><img src="img/impeller-vane-trimming.jpg" alt="เจียรแต่งขอบใบพัด: overfiling vs underfiling ต่างกันตรงไหน" fetchpriority="high"></div>
+<div class="wrap art-wrap">
+<article class="prose">
+<p><strong>ตอบสั้น:</strong> การเจียรแต่งขอบใบพัด (vane trimming) แก้ปัญหาเฮดหรือกำลังไม่ตรงสเปกได้ แต่ทำผิดด้านจะยิ่งสั่นและกินไฟขึ้น — บทความนี้เทียบ overfiling กับ underfiling ว่าต่างกันที่มุมขอบ ผลต่อเฮด และข้อควรปฏิบัติของช่าง</p>
+<h2 id="h-บทนำและปรากฏการณ์พื้นฐานทางไฮดรอลิกส์-introduction-hydraulic">บทนำและปรากฏการณ์พื้นฐานทางไฮดรอลิกส์ (Introduction &amp; Hydraulic Phenomena)</h2>
+<p>ในระบบปั๊มหอยโข่ง (Centrifugal Pumps) แรงสั่นสะเทือนและเสียงรบกวนส่วนใหญ่มีสาเหตุหลักมาจากปรากฏการณ์ทางไฮดรอลิกส์ โดยเฉพาะความถี่จากการผ่านของใบพัด หรือ Vane-passing Frequency (VPF) ซึ่งเกิดขึ้นเมื่อปลายใบพัดหมุนผ่านลิ้นเรือนปั๊ม (Volute Cutwater) หรือใบผันน้ำ (Diffuser Vanes)</p>
+<p>นอกจากนี้ ปัญหาระดับพลังงานรุนแรงยังเกิดขึ้นเมื่อใบพัดมี ปลายใบพัดทู่ (Blunt Vane Tips) ซึ่งจะก่อให้เกิดความปั่นป่วนและการกระแทกทางไฮดรอลิก (Hydraulic Hammer) บริเวณทางออกใบพัดและเรือนปั๊ม แม้ว่าระยะห่างของเส้นผ่านศูนย์กลางใบพัดจะถูกตัดแต่งไว้ถูกต้องแล้วก็ตาม</p>
+<p>การเข้าใจระยะห่างทางมิติภายในเรือนปั๊มจึงเป็นสิ่งสำคัญอย่างยิ่ง โดยมีระยะช่องว่างหลัก 2 จุดที่ต้องควบคุมอย่างเคร่งครัด:</p>
+<ul><li>Gap "A": ระยะห่างระหว่างแผ่นขอบใบพัดกับเรือนปั๊ม (Shroud-to-Casing Clearance) โดยมีค่าระยะห่างแนะนำมาตรฐานที่ 0.050 นิ้ว (50 mils) ในแนวรัศมี</li><li>Gap "B": ระยะห่างทางรัศมีระหว่างปลายใบพัดกับทางเข้าของ Volute หรือ Diffuser (Radial Clearance)</li></ul>
+<blockquote>หัวใจสำคัญของ Gap "B": การเพิ่มระยะห่างทางรัศมี Gap "B" จาก 1% เป็น 6% สามารถลดแรงดันไฮดรอลิกที่เป็นชีพจร (Pulsating Hydraulic Forces) ได้มากถึง 80 ถึง 85 เปอร์เซ็นต์ โดยไม่ทำให้เกิดการสูญเสียประสิทธิภาพรวม (Overall Efficiency) ของปั๊ม เนื่องจากการลดลงของพลังงานที่เสียไปกับเสียงรบกวน การกระแทก และสภาวะการสะดุดของการไหล (Stall) บริเวณทางเข้า Diffuser</blockquote>
+<p>ตามเกณฑ์แนะนำของ Dr. Elemer Makay หากจำนวนใบพัด (Impeller Vanes) และจำนวนใบผันน้ำหรือลิ้นเรือนปั๊ม (Diffuser/Volute Vanes) เป็น เลขคู่ทั้งคู่ จะต้องเพิ่มระยะ Gap "B" ขึ้นอีกประมาณ 4% เพื่อลดผลกระทบจากแรงดันชีพจรไฮดรอลิก</p>
+<h3>ปัจจัยหลักที่ก่อให้เกิดแรงสั่นสะเทือนและเสียงรบกวนในปั๊ม:</h3>
+<ul><li>การเกิดชีพจรความถี่ Vane-passing Frequency (VPF)</li><li>ปลายใบพัดที่มีความทู่ (Blunt Vane Tips) ซึ่งสร้างปรากฏการณ์ Hydraulic Hammer</li></ul>
+<ul><li>ระยะ Gap "B" ที่แคบเกินไป ทำให้เกิดอันตรกิริยา (Interaction) รุนแรงระหว่างใบพัดและเรือนปั๊ม</li><li>การไหลวนแบบกระจาย (Eddy Flows) จากระยะ Gap "A" ที่มากเกินไป (ห่างเกินกว่า 0.050 นิ้ว) ซึ่งนำไปสู่ การสั่นสะเทือนในแนวแกนความถี่ต่ำ (Low Frequency Axial Vibrations)</li></ul>
+<p>เมื่อเข้าใจปัญหาไฮดรอลิกส์ที่เกิดจากระยะ Gap และความทู่ของใบพัดแล้ว เทคนิคการเจียรแต่งขอบใบพัด (Impeller Vane Edge Modification) จึงเป็นวิธีแก้ไขเชิงช่างที่ตรงจุดและมีประสิทธิภาพสูง</p>
+<h2 id="h-เจาะลึกเทคนิคการเจียรแต่งขอบใบพัดปั๊ม-impeller-vane-edge-mod">เจาะลึกเทคนิคการเจียรแต่งขอบใบพัดปั๊ม (Impeller Vane Edge Modification Techniques)</h2>
+<p>การเจียรแต่งขอบใบพัดเป็นกระบวนการปรับปรุงรูปทรงของปลายใบพัดเพื่อลดการรบกวนของการไหลและปรับแต่งสมรรถนะทางไฮดรอลิก โดยแบ่งออกเป็น 2 เทคนิคหลักตามตำแหน่งการนำเนื้อโลหะออก ดังนี้:</p>
+<h3>การตะไบแต่งขอบหน้า (Overfiling)</h3>
+<p>การตะไบแต่งขอบหน้า (Overfiling) คือ กระบวนการปาด หรือเจียรนำเนื้อโลหะออกจาก ด้านหน้าของใบพัด (Leading Face) (อ้างอิงตาม Figure 4)</p>
+<ul><li>ประโยชน์หลัก: ช่วยลดการรบกวนของกระแสไหลที่ออกจากใบพัด และช่วยคืนค่ามุมทางออกของใบพัด (Vane Exit Angle) ให้กลับมาใกล้เคียงกับมุมเดิมตามการออกแบบขั้นต้น ก่อนที่จะมีการตัดแต่งเส้นผ่านศูนย์กลางใบพัด (Impeller Trim)</li><li>ระยะการเรียบขอบ (Length of Blend for Overfiling): การเจียรต้องทำอย่างเป็นมุมลาดเอียงที่สม่ำเสมอ โดยอ้างอิงระยะเรียบขอบ (ระยะ "A" Distance of Blend) ตามขนาดเส้นผ่านศูนย์กลางใบพัด ดังนี้:</li></ul>
+<ul><li>ขนาด 10 นิ้วหรือต่ำกว่า: ระยะเรียบขอบ 1-1/2 นิ้ว</li><li>ขนาด 10-11/16 ถึง 15 นิ้ว: ระยะเรียบขอบ 2-1/2 นิ้ว</li></ul>
+<ul><li>ขนาด 15-11/16 ถึง 20 นิ้ว: ระยะเรียบขอบ 3-1/2 นิ้ว</li><li>ขนาด 20-11/16 ถึง 30 นิ้ว: ระยะเรียบขอบ 5 นิ้ว</li></ul>
+<ul><li>ขนาด 30 นิ้วขึ้นไป: ระยะเรียบขอบ 6 นิ้ว</li><li>ข้อจำกัดความหนา: ในการลบมุมขอบหน้า ต้องควบคุมให้เหลือความหนาปลายใบพัดสูงสุดไม่เกิน 3/8 นิ้ว (3/8" max.)</li></ul>
+<h3>การตะไบแต่งขอบหลัง (Underfiling)</h3>
+<p>การตะไบแต่งขอบหลัง (Underfiling) คือ เทคนิคการลับ หรือเจียรเอาเนื้อโลหะออกจาก ด้านใต้หรือด้านหลังของขอบใบพัด (Trailing Edge) (อ้างอิงตาม Figure 5)</p>
+<ul><li>ประโยชน์หลัก: การลบเนื้อโลหะด้านใต้จะช่วยขยายพื้นที่ทางออกของช่องไหล (Outlet Channel Area) ซึ่งส่งผลให้ เพิ่มค่า Head ขึ้นประมาณ 5% ณ จุดทำงานใกล้จุดประสิทธิภาพสูงสุด (Best Efficiency Point: BEP) ทั้งนี้ขึ้นอยู่กับมุมทางออกของใบพัด นอกจากนี้ยังช่วยเพิ่มประสิทธิภาพ (Efficiency) ของปั๊มขึ้นเล็กน้อย</li><li>ข้อระวังความปลอดภัยเชิงกล (Structural Constraints): การทำ Underfiling จะทำให้ปลายใบพัดบางลง ดังนั้น ต้องรักษาความหนาปลายใบพัดไว้อย่างน้อยที่สุด 1/8 นิ้ว (0.125 นิ้ว) เสมอ เพื่อความมั่นคงแข็งแรงทางโครงสร้าง และต้องเพิ่มความระมัดระวังเป็นพิเศษในปั๊มที่มีแรงดันต่อสเตจสูง เนื่องจากใบพัดจะตกอยู่ภายใต้สภาวะความเค้นเกร็งคงที่ (Static Stress) และความเค้นพลวัต (Dynamic Stress) ที่สูงมาก โดยเฉพาะอย่างยิ่งในปั๊มพลังงานสูง (High-Energy Pumps) ที่มีกำลังเกิน 200 แรงม้า (200 HP) และมีค่า Head ต่อสเตจเกิน 650 ฟุต (650 feet of head per stage)</li></ul>
+<p>เพื่อให้เห็นภาพเปรียบเทียบเชิงวิศวกรรมที่ชัดเจนสำหรับการเลือกใช้งาน เทคนิคทั้งสองมีความแตกต่างกันอย่างมีนัยสำคัญดังสรุปในหัวข้อถัดไป</p>
+<h2 id="h-สรุปการเปรียบเทียบเชิงสังเคราะห์-overfiling-vs-underfiling">สรุปการเปรียบเทียบเชิงสังเคราะห์: Overfiling vs. Underfiling</h2>
+<div class="tblwrap"><table><thead><tr><th>หัวข้อการเปรียบเทียบ (Parameter)</th><th>การตะไบแต่งขอบหน้า (Overfiling)</th><th>การตะไบแต่งขอบหลัง (Underfiling)</th></tr></thead><tbody><tr><td>ตำแหน่งที่นำเนื้อโลหะออก (Location of Metal Removal)</td><td>ด้านหน้าของใบพัด (Leading Face)</td><td>ด้านใต้/ด้านหลังของขอบใบพัด (Trailing Edge)</td></tr><tr><td>วัตถุประสงค์และผลลัพธ์ทางไฮดรอลิกหลัก (Primary Hydraulic Effect)</td><td>ลดการรบกวนของการไหล และปรับคืนค่ามุมทางออกใบพัด (Vane Exit Angle) หลังการ Trim เส้นผ่านศูนย์กลาง</td><td>ขยายพื้นที่ทางออกของช่องไหล (Outlet Channel Area) เพื่อเพิ่มพลังงานและการไหล</td></tr><tr><td>ผลต่อค่า Head และ Efficiency ณ จุด BEP</td><td>ช่วยให้รูปแบบการไหลเรียบขึ้นและคงเส้นแรงดันเดิมไว้</td><td>เพิ่มค่า Head ขึ้นประมาณ 5% ณ จุด BEP และเพิ่ม Efficiency ได้เล็กน้อย</td></tr><tr><td>ข้อจำกัดความหนา (Thickness Constraint)</td><td>ความหนาปลายใบพัดสูงสุดต้องไม่เกิน 3/8 นิ้ว (ควบคุมระยะสโลปตามขนาดใบพัด)</td><td>ต้องรักษาความหนาปลายใบพัดไว้ขั้นต่ำอย่างน้อย 1/8 นิ้ว (0.125 นิ้ว)</td></tr></tbody></table></div>
+<p>เป้าหมายของการสังเคราะห์เทคนิคเหล่านี้ คือการนำไปประยุกต์ใช้ในหน้างานจริงอย่างถูกต้อง ปลอดภัย และเกิดประโยชน์สูงสุดต่อเครื่องจักร</p>
+<h2 id="h-ข้อสรุปและข้อควรปฏิบัติสำหรับช่างเทคนิค-summary-practical-ke">ข้อสรุปและข้อควรปฏิบัติสำหรับช่างเทคนิค (Summary &amp; Practical Key Takeaways)</h2>
+<p>เมื่อต้องทำการปรับปรุงหรือซ่อมบำรุงใบพัดปั๊มหอยโข่งในภาคปฏิบัติ ช่างเทคนิคและวิศวกรควรใช้จุดตรวจสอบการตัดสินใจ (Decision Checkpoints) ต่อไปนี้:</p>
+<ul><li>ตรวจสอบระยะ Gap "A" และ Gap "B":</li><li>ควบคุมระยะ Gap "A" ให้อยู่ที่ 0.050 นิ้ว (50 mils) เพื่อป้องกันการเกิด Eddy Flows ที่นำไปสู่การสั่นสะเทือนในแนวแกนความถี่ต่ำ</li></ul>
+<ul><li>ควบคุมระยะห่างทางรัศมี Gap "B" ให้อยู่ในช่วงที่แนะนำ (4–6% สำหรับ Diffuser และ 6–10% สำหรับ Volute) การเพิ่มระยะ Gap "B" เป็น 6% จะช่วยลดแรงสั่นสะเทือน VPF ได้มากถึง 80–85% โดยไม่สูญเสียประสิทธิภาพ</li><li>กฎพิเศษ: หากจำนวนใบพัดและใบผันน้ำเป็น เลขคู่ทั้งคู่ ให้บวกระยะ Gap "B" เพิ่มขึ้นอีกประมาณ 4% ตามหลักการของ Dr. Elemer Makay</li></ul>
+<ul><li>เลือกเทคนิคให้ตรงเป้าหมาย:</li><li>เลือกใช้ Overfiling เมื่อทำการตัดแต่งเส้นผ่านศูนย์กลางใบพัดแล้วต้องการแก้ไขมุมทางออกใบพัดให้คืนสู่สเปกเดิมและลด Hydraulic Hammer</li></ul>
+<ul><li>เลือกใช้ Underfiling เมื่อต้องการเพิ่ม Head ของปั๊มขึ้นประมาณ 5% ณ จุด BEP</li><li>รักษาความหนาขั้นต่ำเพื่อความปลอดภัย: ห้ามเจียรแต่งปลายใบพัดจนมีความหนาน้อยกว่า 1/8 นิ้ว ในการทำ Underfiling โดยเด็ดขาด โดยเฉพาะในปั๊มพลังงานสูง (&gt; 200 HP และ &gt; 650 feet head/stage) เพื่อป้องกันใบพัดแตกหักเสียหายจากความเค้น Static และ Dynamic Stress</li></ul>
+<blockquote>ข้อสังเกตสำคัญ: การปรับเปลี่ยนมุมและความหนาบริเวณปลายใบพัดอย่างถูกต้องและแม่นยำ มิใช่เพียงแค่การปรับแต่งมิติตามหลักกลศาสตร์เคุณั้น แต่คือหัวใจสำคัญของการลดพลังงานสูญเสียทางไฮดรอลิกส์ เพิ่มประสิทธิภาพการส่งจ่ายน้ำ และยืดอายุการใช้งานของปั๊มหอยโข่งอย่างยั่งยืน</blockquote>
+<figure class="poster"><a href="img/impeller-vane-trimming.jpg" target="_blank" rel="noopener"><img src="img/impeller-vane-trimming.jpg" alt="โปสเตอร์สรุป: เจียรแต่งขอบใบพัด: overfiling vs underfiling ต่างกันตรงไหน" loading="lazy"></a><figcaption>โปสเตอร์สรุปบทความ — คลิกเพื่อเปิดรูปเต็ม</figcaption></figure>
+<div class="authorbox">
+<div class="av">ป</div>
+<div>
+<h4>ปฏิภาณ สุขเสงี่ยม</h4>
+<p>Sales Engineer — EPS, Siamraj Public Company Limited — เขียนจากงานเลือกปั๊มและแก้ปัญหาหน้างานจริง</p>
+</div></div>
+<div class="cta-art">
+<h3>ให้ทีมวิศวกรช่วยตรวจระบบคุณไหม</h3>
+<p>ส่งข้อมูลท่อดูด ระดับน้ำ และอัตราการไหลมาให้ทีมวิศวกร FlowCore ตรวจ NPSH กับจุดทำงานให้ — ตอบกลับภายในวันทำการ</p>
+<a class="btn-art" href="../index.html#contact">ขอใบเสนอราคา</a>
+<a class="alt" href="../selector.html">ลองเลือกปั๊มเอง</a>
+</div>
+<div class="tags"><span>Impeller Trim</span><span>Vane</span><span>Filing</span><span>สั่นสะเทือน</span><span>เลือกปั๊ม &amp; Hydraulics</span></div>
+</article>
+<aside class="toc"><b>ในบทความนี้</b><a href="#h-บทนำและปรากฏการณ์พื้นฐานทางไฮดรอลิกส์-introduction-hydraulic">บทนำและปรากฏการณ์พื้นฐานทางไฮดรอลิกส์ (Introduction &amp; Hydraulic Phenomena)</a><a href="#h-เจาะลึกเทคนิคการเจียรแต่งขอบใบพัดปั๊ม-impeller-vane-edge-mod">เจาะลึกเทคนิคการเจียรแต่งขอบใบพัดปั๊ม (Impeller Vane Edge Modification Techniques)</a><a href="#h-สรุปการเปรียบเทียบเชิงสังเคราะห์-overfiling-vs-underfiling">สรุปการเปรียบเทียบเชิงสังเคราะห์: Overfiling vs. Underfiling</a><a href="#h-ข้อสรุปและข้อควรปฏิบัติสำหรับช่างเทคนิค-summary-practical-ke">ข้อสรุปและข้อควรปฏิบัติสำหรับช่างเทคนิค (Summary &amp; Practical Key Takeaways)</a><div class="peers"><b>บทความในหมวดเดียวกัน</b><a href="pump-curve-operating-point.html">อ่านเส้นโค้งปั๊มและหา Operating Point: ทำไมจุดทำงานถึงไม่ตรงที่ออกแบบ</a><a href="minimum-flow-5-elements.html">อัตราการไหลขั้นต่ำของปั๊ม: 5 องค์ประกอบที่กำหนดว่าปั๊มเดินต่ำสุดได้เท่าไร</a><a href="oversized-pump-trim.html">ปั๊ม oversized แก้อย่างไร: คำนวณเงินที่หายไป แล้วลดขนาดใบพัด</a><a href="viscosity-effects.html">ของเหลวหนืดทำให้ปั๊มหอยโข่งจ่ายน้อยลงแค่ไหน</a></div></aside>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="fbottom" style="border-top:1px solid var(--line);margin-top:40px;padding:22px 0;font-size:13px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px">
+      <span>© 2026 Siamraj Public Company Limited · FlowCore</span>
+      <span>ตัวเลขเส้นโค้งอ้างอิงจากผลทดสอบผู้ผลิต · ควรยืนยันด้วยโปรแกรมเลือกปั๊ม</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>อ่านเส้นโค้งปั๊มและหา Operating Point: ทำไมจุดทำงานถึงไม่ตรงที่ออกแบบ | Pump Guru — FlowCore</title>
+<meta name="description" content="เทียบ Centrifugal กับ Positive Displacement, 3 องค์ประกอบของ system curve, จุดตัดของเส้นโค้ง และเหตุที่ทำให้จุดทำงานเลื่อนไปจากที่คำนวณไว้">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+<style>
+.art-hero{padding:44px 0 8px;background:linear-gradient(180deg,#F4F7F9 0%,#fff 100%);border-bottom:1px solid var(--line)}
+.art-hero .eyebrow{display:inline-block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--aqua);font-weight:600;margin-bottom:12px}
+.art-hero h1{font-size:clamp(26px,3.4vw,40px);line-height:1.28;max-width:900px;color:var(--navy)}
+.art-meta{display:flex;flex-wrap:wrap;gap:18px;margin-top:18px;font-size:13px;color:var(--muted)}
+.art-meta .pill{background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-weight:600;color:var(--navy)}
+.crumb{font-size:13px;color:var(--muted);padding:16px 0 0}
+.crumb a{color:var(--blue)}
+.art-wrap{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:48px;padding:36px 0 64px;align-items:start}
+@media(max-width:900px){.art-wrap{grid-template-columns:1fr;gap:24px} aside.toc{display:none}}
+article.prose{max-width:760px;font-size:16.5px}
+article.prose h2{margin:38px 0 14px;font-size:clamp(20px,2.2vw,26px);line-height:1.35;color:var(--navy);scroll-margin-top:90px}
+article.prose h3{margin:26px 0 10px;font-size:18px;color:var(--navy)}
+article.prose p{margin:0 0 16px}
+article.prose>p:first-of-type{font-size:17.5px;background:#F4F7F9;border-left:3px solid var(--aqua);padding:16px 20px;border-radius:0 4px 4px 0}
+article.prose ul,article.prose ol{margin:0 0 18px 22px}
+article.prose li{margin-bottom:8px}
+article.prose blockquote{margin:0 0 18px;padding:12px 18px;border-left:3px solid var(--blue-brand);background:#F4F7F9;color:#33475a}
+article.prose code{font-family:"IBM Plex Mono",monospace;font-size:.92em;background:#EEF3F7;padding:1px 6px;border-radius:3px}
+article.prose pre{background:#0F2233;color:#E8F0F6;padding:16px;border-radius:5px;overflow-x:auto;margin:0 0 18px}
+article.prose pre code{background:none;color:inherit;padding:0}
+.tblwrap{overflow-x:auto;margin:0 0 22px;border:1px solid var(--line);border-radius:5px}
+article.prose table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:420px}
+article.prose th{background:var(--navy);color:#fff;text-align:left;padding:10px 14px;font-weight:600}
+article.prose td{padding:9px 14px;border-top:1px solid var(--line)}
+article.prose tbody tr:nth-child(even){background:#FAFCFD}
+aside.toc{position:sticky;top:96px;font-size:13.5px;border-left:1px solid var(--line);padding-left:18px}
+aside.toc b{display:block;margin-bottom:10px;color:var(--navy);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+aside.toc a{display:block;padding:5px 0;color:var(--muted);line-height:1.45;border-left:2px solid transparent;padding-left:10px;margin-left:-12px}
+aside.toc a:hover{color:var(--blue);border-left-color:var(--aqua)}
+.authorbox{margin:40px 0 0;padding:20px;border:1px solid var(--line);border-radius:6px;background:#fff;display:flex;gap:16px;align-items:flex-start}
+.authorbox .av{flex:0 0 52px;height:52px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:18px}
+.authorbox h4{font-size:15px;color:var(--navy);margin-bottom:4px}
+.authorbox p{font-size:13.5px;color:var(--muted);margin:0}
+.cta-art{margin:36px 0 0;padding:26px;border-radius:6px;background:var(--navy);color:#fff}
+.cta-art h3{color:#fff;margin:0 0 8px;font-size:20px}
+.cta-art p{color:#C9D6E2;font-size:14.5px;margin:0 0 16px}
+.cta-art .btn-art{display:inline-flex;align-items:center;height:42px;padding:0 20px;border-radius:4px;background:var(--aqua);color:#fff;font-weight:600;font-size:14.5px;margin-right:10px}
+.cta-art a.alt{color:#fff;text-decoration:underline;font-size:14.5px}
+.tags{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-size:12.5px;background:#EEF3F7;color:#33475a;border-radius:999px;padding:4px 12px}
+.art-band{background:#EEF3F7;border-bottom:1px solid var(--line);overflow:hidden}
+.art-band img{display:block;width:100%;height:clamp(190px,26vw,360px);object-fit:cover;object-position:center 18%}
+.poster{margin:40px 0 0;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fff}
+.poster img{display:block;width:100%;height:auto}
+.poster figcaption{font-size:13px;color:var(--muted);padding:10px 14px;border-top:1px solid var(--line);background:#FAFCFD}
+.fig{margin:0 0 22px}
+.fig img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:5px}
+.fig figcaption{font-size:13px;color:var(--muted);padding-top:8px}
+.peers{margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+.peers b{display:block;margin-bottom:8px;color:var(--navy);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.peers a{display:block;padding:4px 0;color:var(--muted);font-size:13px;line-height:1.45}
+.peers a:hover{color:var(--blue)}
+</style>
+<!-- ai-layer:start (generated by scripts/build_ai_layer.py) -->
+<!-- AI/LLM layer: llms.txt · llms-full.txt · md/ · JSON-LD -->
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta name="author" content="Siamraj Public Company Limited">
+<link rel="alternate" type="text/markdown" href="../md/guru/pump-curve-operating-point.md">
+<link rel="canonical" href="https://www.flowcore-waterpump.com/guru/pump-curve-operating-point.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="FlowCore — Siamraj PLC">
+<meta property="og:title" content="อ่านเส้นโค้งปั๊มและหา Operating Point: ทำไมจุดทำงานถึงไม่ตรงที่ออกแบบ | Pump Guru — FlowCore">
+<meta property="og:description" content="เทียบ Centrifugal กับ Positive Displacement, 3 องค์ประกอบของ system curve, จุดตัดของเส้นโค้ง และเหตุที่ทำให้จุดทำงานเลื่อนไปจากที่คำนวณไว้">
+<meta property="og:url" content="https://www.flowcore-waterpump.com/guru/pump-curve-operating-point.html">
+<meta property="og:image" content="https://www.flowcore-waterpump.com/guru/img/pump-curve-operating-point.jpg">
+<meta name="twitter:image" content="https://www.flowcore-waterpump.com/guru/img/pump-curve-operating-point.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="อ่านเส้นโค้งปั๊มและหา Operating Point: ทำไมจุดทำงานถึงไม่ตรงที่ออกแบบ | Pump Guru — FlowCore">
+<meta name="twitter:description" content="เทียบ Centrifugal กับ Positive Displacement, 3 องค์ประกอบของ system curve, จุดตัดของเส้นโค้ง และเหตุที่ทำให้จุดทำงานเลื่อนไปจากที่คำนวณไว้">
+<link rel="alternate" type="application/rss+xml" title="Pump Guru — FlowCore" href="https://www.flowcore-waterpump.com/feed.xml">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://www.flowcore-waterpump.com/#organization",
+   "name": "Siamraj Public Company Limited",
+   "alternateName": "FlowCore",
+   "email": "pump@siamrajplc.com",
+   "telephone": "02 743 5010",
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "289/9 Moo 10, Old Rain Way Road, Samrong, Phrapradaeng, Samutprakarn 10130",
+    "addressLocality": "Samut Prakan",
+    "addressCountry": "TH"
+   },
+   "url": "https://www.flowcore-waterpump.com/"
+  },
+  {
+   "@type": "BlogPosting",
+   "headline": "อ่านเส้นโค้งปั๊มและหา Operating Point: ทำไมจุดทำงานถึงไม่ตรงที่ออกแบบ",
+   "description": "เทียบ Centrifugal กับ Positive Displacement, 3 องค์ประกอบของ system curve, จุดตัดของเส้นโค้ง และเหตุที่ทำให้จุดทำงานเลื่อนไปจากที่คำนวณไว้",
+   "inLanguage": "th-TH",
+   "datePublished": "2026-12-08",
+   "dateModified": "2026-12-08",
+   "author": {
+    "@type": "Person",
+    "name": "ปฏิภาณ สุขเสงี่ยม",
+    "jobTitle": "Sales Engineer — EPS, Siamraj Public Company Limited",
+    "worksFor": {
+     "@id": "https://www.flowcore-waterpump.com/#organization"
+    }
+   },
+   "publisher": {
+    "@id": "https://www.flowcore-waterpump.com/#organization"
+   },
+   "articleSection": "เลือกปั๊ม & Hydraulics",
+   "keywords": "หาจุดทำงานของปั๊มจากเส้นโค้งอย่างไร",
+   "isPartOf": {
+    "@id": "https://www.flowcore-waterpump.com/guru/#blog"
+   },
+   "audience": {
+    "@type": "Audience",
+    "audienceType": "Thai engineers and maintenance technicians",
+    "geographicArea": {
+     "@type": "Country",
+     "name": "Thailand"
+    }
+   },
+   "about": [
+    {
+     "@type": "Thing",
+     "name": "Centrifugal pump"
+    },
+    {
+     "@type": "Thing",
+     "name": "Net positive suction head"
+    }
+   ],
+   "image": [
+    "https://www.flowcore-waterpump.com/guru/img/pump-curve-operating-point.jpg"
+   ],
+   "@id": "https://www.flowcore-waterpump.com/guru/pump-curve-operating-point.html#article",
+   "url": "https://www.flowcore-waterpump.com/guru/pump-curve-operating-point.html",
+   "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://www.flowcore-waterpump.com/guru/pump-curve-operating-point.html"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://www.flowcore-waterpump.com/index.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Pump Guru — อ่านเส้นโค้งปั๊มและหา Operating Point: ทำไมจุดทำงานถึงไม่ตรงที่ออกแบบ",
+     "item": "https://www.flowcore-waterpump.com/guru/pump-curve-operating-point.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<!-- ai-layer:end -->
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="../index.html"><img src="../flowcore-logo.png" alt="FlowCore"></a>
+    <nav class="nav-links">
+      <a href="../index.html#products">ผลิตภัณฑ์</a>
+      <a href="../selector.html">โปรแกรมเลือกปั๊ม</a>
+      <a href="../tdh.html">คำนวณ TDH</a>
+      <a href="index.html">Pump Guru</a>
+      <a href="../index.html#contact">ติดต่อ</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-ghost" href="../index.html#contact">ขอใบเสนอราคา</a>
+      <a class="btn btn-primary" href="../selector.html">เลือกปั๊ม</a>
+    </div>
+  </div>
+</header>
+
+<div class="art-hero"><div class="wrap">
+<div class="crumb"><a href="../index.html">หน้าแรก</a> › <a href="index.html">Pump Guru</a> › <a href="index.html#c-sizing">เลือกปั๊ม &amp; Hydraulics</a></div>
+<span class="eyebrow" style="margin-top:18px">เลือกปั๊ม &amp; Hydraulics</span>
+<h1>อ่านเส้นโค้งปั๊มและหา Operating Point: ทำไมจุดทำงานถึงไม่ตรงที่ออกแบบ</h1>
+<div class="art-meta">
+<span class="pill">เลือกปั๊ม &amp; Hydraulics</span>
+<span>อ่านประมาณ 11 นาที</span>
+<span>โดย ปฏิภาณ สุขเสงี่ยม</span>
+<span>ปรับปรุง 2026-12-08</span>
+</div>
+</div></div>
+<div class="art-band"><img src="img/pump-curve-operating-point.jpg" alt="อ่านเส้นโค้งปั๊มและหา Operating Point: ทำไมจุดทำงานถึงไม่ตรงที่ออกแบบ" fetchpriority="high"></div>
+<div class="wrap art-wrap">
+<article class="prose">
+<p><strong>ตอบสั้น:</strong> ปั๊มหอยโข่งจ่ายของเหลวที่จุดซึ่งเส้นโค้งปั๊มตัดกับเส้นโค้งระบบ — จุดนั้นคือ operating point และมันเลื่อนได้ทุกครั้งที่วาล์ว ท่อ หรือระดับน้ำเปลี่ยน บทความนี้อธิบาย 3 องค์ประกอบของ system curve และวิธีอ่านจุดตัดให้เป็นก่อนเลือกปั๊ม</p>
+<h2 id="h-การเปรียบเทียบปั๊มสองประเภทหลัก-centrifugal-vs-positive-disp">การเปรียบเทียบปั๊มสองประเภทหลัก: Centrifugal vs. Positive Displacement</h2>
+<p>ในการศึกษาอุปกรณ์การไหล ความเข้าใจเกี่ยวกับความแตกต่างของปั๊มสองประเภทหลักถือเป็นจุดเริ่มต้นที่สำคัญอย่างยิ่ง เนื่องจากปั๊มทั้งสองประเภทมีกลไกการทำงานและการตอบสนองต่อแรงดันในระบบที่แตกต่างกันโดยสิ้นเชิง</p>
+<div class="tblwrap"><table><thead><tr><th>หัวข้อการเปรียบเทียบ (Aspect)</th><th>ปั๊มแบบแทนที่บวก (Positive Displacement Pump)</th><th>ปั๊มแบบเหวี่ยงเอาแรง (Centrifugal Pump)</th><th>สิ่งที่ผู้อ่านต้องสังเกต (Key Insight)</th></tr></thead><tbody><tr><td>กลไกการทำงานพื้นฐาน</td><td>ทำงานเป็นวงรอบ (Working cycles) โดยดึงและอัดปริมาตรของเหลวเชิงกลผ่านตัวปั๊มเข้าสู่ระบบโดยตรง</td><td>สร้างแรงดันและปรับอัตราการไหลตอบสนองตามความต้องการแรงดัน (Pressure demand) ของระบบ</td><td>ปั๊มแทนที่บวกเน้นการเคลื่อนของเหลวเชิงปริมาตร ส่วน Centrifugal ปรับตัวตามระบบ</td></tr><tr><td>ผลกระทบของแรงดันย้อนกลับ (Back pressure)</td><td>อัตราการไหลคงที่ ส่งของเหลวได้ต่อเนื่องตามการออกแบบและความเร็วรอบ โดยไม่ขึ้นกับแรงดันย้อนกลับ</td><td>อัตราการไหล (Capacity) จะเปลี่ยนแปลงทันทีหากแรงดันย้อนกลับของระบบมีการเปลี่ยนแปลง</td><td>แรงดันย้อนกลับส่งผลโดยตรงต่ออัตราการไหลของ Centrifugal Pump แต่ไม่กระทบปั๊มแทนที่บวก</td></tr><tr><td>แรงดันสูงสุดและการควบคุมความปลอดภัย</td><td>แรงดันสูงสุดถูกจำกัดด้วยกำลังเครื่องขับและความแข็งแรงเชิงกลของระบบเคุณั้น จึงต้องมี Pressure relief valve หรือ Safety valve ควบคุม</td><td>แรงดันสูงสุดมีจำกัด (เกิด ณ จุดที่ไม่มีของเหลวไหลผ่าน) จึงไม่จำเป็นต้องติดตั้ง Safety valve ในกรณีทั่วไป</td><td>ปั๊มแทนที่บวกอันตรายหากระบบอุดตันเนื่องจากสร้างแรงดันได้สูงมาก จึงต้องมีวาล์วระบายแรงดัน</td></tr><tr><td>การควบคุมอัตราการไหล (Capacity control)</td><td>กำหนดอัตราการไหลได้อย่างอิสระและแน่นอน โดยการปรับความเร็วรอบหมุนหรือเปลี่ยนโครงสร้างทางกล</td><td>ไม่สามารถกำหนดอัตราการไหลอิสระจากแรงดันได้ หากต้องการเปลี่ยนอัตราการไหล ต้องปรับเส้นโค้งระบบ (เช่น หรี่วาล์ว) หรือเปลี่ยนความเร็วรอบ/ขนาดใบพัด</td><td>ปั๊มแทนที่บวกปรับอัตราการไหลได้โดยตรงที่ตัวปั๊ม ส่วน Centrifugal ต้องอาศัยการปรับสภาวะระบบหรือตัวขับเคลื่อน</td></tr></tbody></table></div>
+<p>เนื่องจากปั๊มแบบ Centrifugal ปรับเปลี่ยนการทำงานตามแรงดันของระบบ เราจึงต้องเข้าใจหน่วยวัดแรงดันที่เรียกว่า 'Head' เสียก่อน</p>
+<h2 id="h-ทำความเข้าใจกับค่า-เฮด-head-และสูตรการคำนวณเบื้องต้น">ทำความเข้าใจกับค่า "เฮด" (Head) และสูตรการคำนวณเบื้องต้น</h2>
+<p>ในการวิเคราะห์และอธิบายแรงดันที่เกิดจากปั๊มแบบ Centrifugal วิศวกรจะไม่นิยมใช้หน่วยแรงดันปกติ (เช่น p.s.i.) แต่จะใช้หน่วยการวัดความยาวเชิงเส้นที่เรียกว่า "เฮด" (Head) ซึ่งมีหน่วยเป็นฟุต (Feet)</p>
+<p>เหตุผลสำคัญในการใช้ค่า Head: การวัดแรงดันในรูปแบบของความสูงลำของเหลวหรือ Head ช่วยให้เส้นโค้งสมรรถนะของปั๊ม (Pump Performance Curve) สามารถนำไปประยุกต์ใช้กับของเหลวชนิดต่างๆ ที่มีความหนาแน่น (Density) แตกต่างกันได้โดยตรง โดยไม่จำเป็นต้องเปลี่ยนเส้นโค้งสมรรถนะใหม่ทุกครั้งที่เปลี่ยนชนิดของของเหลว</p>
+<p>สูตรการคำนวณแปลงค่าแรงดัน (p.s.i.) ให้เป็นค่า Head (feet) มีดังนี้:</p>
+<p><code>Head (in feet) = Pressure (in p.s.i.) × 2.31/Specific Gravity of the liquid</code></p>
+<p>เมื่อเข้าใจความหมายของ Head แล้ว ขั้นต่อไปคือการแยกแยะว่าแรงดันหรือ Head ในระบบประกอบด้วยอะไรบ้าง</p>
+<h2 id="h-เจาะลึก-3-องค์ประกอบของเส้นโค้งระบบ-system-head-components">เจาะลึก 3 องค์ประกอบของเส้นโค้งระบบ (System Head Components)</h2>
+<p>เส้นโค้งระบบ (System Curve) คือเส้นที่แสดงถึงแรงดันที่ระบบต้องการ ณ อัตราการไหล (<code>Q</code>) ต่างๆ เพื่อขับเคลื่อนของเหลวผ่านระบบ ซึ่งคำนวณโดยใช้หน่วย Head โดย System Head ประกอบไปด้วย 3 องค์ประกอบหลัก ได้แก่:</p>
+<ul><li>Static Head (เฮดสถิต): คือระยะความสูงในแนวตั้ง (Vertical elevation) ที่ของเหลวจะต้องถูกยกขึ้นไป ค่านี้ถือเป็นค่าคงที่ที่ไม่เปลี่ยนแปลงตามอัตราการไหล (<code>Q</code>) หากนำไปเขียนกราฟความสัมพันธ์กับอัตราการไหล จะได้เส้นตรงที่ขนานกับแกนอัตราการไหล</li><li>Friction Head (เฮดสูญเสียจากความเสียดทาน): คือแรงดันที่ต้องใช้เพื่อเอาชนะการสูญเสียจากความเสียดทานที่เกิดขึ้นภายในท่อ วาล์ว ข้อต่อ (Fittings) และอุปกรณ์ต่างๆ ในระบบ ค่านี้จะเพิ่มขึ้นตามอัตราการไหล (<code>Q</code>) ในลักษณะความสัมพันธ์เชิงกำลังสอง (<code>h_f \propto Q^2</code>) ซึ่งเป็นสาเหตุสำคัญที่ทำให้เส้นโค้งระบบ (System Curve) มีลักษณะโค้งชันสูงขึ้นอย่างรวดเร็วเมื่ออัตราการไหลเพิ่มมากขึ้น</li></ul>
+<ul><li>Velocity Head (เฮดความเร็ว): คือแรงดันที่ใช้ในการเร่งความเร็วการไหลของของเหลวผ่านตัวปั๊ม (The head required to accelerate the flow of liquid through the pump) โดยทั่วไปค่า Velocity Head จะมีค่าน้อยมาก และมักจะถูกมองข้าม (Ignored) ในการคำนวณทางวิศวกรรมทั่วไป</li></ul>
+<p>เมื่อนำ Head ทั้ง 3 ส่วนมารวมกัน เราจะได้ 'เส้นโค้งระบบ' ซึ่งเมื่อนำมาวางซ้อนกับ 'เส้นโค้งปั๊ม' จะทำให้เราเห็นจุดทำงานจริงของระบบ</p>
+<h2 id="h-การหาจุดทำงาน-operating-point-จากการตัดกันของเส้นโค้ง">การหาจุดทำงาน (Operating Point) จากการตัดกันของเส้นโค้ง</h2>
+<p>การทำงานร่วมกันระหว่างปั๊ม Centrifugal และระบบ สามารถอธิบายได้ด้วยการวางซ้อนเส้นโค้งสมรรถนะของปั๊ม (Pump Performance Curve) และเส้นโค้งระบบ (System Curve) ซึ่งมีลักษณะพฤติกรรมทางกราฟที่ตรงกันข้ามกันดังนี้:</p>
+<ul><li>Pump Curve: เป็นเส้นโค้งที่มีลักษณะลาดลง แสดงให้เห็นว่าแรงดัน (Head) ที่ปั๊มสามารถทำได้จะลดลงเมื่ออัตราการไหล (<code>Q</code>) เพิ่มขึ้น ในทางกลับกัน เมื่ออัตราการไหลลดลง แรงดันจะค่อยๆ สูงขึ้นจนถึงจุดสูงสุดซึ่งเป็นจุดที่ไม่มีของเหลวไหลผ่านปั๊ม</li><li>System Curve: เป็นเส้นโค้งที่มีลักษณะโค้งชันสูงขึ้นตามอัตราการไหล (<code>Q</code>) ซึ่งเป็นผลรวมของ Static Head (เส้นตรงคงที่) รวมกับ Friction Head ที่เพิ่มขึ้นแบบกำลังสอง และ Velocity Head ที่เพิ่มขึ้นตามปริมาณการไหล</li></ul>
+<p>📍 จุดทำงานจริงของระบบ (Operating Point): เมื่อนำเส้นโค้งปั๊ม (Pump Curve) มาวางซ้อนทับบนเส้นโค้งระบบ (System Curve) จุดที่เส้นโค้งทั้งสองตัดกันจะเรียกว่า Operating Point <code>(H, Q)</code> ซึ่งเป็นตัวบอกสภาวะจริงที่ปั๊มจะทำงานในระบบนั้นๆ ทั้งในด้านแรงดัน (<code>H</code>) และอัตราการไหล (<code>Q</code>)</p>
+<p>จุดทำงานนี้ไม่ได้คงที่อยู่กับที่ตลอดเวลา แต่จะขยับเปลี่ยนไปเมื่อมีความเปลี่ยนแปลงเกิดขึ้นกับปั๊มหรือระบบ</p>
+<h2 id="h-ปัจจัยที่ทำให้เกิดการเปลี่ยนแปลงของจุดทำงาน-curve-shifts">ปัจจัยที่ทำให้เกิดการเปลี่ยนแปลงของจุดทำงาน (Curve Shifts)</h2>
+<p>สภาวะการทำงานของปั๊มจะเปลี่ยนแปลงได้ก็ต่อเมื่อเกิดการขยับหรือเปลี่ยนรูปร่างของเส้นโค้งปั๊ม (Pump Curve) หรือเส้นโค้งระบบ (System Curve) เคุณั้น ซึ่งสาเหตุและพฤติกรรมของการเปลี่ยนแปลงสามารถจำแนกออกได้ดังนี้:</p>
+<p>ปัจจัยที่ทำให้ Pump Curve เปลี่ยนตำแหน่ง/รูปร่าง</p>
+<p>เกิดขึ้นจากตัวปั๊มหรือคุณสมบัติของของเหลว ซึ่งโดยทั่วไปปัจจัยเหล่านี้จะไม่เกิดขึ้นอย่างกะทันหัน แต่มักใช้เวลาสะสม:</p>
+<ul><li>การสึกหรอของใบพัด (Wear of the impeller)</li><li>การเปลี่ยนแปลงความเร็วรอบหมุน (Change in rotational speed)</li></ul>
+<ul><li>การเปลี่ยนขนาดเส้นผ่านศูนย์กลางใบพัด (Change in impeller diameter)</li><li>การเปลี่ยนแปลงความหนืดของของเหลว (Change in liquid viscosity)</li></ul>
+<p>ปัจจัยที่ทำให้ System Curve เปลี่ยนตำแหน่ง</p>
+<p>เกิดขึ้นจากองค์ประกอบทางกายภาพของระบบ ซึ่งสามารถเกิดขึ้นได้อย่างกะทันหัน:</p>
+<ul><li>การเปลี่ยนแปลงของ Static Head: เกิดจากการเปลี่ยนแปลงของระดับของเหลวในถัง เช่น หากปั๊มกำลังสูบน้ำออกจากถังเพื่อไปจ่ายยังความสูงระดับหนึ่ง ค่า Static Head ที่ปั๊มต้องเอาชนะจะค่อยๆ สูงขึ้นเรื่อยๆ ขณะที่ระดับน้ำในถังลดลง</li><li>การเปลี่ยนแปลงของ Friction Head: เกิดจากการปรับเปลี่ยนอุปกรณ์ในท่อ เช่น การเปิดหรือหรี่วาล์วในระบบ</li></ul>
+<p>💡 ข้อสังเกตจากผู้เชี่ยวชาญ (Pro-Tip for Troubleshooting): แม้ว่าวิศวกรส่วนใหญ่มักจะมุ่งเน้นตรวจเช็กระบบทางฝั่งจ่าย (Discharge side) เป็นหลัก แต่ในทางปฏิบัติ ปัญหาการทำงานส่วนใหญ่ของปั๊ม (Pump Performance Problems) มักมีสาเหตุรากฐานมาจากความผิดปกติทางฝั่งทางดูด (Suction side) การตรวจสอบระดับของเหลวและแรงดันทางฝั่งทางดูดจึงเป็นสิ่งแรกที่ไม่ควรมองข้าม</p>
+<p>ข้อสรุปสำคัญ: เนื่องจากปัจจัยฝั่งปั๊มมักไม่เกิดขึ้นอย่างรวดเร็ว หากพบว่าสภาวะการสูบส่งของเหลวเกิดการเปลี่ยนแปลงอย่างกะทันหัน ข้อสันนิษฐานหลักมักเกิดจากการเคลื่อนที่ของ System Curve หรือมีความเปลี่ยนแปลงบางอย่างเกิดขึ้นภายในระบบ</p>
+<p>การทำความเข้าใจและวิเคราะห์ปัจจัยการขยับของเส้นโค้งเหล่านี้ จะช่วยให้วิศวกรและผู้ปฏิบัติงานสามารถค้นหาสาเหตุของปัญหาในระบบได้อย่างแม่นยำ ก่อนที่เราจะสรุปประเด็นหัวใจสำคัญทั้งหมดของบทความนี้</p>
+<h2 id="h-สรุปภาพรวมและหัวใจสำคัญสำหรับผู้เริ่มต้น-key-takeaways">สรุปภาพรวมและหัวใจสำคัญสำหรับผู้เริ่มต้น (Key Takeaways)</h2>
+<p>💡 3 บทเรียนสำคัญสำหรับการอ่านสมรรถนะปั๊ม:</p>
+<ul><li>ปั๊ม Centrifugal ทำงานสัมพันธ์กับระบบเสมอ: อัตราการไหลของปั๊มประเภทนี้ไม่ได้คงที่ แต่จะปรับเปลี่ยนตามแรงดันต้านทานของระบบอยู่ตลอดเวลา</li><li>จุดทำงาน (Operating Point) คือจุดตัดของกราฟ: สภาวะการทำงานจริง <code>(H, Q)</code> กำหนดโดยจุดที่เส้นโค้งปั๊ม (Pump Curve) ตัดกับเส้นโค้งระบบ (System Curve)</li></ul>
+<ul><li>การเปลี่ยนสภาวะกะทันหันมาจากฝั่งระบบ: หากอัตราการไหลหรือแรงดันเปลี่ยนไปอย่างรวดเร็ว สาเหตุมักมาจากฝั่งระบบ (System Curve) เช่น ระดับน้ำในถังเปลี่ยนไป (Static Head) หรือมีการหรี่/ปรับวาล์ว (Friction Head) และควรเน้นการตรวจสอบฝั่งทางดูด (Suction side) เป็นอันดับแรก</li></ul>
+<figure class="poster"><a href="img/pump-curve-operating-point.jpg" target="_blank" rel="noopener"><img src="img/pump-curve-operating-point.jpg" alt="โปสเตอร์สรุป: อ่านเส้นโค้งปั๊มและหา Operating Point: ทำไมจุดทำงานถึงไม่ตรงที่ออกแบบ" loading="lazy"></a><figcaption>โปสเตอร์สรุปบทความ — คลิกเพื่อเปิดรูปเต็ม</figcaption></figure>
+<div class="authorbox">
+<div class="av">ป</div>
+<div>
+<h4>ปฏิภาณ สุขเสงี่ยม</h4>
+<p>Sales Engineer — EPS, Siamraj Public Company Limited — เขียนจากงานเลือกปั๊มและแก้ปัญหาหน้างานจริง</p>
+</div></div>
+<div class="cta-art">
+<h3>ให้ทีมวิศวกรช่วยตรวจระบบคุณไหม</h3>
+<p>ส่งข้อมูลท่อดูด ระดับน้ำ และอัตราการไหลมาให้ทีมวิศวกร FlowCore ตรวจ NPSH กับจุดทำงานให้ — ตอบกลับภายในวันทำการ</p>
+<a class="btn-art" href="../index.html#contact">ขอใบเสนอราคา</a>
+<a class="alt" href="../selector.html">ลองเลือกปั๊มเอง</a>
+</div>
+<div class="tags"><span>เส้นโค้งปั๊ม</span><span>System Curve</span><span>Operating Point</span><span>Head</span><span>เลือกปั๊ม &amp; Hydraulics</span></div>
+</article>
+<aside class="toc"><b>ในบทความนี้</b><a href="#h-การเปรียบเทียบปั๊มสองประเภทหลัก-centrifugal-vs-positive-disp">การเปรียบเทียบปั๊มสองประเภทหลัก: Centrifugal vs. Positive Displacement</a><a href="#h-ทำความเข้าใจกับค่า-เฮด-head-และสูตรการคำนวณเบื้องต้น">ทำความเข้าใจกับค่า "เฮด" (Head) และสูตรการคำนวณเบื้องต้น</a><a href="#h-เจาะลึก-3-องค์ประกอบของเส้นโค้งระบบ-system-head-components">เจาะลึก 3 องค์ประกอบของเส้นโค้งระบบ (System Head Components)</a><a href="#h-การหาจุดทำงาน-operating-point-จากการตัดกันของเส้นโค้ง">การหาจุดทำงาน (Operating Point) จากการตัดกันของเส้นโค้ง</a><a href="#h-ปัจจัยที่ทำให้เกิดการเปลี่ยนแปลงของจุดทำงาน-curve-shifts">ปัจจัยที่ทำให้เกิดการเปลี่ยนแปลงของจุดทำงาน (Curve Shifts)</a><a href="#h-สรุปภาพรวมและหัวใจสำคัญสำหรับผู้เริ่มต้น-key-takeaways">สรุปภาพรวมและหัวใจสำคัญสำหรับผู้เริ่มต้น (Key Takeaways)</a><div class="peers"><b>บทความในหมวดเดียวกัน</b><a href="minimum-flow-5-elements.html">อัตราการไหลขั้นต่ำของปั๊ม: 5 องค์ประกอบที่กำหนดว่าปั๊มเดินต่ำสุดได้เท่าไร</a><a href="oversized-pump-trim.html">ปั๊ม oversized แก้อย่างไร: คำนวณเงินที่หายไป แล้วลดขนาดใบพัด</a><a href="viscosity-effects.html">ของเหลวหนืดทำให้ปั๊มหอยโข่งจ่ายน้อยลงแค่ไหน</a><a href="pump-efficiency-bep.html">ประสิทธิภาพปั๊ม: BEP, specific speed และการสูญเสีย 3 ทาง</a></div></aside>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="fbottom" style="border-top:1px solid var(--line);margin-top:40px;padding:22px 0;font-size:13px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px">
+      <span>© 2026 Siamraj Public Company Limited · FlowCore</span>
+      <span>ตัวเลขเส้นโค้งอ้างอิงจากผลทดสอบผู้ผลิต · ควรยืนยันด้วยโปรแกรมเลือกปั๊ม</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

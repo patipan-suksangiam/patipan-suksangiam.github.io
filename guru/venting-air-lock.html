@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ไล่อากาศในปั๊ม: ทำไม "primed" แล้วยังมีลมค้างในเรือนปั๊ม | Pump Guru — FlowCore</title>
+<meta name="description" content="ทำไมก๊าซไปเกาะที่เพลา ผลต่อ mechanical seal ระบบ flooded suction และขั้นตอนไล่อากาศในระบบปิดที่ไล่ยาก">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+<style>
+.art-hero{padding:44px 0 8px;background:linear-gradient(180deg,#F4F7F9 0%,#fff 100%);border-bottom:1px solid var(--line)}
+.art-hero .eyebrow{display:inline-block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--aqua);font-weight:600;margin-bottom:12px}
+.art-hero h1{font-size:clamp(26px,3.4vw,40px);line-height:1.28;max-width:900px;color:var(--navy)}
+.art-meta{display:flex;flex-wrap:wrap;gap:18px;margin-top:18px;font-size:13px;color:var(--muted)}
+.art-meta .pill{background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-weight:600;color:var(--navy)}
+.crumb{font-size:13px;color:var(--muted);padding:16px 0 0}
+.crumb a{color:var(--blue)}
+.art-wrap{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:48px;padding:36px 0 64px;align-items:start}
+@media(max-width:900px){.art-wrap{grid-template-columns:1fr;gap:24px} aside.toc{display:none}}
+article.prose{max-width:760px;font-size:16.5px}
+article.prose h2{margin:38px 0 14px;font-size:clamp(20px,2.2vw,26px);line-height:1.35;color:var(--navy);scroll-margin-top:90px}
+article.prose h3{margin:26px 0 10px;font-size:18px;color:var(--navy)}
+article.prose p{margin:0 0 16px}
+article.prose>p:first-of-type{font-size:17.5px;background:#F4F7F9;border-left:3px solid var(--aqua);padding:16px 20px;border-radius:0 4px 4px 0}
+article.prose ul,article.prose ol{margin:0 0 18px 22px}
+article.prose li{margin-bottom:8px}
+article.prose blockquote{margin:0 0 18px;padding:12px 18px;border-left:3px solid var(--blue-brand);background:#F4F7F9;color:#33475a}
+article.prose code{font-family:"IBM Plex Mono",monospace;font-size:.92em;background:#EEF3F7;padding:1px 6px;border-radius:3px}
+article.prose pre{background:#0F2233;color:#E8F0F6;padding:16px;border-radius:5px;overflow-x:auto;margin:0 0 18px}
+article.prose pre code{background:none;color:inherit;padding:0}
+.tblwrap{overflow-x:auto;margin:0 0 22px;border:1px solid var(--line);border-radius:5px}
+article.prose table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:420px}
+article.prose th{background:var(--navy);color:#fff;text-align:left;padding:10px 14px;font-weight:600}
+article.prose td{padding:9px 14px;border-top:1px solid var(--line)}
+article.prose tbody tr:nth-child(even){background:#FAFCFD}
+aside.toc{position:sticky;top:96px;font-size:13.5px;border-left:1px solid var(--line);padding-left:18px}
+aside.toc b{display:block;margin-bottom:10px;color:var(--navy);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+aside.toc a{display:block;padding:5px 0;color:var(--muted);line-height:1.45;border-left:2px solid transparent;padding-left:10px;margin-left:-12px}
+aside.toc a:hover{color:var(--blue);border-left-color:var(--aqua)}
+.authorbox{margin:40px 0 0;padding:20px;border:1px solid var(--line);border-radius:6px;background:#fff;display:flex;gap:16px;align-items:flex-start}
+.authorbox .av{flex:0 0 52px;height:52px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:18px}
+.authorbox h4{font-size:15px;color:var(--navy);margin-bottom:4px}
+.authorbox p{font-size:13.5px;color:var(--muted);margin:0}
+.cta-art{margin:36px 0 0;padding:26px;border-radius:6px;background:var(--navy);color:#fff}
+.cta-art h3{color:#fff;margin:0 0 8px;font-size:20px}
+.cta-art p{color:#C9D6E2;font-size:14.5px;margin:0 0 16px}
+.cta-art .btn-art{display:inline-flex;align-items:center;height:42px;padding:0 20px;border-radius:4px;background:var(--aqua);color:#fff;font-weight:600;font-size:14.5px;margin-right:10px}
+.cta-art a.alt{color:#fff;text-decoration:underline;font-size:14.5px}
+.tags{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-size:12.5px;background:#EEF3F7;color:#33475a;border-radius:999px;padding:4px 12px}
+.art-band{background:#EEF3F7;border-bottom:1px solid var(--line);overflow:hidden}
+.art-band img{display:block;width:100%;height:clamp(190px,26vw,360px);object-fit:cover;object-position:center 18%}
+.poster{margin:40px 0 0;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fff}
+.poster img{display:block;width:100%;height:auto}
+.poster figcaption{font-size:13px;color:var(--muted);padding:10px 14px;border-top:1px solid var(--line);background:#FAFCFD}
+.fig{margin:0 0 22px}
+.fig img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:5px}
+.fig figcaption{font-size:13px;color:var(--muted);padding-top:8px}
+.peers{margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+.peers b{display:block;margin-bottom:8px;color:var(--navy);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.peers a{display:block;padding:4px 0;color:var(--muted);font-size:13px;line-height:1.45}
+.peers a:hover{color:var(--blue)}
+</style>
+<!-- ai-layer:start (generated by scripts/build_ai_layer.py) -->
+<!-- AI/LLM layer: llms.txt · llms-full.txt · md/ · JSON-LD -->
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta name="author" content="Siamraj Public Company Limited">
+<link rel="alternate" type="text/markdown" href="../md/guru/venting-air-lock.md">
+<link rel="canonical" href="https://www.flowcore-waterpump.com/guru/venting-air-lock.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="FlowCore — Siamraj PLC">
+<meta property="og:title" content="ไล่อากาศในปั๊ม: ทำไม &quot;primed&quot; แล้วยังมีลมค้างในเรือนปั๊ม | Pump Guru — FlowCore">
+<meta property="og:description" content="ทำไมก๊าซไปเกาะที่เพลา ผลต่อ mechanical seal ระบบ flooded suction และขั้นตอนไล่อากาศในระบบปิดที่ไล่ยาก">
+<meta property="og:url" content="https://www.flowcore-waterpump.com/guru/venting-air-lock.html">
+<meta property="og:image" content="https://www.flowcore-waterpump.com/guru/img/venting-air-lock.jpg">
+<meta name="twitter:image" content="https://www.flowcore-waterpump.com/guru/img/venting-air-lock.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ไล่อากาศในปั๊ม: ทำไม &quot;primed&quot; แล้วยังมีลมค้างในเรือนปั๊ม | Pump Guru — FlowCore">
+<meta name="twitter:description" content="ทำไมก๊าซไปเกาะที่เพลา ผลต่อ mechanical seal ระบบ flooded suction และขั้นตอนไล่อากาศในระบบปิดที่ไล่ยาก">
+<link rel="alternate" type="application/rss+xml" title="Pump Guru — FlowCore" href="https://www.flowcore-waterpump.com/feed.xml">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://www.flowcore-waterpump.com/#organization",
+   "name": "Siamraj Public Company Limited",
+   "alternateName": "FlowCore",
+   "email": "pump@siamrajplc.com",
+   "telephone": "02 743 5010",
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "289/9 Moo 10, Old Rain Way Road, Samrong, Phrapradaeng, Samutprakarn 10130",
+    "addressLocality": "Samut Prakan",
+    "addressCountry": "TH"
+   },
+   "url": "https://www.flowcore-waterpump.com/"
+  },
+  {
+   "@type": "BlogPosting",
+   "headline": "ไล่อากาศในปั๊ม: ทำไม \"primed\" แล้วยังมีลมค้างในเรือนปั๊ม",
+   "description": "ทำไมก๊าซไปเกาะที่เพลา ผลต่อ mechanical seal ระบบ flooded suction และขั้นตอนไล่อากาศในระบบปิดที่ไล่ยาก",
+   "inLanguage": "th-TH",
+   "datePublished": "2026-12-08",
+   "dateModified": "2026-12-08",
+   "author": {
+    "@type": "Person",
+    "name": "ปฏิภาณ สุขเสงี่ยม",
+    "jobTitle": "Sales Engineer — EPS, Siamraj Public Company Limited",
+    "worksFor": {
+     "@id": "https://www.flowcore-waterpump.com/#organization"
+    }
+   },
+   "publisher": {
+    "@id": "https://www.flowcore-waterpump.com/#organization"
+   },
+   "articleSection": "อาการเสีย & ซ่อมบำรุง",
+   "keywords": "ไล่อากาศในปั๊มหอยโข่งอย่างไรให้ไม่กินลม",
+   "isPartOf": {
+    "@id": "https://www.flowcore-waterpump.com/guru/#blog"
+   },
+   "audience": {
+    "@type": "Audience",
+    "audienceType": "Thai engineers and maintenance technicians",
+    "geographicArea": {
+     "@type": "Country",
+     "name": "Thailand"
+    }
+   },
+   "about": [
+    {
+     "@type": "Thing",
+     "name": "Centrifugal pump"
+    },
+    {
+     "@type": "Thing",
+     "name": "Net positive suction head"
+    }
+   ],
+   "image": [
+    "https://www.flowcore-waterpump.com/guru/img/venting-air-lock.jpg"
+   ],
+   "@id": "https://www.flowcore-waterpump.com/guru/venting-air-lock.html#article",
+   "url": "https://www.flowcore-waterpump.com/guru/venting-air-lock.html",
+   "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://www.flowcore-waterpump.com/guru/venting-air-lock.html"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://www.flowcore-waterpump.com/index.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Pump Guru — ไล่อากาศในปั๊ม: ทำไม \"primed\" แล้วยังมีลมค้างในเรือนปั๊ม",
+     "item": "https://www.flowcore-waterpump.com/guru/venting-air-lock.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<!-- ai-layer:end -->
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="../index.html"><img src="../flowcore-logo.png" alt="FlowCore"></a>
+    <nav class="nav-links">
+      <a href="../index.html#products">ผลิตภัณฑ์</a>
+      <a href="../selector.html">โปรแกรมเลือกปั๊ม</a>
+      <a href="../tdh.html">คำนวณ TDH</a>
+      <a href="index.html">Pump Guru</a>
+      <a href="../index.html#contact">ติดต่อ</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-ghost" href="../index.html#contact">ขอใบเสนอราคา</a>
+      <a class="btn btn-primary" href="../selector.html">เลือกปั๊ม</a>
+    </div>
+  </div>
+</header>
+
+<div class="art-hero"><div class="wrap">
+<div class="crumb"><a href="../index.html">หน้าแรก</a> › <a href="index.html">Pump Guru</a> › <a href="index.html#c-troubleshoot">อาการเสีย &amp; ซ่อมบำรุง</a></div>
+<span class="eyebrow" style="margin-top:18px">อาการเสีย &amp; ซ่อมบำรุง</span>
+<h1>ไล่อากาศในปั๊ม: ทำไม "primed" แล้วยังมีลมค้างในเรือนปั๊ม</h1>
+<div class="art-meta">
+<span class="pill">อาการเสีย &amp; ซ่อมบำรุง</span>
+<span>อ่านประมาณ 11 นาที</span>
+<span>โดย ปฏิภาณ สุขเสงี่ยม</span>
+<span>ปรับปรุง 2026-12-08</span>
+</div>
+</div></div>
+<div class="art-band"><img src="img/venting-air-lock.jpg" alt="ไล่อากาศในปั๊ม: ทำไม "primed" แล้วยังมีลมค้างในเรือนปั๊ม" fetchpriority="high"></div>
+<div class="wrap art-wrap">
+<article class="prose">
+<p><strong>ตอบสั้น:</strong> ปั๊มที่ "primed" แล้วยังมีลมค้างได้ เพราะก๊าซไม่ลอยขึ้นเองในระบบที่ของเหลวไหลช้า — ลมจะไปเกาะที่เพลาและกัด mechanical seal บทความนี้เปิดกลไกนั้นและให้ขั้นตอนไล่อากาศทั้งระบบ flooded suction และระบบปิดที่ไล่ยาก</p>
+<h2 id="h-ทำความเข้าใจใหม่-ความเข้าใจผิดเรื่องคำว่า-primed-กับความเป็น">ทำความเข้าใจใหม่: ความเข้าใจผิดเรื่องคำว่า "Primed" กับความเป็นจริง</h2>
+<p>ในการใช้งานปั๊มหอยโข่ง (Centrifugal Pump) มีความเข้าใจผิดที่แพร่หลายเกี่ยวกับสภาวะความพร้อมในการทำงานของปั๊ม โดยเฉพาะการตีความคำว่า "Priming" หรือการล่อลื่น/เติมของเหลวในปั๊ม การเข้าใจสภาวะที่ถูกต้องถือเป็นปราการด่านแรกในการปกป้องเครื่องจักรไม่ให้เกิดความเสียหาย</p>
+<div class="tblwrap"><table><thead><tr><th>หัวข้อ</th><th>ความเข้าใจผิดทั่วไป (Misconception)</th><th>ความเป็นจริงทางเทคนิค (Technical Reality)</th></tr></thead><tbody><tr><td>การนิยามสภาวะ "Primed"</td><td>เชื่อว่าหากปั๊มสามารถสร้างแรงดันด้านทางส่ง (Discharge pressure) ได้ทันทีหลังจากเริ่มสตาร์ท แปลว่ามีของเหลวอยู่เต็มปั๊มและพร้อมทำงานแล้ว</td><td>การเกิดแรงดันทางส่งไม่ได้เป็นหลักประกันว่าไม่มีอากาศเหลืออยู่ Igor J. Karassik ผู้เชี่ยวชาญด้านระบบปั๊มระดับสากลระบุว่า ก๊าซหรือไอระเหยทั้งหมดจะต้องถูกกำจัดออกก่อนการสตาร์ทปั๊มเสมอ</td></tr><tr><td>สภาพภายในห้องซีล (Seal Chamber)</td><td>คิดว่าการไหลของของเหลวจะพัดพาอากาศออกไปได้เองทั้งหมดขณะเครื่องหมุนทำงาน</td><td>ก๊าซหรือไอระเหยสามารถถูกกักขัง (Trapped) ไว้ภายในห้องซีลได้นานหลายนาทีหลังจากปั๊มเริ่มหมุน</td></tr></tbody></table></div>
+<p>เมื่อเราทราบแล้วว่าการเกิดแรงดันทางส่งไม่ได้แปลว่าก๊าซถูกระบายออกหมด แล้วก๊าซที่ยังตกค้างอยู่นั้นเข้าไปซ่อนตัวอยู่ที่ไหนภายในตัวปั๊ม?</p>
+<h2 id="h-ฟิสิกส์เบื้องหลัง-ทำไมก๊าซถึงถูกดันเข้าหาเพลาปั๊ม-shaft">ฟิสิกส์เบื้องหลัง: ทำไมก๊าซถึงถูกดันเข้าหาเพลาปั๊ม (Shaft)?</h2>
+<p>เพื่อให้เห็นภาพมโนทัศน์ (Conceptual Understanding) ได้ชัดเจน ลองจินตนาการถึง เครื่องเหวี่ยงตกตะกอน (Centrifuge) ในห้องปฏิบัติการ เมื่อภาชนะหมุนด้วยความเร็วสูง แรงเหวี่ยงจะสลัดสารที่มีความหนาแน่นมากกว่าออกไปติดขอบด้านนอก และบีบให้สารที่เบากว่าถูกดันลอยเข้ามาสะสมอยู่ตรงกลางศูนย์กลางการหมุน ปรากฏการณ์ในห้องซีลของปั๊มหอยโข่งก็ใช้หลักการทางฟิสิกส์เดียวกันนี้</p>
+<p>จากการทดสอบศึกษากรณีการกัดเซาะในห้องซีลแบบขยายใหญ่ทรงกรวย (Enlarged, tapered-bore seal chambers) ของปั๊มเคมีมาตรฐาน ANSI B73.1M เผยให้เห็นรูปแบบการไหลของของเหลว และอธิบายกลไกทางฟิสิกส์ที่ขังอากาศไว้ภายในห้องซีล โดยมี เงื่อนไขเริ่มต้นที่สำคัญคือ ห้องซีลจะต้องมีของเหลวบรรจุอยู่เกินกว่า 50% ขึ้นไป ณ ขณะที่ปั๊มเริ่มสตาร์ท</p>
+<p>เมื่อปั๊มเริ่มหมุน การไหลจะแบ่งออกเป็น 2 รูปแบบหลัก คือ Primary Flow (Circumferential) ซึ่งหมุนวนรอบห้องซีล และ Secondary Flow (Axial) ซึ่งไหลวนตามแนวแกนเพลา โดยมีกระบวนการแยกชั้นตามลำดับขั้น ดังนี้:</p>
+<ul><li>การเกิด Viscous Drag: เมื่อเพลาปั๊มและ Mechanical Seal เริ่มเร่งความเร็วรอบ แรงฉุดจากความหนืด (Viscous drag) จะฉุดให้ของเหลวในห้องซีลเริ่มหมุนวนรอบห้องซีลด้วยความเร็วตามทิศทางการหมุน เกิดเป็นการไหลแบบ Primary Flow</li><li>แรงเหวี่ยงหนีศูนย์กลางชนะแรงโน้มถ่วง: เมื่อความเร็วรอบเพิ่มขึ้น แรงเหวี่ยงหนีศูนย์กลาง (Centrifugal force) จะเริ่มมีอิทธิพลมากกว่าแรงโน้มถ่วง</li></ul>
+<ul><li>ของเหลวแน่นกว่าถูกเหวี่ยงออกด้านนอก (Secondary Flow เริ่มต้น): ของเหลวซึ่งมีความหนาแน่น (Density) สูงกว่าก๊าซ จะถูกเหวี่ยงออกไปทางผนังด้านนอก (Outside diameter) ของห้องซีล และเกิดการไหลตามแนวแกนพุ่ง มุ่งหน้าออกจากใบพัด (Heading away from the impeller) ตรงไปทางด้านหลังของห้องซีล</li><li>ก๊าซที่เบากว่าถูกดันเข้าหาเพลาปั๊มและย้อนกลับเข้าหาใบพัด: ก๊าซหรือไอระเหยซึ่งมีความหนาแน่นน้อยกว่า จะถูกของเหลวบีบอัดและดันเข้าสู่ศูนย์กลาง (Inward) เข้าหาเพลาปั๊ม (Shaft) บริเวณด้านหลังห้องซีล จากนั้นวงจรการไหลแบบ Secondary Flow จะพาของเหลวและถุงก๊าซไหล ย้อนกลับเข้าหาใบพัดตามแนวเพลา (Toward the impeller along the shaft)</li></ul>
+<p>ด้วยกลไกการไหลหมุนวนวนลูปเช่นนี้ ถุงก๊าซจึงถูกกักขังและสะสมอยู่ชิดกับเพลาปั๊ม บริเวณด้านหลังของห้องซีลซึ่งเป็นตำแหน่งที่หน้าสัมผัสของชุดซีลเชิงกล (Seal faces) ติดตั้งอยู่ เป็นเวลาหลายนาทีโดยไม่สามารถหลุดรอดออกไปได้เอง</p>
+<p>การที่ก๊าซไปติดค้างอยู่บริเวณเพลาและหน้าสัมผัสของซีล ส่งผลเสียวิกฤตอย่างไรต่อปั๊มหอยโข่ง?</p>
+<h2 id="h-ภัยเงียบและผลกระทบต่อชุดซีลเชิงกล-mechanical-seal">ภัยเงียบและผลกระทบต่อชุดซีลเชิงกล (Mechanical Seal)</h2>
+<p>ก๊าซที่สะสมอยู่บริเวณเพลาปั๊มเป็นสาเหตุหลักที่ทำให้อุปกรณ์ภายในห้องซีลเกิดความเสียหายอย่างรุนแรงโดยที่ผู้ปฏิบัติงานอาจไม่ทราบมาก่อน</p>
+<blockquote>ผลกระทบวิกฤตต่อ Mechanical Seal</blockquote>
+<blockquote>หากถุงก๊าซ (Gas bubble/pocket) มีขนาดใหญ่พอที่จะโอบล้อมหน้าสัมผัสของซีล (Seal faces) ก๊าซนั้นจะขัดขวางไม่ให้ของเหลวในห้องซีลเข้ามาทำหน้าที่ ระบายความร้อน (Cooling) และหล่อลื่น (Lubricating) ที่หน้าสัมผัสของซีลได้ ทำให้เกิดความร้อนสูงและความสึกหรออย่างรวดเร็ว แม้ว่าถุงก๊าซขนาดใหญ่จะสามารถสร้างความเสียหายต่อ Wear rings และ Bushings ได้เช่นกัน แต่ก๊าซในบริเวณเหล่านั้นมักจะถูกพัดพาออกไปได้ไวกว่าบริเวณหน้าสัมผัสซีล</blockquote>
+<h3>เหตุผลที่ปัญหานี้มักถูกมองข้าม (The Hidden Cause)</h3>
+<p>ความเสียหายจากอากาศค้างไม่ได้ทำให้ปั๊มพังทลายลงทันทีในครั้งเดียว แต่เป็นการสะสมความเสียหายที่หน้าสัมผัสซีล ทุกๆ ครั้งที่มีการสตาร์ทปั๊มโดยไม่มีของเหลวเต็ม 100%</p>
+<ul><li>Insight สำคัญเกี่ยวกับอายุการใช้งาน: หากซีลของปั๊มเกิดความเสียหายล้มเหลวเฉลี่ยปีละ 1 ครั้ง ผู้ปฏิบัติงานมักจะเข้าใจผิดคิดว่า ซีลนั้นหมดอายุการใช้งานตามธรรมชาติ (One-year wear life) โดยมองข้ามข้อเท็จจริงที่ว่า แท้จริงแล้วซีลอาจจะกำลังถูกทำลายและสะสมความเสียหายทุกๆ ครั้งที่สตาร์ทเครื่องโดยยังมีอากาศค้างอยู่ในระบบ (เช่น เสียหายสะสมทุกๆ ครั้งที่ 3 ของการสตาร์ทโดยไล่อากาศไม่หมด)</li></ul>
+<p>เมื่อเข้าใจถึงภัยเงียบนี้แล้ว ในระบบทางดูดแบบมีแรงดันน้ำกด (Flooded Suction) เหตุใดการเปิดวาล์วทางดูดเพียงอย่างเดียวจึงยังไม่เพียงพอ และมีขั้นตอนการแก้ไขอย่างไร?</p>
+<h2 id="h-กรณีศึกษาและทางออก-ระบบ-flooded-suction-และขั้นตอนการไล่อากา">กรณีศึกษาและทางออก: ระบบ Flooded Suction และขั้นตอนการไล่อากาศที่ถูกต้อง</h2>
+<p>ผู้ปฏิบัติงานส่วนใหญ่มักสงสัยว่า ทำไมระบบที่มีแรงดันน้ำกดทางดูด (Flooded Suction) จึงยังคงมีอากาศตกค้างอยู่ ทั้งที่เปิดวาล์วทางดูดแล้ว?</p>
+<p>คำตอบคือ แม้ปั๊มรุ่นใหม่จะถูกออกแบบให้ระบายอากาศได้เอง (Self-venting) แต่กลไกนี้ตั้งอยู่บนสมมติฐานที่ว่า "ก๊าซต้องมีทางออกเมื่อของเหลวไหลเข้ามา"</p>
+<ul><li>หากวาล์วทางส่ง (Discharge valve) ปิดอยู่ และไม่มีการระบายอากาศ ก๊าซจะไม่มีทางออก เมื่อเปิดวาล์วทางดูด ของเหลวจะไหลเข้ามาได้แค่ระดับหนึ่ง ก๊าซจะถูกบีบอัดเล็กน้อยตามแรงดันทางดูด ทำให้ยังคงมีถุงก๊าซขนาดใหญ่ค้างอยู่ในตัวปั๊ม</li><li>หลักการเดินท่อทางดูดและการเกิดจุดสูงท้องถิ่น (Local High Spots): ตามหลักวิศวกรรม ท่อทางดูดจะต้อง ยกระดับสูงขึ้นอย่างต่อเนื่อง (Continuous rise) ไปทางตัวปั๊ม หรือย้อนกลับไปทางแหล่งจ่าย (Source) เคุณั้น เพื่อให้อากาศลอยออกได้เอง อย่างไรก็ตาม ในความเป็นจริงมักเกิด "จุดสูงท้องถิ่น" จากปัญหาการติดตั้งตั้งแต่แรก หรือเกิดจาก การทรุดตัว/เคลื่อนตัวของชุดยึดท่อ (Shifting of pipe supports) ในภายหลัง ทำให้อากาศไปติดค้างอยู่ในท่อและจำเป็นต้องได้รับการไล่อากาศ (Vent) เช่นเดียวกัน</li></ul>
+<h3>ขั้นตอนการปฏิบัติเพื่อไล่อากาศในระบบที่ไล่อากาศยาก (Hard-to-vent / Pressurized Systems)</h3>
+<p>สำหรับระบบที่มีความดันคงค้างแม้ขณะปั๊มหยุดทำงาน (มักมีการติดตั้ง Check valve ร่วมกับ Discharge valve) หากปั๊มว่างเปล่าไม่มีของเหลว และวาล์วทางดูด/ทางส่งปิดอยู่ ให้ปฏิบัติตามขั้นตอนลำดับดังต่อไปนี้:</p>
+<ul><li>เปิดวาล์วทางดูด (Open suction valve): [วัตถุประสงค์เชิงฟิสิกส์] เพื่อปล่อยให้ของเหลวไหลเข้าเติมพื้นที่ในตัวปั๊มเท่าที่แรงดันทางดูดจะดันเข้าไปได้ แม้อากาศบางส่วนจะถูกอัดค้างไว้ก็ตาม</li><li>ปิดวาล์วทางดูด (Close suction valve): [วัตถุประสงค์เชิงฟิสิกส์] เพื่อกักแรงดันทางดูดไว้ชั่วคราว และป้องกันไม่ให้อากาศย้อนกลับลงไปในท่อทางดูดขณะปรับสภาวะแรงดันทางส่ง</li></ul>
+<ul><li>เปิดวาล์วทางส่งเพียงบางส่วน (Open discharge valve part way): [วัตถุประสงค์เชิงฟิสิกส์] เพื่อปรับสภาวะแรงดันระหว่างตัวปั๊มกับท่อทางส่งให้เท่ากัน เปิดโอกาสให้อากาศที่ถูกอัดค้างไว้ลอยตัวสูงขึ้นตามแรงลอยตัว (Buoyancy) เข้าสู่ท่อทางส่ง</li><li>เปิดวาล์วทางดูดอีกครั้ง (Open suction valve): [วัตถุประสงค์เชิงฟิสิกส์] เพื่อให้ของเหลวจากทางดูดไหลเข้าแทนที่ปริมาตรอากาศที่ลอยออกไปทางท่อทางส่ง ทำให้ห้องซีลและตัวปั๊มเต็มไปด้วยของเหลว 100%</li></ul>
+<ul><li>สตาร์ทปั๊ม (Start pump): [วัตถุประสงค์เชิงฟิสิกส์] สตาร์ทปั๊มเมื่อมั่นใจว่าไม่มีถุงก๊าซสะสมอยู่บริเวณเพลาและหน้าสัมผัสของซีล</li></ul>
+<blockquote>⚠️ คำเตือนความปลอดภัย (CAUTION)</blockquote>
+<ul><li>การใช้ขั้นตอนปฏิบัตินี้จะทำให้ Mechanical Seal ของปั๊มต้องสัมผัสกับแรงดันทางส่งเต็มที่ (Full discharge pressure)</li><li>ห้ามสตาร์ทปั๊มในขณะที่วาล์วทางดูดปิดอยู่โดยเด็ดขาด (NEVER START A PUMP WITH THE SUCTION VALVE CLOSED)</li></ul>
+<h3>บทสรุปการเรียนรู้</h3>
+<p>การไล่อากาศออกจากระบบปั๊มอย่างสมบูรณ์แบบไม่ได้เป็นเพียงเรื่องของการเปิดวาล์วเคุณั้น แต่ต้องอาศัย การออกแบบระบบ (System Design) ที่ถูกต้อง เช่น การเดินท่อทางดูดตามหลัก Continuous rise การไล่อากาศในจุดสูงท้องถิ่น หรือการเจาะรูขนาดเล็กที่แผ่นเปิด-ปิดของ Check valve (Check valve flapper) ในระบบที่มีแรงดันคงค้าง เพื่อช่วยระบายอากาศ รวมถึง การสื่อสารข้อมูลอย่างครบถ้วน ระหว่างผู้ออกแบบระบบและผู้ปฏิบัติงาน เพื่อให้ทุกคนเข้าใจความสำคัญของการเติมของเหลวให้เต็ม 100% ก่อนการทำงาน อันเป็นหัวใจสำคัญในการยืดอายุการใช้งานของปั๊มหอยโข่งได้อย่างยั่งยืน</p>
+<figure class="poster"><a href="img/venting-air-lock.jpg" target="_blank" rel="noopener"><img src="img/venting-air-lock.jpg" alt="โปสเตอร์สรุป: ไล่อากาศในปั๊ม: ทำไม "primed" แล้วยังมีลมค้างในเรือนปั๊ม" loading="lazy"></a><figcaption>โปสเตอร์สรุปบทความ — คลิกเพื่อเปิดรูปเต็ม</figcaption></figure>
+<div class="authorbox">
+<div class="av">ป</div>
+<div>
+<h4>ปฏิภาณ สุขเสงี่ยม</h4>
+<p>Sales Engineer — EPS, Siamraj Public Company Limited — เขียนจากงานเลือกปั๊มและแก้ปัญหาหน้างานจริง</p>
+</div></div>
+<div class="cta-art">
+<h3>ให้ทีมวิศวกรช่วยตรวจระบบคุณไหม</h3>
+<p>ส่งข้อมูลท่อดูด ระดับน้ำ และอัตราการไหลมาให้ทีมวิศวกร FlowCore ตรวจ NPSH กับจุดทำงานให้ — ตอบกลับภายในวันทำการ</p>
+<a class="btn-art" href="../index.html#contact">ขอใบเสนอราคา</a>
+<a class="alt" href="../selector.html">ลองเลือกปั๊มเอง</a>
+</div>
+<div class="tags"><span>Venting</span><span>Air Lock</span><span>Mechanical Seal</span><span>Flooded Suction</span><span>อาการเสีย &amp; ซ่อมบำรุง</span></div>
+</article>
+<aside class="toc"><b>ในบทความนี้</b><a href="#h-ทำความเข้าใจใหม่-ความเข้าใจผิดเรื่องคำว่า-primed-กับความเป็น">ทำความเข้าใจใหม่: ความเข้าใจผิดเรื่องคำว่า "Primed" กับความเป็นจริง</a><a href="#h-ฟิสิกส์เบื้องหลัง-ทำไมก๊าซถึงถูกดันเข้าหาเพลาปั๊ม-shaft">ฟิสิกส์เบื้องหลัง: ทำไมก๊าซถึงถูกดันเข้าหาเพลาปั๊ม (Shaft)?</a><a href="#h-ภัยเงียบและผลกระทบต่อชุดซีลเชิงกล-mechanical-seal">ภัยเงียบและผลกระทบต่อชุดซีลเชิงกล (Mechanical Seal)</a><a href="#h-กรณีศึกษาและทางออก-ระบบ-flooded-suction-และขั้นตอนการไล่อากา">กรณีศึกษาและทางออก: ระบบ Flooded Suction และขั้นตอนการไล่อากาศที่ถูกต้อง</a><div class="peers"><b>บทความในหมวดเดียวกัน</b><a href="bearing-preload-dacb.html">ตลับลูกปืน DACB: วางทิศทางและตั้ง Preload ให้ไม่พังก่อนกำหนด</a><a href="internal-recirculation.html">Recirculation ในปั๊ม: อาการ เกณฑ์ค่า S และการดัดแปลงเรือนปั๊ม</a></div></aside>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="fbottom" style="border-top:1px solid var(--line);margin-top:40px;padding:22px 0;font-size:13px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px">
+      <span>© 2026 Siamraj Public Company Limited · FlowCore</span>
+      <span>ตัวเลขเส้นโค้งอ้างอิงจากผลทดสอบผู้ผลิต · ควรยืนยันด้วยโปรแกรมเลือกปั๊ม</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
