@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>เครื่องมือคำนวณปั๊มหอยโข่ง — NPSHa, BHP, affinity, ถ่วงสมดุล | Pump Guru — FlowCore</title>
+<meta name="description" content="เครื่องมือคำนวณปั๊มหอยโข่งแบบออนไลน์ ฟรี: NPSHa กับ margin ตาม HI 9.6.1, BHP แล้วเลือกขนาดมอเตอร์, กฎ affinity, เจียรใบพัดกับค่าไฟที่ประหยัด, ประสิทธิภาพกับ specific speed, เกณฑ์ถ่วงสมดุล, ความเร็วในท่อดูด และความหนืด">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+<style>
+.art-hero{padding:44px 0 8px;background:linear-gradient(180deg,#F4F7F9 0%,#fff 100%);border-bottom:1px solid var(--line)}
+.art-hero .eyebrow{display:inline-block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--aqua);font-weight:600;margin-bottom:12px}
+.art-hero h1{font-size:clamp(26px,3.4vw,40px);line-height:1.28;max-width:900px;color:var(--navy)}
+.art-meta{display:flex;flex-wrap:wrap;gap:18px;margin-top:18px;font-size:13px;color:var(--muted)}
+.art-meta .pill{background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-weight:600;color:var(--navy)}
+.crumb{font-size:13px;color:var(--muted);padding:16px 0 0}
+.crumb a{color:var(--blue)}
+.art-wrap{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:48px;padding:36px 0 64px;align-items:start}
+@media(max-width:900px){.art-wrap{grid-template-columns:1fr;gap:24px} aside.toc{display:none}}
+article.prose{max-width:760px;font-size:16.5px}
+article.prose h2{margin:38px 0 14px;font-size:clamp(20px,2.2vw,26px);line-height:1.35;color:var(--navy);scroll-margin-top:90px}
+article.prose h3{margin:26px 0 10px;font-size:18px;color:var(--navy)}
+article.prose p{margin:0 0 16px}
+article.prose>p:first-of-type{font-size:17.5px;background:#F4F7F9;border-left:3px solid var(--aqua);padding:16px 20px;border-radius:0 4px 4px 0}
+article.prose ul,article.prose ol{margin:0 0 18px 22px}
+article.prose li{margin-bottom:8px}
+article.prose blockquote{margin:0 0 18px;padding:12px 18px;border-left:3px solid var(--blue-brand);background:#F4F7F9;color:#33475a}
+article.prose code{font-family:"IBM Plex Mono",monospace;font-size:.92em;background:#EEF3F7;padding:1px 6px;border-radius:3px}
+article.prose pre{background:#0F2233;color:#E8F0F6;padding:16px;border-radius:5px;overflow-x:auto;margin:0 0 18px}
+article.prose pre code{background:none;color:inherit;padding:0}
+.tblwrap{overflow-x:auto;margin:0 0 22px;border:1px solid var(--line);border-radius:5px}
+article.prose table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:420px}
+article.prose th{background:var(--navy);color:#fff;text-align:left;padding:10px 14px;font-weight:600}
+article.prose td{padding:9px 14px;border-top:1px solid var(--line)}
+article.prose tbody tr:nth-child(even){background:#FAFCFD}
+aside.toc{position:sticky;top:96px;font-size:13.5px;border-left:1px solid var(--line);padding-left:18px}
+aside.toc b{display:block;margin-bottom:10px;color:var(--navy);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+aside.toc a{display:block;padding:5px 0;color:var(--muted);line-height:1.45;border-left:2px solid transparent;padding-left:10px;margin-left:-12px}
+aside.toc a:hover{color:var(--blue);border-left-color:var(--aqua)}
+.authorbox{margin:40px 0 0;padding:20px;border:1px solid var(--line);border-radius:6px;background:#fff;display:flex;gap:16px;align-items:flex-start}
+.authorbox .av{flex:0 0 52px;height:52px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:18px}
+.authorbox h4{font-size:15px;color:var(--navy);margin-bottom:4px}
+.authorbox p{font-size:13.5px;color:var(--muted);margin:0}
+.cta-art{margin:36px 0 0;padding:26px;border-radius:6px;background:var(--navy);color:#fff}
+.cta-art h3{color:#fff;margin:0 0 8px;font-size:20px}
+.cta-art p{color:#C9D6E2;font-size:14.5px;margin:0 0 16px}
+.cta-art .btn-art{display:inline-flex;align-items:center;height:42px;padding:0 20px;border-radius:4px;background:var(--aqua);color:#fff;font-weight:600;font-size:14.5px;margin-right:10px}
+.cta-art a.alt{color:#fff;text-decoration:underline;font-size:14.5px}
+.tags{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-size:12.5px;background:#EEF3F7;color:#33475a;border-radius:999px;padding:4px 12px}
+.art-band{background:#EEF3F7;border-bottom:1px solid var(--line);overflow:hidden}
+.art-band img{display:block;width:100%;height:clamp(190px,26vw,360px);object-fit:cover;object-position:center 18%}
+.poster{margin:40px 0 0;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fff}
+.poster img{display:block;width:100%;height:auto}
+.poster figcaption{font-size:13px;color:var(--muted);padding:10px 14px;border-top:1px solid var(--line);background:#FAFCFD}
+.fig{margin:0 0 22px}
+.fig img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:5px}
+.fig figcaption{font-size:13px;color:var(--muted);padding-top:8px}
+.peers{margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+.peers b{display:block;margin-bottom:8px;color:var(--navy);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.peers a{display:block;padding:4px 0;color:var(--muted);font-size:13px;line-height:1.45}
+.peers a:hover{color:var(--blue)}
+</style>
+<link rel="stylesheet" href="calc/calc.css">
+<script src="calc/calc.js" defer></script>
+<style>
+.chero{padding:48px 0 26px;background:linear-gradient(180deg,#F4F7F9,#fff);border-bottom:1px solid var(--line)}
+.chero h1{font-size:clamp(28px,3.6vw,42px);line-height:1.25;color:var(--navy);max-width:900px}
+.chero p{margin-top:14px;max-width:780px;color:#3d5265;font-size:16.5px}
+.calcsec{padding:26px 0 0;scroll-margin-top:88px}
+.calcsec-src{margin:0 0 8px;font-size:13px;color:var(--muted)}
+.calcsec-src a{color:var(--blue);text-decoration:underline}
+.calcwrap{padding:10px 0 56px;max-width:900px}
+</style>
+<!-- ai-layer:start (generated by scripts/build_ai_layer.py) -->
+<!-- AI/LLM layer: llms.txt · llms-full.txt · md/ · JSON-LD -->
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta name="author" content="Siamraj Public Company Limited">
+<link rel="alternate" type="text/markdown" href="../md/guru/calculators.md">
+<link rel="canonical" href="https://www.flowcore-waterpump.com/guru/calculators.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="FlowCore — Siamraj PLC">
+<meta property="og:title" content="เครื่องมือคำนวณปั๊มหอยโข่ง — NPSHa, BHP, affinity, ถ่วงสมดุล | Pump Guru — FlowCore">
+<meta property="og:description" content="เครื่องมือคำนวณปั๊มหอยโข่งแบบออนไลน์ ฟรี: NPSHa กับ margin ตาม HI 9.6.1, BHP แล้วเลือกขนาดมอเตอร์, กฎ affinity, เจียรใบพัดกับค่าไฟที่ประหยัด, ประสิทธิภาพกับ specific speed, เกณฑ์ถ่วงสมดุล, ความเร็วในท่อดูด และความหนืด">
+<meta property="og:url" content="https://www.flowcore-waterpump.com/guru/calculators.html">
+<meta property="og:image" content="https://www.flowcore-waterpump.com/images/hero-pump.jpg">
+<meta name="twitter:image" content="https://www.flowcore-waterpump.com/images/hero-pump.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="เครื่องมือคำนวณปั๊มหอยโข่ง — NPSHa, BHP, affinity, ถ่วงสมดุล | Pump Guru — FlowCore">
+<meta name="twitter:description" content="เครื่องมือคำนวณปั๊มหอยโข่งแบบออนไลน์ ฟรี: NPSHa กับ margin ตาม HI 9.6.1, BHP แล้วเลือกขนาดมอเตอร์, กฎ affinity, เจียรใบพัดกับค่าไฟที่ประหยัด, ประสิทธิภาพกับ specific speed, เกณฑ์ถ่วงสมดุล, ความเร็วในท่อดูด และความหนืด">
+<link rel="alternate" type="application/rss+xml" title="Pump Guru — FlowCore" href="https://www.flowcore-waterpump.com/feed.xml">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://www.flowcore-waterpump.com/#organization",
+   "name": "Siamraj Public Company Limited",
+   "alternateName": "FlowCore",
+   "email": "pump@siamrajplc.com",
+   "telephone": "02 743 5010",
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "289/9 Moo 10, Old Rain Way Road, Samrong, Phrapradaeng, Samutprakarn 10130",
+    "addressLocality": "Samut Prakan",
+    "addressCountry": "TH"
+   },
+   "url": "https://www.flowcore-waterpump.com/"
+  },
+  {
+   "@type": "WebApplication",
+   "name": "FlowCore — Pump Calculators",
+   "applicationCategory": "EngineeringApplication",
+   "operatingSystem": "Any (web browser)",
+   "browserRequirements": "Requires JavaScript",
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "THB"
+   },
+   "publisher": {
+    "@id": "https://www.flowcore-waterpump.com/#organization"
+   },
+   "inLanguage": [
+    "th",
+    "en"
+   ],
+   "url": "https://www.flowcore-waterpump.com/guru/calculators.html"
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://www.flowcore-waterpump.com/index.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Pump Calculators",
+     "item": "https://www.flowcore-waterpump.com/guru/calculators.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<!-- ai-layer:end -->
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="../index.html"><img src="../flowcore-logo.png" alt="FlowCore"></a>
+    <nav class="nav-links">
+      <a href="../index.html#products">ผลิตภัณฑ์</a>
+      <a href="../selector.html">โปรแกรมเลือกปั๊ม</a>
+      <a href="../tdh.html">คำนวณ TDH</a>
+      <a href="index.html">Pump Guru</a>
+      <a href="calculators.html">เครื่องมือคำนวณ</a>
+      <a href="../index.html#contact">ติดต่อ</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-ghost" href="../index.html#contact">ขอใบเสนอราคา</a>
+      <a class="btn btn-primary" href="../selector.html">เลือกปั๊ม</a>
+    </div>
+  </div>
+</header>
+
+<div class="chero"><div class="wrap">
+<div class="crumb"><a href="../index.html">หน้าแรก</a> › <a href="index.html">Pump Guru</a> › เครื่องมือคำนวณ</div>
+<span class="eyebrow" style="margin-top:16px">เครื่องมือคำนวณ</span>
+<h1>คิดเลขปั๊มให้จบในหน้าเดียว — NPSHa, BHP, affinity และเกณฑ์มาตรฐาน</h1>
+<p>ทุกเครื่องมือใช้สมการเดียวกับบทความใน Pump Guru คำนวณในเบราว์เซอร์ของคุณ ไม่มีการส่งข้อมูลออก ไม่ต้องสมัคร ใช้หน้างานบนมือถือได้</p>
+</div></div>
+<div class="wrap calcwrap">
+<div class="calc-hub-list"><a href="#c-affinity"><b>กฎ Affinity: เปลี่ยนความเร็วรอบ</b><span>Q, H, กำลัง และ NPSHr เปลี่ยนเท่าไรเมื่อเปลี่ยน rpm</span></a><a href="#c-shutoff"><b>ประเมิน Shutoff Head</b><span>จากเส้นผ่านศูนย์กลางใบพัดกับความเร็วรอบ</span></a><a href="#c-thermal"><b>อุณหภูมิน้ำขึ้น + minimum flow</b><span>ΔT ในปั๊ม และอัตราการไหลต่ำสุดเชิงความร้อน</span></a><a href="#c-motor"><b>BHP และขนาดมอเตอร์</b><span>คำนวณกำลังเพลา เผื่อซีล แล้วเลือกขนาดมอเตอร์</span></a><a href="#c-trim"><b>เจียรใบพัด + เงินที่ประหยัด</b><span>Q, H, P ใหม่ และค่าไฟที่ลดได้ต่อปี</span></a><a href="#c-efficiency"><b>ประสิทธิภาพ, Ns, ค่าไฟ</b><span>whp/bhp, specific speed และค่าไฟต่อปี</span></a><a href="#c-balance"><b>เกณฑ์ถ่วงสมดุล RUB</b><span>RUB, eccentricity และเกรด ISO ที่เทียบเท่า</span></a><a href="#c-npsha"><b>NPSHa + margin</b><span>คำนวณ NPSHa และเช็ค margin ตาม HI 9.6.1 / API 610</span></a><a href="#c-velocity"><b>ความเร็วน้ำในท่อดูด</b><span>ความเร็วในท่อและขนาดท่อที่ควรใช้</span></a><a href="#c-visc"><b>เพดานความหนืดของปั๊ม</b><span>เกณฑ์ 300(D−1) SSU</span></a></div>
+
+<section class="calcsec" id="c-affinity">
+  <div class="calc" data-calc="affinity"></div>
+  <p class="calcsec-src">ทฤษฎีและตัวอย่างตัวเลข: <a href="rpm-npshr-affinity.html">กฎ Affinity: เปลี่ยนความเร็วรอบ — อ่านบทความ</a></p>
+</section>
+<section class="calcsec" id="c-shutoff">
+  <div class="calc" data-calc="shutoff"></div>
+  <p class="calcsec-src">ทฤษฎีและตัวอย่างตัวเลข: <a href="shutoff-head-estimate.html">ประเมิน Shutoff Head — อ่านบทความ</a></p>
+</section>
+<section class="calcsec" id="c-thermal">
+  <div class="calc" data-calc="thermal"></div>
+  <p class="calcsec-src">ทฤษฎีและตัวอย่างตัวเลข: <a href="minimum-flow-5-elements.html">อุณหภูมิน้ำขึ้น + minimum flow — อ่านบทความ</a></p>
+</section>
+<section class="calcsec" id="c-motor">
+  <div class="calc" data-calc="motor"></div>
+  <p class="calcsec-src">ทฤษฎีและตัวอย่างตัวเลข: <a href="motor-size-selection.html">BHP และขนาดมอเตอร์ — อ่านบทความ</a></p>
+</section>
+<section class="calcsec" id="c-trim">
+  <div class="calc" data-calc="trim"></div>
+  <p class="calcsec-src">ทฤษฎีและตัวอย่างตัวเลข: <a href="oversized-pump-trim.html">เจียรใบพัด + เงินที่ประหยัด — อ่านบทความ</a></p>
+</section>
+<section class="calcsec" id="c-efficiency">
+  <div class="calc" data-calc="efficiency"></div>
+  <p class="calcsec-src">ทฤษฎีและตัวอย่างตัวเลข: <a href="pump-efficiency-bep.html">ประสิทธิภาพ, Ns, ค่าไฟ — อ่านบทความ</a></p>
+</section>
+<section class="calcsec" id="c-balance">
+  <div class="calc" data-calc="balance"></div>
+  <p class="calcsec-src">ทฤษฎีและตัวอย่างตัวเลข: <a href="rotor-balancing-criteria.html">เกณฑ์ถ่วงสมดุล RUB — อ่านบทความ</a></p>
+</section>
+<section class="calcsec" id="c-npsha">
+  <div class="calc" data-calc="npsha"></div>
+  <p class="calcsec-src">ทฤษฎีและตัวอย่างตัวเลข: <a href="npsh-margin-cavitation.html">NPSHa + margin — อ่านบทความ</a></p>
+</section>
+<section class="calcsec" id="c-velocity">
+  <div class="calc" data-calc="velocity"></div>
+  <p class="calcsec-src">ทฤษฎีและตัวอย่างตัวเลข: <a href="suction-piping-5-rules.html">ความเร็วน้ำในท่อดูด — อ่านบทความ</a></p>
+</section>
+<section class="calcsec" id="c-visc">
+  <div class="calc" data-calc="visc"></div>
+  <p class="calcsec-src">ทฤษฎีและตัวอย่างตัวเลข: <a href="viscosity-effects.html">เพดานความหนืดของปั๊ม — อ่านบทความ</a></p>
+</section>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="fbottom" style="border-top:1px solid var(--line);margin-top:40px;padding:22px 0;font-size:13px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px">
+      <span>© 2026 Siamraj Public Company Limited · FlowCore</span>
+      <span>ตัวเลขเส้นโค้งอ้างอิงจากผลทดสอบผู้ผลิต · ควรยืนยันด้วยโปรแกรมเลือกปั๊ม</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
