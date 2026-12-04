@@ -24,6 +24,22 @@
       <pubDate>Tue, 08 Dec 2026 09:00:00 +0700</pubDate>
     </item>
     <item>
+      <title>ก๊าซปนในท่อดูด: แยก Gas Entrainment ออกจาก Cavitation ให้ถูกต้นเหตุ</title>
+      <link>https://www.flowcore-waterpump.com/guru/gas-entrainment.html</link>
+      <guid isPermaLink="true">https://www.flowcore-waterpump.com/guru/gas-entrainment.html</guid>
+      <description>อาการปั๊มกินลม จ่ายไม่นิ่ง และใบพัดสึก มักถูกวินิจฉัยว่า cavitation ทั้งที่ต้นเหตุคืออากาศหรือก๊าซที่ถูกดูดเข้าไป บทความนี้แยกกลไกสองอย่างนี้ด้วยตัวเลขและอาการจริง ไล่ 5 ต้นเหตุของ gas entrainment และวิธีออกแบบ vortex breaker</description>
+      <category>NPSH &amp; Cavitation</category>
+      <pubDate>Tue, 08 Dec 2026 09:00:00 +0700</pubDate>
+    </item>
+    <item>
+      <title>ปั๊มสำหรับกรดไฮโดรฟลูออริก (HF): วัสดุที่อยู่ไม่ได้ และตัวเลือกที่อยู่ได้</title>
+      <link>https://www.flowcore-waterpump.com/guru/hydrofluoric-acid-pump.html</link>
+      <guid isPermaLink="true">https://www.flowcore-waterpump.com/guru/hydrofluoric-acid-pump.html</guid>
+      <description>HF ไม่ได้กัดกร่อนแบบที่กราฟวัสดุทั่วไปบอก — มันทะลุผ่านผิวออกไซด์และทำอันตรายได้ก่อนรู้ตัว บทความนี้ไล่วัสดุที่ใช้ได้และไม่ได้ บทบาทของซิลิกอนคาร์ไบด์เกรดอัลฟา การจัดการความร้อน และเหตุผลที่ระบบต้องเป็น sealless</description>
+      <category>ปั๊มไร้ซีล &amp; สารเคมี</category>
+      <pubDate>Tue, 08 Dec 2026 09:00:00 +0700</pubDate>
+    </item>
+    <item>
       <title>เจียรแต่งขอบใบพัด: overfiling vs underfiling ต่างกันตรงไหน</title>
       <link>https://www.flowcore-waterpump.com/guru/impeller-vane-trimming.html</link>
       <guid isPermaLink="true">https://www.flowcore-waterpump.com/guru/impeller-vane-trimming.html</guid>
@@ -37,6 +53,22 @@
       <guid isPermaLink="true">https://www.flowcore-waterpump.com/guru/internal-recirculation.html</guid>
       <description>Suction vs discharge recirculation, เกณฑ์อัตราการไหลต่ำสุดตามค่า S, bulk-head ring / projections / annular rings พร้อมตารางเปรียบเทียบ</description>
       <category>อาการเสีย &amp; ซ่อมบำรุง</category>
+      <pubDate>Tue, 08 Dec 2026 09:00:00 +0700</pubDate>
+    </item>
+    <item>
+      <title>คับปลิ้งแม่เหล็กในปั๊มไร้รัว: แบบ Face-to-Face กับ Co-axial ต่างกันตรงไหน</title>
+      <link>https://www.flowcore-waterpump.com/guru/magnetic-coupling.html</link>
+      <guid isPermaLink="true">https://www.flowcore-waterpump.com/guru/magnetic-coupling.html</guid>
+      <description>คับปลิ้งแม่เหล็กคือหัวใจที่ทำให้ปั๊มไม่ต้องมีซีลเพลา — แต่การเลือกแบบ face-to-face หรือ co-axial เปลี่ยนทั้งความยาวเพลา แรงต้าน และจุดที่พังได้ บทความนี้อธิบายการส่งแรงผ่าน containment shell, การเลือกวัสดุ และสภาวะที่คับปลิ้งหลุด</description>
+      <category>ปั๊มไร้ซีล &amp; สารเคมี</category>
+      <pubDate>Tue, 08 Dec 2026 09:00:00 +0700</pubDate>
+    </item>
+    <item>
+      <title>Magnetic Drive Pump: Secondary Containment, ต้นทุนตลอดอายุ และการอ่านอาการเสีย</title>
+      <link>https://www.flowcore-waterpump.com/guru/magnetic-drive-pump.html</link>
+      <guid isPermaLink="true">https://www.flowcore-waterpump.com/guru/magnetic-drive-pump.html</guid>
+      <description>mag drive ถูกขายว่าไม่รั่ว แต่มันย้ายจุดพังจากซีลไปที่ containment can และตลับลูกปืน — บทความนี้แยก secondary containment ออกจาก secondary control เปรียบต้นทุนตลอดอายุกับ tandem seal และสอนอ่านอาการเสียที่เกิดจาก dry run และของแข็งติดในแบริ่ง</description>
+      <category>ปั๊มไร้ซีล &amp; สารเคมี</category>
       <pubDate>Tue, 08 Dec 2026 09:00:00 +0700</pubDate>
     </item>
     <item>
@@ -56,6 +88,14 @@
       <pubDate>Tue, 08 Dec 2026 09:00:00 +0700</pubDate>
     </item>
     <item>
+      <title>Nozzle Loading: แรงที่ท่อส่งถ่ายมาที่ปั๊ม และทางเลือกที่ใช้ได้จริง</title>
+      <link>https://www.flowcore-waterpump.com/guru/nozzle-loading.html</link>
+      <guid isPermaLink="true">https://www.flowcore-waterpump.com/guru/nozzle-loading.html</guid>
+      <description>ท่อที่ดูเรียบร้อยอาจถ่ายแรงและโมเมนต์ลงหัวปั๊มจนเรือนปั๊มแตกระหว่างเดิน — บทความนี้อธิบายห่วงโซ่ความเสียหายจาก nozzle load, ข้อถกเถียงระหว่าง API 610 กับสภาวะใช้งานจริง และเทคนิคที่ลดแรงได้โดยไม่ต้องรื้อทั้งระบบ</description>
+      <category>การติดตั้ง &amp; ระบบท่อ</category>
+      <pubDate>Tue, 08 Dec 2026 09:00:00 +0700</pubDate>
+    </item>
+    <item>
       <title>NPSHr ไม่คงที่ — ทำไมปั๊มที่เลือกผ่านตอนแรก ยังคาวิเตทตอนเดินจริง</title>
       <link>https://www.flowcore-waterpump.com/guru/npsh-margin-cavitation.html</link>
       <guid isPermaLink="true">https://www.flowcore-waterpump.com/guru/npsh-margin-cavitation.html</guid>
@@ -69,6 +109,14 @@
       <guid isPermaLink="true">https://www.flowcore-waterpump.com/guru/oversized-pump-trim.html</guid>
       <description>กรณีศึกษา 3,000 GPM @ 200 ft ที่ระบบต้องการจริง 2,700 GPM @ 175 ft — คำนวณ BHP ที่ประหยัดได้จริง และทางแก้ 3 แนวทางสำหรับปั๊มที่ติดตั้งไปแล้ว</description>
       <category>เลือกปั๊ม &amp; Hydraulics</category>
+      <pubDate>Tue, 08 Dec 2026 09:00:00 +0700</pubDate>
+    </item>
+    <item>
+      <title>เก็บปั๊มหอยโข่งให้ยังใช้งานได้: กฎเหล็ก 3 ข้อ ตั้งแต่ขนย้ายถึงเดินเครื่องแรก</title>
+      <link>https://www.flowcore-waterpump.com/guru/pump-care-storage.html</link>
+      <guid isPermaLink="true">https://www.flowcore-waterpump.com/guru/pump-care-storage.html</guid>
+      <description>ปั๊มที่เสียก่อนกำหนดมักไม่ได้พังตอนเดิน แต่พังตอนนอนอยู่ในโกดัง — น้ำมันในแบริ่ง น้ำเข้าเรือนปั๊ม และการยกเคลื่อนย้ายผิดวิธี คือสามจุดที่ทำให้ปั๊มเสียตั้งแต่ยังไม่ติดตั้ง บทความนี้อธิบายวิธีปฏิบัติและค่าที่ต้องวัดตอนสตาร์ทครั้งแรก</description>
+      <category>อาการเสีย &amp; ซ่อมบำรุง</category>
       <pubDate>Tue, 08 Dec 2026 09:00:00 +0700</pubDate>
     </item>
     <item>
@@ -88,6 +136,22 @@
       <pubDate>Tue, 08 Dec 2026 09:00:00 +0700</pubDate>
     </item>
     <item>
+      <title>ทดสอบปั๊มก่อนรับมอบ: ทำอะไรบ้าง อ่านผลอย่างไร และจุดไหนที่ผู้ซื้อควรถาม</title>
+      <link>https://www.flowcore-waterpump.com/guru/pump-testing.html</link>
+      <guid isPermaLink="true">https://www.flowcore-waterpump.com/guru/pump-testing.html</guid>
+      <description>การทดสอบมีสามชั้น — สมรรถนะไฮดรอลิก ความถูกต้องของวัสดุ และความสมบูรณ์ทางกายภาพ บทความนี้ไล่ตั้งแต่การเตรียมห้องทดสอบ การอ่านผลเทียบมาตรฐาน ไปจนถึงการทดสอบปั๊มไร้ซีลที่ต้องเฝ้าความร้อนเป็นพิเศษ</description>
+      <category>มาตรฐาน วัสดุ &amp; ซีล</category>
+      <pubDate>Tue, 08 Dec 2026 09:00:00 +0700</pubDate>
+    </item>
+    <item>
+      <title>ซ่อมหรืออัปเกรด: ตัดสินใจอย่างไรเมื่อปั๊มเสียซ้ำที่เดิม</title>
+      <link>https://www.flowcore-waterpump.com/guru/repair-vs-upgrade.html</link>
+      <guid isPermaLink="true">https://www.flowcore-waterpump.com/guru/repair-vs-upgrade.html</guid>
+      <description>ปั๊มที่ซ่อมแล้วกลับมาเสียซ้ำจุดเดิมมักไม่ใช่ปัญหาช่าง แต่เป็นปัญหา design — บทความนี้แยกให้ชัดว่าอะไรคือ repair อะไรคือ upgrade/revamp, เมื่อไรการอัปเกรด hydraulic/mechanical/material คุ้มกว่าการซ่อม และระบบเสริมอะไรที่ต้องแก้ไปพร้อมกัน</description>
+      <category>อาการเสีย &amp; ซ่อมบำรุง</category>
+      <pubDate>Tue, 08 Dec 2026 09:00:00 +0700</pubDate>
+    </item>
+    <item>
       <title>เกณฑ์ถ่วงสมดุลโรเตอร์: เลือก UFM / SEM / SCVM ให้ตรงงาน</title>
       <link>https://www.flowcore-waterpump.com/guru/rotor-balancing-criteria.html</link>
       <guid isPermaLink="true">https://www.flowcore-waterpump.com/guru/rotor-balancing-criteria.html</guid>
@@ -101,6 +165,30 @@
       <guid isPermaLink="true">https://www.flowcore-waterpump.com/guru/rpm-npshr-affinity.html</guid>
       <description>Affinity laws พร้อมตัวเลขจริง 750 → 1,050 rpm (NPSHr 17.8 → 34.9 ft), สูตร specific speed และ 3 ทางลดอัตราการสูบเกิน</description>
       <category>NPSH &amp; Cavitation</category>
+      <pubDate>Tue, 08 Dec 2026 09:00:00 +0700</pubDate>
+    </item>
+    <item>
+      <title>ปั๊มไร้ซีลในพื้นที่อันตราย: การแบ่งพื้นที่ตาม NEC และสิ่งที่เปลี่ยนในการเลือกปั๊ม</title>
+      <link>https://www.flowcore-waterpump.com/guru/sealless-hazardous-area.html</link>
+      <guid isPermaLink="true">https://www.flowcore-waterpump.com/guru/sealless-hazardous-area.html</guid>
+      <description>ปั๊มไร้ซีลลดจุดรั่ว แต่ไม่ได้แปลว่าติดตั้งในโซนอันตรายได้ทันที — ต้องดูกฎการแบ่งพื้นที่ NEC Section 500, ความร้อนจาก eddy current ที่ทำให้ผิวปั๊มร้อน และความเสี่ยง dry run ที่ลามเป็น thermal runaway บทความนี้สรุปเกณฑ์และระบบเฝ้าระวัง</description>
+      <category>ปั๊มไร้ซีล &amp; สารเคมี</category>
+      <pubDate>Tue, 08 Dec 2026 09:00:00 +0700</pubDate>
+    </item>
+    <item>
+      <title>ปั๊มไร้ซีล: Canned Motor กับ Magnetic Drive ต่างกันตรงไหน และเลือกแบบไหน</title>
+      <link>https://www.flowcore-waterpump.com/guru/sealless-pump-selection.html</link>
+      <guid isPermaLink="true">https://www.flowcore-waterpump.com/guru/sealless-pump-selection.html</guid>
+      <description>ทั้งคู่ไม่มีซีลเพลา แต่ระบายความร้อนไม่เหมือนกัน — canned motor ใช้ของเหลวไหลผ่านมอเตอร์ ส่วน mag drive มี eddy current ที่ต้องจัดการ บทความนี้เปรียบ 6 มิติ และให้กรอบเลือกตามของเหลวและลักษณะงานจริง</description>
+      <category>ปั๊มไร้ซีล &amp; สารเคมี</category>
+      <pubDate>Tue, 08 Dec 2026 09:00:00 +0700</pubDate>
+    </item>
+    <item>
+      <title>ปั๊มหอยโข่งแบบล่อน้ำ (Self-Priming): หลักการทำงาน การเลือก และการออกแบบท่อดูด</title>
+      <link>https://www.flowcore-waterpump.com/guru/self-priming-pump.html</link>
+      <guid isPermaLink="true">https://www.flowcore-waterpump.com/guru/self-priming-pump.html</guid>
+      <description>ปั๊ม self-priming ไม่ได้ดูดน้ำจากท่อแห้งได้เอง — มันต้องมีน้ำค้างในเรือนปั๊มและอากาศต้องระบายออกได้ บทความนี้อธิบายกลไกสร้างสุญญากาศ การแบ่งชนิดใบพัด การเลือกวัสดุและซีล และข้อกำหนดท่อดูดที่ทำให้มันล่อน้ำได้จริง</description>
+      <category>เลือกปั๊ม &amp; Hydraulics</category>
       <pubDate>Tue, 08 Dec 2026 09:00:00 +0700</pubDate>
     </item>
     <item>
@@ -125,6 +213,14 @@
       <guid isPermaLink="true">https://www.flowcore-waterpump.com/guru/venting-air-lock.html</guid>
       <description>ทำไมก๊าซไปเกาะที่เพลา ผลต่อ mechanical seal ระบบ flooded suction และขั้นตอนไล่อากาศในระบบปิดที่ไล่ยาก</description>
       <category>อาการเสีย &amp; ซ่อมบำรุง</category>
+      <pubDate>Tue, 08 Dec 2026 09:00:00 +0700</pubDate>
+    </item>
+    <item>
+      <title>VFD กับปั๊มหอยโข่ง: ความถี่ แรงดัน ทอร์ก และกำลังเปลี่ยนไปอย่างไร</title>
+      <link>https://www.flowcore-waterpump.com/guru/vfd-speed-control.html</link>
+      <guid isPermaLink="true">https://www.flowcore-waterpump.com/guru/vfd-speed-control.html</guid>
+      <description>VFD ไม่ได้แค่หมุนช้าลง — แรงดันตกตามกำลังสองของความเร็ว กำลังกินตามกำลังสาม และมอเตอร์ต้องรับความร้อนเพิ่มเมื่อหมุนช้า บทความนี้อธิบายความสัมพันธ์ที่ต้องเข้าใจก่อนตั้งค่า พร้อมข้อจำกัดด้านฮาร์มอนิกและสภาพแวดล้อม</description>
+      <category>เลือกปั๊ม &amp; Hydraulics</category>
       <pubDate>Tue, 08 Dec 2026 09:00:00 +0700</pubDate>
     </item>
     <item>

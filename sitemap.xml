@@ -91,6 +91,18 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://www.flowcore-waterpump.com/guru/gas-entrainment.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.flowcore-waterpump.com/guru/hydrofluoric-acid-pump.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://www.flowcore-waterpump.com/guru/impeller-vane-trimming.html</loc>
     <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
@@ -98,6 +110,18 @@
   </url>
   <url>
     <loc>https://www.flowcore-waterpump.com/guru/internal-recirculation.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.flowcore-waterpump.com/guru/magnetic-coupling.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.flowcore-waterpump.com/guru/magnetic-drive-pump.html</loc>
     <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -115,6 +139,12 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://www.flowcore-waterpump.com/guru/nozzle-loading.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://www.flowcore-waterpump.com/guru/npsh-margin-cavitation.html</loc>
     <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
@@ -122,6 +152,12 @@
   </url>
   <url>
     <loc>https://www.flowcore-waterpump.com/guru/oversized-pump-trim.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.flowcore-waterpump.com/guru/pump-care-storage.html</loc>
     <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -139,6 +175,18 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://www.flowcore-waterpump.com/guru/pump-testing.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.flowcore-waterpump.com/guru/repair-vs-upgrade.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://www.flowcore-waterpump.com/guru/rotor-balancing-criteria.html</loc>
     <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
@@ -146,6 +194,24 @@
   </url>
   <url>
     <loc>https://www.flowcore-waterpump.com/guru/rpm-npshr-affinity.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.flowcore-waterpump.com/guru/sealless-hazardous-area.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.flowcore-waterpump.com/guru/sealless-pump-selection.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.flowcore-waterpump.com/guru/self-priming-pump.html</loc>
     <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -164,6 +230,12 @@
   </url>
   <url>
     <loc>https://www.flowcore-waterpump.com/guru/venting-air-lock.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.flowcore-waterpump.com/guru/vfd-speed-control.html</loc>
     <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>

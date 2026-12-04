@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ปั๊มไร้ซีลในพื้นที่อันตราย: การแบ่งพื้นที่ตาม NEC และสิ่งที่เปลี่ยนในการเลือกปั๊ม | Pump Guru — FlowCore</title>
+<meta name="description" content="ปั๊มไร้ซีลลดจุดรั่ว แต่ไม่ได้แปลว่าติดตั้งในโซนอันตรายได้ทันที — ต้องดูกฎการแบ่งพื้นที่ NEC Section 500, ความร้อนจาก eddy current ที่ทำให้ผิวปั๊มร้อน และความเสี่ยง dry run ที่ลามเป็น thermal runaway บทความนี้สรุปเกณฑ์และระบบเฝ้าระวัง">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+<style>
+.art-hero{padding:44px 0 8px;background:linear-gradient(180deg,#F4F7F9 0%,#fff 100%);border-bottom:1px solid var(--line)}
+.art-hero .eyebrow{display:inline-block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--aqua);font-weight:600;margin-bottom:12px}
+.art-hero h1{font-size:clamp(26px,3.4vw,40px);line-height:1.28;max-width:900px;color:var(--navy)}
+.art-meta{display:flex;flex-wrap:wrap;gap:18px;margin-top:18px;font-size:13px;color:var(--muted)}
+.art-meta .pill{background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-weight:600;color:var(--navy)}
+.crumb{font-size:13px;color:var(--muted);padding:16px 0 0}
+.crumb a{color:var(--blue)}
+.art-wrap{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:48px;padding:36px 0 64px;align-items:start}
+@media(max-width:900px){.art-wrap{grid-template-columns:1fr;gap:24px} aside.toc{display:none}}
+article.prose{max-width:760px;font-size:16.5px}
+article.prose h2{margin:38px 0 14px;font-size:clamp(20px,2.2vw,26px);line-height:1.35;color:var(--navy);scroll-margin-top:90px}
+article.prose h3{margin:26px 0 10px;font-size:18px;color:var(--navy)}
+article.prose p{margin:0 0 16px}
+article.prose>p:first-of-type{font-size:17.5px;background:#F4F7F9;border-left:3px solid var(--aqua);padding:16px 20px;border-radius:0 4px 4px 0}
+article.prose ul,article.prose ol{margin:0 0 18px 22px}
+article.prose li{margin-bottom:8px}
+article.prose blockquote{margin:0 0 18px;padding:12px 18px;border-left:3px solid var(--blue-brand);background:#F4F7F9;color:#33475a}
+article.prose code{font-family:"IBM Plex Mono",monospace;font-size:.92em;background:#EEF3F7;padding:1px 6px;border-radius:3px}
+article.prose pre{background:#0F2233;color:#E8F0F6;padding:16px;border-radius:5px;overflow-x:auto;margin:0 0 18px}
+article.prose pre code{background:none;color:inherit;padding:0}
+.tblwrap{overflow-x:auto;margin:0 0 22px;border:1px solid var(--line);border-radius:5px}
+article.prose table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:420px}
+article.prose th{background:var(--navy);color:#fff;text-align:left;padding:10px 14px;font-weight:600}
+article.prose td{padding:9px 14px;border-top:1px solid var(--line)}
+article.prose tbody tr:nth-child(even){background:#FAFCFD}
+aside.toc{position:sticky;top:96px;font-size:13.5px;border-left:1px solid var(--line);padding-left:18px}
+aside.toc b{display:block;margin-bottom:10px;color:var(--navy);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+aside.toc a{display:block;padding:5px 0;color:var(--muted);line-height:1.45;border-left:2px solid transparent;padding-left:10px;margin-left:-12px}
+aside.toc a:hover{color:var(--blue);border-left-color:var(--aqua)}
+.authorbox{margin:40px 0 0;padding:20px;border:1px solid var(--line);border-radius:6px;background:#fff;display:flex;gap:16px;align-items:flex-start}
+.authorbox .av{flex:0 0 52px;height:52px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:18px}
+.authorbox h4{font-size:15px;color:var(--navy);margin-bottom:4px}
+.authorbox p{font-size:13.5px;color:var(--muted);margin:0}
+.cta-art{margin:36px 0 0;padding:26px;border-radius:6px;background:var(--navy);color:#fff}
+.cta-art h3{color:#fff;margin:0 0 8px;font-size:20px}
+.cta-art p{color:#C9D6E2;font-size:14.5px;margin:0 0 16px}
+.cta-art .btn-art{display:inline-flex;align-items:center;height:42px;padding:0 20px;border-radius:4px;background:var(--aqua);color:#fff;font-weight:600;font-size:14.5px;margin-right:10px}
+.cta-art a.alt{color:#fff;text-decoration:underline;font-size:14.5px}
+.tags{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-size:12.5px;background:#EEF3F7;color:#33475a;border-radius:999px;padding:4px 12px}
+.art-band{background:#EEF3F7;border-bottom:1px solid var(--line);overflow:hidden}
+.art-band img{display:block;width:100%;height:clamp(190px,26vw,360px);object-fit:cover;object-position:center 18%}
+.poster{margin:40px 0 0;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fff}
+.poster img{display:block;width:100%;height:auto}
+.poster figcaption{font-size:13px;color:var(--muted);padding:10px 14px;border-top:1px solid var(--line);background:#FAFCFD}
+.fig{margin:0 0 22px}
+.fig img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:5px}
+.fig figcaption{font-size:13px;color:var(--muted);padding-top:8px}
+.peers{margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+.peers b{display:block;margin-bottom:8px;color:var(--navy);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.peers a{display:block;padding:4px 0;color:var(--muted);font-size:13px;line-height:1.45}
+.peers a:hover{color:var(--blue)}
+</style>
+<!-- calc-assets -->
+<!-- ai-layer:start (generated by scripts/build_ai_layer.py) -->
+<!-- AI/LLM layer: llms.txt · llms-full.txt · md/ · JSON-LD -->
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta name="author" content="Siamraj Public Company Limited">
+<link rel="alternate" type="text/markdown" href="../md/guru/sealless-hazardous-area.md">
+<link rel="canonical" href="https://www.flowcore-waterpump.com/guru/sealless-hazardous-area.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="FlowCore — Siamraj PLC">
+<meta property="og:title" content="ปั๊มไร้ซีลในพื้นที่อันตราย: การแบ่งพื้นที่ตาม NEC และสิ่งที่เปลี่ยนในการเลือกปั๊ม | Pump Guru — FlowCore">
+<meta property="og:description" content="ปั๊มไร้ซีลลดจุดรั่ว แต่ไม่ได้แปลว่าติดตั้งในโซนอันตรายได้ทันที — ต้องดูกฎการแบ่งพื้นที่ NEC Section 500, ความร้อนจาก eddy current ที่ทำให้ผิวปั๊มร้อน และความเสี่ยง dry run ที่ลามเป็น thermal runaway บทความนี้สรุปเกณฑ์และระบบเฝ้าระวัง">
+<meta property="og:url" content="https://www.flowcore-waterpump.com/guru/sealless-hazardous-area.html">
+<meta property="og:image" content="https://www.flowcore-waterpump.com/guru/img/sealless-hazardous-area.jpg">
+<meta name="twitter:image" content="https://www.flowcore-waterpump.com/guru/img/sealless-hazardous-area.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ปั๊มไร้ซีลในพื้นที่อันตราย: การแบ่งพื้นที่ตาม NEC และสิ่งที่เปลี่ยนในการเลือกปั๊ม | Pump Guru — FlowCore">
+<meta name="twitter:description" content="ปั๊มไร้ซีลลดจุดรั่ว แต่ไม่ได้แปลว่าติดตั้งในโซนอันตรายได้ทันที — ต้องดูกฎการแบ่งพื้นที่ NEC Section 500, ความร้อนจาก eddy current ที่ทำให้ผิวปั๊มร้อน และความเสี่ยง dry run ที่ลามเป็น thermal runaway บทความนี้สรุปเกณฑ์และระบบเฝ้าระวัง">
+<link rel="alternate" type="application/rss+xml" title="Pump Guru — FlowCore" href="https://www.flowcore-waterpump.com/feed.xml">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://www.flowcore-waterpump.com/#organization",
+   "name": "Siamraj Public Company Limited",
+   "alternateName": "FlowCore",
+   "email": "pump@siamrajplc.com",
+   "telephone": "02 743 5010",
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "289/9 Moo 10, Old Rain Way Road, Samrong, Phrapradaeng, Samutprakarn 10130",
+    "addressLocality": "Samut Prakan",
+    "addressCountry": "TH"
+   },
+   "url": "https://www.flowcore-waterpump.com/"
+  },
+  {
+   "@type": "BlogPosting",
+   "headline": "ปั๊มไร้ซีลในพื้นที่อันตราย: การแบ่งพื้นที่ตาม NEC และสิ่งที่เปลี่ยนในการเลือกปั๊ม",
+   "description": "ปั๊มไร้ซีลลดจุดรั่ว แต่ไม่ได้แปลว่าติดตั้งในโซนอันตรายได้ทันที — ต้องดูกฎการแบ่งพื้นที่ NEC Section 500, ความร้อนจาก eddy current ที่ทำให้ผิวปั๊มร้อน และความเสี่ยง dry run ที่ลามเป็น thermal runaway บทความนี้สรุปเกณฑ์และระบบเฝ้าระวัง",
+   "inLanguage": "th-TH",
+   "datePublished": "2026-12-08",
+   "dateModified": "2026-12-08",
+   "author": {
+    "@type": "Person",
+    "name": "ปฏิภาณ สุขเสงี่ยม",
+    "jobTitle": "Sales Engineer — EPS, Siamraj Public Company Limited",
+    "worksFor": {
+     "@id": "https://www.flowcore-waterpump.com/#organization"
+    }
+   },
+   "publisher": {
+    "@id": "https://www.flowcore-waterpump.com/#organization"
+   },
+   "articleSection": "ปั๊มไร้ซีล & สารเคมี",
+   "keywords": "ปั๊มไร้ซีลติดตั้งในพื้นที่อันตรายได้อย่างไร",
+   "isPartOf": {
+    "@id": "https://www.flowcore-waterpump.com/guru/#blog"
+   },
+   "audience": {
+    "@type": "Audience",
+    "audienceType": "Thai engineers and maintenance technicians",
+    "geographicArea": {
+     "@type": "Country",
+     "name": "Thailand"
+    }
+   },
+   "about": [
+    {
+     "@type": "Thing",
+     "name": "Centrifugal pump"
+    },
+    {
+     "@type": "Thing",
+     "name": "Net positive suction head"
+    }
+   ],
+   "image": [
+    "https://www.flowcore-waterpump.com/guru/img/sealless-hazardous-area.jpg"
+   ],
+   "@id": "https://www.flowcore-waterpump.com/guru/sealless-hazardous-area.html#article",
+   "url": "https://www.flowcore-waterpump.com/guru/sealless-hazardous-area.html",
+   "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://www.flowcore-waterpump.com/guru/sealless-hazardous-area.html"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "inLanguage": "th-TH",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "ปั๊ม mag drive ต้องมี thermal cut-out switch ตาม NEC ไหม",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "ไม่ต้อง เพราะ NEC ไม่ได้บังคับกับ Mag Drive Pump ที่ถูกจัดเป็นอุปกรณ์ทางกล ไม่ใช่ Electrical Device จึงไม่มีข้อกำหนดเรื่อง Conduit Seals หรือระบบตัดการทำงานอัตโนมัติเหมือน Canned Motor Pump แต่การไม่มีข้อบังคับไม่ได้แปลว่าปลอดภัย วิศวกรต้องติดตั้งระบบ Continuous Monitoring เอง เช่น Temperature Rise Monitoring หรือ Power Monitoring เพื่อจับ dry run, dead-head และช่องระบายความร้อนอุดตัน"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "ปั๊ม mag drive รันแห้ง อุณหภูมิขึ้นถึงเท่าไร ภายในกี่นาที",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "อุณหภูมิที่ Containment Shell โลหะพุ่งขึ้นถึง 800°F ถึง 1200°F ภายในเวลาเพียง 1 ถึง 2 นาที นับจากเริ่มสูญเสียการไหลในวงจรระบายความร้อน ความร้อนระดับนี้ทิ้งรอยวงสีฟ้าหม่น (Straw-blue rings) ไว้บนปลอกกั้น ซึ่งบ่งชี้ว่าเนื้อโลหะผ่านความร้อนเกิน 900°F และเสี่ยงที่ซีลปะเก็น ตลับลูกปืน และ Containment Shell จะพังจนสารเคมีรั่วออกสู่สิ่งแวดล้อม"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "ปั๊มที่ติดตั้งในพื้นที่ Division 2 ต้องเลือก T-rating เท่าไร",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "ต้องเลือกให้อุณหภูมิผิวภายนอก (Skin Temperature) ของปั๊มไม่เกินค่า AIT ของสารในพื้นที่ เพราะไอระเหยที่สัมผัสผิวร้อนเกิน AIT จะจุดติดไฟทันที ตัวอย่างค่า AIT ที่ใช้ตั้งเกณฑ์ได้แก่ ไดเอทิลอีเธอร์และเฮปเทนต่ำกว่า 400°F เพนเทนและเฮกเซนต่ำกว่า 500°F ส่วนบิวเทนและอะเซทิลีนต่ำกว่า 600°F"
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://www.flowcore-waterpump.com/index.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Pump Guru — ปั๊มไร้ซีลในพื้นที่อันตราย: การแบ่งพื้นที่ตาม NEC และสิ่งที่เปลี่ยนในการเลือกปั๊ม",
+     "item": "https://www.flowcore-waterpump.com/guru/sealless-hazardous-area.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<!-- ai-layer:end -->
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="../index.html"><img src="../flowcore-logo.png" alt="FlowCore"></a>
+    <nav class="nav-links">
+      <a href="../index.html#products">ผลิตภัณฑ์</a>
+      <a href="../selector.html">โปรแกรมเลือกปั๊ม</a>
+      <a href="../tdh.html">คำนวณ TDH</a>
+      <a href="index.html">Pump Guru</a>
+      <a href="calculators.html">เครื่องมือคำนวณ</a>
+      <a href="../index.html#contact">ติดต่อ</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-ghost" href="../index.html#contact">ขอใบเสนอราคา</a>
+      <a class="btn btn-primary" href="../selector.html">เลือกปั๊ม</a>
+    </div>
+  </div>
+</header>
+
+<div class="art-hero"><div class="wrap">
+<div class="crumb"><a href="../index.html">หน้าแรก</a> › <a href="index.html">Pump Guru</a> › <a href="index.html#c-sealless">ปั๊มไร้ซีล &amp; สารเคมี</a></div>
+<span class="eyebrow" style="margin-top:18px">ปั๊มไร้ซีล &amp; สารเคมี</span>
+<h1>ปั๊มไร้ซีลในพื้นที่อันตราย: การแบ่งพื้นที่ตาม NEC และสิ่งที่เปลี่ยนในการเลือกปั๊ม</h1>
+<div class="art-meta">
+<span class="pill">ปั๊มไร้ซีล &amp; สารเคมี</span>
+<span>อ่านประมาณ 28 นาที</span>
+<span>โดย ปฏิภาณ สุขเสงี่ยม</span>
+<span>ปรับปรุง 2026-12-08</span>
+</div>
+</div></div>
+
+<div class="wrap art-wrap">
+<article class="prose">
+<h2 id="h-บทนำและแนวคิดพื้นฐานของปั๊มไร้รอยรั่ว-introduction-to-sealle">บทนำและแนวคิดพื้นฐานของปั๊มไร้รอยรั่ว (Introduction to Sealless Centrifugal Pumps)</h2>
+<p>ในอุตสาหกรรมกระบวนการเคมี (Chemical Processing Industry) การเคลื่อนย้ายของเหลวอันตราย สารพิษ สารกัดกร่อน หรือสารเคมีที่มีความดันไอสูงและระเหยง่าย ถือเป็นภารกิจวิกฤตที่ต้องอาศัยความปลอดภัยระดับสูงสุด ปั๊มเหวี่ยงหนีศูนย์แบบไร้รอยรั่ว (Sealless Centrifugal Pumps) จึงถูกพัฒนาขึ้นเพื่อลดความเสี่ยงจากการรั่วไหลบริเวณซีลเพลา (Shaft Seals) แบบดั้งเดิม อย่างไรก็ตาม การนำปั๊มเหล่านี้ไปติดตั้งและใช้งานในพื้นที่อันตราย (Hazardous Locations) จำเป็นต้องอาศัยความเข้าใจเชิงลึกเกี่ยวกับมาตรฐานความปลอดภัยทางไฟฟ้าและแหล่งจุดติดไฟตามมาตรฐานของ National Fire Protection Association (NFPA)</p>
+<p>มาตรฐาน National Electric Code (NEC) Section 500 กำหนดหลักเกณฑ์ในการแบ่งจำแนกพื้นที่อันตรายตามระดับความเสี่ยงของการสะสมไอระเหยหรือก๊าซไวไฟในบรรยากาศ ออกเป็นสองหมวดหมู่หลัก:</p>
+<ul><li>Division 1: พื้นที่ที่มีก๊าซ ไอระเหย หรือละอองไวไฟผสมอยู่ในบรรยากาศเป็นปกติในสภาวะการทำงานทั่วไป (เช่น บริเวณอ่างกักเก็บสารเคมีรั่วไหล หรือพื้นที่อับอากาศใต้ดินที่ไอระเหยสามารถสะสมตัวได้) อุปกรณ์ไฟฟ้าที่ใช้งานในบริเวณนี้ต้องได้รับการรับรองโครงสร้างป้องกันการระเบิดระดับ U.L.-approved อย่างเคร่งครัด</li><li>Division 2: พื้นที่ที่ไอระเหยไวไฟอาจหลุดรอดออกมาปะปนในบรรยากาศเฉพาะกรณีเกิดเหตุผิดปกติหรือระบบล้มเหลวเท่านั้น โดยในอุตสาหกรรมเคมี ปั๊มไร้รอยรั่วส่วนใหญ่จะทำงานในพื้นที่ Division 2 เนื่องจากสารเคมีเกือบทั้งหมดถูกจัดเก็บและหมุนเวียนอยู่ภายในระบบปิด (Closed Systems)</li></ul>
+<p>ปัจจัยวิกฤตทางกายภาพที่วิศวกรต้องนำมาพิจารณาควบคู่กับการจัดเกรดอุปกรณ์ไฟฟ้าคือ อุณหภูมิจุดติดไฟได้เอง (Auto-Ignition Temperature: AIT) ของสารเคมีในกระบวนการ หากมีกลุ่มไอระเหยไวไฟหลุดรอดออกมาและสัมผัสกับพื้นผิวอุปกรณ์ที่มีอุณหภูมิสูงกว่าค่า AIT จะทำให้เกิดการจุดติดไฟและระเบิดทันที ตัวอย่างค่า AIT ของสารเคมีที่พบบ่อย ได้แก่:</p>
+<ul><li>ไดเอทิลอีเธอร์ (Diethyl ether) และ เฮปเทน (Heptane): ค่า AIT ต่ำกว่า 400°F</li><li>เพนเทน (Pentane) และ เฮกเซน (Hexane): ค่า AIT ต่ำกว่า 500°F</li></ul>
+<ul><li>บิวเทน (n-Butane) และ อะเซทิลีน (Acetylene): ค่า AIT ต่ำกว่า 600°F</li></ul>
+<p>อุปกรณ์ไฟฟ้าในพื้นที่อันตรายจึงต้องระบุตัวเลขพิกัดอุณหภูมิ (T-ratings) เพื่อรับประกันว่าอุณหภูมิพื้นผิวภายนอก (Skin Temperature) จะไม่เกินค่า AIT ของสารเคมีในพื้นที่</p>
+<h3>การควบคุมแหล่งจุดติดไฟที่ไม่ใช่อุปกรณ์ไฟฟ้า (Nonelectrical Ignition Sources)</h3>
+<p>สิ่งสำคัญที่วิศวกรหน้าใหม่มักมองข้ามคือ มาตรฐาน NEC Section 500 ควบคุมเฉพาะ "อุปกรณ์ไฟฟ้า" เท่านั้น แต่ในโรงงานเคมี ยังมีแหล่งความร้อนที่ไม่ใช่ไฟฟ้า (Nonelectrical Sources) เช่น ท่อไอน้ำ (Steam lines) ท่อของเหลวถ่ายเทความร้อน (Heat transfer lines) และผนังเตาปฏิกรณ์ ซึ่งถูกควบคุมภายใต้มาตรฐาน NFPA 30 (Flammable and Combustible Liquids Code - Chapter 5) มาตรฐานนี้กำหนดให้วิศวกรหรือผู้มีอำนาจตามกฎหมาย (Authority Having Jurisdiction) ปรับปรุงกระบวนการและออกแบบมาตรการป้องกัน ไม่ให้ไอระเหยสัมผัสกับพื้นผิวร้อนภายนอกไฟฟ้า โดยหลักปฏิบัติพื้นฐานคือการดำเนินงานในระบบปิดอย่างรัดกุม</p>
+<p>มิติความแตกต่างระหว่างอุปกรณ์ไฟฟ้าและอุปกรณ์ทางกลนี้เอง ที่นำไปสู่คำถามสำคัญทางสถาปัตยกรรมวิศวกรรมว่า "Canned Motor Pump และ Mag Drive Pump มีกลไกการส่งผ่านพลังงานและผนังกั้นการรั่วไหลแตกต่างกันอย่างไร และส่งผลต่อการควบคุมความร้อนภายใต้มาตรฐานความปลอดภัยอย่างไร?"</p>
+<h2 id="h-การเปรียบเทียบโครงสร้างหลักและหลักการทำงาน-structural-archit">การเปรียบเทียบโครงสร้างหลักและหลักการทำงาน (Structural Architecture &amp; Working Principles)</h2>
+<p>แม้ว่า Canned Motor Pump และ Magnetic Drive Pump (Mag Drive Pump) จะถูกออกแบบมาเพื่อเป้าหมายเดียวกันคือ "Zero Leakage" แต่สถาปัตยกรรมทางวิศวกรรมในการส่งผ่านพลังงานและการกั้นของเหลวกลับมีความแตกต่างกันอย่างสิ้นเชิง ซึ่งส่งผลต่อการถูกจัดหมวดหมู่ตามกฎหมาย safety code</p>
+<ul><li><strong>Canned Motor Pump</strong> — มอเตอร์กับปั๊มรวมเป็นชิ้นเดียวในตัวเรือนไฟฟ้า (Electrical Device)</li><li><strong>Magnetic Drive Pump</strong> — มอเตอร์แยกอยู่ภายนอก จัดเป็นอุปกรณ์กล (Pumps Considered Non-Electrical Equipment)</li></ul>
+<h3>ตารางเปรียบเทียบสถาปัตยกรรมและหลักการทำงาน</h3>
+<div class="tblwrap"><table><thead><tr><th>หัวข้อเปรียบเทียบ</th><th>Canned Motor Pump</th><th>Mag Drive Pump</th></tr></thead><tbody><tr><td>กลไกการขับเคลื่อน (Drive Mechanism)</td><td>ขับเคลื่อนโดยตรงจากสนามแม่เหล็กของขดลวดสเตเตอร์ (Stator Winding) ทะลุผ่านปลอกกั้นไปยังโรเตอร์ (Rotor) ที่ยึดกับเพลาปั๊มภายใน</td><td>ขับเคลื่อนด้วยเพลามอเตอร์ภายนอกที่หมุนชุดแม่เหล็กตัวนอก (Outer Magnet Assembly) เพื่อส่งผ่านแรงแม่เหล็กไปยังชุดแม่เหล็กตัวใน (Inner Magnet Assembly)</td></tr><tr><td>ผนังกั้นการรั่วไหล (Containment Boundary)</td><td>ใช้ปลอกกั้นสเตเตอร์โลหะบาง (Stator Liner / Can) ซีลปิดขดลวดสเตเตอร์ เป็นผนังกั้นสารเคมีชั้นแรก</td><td>ใช้ปลอกกั้นทรงถ้วย (Containment Shell) ครอบชุดแม่เหล็กตัวในไว้ภายในตัวเรือนปั๊ม</td></tr><tr><td>การจัดหมวดหมู่ตามกฎหมาย NEC</td><td>จัดเป็น อุปกรณ์ไฟฟ้าโดยตรง (Electrical Device) ตามมาตรฐาน NEC เพราะขดลวดสเตเตอร์และโรเตอร์เป็นส่วนหนึ่งของโครงสร้างปั๊ม</td><td>โดยทั่วไป ไม่ถูกจัดเป็นอุปกรณ์ไฟฟ้า ตามข้อกำหนด NEC เนื่องจากมองว่ากระบวนการสร้างสนามแม่เหล็กมาจากชิ้นส่วนทางกลที่หมุนด้วยมอเตอร์ภายนอก</td></tr><tr><td>ข้อกำหนดการซีลสายไฟ (Conduit Seals)</td><td>มาตรฐาน NEC บังคับ ให้ต้องติดตั้ง Conduit Seals ที่กล่องต่อสายไฟ (Junction Box) เพื่อป้องกันของเหลวไหลซึมผ่านท่อร้อยสายไฟไปยังห้องควบคุม (Starter Room) เมื่อปลอกสเตเตอร์เกิดการรั่ว</td><td>ไม่มีข้อกำหนดบังคับ ทางกฎหมาย NEC เกี่ยวกับ Conduit Seals หรือระบบตัดการทำงานอัตโนมัติ</td></tr></tbody></table></div>
+<p>จากตารางเปรียบเทียบ จะเห็นได้ว่า Canned Motor Pump อยู่ภายใต้การกำกับดูแลของมาตรฐาน NEC โดยตรง ในขณะที่ Mag Drive Pump มักถูกจัดเกรดเป็นเพียงอุปกรณ์ทางกล อย่างไรก็ตาม ในมิติทางฟิสิกส์ ปั๊มทั้งสองประเภทต่างสร้างพลังงานความร้อนขึ้นภายในตัวเรือนอย่างหลีกเลี่ยงไม่ได้ในสภาวะการทำงานปกติ</p>
+<p>ประเด็นทางวิศวกรรมที่ต้องพิจารณาต่อคือ "พลังงานความร้อนแฝงที่เกิดขึ้นภายในปั๊มแม้ในสภาวะการทำงานปกติ เกิดขึ้นได้อย่างไร และระบบไหลเวียนระบายความร้อนดึงความร้อนนี้ออกไปได้อย่างไร?"</p>
+<h2 id="h-ปรากฏการณ์-eddy-current-heat-และพฤติกรรมความร้อน-eddy-curren">ปรากฏการณ์ Eddy Current Heat และพฤติกรรมความร้อน (Eddy Current Heat Generation &amp; Thermal Behavior)</h2>
+<p>ในการทำงานปกติของปั๊มไร้รอยรั่วที่มีปลอกกั้นเป็นโลหะ ความร้อนส่วนใหญ่ที่เกิดขึ้นภายในปั๊มไม่ได้มาจากแรงฟิคชันของตลับลูกปืนเพียงอย่างเดียว แต่เกิดจากปรากฏการณ์ทางแม่เหล็กไฟฟ้าที่เรียกว่า กระแสไฟฟ้าวน (Eddy Current Heat)</p>
+<h3>กลไกการเกิด Eddy Current Heat และตัวเลขความสูญเสียพลังงาน</h3>
+<p>เมื่อเส้นแรงแม่เหล็กที่มีการเปลี่ยนแปลงความเข้มเคลื่อนที่ตัดผ่านผนังกั้นที่เป็นโลหะ (Metallic Liner หรือ Containment Shell) จะกระตุ้นให้เกิดกระแสไฟฟ้าวนไหลรอบเนื้อโลหะ ปรากฏการณ์นี้เปลี่ยนพลังงานแม่เหล็กเป็นพลังงานความร้อนในผนังกั้นทันที (หากเลือกใช้ปลอกกั้นที่เป็นอโลหะ เช่น เซรามิก หรือคอมโพสิต การเกิด Eddy Current จะลดลงจนเกือบเป็นศูนย์)</p>
+<p>ใน Mag Drive Pump ที่ใช้ปลอกกั้นโลหะ ความสูญเสียจาก Eddy Current สูงถึงประมาณ 17% ของแรงม้าสูงสุดของชุดขับ (Maximum Rated Horsepower)</p>
+<ul><li>ตัวอย่างเชิงตัวเลข: ชุดขับแม่เหล็กขนาดพิกัด 20 hp จะสูญเสียพลังงานกลายเป็นความร้อนสะสมบริเวณปลอกกั้นสูงถึง 2 ถึง 3 kW</li></ul>
+<p>ในสภาวะการทำงานปกติ ความร้อนมหาศาลนี้จะไม่ทำให้อุณหภูมิปั๊มพุ่งสูงเกินค่า AIT (ปกติจะรักษาอุณหภูมิไว้ต่ำกว่า 400°F) เนื่องจากปั๊มถูกออกแบบให้มี วงจรการระบายความร้อนด้วยตัวของเหลวเอง (Internal Cooling Circuit)</p>
+<h3>การวิเคราะห์ตำแหน่งเซนเซอร์วัดอุณหภูมิ (Temperature Sensor Placement Mechanics)</h3>
+<p>ประสิทธิภาพในการตรวจวัดความร้อนของวงจรระบายความร้อนขึ้นอยู่กับตำแหน่งการติดตั้งเซนเซอร์อย่างมาก ซึ่งวิศวกรสามารถเปรียบเทียบรูปแบบการติดตั้งได้จากลักษณะทางกายภาพของปั๊ม:</p>
+<ul><li>การวัดอุณหภูมิ ณ ตำแหน่ง Exit Flow ของ Mag Drive Pump (Figure 1): เซนเซอร์ถูกติดตั้งบริเวณทางออกของของเหลวระบายความร้อนหลังจากไหลผ่านพื้นที่แม่เหล็กแล้ว การวัด ณ จุดนี้มีความไว (Sensitivity) สูงที่สุด เพราะของเหลวได้ดูดซับความร้อนจาก Eddy Current และตลับลูกปืนมาแบบเต็มที่</li><li>การวัดอุณหภูมิ ณ ตำแหน่ง Inlet Flow ของ Mag Drive Pump (Figure 2): เซนเซอร์ถูกติดตั้ง ณ จุดที่ของเหลวเพิ่งไหลเข้าสู่พื้นที่แม่เหล็ก ค่าอุณหภูมิที่วัดได้จะเปลี่ยนแปลงน้อยมาก ทำให้ระบบไม่สามารถตรวจจับความผิดปกติทางความร้อนได้ทันท่วงที</li></ul>
+<ul><li>การวัดอุณหภูมิ ณ ตำแหน่ง Rear Bearing Exit ของ Canned Motor Pump (Figure 3): การติดตั้งเซนเซอร์บริเวณทางออกของของเหลวระบายความร้อนด้านหลังสเตเตอร์ ช่วยให้ตรวจจับความร้อนที่เพิ่มขึ้นของขดลวดและโรเตอร์ได้ดี</li><li>ข้อจำกัดเชิงเทคนิค: แม้การวัด ณ ตำแหน่ง Figure 3 ใน Canned Motor Pump จะตอบสนองต่ออุณหภูมิได้ดี แต่ ไม่สามารถป้องกันสภาวะ Dry Running ได้มีประสิทธิภาพเท่ากับการใช้ระบบ Power Monitoring เนื่องจากความร้อนในสภาวะรันแห้งจะพุ่งสูงขึ้นรวดเร็วกว่าการถ่ายเทความร้อนมายังตัวเซนเซอร์</li></ul>
+<p>การไหลเวียนของของเหลวระบายความร้อนคือหัวใจที่พยุงเสถียรภาพทางความร้อนของปั๊มไว้ แล้ว "จะเกิดอะไรขึ้นเมื่อวงจรระบายความร้อนนี้หยุดชะงัก หรือของเหลวแห้งหายไป (Dry Running)?"</p>
+<h2 id="h-การวิเคราะห์ความเสี่ยงในสภาวะปั๊มแห้ง-dry-running-risks-ther">การวิเคราะห์ความเสี่ยงในสภาวะปั๊มแห้ง (Dry Running Risks &amp; Thermal Runaway)</h2>
+<p>สภาวะการรันแห้ง (Dry Running) หรือการสูญเสียการไหลในวงจรระบายความร้อน คือปรากฏการณ์ที่อันตรายที่สุดสำหรับปั๊มไร้รอยรั่ว เพราะมันจะเปลี่ยนอุปกรณ์ลำเลียงสารเคมีให้กลายเป็นแหล่งความร้อนสูงในเวลาอันสั้น</p>
+<p>⚠️ คำเตือนอันตรายขั้นวิกฤต: พฤติกรรม Thermal Runaway ใน Mag Drive Pump</p>
+<ul><li>อัตราการพุ่งขึ้นของอุณหภูมิ: เมื่อเกิดสภาวะ Dry Running อุณหภูมิบริเวณ Containment Shell โลหะของ Mag Drive Pump สามารถพุ่งสูงขึ้นจากอุณหภูมิใช้งานปกติไปถึง 800°F ถึง 1200°F ภายในเวลาเพียง 1 ถึง 2 นาที เท่านั้น</li><li>หลักฐานความเสียหายทางกายภาพ: ปั๊มที่ทำงานโดยไม่มีของเหลวระบายความร้อนเพียงไม่กี่นาที จะปรากฏ รอยวงสีฟ้าหม่น (Straw-blue rings) บนปลอกกั้นโลหะตรงบริเวณที่มีความเข้มสนามแม่เหล็กสูงสุด ซึ่งเป็นดรรชนีชี้วัดว่าเนื้อโลหะผ่านความร้อนสูงเกิน 900°F</li></ul>
+<ul><li>ความเสี่ยงต่อการรั่วไหลร้ายแรง: ความร้อนระดับนี้จะทำลายซีลปะเก็น ตลับลูกปืน และอาจทำให้ Containment Shell ทะลุ นำไปสู่การรั่วไหลหรือการปลดปล่อยสารเคมีอันตรายออกสู่สิ่งแวดล้อม (Spill or Release)</li></ul>
+<p>ลำดับความเสียหายที่เกิดจริงคือ อุณหภูมิพุ่งขึ้น 800°F ถึง 1,200°F → ผิวโลหะเริ่มเป็นรอยวงสีฟ้าหม่น (straw-blue) ที่เกิน 900°F → ปะเก็นและเปลือกพังจนสารเคมีรั่วออก</p>
+<h3>บทบาทที่แท้จริงของ Thermal Cut-out Switch ใน Canned Motor Pump</h3>
+<p>ตามมาตรฐาน NEC ขดลวดสเตเตอร์ของ Canned Motor Pump ต้องฝัง สวิตช์ตัดความร้อน (Thermal Cut-out Switch) ไว้ ณ จุดร้อนที่สุด (Hotspot) และบังคับให้ผู้ใช้งานต่อสวิตช์นี้เข้ากับวงจรตัดการทำงานของมอเตอร์ (Motor Starter Circuit)</p>
+<ul><li>วัตถุประสงค์ตามกฎหมาย: สวิตช์นี้ถูกติดตั้งไว้เพื่อ ปกป้องอุณหภูมิผิวภายนอก (Skin Temperature) ของกล่องสเตเตอร์ไม่ให้เกินพิกัด T-rating ตามมาตรฐาน NEC เพื่อป้องกันไม่ให้ปั๊มกลายเป็นแหล่งจุดติดไฟในบรรยากาศ Division 2</li><li>ข้อจำกัดเชิงวิศวกรรม: วิศวกรต้องตระหนักว่า Thermal Cut-out Switch นี้ มักไม่สามารถปกป้องปั๊มจากการพังทลาย (Destroyed) เมื่อเกิดสภาวะ Dry Running เนื่องจากเมื่อสวิตช์ตรวจพบความร้อนและตัดการทำงาน ตลับลูกปืนและชิ้นส่วนภายในมักจะได้รับความเสียหายอย่างหนักไปก่อนแล้ว</li></ul>
+<h3>ความย้อนแย้งเชิงกฎหมายในงานของเหลวความร้อนสูง (Regulatory Paradox in Heat Transfer Fluids)</h3>
+<p>ในอุตสาหกรรมเคมีที่ใช้ของเหลวถ่ายเทความร้อน (Heat Transfer Fluids) อุณหภูมิด้านขาเข้า (Suction Fluid) อาจสูงถึง 600°F ซึ่งสูงเกินค่า AIT ของไอระเหยไวไฟโดยรอบอยู่แล้วจากความร้อนของตัวสารเคมีเอง (Nonelectrical Heat Source ตาม NFPA 30) สภาวะนี้สร้างความย้อนแย้งในการตีความกฎหมาย NEC อย่างมาก:</p>
+<ul><li><strong>Canned Motor Pump (NEC Electrical Device)</strong> — ผิวปั๊มต้องไม่เกินพิกัดอุณหภูมิผิวที่บังคับใช้ ต้องเพิ่ม cooling jacket, water service lines และ thermal switch และการใช้ ceramic insulation อย่างเดียวมักถูกปฏิเสธ</li><li><strong>Mag Drive Pump (Non-Electrical Mechanical)</strong> — ได้รับยกเว้นจากกฎอุณหภูมิผิวทางไฟฟ้าของ NEC และไม่ต้องใช้น้ำหล่อเย็นหากแม่เหล็กรับอุณหภูมิ 600°F ได้</li></ul>
+<ul><li>ภาระทางกลของ Canned Motor Pump: เนื่องจากจัดเป็นอุปกรณ์ไฟฟ้า การใช้งานขดลวดหุ้มฉนวนเซรามิก (Ceramic Insulation) ที่ทนความร้อนสูงโดยตรง มักถูกปฏิเสธในการตีความมาตรฐาน NEC ของผู้ประกอบการหลายราย เพราะอุณหภูมิผิวปั๊มจะเกินมาตรฐาน ทางออกเดียวตามกฎหมายคือต้องติดตั้ง เสื้อทำความเย็น (Cooling Jacket) พร้อมลากสายน้ำระบายความร้อน และใช้ขดลวดสเตเตอร์แบบเดิมร่วมกับ Thermal Switch ซึ่งเป็นการเพิ่มความซับซ้อนทางกลิและต้นทุนอย่างมาก</li><li>ข้อยกเว้นของ Mag Drive Pump: ในทางกลับกัน Mag Drive Pump ถูกตีความว่าเป็นอุปกรณ์ทางกล จึงไม่อยู่ภายใต้ข้อกำหนดอุณหภูมิผิวของ NEC หากผู้ผลิตใช้แม่เหล็กที่ทนอุณหภูมิ 600°F ได้ ปั๊มก็สามารถทำงานได้โดยไม่ต้องต่อสายน้ำเย็นระบายความร้อนเพิ่มเติม</li></ul>
+<p>ความย้อนแย้งนี้ชี้ให้เห็นว่า กฎหมายทางไฟฟ้าระบุข้อบังคับที่ไม่เท่าเทียมกันระหว่างสองเทคโนโลยี จึงเป็นหน้าที่ของวิศวกรประยุกต์ที่จะต้องนำ "เทคโนโลยีการตรวจติดตามและระบบป้องกันความเสียหาย (Continuous Monitoring &amp; Safeguarding Strategies)" มาใช้อย่างเหมาะสมเพื่อปิดช่องโหว่ความปลอดภัย</p>
+<h2 id="h-ระบบตรวจติดตามและการป้องกันความเสียหาย-continuous-monitoring">ระบบตรวจติดตามและการป้องกันความเสียหาย (Continuous Monitoring &amp; Safeguarding Strategies)</h2>
+<p>เมื่อมาตรฐาน NEC ยังไม่ได้บังคับให้ Mag Drive Pump ต้องมีระบบตัดการทำงานอัตโนมัติ วิศวกรกระบวนการจึงต้องออกแบบระบบตรวจติดตาม (Continuous Monitoring) เพิ่มเติม เพื่อหยุดยั้งความเสียหายก่อนที่อุณหภูมิจะพุ่งสูงถึงขั้นวิกฤต</p>
+<h3>ตารางวิเคราะห์เทคโนโลยีการตรวจวัดความผิดปกติของปั๊มไร้รอยรั่ว</h3>
+<div class="tblwrap"><table><thead><tr><th>เทคโนโลยีการตรวจวัด</th><th>สภาวะที่ป้องกันได้ดี</th><th>ข้อจำกัดและข้อควรระวังวิกฤต</th></tr></thead><tbody><tr><td>1. Temperature Rise Monitoring (การตรวจจับอุณหภูมิที่เพิ่มขึ้น)</td><td>• สภาวะ Dead-head / Low flow • สภาวะ Dry Running • ช่องทางน้ำระบายความร้อนอุดตัน • สภาวะ Cavitation ขั้นรุนแรง</td><td>• ข้อควรระวัง Suction Sensor Placement: ต้องป้องกัน Suction Recirculation และ Solar Heating Differential • ไม่สามารถตรวจจับการล้มเหลวของตลับลูกปืนมอเตอร์ภายนอกได้</td></tr><tr><td>2. Flow &amp; Level Monitoring (การตรวจวัดการไหลและระดับ)</td><td>• การรันถังจ่ายแห้ง (Low Level) • การเปิด/ปิดวาล์วผิดพลาด (Closed Valves) • การทำงานเกินพิกัด (Over-flow)</td><td>• ไม่สามารถป้องกันสภาวะ Cavitation เบาๆ • ไม่สามารถตรวจจับช่องระบายความร้อนอุดตัน • ไม่ตอบสนองต่อการสึกหรอของตลับลูกปืนภายใน</td></tr><tr><td>3. Power Monitoring (การตรวจวัดกำลังไฟฟ้า kW)</td><td>• สภาวะ Dry Running • การปิดวาล์วด้าน Suction/Discharge • เหมาะสมที่สุดสำหรับสารกัดกร่อน/Slurry</td><td>• ต้องระวังคลื่นสัญญาณวิทยุรบกวน (RFI) • ต้องระวังพฤติกรรม Amp Draw Curve Flattening เมื่อมอเตอร์ทำงานช่วงโหลดต่ำ</td></tr></tbody></table></div>
+<h3>รายละเอียดเจาะลึกและข้อควรระวังในการติดตั้งระบบเซนเซอร์</h3>
+<h3>ข้อควรระวังในการติดตั้ง Suction Temperature Sensor (Suction Line Hazard Prevention)</h3>
+<p>ระบบ Temperature Rise Monitoring คำนวณค่าความต่างอุณหภูมิ (\Delta T) ระหว่างจุด Exit Flow บน Containment Shell กับท่อ Suction อย่างไรก็ตาม การติดตั้งเซนเซอร์ Suction มีอันตรายแอบแฝง 2 ประการที่นำไปสู่ค่าการวัดที่ผิดพลาด:</p>
+<ul><li>Suction Recirculation Effect: ในสภาวะ Dead-head หรือการไหลต่ำ ความร้อนจากตัวปั๊มสามารถถ่ายเทย้อนกลับขึ้นไปตามท่อ Suction หากติดตั้งเซนเซอร์ Suction ใกล้ตัวปั๊มเกินไป เซนเซอร์จะอ่านค่าอุณหภูมิสูงขึ้นตามไปด้วย ทำให้ค่าความต่างอุณหภูมิ (\Delta T) ไม่เพิ่มขึ้นตามจริง และระบบจะไม่สั่งทริปตัดการทำงาน วิธีแก้ไขคือต้องติดตั้งเซนเซอร์ Suction ให้ห่างจากตัวปั๊มเพียงพอ หรือติดตั้งไว้ ด้านเหนือของท่อกรอง (Upstream of Suction Basket Strainer) เพื่อแยกส่วนทางความร้อน</li><li>Solar Heating Differential (Thermal Lag): หากเลือกติดเซนเซอร์ Suction ไว้ที่ถังจ่าย (Supply Vessel) แสงแดดยามบ่ายจะแผ่ความร้อนทำให้อุณหภูมิในท่อ Suction ขนาดเล็กและตัวปั๊มสูงขึ้นเรื่อยๆ ขณะที่ของเหลวในถังขนาดใหญ่ยังมีอุณหภูมิเย็นอยู่ เมื่อเริ่มสตาร์ทปั๊ม ความต่างอุณหภูมินี้จะทำให้เกิดสัญญาณสั่งดับปั๊มผิดพลาด (False Shutdown on Start-up)</li></ul>
+<h3>การคำนวณจุดเดือดของของเหลวในวงจรระบายความร้อน (Cooling Circuit Boiling Point Margin)</h3>
+<p>การตั้งค่า Setpoint สำหรับ Temperature Rise Monitoring จะใช้วิธีนำค่าอุณหภูมิที่เพิ่มขึ้นปกติ (Normal Rise) มาบวกเพิ่ม โดยทั่วไปจะตั้งเตือน (Alarm) ที่ +10°C และสั่งตัดการทำงาน (Shutdown) ที่ +20°C เหนือค่าปกติ</p>
+<p>สิ่งสำคัญคือ วิศวกรต้องขอข้อมูล แรงดันภายในวงจรระบายความร้อน (Cooling Circuit Pressure) จากผู้ผลิต เพื่อนำมาคำนวณหาจุดเดือด (Boiling Point) ของสารเคมี ณ แรงดันนั้น และต้องกำหนดค่า Shutdown Setpoint ให้มี ระยะเผื่อปลอดภัยจากจุดเดือด (Boiling Point Margin) เสมอ เพื่อป้องกันไม่ให้ของเหลวเปลี่ยนสถานะเป็นก๊าซภายในตลับลูกปืน</p>
+<h3>ข้อจำกัดทางไฟฟ้าของ Power Monitoring (RFI &amp; Amp Draw Curve Flattening)</h3>
+<p>การตรวจวัดกำลังไฟฟ้า (kW) ที่ห้องสตาร์ทมอเตอร์ (Motor Starter Room) เป็นวิธีที่ไม่ต้องสัมผัสสารเคมี แต่มีข้อควรระวังคือ:</p>
+<ul><li>Radio Frequency Interference (RFI): อุปกรณ์ Power Monitor มีความไวต่อคลื่นวิทยุสื่อสารมือถือ (Portable Radios) ที่เจ้าหน้าที่ใช้ในโรงงาน ซึ่งอาจรบกวนสัญญาณและทำให้ปั๊มทริปดับได้</li><li>Amp Draw Curve Flattening: การตรวจวัดเพียงกระแสไฟฟ้า (Amp Draw) จะใช้ได้ดีก็ต่อเมื่อมอเตอร์ทำงานใกล้พิกัด Nameplate Rating (ช่วง 60% ถึง 90% BBP) หากปั๊มทำงานช่วงโหลดต่ำ เส้นโค้งความสัมพันธ์ระหว่าง Amp กับ Flow จะราบเรียบ (Flattens) ทำให้ไม่สามารถแยกแยะสภาวะ Dry Run ออกจากการทำงานปกติได้ จึงต้องเลือกใช้เครื่องวัดกำลังไฟฟ้าที่คำนวณค่าวัตต์จริง (True Power / kW Monitor)</li></ul>
+<h3>พฤติกรรมความเสียหายของตลับลูกปืน Carbide (Silicon/Tungsten Carbide Bearings)</h3>
+<p>แม้ตลับลูกปืน Silicon Carbide และ Tungsten Carbide จะมีความแข็งและทนทานต่อการสึกหรอสูงมาก แต่มีคุณลักษณะทางวัสดุศาสตร์คือ ความเปราะ (Brittleness) หากเกิดสภาวะ Dry Running หรือ Cavitation ตลับลูกปืน Carbide จะเกิด การแตกหักแบบทันทีทันใด (Sudden Mechanical Breakage) ต่างจากตลับลูกปืนคาร์บอน (Carbon Bearings) ที่ค่อยๆ สึกหรอ ดังนั้น ปั๊มที่ใช้ตลับลูกปืน Carbide จึงต้องการระบบ Continuous Monitoring ที่มีสปีดการตัดการทำงานอย่างรวดเร็วระดับวินาที</p>
+<p>ในทางปฏิบัติ การ Run-in ระบบ Monitoring ในช่วงแรกอาจสร้างความลำบากแก่ทีมปฏิบัติการเนื่องจากเหตุการณ์ False Shutdowns แต่ความอดทนในการปรับแต่งค่า Setpoint ร่วมกับผู้ผลิตจะช่วยรักษาปั๊มและป้องกันอุบัติเหตุได้อย่างยั่งยืน</p>
+<p>เพื่อประมวลเนื้อหาทั้งหมดไปสู่การประยุกต์ใช้งานจริง หัวข้อสุดท้ายจะสรุปเป็นแนวทางและเช็กลิสต์การตัดสินใจสำหรับวิศวกร</p>
+<h2 id="h-สรุปภาพรวมและแนวทางการตัดสินใจสำหรับผู้เริ่มต้น-summary-deci">สรุปภาพรวมและแนวทางการตัดสินใจสำหรับผู้เริ่มต้น (Summary &amp; Decision Checklist)</h2>
+<p>การใช้งานปั๊มเหวี่ยงหนีศูนย์แบบไร้รอยรั่วในอุตสาหกรรมเคมีอย่างปลอดภัย ต้องอาศัยการบูรณาการระหว่างข้อกำหนดทางกฎหมาย มาตรฐานความปลอดภัย และหลักฟิสิกส์ทางความร้อน</p>
+<h3>เช็กลิสต์ลำดับความสำคัญสำหรับการตัดสินใจเชิงวิศวกรรม (Decision Checklist)</h3>
+<ul><li>การแยกแยะขอบเขตของกฎหมาย NEC:</li><li>Canned Motor Pump: มี Thermal Cut-out Switch บังคับตาม NEC ซึ่งมีหน้าที่ป้องกันเฉพาะ <strong> Skin Temperature </strong> ภายนอกกล่องสเตเตอร์ ไม่ให้เกินพิกัด AIT แต่ไม่สามารถปกป้องชิ้นส่วนภายในปั๊มจากการพังทลายในสภาวะ Dry Run ได้</li></ul>
+<ul><li>Mag Drive Pump: ไม่อยู่ในบังคับข้อกำหนดอุปกรณ์ไฟฟ้าของ NEC ผู้ใช้งานจึง ต้องติดตั้งระบบ Continuous Monitoring เพิ่มเติมเอง เพื่อความปลอดภัย</li><li>ความตระหนักในสปีดของ Thermal Runaway:</li></ul>
+<ul><li>ต้องระลึกไว้เสมอว่า Mag Drive Pump ที่รันแห้ง อุณหภูมิ Containment Shell จะพุ่งสูงถึง 800°F – 1200°F ภายในเวลาเพียง 1 ถึง 2 นาที (เกิดรอย Straw-blue rings &gt;900°F) ซึ่งสร้างความเสี่ยงสูงสุดต่อการสารเคมีรั่วไหล</li><li>การเลือกใช้เทคโนโลยี Continuous Monitoring แบบบูรณาการ:</li></ul>
+<ul><li>ประยุกต์ใช้ Temperature Rise Monitoring (วัดความต่างอุณหภูมิ ณ จุด Exit Flow กับ Suction) ร่วมกับ Power Monitoring (kW Monitor) ในห้องควบคุม เพื่อปกป้องทั้งสภาวะ Dry Run, Dead-head, ช่องระบายความร้อนอุดตัน และตลับลูกปืน Carbide แตกหัก</li><li>การบริหารจัดการเซนเซอร์และ Setpoints:</li></ul>
+<ul><li>ป้องกันปัญหา Suction Recirculation โดยติดเซนเซอร์ Suction ให้ห่างจากปั๊มพอสมควร และระวังปัญหา Solar Heating ในถังจ่าย</li><li>คำนวณจุดเดือดของของเหลวจากแรงดันในวงจรระบายความร้อน (Cooling Circuit Pressure) และตั้งค่า Shutdown Setpoint ให้มี Boiling Point Margin ที่ปลอดภัย</li></ul>
+<h3>ข้อคิดเตือนใจปิดท้าย (Engineering Final Thought)</h3>
+<p>มาตรฐาน NEC ได้ถูกนำไปใช้อ้างอิงในกฎหมายของ OSHA ซึ่งวิศวกรทุกคนต้องปฏิบัติตามเป็นมาตรฐานขั้นต่ำ แต่เนื่องจากกฎหมายมักจะตามไม่ทันวิวัฒนาการของเทคโนโลยีทางกล การตีความกฎหมายและการออกแบบระบบความปลอดภัยจึง ไม่สามารถพึ่งพาเพียงแค่สามัญสำนึก (Common Sense) หรือคำกล่าวอ้างของผู้ผลิตรายใดรายหนึ่งได้</p>
+<p>กระบวนการทำงานที่ถูกต้องที่สุดคือการใช้วิธี "การทำงานเป็นทีม" (Team Approach) ที่ผสานความเชี่ยวชาญร่วมกันระหว่าง วิศวกรกระบวนการโรงงาน (Plant Engineer) ผู้เชี่ยวชาญด้านความปลอดภัย (Safety Specialist) และผู้ผลิตปั๊ม (Pump Manufacturer) เพื่อทำการวิเคราะห์ความเสี่ยง (Hazard Analysis) ปรับตั้ง Setpoints อย่างรอบคอบ และสร้างสถิติความปลอดภัยสูงสุดให้แก่อุตสาหกรรมกระบวนการเคมีอย่างแท้จริง</p>
+<h2 id="h-คำถามที่พบบ่อย">คำถามที่พบบ่อย</h2>
+<h3>ปั๊ม mag drive ต้องมี thermal cut-out switch ตาม NEC ไหม</h3>
+<p>ไม่ต้อง เพราะ NEC ไม่ได้บังคับกับ Mag Drive Pump ที่ถูกจัดเป็นอุปกรณ์ทางกล ไม่ใช่ Electrical Device จึงไม่มีข้อกำหนดเรื่อง Conduit Seals หรือระบบตัดการทำงานอัตโนมัติเหมือน Canned Motor Pump แต่การไม่มีข้อบังคับไม่ได้แปลว่าปลอดภัย วิศวกรต้องติดตั้งระบบ Continuous Monitoring เอง เช่น Temperature Rise Monitoring หรือ Power Monitoring เพื่อจับ dry run, dead-head และช่องระบายความร้อนอุดตัน</p>
+<h3>ปั๊ม mag drive รันแห้ง อุณหภูมิขึ้นถึงเท่าไร ภายในกี่นาที</h3>
+<p>อุณหภูมิที่ Containment Shell โลหะพุ่งขึ้นถึง 800°F ถึง 1200°F ภายในเวลาเพียง 1 ถึง 2 นาที นับจากเริ่มสูญเสียการไหลในวงจรระบายความร้อน ความร้อนระดับนี้ทิ้งรอยวงสีฟ้าหม่น (Straw-blue rings) ไว้บนปลอกกั้น ซึ่งบ่งชี้ว่าเนื้อโลหะผ่านความร้อนเกิน 900°F และเสี่ยงที่ซีลปะเก็น ตลับลูกปืน และ Containment Shell จะพังจนสารเคมีรั่วออกสู่สิ่งแวดล้อม</p>
+<h3>ปั๊มที่ติดตั้งในพื้นที่ Division 2 ต้องเลือก T-rating เท่าไร</h3>
+<p>ต้องเลือกให้อุณหภูมิผิวภายนอก (Skin Temperature) ของปั๊มไม่เกินค่า AIT ของสารในพื้นที่ เพราะไอระเหยที่สัมผัสผิวร้อนเกิน AIT จะจุดติดไฟทันที ตัวอย่างค่า AIT ที่ใช้ตั้งเกณฑ์ได้แก่ ไดเอทิลอีเธอร์และเฮปเทนต่ำกว่า 400°F เพนเทนและเฮกเซนต่ำกว่า 500°F ส่วนบิวเทนและอะเซทิลีนต่ำกว่า 600°F</p>
+<figure class="poster"><a href="img/sealless-hazardous-area.jpg" target="_blank" rel="noopener"><img src="img/sealless-hazardous-area.jpg" alt="โปสเตอร์สรุป: ปั๊มไร้ซีลในพื้นที่อันตราย: การแบ่งพื้นที่ตาม NEC และสิ่งที่เปลี่ยนในการเลือกปั๊ม" loading="lazy"></a><figcaption>โปสเตอร์สรุปบทความ — คลิกเพื่อเปิดรูปเต็ม</figcaption></figure>
+<!-- /prose -->
+<div class="authorbox">
+<div class="av">ป</div>
+<div>
+<h4>ปฏิภาณ สุขเสงี่ยม</h4>
+<p>Sales Engineer — EPS, Siamraj Public Company Limited — เขียนจากงานเลือกปั๊มและแก้ปัญหาหน้างานจริง</p>
+</div></div>
+<div class="cta-art">
+<h3>ให้ทีมวิศวกรช่วยตรวจระบบคุณไหม</h3>
+<p>ส่งข้อมูลท่อดูด ระดับน้ำ และอัตราการไหลมาให้ทีมวิศวกร FlowCore ตรวจ NPSH กับจุดทำงานให้ — ตอบกลับภายในวันทำการ</p>
+<a class="btn-art" href="../index.html#contact">ขอใบเสนอราคา</a>
+<a class="alt" href="../selector.html">ลองเลือกปั๊มเอง</a>
+</div>
+<div class="tags"><span>NEC</span><span>Division</span><span>Zone</span><span>NEC 500</span><span>พื้นที่อันตราย</span><span>dry run</span><span>ปั๊มไร้ซีล &amp; สารเคมี</span></div>
+</article>
+<aside class="toc"><b>ในบทความนี้</b><a href="#h-บทนำและแนวคิดพื้นฐานของปั๊มไร้รอยรั่ว-introduction-to-sealle">บทนำและแนวคิดพื้นฐานของปั๊มไร้รอยรั่ว (Introduction to Sealless Centrifugal Pumps)</a><a href="#h-การเปรียบเทียบโครงสร้างหลักและหลักการทำงาน-structural-archit">การเปรียบเทียบโครงสร้างหลักและหลักการทำงาน (Structural Architecture &amp; Working Principles)</a><a href="#h-ปรากฏการณ์-eddy-current-heat-และพฤติกรรมความร้อน-eddy-curren">ปรากฏการณ์ Eddy Current Heat และพฤติกรรมความร้อน (Eddy Current Heat Generation &amp; Thermal Behavior)</a><a href="#h-การวิเคราะห์ความเสี่ยงในสภาวะปั๊มแห้ง-dry-running-risks-ther">การวิเคราะห์ความเสี่ยงในสภาวะปั๊มแห้ง (Dry Running Risks &amp; Thermal Runaway)</a><a href="#h-ระบบตรวจติดตามและการป้องกันความเสียหาย-continuous-monitoring">ระบบตรวจติดตามและการป้องกันความเสียหาย (Continuous Monitoring &amp; Safeguarding Strategies)</a><a href="#h-สรุปภาพรวมและแนวทางการตัดสินใจสำหรับผู้เริ่มต้น-summary-deci">สรุปภาพรวมและแนวทางการตัดสินใจสำหรับผู้เริ่มต้น (Summary &amp; Decision Checklist)</a><a href="#h-คำถามที่พบบ่อย">คำถามที่พบบ่อย</a><div class="peers"><b>บทความในหมวดเดียวกัน</b><a href="sealless-pump-selection.html">ปั๊มไร้ซีล: Canned Motor กับ Magnetic Drive ต่างกันตรงไหน และเลือกแบบไหน</a><a href="hydrofluoric-acid-pump.html">ปั๊มสำหรับกรดไฮโดรฟลูออริก (HF): วัสดุที่อยู่ไม่ได้ และตัวเลือกที่อยู่ได้</a><a href="magnetic-drive-pump.html">Magnetic Drive Pump: Secondary Containment, ต้นทุนตลอดอายุ และการอ่านอาการเสีย</a><a href="magnetic-coupling.html">คับปลิ้งแม่เหล็กในปั๊มไร้รัว: แบบ Face-to-Face กับ Co-axial ต่างกันตรงไหน</a></div></aside>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="fbottom" style="border-top:1px solid var(--line);margin-top:40px;padding:22px 0;font-size:13px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px">
+      <span>© 2026 Siamraj Public Company Limited · FlowCore</span>
+      <span>ตัวเลขเส้นโค้งอ้างอิงจากผลทดสอบผู้ผลิต · ควรยืนยันด้วยโปรแกรมเลือกปั๊ม</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

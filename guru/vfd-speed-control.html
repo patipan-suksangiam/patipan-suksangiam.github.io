@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VFD กับปั๊มหอยโข่ง: ความถี่ แรงดัน ทอร์ก และกำลังเปลี่ยนไปอย่างไร | Pump Guru — FlowCore</title>
+<meta name="description" content="VFD ไม่ได้แค่หมุนช้าลง — แรงดันตกตามกำลังสองของความเร็ว กำลังกินตามกำลังสาม และมอเตอร์ต้องรับความร้อนเพิ่มเมื่อหมุนช้า บทความนี้อธิบายความสัมพันธ์ที่ต้องเข้าใจก่อนตั้งค่า พร้อมข้อจำกัดด้านฮาร์มอนิกและสภาพแวดล้อม">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+<style>
+.art-hero{padding:44px 0 8px;background:linear-gradient(180deg,#F4F7F9 0%,#fff 100%);border-bottom:1px solid var(--line)}
+.art-hero .eyebrow{display:inline-block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--aqua);font-weight:600;margin-bottom:12px}
+.art-hero h1{font-size:clamp(26px,3.4vw,40px);line-height:1.28;max-width:900px;color:var(--navy)}
+.art-meta{display:flex;flex-wrap:wrap;gap:18px;margin-top:18px;font-size:13px;color:var(--muted)}
+.art-meta .pill{background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-weight:600;color:var(--navy)}
+.crumb{font-size:13px;color:var(--muted);padding:16px 0 0}
+.crumb a{color:var(--blue)}
+.art-wrap{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:48px;padding:36px 0 64px;align-items:start}
+@media(max-width:900px){.art-wrap{grid-template-columns:1fr;gap:24px} aside.toc{display:none}}
+article.prose{max-width:760px;font-size:16.5px}
+article.prose h2{margin:38px 0 14px;font-size:clamp(20px,2.2vw,26px);line-height:1.35;color:var(--navy);scroll-margin-top:90px}
+article.prose h3{margin:26px 0 10px;font-size:18px;color:var(--navy)}
+article.prose p{margin:0 0 16px}
+article.prose>p:first-of-type{font-size:17.5px;background:#F4F7F9;border-left:3px solid var(--aqua);padding:16px 20px;border-radius:0 4px 4px 0}
+article.prose ul,article.prose ol{margin:0 0 18px 22px}
+article.prose li{margin-bottom:8px}
+article.prose blockquote{margin:0 0 18px;padding:12px 18px;border-left:3px solid var(--blue-brand);background:#F4F7F9;color:#33475a}
+article.prose code{font-family:"IBM Plex Mono",monospace;font-size:.92em;background:#EEF3F7;padding:1px 6px;border-radius:3px}
+article.prose pre{background:#0F2233;color:#E8F0F6;padding:16px;border-radius:5px;overflow-x:auto;margin:0 0 18px}
+article.prose pre code{background:none;color:inherit;padding:0}
+.tblwrap{overflow-x:auto;margin:0 0 22px;border:1px solid var(--line);border-radius:5px}
+article.prose table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:420px}
+article.prose th{background:var(--navy);color:#fff;text-align:left;padding:10px 14px;font-weight:600}
+article.prose td{padding:9px 14px;border-top:1px solid var(--line)}
+article.prose tbody tr:nth-child(even){background:#FAFCFD}
+aside.toc{position:sticky;top:96px;font-size:13.5px;border-left:1px solid var(--line);padding-left:18px}
+aside.toc b{display:block;margin-bottom:10px;color:var(--navy);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+aside.toc a{display:block;padding:5px 0;color:var(--muted);line-height:1.45;border-left:2px solid transparent;padding-left:10px;margin-left:-12px}
+aside.toc a:hover{color:var(--blue);border-left-color:var(--aqua)}
+.authorbox{margin:40px 0 0;padding:20px;border:1px solid var(--line);border-radius:6px;background:#fff;display:flex;gap:16px;align-items:flex-start}
+.authorbox .av{flex:0 0 52px;height:52px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:18px}
+.authorbox h4{font-size:15px;color:var(--navy);margin-bottom:4px}
+.authorbox p{font-size:13.5px;color:var(--muted);margin:0}
+.cta-art{margin:36px 0 0;padding:26px;border-radius:6px;background:var(--navy);color:#fff}
+.cta-art h3{color:#fff;margin:0 0 8px;font-size:20px}
+.cta-art p{color:#C9D6E2;font-size:14.5px;margin:0 0 16px}
+.cta-art .btn-art{display:inline-flex;align-items:center;height:42px;padding:0 20px;border-radius:4px;background:var(--aqua);color:#fff;font-weight:600;font-size:14.5px;margin-right:10px}
+.cta-art a.alt{color:#fff;text-decoration:underline;font-size:14.5px}
+.tags{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-size:12.5px;background:#EEF3F7;color:#33475a;border-radius:999px;padding:4px 12px}
+.art-band{background:#EEF3F7;border-bottom:1px solid var(--line);overflow:hidden}
+.art-band img{display:block;width:100%;height:clamp(190px,26vw,360px);object-fit:cover;object-position:center 18%}
+.poster{margin:40px 0 0;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fff}
+.poster img{display:block;width:100%;height:auto}
+.poster figcaption{font-size:13px;color:var(--muted);padding:10px 14px;border-top:1px solid var(--line);background:#FAFCFD}
+.fig{margin:0 0 22px}
+.fig img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:5px}
+.fig figcaption{font-size:13px;color:var(--muted);padding-top:8px}
+.peers{margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+.peers b{display:block;margin-bottom:8px;color:var(--navy);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.peers a{display:block;padding:4px 0;color:var(--muted);font-size:13px;line-height:1.45}
+.peers a:hover{color:var(--blue)}
+</style>
+<!-- calc-assets -->
+<!-- ai-layer:start (generated by scripts/build_ai_layer.py) -->
+<!-- AI/LLM layer: llms.txt · llms-full.txt · md/ · JSON-LD -->
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta name="author" content="Siamraj Public Company Limited">
+<link rel="alternate" type="text/markdown" href="../md/guru/vfd-speed-control.md">
+<link rel="canonical" href="https://www.flowcore-waterpump.com/guru/vfd-speed-control.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="FlowCore — Siamraj PLC">
+<meta property="og:title" content="VFD กับปั๊มหอยโข่ง: ความถี่ แรงดัน ทอร์ก และกำลังเปลี่ยนไปอย่างไร | Pump Guru — FlowCore">
+<meta property="og:description" content="VFD ไม่ได้แค่หมุนช้าลง — แรงดันตกตามกำลังสองของความเร็ว กำลังกินตามกำลังสาม และมอเตอร์ต้องรับความร้อนเพิ่มเมื่อหมุนช้า บทความนี้อธิบายความสัมพันธ์ที่ต้องเข้าใจก่อนตั้งค่า พร้อมข้อจำกัดด้านฮาร์มอนิกและสภาพแวดล้อม">
+<meta property="og:url" content="https://www.flowcore-waterpump.com/guru/vfd-speed-control.html">
+<meta property="og:image" content="https://www.flowcore-waterpump.com/guru/img/vfd-speed-control.jpg">
+<meta name="twitter:image" content="https://www.flowcore-waterpump.com/guru/img/vfd-speed-control.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="VFD กับปั๊มหอยโข่ง: ความถี่ แรงดัน ทอร์ก และกำลังเปลี่ยนไปอย่างไร | Pump Guru — FlowCore">
+<meta name="twitter:description" content="VFD ไม่ได้แค่หมุนช้าลง — แรงดันตกตามกำลังสองของความเร็ว กำลังกินตามกำลังสาม และมอเตอร์ต้องรับความร้อนเพิ่มเมื่อหมุนช้า บทความนี้อธิบายความสัมพันธ์ที่ต้องเข้าใจก่อนตั้งค่า พร้อมข้อจำกัดด้านฮาร์มอนิกและสภาพแวดล้อม">
+<link rel="alternate" type="application/rss+xml" title="Pump Guru — FlowCore" href="https://www.flowcore-waterpump.com/feed.xml">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://www.flowcore-waterpump.com/#organization",
+   "name": "Siamraj Public Company Limited",
+   "alternateName": "FlowCore",
+   "email": "pump@siamrajplc.com",
+   "telephone": "02 743 5010",
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "289/9 Moo 10, Old Rain Way Road, Samrong, Phrapradaeng, Samutprakarn 10130",
+    "addressLocality": "Samut Prakan",
+    "addressCountry": "TH"
+   },
+   "url": "https://www.flowcore-waterpump.com/"
+  },
+  {
+   "@type": "BlogPosting",
+   "headline": "VFD กับปั๊มหอยโข่ง: ความถี่ แรงดัน ทอร์ก และกำลังเปลี่ยนไปอย่างไร",
+   "description": "VFD ไม่ได้แค่หมุนช้าลง — แรงดันตกตามกำลังสองของความเร็ว กำลังกินตามกำลังสาม และมอเตอร์ต้องรับความร้อนเพิ่มเมื่อหมุนช้า บทความนี้อธิบายความสัมพันธ์ที่ต้องเข้าใจก่อนตั้งค่า พร้อมข้อจำกัดด้านฮาร์มอนิกและสภาพแวดล้อม",
+   "inLanguage": "th-TH",
+   "datePublished": "2026-12-08",
+   "dateModified": "2026-12-08",
+   "author": {
+    "@type": "Person",
+    "name": "ปฏิภาณ สุขเสงี่ยม",
+    "jobTitle": "Sales Engineer — EPS, Siamraj Public Company Limited",
+    "worksFor": {
+     "@id": "https://www.flowcore-waterpump.com/#organization"
+    }
+   },
+   "publisher": {
+    "@id": "https://www.flowcore-waterpump.com/#organization"
+   },
+   "articleSection": "เลือกปั๊ม & Hydraulics",
+   "keywords": "ใช้ VFD กับปั๊มหอยโข่งต้องคำนึงถึงอะไร",
+   "isPartOf": {
+    "@id": "https://www.flowcore-waterpump.com/guru/#blog"
+   },
+   "audience": {
+    "@type": "Audience",
+    "audienceType": "Thai engineers and maintenance technicians",
+    "geographicArea": {
+     "@type": "Country",
+     "name": "Thailand"
+    }
+   },
+   "about": [
+    {
+     "@type": "Thing",
+     "name": "Centrifugal pump"
+    },
+    {
+     "@type": "Thing",
+     "name": "Net positive suction head"
+    }
+   ],
+   "image": [
+    "https://www.flowcore-waterpump.com/guru/img/vfd-speed-control.jpg"
+   ],
+   "@id": "https://www.flowcore-waterpump.com/guru/vfd-speed-control.html#article",
+   "url": "https://www.flowcore-waterpump.com/guru/vfd-speed-control.html",
+   "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://www.flowcore-waterpump.com/guru/vfd-speed-control.html"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "inLanguage": "th-TH",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "มอเตอร์ที่ต่อกับ VFD ต้องลดพิกัดลงกี่เปอร์เซ็นต์",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "ต้องลดพิกัดการใช้งานที่ภาระเต็ม (Full load) ลงประมาณ 3% ถึง 10% ขึ้นอยู่กับประเภทและเทคโนโลยีของ VFD ที่เลือกใช้ เพราะรูปคลื่นไฟฟ้าที่ไม่เป็นระเบียบและแรงบิดกระพือ (Torque Ripple) ทำให้มอเตอร์ร้อนกว่าการต่อไฟตรง หากเลือกใช้มอเตอร์ประสิทธิภาพสูงที่มีขดลวดทองแดงเพิ่มขึ้น จะช่วยชดเชยความร้อนส่วนนี้และยกระดับประสิทธิภาพโดยรวม"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "ปั๊มหอยโข่งควรเลือก VFD แบบ Variable Torque หรือ Constant Torque",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "ปั๊มหอยโข่งจัดอยู่ในภาระประเภท Variable Torque จึงเลือกใช้ VFD ที่รองรับกระแสเกินได้ 110% ของกระแสพิกัดเป็นเวลา 1 นาทีได้ ส่วนแบบ Constant Torque ที่รองรับกระแสเกิน 150% ขึ้นไปของกระแสพิกัดเป็นเวลา 1 นาทีนั้นเหมาะกับภาระที่ต้องการแรงบิดเริ่มต้นสูงหรือปั๊มประเภท Positive Displacement มากกว่า"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "ตั้งความถี่ VFD เกิน 60 Hz ได้ไหม",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "ตั้งได้ แต่เมื่อสูงกว่าความถี่พิกัด (60 Hz) แรงดันไม่สามารถเพิ่มได้อีก ทอร์กจึงลดลงและกำลังคงที่ ในทางไฟฟ้ามอเตอร์เหนี่ยวนำทำงานได้สูงถึงประมาณ 90 Hz แต่ข้อจำกัดของตลับลูกปืนและการสมดุลของโรเตอร์อาจจำกัดความเร็วที่ปลอดภัยไว้ต่ำกว่านั้น และหากใช้มอเตอร์ dual-voltage 230 V / 460 V ต่อสายสำหรับ 230 V แล้วไต่แรงดันถึง 460 V ที่ 120 Hz จะรักษาทอร์กคงที่ได้ถึง 120 Hz หรือเพิ่มความเร็วรอบขึ้นเป็น 2 เท่า"
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://www.flowcore-waterpump.com/index.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Pump Guru — VFD กับปั๊มหอยโข่ง: ความถี่ แรงดัน ทอร์ก และกำลังเปลี่ยนไปอย่างไร",
+     "item": "https://www.flowcore-waterpump.com/guru/vfd-speed-control.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<!-- ai-layer:end -->
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="../index.html"><img src="../flowcore-logo.png" alt="FlowCore"></a>
+    <nav class="nav-links">
+      <a href="../index.html#products">ผลิตภัณฑ์</a>
+      <a href="../selector.html">โปรแกรมเลือกปั๊ม</a>
+      <a href="../tdh.html">คำนวณ TDH</a>
+      <a href="index.html">Pump Guru</a>
+      <a href="calculators.html">เครื่องมือคำนวณ</a>
+      <a href="../index.html#contact">ติดต่อ</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-ghost" href="../index.html#contact">ขอใบเสนอราคา</a>
+      <a class="btn btn-primary" href="../selector.html">เลือกปั๊ม</a>
+    </div>
+  </div>
+</header>
+
+<div class="art-hero"><div class="wrap">
+<div class="crumb"><a href="../index.html">หน้าแรก</a> › <a href="index.html">Pump Guru</a> › <a href="index.html#c-sizing">เลือกปั๊ม &amp; Hydraulics</a></div>
+<span class="eyebrow" style="margin-top:18px">เลือกปั๊ม &amp; Hydraulics</span>
+<h1>VFD กับปั๊มหอยโข่ง: ความถี่ แรงดัน ทอร์ก และกำลังเปลี่ยนไปอย่างไร</h1>
+<div class="art-meta">
+<span class="pill">เลือกปั๊ม &amp; Hydraulics</span>
+<span>อ่านประมาณ 14 นาที</span>
+<span>โดย ปฏิภาณ สุขเสงี่ยม</span>
+<span>ปรับปรุง 2026-12-08</span>
+</div>
+</div></div>
+
+<div class="wrap art-wrap">
+<article class="prose">
+<h2 id="h-บทนำ-ทำความรู้จักกับ-variable-frequency-drive-vfd">บทนำ: ทำความรู้จักกับ Variable Frequency Drive (VFD)</h2>
+<p>ในการทำงานของระบบมอเตอร์ไฟฟ้ากระแสสลับ (AC Motor) แบบดั้งเดิม การปรับปริมาณการไหลหรือภาระงานมักทำได้โดยการใช้ใช้วาล์วหรี่ (Throttling Valve) ซึ่งเป็นการสูญเสียพลังงานโดยเปล่าประโยชน์ แต่เทคโนโลยี Variable Frequency Drive (VFD) เข้ามาปฏิวัติกระบวนการนี้ โดย VFD ทำหน้าที่ปรับเปลี่ยนความเร็วรอบของมอเตอร์ไฟฟ้าให้ได้ระดับการทำงานที่ต้องการอย่างแม่นยำตามภาระงานจริง</p>
+<p>หลักการแปลงพลังงานไฟฟ้าของ VFD เริ่มจากการรับกระแสไฟฟ้าสลับ (AC) จากแหล่งจ่ายไฟหลัก เข้ามาแปลงให้เป็นกระแสตรง (DC) ก่อน ผ่านวงจรเรกติไฟเออร์ (Rectifier) จากนั้นระบบจะทำการอินเวิร์ต (Invert) หรือแปลงกระแสตรงนั้นกลับไปเป็นกระแสสลับ (AC) ที่สามารถควบคุมและปรับค่าความถี่ (Frequency) รวมถึงแรงดันไฟฟ้า (Voltage) ได้ตามที่ต้องการ ผ่านอุปกรณ์สารกึ่งตัวนำ (Semiconductors) เพื่อส่งต่อไปยังมอเตอร์</p>
+<p>เปรียบเทียบให้เห็นภาพ: การควบคุมแรงดันหรือการไหลแบบดั้งเดิมโดยใช้วาล์วหรี่ เปรียบเสมือนการขับรถยนต์โดยเหยียบคันเร่งไว้มิดตลอดเวลาแล้วใช้การเหยียบเบรกเพื่อชะลอความเร็ว แต่การใช้ VFD เปรียบเสมือนการปรับระดับการเหยียบคันเร่งโดยตรงเพื่อให้รถวิ่งด้วยความเร็วที่พอดี ช่วยขจัดความร้อนและพลังงานส่วนเกินที่ต้องสูญเสียไปในรูปของความร้อนและเสียงรบกวนได้อย่างมีประสิทธิภาพ</p>
+<p>การเข้าใจหลักการแปลงพลังงานไฟฟ้าของ VFD เป็นเพียงจุดเริ่มต้น ถัดไปเราจะมาเจาะลึกสมการฟิสิกส์และความสัมพันธ์ทางไฟฟ้าระหว่างความถี่ แรงดัน แรงบิด (ทอร์ก) และกำลังไฟฟ้าของมอเตอร์</p>
+<h2 id="h-สมการและความสัมพันธ์สำคัญ-ความถี่-แรงดันไฟฟ้า-ทอร์ก-และกำลัง">สมการและความสัมพันธ์สำคัญ: ความถี่, แรงดันไฟฟ้า, ทอร์ก และกำลังไฟฟ้า</h2>
+<p>การควบคุมมอเตอร์ไฟฟ้ากระแสสลับด้วย VFD มีความสัมพันธ์ทางไฟฟ้าและกลศาสตร์พื้นฐานที่สำคัญ 3 ประการ ดังนี้:</p>
+<ul><li>ความเร็วรอบพิกัด (Nominal Speed): ขึ้นอยู่กับความถี่ของกระแสไฟฟ้าและจำนวนขั้วแม่เหล็ก (Poles) ของมอเตอร์ Nominal Speed = 2 × Hz × 60/\# of Poles</li><li>ความสามารถในการสร้างทอร์ก (Torque Capability): เป็นฟังก์ชันของอัตราส่วนแรงดันไฟฟ้าต่อความถี่ (Volts/Hz) Torque Capability = f(Volts/Hz)</li></ul>
+<ul><li>ความสามารถในการสร้างกำลังไฟฟ้า (Horsepower Capability): เป็นฟังก์ชันของผลคูณระหว่างทอร์กและความเร็วรอบ HP Capability = f(Torque × Speed)</li></ul>
+<p>พฤติกรรมของมอเตอร์ไฟฟ้าสามารถแบ่งออกเป็น 2 ช่วงการทำงานตามระดับความถี่ ดังตารางเปรียบเทียบต่อไปนี้:</p>
+<div class="tblwrap"><table><thead><tr><th>ช่วงการทำงาน (Operating Region)</th><th>อัตราส่วน Volts/Hz</th><th>ความสามารถในการสร้างทอร์ก (Torque Capability)</th><th>ความสามารถในการสร้างกำลัง (HP Capability)</th></tr></thead><tbody><tr><td>ต่ำกว่าหรือเท่ากับ Nameplate Frequency (ความถี่พิกัด ปกติ 60 Hz)</td><td>คงที่ (Constant Volts/Hz)</td><td>คงที่ (Constant Torque)</td><td>เพิ่มขึ้นแบบเส้นตรงจาก 0 จนถึง Full HP</td></tr><tr><td>สูงกว่า Nameplate Frequency (มากกว่า 60 Hz ขึ้นไป)</td><td>ลดลง (แรงดันไม่สามารถเพิ่มได้อีก)</td><td>ลดลง (Falling Torque)</td><td>คงที่ (Constant HP)</td></tr></tbody></table></div>
+<p>หมายเหตุ: ในทางไฟฟ้า มอเตอร์เหนี่ยวนำสามารถทำงานได้สูงถึงประมาณ 90 Hz ในสภาวะนี้ แต่ข้อจำกัดทางกลศาสตร์ เช่น รับภาระของตลับลูกปืน (Bearing Loads) และการสมดุลของโรเตอร์ อาจจำกัดความเร็วรอบที่ปลอดภัยไว้ต่ำกว่า 90 Hz</p>
+<p>เชิงลึกวิศวกรรม: เทคนิคการต่อสายแบบ 230V/460V เพื่อขยายช่วงทอร์กคงที่ (Extended Constant Torque) ในทางปฏิบัติ เราสามารถใช้ VFD ขยายช่วงทอร์กคงที่ไปจนถึง 120 Hz ได้ โดยใช้มอเตอร์มาตรฐานแบบ Dual-Voltage ที่ระบุพิกัด 230 V / 460 V ที่ 60 Hz นำมาต่อสายภายในมอเตอร์สำหรับแรงดัน 230 V ที่ 60 Hz จากนั้นตั้งค่า VFD ให้จ่ายแรงดันไต่ระดับเพิ่มขึ้นตามความถี่จนถึง 460 V ที่ 120 Hz การทำเช่นนี้จะรักษาอัตราส่วน Volts/Hz ให้คงที่ได้ถึง 120 Hz ส่งผลให้มอเตอร์สามารถสร้างทอร์กคงที่ได้ต่อเนื่อง เพิ่มกำลังไฟฟ้า (Horsepower) และความเร็วรอบขึ้นเป็น 2 เท่า! อย่างไรก็ตาม ต้องตรวจสอบกับผู้ผลิตมอเตอร์ก่อนเสมอว่ามอเตอร์มีความแข็งแรงทางกลและระบายความร้อนได้เพียงพอ</p>
+<p>เมื่อเข้าใจความสัมพันธ์ทางไฟฟ้าและการทำงานเหนือความถี่พิกัดแล้ว ถัดไปเราจะพิจารณาผลกระทบด้านความร้อน แรงบิดกระพือ และหลักการเลือกมอเตอร์ไฟฟ้าให้เหมาะสม</p>
+<h2 id="h-ผลกระทบด้านความร้อนและการเลือกมอเตอร์ไฟฟ้า">ผลกระทบด้านความร้อนและการเลือกมอเตอร์ไฟฟ้า</h2>
+<p>มอเตอร์ไฟฟ้าที่ต่อใช้งานร่วมกับ VFD จะมีอุณหภูมิในการทำงานสูงกว่าการต่อเข้ากับแหล่งจ่ายไฟฟ้าโดยตรง (Across-the-line) สาเหตุหลักมาจาก:</p>
+<ul><li>รูปแบบรูปคลื่นไฟฟ้าที่ไม่เป็นระเบียบ (Irregular Waveforms): เกิดจากการสวิตช์กระแสไฟฟ้าของสารกึ่งตัวนำใน VFD ทำให้เกิดความร้อนสะสมเพิ่มเติมในขดลวดมอเตอร์</li><li>แรงบิดกระพือ (Torque Ripple): การสวิตช์กระแสไฟฟ้าสร้างความผันผวนของแรงบิดในระดับความถี่สูง (Torsional Excitation) ตัวอย่างเช่น มอเตอร์ขนาด 200 HP ที่ขับด้วย VFD อาจมีแรงบิดแกว่งสลับไปมาระหว่าง 250 ft-lb ถึง 340 ft-lb ด้วยความถี่สูงถึง 21,000 ครั้งต่อนาที (Cycles Per Minute) ซึ่งสร้างความเค้นทางกลและอุณหภูมิสะสมในมอเตอร์</li></ul>
+<p>ข้อแนะนำในการเลือกและใช้งานมอเตอร์ไฟฟ้ากับ VFD มีดังนี้:</p>
+<ul><li>การลดพิกัดใช้งาน (Derating): เพื่อป้องกันไม่ให้มอเตอร์ร้อนจัดจนฉนวนเสื่อมสภาพ จำเป็นต้องลดพิกัดการใช้งานของมอเตอร์ที่ภาระเต็ม (Full load) ลงประมาณ 3% ถึง 10% ขึ้นอยู่กับประเภทและเทคโนโลยีของ VFD ที่เลือกใช้</li><li>การเลือกใช้มอเตอร์ประสิทธิภาพสูง (High Efficiency Motor): ความร้อนที่เพิ่มขึ้นส่งผลให้ประสิทธิภาพรวมลดลง การเลือกใช้มอเตอร์ประสิทธิภาพสูง ซึ่งมีการเพิ่มปริมาณขดลวดทองแดง (Extra Copper) จะช่วยลดสูญเสียจากความต้านทานไฟฟ้า (I^2R losses) จึงช่วยชดเชยความร้อนและยกระดับประสิทธิภาพการทำงานร่วมกับ VFD</li></ul>
+<ul><li>พื้นที่อันตรายและเสี่ยงต่อการระเบิด (Hazardous Environments): ในพื้นที่ควบคุม เช่น Class I, Division 1 (Groups C และ D) อุณหภูมิพื้นผิว (Skin Temperature) ของมอเตอร์มาตรฐานที่ทำงานร่วมกับ VFD อาจสูงเกินจุดติดไฟอัตโนมัติ (Autoignition Temperature) ของก๊าซไวไฟ ดังนั้น ต้องเลือกใช้มอเตอร์ที่ระบุพิกัดสำหรับพื้นที่อันตรายและใช้งานร่วมกับ Matched VFD (VFD ที่ได้รับการรับรองคู่กันจากผู้ผลิตรายเดียวกัน) เท่านั้น</li></ul>
+<p>นอกจากเรื่องความร้อนและการเลือกมอเตอร์แล้ว สภาพแวดล้อมรอบตัวเครื่อง VFD พิกัดกำลังของ VFD และลักษณะของแหล่งจ่ายไฟฟ้าหลักก็เป็นปัจจัยสำคัญที่ไม่ควรมองข้าม</p>
+<h2 id="h-ข้อจำกัดด้านสภาพแวดล้อมและข้อควรระวังในระบบจ่ายไฟ">ข้อจำกัดด้านสภาพแวดล้อมและข้อควรระวังในระบบจ่ายไฟ</h2>
+<p>การติดตั้งและใช้งาน VFD ให้มีเสถียรภาพและมีอายุการใช้งานยาวนาน จำเป็นต้องคำนึงถึงข้อจำกัดทางกายภาพและสภาพแวดล้อมดังต่อไปนี้:</p>
+<ul><li>สถานที่ติดตั้ง (Location):</li><li>ควรติดตั้ง VFD ภายในอาคาร (Indoors) เนื่องจากตู้ครอบป้องกันสภาพแวดล้อมภายนอกอาคารมีราคาสูงมาก (อาจสูงถึงหลายพันดอลลาร์)</li></ul>
+<ul><li>ตัวเครื่อง VFD สามารถเดินสายไฟห่างจากมอเตอร์ได้ระยะทางหลายร้อยฟุต จึงวาง VFD ไว้ในห้องควบคุมในร่มได้แม้ตัวมอเตอร์จะติดตั้งอยู่กลางแจ้ง</li><li>การลดพิกัดเนื่องจากอุณหภูมิและความสูง (Temperature &amp; Altitude Derating):</li></ul>
+<ul><li>อุณหภูมิ: ต้องลดพิกัด (Derate) การทำงานของ VFD หากติดตั้งในพื้นที่ที่มีอุณหภูมิแวดล้อมเกิน 104^\circF (40^\circC)</li><li>ระดับความสูง: ต้องลดพิกัด (Derate) หากติดตั้งในพื้นที่ที่สูงกว่าระดับน้ำทะเลเกิน 3,300 ฟุต (1,000 เมตร) เนื่องจากความหนาแน่นของอากาศลดลง ทำให้การระบายความร้อนด้อยลง</li></ul>
+<ul><li>ประเภทการทนกระแสเกินของ VFD (Variable Torque vs. Constant Torque Ratings):</li><li>Variable Torque VFD: รองรับกระแสเกินได้ 110\% ของกระแสพิกัดเป็นเวลา 1 นาที เหมาะสำหรับภาระประเภทปั๊มหอยโข่ง (Centrifugal Pumps) และพัดลม</li></ul>
+<ul><li>Constant Torque VFD: รองรับกระแสเกินได้ 150\% ขึ้นไปของกระแสพิกัดเป็นเวลา 1 นาที เหมาะสำหรับภาระที่ต้องการแรงบิดเริ่มต้นสูง หรือปั๊มประเภท Positive Displacement</li><li>ข้อควรระวังเกี่ยวกับระบบจ่ายไฟ (Power Supply Precautions):</li></ul>
+<ul><li>VFD มีความไวต่อความไม่สม่ำเสมอของแรงดันและขนาดความแข็งกระด้าง (Stiffness) ของระบบไฟฟ้า</li><li>หากหม้อแปลงจ่ายไฟหลักมีขนาดใหญ่มาก (High KVA) อาจจำเป็นต้องติดตั้ง Line Reactor หรือ Isolation Transformer ระหว่างแหล่งจ่ายไฟกับ VFD เพื่อป้องกันความเสียหายจากกระแสกระชาก</li></ul>
+<ul><li>อุปกรณ์ดังกล่าวยังช่วยป้องกันไม่ให้ VFD ปล่อยสัญญาณรบกวนทางไฟฟ้า (Electrical Noise) ย้อนกลับไปรบกวนระบบจ่ายไฟหลัก ซึ่งอาจส่งผลให้สัญญาณของเครื่องมือวัดและอุปกรณ์ควบคุมอื่นๆ เกิดความผิดพลาด</li></ul>
+<p>หลังจากได้เรียนรู้ทั้งหลักการ ความสัมพันธ์ทางไฟฟ้า เทคนิคพิเศษ และข้อควรระวังต่างๆ แล้ว ในส่วนสุดท้ายเราจะสรุปหัวใจสำคัญเพื่อนำไปใช้อย่างเห็นผล</p>
+<h2 id="h-สรุปประเด็นสำคัญสำหรับผู้เริ่มต้น-key-takeaways-for-aspiring">สรุปประเด็นสำคัญสำหรับผู้เริ่มต้น (Key Takeaways for Aspiring Learners)</h2>
+<p>เพื่อให้ผู้เริ่มต้นสามารถนำความรู้ไปประยุกต์ใช้ได้อย่างถูกต้อง นี่คือ 3 ประเด็นหลักที่ต้องจดจำ:</p>
+<ul><li>เข้าใจหลักการปรับ Volts/Hz และเทคนิคการควบคุมทอร์ก: VFD ควบคุมทอร์กและกำลังโดยการปรับความถี่และแรงดัน สภาวะปกติช่วงต่ำกว่า 60 Hz ให้ทอร์กคงที่ แต่หากความถี่สูงกว่าความถี่พิกัด ทอร์กจะลดลง อย่างไรก็ตาม สามารถใช้เทคนิคการต่อสาย 230 V / 460 V เพื่อขยายช่วงทอร์กคงที่ได้สูงสุดถึง 120 Hz หากมอเตอร์รองรับทางกลศาสตร์</li><li>คำนึงถึงความร้อน แรงบิดกระพือ (Torque Ripple) และสภาพแวดล้อมอันตราย: รูปคลื่นไฟฟ้าที่ไม่เป็นระเบียบและแรงบิดกระพือทำให้มอเตอร์ร้อนขึ้นเสมอ จำเป็นต้อง Derate มอเตอร์ลง 3-10% หรือเลือกใช้ High Efficiency Motor ที่ลดการสูญเสีย I^2R และหากใช้ในพื้นที่เสี่ยงระเบิด (Class I, Div 1) ต้องใช้มอเตอร์และ VFD ที่จับคู่กัน (Matched VFD) เท่านั้น</li></ul>
+<ul><li>วางแผนการติดตั้งและเลือกใช้ VFD ให้เหมาะสมกับสภาพแวดล้อมและระบบไฟฟ้า: ติดตั้ง VFD ภายในอาคาร เผื่อการ Derate เมื่ออุณหภูมิเกิน 104^\circF (40^\circC) หรือความสูงเกิน 3,300 ฟุต เลือกประเภท VFD (Variable Torque หรือ Constant Torque) ให้ตรงกับลักษณะภาระ และติดตั้ง Line Reactor หรือ Isolation Transformer เมื่อต่อกับหม้อแปลงไฟฟ้าขนาดใหญ่เพื่อป้องกันสัญญาณรบกวน</li></ul>
+<p>การเข้าใจปัจจัยสำคัญและข้อควรระวังในการใช้งาน VFD ร่วมกับมอเตอร์ไฟฟ้า จะช่วยให้วิศวกรและผู้ปฏิบัติงานสามารถออกแบบระบบที่ประยุกต์ใช้พลังงานได้อย่างคุ้มค่า ลดค่าใช้จ่ายในการบำรุงรักษา ยืดอายุการใช้งานของอุปกรณ์ และเพิ่มความปลอดภัยในการทำงานได้อย่างมีประสิทธิภาพสูงสุด</p>
+<h2 id="h-คำถามที่พบบ่อย">คำถามที่พบบ่อย</h2>
+<h3>มอเตอร์ที่ต่อกับ VFD ต้องลดพิกัดลงกี่เปอร์เซ็นต์</h3>
+<p>ต้องลดพิกัดการใช้งานที่ภาระเต็ม (Full load) ลงประมาณ 3% ถึง 10% ขึ้นอยู่กับประเภทและเทคโนโลยีของ VFD ที่เลือกใช้ เพราะรูปคลื่นไฟฟ้าที่ไม่เป็นระเบียบและแรงบิดกระพือ (Torque Ripple) ทำให้มอเตอร์ร้อนกว่าการต่อไฟตรง หากเลือกใช้มอเตอร์ประสิทธิภาพสูงที่มีขดลวดทองแดงเพิ่มขึ้น จะช่วยชดเชยความร้อนส่วนนี้และยกระดับประสิทธิภาพโดยรวม</p>
+<h3>ปั๊มหอยโข่งควรเลือก VFD แบบ Variable Torque หรือ Constant Torque</h3>
+<p>ปั๊มหอยโข่งจัดอยู่ในภาระประเภท Variable Torque จึงเลือกใช้ VFD ที่รองรับกระแสเกินได้ 110% ของกระแสพิกัดเป็นเวลา 1 นาทีได้ ส่วนแบบ Constant Torque ที่รองรับกระแสเกิน 150% ขึ้นไปของกระแสพิกัดเป็นเวลา 1 นาทีนั้นเหมาะกับภาระที่ต้องการแรงบิดเริ่มต้นสูงหรือปั๊มประเภท Positive Displacement มากกว่า</p>
+<h3>ตั้งความถี่ VFD เกิน 60 Hz ได้ไหม</h3>
+<p>ตั้งได้ แต่เมื่อสูงกว่าความถี่พิกัด (60 Hz) แรงดันไม่สามารถเพิ่มได้อีก ทอร์กจึงลดลงและกำลังคงที่ ในทางไฟฟ้ามอเตอร์เหนี่ยวนำทำงานได้สูงถึงประมาณ 90 Hz แต่ข้อจำกัดของตลับลูกปืนและการสมดุลของโรเตอร์อาจจำกัดความเร็วที่ปลอดภัยไว้ต่ำกว่านั้น และหากใช้มอเตอร์ dual-voltage 230 V / 460 V ต่อสายสำหรับ 230 V แล้วไต่แรงดันถึง 460 V ที่ 120 Hz จะรักษาทอร์กคงที่ได้ถึง 120 Hz หรือเพิ่มความเร็วรอบขึ้นเป็น 2 เท่า</p>
+<figure class="poster"><a href="img/vfd-speed-control.jpg" target="_blank" rel="noopener"><img src="img/vfd-speed-control.jpg" alt="โปสเตอร์สรุป: VFD กับปั๊มหอยโข่ง: ความถี่ แรงดัน ทอร์ก และกำลังเปลี่ยนไปอย่างไร" loading="lazy"></a><figcaption>โปสเตอร์สรุปบทความ — คลิกเพื่อเปิดรูปเต็ม</figcaption></figure>
+<!-- /prose -->
+<div class="authorbox">
+<div class="av">ป</div>
+<div>
+<h4>ปฏิภาณ สุขเสงี่ยม</h4>
+<p>Sales Engineer — EPS, Siamraj Public Company Limited — เขียนจากงานเลือกปั๊มและแก้ปัญหาหน้างานจริง</p>
+</div></div>
+<div class="cta-art">
+<h3>ให้ทีมวิศวกรช่วยตรวจระบบคุณไหม</h3>
+<p>ส่งข้อมูลท่อดูด ระดับน้ำ และอัตราการไหลมาให้ทีมวิศวกร FlowCore ตรวจ NPSH กับจุดทำงานให้ — ตอบกลับภายในวันทำการ</p>
+<a class="btn-art" href="../index.html#contact">ขอใบเสนอราคา</a>
+<a class="alt" href="../selector.html">ลองเลือกปั๊มเอง</a>
+</div>
+<div class="tags"><span>VFD</span><span>affinity law</span><span>ทอร์ก</span><span>ฮาร์มอนิก</span><span>ประหยัดพลังงาน</span><span>เลือกปั๊ม &amp; Hydraulics</span></div>
+</article>
+<aside class="toc"><b>ในบทความนี้</b><a href="#h-บทนำ-ทำความรู้จักกับ-variable-frequency-drive-vfd">บทนำ: ทำความรู้จักกับ Variable Frequency Drive (VFD)</a><a href="#h-สมการและความสัมพันธ์สำคัญ-ความถี่-แรงดันไฟฟ้า-ทอร์ก-และกำลัง">สมการและความสัมพันธ์สำคัญ: ความถี่, แรงดันไฟฟ้า, ทอร์ก และกำลังไฟฟ้า</a><a href="#h-ผลกระทบด้านความร้อนและการเลือกมอเตอร์ไฟฟ้า">ผลกระทบด้านความร้อนและการเลือกมอเตอร์ไฟฟ้า</a><a href="#h-ข้อจำกัดด้านสภาพแวดล้อมและข้อควรระวังในระบบจ่ายไฟ">ข้อจำกัดด้านสภาพแวดล้อมและข้อควรระวังในระบบจ่ายไฟ</a><a href="#h-สรุปประเด็นสำคัญสำหรับผู้เริ่มต้น-key-takeaways-for-aspiring">สรุปประเด็นสำคัญสำหรับผู้เริ่มต้น (Key Takeaways for Aspiring Learners)</a><a href="#h-คำถามที่พบบ่อย">คำถามที่พบบ่อย</a><div class="peers"><b>บทความในหมวดเดียวกัน</b><a href="pump-curve-operating-point.html">อ่านเส้นโค้งปั๊มและหา Operating Point: ทำไมจุดทำงานถึงไม่ตรงที่ออกแบบ</a><a href="minimum-flow-5-elements.html">อัตราการไหลขั้นต่ำของปั๊ม: 5 องค์ประกอบที่กำหนดว่าปั๊มเดินต่ำสุดได้เท่าไร</a><a href="oversized-pump-trim.html">ปั๊ม oversized แก้อย่างไร: คำนวณเงินที่หายไป แล้วลดขนาดใบพัด</a><a href="viscosity-effects.html">ของเหลวหนืดทำให้ปั๊มหอยโข่งจ่ายน้อยลงแค่ไหน</a></div></aside>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="fbottom" style="border-top:1px solid var(--line);margin-top:40px;padding:22px 0;font-size:13px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px">
+      <span>© 2026 Siamraj Public Company Limited · FlowCore</span>
+      <span>ตัวเลขเส้นโค้งอ้างอิงจากผลทดสอบผู้ผลิต · ควรยืนยันด้วยโปรแกรมเลือกปั๊ม</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

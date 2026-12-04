@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ทดสอบปั๊มก่อนรับมอบ: ทำอะไรบ้าง อ่านผลอย่างไร และจุดไหนที่ผู้ซื้อควรถาม | Pump Guru — FlowCore</title>
+<meta name="description" content="การทดสอบมีสามชั้น — สมรรถนะไฮดรอลิก ความถูกต้องของวัสดุ และความสมบูรณ์ทางกายภาพ บทความนี้ไล่ตั้งแต่การเตรียมห้องทดสอบ การอ่านผลเทียบมาตรฐาน ไปจนถึงการทดสอบปั๊มไร้ซีลที่ต้องเฝ้าความร้อนเป็นพิเศษ">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+<style>
+.art-hero{padding:44px 0 8px;background:linear-gradient(180deg,#F4F7F9 0%,#fff 100%);border-bottom:1px solid var(--line)}
+.art-hero .eyebrow{display:inline-block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--aqua);font-weight:600;margin-bottom:12px}
+.art-hero h1{font-size:clamp(26px,3.4vw,40px);line-height:1.28;max-width:900px;color:var(--navy)}
+.art-meta{display:flex;flex-wrap:wrap;gap:18px;margin-top:18px;font-size:13px;color:var(--muted)}
+.art-meta .pill{background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-weight:600;color:var(--navy)}
+.crumb{font-size:13px;color:var(--muted);padding:16px 0 0}
+.crumb a{color:var(--blue)}
+.art-wrap{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:48px;padding:36px 0 64px;align-items:start}
+@media(max-width:900px){.art-wrap{grid-template-columns:1fr;gap:24px} aside.toc{display:none}}
+article.prose{max-width:760px;font-size:16.5px}
+article.prose h2{margin:38px 0 14px;font-size:clamp(20px,2.2vw,26px);line-height:1.35;color:var(--navy);scroll-margin-top:90px}
+article.prose h3{margin:26px 0 10px;font-size:18px;color:var(--navy)}
+article.prose p{margin:0 0 16px}
+article.prose>p:first-of-type{font-size:17.5px;background:#F4F7F9;border-left:3px solid var(--aqua);padding:16px 20px;border-radius:0 4px 4px 0}
+article.prose ul,article.prose ol{margin:0 0 18px 22px}
+article.prose li{margin-bottom:8px}
+article.prose blockquote{margin:0 0 18px;padding:12px 18px;border-left:3px solid var(--blue-brand);background:#F4F7F9;color:#33475a}
+article.prose code{font-family:"IBM Plex Mono",monospace;font-size:.92em;background:#EEF3F7;padding:1px 6px;border-radius:3px}
+article.prose pre{background:#0F2233;color:#E8F0F6;padding:16px;border-radius:5px;overflow-x:auto;margin:0 0 18px}
+article.prose pre code{background:none;color:inherit;padding:0}
+.tblwrap{overflow-x:auto;margin:0 0 22px;border:1px solid var(--line);border-radius:5px}
+article.prose table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:420px}
+article.prose th{background:var(--navy);color:#fff;text-align:left;padding:10px 14px;font-weight:600}
+article.prose td{padding:9px 14px;border-top:1px solid var(--line)}
+article.prose tbody tr:nth-child(even){background:#FAFCFD}
+aside.toc{position:sticky;top:96px;font-size:13.5px;border-left:1px solid var(--line);padding-left:18px}
+aside.toc b{display:block;margin-bottom:10px;color:var(--navy);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+aside.toc a{display:block;padding:5px 0;color:var(--muted);line-height:1.45;border-left:2px solid transparent;padding-left:10px;margin-left:-12px}
+aside.toc a:hover{color:var(--blue);border-left-color:var(--aqua)}
+.authorbox{margin:40px 0 0;padding:20px;border:1px solid var(--line);border-radius:6px;background:#fff;display:flex;gap:16px;align-items:flex-start}
+.authorbox .av{flex:0 0 52px;height:52px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:18px}
+.authorbox h4{font-size:15px;color:var(--navy);margin-bottom:4px}
+.authorbox p{font-size:13.5px;color:var(--muted);margin:0}
+.cta-art{margin:36px 0 0;padding:26px;border-radius:6px;background:var(--navy);color:#fff}
+.cta-art h3{color:#fff;margin:0 0 8px;font-size:20px}
+.cta-art p{color:#C9D6E2;font-size:14.5px;margin:0 0 16px}
+.cta-art .btn-art{display:inline-flex;align-items:center;height:42px;padding:0 20px;border-radius:4px;background:var(--aqua);color:#fff;font-weight:600;font-size:14.5px;margin-right:10px}
+.cta-art a.alt{color:#fff;text-decoration:underline;font-size:14.5px}
+.tags{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-size:12.5px;background:#EEF3F7;color:#33475a;border-radius:999px;padding:4px 12px}
+.art-band{background:#EEF3F7;border-bottom:1px solid var(--line);overflow:hidden}
+.art-band img{display:block;width:100%;height:clamp(190px,26vw,360px);object-fit:cover;object-position:center 18%}
+.poster{margin:40px 0 0;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fff}
+.poster img{display:block;width:100%;height:auto}
+.poster figcaption{font-size:13px;color:var(--muted);padding:10px 14px;border-top:1px solid var(--line);background:#FAFCFD}
+.fig{margin:0 0 22px}
+.fig img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:5px}
+.fig figcaption{font-size:13px;color:var(--muted);padding-top:8px}
+.peers{margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+.peers b{display:block;margin-bottom:8px;color:var(--navy);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.peers a{display:block;padding:4px 0;color:var(--muted);font-size:13px;line-height:1.45}
+.peers a:hover{color:var(--blue)}
+</style>
+<!-- calc-assets -->
+<!-- ai-layer:start (generated by scripts/build_ai_layer.py) -->
+<!-- AI/LLM layer: llms.txt · llms-full.txt · md/ · JSON-LD -->
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta name="author" content="Siamraj Public Company Limited">
+<link rel="alternate" type="text/markdown" href="../md/guru/pump-testing.md">
+<link rel="canonical" href="https://www.flowcore-waterpump.com/guru/pump-testing.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="FlowCore — Siamraj PLC">
+<meta property="og:title" content="ทดสอบปั๊มก่อนรับมอบ: ทำอะไรบ้าง อ่านผลอย่างไร และจุดไหนที่ผู้ซื้อควรถาม | Pump Guru — FlowCore">
+<meta property="og:description" content="การทดสอบมีสามชั้น — สมรรถนะไฮดรอลิก ความถูกต้องของวัสดุ และความสมบูรณ์ทางกายภาพ บทความนี้ไล่ตั้งแต่การเตรียมห้องทดสอบ การอ่านผลเทียบมาตรฐาน ไปจนถึงการทดสอบปั๊มไร้ซีลที่ต้องเฝ้าความร้อนเป็นพิเศษ">
+<meta property="og:url" content="https://www.flowcore-waterpump.com/guru/pump-testing.html">
+<meta property="og:image" content="https://www.flowcore-waterpump.com/guru/img/pump-testing.jpg">
+<meta name="twitter:image" content="https://www.flowcore-waterpump.com/guru/img/pump-testing.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ทดสอบปั๊มก่อนรับมอบ: ทำอะไรบ้าง อ่านผลอย่างไร และจุดไหนที่ผู้ซื้อควรถาม | Pump Guru — FlowCore">
+<meta name="twitter:description" content="การทดสอบมีสามชั้น — สมรรถนะไฮดรอลิก ความถูกต้องของวัสดุ และความสมบูรณ์ทางกายภาพ บทความนี้ไล่ตั้งแต่การเตรียมห้องทดสอบ การอ่านผลเทียบมาตรฐาน ไปจนถึงการทดสอบปั๊มไร้ซีลที่ต้องเฝ้าความร้อนเป็นพิเศษ">
+<link rel="alternate" type="application/rss+xml" title="Pump Guru — FlowCore" href="https://www.flowcore-waterpump.com/feed.xml">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://www.flowcore-waterpump.com/#organization",
+   "name": "Siamraj Public Company Limited",
+   "alternateName": "FlowCore",
+   "email": "pump@siamrajplc.com",
+   "telephone": "02 743 5010",
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "289/9 Moo 10, Old Rain Way Road, Samrong, Phrapradaeng, Samutprakarn 10130",
+    "addressLocality": "Samut Prakan",
+    "addressCountry": "TH"
+   },
+   "url": "https://www.flowcore-waterpump.com/"
+  },
+  {
+   "@type": "BlogPosting",
+   "headline": "ทดสอบปั๊มก่อนรับมอบ: ทำอะไรบ้าง อ่านผลอย่างไร และจุดไหนที่ผู้ซื้อควรถาม",
+   "description": "การทดสอบมีสามชั้น — สมรรถนะไฮดรอลิก ความถูกต้องของวัสดุ และความสมบูรณ์ทางกายภาพ บทความนี้ไล่ตั้งแต่การเตรียมห้องทดสอบ การอ่านผลเทียบมาตรฐาน ไปจนถึงการทดสอบปั๊มไร้ซีลที่ต้องเฝ้าความร้อนเป็นพิเศษ",
+   "inLanguage": "th-TH",
+   "datePublished": "2026-12-08",
+   "dateModified": "2026-12-08",
+   "author": {
+    "@type": "Person",
+    "name": "ปฏิภาณ สุขเสงี่ยม",
+    "jobTitle": "Sales Engineer — EPS, Siamraj Public Company Limited",
+    "worksFor": {
+     "@id": "https://www.flowcore-waterpump.com/#organization"
+    }
+   },
+   "publisher": {
+    "@id": "https://www.flowcore-waterpump.com/#organization"
+   },
+   "articleSection": "มาตรฐาน วัสดุ & ซีล",
+   "keywords": "ทดสอบปั๊มหอยโข่งก่อนรับมอบต้องดูอะไร",
+   "isPartOf": {
+    "@id": "https://www.flowcore-waterpump.com/guru/#blog"
+   },
+   "audience": {
+    "@type": "Audience",
+    "audienceType": "Thai engineers and maintenance technicians",
+    "geographicArea": {
+     "@type": "Country",
+     "name": "Thailand"
+    }
+   },
+   "about": [
+    {
+     "@type": "Thing",
+     "name": "Centrifugal pump"
+    },
+    {
+     "@type": "Thing",
+     "name": "Net positive suction head"
+    }
+   ],
+   "image": [
+    "https://www.flowcore-waterpump.com/guru/img/pump-testing.jpg"
+   ],
+   "@id": "https://www.flowcore-waterpump.com/guru/pump-testing.html#article",
+   "url": "https://www.flowcore-waterpump.com/guru/pump-testing.html",
+   "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://www.flowcore-waterpump.com/guru/pump-testing.html"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "inLanguage": "th-TH",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Hydrostatic test ปั๊มต้องอัดแรงดันเท่าไร",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "อัดที่ 1.5 เท่าของแรงดันใช้งานจริง (Rated working pressure) แล้วค้างไว้ตามเวลาที่กำหนด จากนั้นตรวจดูการรั่วซึมด้วยสายตา การทดสอบนี้ทำกับชิ้นส่วนรับแรงดันเพื่อยืนยันว่าตัวเรือนปั๊มและรอยเชื่อมไม่รั่วภายใต้แรงดันใช้งาน"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "PMI คืออะไร และใช้ตรวจอะไรในปั๊ม",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "PMI (Positive Material Identification) คือการวิเคราะห์องค์ประกอบโลหะบนผิวสัมผัสด้วยเทคนิค X-ray Fluorescence (XRF) โดยไม่ทำลายสภาพผิวชิ้นงาน นิยมใช้ยืนยันว่าใบพัดหรือเรือนปั๊มเป็นเกรดวัสดุตรงตามสเปกจริง เพราะเครื่องจะเทียบค่าธาตุที่วัดได้กับฐานข้อมูลในตัวเครื่อง"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "ปั๊ม mag drive รันแห้งแล้วแม่เหล็กเสียหรือยัง รู้ได้อย่างไร",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "รู้ได้จากการวัด Breaking Torque ด้วยประแจปอนด์ แล้วนำค่าไปเทียบกับเกณฑ์มาตรฐานของผู้ผลิต ถ้าแรงบิดหลุดลดต่ำลงมาก แปลว่าแม่เหล็กสูญเสียอำนาจถาวรจากความร้อนที่พุ่งสูงถึงอุณหภูมิคูรี (Curie Temperature) ขณะรันแห้ง วิธีนี้ทำได้หน้างานโดยไม่ต้องส่งปั๊มเข้าห้องแล็บ"
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://www.flowcore-waterpump.com/index.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Pump Guru — ทดสอบปั๊มก่อนรับมอบ: ทำอะไรบ้าง อ่านผลอย่างไร และจุดไหนที่ผู้ซื้อควรถาม",
+     "item": "https://www.flowcore-waterpump.com/guru/pump-testing.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<!-- ai-layer:end -->
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="../index.html"><img src="../flowcore-logo.png" alt="FlowCore"></a>
+    <nav class="nav-links">
+      <a href="../index.html#products">ผลิตภัณฑ์</a>
+      <a href="../selector.html">โปรแกรมเลือกปั๊ม</a>
+      <a href="../tdh.html">คำนวณ TDH</a>
+      <a href="index.html">Pump Guru</a>
+      <a href="calculators.html">เครื่องมือคำนวณ</a>
+      <a href="../index.html#contact">ติดต่อ</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-ghost" href="../index.html#contact">ขอใบเสนอราคา</a>
+      <a class="btn btn-primary" href="../selector.html">เลือกปั๊ม</a>
+    </div>
+  </div>
+</header>
+
+<div class="art-hero"><div class="wrap">
+<div class="crumb"><a href="../index.html">หน้าแรก</a> › <a href="index.html">Pump Guru</a> › <a href="index.html#c-standard">มาตรฐาน วัสดุ &amp; ซีล</a></div>
+<span class="eyebrow" style="margin-top:18px">มาตรฐาน วัสดุ &amp; ซีล</span>
+<h1>ทดสอบปั๊มก่อนรับมอบ: ทำอะไรบ้าง อ่านผลอย่างไร และจุดไหนที่ผู้ซื้อควรถาม</h1>
+<div class="art-meta">
+<span class="pill">มาตรฐาน วัสดุ &amp; ซีล</span>
+<span>อ่านประมาณ 27 นาที</span>
+<span>โดย ปฏิภาณ สุขเสงี่ยม</span>
+<span>ปรับปรุง 2026-12-08</span>
+</div>
+</div></div>
+
+<div class="wrap art-wrap">
+<article class="prose">
+<h2 id="h-บทนำและความสำคัญของการทดสอบปั๊มเหวี่ยง-introduction-why-test">บทนำและความสำคัญของการทดสอบปั๊มเหวี่ยง (Introduction &amp; Why Test?)</h2>
+<p>ในยุคปัจจุบันที่ภาคอุตสาหกรรมมุ่งเน้นการเพิ่มประสิทธิภาพสูงสุดและการควบคุมต้นทุน แนวทางการเลือกใช้งานปั๊มเหวี่ยง (Centrifugal Pump) ได้ปรับเปลี่ยนจากการเลือกขนาดที่เผื่อไว้มากเกินไป (Oversizing) มาเป็นการกำหนดขนาดให้ พอดีกับสภาวะการทำงานจริง (Precise sizing) การปรับขนาดอย่างเที่ยงตรงนี้ช่วยให้ผู้ใช้งานสามารถ เพิ่มประสิทธิภาพการทำงานสูงสุด (Maximize efficiency) และ ลดต้นทุนแรกเริ่ม (Minimize first capital costs) ได้อย่างมีประสิทธิภาพ นอกจากนี้ยังมีแนวโน้มในการทบทวนความคุ้มค่าของการสำรองปั๊มแบบต่อขนานในท่อ (In-line spares) และการลดขนาดคลังอะไหล่สำรองลง ด้วยเหตุปัจจัยเหล่านี้ การทดสอบอุปกรณ์หมุนเพื่อให้มั่นใจว่าปั๊มสามารถทำงานได้ตรงตามข้อกำหนดทางวิศวกรรมจึงมีความสำคัญอย่างยิ่ง</p>
+<p>การทดสอบปั๊มเหวี่ยงก่อนการจัดส่งโดยผู้ผลิต และการตรวจวัด ณ หน้างานโดยผู้ซื้อ มีวัตถุประสงค์หลัก 3 ประการ ได้แก่:</p>
+<ul><li>สมรรถนะทางไฮดรอลิก (Hydraulic Capability): ตรวจสอบว่าปั๊มสามารถทำอัตราการไหล (Capacity) และแรงดัน (Head) ได้ตรงตามจุดออกแบบ (Design point) หรือไม่</li><li>ความถูกต้องของวัสดุ (Material Conformance): ยืนยันว่าเนื้อวัสดุที่ใช้ทนต่อการกัดกร่อนทางเคมีและการสึกกร่อนทางกลตามที่ตกลงไว้</li></ul>
+<ul><li>ความสมบูรณ์และความปลอดภัยทางกายภาพ (Safety &amp; Physical Integrity): ตรวจสอบความแข็งแรงของตัวเรือนปั๊มและรอยต่อ เพื่อป้องกันการรั่วซึมของของเหลวในระบบ</li></ul>
+<h3>การเลือกระดับการทดสอบให้เหมาะสมกับความเสี่ยงของงาน (Level of Testing)</h3>
+<p>การตัดสินใจเลือกระดับความละเอียดในการทดสอบ ขึ้นอยู่กับความเสี่ยงและลักษณะของสารไหลในระบบ เช่น งานสูบส่งน้ำทั่วไป (Water transfer application) อาจใช้ปั๊มมาตรฐานจากสต็อก (Stock pump) ที่ผ่านการตรวจสอบคุณภาพและสมรรถนะมาตรฐานของผู้ผลิตก็เพียงพอแล้ว แต่หากเป็นการใช้งานกับสารเคมีกัดกร่อน (Corrosive), สารไหลภายใต้แรงดันสูง (High pressure), หรือสารที่เป็นอันตรายต่อสิ่งแวดล้อมและบุคลากร (Environmentally hazardous application) การลงทุนเพิ่มงบประมาณสำหรับการทดสอบความถูกต้องของวัสดุและความสมบูรณ์ของการสร้างเรือนปั๊มถือเป็นการลงทุนที่คุ้มค่าเพื่อป้องกันอุบัติเหตุและความสูญเสียร้ายแรง</p>
+<p>ข้อคิดจากวิศวกรอาวุโส (Senior Engineer's Advice): แม้ว่าแนวคิด Precise Sizing จะช่วยลด Capital Cost และต้นทุนพลังงานได้ดีเยี่ยม แต่วิศวกรยุคใหม่ต้องไม่ลืมวิเคราะห์ "ความยืดหยุ่นในการทำงาน" (Operational Flexibility) หากกระบวนการผลิตในอนาคตมีโอกาสปรับเพิ่มอัตราการไหล การเลือกปั๊มที่พอดีเกินไปโดยไม่มี Margin สำรองเลย อาจทำให้ท่านต้องเปลี่ยนปั๊มใหม่ยกชุดเมื่อต้องการขยายกำลังการผลิต</p>
+<p>เมื่อเราเข้าใจถึงความสำคัญและเป้าหมายของการทดสอบแล้ว ขั้นตอนถัดไปคือการพิจารณาสภาพแวดล้อมและข้อกำหนดในการจัดตั้งระบบทดสอบ ซึ่งเป็นปัจจัยชี้ขาดความน่าเชื่อถือของข้อมูล</p>
+<h2 id="h-สภาพแวดล้อม-ข้อกำหนด-และการเตรียมการทดสอบ-lab-vs-field-testi">สภาพแวดล้อม ข้อกำหนด และการเตรียมการทดสอบ (Lab vs. Field Testing &amp; Test Setup)</h2>
+<p>สถานที่ทดสอบเป็นปัจจัยหลักที่กำหนดคุณภาพและความแม่นยำของข้อมูล การทดสอบแบ่งออกเป็น 2 สภาพแวดล้อมหลัก คือ การทดสอบในห้องปฏิบัติการของผู้ผลิต (Shop/Laboratory test) และการทดสอบในพื้นที่ใช้งานจริง (Field/On-site test)</p>
+<div class="tblwrap"><table><thead><tr><th>ประเด็นเปรียบเทียบ</th><th>การทดสอบในห้องปฏิบัติการ (Laboratory Test)</th><th>การทดสอบในพื้นที่จริง (Field Test)</th></tr></thead><tbody><tr><td>สภาพแวดล้อม (Environment)</td><td>ถูกควบคุมอย่างเข้มงวดและเป็นระบบ (Tightly controlled)</td><td>เป็นไปตามสภาวะหน้างานจริง ควบคุมปัจจัยภายนอกได้ยาก</td></tr><tr><td>ความแม่นยำของข้อมูล (Data Accuracy)</td><td>มีความแม่นยำสูงสุด เครื่องมือวัดได้รับการเทียบปรับแม่นยำ</td><td>ความแม่นยำลดลง เนื่องจากข้อจำกัดของพื้นที่และเครื่องมือ</td></tr><tr><td>การสะท้อนสภาวะใช้งานจริง (Actual Service Conditions)</td><td>ใช้สภาวะจำลอง (ส่วนใหญ่ทดสอบด้วยน้ำสะอาดที่อุณหภูมิห้อง)</td><td>สะท้อนสภาวะการทำงานและสารไหลจริงได้อย่างสมบูรณ์</td></tr></tbody></table></div>
+<h3>ข้อปฏิบัติสำคัญในการเตรียมการทดสอบตามมาตรฐาน</h3>
+<p>เพื่อให้การทดสอบได้ผลลัพธ์ที่ถูกต้อง ผู้ใช้งานและผู้ผลิตมักอ้างอิงมาตรฐานสากล เช่น Hydraulic Institute (HI) ซึ่งกำหนดวิธีการและเกณฑ์ความคลาดเคลื่อนที่ยอมรับได้ (Acceptable tolerances) โดยมีข้อปฏิบัติด้านเทคนิคที่สำคัญดังนี้:</p>
+<ul><li>การเทียบปรับเครื่องมือวัด (Calibration): เครื่องมือวัดทุกชิ้นต้องผ่านการสอบเทียบ (Calibrated) ก่อนเริ่มการทดสอบตามหลักปฏิบัติที่ดีของห้องทดลอง</li><li>ตำแหน่งการติดตั้งเครื่องมือวัด: เพื่อความแม่นยำสูงสุด ต้องติดตั้งเครื่องมือวัดไว้หลังท่อตรง (Straight runs of pipe) ที่มีความยาวเพียงพอ เพื่อให้เกิดสภาวะการไหลที่คงที่และสม่ำเสมอ (Steady flow conditions)</li></ul>
+<ul><li>การพิจารณาความกดอากาศท้องถิ่น (Local Barometric Pressure): ต้องนำค่าความกดอากาศในพื้นที่มาคำนวณร่วมด้วย โดยเฉพาะในระบบที่ต้องใช้วิธีการดูดแบบ Suction lift</li><li>การบันทึกข้อมูล (Test Log): ข้อมูลการทดสอบต้องถูกบันทึกลงในบันทึกการทดสอบอย่างเป็นระบบ พร้อมระบุหมายเลขประจำเครื่อง (Serial/Equipment numbers) ทั้งของผู้ผลิตและผู้ซื้อเพื่อการตรวจสอบย้อนกลับ</li></ul>
+<h3>การเข้าชมการทดสอบโดยผู้ซื้อ (Witness Testing)</h3>
+<p>การส่งช่างเทคนิคหรือวิศวกรของผู้ซื้อเข้าร่วมสังเกตการณ์การทดสอบ ณ โรงงานผู้ผลิต (Witness testing) โดยทั่วไป ไม่แนะนำให้ทำหากไม่มีความจำเป็นจริงๆ เนื่องจากก่อให้เกิดค่าใช้จ่ายสูงและยุ่งยากในเชิงโลจิสติกส์ เว้นแต่กรณีที่ผู้ซื้อยังขาดประสบการณ์ร่วมกับผู้ผลิตรายนั้น หรือเป็นปั๊มสำหรับโครงการวิกฤต ทั้งนี้ หากจำเป็นต้องจัดให้มี Witness Testing ผู้ซื้อจะต้องระบุข้อกำหนดสัญญา 3 ประการหลักไว้ในเอกสารข้อกำหนดการสั่งซื้อ (Specification) ให้ชัดเจนก่อนการจัดซื้อ ได้แก่:</p>
+<ul><li>ระยะเวลาการแจ้งล่วงหน้า (Advance notice timing): ผู้ผลิตต้องแจ้งกำหนดการทดสอบล่วงหน้ากี่วัน</li><li>สถานที่ทดสอบ (Site location): ระบุโรงงานหรือห้องปฏิบัติการที่จะใช้ทดสอบ</li></ul>
+<ul><li>การจัดสรรค่าใช้จ่าย (Specific cost allocation): กำหนดภาระค่าใช้จ่ายในการเดินทาง การทดสอบซ้ำ และค่าธรรมเนียมต่างๆ อย่างชัดเจน</li></ul>
+<p>เมื่อเตรียมสภาพแวดล้อมและเครื่องมือวัดพร้อมแล้ว ขั้นตอนถัดไปคือการเริ่มทดสอบสมรรถนะทางไฮดรอลิกซึ่งเป็นหัวใจสำคัญของการสูบส่งของเหลว</p>
+<h2 id="h-การทดสอบสมรรถนะทางไฮดรอลิก-hydraulic-capability-testing">การทดสอบสมรรถนะทางไฮดรอลิก (Hydraulic Capability Testing)</h2>
+<p>การทดสอบสมรรถนะทางไฮดรอลิกเป็นการทดสอบพื้นฐานที่สุดเพื่อประเมินความสามารถในการส่งมอบพลังงานให้กับของเหลว ประกอบด้วย 3 การทดสอบหลัก:</p>
+<h3>Performance Testing (การทดสอบสมรรถนะ)</h3>
+<p>เป็นการสร้างกราฟแสดงความสัมพันธ์ระหว่างแรงดันกับอัตราการไหล (Head-versus-capacity curve) ของปั๊มที่ขนาดเส้นผ่านศูนย์กลางใบพัดจริง (Rated impeller trim) โดยทดสอบด้วยน้ำสะอาดในโรงงาน หากอ้างอิงตามมาตรฐาน Hydraulic Institute (HI) จะมีการแบ่งระดับการยอมรับเป็น 2 ระดับหลัก:</p>
+<ul><li>HI Acceptance Level A: ตรวจวัดและประเมินผลทั้งหมด 7 จุดทดสอบ (ครอบคลุมค่า Head, Flow และ Efficiency)</li><li>HI Acceptance Level B: ตรวจวัดและประเมินผลทั้งหมด 5 จุดทดสอบ</li></ul>
+<p>ทั้งสองระดับจะเน้นการตรวจสอบความถูกต้อง ณ จุดใช้งานที่สัญญาตกลงไว้ หรือที่เรียกว่า Rated point หรือ Guarantee point โดยมีค่าความคลาดเคลื่อนที่ยอมรับได้แปรผันตามขนาดของปั๊มและระดับการทดสอบ</p>
+<h3>NPSH Testing (การทดสอบค่าความดันดูดสุทธิ)</h3>
+<p>การทดสอบ Net Positive Suction Head (NPSH) ทำขึ้นเพื่อหาค่าแรงดันฝั่งดูดที่จำเป็นในการป้องกันการเกิดโพรงก๊าซ (Cavitation) โดยคงค่าอัตราการไหล (Flow) ให้คงที่ แล้วค่อยๆ ลดแรงดันฝั่งดูด (Suction head) ลงจนกระทั่งเกิด Cavitation ถึงระดับที่กำหนด ข้อมูลจะถูกพล็อตเป็นกราฟของค่าดรรชนีไร้มิติ Sigma (\sigma) ซึ่งคำนวณจาก formula:</p>
+<p><code>Sigma = NPSHA/Total Head per stage</code></p>
+<p>ทำไมต้องใช้ Head per stage? สำหรับปั๊มแบบหลายใบพัด (Multi-stage pump) การเกิด Cavitation จะเกิดขึ้นที่ใบพัดแรก (First stage) เป็นหลัก การหารด้วย Head per stage จึงช่วยให้ค่า Sigma ทำหน้าที่เป็นตัวแปรไร้มิติ (Dimensionless cavitation index) ที่ใช้อธิบายพฤติกรรม Cavitation ของปั๊มได้อย่างถูกต้องแม่นยำ</p>
+<ul><li>เกณฑ์มาตรฐาน HI: กำหนดค่า NPSH Requirement ณ จุดที่แรงดันดันต่างรวมตกลง 3% (3% head drop) บนเส้นกราฟ Sigma</li><li>ประเด็นข้อถกเถียงเชิงช่าง: เกณฑ์ 3% head drop ยังเป็นที่ถกเถียงในวงการวิศวกรรม เนื่องจากในความเป็นจริง การเริ่มเกิดโพรงก๊าซ (Incipient cavitation) ได้เกิดขึ้นและสร้างความเสียหายต่อใบพัดไปก่อนหน้าที่จะเห็น Head ลดลง 3% แล้ว บริษัทชั้นนำหลายแห่งจึงปรับใช้ข้อกำหนดภายใน (Internal specification) โดยกำหนดเกณฑ์ NPSH อยู่ที่แรงดันตกลงเพียง 1% (1% head drop) เท่านั้น</li></ul>
+<h3>Power/Efficiency Testing (การทดสอบกำลังและประสิทธิภาพ)</h3>
+<p>เป็นการวัดอัตราการใช้พลังงานไฟฟ้าเทียบกับพลังงานไฮดรอลิก (Wire-to-water efficiency และ Hydraulic efficiency) โดยทดสอบร่วมกับมอเตอร์ที่ผ่านการรับรอง</p>
+<p>คำแนะนำสำหรับการปรับเปลี่ยนปั๊ม (Retrofit Advice): ปัจจุบันมีการเปลี่ยนจากปั๊มระบบซีล (Sealed pump) เป็นปั๊มไร้รอยรั่ว (Sealless pump) มากขึ้น ปั๊มไร้รอยรั่วจะมี Power requirement สูงกว่าปกติ จากความสูญเสียทางแม่เหล็ก (Magnetic coupling losses) และความหนืด (Viscous losses) ช่างเทคนิคและวิศวกรต้องตรวจสอบให้แน่ใจว่า กำลังพิกัดของมอเตอร์ (kW/HP) รวมถึง การตั้งค่า Overload Relay และขนาดของ Heater ในชุดสตาร์ตเตอร์เดิม สามารถรองรับภาระกำลังที่เพิ่มขึ้นนี้ได้โดยไม่ตัดการทำงาน</p>
+<p>เมื่อเรายืนยันแล้วว่าปั๊มสามารถทำแรงดันและอัตราการไหลได้ตามกราฟสมรรถนะ คำถามสำคัญประการถัดไปคือ "ตัวปั๊มจะทนทานต่อสารเคมีและการกัดกร่อนในกระบวนการผลิตได้นานเพียงใด?" ซึ่งนำไปสู่ขั้นตอนการตรวจสอบความถูกต้องของวัสดุในบทถัดไป</p>
+<h2 id="h-การทดสอบความถูกต้องและการตรวจสอบวัสดุ-material-conformance-t">การทดสอบความถูกต้องและการตรวจสอบวัสดุ (Material Conformance Testing)</h2>
+<p>การตรวจสอบวัสดุ (Material Conformance) มีวัตถุประสงค์หลักเพื่อป้องกันปัญหา การกัดกร่อน (Corrosion) จากสารเคมี และ การสึกกร่อน (Erosion) จากอนุภาคของแข็งในของเหลว การเลือกระดับการทดสอบต้องพิจารณาเปรียบเทียบระหว่างค่าใช้จ่ายในการทดสอบกับความเสี่ยงจากการหยุดผลิต (Downtime) และอันตรายต่อบุคลากร</p>
+<p>วิธีการตรวจสอบวัสดุเรียงลำดับจากระดับพื้นฐานไปจนถึงระดับสูง มีดังนี้:</p>
+<ul><li>Certificate of Material Conformity (หนังสือรับรองวัสดุ): เอกสารการันตีพื้นฐานจากผู้ผลิตว่าปั๊มใช้วัสดุตรงตาม Spec โดยอ้างอิงจากระบบควบคุมคุณภาพมาตรฐานของโรงงาน</li><li>Chemical Analysis (การวิเคราะห์ทางเคมี): การสกัดตัวอย่างชิ้นส่วนเล็กๆ มาทดสอบทางเคมี ตั้งแต่การใช้ชุดเคมีทดสอบเบื้องต้น (Chemical test kits) ไปจนถึงการวิเคราะห์ทางห้องปฏิบัติการ</li></ul>
+<ul><li>Nuclear Analysis (การวิเคราะห์ด้วยรังสีนิวเคลียร์): การวิเคราะห์องค์ประกอบของเนื้อโลหะบนผิวสัมผัสโดยตรงด้วยเทคนิค Positive Material Identification (PMI) หรือ X-ray Fluorescence (XRF) ซึ่งเป็นวิธี ไม่ทำลายสภาพผิว (Nondestructive) โดยเครื่องจะเปรียบเทียบค่าธาตุที่วัดได้กับ Database ในตัวเครื่อง เนื่องจากเครื่องมือมีราคาสูง ผู้ใช้งานมักใช้บริการจากผู้รับเหมาช่วง (Sub-contractors)</li><li>Hardness Testing (การทดสอบความแข็ง): ตรวจสอบความแข็งของเนื้อวัสดุสำหรับงานที่เสี่ยงต่อการสึกกร่อนสูง (Erosive services) โดยวิธีที่นิยมใช้แพร่หลายคือ การทดสอบความแข็งแบบบรินเนลล์ (Brinell hardness test)</li></ul>
+<ul><li>Mill Certification (การรับรองจากโรงหลอม): เป็นการตรวจสอบเชิงลึกสูงสุด โดยมีเอกสารติดตามชิ้นส่วน ย้อนกลับไปถึงขั้นตอนการเทหลอมน้ำโลหะครั้งแรกในโรงหลอม (Initial pour at the foundry) ไปจนถึงการประกอบชิ้นส่วนสำเร็จ ประกอบด้วย:</li><li>Mechanical Test: ใบรับรองการทดสอบแรงดึง (Tensile strength), ความเค้นพิสูจน์ (Proof stress), และความยืดตัว (Elongation)</li></ul>
+<ul><li>Chemical Analysis Certificates: ใบรับรองส่วนประกอบทางเคมีอย่างละเอียดจากเตาหลอม</li><li>Special Tests: การทดสอบการกัดกร่อนตามขอบเกรน (Intercrystallation corrosion) และการทดสอบด้วยคลื่นเสียงความถี่สูง (Ultrasonic tests)</li></ul>
+<ul><li>ข้อจำกัดสำคัญ: เนื่องจาก Mill Cert ต้องใช้ข้อมูลตั้งแต่วิถีการเทหลอมครั้งแรก ปั๊มมาตรฐานที่อยู่ในสต็อก (Stock pumps) จึงไม่สามารถขอออกเอกสาร Mill Cert ย้อนหลังได้ และวิธีนี้มีค่าใช้จ่ายสูงมาก</li></ul>
+<p>นอกจากความถูกต้องของเนื้อโลหะแล้ว ตัวเรือนปั๊มยังต้องผ่านการทดสอบความแข็งแรงทางกายภาพเพื่อยืนยันว่าจะไม่เกิดการรั่วซึมภายใต้แรงดันใช้งานจริง</p>
+<h2 id="h-การทดสอบความสมบูรณ์ทางกายภาพ-physical-integrity-testing">การทดสอบความสมบูรณ์ทางกายภาพ (Physical Integrity Testing)</h2>
+<p>การทดสอบกลุ่มนี้มีเป้าหมายเพื่อยืนยันว่าปั๊มสามารถ กักเก็บของเหลวให้อยู่ภายในขอบเขต (Maintain liquid boundary) ได้โดยไม่รั่วซึม เน้นการตรวจหาวิกฤตรอยเชื่อม (Welds integrity) และรอยพรุนในงานหล่อ (Casting porosity)</p>
+<ul><li>Dye Penetrant Testing (การตรวจด้วยสารแทรกซึม): สารละลายที่มีแรงดึงผิวต่ำมากจะถูกทาลงบนผิวงานหล่อหรือรอยเชื่อม หากสารแทรกซึมเข้าไปในรอยแตกรั่ว ชิ้นงานจะถูกปฏิเสธ (Reject) หรือนำไปซ่อมแซมด้วยการเชื่อม (Weld repair) ซึ่งผู้ผลิตจะต้องแจ้งให้ผู้ซื้อทราบและทำการทดสอบซ้ำเสมอ</li><li>Radiography (การทดสอบด้วยภาพถ่ายรังสี): การเอกซเรย์เพื่อตรวจสอบความสมบูรณ์ภายใน รอยเชื่อมของชิ้นส่วนรับแรงดัน (Pressure-containing welds) โดยตรง วิธีนี้มีราคาสูงและส่งผลให้ระยะเวลาจัดส่งเนิ่นช้าออกไป จึงมักจำกัดเฉพาะ งานวิกฤตในอุตสาหกรรมโรงไฟฟ้า (Power industry)</li></ul>
+<ul><li>Gas Leak Detection (การตรวจการรั่วด้วยแก๊ส): การอัดแก๊สเฉื่อย เช่น อาร์กอน (Argon) เข้าไปในตัวเรือนปั๊ม แล้วใช้เครื่อง Sniffer หรือ Mass spectrometer ตรวจวัด มีความไวสูงมาก สามารถตรวจพบรอยพรุนขนาดจิ๋ว (Micro-porosity) ในเนื้อโลหะหล่อได้</li><li>Hydrostatic Testing (การทดสอบแรงดันน้ำ): การทดสอบมาตรฐาน โดยเติมน้ำเข้าไปในชิ้นส่วนรับแรงดัน แล้วอัดแรงดันเพิ่มขึ้นเป็น 1.5 เท่าของแรงดันใช้งานจริง (1.5 times the rated working pressure) ค้างไว้ตามเวลาที่กำหนด แล้วตรวจดูการรั่วซึมด้วยสายตา</li></ul>
+<p>แม้ว่าการทดสอบเหล่านี้จะครอบคลุมปั๊มมาตรฐานทั่วไปแล้ว แต่สำหรับปั๊มที่มีโครงสร้างซับซ้อนอย่าง "ปั๊มไร้รอยรั่ว" จำเป็นต้องมีเทคนิคการทดสอบพิเศษเพิ่มเติมขึ้นมาอีกระดับ</p>
+<h2 id="h-การทดสอบปั๊มไร้รอยรั่วชนิดพิเศษ-testing-sealless-pumps">การทดสอบปั๊มไร้รอยรั่วชนิดพิเศษ (Testing Sealless Pumps)</h2>
+<p>ปั๊มเหวี่ยงไร้รอยรั่ว (Sealless Centrifugal Pumps) ทั้งชนิดขับเคลื่อนด้วยแม่เหล็ก (Mag Drive) และชนิดหุ้มเหมารวมมอเตอร์ (Canned Motor) ต้องผ่านการทดสอบสมรรถนะพื้นฐานเหมือนปั๊มทั่วไป แต่จะมีขั้นตอนทดสอบเฉพาะตามมาตรฐาน HI 5.1-5.6 (ฉบับปี 1992) ดังนี้:</p>
+<h3>Magnetic Strength (การทดสอบความเข้มสนามแม่เหล็ก)</h3>
+<p>วัดความเข้มสนามแม่เหล็กถาวรด้วยเครื่อง Gaussmeter (หน่วย Gauss หรือ Milligauss) อย่างไรก็ตาม การวัดค่า Gauss ในปั๊มใหม่มัก ไม่มีความจำเป็น (Overkill) ด้วยเหตุผล 3 ประการ:</p>
+<ul><li>กระบวนการผลิตแม่เหล็กในปัจจุบันมีความสม่ำเสมอสูงมาก</li><li>การออกแบบชุดส่งผ่านกำลังแม่เหล็กมีปัจจัยความปลอดภัยสูง (Safety Factor สูงถึง 2.0 เท่า ที่สภาวะ Full load)</li></ul>
+<ul><li>ชุดคัปปลิ้งแม่เหล็กถูกทดสอบทางอ้อมเรียบร้อยแล้วขณะทดสอบ Hydraulic Performance Curve</li></ul>
+<h3>Breaking Torque (การทดสอบแรงบิดหลุด)</h3>
+<p>เป็นการวัดแรงบิดที่ทำให้แม่เหล็กหมุนหลุดออกจากกัน (Decouple) โดยการล็อกชุดหมุนด้านใน (Inner rotating assembly) แล้วใช้ ประแจปอนด์ (Torque Wrench) ต่อเข้ากับเพลาขับเพื่อหมุนวัดค่าแรงบิดของชุดแม่เหล็กตัวนอก (Outer Magnet Ring - OMR) นำค่าที่ได้เทียบกับเกณฑ์มาตรฐานของผู้ผลิต</p>
+<p>💡 เทคนิคสำหรับช่างเทคนิค (Technician Tip): การวัด Breaking Torque เป็น เครื่องมือหน้างาน (Field tool) ที่มีคุณค่าอย่างมากในการซ่อมบำรุง โดยเฉพาะการตรวจสอบปั๊มหลังเกิดอุบัติเหตุรันแห้ง (Dry run failure) กลไกทางกายภาพ: ความร้อนจากแรงถูขณะ Dry run จะสูงขึ้นอย่างรวดเร็วจนถึงจุดอุณหภูมิคูรี (Curie Temperature) หรือเกณฑ์เสื่อมสภาพจากความร้อนของแม่เหล็กถาวร (เช่น Neodymium หรือ Samarium-Cobalt) ส่งผลให้แม่เหล็กสูญเสียอำนาจแม่เหล็กอย่างถาวร (Irreversible demagnetization) การวัด Breaking Torque ด้วยประแจปอนด์จะช่วยให้ช่างประเมินได้ทันทีว่าแม่เหล็กยังคงกำลังพอที่จะนำกลับไปใช้งานได้หรือไม่ โดยไม่ต้องส่งเข้าห้องแล็บ</p>
+<h3>Secondary Containment Testing (การทดสอบระบบกักเก็บชั้นที่สอง)</h3>
+<ul><li>Canned Motor Drives: ใช้เรือนสเตเตอร์ (Stator housing) เป็นผนังกักเก็บชั้นที่สอง ทดสอบโดยวิธี Gas leak test ที่สเตเตอร์ ทั้งนี้ ต้องระวังการเสื่อมสภาพของสารหล่อเรซิน (Potting compound) บริเวณสายไฟเมื่อผ่านการใช้งานในสภาวะอุณหภูมิเปลี่ยนแปลงสูง (Thermal cycling)</li><li>Mag Drive Designs: ทดสอบ Hydrostatic หรือ Gas leak detection บริเวณเสื้อคัปปลิ้ง (Coupling housing) ร่วมกับชุดซีลแม่เหล็กตัวใน (Inboard magnetic seal)</li></ul>
+<p>เมื่อปั๊มผ่านการทดสอบจากโรงงานและนำมาติดตั้งในพื้นที่จริงเรียบร้อยแล้ว ขั้นตอนสุดท้ายที่มีความสำคัญไม่แพ้กันคือการบันทึกข้อมูลสภาวะเริ่มเดินเครื่องจริง</p>
+<h2 id="h-การทดสอบและเก็บข้อมูลขณะเริ่มเดินเครื่องจริง-initial-commiss">การทดสอบและเก็บข้อมูลขณะเริ่มเดินเครื่องจริง (Initial Commissioning &amp; Summary)</h2>
+<p>ช่วงเวลาเริ่มเดินเครื่องครั้งแรก (Initial Commissioning) คือโอกาสสำคัญที่สุดในการบันทึกข้อมูลสภาวะทำงานจริง เพื่อใช้เป็น ค่าฐานอ้างอิง (Baseline benchmark) สำหรับการวิเคราะห์ปัญหาและซ่อมบำรุง (Troubleshooting) ในอนาคต</p>
+<h3>พารามิเตอร์สำคัญที่ต้องบันทึกและข้อระวัง (The "So What?")</h3>
+<ul><li>Total Differential Head (แรงดันดันต่างรวม):</li><li>วิธีวัด: ติดตั้งเกจวัดแรงดันทั้งฝั่งดูด (Suction Gauge) และฝั่งส่ง (Discharge Gauge)</li></ul>
+<ul><li>ข้อระวัง &amp; กลไกช่าง: หากจุดทำงานจริงต่างจาก Spec ต้องประเมินผลกระทบเรื่อง NPSH Requirement และ Power ที่เพิ่มขึ้น นอกจากนี้ การรันปั๊มออกนอกจุดออกแบบ (Off-design flow) ไม่ว่าจะสูงหรือต่ำเกินไป จะทำให้เกิดแรงดันข้าง (Radial thrust imbalance) กระทำต่อใบพัด ส่งผลให้เพลาปั๊มเกิดการแอ่นตัว (Shaft deflection) นำไปสู่การเสียหายก่อนเวลาอันควรของตลับลูกปืน (Bearings) และซีลเครื่องกล (Mechanical seals) ซึ่งจะลดค่า MTBF (Mean Time Between Failures) ลงอย่างมาก</li><li>Operating Point Evaluation (การประเมินจุดทำงานทุกสภาวะ):</li></ul>
+<ul><li>วิธีวัด: ประเมินจุดทำงานในทุกโหมด เช่น โหมดจ่ายน้ำปกติ และโหมดเปิดวนกลับ (Recirculation mode)</li><li>ข้อแก้ไข: หากพบปัญหา ให้แก้ไขโดยการ เปลี่ยนขนาด Orifice, ปรับการเปิดวาล์ว, หรือกลึงลดขนาดใบพัด (Impeller trim)</li></ul>
+<ul><li>Motor Amp Draw (กระแสไฟฟ้ามอเตอร์):</li><li>วิธีวัด: วัดกระแสไฟฟ้าและเทียบกับค่าพิกัดผู้ผลิต</li></ul>
+<ul><li>ข้อระวัง: ค่าที่ผิดปกติอาจเกิดจาก Cavitation, การรันออกนอกกราฟปลายขวา Run out (การรันที่อัตราการไหลสูงเกินไปจนสุดปลายกราฟ), การรันวาล์วด้านส่งปิดสนิท Shut in (การรันขณะวาล์วด้านส่งปิดสนิท), หรือปัญหาทางเครื่องกล</li><li>Vibration Level (ระดับการสั่นสะเทือน):</li></ul>
+<ul><li>วิธีวัด: ตรวจวัดค่าความสั่นสะเทือนขณะทำงานเพื่อใช้เป็น Baseline อ้างอิงอัตราการสึกหรอ</li><li>Temperatures (อุณหภูมิสภาวะคงที่):</li></ul>
+<ul><li>วิธีวัด: บันทึกอุณหภูมิ เสื้อตลับลูกหมาด (Bearing frame), อุณหภูมิสารไหล (Process temperature), และอุณหภูมิแวดล้อม (Ambient temperature) เมื่อปั๊มทำงานจนเข้าสู่สภาวะคงที่ (Steady state)</li><li>Protective Instrumentation (อุปกรณ์ป้องกันภัย):</li></ul>
+<ul><li>วิธีวัด: ตรวจสอบการทำงานของอุปกรณ์ป้องกัน เช่น เซ็นเซอร์เทอร์โมคัปเปิล (Thermocouple) ตรวจจับความร้อนจากการรันแห้งในปั๊มไร้รอยรั่ว บันทึกค่าเริ่มต้นไว้ในแบบฟอร์ม</li></ul>
+<p>ข้อคิดจากวิศวกรอาวุโส (Senior Engineer's Advice): จงจำไว้เสมอว่า กราฟสมรรถนะของปั๊ม (Pump Curve) ที่ได้จากโรงงานทดสอบ นั้นมาจากการทดสอบด้วย น้ำสะอาดอุณหภูมิ 20°C เมื่อนำปั๊มมาเดินเครื่องจริงในหน้างานกับของเหลวที่มีความหนืดสูง (Viscosity) หรืออุณหภูมิสูง กราฟการทำงานจริงจะเบี่ยงเบนไปจากกราฟโรงงานอย่างแน่นอน การเก็บข้อมูล Baseline ณ หน้างานจริงจึงเป็นสิ่งเดียวที่อ้างอิงได้อย่างถูกต้องที่สุด</p>
+<h3>ตารางสรุป Check-list การบันทึกข้อมูล Commissioning หน้างาน</h3>
+<div class="tblwrap"><table><thead><tr><th>รายการตรวจวัด (Commissioning Parameter)</th><th>อุปกรณ์ / วิธีการวัด</th><th>วัตถุประสงค์ / ประโยชน์ของข้อมูล</th></tr></thead><tbody><tr><td>1. Total Differential Head</td><td>Suction &amp; Discharge Gauges</td><td>ตรวจสอบจุดทำงานจริง ป้องกัน Overload / Cavitation / ป้องกัน Shaft Deflection จาก Radial Thrust</td></tr><tr><td>2. Operating Points</td><td>ประเมินทุกโหมดการทำงาน</td><td>ปรับแต่ง Orifice, วาล์ว หรือ Trim ใบพัด ให้เหมาะสมกับทุกโหมด</td></tr><tr><td>3. Motor Amp Draw</td><td>Ammeter / Meter หน้าตู้</td><td>ตรวจหาสภาวะ Run out (รันสุดปลายกราฟ), Shut in (รันวาล์วปิด), Cavitation หรือปัญหาเครื่องกล</td></tr><tr><td>4. Vibration Level</td><td>เครื่องวัดความสั่นสะเทือน</td><td>บันทึก Baseline สำหรับทำ Predictive Maintenance ในอนาคต</td></tr><tr><td>5. System Temperatures</td><td>เครื่องวัดอุณหภูมิ ณ Bearing/Process</td><td>ตรวจสอบสภาวะ Steady state และระบบระบายความร้อน</td></tr><tr><td>6. Protective Sensors</td><td>ตรวจสอบ Output (เช่น Thermocouple)</td><td>ยืนยันว่าระบบความปลอดภัยสามารถตัดการทำงานเมื่อเกิด Dry run ได้จริง</td></tr></tbody></table></div>
+<h3>บทสรุป (Summary)</h3>
+<p>การเลือกวิธีการทดสอบปั๊มเหวี่ยงอย่างเหมาะสมถือเป็นสะพานเชื่อมระหว่างความปลอดภัยในการทำงานและการบริหารต้นทุนอย่างคุ้มค่า สำหรับงานทั่วไปที่ไม่ซับซ้อน การทดสอบมาตรฐานจากโรงงานผู้ผลิตก็เพียงพอแล้ว แต่สำหรับงานวิกฤตที่มีความเสี่ยงสูง การลงทุนทดสอบเพิ่มเติมทั้งในด้านวัสดุและความสมบูรณ์ทางกายภาพถือเป็นการรับประกันความปลอดภัยที่จำเป็น ท้ายที่สุด ผู้ใช้งานและผู้ผลิตต้องทำงานร่วมกันในฐานะหุ้นส่วน (Partnership) เพื่อร่วมกันวิเคราะห์และตัดสินใจเลือกระดับการทดสอบที่ให้โซลูชันทางวิศวกรรมที่ดีที่สุดสำหรับองค์กร</p>
+<h2 id="h-คำถามที่พบบ่อย">คำถามที่พบบ่อย</h2>
+<h3>Hydrostatic test ปั๊มต้องอัดแรงดันเท่าไร</h3>
+<p>อัดที่ 1.5 เท่าของแรงดันใช้งานจริง (Rated working pressure) แล้วค้างไว้ตามเวลาที่กำหนด จากนั้นตรวจดูการรั่วซึมด้วยสายตา การทดสอบนี้ทำกับชิ้นส่วนรับแรงดันเพื่อยืนยันว่าตัวเรือนปั๊มและรอยเชื่อมไม่รั่วภายใต้แรงดันใช้งาน</p>
+<h3>PMI คืออะไร และใช้ตรวจอะไรในปั๊ม</h3>
+<p>PMI (Positive Material Identification) คือการวิเคราะห์องค์ประกอบโลหะบนผิวสัมผัสด้วยเทคนิค X-ray Fluorescence (XRF) โดยไม่ทำลายสภาพผิวชิ้นงาน นิยมใช้ยืนยันว่าใบพัดหรือเรือนปั๊มเป็นเกรดวัสดุตรงตามสเปกจริง เพราะเครื่องจะเทียบค่าธาตุที่วัดได้กับฐานข้อมูลในตัวเครื่อง</p>
+<h3>ปั๊ม mag drive รันแห้งแล้วแม่เหล็กเสียหรือยัง รู้ได้อย่างไร</h3>
+<p>รู้ได้จากการวัด Breaking Torque ด้วยประแจปอนด์ แล้วนำค่าไปเทียบกับเกณฑ์มาตรฐานของผู้ผลิต ถ้าแรงบิดหลุดลดต่ำลงมาก แปลว่าแม่เหล็กสูญเสียอำนาจถาวรจากความร้อนที่พุ่งสูงถึงอุณหภูมิคูรี (Curie Temperature) ขณะรันแห้ง วิธีนี้ทำได้หน้างานโดยไม่ต้องส่งปั๊มเข้าห้องแล็บ</p>
+<figure class="poster"><a href="img/pump-testing.jpg" target="_blank" rel="noopener"><img src="img/pump-testing.jpg" alt="โปสเตอร์สรุป: ทดสอบปั๊มก่อนรับมอบ: ทำอะไรบ้าง อ่านผลอย่างไร และจุดไหนที่ผู้ซื้อควรถาม" loading="lazy"></a><figcaption>โปสเตอร์สรุปบทความ — คลิกเพื่อเปิดรูปเต็ม</figcaption></figure>
+<!-- /prose -->
+<div class="authorbox">
+<div class="av">ป</div>
+<div>
+<h4>ปฏิภาณ สุขเสงี่ยม</h4>
+<p>Sales Engineer — EPS, Siamraj Public Company Limited — เขียนจากงานเลือกปั๊มและแก้ปัญหาหน้างานจริง</p>
+</div></div>
+<div class="cta-art">
+<h3>ให้ทีมวิศวกรช่วยตรวจระบบคุณไหม</h3>
+<p>ส่งข้อมูลท่อดูด ระดับน้ำ และอัตราการไหลมาให้ทีมวิศวกร FlowCore ตรวจ NPSH กับจุดทำงานให้ — ตอบกลับภายในวันทำการ</p>
+<a class="btn-art" href="../index.html#contact">ขอใบเสนอราคา</a>
+<a class="alt" href="../selector.html">ลองเลือกปั๊มเอง</a>
+</div>
+<div class="tags"><span>ทดสอบปั๊ม</span><span>HI</span><span>performance test</span><span>NPSH</span><span>commissioning</span><span>มาตรฐาน วัสดุ &amp; ซีล</span></div>
+</article>
+<aside class="toc"><b>ในบทความนี้</b><a href="#h-บทนำและความสำคัญของการทดสอบปั๊มเหวี่ยง-introduction-why-test">บทนำและความสำคัญของการทดสอบปั๊มเหวี่ยง (Introduction &amp; Why Test?)</a><a href="#h-สภาพแวดล้อม-ข้อกำหนด-และการเตรียมการทดสอบ-lab-vs-field-testi">สภาพแวดล้อม ข้อกำหนด และการเตรียมการทดสอบ (Lab vs. Field Testing &amp; Test Setup)</a><a href="#h-การทดสอบสมรรถนะทางไฮดรอลิก-hydraulic-capability-testing">การทดสอบสมรรถนะทางไฮดรอลิก (Hydraulic Capability Testing)</a><a href="#h-การทดสอบความถูกต้องและการตรวจสอบวัสดุ-material-conformance-t">การทดสอบความถูกต้องและการตรวจสอบวัสดุ (Material Conformance Testing)</a><a href="#h-การทดสอบความสมบูรณ์ทางกายภาพ-physical-integrity-testing">การทดสอบความสมบูรณ์ทางกายภาพ (Physical Integrity Testing)</a><a href="#h-การทดสอบปั๊มไร้รอยรั่วชนิดพิเศษ-testing-sealless-pumps">การทดสอบปั๊มไร้รอยรั่วชนิดพิเศษ (Testing Sealless Pumps)</a><a href="#h-การทดสอบและเก็บข้อมูลขณะเริ่มเดินเครื่องจริง-initial-commiss">การทดสอบและเก็บข้อมูลขณะเริ่มเดินเครื่องจริง (Initial Commissioning &amp; Summary)</a><a href="#h-คำถามที่พบบ่อย">คำถามที่พบบ่อย</a><div class="peers"><b>บทความในหมวดเดียวกัน</b><a href="rotor-balancing-criteria.html">เกณฑ์ถ่วงสมดุลโรเตอร์: เลือก UFM / SEM / SCVM ให้ตรงงาน</a></div></aside>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="fbottom" style="border-top:1px solid var(--line);margin-top:40px;padding:22px 0;font-size:13px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px">
+      <span>© 2026 Siamraj Public Company Limited · FlowCore</span>
+      <span>ตัวเลขเส้นโค้งอ้างอิงจากผลทดสอบผู้ผลิต · ควรยืนยันด้วยโปรแกรมเลือกปั๊ม</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

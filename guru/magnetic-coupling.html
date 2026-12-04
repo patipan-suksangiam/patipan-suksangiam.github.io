@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>คับปลิ้งแม่เหล็กในปั๊มไร้รัว: แบบ Face-to-Face กับ Co-axial ต่างกันตรงไหน | Pump Guru — FlowCore</title>
+<meta name="description" content="คับปลิ้งแม่เหล็กคือหัวใจที่ทำให้ปั๊มไม่ต้องมีซีลเพลา — แต่การเลือกแบบ face-to-face หรือ co-axial เปลี่ยนทั้งความยาวเพลา แรงต้าน และจุดที่พังได้ บทความนี้อธิบายการส่งแรงผ่าน containment shell, การเลือกวัสดุ และสภาวะที่คับปลิ้งหลุด">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+<style>
+.art-hero{padding:44px 0 8px;background:linear-gradient(180deg,#F4F7F9 0%,#fff 100%);border-bottom:1px solid var(--line)}
+.art-hero .eyebrow{display:inline-block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--aqua);font-weight:600;margin-bottom:12px}
+.art-hero h1{font-size:clamp(26px,3.4vw,40px);line-height:1.28;max-width:900px;color:var(--navy)}
+.art-meta{display:flex;flex-wrap:wrap;gap:18px;margin-top:18px;font-size:13px;color:var(--muted)}
+.art-meta .pill{background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-weight:600;color:var(--navy)}
+.crumb{font-size:13px;color:var(--muted);padding:16px 0 0}
+.crumb a{color:var(--blue)}
+.art-wrap{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:48px;padding:36px 0 64px;align-items:start}
+@media(max-width:900px){.art-wrap{grid-template-columns:1fr;gap:24px} aside.toc{display:none}}
+article.prose{max-width:760px;font-size:16.5px}
+article.prose h2{margin:38px 0 14px;font-size:clamp(20px,2.2vw,26px);line-height:1.35;color:var(--navy);scroll-margin-top:90px}
+article.prose h3{margin:26px 0 10px;font-size:18px;color:var(--navy)}
+article.prose p{margin:0 0 16px}
+article.prose>p:first-of-type{font-size:17.5px;background:#F4F7F9;border-left:3px solid var(--aqua);padding:16px 20px;border-radius:0 4px 4px 0}
+article.prose ul,article.prose ol{margin:0 0 18px 22px}
+article.prose li{margin-bottom:8px}
+article.prose blockquote{margin:0 0 18px;padding:12px 18px;border-left:3px solid var(--blue-brand);background:#F4F7F9;color:#33475a}
+article.prose code{font-family:"IBM Plex Mono",monospace;font-size:.92em;background:#EEF3F7;padding:1px 6px;border-radius:3px}
+article.prose pre{background:#0F2233;color:#E8F0F6;padding:16px;border-radius:5px;overflow-x:auto;margin:0 0 18px}
+article.prose pre code{background:none;color:inherit;padding:0}
+.tblwrap{overflow-x:auto;margin:0 0 22px;border:1px solid var(--line);border-radius:5px}
+article.prose table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:420px}
+article.prose th{background:var(--navy);color:#fff;text-align:left;padding:10px 14px;font-weight:600}
+article.prose td{padding:9px 14px;border-top:1px solid var(--line)}
+article.prose tbody tr:nth-child(even){background:#FAFCFD}
+aside.toc{position:sticky;top:96px;font-size:13.5px;border-left:1px solid var(--line);padding-left:18px}
+aside.toc b{display:block;margin-bottom:10px;color:var(--navy);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+aside.toc a{display:block;padding:5px 0;color:var(--muted);line-height:1.45;border-left:2px solid transparent;padding-left:10px;margin-left:-12px}
+aside.toc a:hover{color:var(--blue);border-left-color:var(--aqua)}
+.authorbox{margin:40px 0 0;padding:20px;border:1px solid var(--line);border-radius:6px;background:#fff;display:flex;gap:16px;align-items:flex-start}
+.authorbox .av{flex:0 0 52px;height:52px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:18px}
+.authorbox h4{font-size:15px;color:var(--navy);margin-bottom:4px}
+.authorbox p{font-size:13.5px;color:var(--muted);margin:0}
+.cta-art{margin:36px 0 0;padding:26px;border-radius:6px;background:var(--navy);color:#fff}
+.cta-art h3{color:#fff;margin:0 0 8px;font-size:20px}
+.cta-art p{color:#C9D6E2;font-size:14.5px;margin:0 0 16px}
+.cta-art .btn-art{display:inline-flex;align-items:center;height:42px;padding:0 20px;border-radius:4px;background:var(--aqua);color:#fff;font-weight:600;font-size:14.5px;margin-right:10px}
+.cta-art a.alt{color:#fff;text-decoration:underline;font-size:14.5px}
+.tags{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-size:12.5px;background:#EEF3F7;color:#33475a;border-radius:999px;padding:4px 12px}
+.art-band{background:#EEF3F7;border-bottom:1px solid var(--line);overflow:hidden}
+.art-band img{display:block;width:100%;height:clamp(190px,26vw,360px);object-fit:cover;object-position:center 18%}
+.poster{margin:40px 0 0;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fff}
+.poster img{display:block;width:100%;height:auto}
+.poster figcaption{font-size:13px;color:var(--muted);padding:10px 14px;border-top:1px solid var(--line);background:#FAFCFD}
+.fig{margin:0 0 22px}
+.fig img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:5px}
+.fig figcaption{font-size:13px;color:var(--muted);padding-top:8px}
+.peers{margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+.peers b{display:block;margin-bottom:8px;color:var(--navy);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.peers a{display:block;padding:4px 0;color:var(--muted);font-size:13px;line-height:1.45}
+.peers a:hover{color:var(--blue)}
+</style>
+<!-- calc-assets -->
+<!-- ai-layer:start (generated by scripts/build_ai_layer.py) -->
+<!-- AI/LLM layer: llms.txt · llms-full.txt · md/ · JSON-LD -->
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta name="author" content="Siamraj Public Company Limited">
+<link rel="alternate" type="text/markdown" href="../md/guru/magnetic-coupling.md">
+<link rel="canonical" href="https://www.flowcore-waterpump.com/guru/magnetic-coupling.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="FlowCore — Siamraj PLC">
+<meta property="og:title" content="คับปลิ้งแม่เหล็กในปั๊มไร้รัว: แบบ Face-to-Face กับ Co-axial ต่างกันตรงไหน | Pump Guru — FlowCore">
+<meta property="og:description" content="คับปลิ้งแม่เหล็กคือหัวใจที่ทำให้ปั๊มไม่ต้องมีซีลเพลา — แต่การเลือกแบบ face-to-face หรือ co-axial เปลี่ยนทั้งความยาวเพลา แรงต้าน และจุดที่พังได้ บทความนี้อธิบายการส่งแรงผ่าน containment shell, การเลือกวัสดุ และสภาวะที่คับปลิ้งหลุด">
+<meta property="og:url" content="https://www.flowcore-waterpump.com/guru/magnetic-coupling.html">
+<meta property="og:image" content="https://www.flowcore-waterpump.com/guru/img/magnetic-coupling.jpg">
+<meta name="twitter:image" content="https://www.flowcore-waterpump.com/guru/img/magnetic-coupling.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="คับปลิ้งแม่เหล็กในปั๊มไร้รัว: แบบ Face-to-Face กับ Co-axial ต่างกันตรงไหน | Pump Guru — FlowCore">
+<meta name="twitter:description" content="คับปลิ้งแม่เหล็กคือหัวใจที่ทำให้ปั๊มไม่ต้องมีซีลเพลา — แต่การเลือกแบบ face-to-face หรือ co-axial เปลี่ยนทั้งความยาวเพลา แรงต้าน และจุดที่พังได้ บทความนี้อธิบายการส่งแรงผ่าน containment shell, การเลือกวัสดุ และสภาวะที่คับปลิ้งหลุด">
+<link rel="alternate" type="application/rss+xml" title="Pump Guru — FlowCore" href="https://www.flowcore-waterpump.com/feed.xml">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://www.flowcore-waterpump.com/#organization",
+   "name": "Siamraj Public Company Limited",
+   "alternateName": "FlowCore",
+   "email": "pump@siamrajplc.com",
+   "telephone": "02 743 5010",
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "289/9 Moo 10, Old Rain Way Road, Samrong, Phrapradaeng, Samutprakarn 10130",
+    "addressLocality": "Samut Prakan",
+    "addressCountry": "TH"
+   },
+   "url": "https://www.flowcore-waterpump.com/"
+  },
+  {
+   "@type": "BlogPosting",
+   "headline": "คับปลิ้งแม่เหล็กในปั๊มไร้รัว: แบบ Face-to-Face กับ Co-axial ต่างกันตรงไหน",
+   "description": "คับปลิ้งแม่เหล็กคือหัวใจที่ทำให้ปั๊มไม่ต้องมีซีลเพลา — แต่การเลือกแบบ face-to-face หรือ co-axial เปลี่ยนทั้งความยาวเพลา แรงต้าน และจุดที่พังได้ บทความนี้อธิบายการส่งแรงผ่าน containment shell, การเลือกวัสดุ และสภาวะที่คับปลิ้งหลุด",
+   "inLanguage": "th-TH",
+   "datePublished": "2026-12-08",
+   "dateModified": "2026-12-08",
+   "author": {
+    "@type": "Person",
+    "name": "ปฏิภาณ สุขเสงี่ยม",
+    "jobTitle": "Sales Engineer — EPS, Siamraj Public Company Limited",
+    "worksFor": {
+     "@id": "https://www.flowcore-waterpump.com/#organization"
+    }
+   },
+   "publisher": {
+    "@id": "https://www.flowcore-waterpump.com/#organization"
+   },
+   "articleSection": "ปั๊มไร้ซีล & สารเคมี",
+   "keywords": "คับปลิ้งแม่เหล็กปั๊มไร้ซีลเลือกแบบไหน",
+   "isPartOf": {
+    "@id": "https://www.flowcore-waterpump.com/guru/#blog"
+   },
+   "audience": {
+    "@type": "Audience",
+    "audienceType": "Thai engineers and maintenance technicians",
+    "geographicArea": {
+     "@type": "Country",
+     "name": "Thailand"
+    }
+   },
+   "about": [
+    {
+     "@type": "Thing",
+     "name": "Centrifugal pump"
+    },
+    {
+     "@type": "Thing",
+     "name": "Net positive suction head"
+    }
+   ],
+   "image": [
+    "https://www.flowcore-waterpump.com/guru/img/magnetic-coupling.jpg"
+   ],
+   "@id": "https://www.flowcore-waterpump.com/guru/magnetic-coupling.html#article",
+   "url": "https://www.flowcore-waterpump.com/guru/magnetic-coupling.html",
+   "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://www.flowcore-waterpump.com/guru/magnetic-coupling.html"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "inLanguage": "th-TH",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "คับปลิ้งแม่เหล็กรับอุณหภูมิของเหลวได้สูงสุดเท่าไร",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "ใช้งานได้ตามปกติถึงประมาณ 100 องศาเซลเซียส หากสูงกว่านั้นประสิทธิภาพของแม่เหล็กจะเริ่มลดลง และต้องออกแบบด้วยวัสดุเฉพาะทางแทนแม่เหล็กและปลอกหุ้มมาตรฐาน. อุณหภูมิจึงเป็นตัวกำหนดเกรดแม่เหล็กและวัสดุหุ้มตั้งแต่ขั้นตอนเลือกขนาดคัปปลิ้ง ไม่ใช่เรื่องที่แก้ทีหลังได้."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "ปั๊มไร้ซีลสูบของเหลวที่มีผงเหล็กหรืออนุภาคแม่เหล็กได้ไหม",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "ไม่ได้ ต้องหลีกเลี่ยงของไหลที่มีอนุภาคแม่เหล็ก (Magnetic particles) โดยเด็ดขาด เพราะอนุภาคจะถูกแม่เหล็กดูดเข้าไปสะสมในช่องว่างอากาศจนเกิดการขัดถูและติดขัดชุดแม่เหล็ก. ส่วนของไหลหนืดสูงหรือมีสารแขวนลอยทั่วไปใช้ได้ เพราะคัปปลิ้งแม่เหล็กรองรับ air gap ได้กว้างกว่าปั๊ม canned motor จึงมีทางให้ของไหลไหลผ่านระบายความร้อนได้."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "ทำไมคัปปลิ้งแม่เหล็กถึงหลุดตอนสตาร์ทปั๊ม",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "เพราะแรงบิดขณะสตาร์ท (Line start) สูงถึง 2 เท่าของแรงบิดใช้งานปกติ ซึ่งอาจเกินขีดสูงสุดของคัปปลิ้งที่เลือกไว้. ยกตัวอย่างมอเตอร์ 5 Hp 1,800 rpm มี running torque 15 ft-lbs แต่พีกตอนสตาร์ทประมาณ 30 ft-lbs คัปปลิ้งจึงต้องมี peak torque ไม่น้อยกว่า 30 ft-lbs ตั้งแต่แรก."
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://www.flowcore-waterpump.com/index.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Pump Guru — คับปลิ้งแม่เหล็กในปั๊มไร้รัว: แบบ Face-to-Face กับ Co-axial ต่างกันตรงไหน",
+     "item": "https://www.flowcore-waterpump.com/guru/magnetic-coupling.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<!-- ai-layer:end -->
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="../index.html"><img src="../flowcore-logo.png" alt="FlowCore"></a>
+    <nav class="nav-links">
+      <a href="../index.html#products">ผลิตภัณฑ์</a>
+      <a href="../selector.html">โปรแกรมเลือกปั๊ม</a>
+      <a href="../tdh.html">คำนวณ TDH</a>
+      <a href="index.html">Pump Guru</a>
+      <a href="calculators.html">เครื่องมือคำนวณ</a>
+      <a href="../index.html#contact">ติดต่อ</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-ghost" href="../index.html#contact">ขอใบเสนอราคา</a>
+      <a class="btn btn-primary" href="../selector.html">เลือกปั๊ม</a>
+    </div>
+  </div>
+</header>
+
+<div class="art-hero"><div class="wrap">
+<div class="crumb"><a href="../index.html">หน้าแรก</a> › <a href="index.html">Pump Guru</a> › <a href="index.html#c-sealless">ปั๊มไร้ซีล &amp; สารเคมี</a></div>
+<span class="eyebrow" style="margin-top:18px">ปั๊มไร้ซีล &amp; สารเคมี</span>
+<h1>คับปลิ้งแม่เหล็กในปั๊มไร้รัว: แบบ Face-to-Face กับ Co-axial ต่างกันตรงไหน</h1>
+<div class="art-meta">
+<span class="pill">ปั๊มไร้ซีล &amp; สารเคมี</span>
+<span>อ่านประมาณ 27 นาที</span>
+<span>โดย ปฏิภาณ สุขเสงี่ยม</span>
+<span>ปรับปรุง 2026-12-08</span>
+</div>
+</div></div>
+
+<div class="wrap art-wrap">
+<article class="prose">
+<h2 id="h-บทนำ-วิกฤตการณ์การรั่วไหลและการก้าวข้ามข้อจำกัดของซีลเพลา">บทนำ: วิกฤตการณ์การรั่วไหลและการก้าวข้ามข้อจำกัดของซีลเพลา</h2>
+<p>ในโลกวิศวกรรมกระบวนการผลิต ปั๊มน้ำที่ขับเคลื่อนด้วยมอเตอร์ไฟฟ้าถือเป็นหัวใจสำคัญที่ใช้งานมานานกว่า 75 ปี ทว่าปัญหาเรื้อรังที่คอยกวนใจวิศวกรมาโดยตลอดคือ "การรั่วไหลบริเวณปะเก็นเพลาหรือซีลเพลา (Shaft packing/seal)" ในอดีตเมื่อของไหลที่ใช้สูบเป็นเพียงน้ำสะอาด ปัญหาการรั่วไหลอาจเป็นเพียงความสูญเสียเล็กน้อย แต่เมื่ออุตสาหกรรมเคมีและปิโตรเคมีเติบโตขึ้น ของไหลในกระบวนการเริ่มมีความเป็นอันตราย สูงด้วยความเป็นพิษ กัดกร่อน หรือติดไฟได้ง่าย ส่งผลให้การรั่วไหลกลายเป็นวิกฤตร้ายแรงทั้งต่อชีวิต ทรัพย์สิน และสิ่งแวดล้อม</p>
+<p>ในปัจจุบัน หน่วยงานกำกับดูแลภาครัฐทั่วโลก เช่น EPA (Environmental Protection Agency) และ OSHA (Occupational Safety and Health Administration) ได้ออกข้อกำหนดทางกฎหมายเกี่ยวกับอากาศและน้ำสะอาดที่เข้มงวดเป็นพิเศษ บังคับให้โรงงานอุตสาหกรรมต้องขจัดสารมลพิษระเหยง่าย (VOCs) และแก๊สพิษให้อยู่ในระดับที่ปลอดภัย</p>
+<h3>แนวคิดหลักในการแก้ปัญหาการรั่วไหล (Core Concept)</h3>
+<p>หากเรายอมรับข้อเท็จจริงทางกลศาสตร์ที่ว่า "พื้นผิวสัมผัส 2 ชิ้นที่มีการเคลื่อนที่สัมพัทธ์กัน ย่อมเกิดการสึกหรอขึ้นตามกาลเวลา" เราย่อมสรุปได้ว่าซีลเพลาแบบกลไก (Mechanical seal) จะต้องเกิดการรั่วไหลในที่สุด ดังนั้น ทางออกเชิงวิศวกรรมที่ดีที่สุดจึงไม่ใช่การพยายามซ่อมซีล แต่คือ "การขจัดซีลเพลาทิ้งไปอย่างเด็ดขาด" โดยการไม่เจาะเพลาผ่านตัวเรือนปั๊ม (Pump housing) แต่ใช้วิธีปิดผนึกชุดใบพัดไว้ภายในภาชนะรับแรงดัน แล้วถ่ายทอดกำลังผ่านสิ่งกีดขวางแทน</p>
+<h3>ปัจจัยและผลกระทบของปัญหาการรั่วไหลในระบบซีลเพลา</h3>
+<ul><li>ขีดจำกัดทางเทคโนโลยีของซีลกลไก: แม้ซีลกลไก (Mechanical seal) ที่ทันสมัยที่สุดจะสามารถลดอัตราการรั่วไหลลงมาอยู่ในช่วง 500 ppm ถึง 100 ppm ได้ แต่ในมุมมองของสารเคมีอันตราย ตัวเลขนี้ยังถือว่ามีความเสี่ยงและยังไม่ใช่ zero-emission อย่างแท้จริง</li><li>ต้นทุนที่สูงขึ้นแบบทวีคูณ: การแก้ปัญหาด้วยการติดตั้งซีลสำรอง (Secondary seals) ร่วมกับระบบระบายของไหล (Drainage systems) และระบบเครื่องมือวัดควบคุมเพื่อกดระดับการรั่วไหลให้ใกล้เคียงศูนย์ ต้องแลกมาด้วยต้นทุนการติดตั้ง ความซับซ้อนของระบบ และค่าบำรุงรักษาที่สูงมาก</li></ul>
+<ul><li>แรงกดดันทางกฎหมายและสิ่งแวดล้อม: ข้อกำหนดทางกฎหมายบีบบังคับให้สถานประกอบการต้องรับผิดชอบต่อการปลดปล่อยมลพิษ ซึ่งหากเกิดการรั่วไหลขั้นรุนแรง อาจส่งผลให้ต้องหยุดการผลิตและเผชิญโทษปรับมหาศาล</li></ul>
+<p>หากเราไม่สามารถใช้เพลาเจาะผ่านตัวเรือนปั๊มได้ เราจะถ่ายทอดพลังงานกลหมุนจากมอเตอร์ไปยังใบพัดปั๊มได้อย่างไร?</p>
+<h2 id="h-หลักการทำงานพื้นฐาน-การถ่ายทอดแรงด้วยแม่เหล็กผ่านสิ่งกีดขวาง">หลักการทำงานพื้นฐาน: การถ่ายทอดแรงด้วยแม่เหล็กผ่านสิ่งกีดขวาง</h2>
+<p>คำตอบของคำถามข้างต้นเรียบง่ายแต่นวัตกรรมสูง นั่นคือการนำพลังงานธรรมชาติอย่าง "อำนาจแม่เหล็ก (Magnetism)" มาใช้ในคัปปลิ้งแม่เหล็กแบบซิงโครนัส (Synchronous magnetic coupling) เพื่อส่งผ่านแรงบิดโดยไม่ต้องสัมผัสกันทางกล</p>
+<h3>การอุปมาอุปไมยเพื่อสร้างความเข้าใจเชิงลึก (Analogy &amp; Conceptual Visual)</h3>
+<p>ลองย้อนนึกถึงประสบการณ์ในวัยเด็กเมื่อเราเล่นแม่เหล็กถาวร 2 ก้อน โดยวางก้อนหนึ่งไว้บนแผ่นกระจก แล้วใช้แม่เหล็กอีกก้อนใต้แผ่นกระจกลากให้ก้อนบนเคลื่อนที่ตาม</p>
+<p>ในระบบปั๊มไร้ซีล แผ่นกระจกนั้นเปรียบเสมือน "ตัวกั้นสภาวะ (Containment barrier)" ที่แยกของไหลอันตรายภายในปั๊มออกจากสิ่งแวดล้อมภายนอก โดยมีระยะห่างระหว่างแม่เหล็กเรียกว่า "ช่องว่างอากาศแม่เหล็ก (Magnetic air gap)"</p>
+<p>ลองคิดตามดูว่า: หากเราเพิ่มความหนาของแผ่นกระจกให้หนาขึ้นเรื่อยๆ จะเกิดอะไรขึ้นกับแรงดึงดูดระหว่างแม่เหล็ก?</p>
+<p>แน่นอนว่าแรงแม่เหล็กจะลดลงตามระยะห่าง ดังนั้น การออกแบบช่องว่างอากาศแม่เหล็กจึงเป็นหัวใจสำคัญที่ต้องรักษาสมดุลระหว่างความแข็งแรงทางกลของแผ่นกั้นกับประสิทธิภาพการส่งถ่ายแรงบิด โดยที่แม่เหล็กถาวรไม่ต้องพึ่งพาพลังงานไฟฟ้าภายนอก และหากใช้งานภายใต้เงื่อนไขที่ถูกต้อง พลังงานแม่เหล็กนี้จะไม่มีวันหมดอายุลง</p>
+<p>โครงสร้างพื้นฐานของคัปปลิ้ง: <strong>Driver Assembly</strong> ต่อกับมอเตอร์ → ผ่าน <strong>Containment Barrier</strong> → <strong>Follower Assembly</strong> ที่ต่อกับใบพัดปั๊ม แม่เหล็กทั้งสองฝั่งวางประกบกันโดยมีแผ่นกั้นคั่น</p>
+<h3>ขั้นตอนการเกิดแรงบิดและการวางตัวของขั้วแม่เหล็ก (Torque Development)</h3>
+<p>การถ่ายทอดแรงบิดของคัปปลิ้งแม่เหล็กไม่ได้เกิดจากแรงดึงดูดเข้าหากันตรงๆ แต่เกิดจาก แรงบิดระนาบขวาง (Transverse force / Torque) ซึ่งมีพฤติกรรมตามลำดับตำแหน่งดังนี้:</p>
+<ul><li>สภาวะแรงดึงดูดสูงสุด (Maximum Attraction): เกิดขึ้นเมื่อขั้วแม่เหล็กตรงข้ามกัน (N กับ S) วางตัวตรงกันพอดี ในตำแหน่งนี้แรงดึงดูดในแนวตั้งฉากจะมีค่าสูงสุด แต่ แรงบิดระนาบขวาง (Torque) จะเป็นศูนย์</li><li>สภาวะแรงผลักสูงสุด (Maximum Repulsion): เกิดขึ้นเมื่อขั้วแม่เหล็กเหมือนกัน (N กับ N หรือ S กับ S) วางตัวตรงกันพอดี ในตำแหน่งนี้แรงบิดระนาบขวางจะเป็นศูนย์เช่นกัน และเป็นตำแหน่งที่ไม่มีความเสถียรทางกล</li></ul>
+<ul><li>ตำแหน่งเกิดแรงบิดสูงสุด (Peak Torque): แรงบิดระนาบขวางสูงสุดจะเกิดขึ้น ณ ตำแหน่งกึ่งกลางระหว่างจุดแรงดึงดูดสูงสุดและจุดแรงผลักสูงสุด (จุดที่แรงตั้งฉากปกติเป็นศูนย์) ซึ่งเป็นตำแหน่งที่ขั้วแม่เหล็กเริ่มเกิดมุมเบี่ยงเบน (Displacement angle) ออกจากกัน</li><li>ตำแหน่งความเสถียร (Stable Positions): ตำแหน่งเสถียรทางกลจะเกิดขึ้นเพียง 1 ครั้งต่อคู่ขั้วแม่เหล็ก (Pole pair) ดังนั้น หากคัปปลิ้งได้รับการออกแบบให้มีแม่เหล็ก 10 ขั้ว (10 poles หรือ 5 pole pairs) ระบบจะมีตำแหน่งเสถียรทั้งหมด 5 ตำแหน่งตลอดรอบการหมุน 360 องศา</li></ul>
+<p>การส่งแรงบิดเกิดจากขั้วที่เบี่ยงมุมกัน (displacement angle) ระหว่างขั้ว N กับ N และ S กับ S — แรงบิดสูงสุด (peak torque) เกิดที่มุมกึ่งกลางระหว่างตำแหน่งดูดสูงสุดและผลักสูงสุด</p>
+<h3>ความแข็งเกร็งและการสั่นสะท้อนทางกล (Stiffness &amp; Mechanical Resonance)</h3>
+<p>ในระบบปั๊มที่มีอัตราการไหลหรือภาระ (Load) ผันผวนอย่างรวดเร็ว คัปปลิ้งแม่เหล็กจะมีพฤติกรรมเสมือน "สปริงบิด (Torsional spring)" ซึ่งมีค่า ความแข็งเกร็ง (Stiffness) เฉพาะตัว หากความถี่ในการผันผวนของภาระไปตรงกับความถี่ธรรมชาติของระบบ อาจก่อให้เกิด การสั่นสะท้อนทางกล (Mechanical resonance)</p>
+<p>วิศวกรออกแบบสามารถปรับเปลี่ยนค่า Stiffness ของคัปปลิ้งได้โดย การเพิ่มหรือลดจำนวนขั้วแม่เหล็ก (Number of poles) อย่างไรก็ตาม การปรับจำนวนขั้วต้องพิจารณาอัตราส่วนระหว่างระยะห่างของขั้ว (Pole spacing) ต่อความยาวช่องว่างอากาศ (Air gap length) ร่วมด้วยเสมอ เพื่อไม่ให้สูญเสียประสิทธิภาพในการส่งถ่ายแรงบิด</p>
+<p>นอกจากกลไกการสร้างแรงบิดแล้ว รูปแบบโครงสร้างการจัดวางแม่เหล็กในคัปปลิ้งยังส่งผลต่อพฤติกรรมทางกลและประเภทของตลับลูกปืนที่ต้องเลือกใช้อย่างมาก</p>
+<h2 id="h-การเปรียบเทียบรูปแบบคัปปลิ้งแม่เหล็ก-face-to-face-vs-co-axia">การเปรียบเทียบรูปแบบคัปปลิ้งแม่เหล็ก: Face-to-Face vs. Co-axial</h2>
+<p>ในอุตสาหกรรมมีการออกแบบโครงสร้างคัปปลิ้งแม่เหล็กถาวรอยู่ 2 รูปแบบหลัก ได้แก่ แบบเผชิญหน้า (Face-to-Face design) และ แบบแกนร่วม (Co-axial / Concentric design)</p>
+<div class="tblwrap"><table><thead><tr><th>ประเด็นการเปรียบเทียบ</th><th>แบบเผชิญหน้า (Face-to-Face Design)</th><th>แบบแกนร่วม (Co-axial / Concentric Design)</th></tr></thead><tbody><tr><td>โครงสร้างการจัดวาง</td><td>หน้าตัดแม่เหล็กของชุดขับและชุดหมุนตามวางเผชิญหน้ากันในแนวดิ่ง โดยมีแผ่นกั้นราบตรงกลาง</td><td>ชุดขับเคลื่อน (Driver) วางครอบอยู่ด้านนอก และชุดหมุนตาม (Follower) อยู่ด้านใน ซ้อนกันเป็นวงกลมตามแนวแกน</td></tr><tr><td>การจัดการแรงทางกล</td><td>เกิด แรงในแนวแกน (Axial forces) สูงมาก และแปรผันตามมุมหมุนตลอดเวลา</td><td>แรงในแนวรัศมีสมดุล (Magnetic Balance) หากความเข้มแม่เหล็กเท่ากันและจัดแกนร่วมได้ศูนย์พอดี</td></tr><tr><td>ข้อจำกัดในการขยายแรงบิด</td><td>ถูกจำกัดด้วยเส้นผ่านศูนย์กลางภายนอก ไม่สามารถเพิ่มพื้นที่รับแรงในแนวยาวได้</td><td>สามารถ เพิ่มความยาวตามแนวแกน (Axial length) เพื่อเพิ่มแรงบิดได้แบบเส้นตรง (Linear scaling)</td></tr><tr><td>ความเหมาะสมในการใช้งานจริง</td><td>เหมาะสำหรับงานประยุกต์พิเศษเฉพาะทางที่มีข้อจำกัดด้านความยาว</td><td>เป็นรูปแบบมาตรฐานที่นิยมที่สุด ในงานปั๊มอุตสาหกรรมทั่วไป</td></tr></tbody></table></div>
+<p>รูปแบบ Face-to-Face วางแม่เหล็กสองชุดชนกันโดยมี containment barrier คั่นตรงกลาง ส่วน Co-axial ซ้อนแม่เหล็กเข้าด้วยกันตามแนวเพลา</p>
+<h3>พฤติกรรมแรงในแนวแกน 3 ระยะของ Face-to-Face Coupling</h3>
+<p>เหตุผลสำคัญที่ทำให้แบบ Face-to-Face ไม่เป็นที่นิยมในงานปั๊มทั่วไป คือพฤติกรรมของ แรงในแนวแกน (Axial Forces) ที่มีความผันผวนอย่างรุนแรงตลอดวงจรการทำงาน 3 ระยะ:</p>
+<ul><li>ระยะตรงกันพอดี (Aligned / Attractive Mode): ขณะที่ขั้วแม่เหล็กตรงกันข้ามจับคู่กันพอดี แรงบิดระนาบขวางจะเป็นศูนย์ แต่ แรงดึงดูดในแนวแกนจะขึ้นสูงถึงระดับสูงสุด (Maximum Axial Attraction) พยายามดึงชุดแม่เหล็กทั้งสองเข้าหากัน</li><li>ระยะเกิดแรงบิดสูงสุด (Peak Torque Mode): เมื่อเกิดภาระงาน ชุดแม่เหล็กจะเริ่มเบี่ยงเบนมุมออกจากกัน แรงบิดจะเพิ่มขึ้นจนถึงจุดสูงสุด ในขณะที่ แรงในแนวแกนจะลดลงเข้าใกล้ศูนย์ (Zero Axial Force)</li></ul>
+<ul><li>ระยะลื่นไถล (Slippage / Uncoupling Mode): หากภาระเกินจนเกิดการลื่นไถล ขั้วแม่เหล็กชนิดเดียวกันจะเคลื่อนมาตรงกัน ส่งผลให้แรงแนวแกน กลับทิศทางกลายเป็นแรงผลักสูงสุดในทิศทางตรงกันข้าม (Maximum Repulsive Axial Force) อย่างฉับพลัน</li></ul>
+<p>ปรากฏการณ์การสลับทิศทางของแรงแนวแกนอย่างรุนแรงนี้ บังคับให้ระบบแบบ Face-to-Face ต้องใช้ ตลับลูกปืนรับแรงแกนสองทิศทาง (Bi-directional thrust bearings) คุณภาพสูงมาก หากตลับลูกปืนไม่สามารถรับภาระนี้ได้ ช่องว่างอากาศจะเกิดการแกว่งตัว นำไปสู่เสียงดังสะท้อน และการทำลายตัวเองของโครงสร้างกลไกในที่สุด</p>
+<p>นอกจากโครงสร้างของคัปปลิ้งแล้ว การเลือกใช้และออกแบบตัวกั้นสภาวะ (Containment Barrier) ถือเป็นหัวใจสำคัญที่มีผลต่อประสิทธิภาพและความปลอดภัยของปั๊ม</p>
+<h2 id="h-หัวใจของปั๊มไร้ซีล-ตัวกั้นสภาวะและการเลือกใช้วัสดุ">หัวใจของปั๊มไร้ซีล: ตัวกั้นสภาวะและการเลือกใช้วัสดุ</h2>
+<p>ตัวกั้นสภาวะ (Containment Barrier) ทำหน้าที่เป็นทั้งภาชนะรับแรงดัน (Pressure vessel) ปิดผนึกของไหลภายในปั๊ม และเป็น "หน้าต่าง" สำหรับส่งผ่านเส้นแรงแม่เหล็ก การออกแบบผนังตัวกั้นจะต้องสร้างความสมดุลระหว่างความแข็งแรงทางกลตามมาตรฐาน (เช่น ASME) กับการทำให้ผนังบางที่สุด เพื่อลดระยะช่องว่างอากาศแม่เหล็ก (Magnetic air gap) ซึ่งส่งผลต่อต้นทุนของเนื้อวัสดุแม่เหล็กถาวร</p>
+<p>วงจรแม่เหล็กมีช่องว่างอากาศรวม (total magnetic air gap) เท่ากับช่องว่างสองช่วงคือ ด้านนอกถึง barrier wall และ barrier wall ถึงแม่เหล็กฝั่งใน — ทุกมิลลิเมตรที่เพิ่มขึ้นลดแรงบิดที่ส่งผ่านได้</p>
+<h3>ข้อได้เปรียบเหนือ Canned Motor และข้อควรระวังเรื่องระยะห่าง</h3>
+<p>ข้อได้เปรียบทางวิศวกรรมที่สำคัญของ Permanent Magnet Coupling เมื่อเปรียบเทียบกับปั๊มชนิดมอเตอร์กระป๋อง (Canned Motor Pump) คือ คัปปลิ้งแม่เหล็กถาวรสามารถรองรับระยะช่องว่างอากาศ (Air gap) ที่กว้างกว่ามาก</p>
+<p>คุณสมบัตินี้เป็นประโยชน์มหาศาลเมื่อนำไปใช้สูบจ่าย ของไหลที่มีความหนืดสูง (High viscosity fluids) หรือของไหลที่มี สารแขวนลอย (Suspended particles) เนื่องจากมีพื้นที่ให้ของไหลไหลผ่านเพื่อระบายความร้อนได้ดี อย่างไรก็ตาม ต้องหลีกเลี่ยงของไหลที่มีอนุภาคแม่เหล็ก (Magnetic particles) โดยเด็ดขาด เพราะอนุภาคจะถูกแม่เหล็กดูดเข้าไปสะสมในช่องว่างอากาศจนเกิดการขัดถูและติดขัด</p>
+<p>เพื่อป้องกันไม่ให้ชุดแม่เหล็กที่หมุนอยู่เบียดชนกับแผ่นกั้นเมื่อตลับลูกปืนเริ่มสึกหรอ ระบบปั๊มไร้ซีลจึงมักติดตั้ง วงแหวนป้องกันการขัดถู (Mechanical rub rings) หรือ เซนเซอร์ตรวจจับระยะห่าง (Proximity detectors) เพื่อแจ้งเตือนก่อนที่แผ่นกั้นรับแรงดันจะเสียหาย</p>
+<h3>กระบวนการผลิตและการสูญเสียจากกระแสไฟฟ้าวน (Eddy Currents)</h3>
+<p>ตามมาตรฐาน ASME กระบวนการผลิตตัวกั้นสภาวะขึ้นอยู่กับปริมาณและขนาด:</p>
+<ul><li>การกัดจากแท่งโลหะตัน (Machined from solid bar stock): เหมาะสำหรับการผลิตจำนวนน้อยในขนาดเล็กถึงปานกลาง</li><li>การขึ้นรูปด้วยแรงดัน (Spun, Hydroformed, หรือ Deep-drawn): ประหยัดที่สุดสำหรับการผลิตจำนวนมาก</li></ul>
+<ul><li>โครงสร้างประกอบเชื่อม (Welded units): ทำได้ทุกขนาด แต่ต้องผ่านการควบคุมกระบวนการเชื่อมที่เข้มงวดเพื่อป้องกัน การกัดกร่อนจากความเค้น (Stress corrosion cracking)</li></ul>
+<p>หากตัวกั้นสภาวะทำจาก โลหะ การหมุนตัดผ่านของสนามแม่เหล็กจะตัดผ่านโครงสร้างผลึกโลหะที่เป็นตัวนำไฟฟ้า ทำให้เกิด กระแสไฟฟ้าวน (Eddy Currents) ซึ่งสูญเสียพลังงานในรูปความร้อนประมาณ 5 - 10% ของกำลังอินพุต (มีผลอย่างมากในระบบที่ใหญ่กว่า 100 Hp)</p>
+<p>สูตรทางฟิสิกส์ระบุว่าการสูญเสียจาก Eddy Current แปรผันตามความเร็วรอบ (Losses \propto Speed) ดังนั้น การลดความเร็วรอบของมอเตอร์ลงจะช่วยลดการเกิด Eddy Current Heating ได้อย่างมีประสิทธิภาพ</p>
+<h3>ตารางเปรียบเทียบคุณสมบัติของวัสดุตัวกั้นสภาวะ (Barrier Material Comparison)</h3>
+<div class="tblwrap"><table><thead><tr><th>วัสดุ (Material)</th><th>ความหนาผนัง (Wall Thickness)</th><th>ความสามารถรับแรงดัน (Pressure Capability)</th><th>การทนทานต่อสารเคมี (Chemical Resistance)</th><th>การเกิดความร้อน Eddy Current</th><th>ต้นทุนเปรียบเทียบ (Relative Cost)</th></tr></thead><tbody><tr><td>พลาสติก (Plastic)</td><td>ปานกลาง (Medium)</td><td>ปานกลาง (Medium)</td><td>สูง (High)</td><td>ไม่มี (No)</td><td>ต่ำ (Low)</td></tr><tr><td>เซรามิก (Ceramic)</td><td>หนา (Thick)</td><td>ต่ำ / ปานกลาง (Low/Medium)</td><td>ปานกลาง (Medium)</td><td>ไม่มี (No)</td><td>สูง (High)</td></tr><tr><td>สแตนเลส (Stainless Steel)</td><td>บาง (Thin)</td><td>สูง (High)</td><td>สูง (High)</td><td>มี (Yes)</td><td>ปานกลาง (Medium)</td></tr><tr><td>ฮาสเตลลอย (Hastelloy)</td><td>บาง (Thin)</td><td>สูง (High)</td><td>สูง (High)</td><td>มี (Yes)</td><td>สูง (High)</td></tr><tr><td>ไทเทเนียม (Titanium)</td><td>บาง (Thin)</td><td>สูง (High)</td><td>สูง (High)</td><td>มี (Yes)</td><td>สูง (High)</td></tr></tbody></table></div>
+<p>เมื่อเข้าใจโครงสร้างและวัสดุแผ่นกั้นแล้ว ประเด็นถัดไปคือการพิจารณาพฤติกรรมของแรงบิดในสภาวะการทำงานจริงและสภาวะภาระเกิน</p>
+<h2 id="h-ไดนามิกของแรงบิดและสภาวะการหลุดคัปปลิ้ง">ไดนามิกของแรงบิดและสภาวะการหลุดคัปปลิ้ง</h2>
+<p>การเลือกขนาดคัปปลิ้งแม่เหล็กไม่ได้พิจารณาเพียงแค่แรงบิดขณะใช้งานปกติ (Running torque) เท่านั้น แต่ต้องคำนึงถึง แรงบิดสูงสุด (Peak torque) ของมอเตอร์ขณะเริ่มต้นทำงาน (Line start) ด้วย</p>
+<h3>สมการคำนวณและการวิเคราะห์กราฟแรงบิด (Torque Dynamics)</h3>
+<p><code>Running Torque (ft-lbs) = Rated Horsepower × 5,250/rpm</code></p>
+<ul><li>ตัวอย่างการคำนวณ: มอเตอร์ขนาด 5 Hp, 1,800 rpm เมื่อทำงานจริงจะมีสลิป (Slip) ประมาณ 3\% ความเร็วรอบใช้งานจึงอยู่ที่ 1,750 rpm Running Torque = 5 × 5,250/1,750 = 15 ft-lbs</li><li>การวิเคราะห์ Peak Torque: ขณะเริ่มต้นหมุนด้วยแรงดันเต็มสปีด (Line start) มอเตอร์จะสร้างแรงบิดสูงขึ้นเป็น 2 เท่าของแรงบิดใช้งานปกติ (ประมาณ 30 ft-lbs) ดังนั้น คัปปลิ้งแม่เหล็กต้องได้รับการออกแบบให้มี Peak Torque ไม่น้อยกว่า 30 ft-lbs เพื่อป้องกันไม่ให้คัปปลิ้งหลุดออกจากกันตั้งแต่ช่วงสตาร์ท</li></ul>
+<p>เส้นโค้งแรงบิดของคัปปลิ้งเทียบกับมุมเบี่ยง (displacement angle): แรงบิดจะไต่ขึ้นตามมุมถึงจุดสูงสุดที่ขีดจำกัดของคัปปลิ้ง (ในตัวอย่างนี้ 30 ft-lbs) แล้วหลุด — มอเตอร์ที่สตาร์ทแบบ line start จะสร้างแรงบิดพีคสูงกว่า running torque หลายเท่า จึงต้องเช็คว่าแรงบิดพีคของมอเตอร์ไม่เกินขีดจำกัดคัปปลิ้ง</p>
+<p>เมื่อพิจารณากราฟความสัมพันธ์ระหว่างแรงบิดกับมุมเบี่ยงเบนเฟส (Torque vs. Angle of Displacement) แรงบิดจะเพิ่มขึ้นเป็นโค้งไซน์ตามมุมเบี่ยงเบนระหว่างขั้วแม่เหล็ก การเลือกใช้ขนาดคัปปลิ้งจึงต้องมั่นใจว่าจุดทำงานปกติ (Running Torque) อยู่ในโซนที่เสถียร และพีกของกราฟคัปปลิ้งต้องครอบคลุมพีกของมอเตอร์เสมอ</p>
+<h3>ปรากฏการณ์การหลุดคัปปลิ้ง (Uncoupling / Slippage Phenomenon)</h3>
+<p>เมื่อภาระของระบบสูงเกินกว่าแรงบิดสูงสุดของคัปปลิ้ง (เช่น ใบพัดติดขัดจากเศษขยะ) ชุดแม่เหล็กด้านในจะหยุดหมุนและเกิดการลื่นไถล (Slippage) ซึ่งเปรียบเสมือนฟิวส์ทางกลศาสตร์</p>
+<ul><li>ข้อดี: ช่วยป้องกันไม่ให้ใบพัดและชิ้นส่วนกลไกภายในปั๊มแตกหักเสียหายจากแรงบิดมหาศาล</li><li>ดรรชนีชี้วัดทางกายภาพ: ขณะเกิดการ Uncoupling/Slippage คัปปลิ้งจะส่ง เสียงเตือนความถี่ต่ำ (Low-level audible warning) ออกมา เนื่องจากขั้วแม่เหล็กหมุนผลักกันซ้ำๆ</li></ul>
+<ul><li>ความเสี่ยงและอันตรายรุนแรง:</li><li>เมื่อใบพัดหยุดหมุน ของไหลในปั๊มจะหยุดการไหลเวียน ทำให้ ไม่มีการระบายความร้อน ออกจากตัวกั้นสภาวะ</li></ul>
+<ul><li>ชุดแม่เหล็กด้านนอกยังคงหมุนตัดผ่านแม่เหล็กด้านในที่หยุดนิ่ง เปลี่ยนพลังงานกลเป็นความร้อนสะสมอย่างรวดเร็ว</li><li>หากเป็นแผ่นกั้นโลหะ ความร้อนจะยิ่งพุ่งสูงขึ้นทวีคูณจากกระแสไฟฟ้าวน (Eddy currents)</li></ul>
+<ul><li>หากอุณหภูมิสูงเกินขีดจำกัด แม่เหล็กจะสูญเสียอำนาจแม่เหล็ก (Demagnetization) ทั้งแบบชั่วคราว (คืนกลับเมื่อเย็นลง) หรือแบบถถาวร (ต้องส่งกลับไปอัดแม่เหล็กใหม่เท่านั้น)</li></ul>
+<h3>ข้อควรปฏิบัติเมื่อเกิดสภาวะ Uncoupling:</h3>
+<ul><li>ห้ามปล่อยให้ระบบทำงานในสภาวะ Uncoupling เป็นเวลานาน</li><li>ระบบควบคุมต้องมีเซนเซอร์ตรวจจับการขาดหายไปของการไหล (Lack of flow detector) หรือตรวจจับกระแสไฟฟ้า เพื่อสั่งตัดการทำงานของมอเตอร์ทันที</li></ul>
+<ul><li>ความเฉื่อย (Inertia) ของระบบจะไม่ยินยอมให้แม่เหล็กกลับมา "จับตัวกันใหม่ (Pick up)" ได้เองจนกว่ามอเตอร์จะหยุดหมุนสนิท</li><li>ต้องตรวจสอบสาเหตุทางกลและปล่อยให้ระบบ "คูลดาวน์ (Cool down)" จนเย็นลงก่อนทำการรีสตาร์ทปั๊มใหม่เสมอ</li></ul>
+<p>ความเค้นทางความร้อนและสนามแม่เหล็กพลังงานสูงนี้ นำไปสู่ข้อกำหนดด้านความปลอดภัยและการบำรุงรักษาที่เข้มงวด</p>
+<h2 id="h-ข้อกำหนดด้านความปลอดภัยและการบำรุงรักษา">ข้อกำหนดด้านความปลอดภัยและการบำรุงรักษา</h2>
+<p>แม้ว่าชุดคัปปลิ้งแม่เหล็กถาวรจะ ไม่มีการสึกหรอทางกล (No mechanical wear) ทำให้ไม่จำเป็นต้องบำรุงรักษาตัวแม่เหล็กตลอดอายุการใช้งาน แต่ตลับลูกปืน (Bearings) ที่รองรับเพลายังคงมีการสึกหรอตามธรรมชาติ และต้องได้รับการดูแลตามระยะเวลา</p>
+<ul><li><strong>Driver Assembly (ด้านมอเตอร์)</strong> — วงแหวนเหล็กแม่เหล็ก (magnetic iron ring) มวลมาก + แม่เหล็ก rare-earth ฝังบนวงแหวน ชุบ/เคลือบผิว</li><li><strong>Follower Assembly (ด้านใบพัด)</strong> — ฝังแม่เหล็กในปลอกสเตนเลสเชื่อมปิดสนิท (encapsulated) และอยู่ในของเหลว</li></ul>
+<h3>โครงสร้างและมาตรฐานอุตสาหกรรม (Industry Standards)</h3>
+<ul><li>โครงสร้าง Driver และ Follower: ชุดขับเคลื่อนภายนอก (Driver) มีมวลและความเฉื่อย (Inertia) สูง ทำจากเหล็กแม่เหล็กพ่นสีหรือชุบเคลือบ ไม่สัมผัสของไหล ส่วนชุดหมุนตามภายใน (Follower) ทำจากแม่เหล็กแรงสูง Rare Earth บนวงแหวนเหล็ก และ ต้องถูกหุ้มด้วยปลอกสแตนเลสเชื่อมปิดผนึก (Welded stainless sheath) เพื่อป้องกันสารเคมีกัดกร่อน หากใช้งานในอุณหภูมิสูงกว่า 100^\circC ประสิทธิภาพแม่เหล็กจะลดลงและต้องออกแบบใช้วัสดุเฉพาะทาง</li><li>มาตรฐานการผลิต: ปั๊มคัปปลิ้งแม่เหล็กได้รับการควบคุมภายใต้มาตรฐานอุตสาหกรรม ได้แก่ ANSI, API และ Hydraulic Institute (HI) เพื่อรับประกันความเข้ากันได้และการสับเปลี่ยนอะไหล่ นอกจากนี้ เกรดของแม่เหล็กถาวรในตลาดมีความผันแปรของคุณสมบัติ (Property variations) งานวิกฤตจึงต้องมีการคัดสรรแม่เหล็กที่มีความสม่ำเสมอเป็นพิเศษ</li></ul>
+<h3>แนวทางปฏิบัติเพื่อความปลอดภัยในการถอดประกอบ (Safety Guidelines)</h3>
+<ul><li>ตระหนักว่าแม่เหล็กทำงานตลอดเวลา (Always Energized): แม่เหล็ก Rare Earth มีพลังงานสูงมากและไม่สามารถเปิด-ปิดสวิตช์ได้ สนามแม่เหล็กแรงสูงจะคงอยู่ตลอดเวลา</li><li>ห้ามใช้มือเปล่าถอดประกอบในระบบตั้งแต่ 5 Hp ขึ้นไป: ในระบบปั๊มขนาด 5 Hp ขึ้นไป แรงดึงดูดและแรงแนวแกนระหว่างแม่เหล็กอาจสูงถึง หลายร้อยปอนด์ ซึ่งเกินกว่าแรงมนุษย์จะต้านทานได้ การใช้มือเปล่าอาจนำไปสู่อุบัติเหตุการหนีบดึงรุนแรงถึงขั้นสูญเสียอวัยวะ</li></ul>
+<ul><li>ใช้อุปกรณ์จับยึดและนำทางพิเศษ (Fixtures): การถอดและประกอบต้องใช้อุปกรณ์จับยึดทางกล (Guiding fixtures) เท่านั้น เพื่อค่อยๆ ชะลอและประคองทิศทาง ป้องกันไม่ให้ชุดแม่เหล็กกระแทกจนตัวกั้นสภาวะ (Containment barrier) แตกหักเสียหาย</li><li>ดำเนินการโดยบุคลากรที่ผ่านการฝึกอบรม: การบำรุงรักษาต้องทำโดยช่างผู้เชี่ยวชาญที่ผ่านการฝึกอบรมขั้นตอนความปลอดภัยจากผู้ผลิตโดยเฉพาะ</li></ul>
+<h2 id="h-สรุปภาพรวมและประเด็นสำคัญสำหรับการเรียนรู้-key-takeaways">สรุปภาพรวมและประเด็นสำคัญสำหรับการเรียนรู้ (Key Takeaways)</h2>
+<ul><li>การขจัดปัญหาการรั่วไหล: คัปปลิ้งแม่เหล็กช่วยขจัดซีลเพลาทิ้งไปอย่างเด็ดขาด โดยกักเก็บชุดใบพัดไว้ภายในตัวกั้นสภาวะ (Containment barrier) ตอบโจทย์ข้อกำหนดด้านสิ่งแวดล้อมและความปลอดภัยที่เข้มงวด (EPA / OSHA)</li><li>กลไกการถ่ายทอดแรง: ถ่ายทอดพลังงานผ่านแรงบิดระนาบขวาง (Transverse force) ของแม่เหล็กถาวรซิงโครนัส โดยรูปแบบ Co-axial (แกนร่วม) เป็นตัวเลือกมาตรฐานในอุตสาหกรรม เนื่องจากแรงในแนวรัศมีสมดุล (Magnetic balance) ขยายแรงบิดได้ง่ายตามความยาวแนวแกน และไม่เกิดแรงแนวแกนผันผวนรุนแรงเหมือนแบบ Face-to-Face</li></ul>
+<ul><li>การเลือกวัสดุตัวกั้น: ตัวกั้นสภาวะโลหะ (Stainless Steel, Hastelloy, Titanium) รับแรงดันได้สูงแต่จะเกิดความร้อนจากกระแสไฟฟ้าวน (Eddy currents 5-10%) ซึ่งสูญเสียแปรผันตามความเร็วรอบ (Losses \propto Speed) ส่วนวัสดุอโลหะ (Plastic, Ceramic) ไม่เกิดความร้อนจากกระแสไฟฟ้าวน โดยคัปปลิ้งแม่เหล็กสามารถรองรับ Air gap ได้กว้างกว่า Canned motor เหมาะกับของไหลหนืดสูง</li><li>ความปลอดภัยในการใช้งาน: แม่เหล็กถาวร Rare Earth บรรจุพลังงานตลอดเวลาและมีแรงดึงดูดสูงหลายร้อยปอนด์ ต้องใช้อุปกรณ์จับยึดพิเศษ (Fixtures) ในการถอดประกอบเสมอ และต้องมีระบบตัดการทำงานเมื่อเกิดสภาวะการหลุดคัปปลิ้ง (Uncoupling) เพื่อป้องกันความร้อนสะสมที่อาจทำลายแม่เหล็กถาวรอย่างถาวร</li></ul>
+<h2 id="h-คำถามที่พบบ่อย">คำถามที่พบบ่อย</h2>
+<h3>คับปลิ้งแม่เหล็กรับอุณหภูมิของเหลวได้สูงสุดเท่าไร</h3>
+<p>ใช้งานได้ตามปกติถึงประมาณ 100 องศาเซลเซียส หากสูงกว่านั้นประสิทธิภาพของแม่เหล็กจะเริ่มลดลง และต้องออกแบบด้วยวัสดุเฉพาะทางแทนแม่เหล็กและปลอกหุ้มมาตรฐาน. อุณหภูมิจึงเป็นตัวกำหนดเกรดแม่เหล็กและวัสดุหุ้มตั้งแต่ขั้นตอนเลือกขนาดคัปปลิ้ง ไม่ใช่เรื่องที่แก้ทีหลังได้.</p>
+<h3>ปั๊มไร้ซีลสูบของเหลวที่มีผงเหล็กหรืออนุภาคแม่เหล็กได้ไหม</h3>
+<p>ไม่ได้ ต้องหลีกเลี่ยงของไหลที่มีอนุภาคแม่เหล็ก (Magnetic particles) โดยเด็ดขาด เพราะอนุภาคจะถูกแม่เหล็กดูดเข้าไปสะสมในช่องว่างอากาศจนเกิดการขัดถูและติดขัดชุดแม่เหล็ก. ส่วนของไหลหนืดสูงหรือมีสารแขวนลอยทั่วไปใช้ได้ เพราะคัปปลิ้งแม่เหล็กรองรับ air gap ได้กว้างกว่าปั๊ม canned motor จึงมีทางให้ของไหลไหลผ่านระบายความร้อนได้.</p>
+<h3>ทำไมคัปปลิ้งแม่เหล็กถึงหลุดตอนสตาร์ทปั๊ม</h3>
+<p>เพราะแรงบิดขณะสตาร์ท (Line start) สูงถึง 2 เท่าของแรงบิดใช้งานปกติ ซึ่งอาจเกินขีดสูงสุดของคัปปลิ้งที่เลือกไว้. ยกตัวอย่างมอเตอร์ 5 Hp 1,800 rpm มี running torque 15 ft-lbs แต่พีกตอนสตาร์ทประมาณ 30 ft-lbs คัปปลิ้งจึงต้องมี peak torque ไม่น้อยกว่า 30 ft-lbs ตั้งแต่แรก.</p>
+<figure class="poster"><a href="img/magnetic-coupling.jpg" target="_blank" rel="noopener"><img src="img/magnetic-coupling.jpg" alt="โปสเตอร์สรุป: คับปลิ้งแม่เหล็กในปั๊มไร้รัว: แบบ Face-to-Face กับ Co-axial ต่างกันตรงไหน" loading="lazy"></a><figcaption>โปสเตอร์สรุปบทความ — คลิกเพื่อเปิดรูปเต็ม</figcaption></figure>
+<!-- /prose -->
+<div class="authorbox">
+<div class="av">ป</div>
+<div>
+<h4>ปฏิภาณ สุขเสงี่ยม</h4>
+<p>Sales Engineer — EPS, Siamraj Public Company Limited — เขียนจากงานเลือกปั๊มและแก้ปัญหาหน้างานจริง</p>
+</div></div>
+<div class="cta-art">
+<h3>ให้ทีมวิศวกรช่วยตรวจระบบคุณไหม</h3>
+<p>ส่งข้อมูลท่อดูด ระดับน้ำ และอัตราการไหลมาให้ทีมวิศวกร FlowCore ตรวจ NPSH กับจุดทำงานให้ — ตอบกลับภายในวันทำการ</p>
+<a class="btn-art" href="../index.html#contact">ขอใบเสนอราคา</a>
+<a class="alt" href="../selector.html">ลองเลือกปั๊มเอง</a>
+</div>
+<div class="tags"><span>คับปลิ้งแม่เหล็ก</span><span>sealless</span><span>containment shell</span><span>eddy current</span><span>แรงบิด</span><span>ปั๊มไร้ซีล &amp; สารเคมี</span></div>
+</article>
+<aside class="toc"><b>ในบทความนี้</b><a href="#h-บทนำ-วิกฤตการณ์การรั่วไหลและการก้าวข้ามข้อจำกัดของซีลเพลา">บทนำ: วิกฤตการณ์การรั่วไหลและการก้าวข้ามข้อจำกัดของซีลเพลา</a><a href="#h-หลักการทำงานพื้นฐาน-การถ่ายทอดแรงด้วยแม่เหล็กผ่านสิ่งกีดขวาง">หลักการทำงานพื้นฐาน: การถ่ายทอดแรงด้วยแม่เหล็กผ่านสิ่งกีดขวาง</a><a href="#h-การเปรียบเทียบรูปแบบคัปปลิ้งแม่เหล็ก-face-to-face-vs-co-axia">การเปรียบเทียบรูปแบบคัปปลิ้งแม่เหล็ก: Face-to-Face vs. Co-axial</a><a href="#h-หัวใจของปั๊มไร้ซีล-ตัวกั้นสภาวะและการเลือกใช้วัสดุ">หัวใจของปั๊มไร้ซีล: ตัวกั้นสภาวะและการเลือกใช้วัสดุ</a><a href="#h-ไดนามิกของแรงบิดและสภาวะการหลุดคัปปลิ้ง">ไดนามิกของแรงบิดและสภาวะการหลุดคัปปลิ้ง</a><a href="#h-ข้อกำหนดด้านความปลอดภัยและการบำรุงรักษา">ข้อกำหนดด้านความปลอดภัยและการบำรุงรักษา</a><a href="#h-สรุปภาพรวมและประเด็นสำคัญสำหรับการเรียนรู้-key-takeaways">สรุปภาพรวมและประเด็นสำคัญสำหรับการเรียนรู้ (Key Takeaways)</a><a href="#h-คำถามที่พบบ่อย">คำถามที่พบบ่อย</a><div class="peers"><b>บทความในหมวดเดียวกัน</b><a href="sealless-pump-selection.html">ปั๊มไร้ซีล: Canned Motor กับ Magnetic Drive ต่างกันตรงไหน และเลือกแบบไหน</a><a href="sealless-hazardous-area.html">ปั๊มไร้ซีลในพื้นที่อันตราย: การแบ่งพื้นที่ตาม NEC และสิ่งที่เปลี่ยนในการเลือกปั๊ม</a><a href="hydrofluoric-acid-pump.html">ปั๊มสำหรับกรดไฮโดรฟลูออริก (HF): วัสดุที่อยู่ไม่ได้ และตัวเลือกที่อยู่ได้</a><a href="magnetic-drive-pump.html">Magnetic Drive Pump: Secondary Containment, ต้นทุนตลอดอายุ และการอ่านอาการเสีย</a></div></aside>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="fbottom" style="border-top:1px solid var(--line);margin-top:40px;padding:22px 0;font-size:13px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px">
+      <span>© 2026 Siamraj Public Company Limited · FlowCore</span>
+      <span>ตัวเลขเส้นโค้งอ้างอิงจากผลทดสอบผู้ผลิต · ควรยืนยันด้วยโปรแกรมเลือกปั๊ม</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

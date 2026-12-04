@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ปั๊มสำหรับกรดไฮโดรฟลูออริก (HF): วัสดุที่อยู่ไม่ได้ และตัวเลือกที่อยู่ได้ | Pump Guru — FlowCore</title>
+<meta name="description" content="HF ไม่ได้กัดกร่อนแบบที่กราฟวัสดุทั่วไปบอก — มันทะลุผ่านผิวออกไซด์และทำอันตรายได้ก่อนรู้ตัว บทความนี้ไล่วัสดุที่ใช้ได้และไม่ได้ บทบาทของซิลิกอนคาร์ไบด์เกรดอัลฟา การจัดการความร้อน และเหตุผลที่ระบบต้องเป็น sealless">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+<style>
+.art-hero{padding:44px 0 8px;background:linear-gradient(180deg,#F4F7F9 0%,#fff 100%);border-bottom:1px solid var(--line)}
+.art-hero .eyebrow{display:inline-block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--aqua);font-weight:600;margin-bottom:12px}
+.art-hero h1{font-size:clamp(26px,3.4vw,40px);line-height:1.28;max-width:900px;color:var(--navy)}
+.art-meta{display:flex;flex-wrap:wrap;gap:18px;margin-top:18px;font-size:13px;color:var(--muted)}
+.art-meta .pill{background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-weight:600;color:var(--navy)}
+.crumb{font-size:13px;color:var(--muted);padding:16px 0 0}
+.crumb a{color:var(--blue)}
+.art-wrap{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:48px;padding:36px 0 64px;align-items:start}
+@media(max-width:900px){.art-wrap{grid-template-columns:1fr;gap:24px} aside.toc{display:none}}
+article.prose{max-width:760px;font-size:16.5px}
+article.prose h2{margin:38px 0 14px;font-size:clamp(20px,2.2vw,26px);line-height:1.35;color:var(--navy);scroll-margin-top:90px}
+article.prose h3{margin:26px 0 10px;font-size:18px;color:var(--navy)}
+article.prose p{margin:0 0 16px}
+article.prose>p:first-of-type{font-size:17.5px;background:#F4F7F9;border-left:3px solid var(--aqua);padding:16px 20px;border-radius:0 4px 4px 0}
+article.prose ul,article.prose ol{margin:0 0 18px 22px}
+article.prose li{margin-bottom:8px}
+article.prose blockquote{margin:0 0 18px;padding:12px 18px;border-left:3px solid var(--blue-brand);background:#F4F7F9;color:#33475a}
+article.prose code{font-family:"IBM Plex Mono",monospace;font-size:.92em;background:#EEF3F7;padding:1px 6px;border-radius:3px}
+article.prose pre{background:#0F2233;color:#E8F0F6;padding:16px;border-radius:5px;overflow-x:auto;margin:0 0 18px}
+article.prose pre code{background:none;color:inherit;padding:0}
+.tblwrap{overflow-x:auto;margin:0 0 22px;border:1px solid var(--line);border-radius:5px}
+article.prose table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:420px}
+article.prose th{background:var(--navy);color:#fff;text-align:left;padding:10px 14px;font-weight:600}
+article.prose td{padding:9px 14px;border-top:1px solid var(--line)}
+article.prose tbody tr:nth-child(even){background:#FAFCFD}
+aside.toc{position:sticky;top:96px;font-size:13.5px;border-left:1px solid var(--line);padding-left:18px}
+aside.toc b{display:block;margin-bottom:10px;color:var(--navy);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+aside.toc a{display:block;padding:5px 0;color:var(--muted);line-height:1.45;border-left:2px solid transparent;padding-left:10px;margin-left:-12px}
+aside.toc a:hover{color:var(--blue);border-left-color:var(--aqua)}
+.authorbox{margin:40px 0 0;padding:20px;border:1px solid var(--line);border-radius:6px;background:#fff;display:flex;gap:16px;align-items:flex-start}
+.authorbox .av{flex:0 0 52px;height:52px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:18px}
+.authorbox h4{font-size:15px;color:var(--navy);margin-bottom:4px}
+.authorbox p{font-size:13.5px;color:var(--muted);margin:0}
+.cta-art{margin:36px 0 0;padding:26px;border-radius:6px;background:var(--navy);color:#fff}
+.cta-art h3{color:#fff;margin:0 0 8px;font-size:20px}
+.cta-art p{color:#C9D6E2;font-size:14.5px;margin:0 0 16px}
+.cta-art .btn-art{display:inline-flex;align-items:center;height:42px;padding:0 20px;border-radius:4px;background:var(--aqua);color:#fff;font-weight:600;font-size:14.5px;margin-right:10px}
+.cta-art a.alt{color:#fff;text-decoration:underline;font-size:14.5px}
+.tags{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-size:12.5px;background:#EEF3F7;color:#33475a;border-radius:999px;padding:4px 12px}
+.art-band{background:#EEF3F7;border-bottom:1px solid var(--line);overflow:hidden}
+.art-band img{display:block;width:100%;height:clamp(190px,26vw,360px);object-fit:cover;object-position:center 18%}
+.poster{margin:40px 0 0;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fff}
+.poster img{display:block;width:100%;height:auto}
+.poster figcaption{font-size:13px;color:var(--muted);padding:10px 14px;border-top:1px solid var(--line);background:#FAFCFD}
+.fig{margin:0 0 22px}
+.fig img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:5px}
+.fig figcaption{font-size:13px;color:var(--muted);padding-top:8px}
+.peers{margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+.peers b{display:block;margin-bottom:8px;color:var(--navy);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.peers a{display:block;padding:4px 0;color:var(--muted);font-size:13px;line-height:1.45}
+.peers a:hover{color:var(--blue)}
+</style>
+<!-- calc-assets -->
+<!-- ai-layer:start (generated by scripts/build_ai_layer.py) -->
+<!-- AI/LLM layer: llms.txt · llms-full.txt · md/ · JSON-LD -->
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta name="author" content="Siamraj Public Company Limited">
+<link rel="alternate" type="text/markdown" href="../md/guru/hydrofluoric-acid-pump.md">
+<link rel="canonical" href="https://www.flowcore-waterpump.com/guru/hydrofluoric-acid-pump.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="FlowCore — Siamraj PLC">
+<meta property="og:title" content="ปั๊มสำหรับกรดไฮโดรฟลูออริก (HF): วัสดุที่อยู่ไม่ได้ และตัวเลือกที่อยู่ได้ | Pump Guru — FlowCore">
+<meta property="og:description" content="HF ไม่ได้กัดกร่อนแบบที่กราฟวัสดุทั่วไปบอก — มันทะลุผ่านผิวออกไซด์และทำอันตรายได้ก่อนรู้ตัว บทความนี้ไล่วัสดุที่ใช้ได้และไม่ได้ บทบาทของซิลิกอนคาร์ไบด์เกรดอัลฟา การจัดการความร้อน และเหตุผลที่ระบบต้องเป็น sealless">
+<meta property="og:url" content="https://www.flowcore-waterpump.com/guru/hydrofluoric-acid-pump.html">
+<meta property="og:image" content="https://www.flowcore-waterpump.com/guru/img/hydrofluoric-acid-pump.jpg">
+<meta name="twitter:image" content="https://www.flowcore-waterpump.com/guru/img/hydrofluoric-acid-pump.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ปั๊มสำหรับกรดไฮโดรฟลูออริก (HF): วัสดุที่อยู่ไม่ได้ และตัวเลือกที่อยู่ได้ | Pump Guru — FlowCore">
+<meta name="twitter:description" content="HF ไม่ได้กัดกร่อนแบบที่กราฟวัสดุทั่วไปบอก — มันทะลุผ่านผิวออกไซด์และทำอันตรายได้ก่อนรู้ตัว บทความนี้ไล่วัสดุที่ใช้ได้และไม่ได้ บทบาทของซิลิกอนคาร์ไบด์เกรดอัลฟา การจัดการความร้อน และเหตุผลที่ระบบต้องเป็น sealless">
+<link rel="alternate" type="application/rss+xml" title="Pump Guru — FlowCore" href="https://www.flowcore-waterpump.com/feed.xml">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://www.flowcore-waterpump.com/#organization",
+   "name": "Siamraj Public Company Limited",
+   "alternateName": "FlowCore",
+   "email": "pump@siamrajplc.com",
+   "telephone": "02 743 5010",
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "289/9 Moo 10, Old Rain Way Road, Samrong, Phrapradaeng, Samutprakarn 10130",
+    "addressLocality": "Samut Prakan",
+    "addressCountry": "TH"
+   },
+   "url": "https://www.flowcore-waterpump.com/"
+  },
+  {
+   "@type": "BlogPosting",
+   "headline": "ปั๊มสำหรับกรดไฮโดรฟลูออริก (HF): วัสดุที่อยู่ไม่ได้ และตัวเลือกที่อยู่ได้",
+   "description": "HF ไม่ได้กัดกร่อนแบบที่กราฟวัสดุทั่วไปบอก — มันทะลุผ่านผิวออกไซด์และทำอันตรายได้ก่อนรู้ตัว บทความนี้ไล่วัสดุที่ใช้ได้และไม่ได้ บทบาทของซิลิกอนคาร์ไบด์เกรดอัลฟา การจัดการความร้อน และเหตุผลที่ระบบต้องเป็น sealless",
+   "inLanguage": "th-TH",
+   "datePublished": "2026-12-08",
+   "dateModified": "2026-12-08",
+   "author": {
+    "@type": "Person",
+    "name": "ปฏิภาณ สุขเสงี่ยม",
+    "jobTitle": "Sales Engineer — EPS, Siamraj Public Company Limited",
+    "worksFor": {
+     "@id": "https://www.flowcore-waterpump.com/#organization"
+    }
+   },
+   "publisher": {
+    "@id": "https://www.flowcore-waterpump.com/#organization"
+   },
+   "articleSection": "ปั๊มไร้ซีล & สารเคมี",
+   "keywords": "ปั๊มกรด HF ต้องใช้วัสดุอะไร",
+   "isPartOf": {
+    "@id": "https://www.flowcore-waterpump.com/guru/#blog"
+   },
+   "audience": {
+    "@type": "Audience",
+    "audienceType": "Thai engineers and maintenance technicians",
+    "geographicArea": {
+     "@type": "Country",
+     "name": "Thailand"
+    }
+   },
+   "about": [
+    {
+     "@type": "Thing",
+     "name": "Centrifugal pump"
+    },
+    {
+     "@type": "Thing",
+     "name": "Net positive suction head"
+    }
+   ],
+   "image": [
+    "https://www.flowcore-waterpump.com/guru/img/hydrofluoric-acid-pump.jpg"
+   ],
+   "@id": "https://www.flowcore-waterpump.com/guru/hydrofluoric-acid-pump.html#article",
+   "url": "https://www.flowcore-waterpump.com/guru/hydrofluoric-acid-pump.html",
+   "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://www.flowcore-waterpump.com/guru/hydrofluoric-acid-pump.html"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "inLanguage": "th-TH",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "reaction-bonded silicon carbide ใช้กับกรด HF ได้ไหม",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "ไม่ได้เด็ดขาด เพราะเกรดนี้มีซิลิคอนอิสระ (Free silicon) หรือกราไฟต์ผสมอยู่เพื่อช่วยในการผนึกขึ้นรูป และกรด HF จะกัดซิลิคอนอิสระนั้นจนโครงสร้างแบร์ริ่งพังทลาย ปั๊มเสียหายรุนแรงทันที วัสดุที่ใช้ได้คือ 100% Alpha Grade Silicon Carbide ซึ่งผลิตแบบ pressureless sintered และไม่มีซิลิคอนอิสระเหลืออยู่"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "ปั๊มกรด HF ต้องเผื่อ NPSH เท่าไร",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "ต้องเผื่อจากผลต่างระหว่างอุณหภูมิที่เพิ่มขึ้นจริง (ΔT actual) กับอุณหภูมิสูงสุดที่ยอมรับได้ก่อนกรดกลายเป็นไอ (ΔT allowable) แล้วแปลงกลับเป็น head ชดเชย และคูณ safety factor 1.3 ในตัวอย่าง H 790 feet, Q 20 gpm, NPSHA 7 feet, NPSHR 6 feet ค่า ΔT actual อยู่ที่ 7.37°F สูงกว่า ΔT allowable ที่ 0.83°F ต้องเพิ่ม head อีก 7.78 feet ทำให้ NPSHR รวมเป็น 14.78 feet"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "ค่า specific speed (N_s) ของปั๊มกรด HF ควรอยู่ที่เท่าไร",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "ควรออกแบบให้ N_s มากกว่า 200 เพื่อรักษาประสิทธิภาพไฮดรอลิกไม่ให้ต่ำเกินไป งานปั๊ม HF มักเป็น low flow, high head และ NPSHA จำกัด ทำให้ N_s ต่ำมาก และประสิทธิภาพเหลือเพียง 25% ถึง 30% พลังงานที่สูญเสียไปจะกลายเป็นความร้อนสะสมในตัวปั๊ม ซึ่งอันตรายมากเพราะ C_p ของ HF ต่ำและเส้นโค้งความดันไอชัน"
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://www.flowcore-waterpump.com/index.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Pump Guru — ปั๊มสำหรับกรดไฮโดรฟลูออริก (HF): วัสดุที่อยู่ไม่ได้ และตัวเลือกที่อยู่ได้",
+     "item": "https://www.flowcore-waterpump.com/guru/hydrofluoric-acid-pump.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<!-- ai-layer:end -->
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="../index.html"><img src="../flowcore-logo.png" alt="FlowCore"></a>
+    <nav class="nav-links">
+      <a href="../index.html#products">ผลิตภัณฑ์</a>
+      <a href="../selector.html">โปรแกรมเลือกปั๊ม</a>
+      <a href="../tdh.html">คำนวณ TDH</a>
+      <a href="index.html">Pump Guru</a>
+      <a href="calculators.html">เครื่องมือคำนวณ</a>
+      <a href="../index.html#contact">ติดต่อ</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-ghost" href="../index.html#contact">ขอใบเสนอราคา</a>
+      <a class="btn btn-primary" href="../selector.html">เลือกปั๊ม</a>
+    </div>
+  </div>
+</header>
+
+<div class="art-hero"><div class="wrap">
+<div class="crumb"><a href="../index.html">หน้าแรก</a> › <a href="index.html">Pump Guru</a> › <a href="index.html#c-sealless">ปั๊มไร้ซีล &amp; สารเคมี</a></div>
+<span class="eyebrow" style="margin-top:18px">ปั๊มไร้ซีล &amp; สารเคมี</span>
+<h1>ปั๊มสำหรับกรดไฮโดรฟลูออริก (HF): วัสดุที่อยู่ไม่ได้ และตัวเลือกที่อยู่ได้</h1>
+<div class="art-meta">
+<span class="pill">ปั๊มไร้ซีล &amp; สารเคมี</span>
+<span>อ่านประมาณ 21 นาที</span>
+<span>โดย ปฏิภาณ สุขเสงี่ยม</span>
+<span>ปรับปรุง 2026-12-08</span>
+</div>
+</div></div>
+
+<div class="wrap art-wrap">
+<article class="prose">
+<h2 id="h-บทนำ-ทำความรู้จักกับกรดไฮโดรฟลูออริก-สารเคมีรอบตัวและความอัน">บทนำ: ทำความรู้จักกับกรดไฮโดรฟลูออริก สารเคมีรอบตัวและความอันตรายที่ไม่ควรมองข้าม</h2>
+<p>เมื่อเราเอ่ยถึง กรดไฮโดรฟลูออริก (Hydrofluoric Acid หรือ HF) หลายคนอาจรู้สึกว่าเป็นสารเคมีในห้องปฏิบัติการที่ไกลตัว แต่ในความเป็นจริงแล้ว กรดชนิดนี้แฝงตัวอยู่ในกระบวนการผลิตสินค้าหลากหลายประเภทที่เราพบเห็นในชีวิตประจำวันและในภาคอุตสาหกรรมอย่างคาดไม่ถึง ตัวอย่างเช่น การผลิตไม้กอล์ฟที่มีก้านทำจากเบริลเลียม (Beryllium-shafted golf club), การแกะสลักลวดลายบนแก้วกาแฟกัดลาย (Etched coffee mug) ตลอดจนการใช้เป็นตัวเร่งปฏิกิริยา (Catalyst) ในกระบวนการสังเคราะห์สารทำความเย็นที่เป็นมิตรต่อชั้นบรรยากาศโอโซน</p>
+<p>อย่างไรก็ดี แม้กรดไฮโดรฟลูออริกจะมีประโยชน์มหาศาลทางอุตสาหกรรม แต่อันตรายของมันก็จัดอยู่ในระดับขั้นรุนแรงที่สุดชนิดหนึ่ง หากเกิดการรั่วไหลจากระบบส่งผ่าน ของเหลวและไอระเหยที่มีฤทธิ์กัดกร่อนสูงนี้จะสร้างความเสียหายอย่างรุนแรงทั้งต่อชีวิต ร่างกายของผู้ปฏิบัติงาน และโครงสร้างอุปกรณ์ในโรงงาน</p>
+<div class="tblwrap"><table><thead><tr><th>ประโยชน์ในอุตสาหกรรม</th><th>ความอันตรายและผลกระทบเมื่อเกิดการรั่วไหล</th></tr></thead><tbody><tr><td>• ใช้ในกระบวนการผลิตไม้กอล์ฟก้านเบริลเลียม • ใช้กัดลายบนแก้วน้ำและภาชนะแก้วให้สวยงาม • เป็นตัวเร่งปฏิกิริยาสำคัญในการผลิตสารทำความเย็นที่เป็นมิตรต่อโอโซน</td><td>• ไอระเหยเป็นพิษรุนแรง: การสูดดมควันพิษ (Toxic fumes) ส่งผลทำลายระบบทางเดินหายใจอย่างรุนแรง • แผลไหม้ทางเคมีขั้นรุนแรง: การสัมผัสทางผิวหนังสร้างแผลไหม้ลึก (Severe chemical burns) และแทรกซึมทำลายกระดูก • ทำลายเครื่องจักร: กัดกร่อนโครงสร้างโลหะและอุปกรณ์ในโรงงานอย่างรวดเร็วและเป็นวงกว้าง</td></tr></tbody></table></div>
+<p>เมื่อกรดไฮโดรฟลูออริกมีความอันตรายสูงถึงเพียงนี้ การส่งผ่านสารเคมีด้วยปั๊มแบบเดิมจึงกลายเป็นความเสี่ยงที่ไม่อาจมองข้ามได้...</p>
+<h2 id="h-ทำไมต้องเป็น-เทคโนโลยีปั๊มแบบไร้รอยรั่ว-sealless-pump-techno">ทำไมต้องเป็น "เทคโนโลยีปั๊มแบบไร้รอยรั่ว" (Sealless Pump Technology)?</h2>
+<p>ในการส่งผ่านของเหลวในโรงงานเคมี ปั๊มหอยโข่งแบบดั้งเดิมมักใช้ระบบซีลกล (Mechanical Seal) เพื่อป้องกันของเหลวรั่วซึมออกตามแนวแกนหมุน แต่สำหรับกรดไฮโดรฟลูออริกแล้ว ระบบซีลกลดั้งเดิมมีโอกาสเกิดการรั่วซึมได้เสมอตามอายุการใช้งาน ซึ่งในทางปฏิบัติ วิศวกรไม่สามารถยอมรับความเสี่ยงจากการรั่วไหลของกรด HF ได้เลยแม้แต่น้อย</p>
+<p>เพื่อขจัดจุดอ่อนดังกล่าว เทคโนโลยีปั๊มยุคใหม่จึงมุ่งเน้นไปที่ เทคโนโลยีปั๊มแบบไร้รอยรั่ว (Sealless Pump Technology) ซึ่งตัดซีลกลออกไปโดยสมบูรณ์ ทำให้ไม่มีจุดเสี่ยงในการรั่วซึมบริเวณแกนหมุน ปั๊มไร้รอยรั่วที่นิยมใช้ในอุตสาหกรรมแบ่งออกเป็น 2 ประเภทหลัก ได้แก่:</p>
+<ul><li>Canned Motor Pumps (ปั๊มมอเตอร์ปิดผนึก):</li><li>เป็นโครงสร้างที่รวมตัวมอเตอร์และปั๊มไว้ภายในเรือนความดันเดียวกัน โดยใช้น้ำกรดที่ปั๊มหมุนเวียนเข้ามาช่วยระบายความร้อนและหล่อลื่นแบร์ริ่งภายใน</li></ul>
+<ul><li>สามารถออกแบบให้อัดความดันของเหลวภายในมอเตอร์ (Pressurized design) เพื่อเพิ่มระยะขอบความดันไอ (Vapor pressure margin)</li><li>ใช้วิธีการหมุนเวียนภายในแบบย้อนกลับ (Reverse circulation) โดยส่งกรดที่ผ่านการรับความร้อนสะสมภายในมอเตอร์กลับไปยังถังฝั่งขาดูด (Suction tank) แทนการส่งกลับเข้าสู่หน้าอิมเพลเลอร์ ช่วยป้องกันการกลายเป็นไอ (Flashing) ของกรด HF ที่เกิดจากความร้อนสะสมของมอเตอร์ การสูญเสียจากกระแสไฟฟ้าววน (Eddy current losses) และแรงต้านความหนืด (Viscous drag)</li></ul>
+<ul><li>Magnetically Coupled Pumps / Mag-Drive (ปั๊มขับเคลื่อนด้วยสนามแม่เหล็ก):</li><li>ประเภทแผ่นกั้นโลหะ (Metallic containment shrouds): จะเกิดความร้อนจากการสูญเสียกระแสไฟฟ้าววน (Eddy current losses) ถ่ายเทลงสู่ตัวกรด HF ซึ่งกรด HF มีค่าความร้อนจำเพาะต่ำ (C_p \approx 0.78  BTU/lb^\circF) จึงไม่สามารถพาความร้อนออกได้เร็ว เกิดความเสี่ยงที่จะกลายเป็นไอจุดนั้น (Localized Flashing) ผู้ผลิตจึงต้องออกแบบเส้นทางหมุนเวียนพิเศษ หรือใช้อิมเพลเลอร์ติดตั้งด้านหลัง (Rear-mounted impellers) เพื่อชดเชยแรงดันตกและอุณหภูมิที่สูงขึ้น</li></ul>
+<ul><li>ประเภทแผ่นกั้นอโลหะ (Nonmetallic shrouds): ไม่เกิดความร้อนจากกระแสไฟฟ้าววน ส่งผลให้ประสิทธิภาพรวมของปั๊มสูงขึ้น และลดขนาดมอเตอร์ที่ต้องใช้ วัสดุแผ่นกั้นอโลหะที่ใช้ทนทานเคมี ได้แก่ เซรามิก (Ceramics), ซิลิคอนคาร์ไบด์ (Silicon Carbide), PEEK และพลาสติกฟลูออโรเสริมแรง (Reinforced fluoroplastics)</li></ul>
+<p>นอกจากรูปแบบโครงสร้างของปั๊มไร้รอยรั่วแล้ว สิ่งสำคัญที่ไม่แพ้กันคือการเลือกเนื้อโลหะที่ต้องปะทะกับกรดนี้โดยตรง...</p>
+<h2 id="h-ศาสตร์แห่งการเลือกโลหะผสมพิเศษ-metallurgies-เพื่อสู้กับการกั">ศาสตร์แห่งการเลือกโลหะผสมพิเศษ (Metallurgies) เพื่อสู้กับการกัดกร่อน</h2>
+<p>ในการเลือกเนื้อโลหะ (Metallurgy) สำหรับตัวเรือนปั๊ม ปัจจัยหลัก 2 ประการที่กำหนดอัตราการกัดกร่อนของกรด HF คือ อุณหภูมิ (Temperature) (เมื่ออุณหภูมิสูงขึ้น กรดจะกัดกร่อนรุนแรงยิ่งขึ้น) และ ความเข้มข้นของกรด (Percent Concentration) นอกจากนี้ยังมีปัจจัยเสริมอื่นๆ เช่น ความเร็วของไหล (Velocity), การเติมอากาศ (Aeration) และสารปนเปื้อนในระบบ</p>
+<p>แม้ว่าโลหะมีราคาแพงอย่าง ทองคำ (Gold), เงิน (Silver), และแพลทินัม (Platinum) จะสามารถทนทานต่อกรด HF ได้ดีที่สุด แต่ในทางปฏิบัติเชิงวิศวกรรมและการลงทุน มีโลหะผสมพิเศษ 2 ชนิดหลักที่นิยมใช้เนื่องจากคุ้มค่า และสามารถรักษาอัตราการกัดกร่อนให้ต่ำกว่า 20 mpy (mils per year หรือหนึ่งในพันนิ้วต่อปี) ได้ภายใต้สภาวะที่กำหนด คือ Monel 400 (66Ni 32Cu) และ Hastelloy C276 (54Ni 15Cr 16Mo) รวมถึงวัสดุทางเลือกเฉพาะสภาวะ เช่น เหล็กคาร์บอน (Carbon Steel) ในภาวะกรดเข้มข้นสูงอุณหภูมิปานกลาง (Zone 7) หรือ ตะกั่ว (Lead) และทองแดง (Copper)</p>
+<h3>ตารางเปรียบเทียบโลหะผสมพิเศษสำหรับปั๊มกรด HF</h3>
+<div class="tblwrap"><table><thead><tr><th>ประเด็นเปรียบเทียบ</th><th>Monel 400</th><th>Hastelloy C276</th></tr></thead><tbody><tr><td>องค์ประกอบโลหะ</td><td>นิกเกิล 66% + ทองแดง 32% (66Ni  32Cu)</td><td>นิกเกิล 54% + โครเมียม 15% + โมลิบดีนัม 16% (54Ni  15Cr  16Mo)</td></tr><tr><td>การทนอุณหภูมิและการกัดกร่อนทั่วไป</td><td>ทนทานต่อการกัดกร่อนทั่วไปได้ดีเยี่ยม รองรับอุณหภูมิได้สูงถึง 300^\circF ทนทานกว่า Hastelloy C276 เมื่อมีออกซิเจนปนเปื้อน</td><td>มีความทนทานต่อการกัดกร่อนทั่วไปดี แต่ทนทานน้อยกว่า Monel 400 โดยเฉพาะเมื่อสภาวะระบบมีออกซิเจนปนเปื้อน</td></tr><tr><td>ข้อควรระวังสำคัญ (ออกซิเจนและน้ำ)</td><td>หากมี ทั้งน้ำ (Water) และ ออกซิเจน (Oxygen) ปนเปื้อนพร้อมกัน จะเกิดการแตกร้าวจากความเครียดและการกัดกร่อน (Stress-Corrosion Cracking) วงกว้างกระจายทั่วเนื้อโลหะ</td><td>หากมี ทั้งน้ำ (Water) และ ออกซิเจน (Oxygen) ปนเปื้อนพร้อมกัน จะเกิดการแตกร้าวจากความเครียดและการกัดกร่อน (Stress-Corrosion Cracking) วงกว้างกระจายทั่วเนื้อโลหะเช่นเดียวกัน</td></tr></tbody></table></div>
+<p>เมื่อได้ตัวเรือนโลหะที่ทนทานแล้ว ชิ้นส่วนหมุนภายในอย่าง 'แบร์ริ่ง' ก็ต้องการวัสดุที่พิเศษไม่แพ้กัน...</p>
+<h2 id="h-แบร์ริ่งอัลฟาซิลิคอนคาร์ไบด์-alpha-grade-silicon-carbide-อัศ">แบร์ริ่งอัลฟาซิลิคอนคาร์ไบด์ (Alpha Grade Silicon Carbide): อัศวินเกราะเหล็กภายในปั๊ม</h2>
+<p>ในปั๊มเทคโนโลยีไร้รอยรั่ว โดยเฉพาะ Canned Motor Pumps แบร์ริ่ง (Bearing) คือชิ้นส่วนที่ต้องปะทะและสัมผัสกับกรดไฮโดรฟลูออริกโดยตรง เพราะระบบใช้กรดที่ปั๊มในการหล่อลื่นและระบายความร้อน ดังนั้น สถียรภาพทางกลทั้งหมดของปั๊มจึงขึ้นอยู่กับความทนทานของแบร์ริ่ง</p>
+<p>วัสดุแบร์ริ่งที่ยอดเยี่ยมที่สุดสำหรับกรด HF คือ 100% Alpha Grade Silicon Carbide ซึ่งเป็นซิลิคอนคาร์ไบด์สังเคราะห์ด้วยกระบวนการผนึกแบบไม่ใช้ความดันและไม่ใช้สารช่วยซินเทอร์ (Pressureless sintered / self-sintered) สามารถทนอุณหภูมิสูงและทนทานต่อเคมีกรดแก่ได้อย่างสมบูรณ์</p>
+<p>ข้อห้ามทางวิศวกรรมที่สำคัญที่สุด: ห้ามใช้ Reaction-Bound Silicon Carbide กับกระบวนการส่งผ่านกรดไฮโดรฟลูออริกโดยเด็ดขาด! เนื่องจาก Reaction-Bound Silicon Carbide มีส่วนผสมของ "ซิลิคอนอิสระ" (Free silicon) หรือกราไฟต์เพื่อใช้เป็นสารช่วยผนึกในขั้นตอนขึ้นรูป ซึ่งซิลิคอนอิสระนี้จะถูกกรด HF ทำปฏิกิริยากัดกร่อนทำลายโครงสร้างอย่างรวดเร็ว ส่งผลให้แบร์ริ่งแตกพังทลาย (Bearing breakdown) และระบบปั๊มเสียหายรุนแรงทันที</p>
+<h3>การเปรียบเทียบคุณสมบัติของซิลิคอนคาร์ไบด์แต่ละเกรด</h3>
+<ul><li>Alpha Grade Silicon Carbide: ผลิตแบบ Pressureless Sintered ไม่ใช้สารช่วยซินเทอร์ จึงไม่มีซิลิคอนอิสระ หลงเหลืออยู่ มีความทนทานต่อเคมีเกือบสมบูรณ์แบบ ทนต่อการสึกหรอและการขัดถู (Wear and abrasion resistance) สูงที่สุด เป็นเกรดที่เหมาะสมที่สุดสำหรับการปั๊มกรด HF</li><li>Beta Grade Silicon Carbide: ผลิตแบบ Pressureless Sintered เช่นเดียวกัน ไม่มีซิลิคอนอิสระ จึงทนทานต่อกรดเคมีได้ดีเยี่ยมเทียบเท่า Alpha Grade (ความแตกต่างส่วนใหญ่ขึ้นอยู่กับกระบวนการแปรรูปขึ้นรูปผลิตภัณฑ์ขั้นสุดท้าย) แต่มีความทนทานต่อการสึกหรอและการขัดถูต่ำกว่า Alpha Grade เล็กน้อย</li></ul>
+<ul><li>Reaction-Bound Silicon Carbide: มีซิลิคอนอิสระผสมอยู่ในเนื้อวัสดุ กรด HF จะกัดกร่อนซิลิคอนอิสระจนโครงสร้างแบร์ริ่งพังทลาย ห้ามนำมาใช้งานกับกรด HF โดยเด็ดขาด</li></ul>
+<p>เมื่อชิ้นส่วนภายในทนทานต่อเคมีแล้ว สิ่งถัดไปที่วิศวกรต้องเผชิญคือการคำนวณกลศาสตร์ของไหลและพฤติกรรมทางอุณหโมดายนิกส์อันผันผวนของกรด HF...</p>
+<h2 id="h-ความท้าทายด้านกลศาสตร์ของไหลและการควบคุมความร้อน-hydraulics-">ความท้าทายด้านกลศาสตร์ของไหลและการควบคุมความร้อน (Hydraulics &amp; Heat Management)</h2>
+<p>ในฐานะวิศวกรเคมี ลองตั้งคำถามชวนคิดว่า: "เกิดอะไรขึ้นเมื่อเราต้องปั๊มของเหลวที่มีความดันไอชันมาก มีค่าความร้อนจำเพาะต่ำ ภายใต้สภาวะแรงดันฝั่งขาดูดที่จำกัด?"</p>
+<p>คำตอบคือการเกิดวิกฤตทางไฮดรอลิก! งานปั๊มกรด HF มักเจอปัญหา NPSHA ต่ำ (Low NPSHA), อัตราการไหลต่ำ (Low flow), และระยะส่งสูง (High head) สภาวะนี้ในปั๊มหอยโข่งจะทำให้ค่าความเร็วจำเพาะ (Specific Speed: N_s) ต่ำมาก ส่งผลให้ประสิทธิภาพไฮดรอลิก (\eta) ตกต่ำเหลือเพียง 25% ถึง 30% พลังงานสูญเสียที่ไม่ได้งานจะเปลี่ยนรูปเป็น ความร้อนสะสม ในตัวปั๊ม</p>
+<p>ปัญหาความร้อนนี้รุนแรงเป็นพิเศษเนื่องจากกรด HF มีคุณสมบัติเฉพาะ 2 ประการ:</p>
+<ul><li>ค่าความร้อนจำเพาะต่ำ (C_p \approx 0.78  BTU/lb^\circF): มีความสามารถในการดูดซับและพาความร้อนออกจากระบบได้ไม่ดี</li><li>เส้นโค้งความดันไอ (Vapor Pressure Curve) ชันมาก: เมื่ออุณหภูมิเพิ่มขึ้นแม้เพียงนิดเดียว ความดันไอจะพุ่งสูงขึ้นอย่างรวดเร็ว</li></ul>
+<h3>สูตรการคำนวณทางกลศาสตร์ของไหลและอุณหโมดายนิกส์</h3>
+<p>ในการออกแบบระบบ วิศวกรต้องใช้สูตรคำนวณพื้นฐาน 2 สูตรสำคัญดังนี้:</p>
+<h3>สูตรคำนวณค่าความเร็วจำเพาะ (Specific Speed: N_s)</h3>
+<p><code>N_s = \frac{N \sqrt{Q}}{H^{0.75}}</code></p>
+<p>โดยที่:</p>
+<ul><li>N = ความเร็วรอบของมอเตอร์ (Revolutions per minute: rpm)</li><li>Q = อัตราการไหล ณ จุดประสิทธิภาพสูงสุด (Capacity at best efficiency point: gpm)</li></ul>
+<ul><li>H = ระยะส่งรวม ณ จุดประสิทธิภาพสูงสุด (Total head at best efficiency point: feet)</li></ul>
+<p>เกณฑ์มาตรฐาน: ควรออกแบบให้ค่า N_s &gt; 200 เพื่อรักษาประสิทธิภาพไฮดรอลิกไม่ให้ต่ำเกินไป</p>
+<h3>สูตรคำนวณอุณหภูมิที่เพิ่มขึ้นจากความไม่สมบูรณ์ทางไฮดรอลิก (Hydraulic Temperature Rise: \Delta T)</h3>
+<p>\Delta T = H (1 - \eta)/778 · \eta · C_p</p>
+<p>โดยที่:</p>
+<ul><li>H = ระยะส่งตามการออกแบบ (Rated head: feet)</li><li>\eta = ประสิทธิภาพไฮดรอลิกของปั๊ม (Hydraulic efficiency: ทศนิยม)</li></ul>
+<ul><li>C_p = ความร้อนจำเพาะของของเหลว (BTU/lb^\circF)</li></ul>
+<h3>ตัวอย่างการคำนวณเชิงตัวเลขทางวิศวกรรม (Engineering Calculation Example)</h3>
+<h3>สภาวะการทำงานที่กำหนด:</h3>
+<ul><li>ของเหลว: กรดไฮโดรฟลูออริก (C_p = 0.78  BTU/lb^\circF, ความถ่วงจำเพาะ sp.gr. = 0.92)</li><li>ระยะส่ง (H) = 790 feet, อัตราไหล (Q) = 20 gpm</li></ul>
+<ul><li>อุณหภูมิทำงาน = 95^\circF, ความดันไอ (P_v) = 25 PSIA</li><li>ค่า NPSHA ที่มีในระบบ = 7 feet, ค่า NPSHR ทางกลของปั๊ม = 6 feet</li></ul>
+<ul><li>ประสิทธิภาพไฮดรอลิกของปั๊ม (\eta) = 15% (0.15)</li></ul>
+<h3>ขั้นตอนที่ 1: คำนวณหาความชันของเส้นโค้งความดันไอ (Slope of Vapor Pressure Curve)</h3>
+<p>จากการพิจารณากราฟความสัมพันธ์ระหว่างอุณหภูมิและความดันของกรด HF ณ ช่วงอุณหภูมิใช้งาน (75^\circF ถึง 115^\circF): Slope = 36  PSIA - 17  PSIA/115^\circF - 75^\circF = 0.475  PSIA/^\circF</p>
+<h3>ขั้นตอนที่ 2: คำนวณการเพิ่มขึ้นของอุณหภูมิสูงสุดที่ยอมรับได้ก่อนกรด HF จะกลายเป็นไอ (\Delta T_{allowable})</h3>
+<p>\Delta T_{allowable} = \frac{( (NPSHA - NPSHR) · sp.gr./2.31 )}{Slope} = \frac{( (7 - 6) · 0.92/2.31 )}{0.475} = 0.83^\circF</p>
+<h3>ขั้นตอนที่ 3: คำนวณความร้อนที่เกิดขึ้นจริงจากประสิทธิภาพไฮดรอลิก (\Delta T_{actual})</h3>
+<p>\Delta T_{actual} = 790 × (1 - 0.15)/778 × 0.15 × 0.78 = 671.5/91.026 = 7.37^\circF</p>
+<h3>การวิเคราะห์ผลลัพธ์:</h3>
+<p>จะเห็นว่าอุณหภูมิที่เกิดขึ้นจริง (\Delta T_{actual} = 7.37^\circF) สูงกว่า อุณหภูมิสูงสุดที่ยอมรับได้ (\Delta T_{allowable} = 0.83^\circF) อย่างมาก! ซึ่งหมายความว่า กรด HF จะ กลายเป็นไอ (Flashing) บริเวณทางดูดของปั๊ม ส่งผลให้เกิดโพรงไอน้ำ (Cavitation) รุนแรง หรือปั๊มรันแห้ง (Dry running) จนเสียหายในที่สุด</p>
+<h3>ขั้นตอนที่ 4: คำนวณหาค่า NPSHA ชดเชยเพิ่มเติมที่ต้องระบายเพิ่มในระบบ</h3>
+<ul><li>ผลต่างอุณหภูมิที่ต้องชดเชย = 7.37^\circF - 0.83^\circF = 6.54^\circF</li><li>แปลงเป็นความดัน: 6.54^\circF × 0.475  PSIA/^\circF = 3.1  PSI</li></ul>
+<ul><li>แปลงเป็นระยะส่ง (Head ในหน่วย feet): Head ชดเชย = 2.31 × 3.1  PSI/0.92 = 7.78  feet</li><li>ค่า NPSHR คำนวณใหม่รวมทั้งหมด = 7  feet + 7.78  feet = 14.78  feet</li></ul>
+<p>ข้อกำหนดความปลอดภัย: ในขั้นตอนออกแบบขั้นสุดท้าย วิศวกรต้องนำค่า NPSHR ที่คำนวณได้ ไป คูณด้วยปัจจัยความปลอดภัย 1.3 (1.3 Safety Factor) เสมอ เพื่อป้องกันความผิดพลาดจากการผันผวนของระบบ</p>
+<h3>แนวทางการแก้ไขและอุปกรณ์เสริม (Auxiliary Devices)</h3>
+<ul><li>การเพิ่มค่า Specific Speed (&gt;200): ทำได้โดยเลือกใช้ปั๊มแบบ Partial Emission (ใช้อิมเพลเลอร์แบบ Radial Vane) หรือติดตั้ง Variable Frequency Drive (VFD) เพื่อปรับเพิ่มความเร็วรอบของมอเตอร์โดยรักษาแรงดันไฟฟ้าคงที่ ซึ่งช่วยเพิ่มประสิทธิภาพไฮดรอลิกและลดการสร้างความร้อน</li><li>Inducer: อุปกรณ์สกรูช่วยอัดแรงดันที่ติดตั้งหน้าทางเข้าอิมเพลเลอร์ ช่วยลดค่า NPSHR ของปั๊มลงได้อย่างมาก เหมาะสำหรับระบบที่มีค่า NPSHA จำกัด</li></ul>
+<ul><li>Over/Under Current Relays: รีเลย์วัดกระแสไฟฟ้าเพื่อป้องกันการรันแห้ง (Dry running) โดยระบบจะวัดกระแสไฟฟ้าและตัดการทำงานของปั๊มอัตโนมัติหากกระแสตกต่ำกว่าค่าที่ตั้งไว้</li><li>Thermowells &amp; Temp Switches: ปลอกใส่เซนเซอร์และสวิตช์ตรวจจับอุณหภูมิ เพื่อส่งสัญญาณเตือนเมื่อเกิดความร้อนสะสมผิดปกติ (เหมาะสำหรับระบบที่มีอุณหภูมิกระบวนการคงที่)</li></ul>
+<ul><li>Bearing Wear Monitors: อุปกรณ์ตรวจจับการสึกหรอของแบร์ริ่งทั้งในแนวแกน (Axial) และแนวรัศมี (Radial) ช่วยให้สามารถวางแผน การซ่อมบำรุงเชิงรุก (Proactive Maintenance) ก่อนที่วัสดุเซรามิกจะแตกหักฉับพลัน</li></ul>
+<p>เมื่อเข้าใจทั้งมิติของวัสดุ ระบบกลศาสตร์ และอุปกรณ์ป้องกันแล้ว การจัดการกรดอันตรายนี้ก็จะไม่ใช่เรื่องน่ากลัวอีกต่อไป...</p>
+<h2 id="h-บทสรุป-กุญแจสำคัญสู่การใช้งานปั๊มกรดไฮโดรฟลูออริกอย่างปลอดภั">บทสรุป: กุญแจสำคัญสู่การใช้งานปั๊มกรดไฮโดรฟลูออริกอย่างปลอดภัยและเป็นรูทีน</h2>
+<p>การจัดการกับกรดไฮโดรฟลูออริกซึ่งเป็นสารเคมีอันตรายขั้นรุนแรง จะไม่ใช่เรื่องน่ากลัว หากเราเข้าใจหลักการทางวิศวกรรมเคมีและการออกแบบที่ถูกต้อง หัวใจสำคัญ 3 ประการในการเลือกและใช้งานปั๊มกรด HF สามารถสรุปได้ดังนี้:</p>
+<h3>ตารางสรุปประเด็นสำคัญ (Key Takeaways Check-list)</h3>
+<div class="tblwrap"><table><thead><tr><th>หัวข้อหลัก</th><th>ปัจจัยที่ต้องเลือกและตรวจสอบทางวิศวกรรม</th></tr></thead><tbody><tr><td>1. เนื้อโลหะทนกัดกร่อน (Proper Metallurgy)</td><td>เลือกใช้ Monel 400 หรือ Hastelloy C276 ที่มีอัตราการกัดกร่อน &lt; 20 mpy และต้องเฝ้าระวังปัจจัยเสี่ยงเมื่อมี น้ำและออกซิเจน ปนเปื้อนพร้อมกันเพื่อป้องกัน Stress-Corrosion Cracking</td></tr><tr><td>2. วัสดุแบร์ริ่งที่เหมาะสม (Compatible Bearing)</td><td>เลือกใช้ 100% Alpha Grade Silicon Carbide เท่านั้น ห้ามใช้ Reaction-Bound Grade ที่มีซิลิคอนอิสระอย่างเด็ดขาด</td></tr><tr><td>3. การจัดการไฮดรอลิกและความร้อน (Hydraulic &amp; Heat Control)</td><td>เลือกใช้ปั๊มไร้รอยรั่ว (Canned Motor หรือ Mag-Drive) ควบคุม N_s &gt; 200 คำนวณการเพิ่มขึ้นของอุณหภูมิไฮดรอลิก (\Delta T) คูณ Safety Factor 1.3 ให้ NPSHR และติดตั้งอุปกรณ์เสริมป้องกัน เช่น VFD, Inducer, Current Relays และ Bearing Wear Monitors</td></tr></tbody></table></div>
+<p>หากวิศวกรและผู้ปฏิบัติงานบูรณาการองค์ประกอบทั้ง 3 ด้านนี้เข้าด้วยกันได้อย่างถูกต้องตามหลักวิศวกรรม การปั๊มและส่งผ่านกรดไฮโดรฟลูออริกในโรงงานอุตสาหกรรมจะเปลี่ยนจากกระบวนการที่น่าสะพรึงกลัว ให้กลายเป็นงานประจำวันที่เรียบง่าย มั่นใจ และปลอดภัย "เหมือนกับการแปรงฟันในทุกๆ วัน"</p>
+<h2 id="h-คำถามที่พบบ่อย">คำถามที่พบบ่อย</h2>
+<h3>reaction-bonded silicon carbide ใช้กับกรด HF ได้ไหม</h3>
+<p>ไม่ได้เด็ดขาด เพราะเกรดนี้มีซิลิคอนอิสระ (Free silicon) หรือกราไฟต์ผสมอยู่เพื่อช่วยในการผนึกขึ้นรูป และกรด HF จะกัดซิลิคอนอิสระนั้นจนโครงสร้างแบร์ริ่งพังทลาย ปั๊มเสียหายรุนแรงทันที วัสดุที่ใช้ได้คือ 100% Alpha Grade Silicon Carbide ซึ่งผลิตแบบ pressureless sintered และไม่มีซิลิคอนอิสระเหลืออยู่</p>
+<h3>ปั๊มกรด HF ต้องเผื่อ NPSH เท่าไร</h3>
+<p>ต้องเผื่อจากผลต่างระหว่างอุณหภูมิที่เพิ่มขึ้นจริง (ΔT actual) กับอุณหภูมิสูงสุดที่ยอมรับได้ก่อนกรดกลายเป็นไอ (ΔT allowable) แล้วแปลงกลับเป็น head ชดเชย และคูณ safety factor 1.3 ในตัวอย่าง H 790 feet, Q 20 gpm, NPSHA 7 feet, NPSHR 6 feet ค่า ΔT actual อยู่ที่ 7.37°F สูงกว่า ΔT allowable ที่ 0.83°F ต้องเพิ่ม head อีก 7.78 feet ทำให้ NPSHR รวมเป็น 14.78 feet</p>
+<h3>ค่า specific speed (N_s) ของปั๊มกรด HF ควรอยู่ที่เท่าไร</h3>
+<p>ควรออกแบบให้ N_s มากกว่า 200 เพื่อรักษาประสิทธิภาพไฮดรอลิกไม่ให้ต่ำเกินไป งานปั๊ม HF มักเป็น low flow, high head และ NPSHA จำกัด ทำให้ N_s ต่ำมาก และประสิทธิภาพเหลือเพียง 25% ถึง 30% พลังงานที่สูญเสียไปจะกลายเป็นความร้อนสะสมในตัวปั๊ม ซึ่งอันตรายมากเพราะ C_p ของ HF ต่ำและเส้นโค้งความดันไอชัน</p>
+<figure class="poster"><a href="img/hydrofluoric-acid-pump.jpg" target="_blank" rel="noopener"><img src="img/hydrofluoric-acid-pump.jpg" alt="โปสเตอร์สรุป: ปั๊มสำหรับกรดไฮโดรฟลูออริก (HF): วัสดุที่อยู่ไม่ได้ และตัวเลือกที่อยู่ได้" loading="lazy"></a><figcaption>โปสเตอร์สรุปบทความ — คลิกเพื่อเปิดรูปเต็ม</figcaption></figure>
+<!-- /prose -->
+<div class="authorbox">
+<div class="av">ป</div>
+<div>
+<h4>ปฏิภาณ สุขเสงี่ยม</h4>
+<p>Sales Engineer — EPS, Siamraj Public Company Limited — เขียนจากงานเลือกปั๊มและแก้ปัญหาหน้างานจริง</p>
+</div></div>
+<div class="cta-art">
+<h3>ให้ทีมวิศวกรช่วยตรวจระบบคุณไหม</h3>
+<p>ส่งข้อมูลท่อดูด ระดับน้ำ และอัตราการไหลมาให้ทีมวิศวกร FlowCore ตรวจ NPSH กับจุดทำงานให้ — ตอบกลับภายในวันทำการ</p>
+<a class="btn-art" href="../index.html#contact">ขอใบเสนอราคา</a>
+<a class="alt" href="../selector.html">ลองเลือกปั๊มเอง</a>
+</div>
+<div class="tags"><span>HF</span><span>กรดไฮโดรฟลูออริก</span><span>ซิลิกอนคาร์ไบด์</span><span>sealless</span><span>กัดกร่อน</span><span>ปั๊มไร้ซีล &amp; สารเคมี</span></div>
+</article>
+<aside class="toc"><b>ในบทความนี้</b><a href="#h-บทนำ-ทำความรู้จักกับกรดไฮโดรฟลูออริก-สารเคมีรอบตัวและความอัน">บทนำ: ทำความรู้จักกับกรดไฮโดรฟลูออริก สารเคมีรอบตัวและความอันตรายที่ไม่ควรมองข้าม</a><a href="#h-ทำไมต้องเป็น-เทคโนโลยีปั๊มแบบไร้รอยรั่ว-sealless-pump-techno">ทำไมต้องเป็น "เทคโนโลยีปั๊มแบบไร้รอยรั่ว" (Sealless Pump Technology)?</a><a href="#h-ศาสตร์แห่งการเลือกโลหะผสมพิเศษ-metallurgies-เพื่อสู้กับการกั">ศาสตร์แห่งการเลือกโลหะผสมพิเศษ (Metallurgies) เพื่อสู้กับการกัดกร่อน</a><a href="#h-แบร์ริ่งอัลฟาซิลิคอนคาร์ไบด์-alpha-grade-silicon-carbide-อัศ">แบร์ริ่งอัลฟาซิลิคอนคาร์ไบด์ (Alpha Grade Silicon Carbide): อัศวินเกราะเหล็กภายในปั๊ม</a><a href="#h-ความท้าทายด้านกลศาสตร์ของไหลและการควบคุมความร้อน-hydraulics-">ความท้าทายด้านกลศาสตร์ของไหลและการควบคุมความร้อน (Hydraulics &amp; Heat Management)</a><a href="#h-บทสรุป-กุญแจสำคัญสู่การใช้งานปั๊มกรดไฮโดรฟลูออริกอย่างปลอดภั">บทสรุป: กุญแจสำคัญสู่การใช้งานปั๊มกรดไฮโดรฟลูออริกอย่างปลอดภัยและเป็นรูทีน</a><a href="#h-คำถามที่พบบ่อย">คำถามที่พบบ่อย</a><div class="peers"><b>บทความในหมวดเดียวกัน</b><a href="sealless-pump-selection.html">ปั๊มไร้ซีล: Canned Motor กับ Magnetic Drive ต่างกันตรงไหน และเลือกแบบไหน</a><a href="sealless-hazardous-area.html">ปั๊มไร้ซีลในพื้นที่อันตราย: การแบ่งพื้นที่ตาม NEC และสิ่งที่เปลี่ยนในการเลือกปั๊ม</a><a href="magnetic-drive-pump.html">Magnetic Drive Pump: Secondary Containment, ต้นทุนตลอดอายุ และการอ่านอาการเสีย</a><a href="magnetic-coupling.html">คับปลิ้งแม่เหล็กในปั๊มไร้รัว: แบบ Face-to-Face กับ Co-axial ต่างกันตรงไหน</a></div></aside>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="fbottom" style="border-top:1px solid var(--line);margin-top:40px;padding:22px 0;font-size:13px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px">
+      <span>© 2026 Siamraj Public Company Limited · FlowCore</span>
+      <span>ตัวเลขเส้นโค้งอ้างอิงจากผลทดสอบผู้ผลิต · ควรยืนยันด้วยโปรแกรมเลือกปั๊ม</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

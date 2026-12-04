@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ปั๊มไร้ซีล: Canned Motor กับ Magnetic Drive ต่างกันตรงไหน และเลือกแบบไหน | Pump Guru — FlowCore</title>
+<meta name="description" content="ทั้งคู่ไม่มีซีลเพลา แต่ระบายความร้อนไม่เหมือนกัน — canned motor ใช้ของเหลวไหลผ่านมอเตอร์ ส่วน mag drive มี eddy current ที่ต้องจัดการ บทความนี้เปรียบ 6 มิติ และให้กรอบเลือกตามของเหลวและลักษณะงานจริง">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+<style>
+.art-hero{padding:44px 0 8px;background:linear-gradient(180deg,#F4F7F9 0%,#fff 100%);border-bottom:1px solid var(--line)}
+.art-hero .eyebrow{display:inline-block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--aqua);font-weight:600;margin-bottom:12px}
+.art-hero h1{font-size:clamp(26px,3.4vw,40px);line-height:1.28;max-width:900px;color:var(--navy)}
+.art-meta{display:flex;flex-wrap:wrap;gap:18px;margin-top:18px;font-size:13px;color:var(--muted)}
+.art-meta .pill{background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-weight:600;color:var(--navy)}
+.crumb{font-size:13px;color:var(--muted);padding:16px 0 0}
+.crumb a{color:var(--blue)}
+.art-wrap{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:48px;padding:36px 0 64px;align-items:start}
+@media(max-width:900px){.art-wrap{grid-template-columns:1fr;gap:24px} aside.toc{display:none}}
+article.prose{max-width:760px;font-size:16.5px}
+article.prose h2{margin:38px 0 14px;font-size:clamp(20px,2.2vw,26px);line-height:1.35;color:var(--navy);scroll-margin-top:90px}
+article.prose h3{margin:26px 0 10px;font-size:18px;color:var(--navy)}
+article.prose p{margin:0 0 16px}
+article.prose>p:first-of-type{font-size:17.5px;background:#F4F7F9;border-left:3px solid var(--aqua);padding:16px 20px;border-radius:0 4px 4px 0}
+article.prose ul,article.prose ol{margin:0 0 18px 22px}
+article.prose li{margin-bottom:8px}
+article.prose blockquote{margin:0 0 18px;padding:12px 18px;border-left:3px solid var(--blue-brand);background:#F4F7F9;color:#33475a}
+article.prose code{font-family:"IBM Plex Mono",monospace;font-size:.92em;background:#EEF3F7;padding:1px 6px;border-radius:3px}
+article.prose pre{background:#0F2233;color:#E8F0F6;padding:16px;border-radius:5px;overflow-x:auto;margin:0 0 18px}
+article.prose pre code{background:none;color:inherit;padding:0}
+.tblwrap{overflow-x:auto;margin:0 0 22px;border:1px solid var(--line);border-radius:5px}
+article.prose table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:420px}
+article.prose th{background:var(--navy);color:#fff;text-align:left;padding:10px 14px;font-weight:600}
+article.prose td{padding:9px 14px;border-top:1px solid var(--line)}
+article.prose tbody tr:nth-child(even){background:#FAFCFD}
+aside.toc{position:sticky;top:96px;font-size:13.5px;border-left:1px solid var(--line);padding-left:18px}
+aside.toc b{display:block;margin-bottom:10px;color:var(--navy);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+aside.toc a{display:block;padding:5px 0;color:var(--muted);line-height:1.45;border-left:2px solid transparent;padding-left:10px;margin-left:-12px}
+aside.toc a:hover{color:var(--blue);border-left-color:var(--aqua)}
+.authorbox{margin:40px 0 0;padding:20px;border:1px solid var(--line);border-radius:6px;background:#fff;display:flex;gap:16px;align-items:flex-start}
+.authorbox .av{flex:0 0 52px;height:52px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:18px}
+.authorbox h4{font-size:15px;color:var(--navy);margin-bottom:4px}
+.authorbox p{font-size:13.5px;color:var(--muted);margin:0}
+.cta-art{margin:36px 0 0;padding:26px;border-radius:6px;background:var(--navy);color:#fff}
+.cta-art h3{color:#fff;margin:0 0 8px;font-size:20px}
+.cta-art p{color:#C9D6E2;font-size:14.5px;margin:0 0 16px}
+.cta-art .btn-art{display:inline-flex;align-items:center;height:42px;padding:0 20px;border-radius:4px;background:var(--aqua);color:#fff;font-weight:600;font-size:14.5px;margin-right:10px}
+.cta-art a.alt{color:#fff;text-decoration:underline;font-size:14.5px}
+.tags{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-size:12.5px;background:#EEF3F7;color:#33475a;border-radius:999px;padding:4px 12px}
+.art-band{background:#EEF3F7;border-bottom:1px solid var(--line);overflow:hidden}
+.art-band img{display:block;width:100%;height:clamp(190px,26vw,360px);object-fit:cover;object-position:center 18%}
+.poster{margin:40px 0 0;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fff}
+.poster img{display:block;width:100%;height:auto}
+.poster figcaption{font-size:13px;color:var(--muted);padding:10px 14px;border-top:1px solid var(--line);background:#FAFCFD}
+.fig{margin:0 0 22px}
+.fig img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:5px}
+.fig figcaption{font-size:13px;color:var(--muted);padding-top:8px}
+.peers{margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+.peers b{display:block;margin-bottom:8px;color:var(--navy);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.peers a{display:block;padding:4px 0;color:var(--muted);font-size:13px;line-height:1.45}
+.peers a:hover{color:var(--blue)}
+</style>
+<!-- calc-assets -->
+<!-- ai-layer:start (generated by scripts/build_ai_layer.py) -->
+<!-- AI/LLM layer: llms.txt · llms-full.txt · md/ · JSON-LD -->
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta name="author" content="Siamraj Public Company Limited">
+<link rel="alternate" type="text/markdown" href="../md/guru/sealless-pump-selection.md">
+<link rel="canonical" href="https://www.flowcore-waterpump.com/guru/sealless-pump-selection.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="FlowCore — Siamraj PLC">
+<meta property="og:title" content="ปั๊มไร้ซีล: Canned Motor กับ Magnetic Drive ต่างกันตรงไหน และเลือกแบบไหน | Pump Guru — FlowCore">
+<meta property="og:description" content="ทั้งคู่ไม่มีซีลเพลา แต่ระบายความร้อนไม่เหมือนกัน — canned motor ใช้ของเหลวไหลผ่านมอเตอร์ ส่วน mag drive มี eddy current ที่ต้องจัดการ บทความนี้เปรียบ 6 มิติ และให้กรอบเลือกตามของเหลวและลักษณะงานจริง">
+<meta property="og:url" content="https://www.flowcore-waterpump.com/guru/sealless-pump-selection.html">
+<meta property="og:image" content="https://www.flowcore-waterpump.com/guru/img/sealless-pump-selection.jpg">
+<meta name="twitter:image" content="https://www.flowcore-waterpump.com/guru/img/sealless-pump-selection.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ปั๊มไร้ซีล: Canned Motor กับ Magnetic Drive ต่างกันตรงไหน และเลือกแบบไหน | Pump Guru — FlowCore">
+<meta name="twitter:description" content="ทั้งคู่ไม่มีซีลเพลา แต่ระบายความร้อนไม่เหมือนกัน — canned motor ใช้ของเหลวไหลผ่านมอเตอร์ ส่วน mag drive มี eddy current ที่ต้องจัดการ บทความนี้เปรียบ 6 มิติ และให้กรอบเลือกตามของเหลวและลักษณะงานจริง">
+<link rel="alternate" type="application/rss+xml" title="Pump Guru — FlowCore" href="https://www.flowcore-waterpump.com/feed.xml">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://www.flowcore-waterpump.com/#organization",
+   "name": "Siamraj Public Company Limited",
+   "alternateName": "FlowCore",
+   "email": "pump@siamrajplc.com",
+   "telephone": "02 743 5010",
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "289/9 Moo 10, Old Rain Way Road, Samrong, Phrapradaeng, Samutprakarn 10130",
+    "addressLocality": "Samut Prakan",
+    "addressCountry": "TH"
+   },
+   "url": "https://www.flowcore-waterpump.com/"
+  },
+  {
+   "@type": "BlogPosting",
+   "headline": "ปั๊มไร้ซีล: Canned Motor กับ Magnetic Drive ต่างกันตรงไหน และเลือกแบบไหน",
+   "description": "ทั้งคู่ไม่มีซีลเพลา แต่ระบายความร้อนไม่เหมือนกัน — canned motor ใช้ของเหลวไหลผ่านมอเตอร์ ส่วน mag drive มี eddy current ที่ต้องจัดการ บทความนี้เปรียบ 6 มิติ และให้กรอบเลือกตามของเหลวและลักษณะงานจริง",
+   "inLanguage": "th-TH",
+   "datePublished": "2026-12-08",
+   "dateModified": "2026-12-08",
+   "author": {
+    "@type": "Person",
+    "name": "ปฏิภาณ สุขเสงี่ยม",
+    "jobTitle": "Sales Engineer — EPS, Siamraj Public Company Limited",
+    "worksFor": {
+     "@id": "https://www.flowcore-waterpump.com/#organization"
+    }
+   },
+   "publisher": {
+    "@id": "https://www.flowcore-waterpump.com/#organization"
+   },
+   "articleSection": "ปั๊มไร้ซีล & สารเคมี",
+   "keywords": "ปั๊มไร้ซีลแบบไหนเหมาะกับงานของฉัน",
+   "isPartOf": {
+    "@id": "https://www.flowcore-waterpump.com/guru/#blog"
+   },
+   "audience": {
+    "@type": "Audience",
+    "audienceType": "Thai engineers and maintenance technicians",
+    "geographicArea": {
+     "@type": "Country",
+     "name": "Thailand"
+    }
+   },
+   "about": [
+    {
+     "@type": "Thing",
+     "name": "Centrifugal pump"
+    },
+    {
+     "@type": "Thing",
+     "name": "Net positive suction head"
+    }
+   ],
+   "image": [
+    "https://www.flowcore-waterpump.com/guru/img/sealless-pump-selection.jpg"
+   ],
+   "@id": "https://www.flowcore-waterpump.com/guru/sealless-pump-selection.html#article",
+   "url": "https://www.flowcore-waterpump.com/guru/sealless-pump-selection.html",
+   "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://www.flowcore-waterpump.com/guru/sealless-pump-selection.html"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "inLanguage": "th-TH",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "ปั๊มไร้ซีลรันแห้งได้ไหม",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "ไม่ได้ แม้เพียงช่วงเวลาสั้น ๆ เพราะตลับลูกหมากของปั๊มไร้ซีลอาศัยของเหลวที่สูบส่งเป็นทั้งฟิล์มหล่อลื่นและตัวระบายความร้อน เมื่อฟิล์มของเหลวหายไปชั่วขณะ ตลับลูกหมากและปลอกกั้นจะเสียหายทันที เช่นเดียวกับสภาวะ dead head ที่วาล์วทางส่งปิดสนิทแล้วความร้อนสะสมจนของเหลวระเหยเป็นไอ"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "ปั๊มไร้ซีลอายุการใช้งานได้กี่ปี",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "ถ้าเลือกสเปกถูกต้องและเดินเครื่องที่จุด BEP อย่างต่อเนื่อง ปั๊มไร้ซีลทำงานได้ยาวนานถึง 7 ปีโดยไม่เสียหาย แต่ปั๊มตัวเดียวกันอาจพังจนต้องเปลี่ยนใหม่เกือบทุกเดือน หากผู้ปฏิบัติงานคุมเครื่องผิดวิธีหรือวิศวกรระบุสเปกไม่ตรงกับการใช้งานจริง"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "ปั๊มไร้ซีลแบบไหนผ่านมาตรฐาน UL สำหรับติดตั้งในพื้นที่อันตราย",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Canned Motor Pump คือรุ่นที่ได้รับการรับรอง UL Listing ทั้งชุดสำหรับพื้นที่ระเบิด เพราะตัวปั๊มต้องกักแรงระเบิดไว้ไม่ให้ลุกลามออกสู่ท่อส่งหรือบรรยากาศ ส่วน Magnetic Drive Pump ได้รับการรับรองเฉพาะมอเตอร์ ไม่ครอบคลุมทั้งชุด จึงต้องพิจารณาเรื่องระบบกักกันสองชั้นเพิ่มเติมเมื่อใช้กับสารอันตราย"
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://www.flowcore-waterpump.com/index.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Pump Guru — ปั๊มไร้ซีล: Canned Motor กับ Magnetic Drive ต่างกันตรงไหน และเลือกแบบไหน",
+     "item": "https://www.flowcore-waterpump.com/guru/sealless-pump-selection.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<!-- ai-layer:end -->
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="../index.html"><img src="../flowcore-logo.png" alt="FlowCore"></a>
+    <nav class="nav-links">
+      <a href="../index.html#products">ผลิตภัณฑ์</a>
+      <a href="../selector.html">โปรแกรมเลือกปั๊ม</a>
+      <a href="../tdh.html">คำนวณ TDH</a>
+      <a href="index.html">Pump Guru</a>
+      <a href="calculators.html">เครื่องมือคำนวณ</a>
+      <a href="../index.html#contact">ติดต่อ</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-ghost" href="../index.html#contact">ขอใบเสนอราคา</a>
+      <a class="btn btn-primary" href="../selector.html">เลือกปั๊ม</a>
+    </div>
+  </div>
+</header>
+
+<div class="art-hero"><div class="wrap">
+<div class="crumb"><a href="../index.html">หน้าแรก</a> › <a href="index.html">Pump Guru</a> › <a href="index.html#c-sealless">ปั๊มไร้ซีล &amp; สารเคมี</a></div>
+<span class="eyebrow" style="margin-top:18px">ปั๊มไร้ซีล &amp; สารเคมี</span>
+<h1>ปั๊มไร้ซีล: Canned Motor กับ Magnetic Drive ต่างกันตรงไหน และเลือกแบบไหน</h1>
+<div class="art-meta">
+<span class="pill">ปั๊มไร้ซีล &amp; สารเคมี</span>
+<span>อ่านประมาณ 17 นาที</span>
+<span>โดย ปฏิภาณ สุขเสงี่ยม</span>
+<span>ปรับปรุง 2026-12-08</span>
+</div>
+</div></div>
+
+<div class="wrap art-wrap">
+<article class="prose">
+<h2 id="h-บทนำ-ทำไมโรงงานอุตสาหกรรมยุคใหม่จึงเปลี่ยนมาใช้-ปั๊มแบบไร้ซี">บทนำ: ทำไมโรงงานอุตสาหกรรมยุคใหม่จึงเปลี่ยนมาใช้ "ปั๊มแบบไร้ซีล" (Why Go Sealless?)</h2>
+<p>ในอุตสาหกรรมกระบวนการผลิต การเคลื่อนย้ายของเหลวด้วยปั๊มหอยโข่งแบบดั้งเดิมมักประสบปัญหาการรั่วไหลบริเวณซีลเพลา (Shaft Seals) ซึ่งส่งผลกระทบโดยตรงต่อความปลอดภัย ต้นทุน และสิ่งแวดล้อม ผู้ผลิตและผู้ใช้งานปั๊มหอยโข่งแบบไร้ซีล (Sealless Centrifugal Pumps) ต่างมีความเห็นพ้องตรงกันถึงข้อดีหลัก 3 ประการที่ทำให้เทคโนโลยีนี้กลายเป็นทางเลือกมาตรฐานในโรงงานอุตสาหกรรมยุคใหม่:</p>
+<ul><li>การรั่วไหลเป็นศูนย์ (Zero emissions): กำจัดความเสี่ยงในการรั่วไหลของสารเคมี อันตราย หรือของเหลวออกสู่สิ่งแวดล้อมภายนอกได้อย่างสิ้นเชิง เนื่องจากไม่มีจุดรอยต่อของซีลเพลาที่ต้องสัมผัสบรรยากาศ</li><li>การลดความยุ่งยากของระบบซัพพอร์ตซีล (No need for complicated seal support systems): ตัดความยุ่งยากในการติดตั้ง ดูแลรักษา และเฝ้าระบบจ่ายน้ำเลี้ยงซีล (Seal Flush/Support Systems) ที่มีความซับซ้อน</li></ul>
+<ul><li>การประหยัดค่าใช้จ่ายในการเปลี่ยนซีลราคาแพงตามรอบเวลา (No need to replace expensive seals periodically): ลดค่าใช้จ่ายด้านอะไหล่ซีลเชิงกล (Mechanical Seals) และลดเวลาการหยุดทำงานของระบบ (Downtime) เพื่อการบำรุงรักษาตามรอบได้อย่างมหาศาล</li></ul>
+<p>เมื่อเห็นถึงประโยชน์ของการยกเลิกการใช้ซีลแล้ว คำถามถัดมาคือ แล้วเทคโนโลยีไร้ซีลแบบใดที่เหมาะสมที่สุด? เราจะไปทำความรู้จักกับ 2 ตัวเลือกหลักในอุตสาหกรรมกัน</p>
+<h2 id="h-ทำความรู้จัก-2-เทคโนโลยีหลัก-canned-motor-pump-และ-magnetic-">ทำความรู้จัก 2 เทคโนโลยีหลัก: Canned Motor Pump และ Magnetic Drive Pump</h2>
+<p>ปั๊มหอยโข่งแบบไร้ซีลที่นิยมใช้ในอุตสาหกรรมแบ่งออกเป็น 2 ประเภทหลัก ซึ่งใช้หลักการทางวิศวกรรมในการสร้าง "สิ่งกั้นกักแบบปิดสนิทไร้รอยต่อ" (Hermetically Sealed Static Barrier) แทนที่ซีลเพลาแบบเคลื่อนที่ (Dynamic Mechanical Seals) เพื่อตัดช่องทางรั่วไหลออกสู่ภายนอกโดยเด็ดขาด:</p>
+<h3>Canned Motor Pump (ปั๊มอัดมอเตอร์แบบกระป๋อง)</h3>
+<p>ปั๊มชนิดนี้เป็นการออกแบบรวมส่วนมอเตอร์ไฟฟ้าและส่วนกลไกปั๊มเข้าไว้ด้วยกันเป็นโครงสร้างเดียว (Integrated single shaft) โดยใช้เพลาชุดเดียวกันตลอดทั้งตัว มอเตอร์และโรเตอร์จะถูกกักไว้ภายในโครงสร้างปั๊มอย่างสมบูรณ์ โดยมีปลอกกั้นสเตเตอร์ (Stator lining / Containment shell) ทำหน้าที่เป็นผนังกันกักคั่นกลางระหว่างขดลวดสเตเตอร์และของเหลวที่สูบส่ง ของเหลวสามารถไหลเวียนสัมผัสกับโรเตอร์และตลับลูกหมาก (Bearings) ภายในได้ แต่ไม่สามารถหลุดรอดออกไปสู่ขดลวดมอเตอร์หรือบรรยากาศภายนอกได้</p>
+<h3>Magnetic Drive Pump (ปั๊มขับเคลื่อนด้วยสนามแม่เหล็ก)</h3>
+<p>ปั๊มชนิดนี้ใช้หลักการส่งผ่านกำลังแบบไม่สัมผัสกันโดยอาศัยสนามแม่เหล็ก ประกอบด้วยวงแหวนแม่เหล็กตัวนอก (Outer magnetic ring) ที่ต่อเข้ากับมอเตอร์ภายนอก และวงแหวนแม่เหล็กตัวใน (Inner magnetic ring) ที่ยึดติดกับใบพัดปั๊มภายใน โดยมีปลอกกั้น (Containment shell) เป็นผนังปิดสนิทคั่นอยู่ตรงกลาง การหมุนของแม่เหล็กตัวนอกจะส่งแรงดึงดูดทางแม่เหล็กทะลุผ่านปลอกกั้นไปหมุนแม่เหล็กตัวในและใบพัดปั๊ม โดยไม่ต้องมีเพลาทะลุผ่านปลอกกั้นออกมาภายนอก</p>
+<p>แม้ว่าปั๊มทั้งสองชนิดจะบรรลุเป้าหมายการ 'ไร้ซีล' เหมือนกัน แต่ข้อจำกัดและจุดเด่นทางเทคนิคกลับมีความแตกต่างกันอย่างมีนัยสำคัญ ซึ่งเราจะมาเจาะลึกเปรียบเทียบกันในหัวข้อถัดไป</p>
+<h2 id="h-ตารางเปรียบเทียบเชิงลึก-6-มิติสำคัญ-head-to-head-comparison">ตารางเปรียบเทียบเชิงลึก 6 มิติสำคัญ (Head-to-Head Comparison)</h2>
+<div class="tblwrap"><table><thead><tr><th>มิติการเปรียบเทียบ</th><th>Magnetic Drive Pump</th><th>Canned Motor Pump</th></tr></thead><tbody><tr><td>1. ความหนาของปลอกกั้นและการเฝ้าระวังตลับลูกหมาก (Shell Thickness &amp; Bearing Monitoring)</td><td>• ปลอกกั้นหนากว่าได้ถึง 5 เท่า ช่วยลดความเสี่ยงจากการถูกกัดกร่อนหรือทะลุได้อย่างมาก • ไม่มีระบบเฝ้าระวังตลับลูกหมาก (Bearing monitors) ภายใน จึงต้องออกแบบระยะห่างภายใน (Internal clearances) ให้กว้างกว่า หากลูกหมากสึกหรอโดยไม่รู้ แม่เหล็กตัวในอาจสัมผัสและทำความเสียหายแก่ปลอกกั้นได้</td><td>• ปลอกกั้นบางกว่า ช่วยเพิ่มประสิทธิภาพการทำงานเชิงพลังงาน (Operating efficiency) • มีระบบเฝ้าระวังตลับลูกหมาก (Bearing monitors) ติดตั้งมาในตัว ทำให้สามารถติดตามและพยากรณ์การสึกหรอของลูกหมากได้แม่นยำล่วงหน้าจากข้อมูล ก่อนที่ชิ้นส่วนหมุนจะเข้าใกล้หรือสัมผัสปลอกกั้น</td></tr><tr><td>2. การใช้งานกับของเหลวอุณหภูมิสูง (High Temperature Service)</td><td>• แม่เหล็กถาวรทนความร้อนได้สูงถึง 750°F โดยใช้อากาศระบายความร้อน (Air cooling) ได้โดยไม่ต้องต่อน้ำเลี้ยง • มีข้อจำกัด: หากอุณหภูมิสูงวิกฤต แม่เหล็กชนิด Rare earth ก็ยังคงจำเป็นต้องใช้น้ำช่วยระบายความร้อนเช่นเดียวกับ Canned Motor</td><td>• ขดลวดมอเตอร์ทนความร้อนได้น้อยกว่า แม่เหล็กถาวร หากนำไปใช้กับงานอุณหภูมิสูง จำเป็นต้องใช้น้ำระบายความร้อนผ่านเสื้อน้ำ (Water cooling jackets) • ผู้ผลิตย้ำว่า ณ สภาวะอุณหภูมิสูงจัด ทั้งสองเทคโนโลยีต่างก็ต้องพึ่งพาระบบน้ำระบายความร้อนไม่ต่างกัน</td></tr><tr><td>3. การจัดการของแข็งเจือปน (Solids Handling)</td><td>• ผู้ผลิตระบุว่าจัดการของแข็งได้ดีกว่าเนื่องจากปลอกกั้นหนากว่าและมีระยะห่างภายในโดยรวมกว้างกว่า • ข้อเท็จจริงทางเทคนิค: ระยะห่างภายในที่กว้างถูกออกแบบมารองรับการสึกหรอของลูกหมาก ไม่ใช่เพื่อของแข็ง ระยะสำคัญที่สุดคือระยะห่างตลับลูกหมาก (Bearing clearance) ซึ่งมีขนาดเท่ากันทั้งสองประเภท</td><td>• ผู้ผลิตชี้ว่าระยะห่างตลับลูกหมากของปั๊มทั้งสองประเภทเท่ากัน จึงไม่มีความได้เปรียบต่างกันอย่างมีนัยสำคัญในจุดสัมผัสลูกหมาก • สามารถจัดการของแข็งได้ดี หากติดตั้งระบบล้างภายนอก (External flush) หรือตัวกรอง (Filters) เพื่อแยกอนุภาคของแข็งออกก่อนที่ของเหลวจะไหลเวียนผ่านตลับลูกหมาก</td></tr><tr><td>4. การทนต่อแรงดันสูง (High Pressure Applications)</td><td>• ไม่สามารถทนแรงดันในระบบได้สูงเท่า Canned Motor Pump เนื่องจากโครงสร้างปลอกกั้นและชุดขับแม่เหล็กมีข้อจำกัดด้านแรงดัน</td><td>• ได้เปรียบสูงในงานแรงดันสูง เนื่องจากขดลวดสเตเตอร์ช่วยเพิ่มความแข็งแรงเชิงกล (Mechanical strength) และตัวโครงสร้างปั๊มทั้งหมดมีสถานะเป็นภาชนะรับแรงดัน (Pressure vessel) ตามมาตรฐาน</td></tr><tr><td>5. ความปลอดภัยและสารอันตราย (Hazardous/Corrosive Fluids &amp; Safety Standards)</td><td>• โดดเด่นในการใช้วัสดุอโลหะ (Non-metallics) บุภายในสำหรับสารกัดกร่อนสูงมาก • หากต้องการระบบกักกันสองชั้น (Double containment) มักต้องใช้ Mechanical seal สำรอง ซึ่งขัดกับหลักการไร้ซีล • ไม่ได้รับการรับรอง UL ทั้งชุด (มีเฉพาะมอเตอร์) หากปั๊มเกิด Decoupling หรือลูกหมากติด ความร้อนที่ผิวขับ (Drive skin temperature) อาจสูงเกินอุณหภูมิติดไฟได้เอง (Autoignition temperature) ของสารระเบิด</td><td>• มีระบบกักกันสองชั้นแบบไร้ซีลแท้จริง (Sealless double containment) หากปลอกสเตเตอร์ชั้นในรั่ว โครงสร้างชั้นนอกจะกักเก็บสารอันตรายไว้ได้สมบูรณ์ • ได้รับการรับรอง UL Listing ทั้งชุด สำหรับพื้นที่ระเบิด ผ่านการทดสอบบรรจุแก๊สออกซิเจน+เอทิลีนและจุดระเบิดภายใน ปั๊มต้องกักแรงระเบิดไว้ได้โดยไม่ลุกลามออกสู่ท่อส่งหรือบรรยากาศ</td></tr><tr><td>6. ขนาด โครงสร้างและการติดตั้ง (Compactness &amp; Alignment)</td><td>• ออกแบบให้กะทัดรัดได้ด้วยโครงสร้าง Close-coupled • ผลิตตามขนาดมาตรฐาน ANSI ทำให้ง่ายต่อการนำไปถอดเปลี่ยนแทนปั๊มเดิม (Retrofit) โดยไม่ต้องแก้ท่อ • การตั้งศูนย์ (Alignment) ระหว่างมอเตอร์และแม่เหล็กทำได้ยากและซับซ้อนกว่า</td><td>• โครงสร้างกะทัดรัด ประหยัดพื้นที่ และไม่ต้องทำฐานราก (No foundation work) • เพลาเดี่ยวรวมชิ้นส่วน (Integrated single shaft) ได้รับการตั้งศูนย์เพลาอย่างสมบูรณ์แบบมาจากโรงงานผู้ผลิต หมดปัญหาเรื่อง Alignment หน้างาน</td></tr></tbody></table></div>
+<p>จากข้อมูลเปรียบเทียบข้างต้น จะเห็นได้ว่าไม่มีปั๊มแบบใดที่ดีที่สุดในทุกด้าน แล้วในสถานการณ์จริง วิศวกรและช่างเทคนิคควรเลือกใช้ปั๊มอย่างไร?</p>
+<h2 id="h-กรอบแนวทางการเลือกใช้งานในสถานการณ์จริง-practical-applicatio">กรอบแนวทางการเลือกใช้งานในสถานการณ์จริง (Practical Application Framework)</h2>
+<p>จากมุมมองและประสบการณ์ตรงของวิศวกรในโรงงานแปรรูปเคมี ข้อสรุปในการเลือกใช้งานปั๊มแต่ละประเภทให้เหมาะสมกับโจทย์ในอุตสาหกรรม มีดังนี้:</p>
+<h3>เลือกใช้ Canned Motor Pump เมื่อ:</h3>
+<ul><li>ต้องการมาตรฐานความปลอดภัยขั้นสูงในพื้นที่ خطرระเบิด: งานที่ต้องปฏิบัติตามมาตรฐานพื้นที่ระเบิดอย่างเคร่งครัด (UL Area Classification) ซึ่งต้องการการรับรองมาตรฐานความปลอดภัยทั้งตัวปั๊มและมอเตอร์พร้อมกัน</li><li>สารเคมีอันตรายร้ายแรง: ต้องการระบบกักกันสองชั้นแบบไร้ซีลแท้จริง (True Sealless Double Containment) เพื่อป้องกันการรั่วไหลของสารพิษร้ายแรงโดยไม่พึ่งพาซีลเชิงกลสำรอง</li></ul>
+<ul><li>ระบบที่มีแรงดันสูง: งานที่ต้องการปั๊มที่มีคุณสมบัติเป็นภาชนะรับแรงดัน (Pressure vessel) เพื่อรองรับแรงดันในระบบที่สูงเกินกว่าปลอกกั้นทั่วไปจะรับได้</li><li>ต้องการพยากรณ์การบำรุงรักษา: ต้องการระบบติดตามความสึกหรอของตลับลูกหมาก (Predict bearing wear) เพื่อวางแผนการซ่อมบำรุงเชิงป้องกัน (Preventive Maintenance) ได้อย่างแม่นยำ</li></ul>
+<h3>เลือกใช้ Magnetic Drive Pump เมื่อ:</h3>
+<ul><li>ของเหลวมีฤทธิ์กัดกร่อนสูงมาก: เช่น กรดไฮโดรคลอริกเจือจาง (Aqueous hydrochloric acid) ซึ่งจำเป็นต้องใช้ปั๊มที่บุหรือทำจากวัสดุอโลหะ (Non-metallic pumps)</li><li>งานที่มีอุณหภูมิสูงมาก: เช่น ของเหลวถ่ายเทความร้อน (Heat transfer fluids) ที่ต้องการใช้อากาศในการระบายความร้อนโดยไม่ต้องติดตั้งระบบน้ำเย็นเลี้ยง</li></ul>
+<ul><li>งานที่ต้องการกำลังขับสูง (High horsepower requirements): แอปพลิเคชันที่ต้องการส่งผ่านกำลังขนาดใหญ่ซึ่งแม่เหล็กถาวรสามารถออกแบบตอบสนองได้ดี</li><li>งานปรับปรุงระบบเดิม (Retrofit): ต้องการปั๊มที่มีมิติขนาดตรงตามมาตรฐาน ANSI เพื่อเปลี่ยนแทนปั๊มดั้งเดิมได้ทันทีโดยไม่ต้องแก้ไขโครงสร้างฐานหรือระบบท่อส่ง</li></ul>
+<p>การเลือกประเภทปั๊มให้ถูกต้องเป็นเพียงก้าวแรก แต่ปัจจัยที่จะตัดสินว่าปั๊มจะใช้งานได้ยาวนานหรือล้มเหลวนั้น อยู่ที่ขั้นตอนการใช้งานและการบำรุงรักษา</p>
+<h2 id="h-ถอดบทเรียนจากช่างเทคนิค-สาเหตุความล้มเหลวและข้อควรระวังในการ">ถอดบทเรียนจากช่างเทคนิค: สาเหตุความล้มเหลวและข้อควรระวังในการปฏิบัติงาน</h2>
+<p>จากการรวบรวมประสบการณ์ตรงของวิศวกรโรงงานเคมีและผู้ผลิตปั๊ม พบว่าปั๊มแบบไร้ซีลมีความน่าเชื่อถือ (Reliability) สูงมากเมื่อผู้ปฏิบัติงานมีความเข้าใจในการใช้งานอย่างถูกต้อง โดยมีข้อคิดและแนวทางป้องกันความผิดพลาดดังนี้:</p>
+<ul><li>สาเหตุหลักของการชำรุดมาจากมนุษย์ (Operator &amp; Specification Error): ปั๊มไร้ซีลสามารถทำงานต่อเนื่องยาวนานได้ถึง 7 ปีโดยไม่เสียหายเลย หากได้รับการเลือกสเปกและควบคุมการทำงานอย่างถูกต้อง แต่ในทางกลับกัน ปั๊มตัวเดียวกันนี้อาจพังเสียหายจนต้องเปลี่ยนใหม่เกือบทุกเดือน หากผู้ปฏิบัติงานคุมเครื่องผิดวิธีหรือวิศวกรระบุสเปกไม่ตรงกับการใช้งานจริง</li><li>หลักการเดินเครื่อง ณ จุด BEP และ 3 สภาวะอันตรายที่ต้องหลีกเลี่ยงเด็ดขาด: หัวใจสำคัญของการยืดอายุการใช้งานปั๊มไร้ซีล (MTBF - Mean Time Between Failures) คือการควบคุมให้ปั๊มทำงาน ณ จุดประสิทธิภาพสูงสุด (Best Efficiency Point - BEP) และหลีกเลี่ยงการเดินเครื่องนอกสภาวะการออกแบบ (Off-design operation) ซึ่งจะสร้างแรงกระทำทางกลและความร้อนสะสมสูง โดยเฉพาะ 3 สภาวะวิกฤต:</li></ul>
+<ul><li>Dead head operation: การเดินปั๊มในขณะที่วาล์วทางส่งปิดสนิท ทำให้เกิดความร้อนสะสมมหาศาล สารที่สูบส่งเกิดการระเหยเป็นไอ ส่งผลให้ตลับลูกหมากสูญเสียการหล่อลื่น</li><li>Running dry (การรันแห้ง): การปล่อยให้ปั๊มหมุนโดยไม่มีของเหลวภายใน ซึ่งทำให้ตลับลูกหมาก (ซึ่งอาศัยของเหลวที่สูบส่งเป็นฟิล์มหล่อลื่น) พังทลายลงทันทีจากแรงถูไถ</li></ul>
+<ul><li>Cavitation (การเกิดโพรงอากาศ): การเกิดฟองอากาศและระเบิดยุบตัวอย่างรุนแรง ส่งแรงกระแทกทำลายใบพัดและตลับลูกหมากภายใน</li></ul>
+<p>ข้อควรระวัง: ห้ามปล่อยให้ปั๊มแบบไร้ซีลเกิดสภาวะ Dry Run หรือ Dead Head แม้เพียงช่วงเวลาสั้นๆ เนื่องจากตลับลูกหมากของปั๊มชนิดนี้อาศัยของเหลวที่สูบส่งเป็นตัวหล่อลื่นและระบายความร้อน การสูญเสียฟิล์มของเหลวชั่วขณะจะนำไปสู่ความเสียหายรุนแรงต่อตลับลูกหมากและปลอกกั้นทันที</p>
+<ul><li>การระบุสเปกต้องครอบคลุมทุกช่วงการทำงาน: ผู้ใช้งานต้องแจ้งข้อมูลทางเทคนิคแก่ผู้ผลิตอย่างครบถ้วน ไม่ใช่เฉพาะช่วงการทำงานปกติ (Normal operating conditions) เท่านั้น แต่ต้องระบุ อุณหภูมิ (Temperatures) และความดันไอ (Vapor pressures) ในช่วงเริ่มเดินเครื่อง (Startup) และช่วงหยุดเดินเครื่อง (Shutdown) ด้วยเสมอ เนื่องจากสภาวะเปลี่ยนผ่านเหล่านี้มักมีความดันไอสูงหรืออุณหภูมิผันผวนจนอาจทำให้ของเหลวระเหยกลายเป็นไอภายในปั๊มได้</li><li>ห้ามแก้ปัญหาไม่ตรงจุด (สืบหาต้นเหตุของการชำรุด): หากปั๊มตัวเดิมแบบมีซีลมีปัญหาซีลรั่วซ้ำซาก ต้องหาสาเหตุที่แท้จริงของการรั่วไหล (Root Cause) ให้พบก่อนที่จะตัดสินใจเปลี่ยนมาใช้ปั๊มแบบไร้ซีล เพราะหากต้นเหตุมาจากปัจจัยอื่นในระบบ (เช่น แรงสั่นสะเทือนของระบบท่อ หรือสภาวะการไหลไม่คงที่) ปั๊มไร้ซีลราคาแพงที่นำมาใส่แทนก็จะล้มเหลวและพังเสียหายในลักษณะเดียวกันกับซีลเดิม</li></ul>
+<p>ข้อควรระวัง: การเปลี่ยนมาใช้ปั๊มแบบไร้ซีลไม่ใช่การแก้ปัญหาทั้งหมดของระบบ หากระบบปั๊มเดิมมีปัญหาซ่อนอยู่ การใส่ปั๊มไร้ซีลเข้าไปโดยไม่แก้ไขที่ต้นเหตุ จะส่งผลให้ปั๊มไร้ซีลราคาแพงต้องล้มเหลวตามไปด้วยเช่นกัน</p>
+<h2 id="h-คำถามที่พบบ่อย">คำถามที่พบบ่อย</h2>
+<h3>ปั๊มไร้ซีลรันแห้งได้ไหม</h3>
+<p>ไม่ได้ แม้เพียงช่วงเวลาสั้น ๆ เพราะตลับลูกหมากของปั๊มไร้ซีลอาศัยของเหลวที่สูบส่งเป็นทั้งฟิล์มหล่อลื่นและตัวระบายความร้อน เมื่อฟิล์มของเหลวหายไปชั่วขณะ ตลับลูกหมากและปลอกกั้นจะเสียหายทันที เช่นเดียวกับสภาวะ dead head ที่วาล์วทางส่งปิดสนิทแล้วความร้อนสะสมจนของเหลวระเหยเป็นไอ</p>
+<h3>ปั๊มไร้ซีลอายุการใช้งานได้กี่ปี</h3>
+<p>ถ้าเลือกสเปกถูกต้องและเดินเครื่องที่จุด BEP อย่างต่อเนื่อง ปั๊มไร้ซีลทำงานได้ยาวนานถึง 7 ปีโดยไม่เสียหาย แต่ปั๊มตัวเดียวกันอาจพังจนต้องเปลี่ยนใหม่เกือบทุกเดือน หากผู้ปฏิบัติงานคุมเครื่องผิดวิธีหรือวิศวกรระบุสเปกไม่ตรงกับการใช้งานจริง</p>
+<h3>ปั๊มไร้ซีลแบบไหนผ่านมาตรฐาน UL สำหรับติดตั้งในพื้นที่อันตราย</h3>
+<p>Canned Motor Pump คือรุ่นที่ได้รับการรับรอง UL Listing ทั้งชุดสำหรับพื้นที่ระเบิด เพราะตัวปั๊มต้องกักแรงระเบิดไว้ไม่ให้ลุกลามออกสู่ท่อส่งหรือบรรยากาศ ส่วน Magnetic Drive Pump ได้รับการรับรองเฉพาะมอเตอร์ ไม่ครอบคลุมทั้งชุด จึงต้องพิจารณาเรื่องระบบกักกันสองชั้นเพิ่มเติมเมื่อใช้กับสารอันตราย</p>
+<figure class="poster"><a href="img/sealless-pump-selection.jpg" target="_blank" rel="noopener"><img src="img/sealless-pump-selection.jpg" alt="โปสเตอร์สรุป: ปั๊มไร้ซีล: Canned Motor กับ Magnetic Drive ต่างกันตรงไหน และเลือกแบบไหน" loading="lazy"></a><figcaption>โปสเตอร์สรุปบทความ — คลิกเพื่อเปิดรูปเต็ม</figcaption></figure>
+<!-- /prose -->
+<div class="authorbox">
+<div class="av">ป</div>
+<div>
+<h4>ปฏิภาณ สุขเสงี่ยม</h4>
+<p>Sales Engineer — EPS, Siamraj Public Company Limited — เขียนจากงานเลือกปั๊มและแก้ปัญหาหน้างานจริง</p>
+</div></div>
+<div class="cta-art">
+<h3>ให้ทีมวิศวกรช่วยตรวจระบบคุณไหม</h3>
+<p>ส่งข้อมูลท่อดูด ระดับน้ำ และอัตราการไหลมาให้ทีมวิศวกร FlowCore ตรวจ NPSH กับจุดทำงานให้ — ตอบกลับภายในวันทำการ</p>
+<a class="btn-art" href="../index.html#contact">ขอใบเสนอราคา</a>
+<a class="alt" href="../selector.html">ลองเลือกปั๊มเอง</a>
+</div>
+<div class="tags"><span>sealless</span><span>canned motor</span><span>mag drive</span><span>zero emission</span><span>เลือกปั๊ม</span><span>ปั๊มไร้ซีล &amp; สารเคมี</span></div>
+</article>
+<aside class="toc"><b>ในบทความนี้</b><a href="#h-บทนำ-ทำไมโรงงานอุตสาหกรรมยุคใหม่จึงเปลี่ยนมาใช้-ปั๊มแบบไร้ซี">บทนำ: ทำไมโรงงานอุตสาหกรรมยุคใหม่จึงเปลี่ยนมาใช้ "ปั๊มแบบไร้ซีล" (Why Go Sealless?)</a><a href="#h-ทำความรู้จัก-2-เทคโนโลยีหลัก-canned-motor-pump-และ-magnetic-">ทำความรู้จัก 2 เทคโนโลยีหลัก: Canned Motor Pump และ Magnetic Drive Pump</a><a href="#h-ตารางเปรียบเทียบเชิงลึก-6-มิติสำคัญ-head-to-head-comparison">ตารางเปรียบเทียบเชิงลึก 6 มิติสำคัญ (Head-to-Head Comparison)</a><a href="#h-กรอบแนวทางการเลือกใช้งานในสถานการณ์จริง-practical-applicatio">กรอบแนวทางการเลือกใช้งานในสถานการณ์จริง (Practical Application Framework)</a><a href="#h-ถอดบทเรียนจากช่างเทคนิค-สาเหตุความล้มเหลวและข้อควรระวังในการ">ถอดบทเรียนจากช่างเทคนิค: สาเหตุความล้มเหลวและข้อควรระวังในการปฏิบัติงาน</a><a href="#h-คำถามที่พบบ่อย">คำถามที่พบบ่อย</a><div class="peers"><b>บทความในหมวดเดียวกัน</b><a href="sealless-hazardous-area.html">ปั๊มไร้ซีลในพื้นที่อันตราย: การแบ่งพื้นที่ตาม NEC และสิ่งที่เปลี่ยนในการเลือกปั๊ม</a><a href="hydrofluoric-acid-pump.html">ปั๊มสำหรับกรดไฮโดรฟลูออริก (HF): วัสดุที่อยู่ไม่ได้ และตัวเลือกที่อยู่ได้</a><a href="magnetic-drive-pump.html">Magnetic Drive Pump: Secondary Containment, ต้นทุนตลอดอายุ และการอ่านอาการเสีย</a><a href="magnetic-coupling.html">คับปลิ้งแม่เหล็กในปั๊มไร้รัว: แบบ Face-to-Face กับ Co-axial ต่างกันตรงไหน</a></div></aside>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="fbottom" style="border-top:1px solid var(--line);margin-top:40px;padding:22px 0;font-size:13px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px">
+      <span>© 2026 Siamraj Public Company Limited · FlowCore</span>
+      <span>ตัวเลขเส้นโค้งอ้างอิงจากผลทดสอบผู้ผลิต · ควรยืนยันด้วยโปรแกรมเลือกปั๊ม</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

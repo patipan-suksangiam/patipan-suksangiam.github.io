@@ -20,19 +20,31 @@
 - [Pump Calculators](md/guru/calculators.md)
 - [Pump Guru — ตลับลูกปืน DACB: วางทิศทางและตั้ง Preload ให้ไม่พังก่อนกำหนด](md/guru/bearing-preload-dacb.md)
 - [Pump Guru — คาวิเทชันในปั๊มหอยโข่ง: 2 ระยะของฟองไอ และสัญญาณเตือนที่ได้ยินก่อนปั๊มพัง](md/guru/cavitation-two-stages.md)
+- [Pump Guru — ก๊าซปนในท่อดูด: แยก Gas Entrainment ออกจาก Cavitation ให้ถูกต้นเหตุ](md/guru/gas-entrainment.md)
+- [Pump Guru — ปั๊มสำหรับกรดไฮโดรฟลูออริก (HF): วัสดุที่อยู่ไม่ได้ และตัวเลือกที่อยู่ได้](md/guru/hydrofluoric-acid-pump.md)
 - [Pump Guru — เจียรแต่งขอบใบพัด: overfiling vs underfiling ต่างกันตรงไหน](md/guru/impeller-vane-trimming.md)
 - [Pump Guru — Recirculation ในปั๊ม: อาการ เกณฑ์ค่า S และการดัดแปลงเรือนปั๊ม](md/guru/internal-recirculation.md)
+- [Pump Guru — คับปลิ้งแม่เหล็กในปั๊มไร้รัว: แบบ Face-to-Face กับ Co-axial ต่างกันตรงไหน](md/guru/magnetic-coupling.md)
+- [Pump Guru — Magnetic Drive Pump: Secondary Containment, ต้นทุนตลอดอายุ และการอ่านอาการเสีย](md/guru/magnetic-drive-pump.md)
 - [Pump Guru — อัตราการไหลขั้นต่ำของปั๊ม: 5 องค์ประกอบที่กำหนดว่าปั๊มเดินต่ำสุดได้เท่าไร](md/guru/minimum-flow-5-elements.md)
 - [Pump Guru — เลือกขนาดมอเตอร์ปั๊มหอยโข่ง: ทำไม BHP บนเส้นโค้งไม่ใช่คำตอบสุดท้าย](md/guru/motor-size-selection.md)
+- [Pump Guru — Nozzle Loading: แรงที่ท่อส่งถ่ายมาที่ปั๊ม และทางเลือกที่ใช้ได้จริง](md/guru/nozzle-loading.md)
 - [Pump Guru — NPSHr ไม่คงที่ — ทำไมปั๊มที่เลือกผ่านตอนแรก ยังคาวิเตทตอนเดินจริง](md/guru/npsh-margin-cavitation.md)
 - [Pump Guru — ปั๊ม oversized แก้อย่างไร: คำนวณเงินที่หายไป แล้วลดขนาดใบพัด](md/guru/oversized-pump-trim.md)
+- [Pump Guru — เก็บปั๊มหอยโข่งให้ยังใช้งานได้: กฎเหล็ก 3 ข้อ ตั้งแต่ขนย้ายถึงเดินเครื่องแรก](md/guru/pump-care-storage.md)
 - [Pump Guru — อ่านเส้นโค้งปั๊มและหา Operating Point: ทำไมจุดทำงานถึงไม่ตรงที่ออกแบบ](md/guru/pump-curve-operating-point.md)
 - [Pump Guru — ประสิทธิภาพปั๊ม: BEP, specific speed และการสูญเสีย 3 ทาง](md/guru/pump-efficiency-bep.md)
+- [Pump Guru — ทดสอบปั๊มก่อนรับมอบ: ทำอะไรบ้าง อ่านผลอย่างไร และจุดไหนที่ผู้ซื้อควรถาม](md/guru/pump-testing.md)
+- [Pump Guru — ซ่อมหรืออัปเกรด: ตัดสินใจอย่างไรเมื่อปั๊มเสียซ้ำที่เดิม](md/guru/repair-vs-upgrade.md)
 - [Pump Guru — เกณฑ์ถ่วงสมดุลโรเตอร์: เลือก UFM / SEM / SCVM ให้ตรงงาน](md/guru/rotor-balancing-criteria.md)
 - [Pump Guru — เพิ่มความเร็วรอบปั๊ม: Q ขึ้นเท่าไร H ขึ้นเท่าไร และ NPSHr พุ่งแค่ไหน](md/guru/rpm-npshr-affinity.md)
+- [Pump Guru — ปั๊มไร้ซีลในพื้นที่อันตราย: การแบ่งพื้นที่ตาม NEC และสิ่งที่เปลี่ยนในการเลือกปั๊ม](md/guru/sealless-hazardous-area.md)
+- [Pump Guru — ปั๊มไร้ซีล: Canned Motor กับ Magnetic Drive ต่างกันตรงไหน และเลือกแบบไหน](md/guru/sealless-pump-selection.md)
+- [Pump Guru — ปั๊มหอยโข่งแบบล่อน้ำ (Self-Priming): หลักการทำงาน การเลือก และการออกแบบท่อดูด](md/guru/self-priming-pump.md)
 - [Pump Guru — ประเมิน Shutoff Head ก่อนเลือกปั๊ม (และซีลรับแรงดันนั้นได้ไหม)](md/guru/shutoff-head-estimate.md)
 - [Pump Guru — 5 กฎออกแบบท่อทางดูด ที่ตัดปัญหา NPSH ก่อนปั๊มเข้าระบบ](md/guru/suction-piping-5-rules.md)
 - [Pump Guru — ไล่อากาศในปั๊ม: ทำไม "primed" แล้วยังมีลมค้างในเรือนปั๊ม](md/guru/venting-air-lock.md)
+- [Pump Guru — VFD กับปั๊มหอยโข่ง: ความถี่ แรงดัน ทอร์ก และกำลังเปลี่ยนไปอย่างไร](md/guru/vfd-speed-control.md)
 - [Pump Guru — ของเหลวหนืดทำให้ปั๊มหอยโข่งจ่ายน้อยลงแค่ไหน](md/guru/viscosity-effects.md)
 - [Pump Guru](md/guru/index.md)
 
@@ -52,19 +64,31 @@
 - [Pump Calculators](guru/calculators.html)
 - [Pump Guru — ตลับลูกปืน DACB: วางทิศทางและตั้ง Preload ให้ไม่พังก่อนกำหนด](guru/bearing-preload-dacb.html)
 - [Pump Guru — คาวิเทชันในปั๊มหอยโข่ง: 2 ระยะของฟองไอ และสัญญาณเตือนที่ได้ยินก่อนปั๊มพัง](guru/cavitation-two-stages.html)
+- [Pump Guru — ก๊าซปนในท่อดูด: แยก Gas Entrainment ออกจาก Cavitation ให้ถูกต้นเหตุ](guru/gas-entrainment.html)
+- [Pump Guru — ปั๊มสำหรับกรดไฮโดรฟลูออริก (HF): วัสดุที่อยู่ไม่ได้ และตัวเลือกที่อยู่ได้](guru/hydrofluoric-acid-pump.html)
 - [Pump Guru — เจียรแต่งขอบใบพัด: overfiling vs underfiling ต่างกันตรงไหน](guru/impeller-vane-trimming.html)
 - [Pump Guru — Recirculation ในปั๊ม: อาการ เกณฑ์ค่า S และการดัดแปลงเรือนปั๊ม](guru/internal-recirculation.html)
+- [Pump Guru — คับปลิ้งแม่เหล็กในปั๊มไร้รัว: แบบ Face-to-Face กับ Co-axial ต่างกันตรงไหน](guru/magnetic-coupling.html)
+- [Pump Guru — Magnetic Drive Pump: Secondary Containment, ต้นทุนตลอดอายุ และการอ่านอาการเสีย](guru/magnetic-drive-pump.html)
 - [Pump Guru — อัตราการไหลขั้นต่ำของปั๊ม: 5 องค์ประกอบที่กำหนดว่าปั๊มเดินต่ำสุดได้เท่าไร](guru/minimum-flow-5-elements.html)
 - [Pump Guru — เลือกขนาดมอเตอร์ปั๊มหอยโข่ง: ทำไม BHP บนเส้นโค้งไม่ใช่คำตอบสุดท้าย](guru/motor-size-selection.html)
+- [Pump Guru — Nozzle Loading: แรงที่ท่อส่งถ่ายมาที่ปั๊ม และทางเลือกที่ใช้ได้จริง](guru/nozzle-loading.html)
 - [Pump Guru — NPSHr ไม่คงที่ — ทำไมปั๊มที่เลือกผ่านตอนแรก ยังคาวิเตทตอนเดินจริง](guru/npsh-margin-cavitation.html)
 - [Pump Guru — ปั๊ม oversized แก้อย่างไร: คำนวณเงินที่หายไป แล้วลดขนาดใบพัด](guru/oversized-pump-trim.html)
+- [Pump Guru — เก็บปั๊มหอยโข่งให้ยังใช้งานได้: กฎเหล็ก 3 ข้อ ตั้งแต่ขนย้ายถึงเดินเครื่องแรก](guru/pump-care-storage.html)
 - [Pump Guru — อ่านเส้นโค้งปั๊มและหา Operating Point: ทำไมจุดทำงานถึงไม่ตรงที่ออกแบบ](guru/pump-curve-operating-point.html)
 - [Pump Guru — ประสิทธิภาพปั๊ม: BEP, specific speed และการสูญเสีย 3 ทาง](guru/pump-efficiency-bep.html)
+- [Pump Guru — ทดสอบปั๊มก่อนรับมอบ: ทำอะไรบ้าง อ่านผลอย่างไร และจุดไหนที่ผู้ซื้อควรถาม](guru/pump-testing.html)
+- [Pump Guru — ซ่อมหรืออัปเกรด: ตัดสินใจอย่างไรเมื่อปั๊มเสียซ้ำที่เดิม](guru/repair-vs-upgrade.html)
 - [Pump Guru — เกณฑ์ถ่วงสมดุลโรเตอร์: เลือก UFM / SEM / SCVM ให้ตรงงาน](guru/rotor-balancing-criteria.html)
 - [Pump Guru — เพิ่มความเร็วรอบปั๊ม: Q ขึ้นเท่าไร H ขึ้นเท่าไร และ NPSHr พุ่งแค่ไหน](guru/rpm-npshr-affinity.html)
+- [Pump Guru — ปั๊มไร้ซีลในพื้นที่อันตราย: การแบ่งพื้นที่ตาม NEC และสิ่งที่เปลี่ยนในการเลือกปั๊ม](guru/sealless-hazardous-area.html)
+- [Pump Guru — ปั๊มไร้ซีล: Canned Motor กับ Magnetic Drive ต่างกันตรงไหน และเลือกแบบไหน](guru/sealless-pump-selection.html)
+- [Pump Guru — ปั๊มหอยโข่งแบบล่อน้ำ (Self-Priming): หลักการทำงาน การเลือก และการออกแบบท่อดูด](guru/self-priming-pump.html)
 - [Pump Guru — ประเมิน Shutoff Head ก่อนเลือกปั๊ม (และซีลรับแรงดันนั้นได้ไหม)](guru/shutoff-head-estimate.html)
 - [Pump Guru — 5 กฎออกแบบท่อทางดูด ที่ตัดปัญหา NPSH ก่อนปั๊มเข้าระบบ](guru/suction-piping-5-rules.html)
 - [Pump Guru — ไล่อากาศในปั๊ม: ทำไม "primed" แล้วยังมีลมค้างในเรือนปั๊ม](guru/venting-air-lock.html)
+- [Pump Guru — VFD กับปั๊มหอยโข่ง: ความถี่ แรงดัน ทอร์ก และกำลังเปลี่ยนไปอย่างไร](guru/vfd-speed-control.html)
 - [Pump Guru — ของเหลวหนืดทำให้ปั๊มหอยโข่งจ่ายน้อยลงแค่ไหน](guru/viscosity-effects.html)
 - [Pump Guru](guru/index.html)
 
@@ -74,19 +98,31 @@
 
 - [ตลับลูกปืน DACB: วางทิศทางและตั้ง Preload ให้ไม่พังก่อนกำหนด](md/guru/bearing-preload-dacb.md) · [bearing-preload-dacb.html](guru/bearing-preload-dacb.html) — อาการเสีย & ซ่อมบำรุง, เผยแพร่ 2026-12-08
 - [คาวิเทชันในปั๊มหอยโข่ง: 2 ระยะของฟองไอ และสัญญาณเตือนที่ได้ยินก่อนปั๊มพัง](md/guru/cavitation-two-stages.md) · [cavitation-two-stages.html](guru/cavitation-two-stages.html) — NPSH & Cavitation, เผยแพร่ 2026-12-08
+- [ก๊าซปนในท่อดูด: แยก Gas Entrainment ออกจาก Cavitation ให้ถูกต้นเหตุ](md/guru/gas-entrainment.md) · [gas-entrainment.html](guru/gas-entrainment.html) — NPSH & Cavitation, เผยแพร่ 2026-12-08
+- [ปั๊มสำหรับกรดไฮโดรฟลูออริก (HF): วัสดุที่อยู่ไม่ได้ และตัวเลือกที่อยู่ได้](md/guru/hydrofluoric-acid-pump.md) · [hydrofluoric-acid-pump.html](guru/hydrofluoric-acid-pump.html) — ปั๊มไร้ซีล & สารเคมี, เผยแพร่ 2026-12-08
 - [เจียรแต่งขอบใบพัด: overfiling vs underfiling ต่างกันตรงไหน](md/guru/impeller-vane-trimming.md) · [impeller-vane-trimming.html](guru/impeller-vane-trimming.html) — เลือกปั๊ม & Hydraulics, เผยแพร่ 2026-12-08
 - [Recirculation ในปั๊ม: อาการ เกณฑ์ค่า S และการดัดแปลงเรือนปั๊ม](md/guru/internal-recirculation.md) · [internal-recirculation.html](guru/internal-recirculation.html) — อาการเสีย & ซ่อมบำรุง, เผยแพร่ 2026-12-08
+- [คับปลิ้งแม่เหล็กในปั๊มไร้รัว: แบบ Face-to-Face กับ Co-axial ต่างกันตรงไหน](md/guru/magnetic-coupling.md) · [magnetic-coupling.html](guru/magnetic-coupling.html) — ปั๊มไร้ซีล & สารเคมี, เผยแพร่ 2026-12-08
+- [Magnetic Drive Pump: Secondary Containment, ต้นทุนตลอดอายุ และการอ่านอาการเสีย](md/guru/magnetic-drive-pump.md) · [magnetic-drive-pump.html](guru/magnetic-drive-pump.html) — ปั๊มไร้ซีล & สารเคมี, เผยแพร่ 2026-12-08
 - [อัตราการไหลขั้นต่ำของปั๊ม: 5 องค์ประกอบที่กำหนดว่าปั๊มเดินต่ำสุดได้เท่าไร](md/guru/minimum-flow-5-elements.md) · [minimum-flow-5-elements.html](guru/minimum-flow-5-elements.html) — เลือกปั๊ม & Hydraulics, เผยแพร่ 2026-12-08
 - [เลือกขนาดมอเตอร์ปั๊มหอยโข่ง: ทำไม BHP บนเส้นโค้งไม่ใช่คำตอบสุดท้าย](md/guru/motor-size-selection.md) · [motor-size-selection.html](guru/motor-size-selection.html) — เลือกปั๊ม & Hydraulics, เผยแพร่ 2026-12-08
+- [Nozzle Loading: แรงที่ท่อส่งถ่ายมาที่ปั๊ม และทางเลือกที่ใช้ได้จริง](md/guru/nozzle-loading.md) · [nozzle-loading.html](guru/nozzle-loading.html) — การติดตั้ง & ระบบท่อ, เผยแพร่ 2026-12-08
 - [NPSHr ไม่คงที่ — ทำไมปั๊มที่เลือกผ่านตอนแรก ยังคาวิเตทตอนเดินจริง](md/guru/npsh-margin-cavitation.md) · [npsh-margin-cavitation.html](guru/npsh-margin-cavitation.html) — NPSH & Cavitation, เผยแพร่ 2026-12-08
 - [ปั๊ม oversized แก้อย่างไร: คำนวณเงินที่หายไป แล้วลดขนาดใบพัด](md/guru/oversized-pump-trim.md) · [oversized-pump-trim.html](guru/oversized-pump-trim.html) — เลือกปั๊ม & Hydraulics, เผยแพร่ 2026-12-08
+- [เก็บปั๊มหอยโข่งให้ยังใช้งานได้: กฎเหล็ก 3 ข้อ ตั้งแต่ขนย้ายถึงเดินเครื่องแรก](md/guru/pump-care-storage.md) · [pump-care-storage.html](guru/pump-care-storage.html) — อาการเสีย & ซ่อมบำรุง, เผยแพร่ 2026-12-08
 - [อ่านเส้นโค้งปั๊มและหา Operating Point: ทำไมจุดทำงานถึงไม่ตรงที่ออกแบบ](md/guru/pump-curve-operating-point.md) · [pump-curve-operating-point.html](guru/pump-curve-operating-point.html) — เลือกปั๊ม & Hydraulics, เผยแพร่ 2026-12-08
 - [ประสิทธิภาพปั๊ม: BEP, specific speed และการสูญเสีย 3 ทาง](md/guru/pump-efficiency-bep.md) · [pump-efficiency-bep.html](guru/pump-efficiency-bep.html) — เลือกปั๊ม & Hydraulics, เผยแพร่ 2026-12-08
+- [ทดสอบปั๊มก่อนรับมอบ: ทำอะไรบ้าง อ่านผลอย่างไร และจุดไหนที่ผู้ซื้อควรถาม](md/guru/pump-testing.md) · [pump-testing.html](guru/pump-testing.html) — มาตรฐาน วัสดุ & ซีล, เผยแพร่ 2026-12-08
+- [ซ่อมหรืออัปเกรด: ตัดสินใจอย่างไรเมื่อปั๊มเสียซ้ำที่เดิม](md/guru/repair-vs-upgrade.md) · [repair-vs-upgrade.html](guru/repair-vs-upgrade.html) — อาการเสีย & ซ่อมบำรุง, เผยแพร่ 2026-12-08
 - [เกณฑ์ถ่วงสมดุลโรเตอร์: เลือก UFM / SEM / SCVM ให้ตรงงาน](md/guru/rotor-balancing-criteria.md) · [rotor-balancing-criteria.html](guru/rotor-balancing-criteria.html) — มาตรฐาน วัสดุ & ซีล, เผยแพร่ 2026-12-08
 - [เพิ่มความเร็วรอบปั๊ม: Q ขึ้นเท่าไร H ขึ้นเท่าไร และ NPSHr พุ่งแค่ไหน](md/guru/rpm-npshr-affinity.md) · [rpm-npshr-affinity.html](guru/rpm-npshr-affinity.html) — NPSH & Cavitation, เผยแพร่ 2026-12-08
+- [ปั๊มไร้ซีลในพื้นที่อันตราย: การแบ่งพื้นที่ตาม NEC และสิ่งที่เปลี่ยนในการเลือกปั๊ม](md/guru/sealless-hazardous-area.md) · [sealless-hazardous-area.html](guru/sealless-hazardous-area.html) — ปั๊มไร้ซีล & สารเคมี, เผยแพร่ 2026-12-08
+- [ปั๊มไร้ซีล: Canned Motor กับ Magnetic Drive ต่างกันตรงไหน และเลือกแบบไหน](md/guru/sealless-pump-selection.md) · [sealless-pump-selection.html](guru/sealless-pump-selection.html) — ปั๊มไร้ซีล & สารเคมี, เผยแพร่ 2026-12-08
+- [ปั๊มหอยโข่งแบบล่อน้ำ (Self-Priming): หลักการทำงาน การเลือก และการออกแบบท่อดูด](md/guru/self-priming-pump.md) · [self-priming-pump.html](guru/self-priming-pump.html) — เลือกปั๊ม & Hydraulics, เผยแพร่ 2026-12-08
 - [ประเมิน Shutoff Head ก่อนเลือกปั๊ม (และซีลรับแรงดันนั้นได้ไหม)](md/guru/shutoff-head-estimate.md) · [shutoff-head-estimate.html](guru/shutoff-head-estimate.html) — เลือกปั๊ม & Hydraulics, เผยแพร่ 2026-12-08
 - [5 กฎออกแบบท่อทางดูด ที่ตัดปัญหา NPSH ก่อนปั๊มเข้าระบบ](md/guru/suction-piping-5-rules.md) · [suction-piping-5-rules.html](guru/suction-piping-5-rules.html) — การติดตั้ง & ระบบท่อ, เผยแพร่ 2026-12-08
 - [ไล่อากาศในปั๊ม: ทำไม "primed" แล้วยังมีลมค้างในเรือนปั๊ม](md/guru/venting-air-lock.md) · [venting-air-lock.html](guru/venting-air-lock.html) — อาการเสีย & ซ่อมบำรุง, เผยแพร่ 2026-12-08
+- [VFD กับปั๊มหอยโข่ง: ความถี่ แรงดัน ทอร์ก และกำลังเปลี่ยนไปอย่างไร](md/guru/vfd-speed-control.md) · [vfd-speed-control.html](guru/vfd-speed-control.html) — เลือกปั๊ม & Hydraulics, เผยแพร่ 2026-12-08
 - [ของเหลวหนืดทำให้ปั๊มหอยโข่งจ่ายน้อยลงแค่ไหน](md/guru/viscosity-effects.md) · [viscosity-effects.html](guru/viscosity-effects.html) — เลือกปั๊ม & Hydraulics, เผยแพร่ 2026-12-08
 
 ## ข้อมูลเครื่องอ่านได้ (JSON)

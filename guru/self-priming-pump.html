@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ปั๊มหอยโข่งแบบล่อน้ำ (Self-Priming): หลักการทำงาน การเลือก และการออกแบบท่อดูด | Pump Guru — FlowCore</title>
+<meta name="description" content="ปั๊ม self-priming ไม่ได้ดูดน้ำจากท่อแห้งได้เอง — มันต้องมีน้ำค้างในเรือนปั๊มและอากาศต้องระบายออกได้ บทความนี้อธิบายกลไกสร้างสุญญากาศ การแบ่งชนิดใบพัด การเลือกวัสดุและซีล และข้อกำหนดท่อดูดที่ทำให้มันล่อน้ำได้จริง">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+<style>
+.art-hero{padding:44px 0 8px;background:linear-gradient(180deg,#F4F7F9 0%,#fff 100%);border-bottom:1px solid var(--line)}
+.art-hero .eyebrow{display:inline-block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--aqua);font-weight:600;margin-bottom:12px}
+.art-hero h1{font-size:clamp(26px,3.4vw,40px);line-height:1.28;max-width:900px;color:var(--navy)}
+.art-meta{display:flex;flex-wrap:wrap;gap:18px;margin-top:18px;font-size:13px;color:var(--muted)}
+.art-meta .pill{background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-weight:600;color:var(--navy)}
+.crumb{font-size:13px;color:var(--muted);padding:16px 0 0}
+.crumb a{color:var(--blue)}
+.art-wrap{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:48px;padding:36px 0 64px;align-items:start}
+@media(max-width:900px){.art-wrap{grid-template-columns:1fr;gap:24px} aside.toc{display:none}}
+article.prose{max-width:760px;font-size:16.5px}
+article.prose h2{margin:38px 0 14px;font-size:clamp(20px,2.2vw,26px);line-height:1.35;color:var(--navy);scroll-margin-top:90px}
+article.prose h3{margin:26px 0 10px;font-size:18px;color:var(--navy)}
+article.prose p{margin:0 0 16px}
+article.prose>p:first-of-type{font-size:17.5px;background:#F4F7F9;border-left:3px solid var(--aqua);padding:16px 20px;border-radius:0 4px 4px 0}
+article.prose ul,article.prose ol{margin:0 0 18px 22px}
+article.prose li{margin-bottom:8px}
+article.prose blockquote{margin:0 0 18px;padding:12px 18px;border-left:3px solid var(--blue-brand);background:#F4F7F9;color:#33475a}
+article.prose code{font-family:"IBM Plex Mono",monospace;font-size:.92em;background:#EEF3F7;padding:1px 6px;border-radius:3px}
+article.prose pre{background:#0F2233;color:#E8F0F6;padding:16px;border-radius:5px;overflow-x:auto;margin:0 0 18px}
+article.prose pre code{background:none;color:inherit;padding:0}
+.tblwrap{overflow-x:auto;margin:0 0 22px;border:1px solid var(--line);border-radius:5px}
+article.prose table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:420px}
+article.prose th{background:var(--navy);color:#fff;text-align:left;padding:10px 14px;font-weight:600}
+article.prose td{padding:9px 14px;border-top:1px solid var(--line)}
+article.prose tbody tr:nth-child(even){background:#FAFCFD}
+aside.toc{position:sticky;top:96px;font-size:13.5px;border-left:1px solid var(--line);padding-left:18px}
+aside.toc b{display:block;margin-bottom:10px;color:var(--navy);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+aside.toc a{display:block;padding:5px 0;color:var(--muted);line-height:1.45;border-left:2px solid transparent;padding-left:10px;margin-left:-12px}
+aside.toc a:hover{color:var(--blue);border-left-color:var(--aqua)}
+.authorbox{margin:40px 0 0;padding:20px;border:1px solid var(--line);border-radius:6px;background:#fff;display:flex;gap:16px;align-items:flex-start}
+.authorbox .av{flex:0 0 52px;height:52px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:18px}
+.authorbox h4{font-size:15px;color:var(--navy);margin-bottom:4px}
+.authorbox p{font-size:13.5px;color:var(--muted);margin:0}
+.cta-art{margin:36px 0 0;padding:26px;border-radius:6px;background:var(--navy);color:#fff}
+.cta-art h3{color:#fff;margin:0 0 8px;font-size:20px}
+.cta-art p{color:#C9D6E2;font-size:14.5px;margin:0 0 16px}
+.cta-art .btn-art{display:inline-flex;align-items:center;height:42px;padding:0 20px;border-radius:4px;background:var(--aqua);color:#fff;font-weight:600;font-size:14.5px;margin-right:10px}
+.cta-art a.alt{color:#fff;text-decoration:underline;font-size:14.5px}
+.tags{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-size:12.5px;background:#EEF3F7;color:#33475a;border-radius:999px;padding:4px 12px}
+.art-band{background:#EEF3F7;border-bottom:1px solid var(--line);overflow:hidden}
+.art-band img{display:block;width:100%;height:clamp(190px,26vw,360px);object-fit:cover;object-position:center 18%}
+.poster{margin:40px 0 0;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fff}
+.poster img{display:block;width:100%;height:auto}
+.poster figcaption{font-size:13px;color:var(--muted);padding:10px 14px;border-top:1px solid var(--line);background:#FAFCFD}
+.fig{margin:0 0 22px}
+.fig img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:5px}
+.fig figcaption{font-size:13px;color:var(--muted);padding-top:8px}
+.peers{margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+.peers b{display:block;margin-bottom:8px;color:var(--navy);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.peers a{display:block;padding:4px 0;color:var(--muted);font-size:13px;line-height:1.45}
+.peers a:hover{color:var(--blue)}
+</style>
+<!-- calc-assets -->
+<!-- ai-layer:start (generated by scripts/build_ai_layer.py) -->
+<!-- AI/LLM layer: llms.txt · llms-full.txt · md/ · JSON-LD -->
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta name="author" content="Siamraj Public Company Limited">
+<link rel="alternate" type="text/markdown" href="../md/guru/self-priming-pump.md">
+<link rel="canonical" href="https://www.flowcore-waterpump.com/guru/self-priming-pump.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="FlowCore — Siamraj PLC">
+<meta property="og:title" content="ปั๊มหอยโข่งแบบล่อน้ำ (Self-Priming): หลักการทำงาน การเลือก และการออกแบบท่อดูด | Pump Guru — FlowCore">
+<meta property="og:description" content="ปั๊ม self-priming ไม่ได้ดูดน้ำจากท่อแห้งได้เอง — มันต้องมีน้ำค้างในเรือนปั๊มและอากาศต้องระบายออกได้ บทความนี้อธิบายกลไกสร้างสุญญากาศ การแบ่งชนิดใบพัด การเลือกวัสดุและซีล และข้อกำหนดท่อดูดที่ทำให้มันล่อน้ำได้จริง">
+<meta property="og:url" content="https://www.flowcore-waterpump.com/guru/self-priming-pump.html">
+<meta property="og:image" content="https://www.flowcore-waterpump.com/guru/img/self-priming-pump.jpg">
+<meta name="twitter:image" content="https://www.flowcore-waterpump.com/guru/img/self-priming-pump.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ปั๊มหอยโข่งแบบล่อน้ำ (Self-Priming): หลักการทำงาน การเลือก และการออกแบบท่อดูด | Pump Guru — FlowCore">
+<meta name="twitter:description" content="ปั๊ม self-priming ไม่ได้ดูดน้ำจากท่อแห้งได้เอง — มันต้องมีน้ำค้างในเรือนปั๊มและอากาศต้องระบายออกได้ บทความนี้อธิบายกลไกสร้างสุญญากาศ การแบ่งชนิดใบพัด การเลือกวัสดุและซีล และข้อกำหนดท่อดูดที่ทำให้มันล่อน้ำได้จริง">
+<link rel="alternate" type="application/rss+xml" title="Pump Guru — FlowCore" href="https://www.flowcore-waterpump.com/feed.xml">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://www.flowcore-waterpump.com/#organization",
+   "name": "Siamraj Public Company Limited",
+   "alternateName": "FlowCore",
+   "email": "pump@siamrajplc.com",
+   "telephone": "02 743 5010",
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "289/9 Moo 10, Old Rain Way Road, Samrong, Phrapradaeng, Samutprakarn 10130",
+    "addressLocality": "Samut Prakan",
+    "addressCountry": "TH"
+   },
+   "url": "https://www.flowcore-waterpump.com/"
+  },
+  {
+   "@type": "BlogPosting",
+   "headline": "ปั๊มหอยโข่งแบบล่อน้ำ (Self-Priming): หลักการทำงาน การเลือก และการออกแบบท่อดูด",
+   "description": "ปั๊ม self-priming ไม่ได้ดูดน้ำจากท่อแห้งได้เอง — มันต้องมีน้ำค้างในเรือนปั๊มและอากาศต้องระบายออกได้ บทความนี้อธิบายกลไกสร้างสุญญากาศ การแบ่งชนิดใบพัด การเลือกวัสดุและซีล และข้อกำหนดท่อดูดที่ทำให้มันล่อน้ำได้จริง",
+   "inLanguage": "th-TH",
+   "datePublished": "2026-12-08",
+   "dateModified": "2026-12-08",
+   "author": {
+    "@type": "Person",
+    "name": "ปฏิภาณ สุขเสงี่ยม",
+    "jobTitle": "Sales Engineer — EPS, Siamraj Public Company Limited",
+    "worksFor": {
+     "@id": "https://www.flowcore-waterpump.com/#organization"
+    }
+   },
+   "publisher": {
+    "@id": "https://www.flowcore-waterpump.com/#organization"
+   },
+   "articleSection": "เลือกปั๊ม & Hydraulics",
+   "keywords": "ปั๊ม self-priming ทำงานอย่างไร",
+   "isPartOf": {
+    "@id": "https://www.flowcore-waterpump.com/guru/#blog"
+   },
+   "audience": {
+    "@type": "Audience",
+    "audienceType": "Thai engineers and maintenance technicians",
+    "geographicArea": {
+     "@type": "Country",
+     "name": "Thailand"
+    }
+   },
+   "about": [
+    {
+     "@type": "Thing",
+     "name": "Centrifugal pump"
+    },
+    {
+     "@type": "Thing",
+     "name": "Net positive suction head"
+    }
+   ],
+   "image": [
+    "https://www.flowcore-waterpump.com/guru/img/self-priming-pump.jpg"
+   ],
+   "@id": "https://www.flowcore-waterpump.com/guru/self-priming-pump.html#article",
+   "url": "https://www.flowcore-waterpump.com/guru/self-priming-pump.html",
+   "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://www.flowcore-waterpump.com/guru/self-priming-pump.html"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "inLanguage": "th-TH",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "ปั๊ม self-priming ต้องเติมน้ำล่อก่อนสตาร์ททุกครั้งไหม",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "ต้องเติมน้ำล่อเฉพาะครั้งแรกที่ติดตั้ง หรือหลังจากการถ่ายน้ำออกจากเรือนปั๊มทั้งหมด หลังจากนั้นเรือนปั๊มจะกักเก็บน้ำล่อไว้เองและนำกลับมาใช้สร้างสุญญากาศในรอบการทำงานถัดไป โดยไม่ต้องเติมซ้ำทุกครั้ง การเติมทำได้ผ่าน Priming Port ที่อยู่ด้านบนใกล้ช่องทางจ่าย"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "ปั๊ม self-priming ต้องติดฟุตวาล์วที่ปลายท่อดูดไหม",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "ไม่จำเป็นต้องติดฟุตวาล์ว เพราะปั๊มชนิดนี้ออกแบบให้ไล่อากาศและสร้างสุญญากาศได้เองจากน้ำล่อที่ค้างอยู่ในห้องเก็บน้ำล่อ สิ่งที่ต้องมีแทนคือลิ้นปีกกันกลับ (Check Valve / Flap Valve) ฝั่งดูด และท่อดูดที่ปิดสนิท 100% เพื่อไม่ให้อากาศรั่วเข้าไปทำลายสุญญากาศ"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "ปั๊ม self-priming ดูดน้ำไม่ขึ้นทั้งที่มอเตอร์ยังหมุน เกิดจากอะไร",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "สาเหตุที่พบบ่อยที่สุดคืออากาศรั่วเข้าท่อดูด ทำให้ปั๊มสร้างสุญญากาศไม่ได้เลย วิธีตรวจคือไล่ดูจุดต่อและรอยเชื่อมทั้งหมดให้ airtight 100% เช็กว่าน้ำล่อในห้องเก็บยังอยู่ครบ และดูว่าระยะดูดสูงไม่เกิน 25 ft เพราะยิ่งดูดสูงขึ้น เวลาในการล่อน้ำใหม่ก็ยิ่งยาวนานขึ้น"
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://www.flowcore-waterpump.com/index.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Pump Guru — ปั๊มหอยโข่งแบบล่อน้ำ (Self-Priming): หลักการทำงาน การเลือก และการออกแบบท่อดูด",
+     "item": "https://www.flowcore-waterpump.com/guru/self-priming-pump.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<!-- ai-layer:end -->
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="../index.html"><img src="../flowcore-logo.png" alt="FlowCore"></a>
+    <nav class="nav-links">
+      <a href="../index.html#products">ผลิตภัณฑ์</a>
+      <a href="../selector.html">โปรแกรมเลือกปั๊ม</a>
+      <a href="../tdh.html">คำนวณ TDH</a>
+      <a href="index.html">Pump Guru</a>
+      <a href="calculators.html">เครื่องมือคำนวณ</a>
+      <a href="../index.html#contact">ติดต่อ</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-ghost" href="../index.html#contact">ขอใบเสนอราคา</a>
+      <a class="btn btn-primary" href="../selector.html">เลือกปั๊ม</a>
+    </div>
+  </div>
+</header>
+
+<div class="art-hero"><div class="wrap">
+<div class="crumb"><a href="../index.html">หน้าแรก</a> › <a href="index.html">Pump Guru</a> › <a href="index.html#c-sizing">เลือกปั๊ม &amp; Hydraulics</a></div>
+<span class="eyebrow" style="margin-top:18px">เลือกปั๊ม &amp; Hydraulics</span>
+<h1>ปั๊มหอยโข่งแบบล่อน้ำ (Self-Priming): หลักการทำงาน การเลือก และการออกแบบท่อดูด</h1>
+<div class="art-meta">
+<span class="pill">เลือกปั๊ม &amp; Hydraulics</span>
+<span>อ่านประมาณ 25 นาที</span>
+<span>โดย ปฏิภาณ สุขเสงี่ยม</span>
+<span>ปรับปรุง 2026-12-08</span>
+</div>
+</div></div>
+
+<div class="wrap art-wrap">
+<article class="prose">
+<h2 id="h-หลักการทำงานและองค์ประกอบทางกลของปั๊มหอยโข่งแบบล่อน้ำ-fundam">หลักการทำงานและองค์ประกอบทางกลของปั๊มหอยโข่งแบบล่อน้ำ (Fundamental Principles &amp; Internal Dynamics)</h2>
+<p>การเข้าใจหลักการทำงานและกลไกเชิงกลภายในของปั๊มหอยโข่งแบบล่อน้ำด้วยตัวเอง (Self-Priming Centrifugal Pump) ถือเป็นยุทธศาสตร์สำคัญในการออกแบบและบริหารจัดการระบบการไหลในโรงงานอุตสาหกรรมสมัยใหม่ ซึ่งยกระดับมาตรการควบคุมกระบวนการจัดการของเหลวที่เข้มงวดและมีประสิทธิภาพสูงขึ้น โดยเฉพาะอย่างยิ่งในระบบระบายน้ำโรงงาน (Industrial Drainage) ระบบกรองและการควบคุมมลพิษ (Filtration &amp; Pollution Control) รวมถึงระบบบำบัดน้ำเสีย (Wastewater Treatment Systems) ที่ต้องการอุปกรณ์ที่สามารถสร้างสุญญากาศ ทำงานได้อย่างต่อเนื่อง มีความน่าเชื่อถือสูง และง่ายต่อการซ่อมบำรุงรักษาในระยะยาว</p>
+<h3>หลักการแรงเหวี่ยงหนีศูนย์กลางและการเปรียบเทียบกับปั๊มมาตรฐาน</h3>
+<p>ปั๊มหอยโข่งทุกประเภทอาศัยหลักการสร้างแรงเหวี่ยงหนีศูนย์กลาง (Centrifugal Force Principle) ซึ่งสามารถเปรียบเทียบเชิงกายภาพได้ชัดเจนกับปรากฏการณ์ขณะรถยนต์วิ่งบนถนนเปียกชื้น หน้ายางรถยนต์จะดึงน้ำขึ้นมาจากผิวน้ำและสลัดน้ำออกไปด้วยแรงเหวี่ยงหนีศูนย์กลางไปกระแทกกับอ่างบังโคลน ในระบบปั๊มหอยโข่ง ชิ้นส่วนใบพัด (Impeller) ที่มีครีบใบพัด (Vanes) จะทำหน้าที่เสมือนยางรถยนต์ที่หมุนด้วยความเร็วสูง และตัวเรือนปั๊ม (Casing) จะทำหน้าที่เสมือนอ่างบังโคลนคอยรองรับและรวบรวมทิศทางของไหล</p>
+<p>เมื่อของเหลวเข้าสู่ศูนย์กลางใบพัดหรือทางเข้าดูด (Eye of the Impeller) ความเร็วเชิงเส้นของของเหลวจะเพิ่มขึ้นอย่างมหาศาลจากแรงเหวี่ยงหนีศูนย์กลางที่ส่งถ่ายมาจากครีบใบพัด ของเหลวจะถูกพัดพาออกไปตามแนวรัศมี menuju เส้นผ่าศูนย์กลางภายนอก และหลุดออกจากปลายครีบใบพัด ณ จุดที่มีความเร็วสูงสุด โดยมีเรือนปั๊มทรงก้นหอย (Volute Casing) หรือทรงกลม (Circular Casing) ทำหน้าที่เปลี่ยนพลังงานความเร็ว (Velocity Energy) ให้เป็นพลังงานแรงดัน (Pressure Energy)</p>
+<p>ภายในเรือนปั๊มทรงก้นหอย จะมีส่วนโครงสร้างหล่อสำคัญเรียกว่า Cutwater หรือ Tongue (ลิ้นเบี่ยงของไหล) ซึ่งตั้งอยู่บริเวณใกล้กับเส้นผ่าศูนย์กลางสูงสุดของใบพัดใกล้นิ้วทางออก ทำหน้าที่ตัดและเบี่ยงทิศทางของเหลวที่ออกจากปลายใบพัดให้ไหลมุ่งตรงไปยังช่องทางจ่าย (Discharge Outlet) ป้องกันการไหลวนกลับเข้าสู่เรือนปั๊มโดยไม่จำเป็น</p>
+<h3>การวิเคราะห์เปรียบเทียบเชิงวิศวกรรม:</h3>
+<ul><li>ปั๊มหอยโข่งมาตรฐาน (Standard Centrifugal Pump): หากติดตั้งปั๊มไว้เหนือระดับน้ำในบ่อ (Suction Lift Condition) และภายในตัวเรือนปั๊มมีเพียงอากาศ ใบพัดจะไม่สามารถสร้างแรงดันสุญญากาศที่เพียงพอในการดึงน้ำขึ้นมาได้ เนื่องจากความหนาแน่นของอากาศต่ำกว่าน้ำมาก ใบพัดจะทำหน้าที่เพียงเป็นพัดลมหมุนฟรีอยู่ภายในเรือนปั๊ม จึงจำเป็นต้องติดตั้งฟุตวาล์ว (Foot Valve) ที่ปลายท่อดูด และต้องทำการเติมน้ำล่อ (Manual Priming) ให้เต็มทั้งเรือนปั๊มและท่อดูดก่อนการเริ่มเดินเครื่องทุกครั้ง หากเกิดการรั่วซึมที่ฟุตวาล์ว น้ำล่อจะไหลตกกลับลงบ่อ อากาศจะเข้ามาแทนที่ ทำให้เกิดสภาวะ Air Bound ปั๊มสูญเสียการล่อน้ำและไม่สามารถสูบของเหลวได้</li><li>ปั๊มหอยโข่งแบบล่อน้ำ (Self-Priming Centrifugal Pump): ได้รับการออกแบบโครงสร้างเชิงกลให้ข้ามขีดจำกัดดังกล่าว โดยสามารถไล่อากาศ แยกก๊าซ และสร้างสุญญากาศได้เองอย่างอัตโนมัติในการเดินเครื่องโดยไม่ต้องใช้ฟุตวาล์ว เหมาะอย่างยิ่งสำหรับระบบที่ต้องการทำงานอัตโนมัติโดยไม่มีผู้ดูแล (Unattended Operations)</li></ul>
+<h3>กลไกภายในของการล่อน้ำและการแยกอากาศ</h3>
+<p>ความสามารถในการล่อน้ำได้เองของปั๊ม Self-Priming เกิดจากการออกแบบโครงสร้างทางไฮดรอลิกภายในที่แตกต่างจากปั๊มมาตรฐาน 2 ประการหลัก ได้แก่:</p>
+<ul><li>ห้องเก็บน้ำล่อ (Priming Chamber / Built-in Reservoir): เรือนปั๊มได้รับการขยายโครงสร้างให้โอบล้อม Volute และ Impeller เกิดเป็นห้องกักเก็บของเหลวขนาดใหญ่ ปริมาณน้ำนี้จะถูกเติมเข้าสู่ตัวปั๊มในการใช้งานครั้งแรกสุด (Initial Prime) ผ่านทาง Priming Port ซึ่งติดตั้งอยู่บริเวณด้านบนใกล้กับช่องทางจ่าย (Discharge Outlet) เมื่อเติมน้ำผ่าน Priming Port ในครั้งแรกแล้ว น้ำล่อจะไหลลงไปสะสมในห้องเก็บน้ำล่อ และเมื่อปั๊มหยุดทำงาน โครงสร้างของเรือนปั๊มจะกักเก็บน้ำล่อจำนวนนี้ไว้เสมอ เพื่อใช้สำหรับกระบวนการล่อน้ำอัตโนมัติในรอบการทำงานถัดไป</li><li>ช่องหมุนเวียนน้ำภายใน (Internal Recirculation Channel / Port): ช่องทางไฮดรอลิกพิเศษที่เชื่อมโยงระหว่างห้องจ่ายน้ำ (Discharge Cavity) ด้านบน กลับเข้าสู่ห้องดูดน้ำ (Suction Reservoir) บริเวณขอบนอกของใบพัด ทำให้น้ำล่อสามารถหมุนเวียนกลับมายังฝั่งดูดเพื่อผสมกับอากาศได้อย่างต่อเนื่องตลอดวงจรการล่อน้ำ</li></ul>
+<h3>ลำดับขั้นตอนในกระบวนการล่อน้ำ (Priming Cycle):</h3>
+<ul><li>การเริ่มเดินเครื่อง: เมื่อมอเตอร์หมุนใบพัด แรงเหวี่ยงหนีศูนย์กลางจะปั่นน้ำล่อที่อยู่ในเรือนปั๊ม และเหวี่ยงส่งขึ้นไปสู่ห้องจ่ายน้ำ (Discharge Cavity)</li><li>การเกิดสุญญากาศ: การเคลื่อนตัวของน้ำล่อออกไป จะทำให้เกิดความกดอากาศต่ำ (Lower Pressure Region) ขึ้นบริเวณศูนย์กลางใบพัดและห้องดูด (Suction Reservoir)</li></ul>
+<ul><li>การดึงอากาศและผสมตัว: ความดันที่ต่ำลงในห้องดูดจะดึงอากาศจากท่อดูดผ่านลิ้นปีกกันกลับ (Check Valve / Flap Valve) เข้ามาปะทะและผสมเข้ากับน้ำล่อ เกิดเป็นสารผสมระหว่างอากาศและของเหลว (Air-Liquid Mixture)</li><li>การแยกอากาศออกจากของเหลว: สารผสมจะถูกส่งผ่าน Volute ออกไปสู่ห้องจ่ายน้ำด้านบน ซึ่งมีพื้นที่หน้าตัดกว้างขึ้น ความเร็วของไหลจะลดลงอย่างกะทันหัน เปิดโอกาสให้อากาศที่มีความหนาแน่นต่ำกว่า ลอยตัวแยกออกจากน้ำและถูกขับระบายออกทางท่อจ่าย (Air Exhaust)</li></ul>
+<ul><li>การไหลวนกลับของน้ำล่อ: น้ำล่อที่มีความหนาแน่นมากกว่าและปราศจากอากาศ จะตกกลับลงมาและไหลวนผ่านช่องหมุนเวียนน้ำภายใน (Internal Recirculation Port) เข้าสู่วงล้อใบพัดอีกครั้งเพื่อดึงอากาศรอบถัดไป</li><li>เข้าสู่สภาวะสูบส่งปกติ: กระบวนการหมุนเวียนนี้จะดำเนินไปอย่างต่อเนื่อง จนกระทั่งอากาศในท่อดูดถูกไล่ออกหมดสิ้น ความดันบรรยากาศภายนอกที่กระทำต่อผิวน้ำในบ่อจะดันของเหลวขึ้นมาเต็มท่อดูดและเข้าสู่ตัวปั๊ม กระบวนการสูบส่งของเหลวปกติจึงเริ่มต้นขึ้นโดยอัตโนมัติ</li></ul>
+<ul><li>เกณฑ์สมรรถนะ: กระบวนการล่อน้ำทั้งหมดจะต้องพึ่งพาระบบท่อดูดที่ปิดสนิท 100% (Airtight 100%) โดยทั่วไปกระบวนการล่อน้ำจะใช้เวลาเพียง 20 ถึง 30 วินาที สำหรับระยะดูดสูง (Suction Lift) ที่ 15 ฟุต</li></ul>
+<p>นอกจากกลไก Recirculation Port ในเรือนปั๊มแบบ Volute แล้ว ยังมีปั๊ม Self-Priming อีกรูปแบบหนึ่งคือ ระบบ Diffuser Design ซึ่งอาศัยใบพัดหมุนอยู่ภายในโครง Diffuser แบบหลายใบพัดที่อยู่กับที่ (Stationary Multi-vane Diffuser) ทำหน้าที่แยกอากาศออกจากของเหลวในระหว่างวงจรการล่อน้ำ โดยระบบ Diffuser นี้นิยมใช้งานเฉพาะกับของเหลวที่สะอาดเท่านั้น</p>
+<p>จากความเข้าใจในกลไกการสร้างสุญญากาศและระบบไฮดรอลิกภายในข้างต้น ขั้นตอนต่อไปคือการพิจารณาจำแนกประเภทปั๊มและรูปทรงใบพัดให้สอดคล้องกับคุณลักษณะทางกายภาพของของไหลและภาระงานในกระบวนการอุตสาหกรรม</p>
+<h2 id="h-การจำแนกประเภท-รูปทรงใบพัด-และขีดความสามารถ-pump-classificat">การจำแนกประเภท รูปทรงใบพัด และขีดความสามารถ (Pump Classifications &amp; Performance Capabilities)</h2>
+<p>การคัดเลือกประเภทของปั๊มและรูปทรงเรขาคณิตของใบพัดให้สอดคล้องกับขนาดของแข็งที่ปนมาในของไหล แรงดันส่ง และอัตราการไหลที่ต้องการ เป็นปัจจัยกำหนดสมรรถนะ ความเสี่ยงในการอุดตัน และอายุการใช้งานเชิงกลของระบบปั๊มอุตสาหกรรม</p>
+<h3>กลุ่มปั๊มล่อน้ำพื้นฐาน (Basic Self-Priming Pumps)</h3>
+<p>ปั๊ม Self-Priming กลุ่มพื้นฐานแบ่งตามลักษณะโครงสร้างใบพัดออกเป็น 2 รูปแบบหลัก:</p>
+<ul><li>ใบพัดแบบปิดสนิท (Fully Enclosed Impeller):</li><li>ขนาดท่อทางดูดและทางจ่าย: 1" ถึง 6" (1 ถึง 6 นิ้ว)</li></ul>
+<ul><li>สมรรถนะแรงดัน: ถูกออกแบบให้สร้างแรงดันจ่ายระดับปานกลางถึงสูง ทำแรงดันได้สูงสุดประมาณ 110 psi หรือความสูงส่งรวม 254 ft TDH (Total Dynamic Head) โดยค่าแรงดันจะขึ้นอยู่กับขนาดเส้นผ่าศูนย์กลางใบพัดและความเร็วรอบ (RPM)</li><li>ขีดความสามารถด้านของแข็ง: จำกัดอย่างมาก รองรับของแข็งทรงกลมได้ขนาดตั้งแต่ 1/32" ถึง 5/8" (1/32 ถึง 5/8 นิ้ว) ตามขนาดของปั๊ม</li></ul>
+<ul><li>การใช้งานที่เหมาะสม: เหมาะสำหรับของเหลวสะอาด สารไฮโดรคาร์บอนที่ผ่านการกลั่น (Refined Hydrocarbons) และงานฉีดล้างทำความสะอาดที่ต้องการแรงดันสูง (General wash-down pressure applications)</li><li>ใบพัดแบบครึ่งเปิดหลายใบพัด (Semi-Open Multi-vane Impeller / General-Purpose):</li></ul>
+<ul><li>ขนาดท่อทางดูดและทางจ่าย: 3/4" ถึง 12" (3/4 ถึง 12 นิ้ว)</li><li>สมรรถนะและอัตราการไหล: สร้าง Head ได้ต่ำกว่าใบพัดแบบปิดเล็กน้อย แต่ให้อัตราการไหลสูงมาก โดยสามารถทำอัตราการไหลได้มากกว่า 5,500 gpm (แกลลอนต่อนาที)</li></ul>
+<ul><li>ขีดความสามารถด้านของแข็ง: ผ่านของแข็งทรงกลมได้ขนาดตั้งแต่ 3/4" ถึง 3" (3/4 ถึง 3 นิ้ว)</li><li>การใช้งานที่เหมาะสม: นิยมเรียกว่าปั๊มอเนกประสงค์ (General-Purpose Self-Priming Pumps) เหมาะสำหรับของเหลวที่มีสิ่งปนเปื้อน ใช้ในระบบกรองอุตสาหกรรม (Industrial Filtration) และงานสูบระบายในงานก่อสร้างที่ขับเคลื่อนด้วยเครื่องยนต์</li></ul>
+<h3>กลุ่มปั๊มสำหรับงานขยะและสิ่งปฏิกูล (Trash Handling Self-Priming Pumps)</h3>
+<p>ปั๊ม Trash Handling ถือเป็นปั๊มภาระหนัก (Workhorse) ในงานอุตสาหกรรม มีโครงสร้างแข็งแกร่งเป็นพิเศษ ออกแบบมาเพื่อรับมือกับของเหลวปนสิ่งปฏิกูลและของแข็งขนาดใหญ่ โดยใช้ใบพัดแบบครึ่งเปิด 2 ใบพัด (Trash-type, Semi-Open 2-Vane Impeller)</p>
+<ul><li>สมรรถนะการทำงานทางไฮดรอลิก:</li><li>ขนาดท่อทางดูดและทางจ่าย: 1-1/2" ถึง 10" (1-1/2 ถึง 10 นิ้ว)</li></ul>
+<ul><li>อัตราการไหลสูงสุด: มากกว่า 3,400 gpm</li><li>สมรรถนะแรงดัน: สำหรับต้นกำลังมอเตอร์ไฟฟ้าจะทำแรงดันได้ประมาณ 62 psi (145 ft TDH) และสำหรับต้นกำลังเครื่องยนต์จะทำแรงดันได้สูงสุดถึง 75 psi (173 ft TDH)</li></ul>
+<ul><li>ขีดความสามารถด้านของแข็ง: ให้ของแข็งทรงกลมขนาดตั้งแต่ 1" ถึง 3" (1 ถึง 3 นิ้ว) ผ่านได้โดยไม่อุดตัน</li><li>จุดเด่นเชิงวิศวกรรมและการซ่อมบำรุง:</li></ul>
+<ul><li>Removable Cover Plate: ฝาปิดด้านหน้าใบพัดทางฝั่งดูดที่สามารถถอดออกได้รวดเร็ว ช่วยให้ช่างเทคนิคเข้าถึงพื้นที่ทางเดินของไหลภายในเพื่อขจัดเศษขยะอุดตันได้ทันที โดยไม่ต้องถอดประกอบท่อดูดหรือท่อจ่ายออกจากตัวปั๊ม</li><li>องค์ประกอบทางกลภายในที่สำคัญ: ประกอบด้วย แผ่นสึกหรอที่ถอดเปลี่ยนได้ (Replaceable Wearplate), ลิ้นปีกกันกลับทางดูด (Flap Valve), วาล์วระบายแรงดันเกิน (Pressure Relief Valve), ซีลทางกลแบบตลับสำเร็จรูป (Cartridge Mechanical Seal) และใบพัดที่ผ่านการถ่วงสมดุลทางกล (Balanced Impeller)</li></ul>
+<h3>ตารางเปรียบเทียบข้อมูลจำเพาะเชิงวิศวกรรมของปั๊ม Self-Priming</h3>
+<div class="tblwrap"><table><thead><tr><th>ข้อมูลจำเพาะทางวิศวกรรม</th><th>ใบพัดแบบปิดสนิท (Fully Enclosed Impeller)</th><th>ใบพัดครึ่งเปิด (Semi-Open Multi-Vane)</th><th>งานขยะ/สิ่งปฏิกูล (Trash Handling 2-Vane)</th></tr></thead><tbody><tr><td>ลักษณะโครงสร้างใบพัด</td><td>Fully Enclosed (ปิดสนิท)</td><td>Semi-Open Multi-vane (ครึ่งเปิดหลายใบพัด)</td><td>Trash-type Semi-Open 2-Vane (ครึ่งเปิด 2 ใบพัด)</td></tr><tr><td>ขนาดท่อดูด/จ่าย (Pump Size)</td><td>1" ถึง 6"</td><td>3/4" ถึง 12"</td><td>1-1/2" ถึง 10"</td></tr><tr><td>แรงดันสูงสุด (Max Pressure/TDH)</td><td>สูงสุด ~ 110 psi (254 ft TDH)</td><td>ต่ำกว่าแบบปิดสนิทเล็กน้อย</td><td>Motor: 62 psi (145 ft) / Engine: 75 psi (173 ft)</td></tr><tr><td>อัตราการไหลสูงสุด (Capacity)</td><td>ระดับปานกลาง</td><td>&gt; 5,500 gpm</td><td>&gt; 3,400 gpm</td></tr><tr><td>ขนาดของแข็งทรงกลม (Max Solid)</td><td>1/32" ถึง 5/8"</td><td>3/4" ถึง 3"</td><td>1" ถึง 3"</td></tr><tr><td>ลักษณะการใช้งานเป้าหมาย</td><td>ของเหลวสะอาด, ไฮโดรคาร์บอนกลั่น, งานฉีดล้างแรงดัน</td><td>ของเหลวสกปรก, ระบบกรองอุตสาหกรรม, งานก่อสร้าง</td><td>สัมผัสของแข็งขนาดใหญ่, บ่อสิ่งปฏิกูล, งานหนักสภาวะวิกฤต</td></tr></tbody></table></div>
+<p>นอกเหนือจากการคัดเลือกประเภทปั๊มและรูปทรงใบพัดให้ตรงกับอัตราการไหลและขนาดของแข็งแล้ว ปัจจัยวิกฤตถัดมาที่ต้องพิจารณาคือการคัดเลือกวัสดุศาสตร์โลหะวิทยาและระบบซีลป้องกันการรั่วไหลเพื่อความทนทานต่อสภาวะเคมีและการขัดถู</p>
+<h2 id="h-เกณฑ์การเลือกวัสดุประกอบและซีลกลสำหรับสภาวะวิกฤต-metallurgy-">เกณฑ์การเลือกวัสดุประกอบและซีลกลสำหรับสภาวะวิกฤต (Metallurgy &amp; Shaft Seal Selection)</h2>
+<p>การเลือกใช้วัสดุโลหะวิทยา (Metallurgy) และการกำหนดรูปแบบซีลกล (Mechanical Shaft Seal) ที่ถูกต้อง เป็นหัวใจสำคัญในการป้องกันการกัดกร่อนทางเคมี ต้านทานการกัดเซาะจากสารขัดถู และขจัดความเสี่ยงในการรั่วไหลของของไหลอันตรายออกสู่สิ่งแวดล้อม</p>
+<h3>การเลือกวัสดุโครงสร้างและโลหะวิทยา (Pump Metallurgy Selection)</h3>
+<p>วัสดุหล่อเรือนปั๊มและชิ้นส่วนเปียกน้ำ (Wetted Parts) ต้องได้รับการพิจารณาตามคุณสมบัติทางเคมีและกายภาพของของไหล ดังนี้:</p>
+<ul><li>Cast Iron และ Ductile Iron: เหมาะสำหรับงานอุตสาหกรรมทั่วไป น้ำสะอาด และการสูบส่งสารไฮโดรคาร์บอนที่ผ่านการกลั่นแล้ว (Refined Hydrocarbons)</li><li>Hardened Austempered Ductile Iron (ADI): เหล็กหล่อเหนียวอบชุบแข็งพิเศษ เหมาะสำหรับของเหลวที่มีสารขัดถู (Abrasive Applications) ซึ่งต้องการความต้านทานการสึกหรอจากการกัดเซาะสูง</li></ul>
+<ul><li>CD4MCu Stainless Steel: เหล็กกล้าไร้สนิมเฟสคู่ (Duplex Stainless Steel) เหมาะสำหรับสภาวะที่มีทั้งการกัดกร่อนทางเคมีและการขัดถูของของแข็งพร้อมกัน (Corrosive &amp; Abrasive Applications)</li><li>316 Stainless Steel, Alloy 20 SS, Hastelloy B และ Hi-Resin Epoxy Plastic: เหมาะสำหรับกระบวนการเคมีสูตรพิเศษ เคมีเข้มข้น และของเหลวที่มีฤทธิ์กัดกร่อนรุนแรง (Special Chemical Applications)</li></ul>
+<h3>การเลือกการกำหนดรูปแบบซีลกล (Mechanical Shaft Seal Configurations)</h3>
+<p>ระบบซีลกลป้องกันการรั่วไหลบริเวณเพลา สามารถเลือกรูปแบบการจัดวางได้ทั้ง Single, Double หรือ Tandem Configurations โดยต้องเลือกจับคู่หน้าสัมผัสซีล (Seal Faces) และระบบหล่อลื่นให้เหมาะสมกับตัวสาร:</p>
+<ul><li>Double Grease Lubricated Seal: ระบบซีลคู่หล่อลื่นด้วยจาระบี เหมาะสำหรับงานอุตสาหกรรมทั่วไป (General Purpose Applications)</li><li>Oil Lubricated พร้อมหน้าสัมผัส Silicon Carbide: ซีลหล่อลื่นด้วยน้ำมัน ร่วมกับหน้าสัมผัสซิลิคอนคาร์ไบด์ เหมาะสำหรับงานอุตสาหกรรมที่มีสารขัดถูเจือปน (Abrasive Fluids)</li></ul>
+<ul><li>Carbon ประกบ Ni-Resist Faces: เหมาะสำหรับงานสูบน้ำสะอาด หรือสารไฮโดรคาร์บอนบริสุทธิ์</li><li>Teflon Fitted พร้อมหน้าสัมผัส Carbon / Ceramic Faces: ซีลประกอบชิ้นส่วนทนเคมี Teflon เหมาะสำหรับสารเคมีกัดกร่อน</li></ul>
+<h3>ตารางการจับคู่สภาวะของไหล วัสดุปั๊ม และรูปแบบซีลกล</h3>
+<div class="tblwrap"><table><thead><tr><th>ประเภทของไหล / สภาวะการทำงาน</th><th>วัสดุโครงสร้างปั๊มที่แนะนำ (Metallurgy)</th><th>รูปแบบซีลกลที่เหมาะสม (Shaft Seal Configuration)</th></tr></thead><tbody><tr><td>น้ำสะอาด / ไฮโดรคาร์บอนบริสุทธิ์</td><td>Cast Iron / Ductile Iron</td><td>Carbon vs Ni-Resist</td></tr><tr><td>ของเหลวทั่วไป (General Purpose)</td><td>Cast Iron / Ductile Iron</td><td>Double Grease Lubricated</td></tr><tr><td>ของเหลวที่มีสารขัดถู (Abrasive Fluids)</td><td>Hardened Austempered Ductile Iron (ADI)</td><td>Oil Lubricated (Silicon Carbide Faces)</td></tr><tr><td>ของเหลวที่มีทั้งการกัดกร่อนและสารขัดถู</td><td>CD4MCu Stainless Steel</td><td>Oil Lubricated (Silicon Carbide Faces)</td></tr><tr><td>สารเคมีกัดกร่อนสูง / งานเคมีพิเศษ</td><td>316 SS, Alloy 20, Hastelloy B, Hi-Resin Epoxy</td><td>Teflon Fitted (Carbon / Ceramic Faces)</td></tr></tbody></table></div>
+<p>เมื่อกำหนดวัสดุและระบบซีลที่เหมาะสมกับสภาวะเคมีได้แล้ว ขั้นตอนสุดท้ายที่มีความสำคัญสูงสุดคือการออกแบบระบบท่อทางดูดและการคำนวณทางไฮดรอลิกเพื่อรับประกันสมรรถนะการล่อน้ำและการป้องกันการเกิดโพรงกาซ (Cavitation)</p>
+<h2 id="h-ข้อกำหนดทางวิศวกรรมและการออกแบบระบบท่อดูด-engineering-guidel">ข้อกำหนดทางวิศวกรรมและการออกแบบระบบท่อดูด (Engineering Guidelines &amp; Piping System Design)</h2>
+<p>การออกแบบระบบท่อดูดและการคำนวณค่าทางไฮดรอลิกอย่างถูกต้อง เป็นปัจจัยตัดสินว่าปั๊ม Self-Priming จะสามารถสร้างสุญญากาศ ดึงของเหลวขึ้นมาจากบ่อ และทำงานได้อย่างต่อเนื่องโดยไม่เกิดปัญหา Cavitation หรือไม่</p>
+<h3>ขีดจำกัดความสูงในการดูด (Suction Lift) และความสัมพันธ์กับ NPSH</h3>
+<ul><li>ข้อจำกัดระยะสูงในการดูด (Suction Lift Limits): สำหรับการสูบน้ำที่อุณหภูมิแวดล้อมปกติ ระยะดูดสูงที่ให้ประสิทธิภาพการทำงานดีที่สุด (Best Efficiency Range) อยู่ในช่วง 15 ถึง 18 ft โดยมีระยะดูดสูงสุดในทางปฏิบัติไม่เกิน 25 ft ทั้งนี้ ระยะทางดูดสูงที่เพิ่มขึ้นจะส่งผลให้ระยะเวลาในการล่อน้ำใหม่ (Repriming Time) ขยายยาวนานขึ้นตามลำดับ</li><li>การวิเคราะห์ NPSH (Net Positive Suction Head): ระบบท่อดูดต้องได้รับการคำนวณให้ค่า NPSHA (Net Positive Suction Head Available) มีค่ามากกว่า NPSHR (Net Positive Suction Head Required) ที่ระบุโดยผู้ผลิต โดยต้องเผื่อระยะความปลอดภัย (Margin) ให้สอดคล้องกับคุณสมบัติทางกายภาพของของไหล</li></ul>
+<ul><li>กลยุทธ์การลดความเร็วรอบ (Reducing RPM) กับกลศาสตร์ของไหล: ในสภาวะการติดตั้งที่เสี่ยงต่อการเกิด Cavitation การลดความเร็วรอบ (RPM) ของปั๊มลงจะช่วยลดค่า NPSHR ของปั๊มได้อย่างมีนัยสำคัญ ในเชิงกลศาสตร์ของไหล การลด RPM จะลดความเร็วสัมพัทธ์ของของเหลวบริเวณทางเข้าใบพัด (Impeller Eye Velocity) ส่งผลให้แรงดันตกชั่วขณะ (Local Pressure Drop) จากความต้านทานและการดันของครีบใบพัดลดลง จึงช่วยป้องกันไม่ให้แรงดันของเหลวลดต่ำลงจนแตะจุดแรงดันไอ (Vapor Pressure)</li></ul>
+<h3>ข้อจำกัดด้านคุณสมบัติของไหลและการออกแบบระบบท่อ</h3>
+<p>แนวทางการออกแบบระบบท่อดูด (Suction Piping Guidelines):</p>
+<ul><li>ข้อจำกัดความหนืด (Viscosity Limits): ปั๊ม Self-Priming เหมาะสำหรับของเหลวที่มีความหนืดต่ำไม่เกิน 550 SSU หากของเหลวมีความหนืดสูงกว่า 550 SSU จะต้องทำการปรับแก้ค่ากำลังแรงม้า (Horsepower Correction) และค่าประสิทธิภาพของปั๊ม (Efficiency Correction)</li><li>แรงดันไอและอากาศปะปน (Vapor Pressure &amp; Entrained Air): สารที่มีแรงดันไอสูงหรือมีอากาศปนเข้ามาปริมาณมาก จะลดความสามารถในการสร้างสุญญากาศอย่างรุนแรง สำหรับของเหลวที่เป็นสารผสม (Liquid Mixtures) การคำนวณ Vapor Pressure จะต้องพิจารณาแรงดันไอของ ส่วนประกอบที่ระเหยง่ายที่สุด (Most Volatile Components) ในสารผสมนั้นเป็นหลัก</li></ul>
+<ul><li>การป้องกันอุณหภูมิจุดแช่แข็ง (Freezing Conditions): หากติดตั้งในพื้นที่ที่มีอุณหภูมิต่ำกว่าจุดแช่แข็ง ต้องมีระบบระบายน้ำหรือระบบความร้อนเพื่อป้องกันน้ำภายในเรือนปั๊มแข็งตัว ซึ่งอาจส่งผลให้ตัวเรือนปั๊มแตกร้าวเสียหาย</li><li>ข้อกำหนดการออกแบบระบบท่อดูด (Suction Piping Design Criteria):</li></ul>
+<ul><li>ความเร็วของไหล (Fluid Velocity): ออกแบบให้ความเร็วของไหลในท่อดูดอยู่ในช่วง 5 ถึง 7 ft/s (ฟุตต่อวินาที) ณ อัตราการไหลออกแบบ</li><li>ขนาดท่อดูด (Pipe Sizing): กำหนดให้ขนาดท่อดูดมีขนาดเท่ากับขนาดทางเข้าดูด (Pump Suction Inlet) ของตัวปั๊ม พอดี</li></ul>
+<ul><li>ความรัดกุมของระบบท่อ (Airtightness): จุดต่อและรอยเชื่อมท่อดูดทั้งหมดต้องได้รับการติดตั้งให้ซีลปิดสนิท 100\% (Airtight) ป้องกันอากาศรั่วเข้า ซึ่งเป็นสาเหตุหลักที่ทำให้ปั๊มไม่สามารถสร้างสุญญากาศได้</li></ul>
+<h3>สรุปเกณฑ์การออกแบบหน้างาน (Engineering Rules of Thumb Checklist)</h3>
+<ul><li>ระยะดูดใช้งานปกติ (Optimal Suction Lift): 15 ถึง 18 ft (สูงสุดไม่เกิน 25 ft)</li><li>ความเร็วของไหลในท่อดูด (Suction Velocity): 5 ถึง 7 ft/s</li></ul>
+<ul><li>ขนาดท่อดูด (Suction Pipe Diameter): เท่ากับขนาด Suction Inlet ของปั๊ม</li><li>ขีดจำกัดความหนืด (Max Viscosity): \le 550 SSU (หากเกินต้องคำนวณ Factor ปรับแก้)</li></ul>
+<ul><li>ข้อกำหนดระบบท่อ (System Seal): Airtight 100\% พร้อมติดตั้ง Check Valve ฝั่งดูด และพิจารณา Vapor Pressure ของส่วนประกอบที่ระเหยง่ายที่สุด (Most Volatile Components)</li></ul>
+<h2 id="h-คำถามที่พบบ่อย">คำถามที่พบบ่อย</h2>
+<h3>ปั๊ม self-priming ต้องเติมน้ำล่อก่อนสตาร์ททุกครั้งไหม</h3>
+<p>ต้องเติมน้ำล่อเฉพาะครั้งแรกที่ติดตั้ง หรือหลังจากการถ่ายน้ำออกจากเรือนปั๊มทั้งหมด หลังจากนั้นเรือนปั๊มจะกักเก็บน้ำล่อไว้เองและนำกลับมาใช้สร้างสุญญากาศในรอบการทำงานถัดไป โดยไม่ต้องเติมซ้ำทุกครั้ง การเติมทำได้ผ่าน Priming Port ที่อยู่ด้านบนใกล้ช่องทางจ่าย</p>
+<h3>ปั๊ม self-priming ต้องติดฟุตวาล์วที่ปลายท่อดูดไหม</h3>
+<p>ไม่จำเป็นต้องติดฟุตวาล์ว เพราะปั๊มชนิดนี้ออกแบบให้ไล่อากาศและสร้างสุญญากาศได้เองจากน้ำล่อที่ค้างอยู่ในห้องเก็บน้ำล่อ สิ่งที่ต้องมีแทนคือลิ้นปีกกันกลับ (Check Valve / Flap Valve) ฝั่งดูด และท่อดูดที่ปิดสนิท 100% เพื่อไม่ให้อากาศรั่วเข้าไปทำลายสุญญากาศ</p>
+<h3>ปั๊ม self-priming ดูดน้ำไม่ขึ้นทั้งที่มอเตอร์ยังหมุน เกิดจากอะไร</h3>
+<p>สาเหตุที่พบบ่อยที่สุดคืออากาศรั่วเข้าท่อดูด ทำให้ปั๊มสร้างสุญญากาศไม่ได้เลย วิธีตรวจคือไล่ดูจุดต่อและรอยเชื่อมทั้งหมดให้ airtight 100% เช็กว่าน้ำล่อในห้องเก็บยังอยู่ครบ และดูว่าระยะดูดสูงไม่เกิน 25 ft เพราะยิ่งดูดสูงขึ้น เวลาในการล่อน้ำใหม่ก็ยิ่งยาวนานขึ้น</p>
+<figure class="poster"><a href="img/self-priming-pump.jpg" target="_blank" rel="noopener"><img src="img/self-priming-pump.jpg" alt="โปสเตอร์สรุป: ปั๊มหอยโข่งแบบล่อน้ำ (Self-Priming): หลักการทำงาน การเลือก และการออกแบบท่อดูด" loading="lazy"></a><figcaption>โปสเตอร์สรุปบทความ — คลิกเพื่อเปิดรูปเต็ม</figcaption></figure>
+<!-- /prose -->
+<div class="authorbox">
+<div class="av">ป</div>
+<div>
+<h4>ปฏิภาณ สุขเสงี่ยม</h4>
+<p>Sales Engineer — EPS, Siamraj Public Company Limited — เขียนจากงานเลือกปั๊มและแก้ปัญหาหน้างานจริง</p>
+</div></div>
+<div class="cta-art">
+<h3>ให้ทีมวิศวกรช่วยตรวจระบบคุณไหม</h3>
+<p>ส่งข้อมูลท่อดูด ระดับน้ำ และอัตราการไหลมาให้ทีมวิศวกร FlowCore ตรวจ NPSH กับจุดทำงานให้ — ตอบกลับภายในวันทำการ</p>
+<a class="btn-art" href="../index.html#contact">ขอใบเสนอราคา</a>
+<a class="alt" href="../selector.html">ลองเลือกปั๊มเอง</a>
+</div>
+<div class="tags"><span>self-priming</span><span>ท่อดูด</span><span>ล่อน้ำ</span><span>สุญญากาศ</span><span>ปั๊มน้ำเสีย</span><span>เลือกปั๊ม &amp; Hydraulics</span></div>
+</article>
+<aside class="toc"><b>ในบทความนี้</b><a href="#h-หลักการทำงานและองค์ประกอบทางกลของปั๊มหอยโข่งแบบล่อน้ำ-fundam">หลักการทำงานและองค์ประกอบทางกลของปั๊มหอยโข่งแบบล่อน้ำ (Fundamental Principles &amp; Internal Dynamics)</a><a href="#h-การจำแนกประเภท-รูปทรงใบพัด-และขีดความสามารถ-pump-classificat">การจำแนกประเภท รูปทรงใบพัด และขีดความสามารถ (Pump Classifications &amp; Performance Capabilities)</a><a href="#h-เกณฑ์การเลือกวัสดุประกอบและซีลกลสำหรับสภาวะวิกฤต-metallurgy-">เกณฑ์การเลือกวัสดุประกอบและซีลกลสำหรับสภาวะวิกฤต (Metallurgy &amp; Shaft Seal Selection)</a><a href="#h-ข้อกำหนดทางวิศวกรรมและการออกแบบระบบท่อดูด-engineering-guidel">ข้อกำหนดทางวิศวกรรมและการออกแบบระบบท่อดูด (Engineering Guidelines &amp; Piping System Design)</a><a href="#h-คำถามที่พบบ่อย">คำถามที่พบบ่อย</a><div class="peers"><b>บทความในหมวดเดียวกัน</b><a href="pump-curve-operating-point.html">อ่านเส้นโค้งปั๊มและหา Operating Point: ทำไมจุดทำงานถึงไม่ตรงที่ออกแบบ</a><a href="minimum-flow-5-elements.html">อัตราการไหลขั้นต่ำของปั๊ม: 5 องค์ประกอบที่กำหนดว่าปั๊มเดินต่ำสุดได้เท่าไร</a><a href="oversized-pump-trim.html">ปั๊ม oversized แก้อย่างไร: คำนวณเงินที่หายไป แล้วลดขนาดใบพัด</a><a href="viscosity-effects.html">ของเหลวหนืดทำให้ปั๊มหอยโข่งจ่ายน้อยลงแค่ไหน</a></div></aside>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="fbottom" style="border-top:1px solid var(--line);margin-top:40px;padding:22px 0;font-size:13px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px">
+      <span>© 2026 Siamraj Public Company Limited · FlowCore</span>
+      <span>ตัวเลขเส้นโค้งอ้างอิงจากผลทดสอบผู้ผลิต · ควรยืนยันด้วยโปรแกรมเลือกปั๊ม</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

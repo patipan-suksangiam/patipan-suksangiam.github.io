@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ก๊าซปนในท่อดูด: แยก Gas Entrainment ออกจาก Cavitation ให้ถูกต้นเหตุ | Pump Guru — FlowCore</title>
+<meta name="description" content="อาการปั๊มกินลม จ่ายไม่นิ่ง และใบพัดสึก มักถูกวินิจฉัยว่า cavitation ทั้งที่ต้นเหตุคืออากาศหรือก๊าซที่ถูกดูดเข้าไป บทความนี้แยกกลไกสองอย่างนี้ด้วยตัวเลขและอาการจริง ไล่ 5 ต้นเหตุของ gas entrainment และวิธีออกแบบ vortex breaker">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+<style>
+.art-hero{padding:44px 0 8px;background:linear-gradient(180deg,#F4F7F9 0%,#fff 100%);border-bottom:1px solid var(--line)}
+.art-hero .eyebrow{display:inline-block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--aqua);font-weight:600;margin-bottom:12px}
+.art-hero h1{font-size:clamp(26px,3.4vw,40px);line-height:1.28;max-width:900px;color:var(--navy)}
+.art-meta{display:flex;flex-wrap:wrap;gap:18px;margin-top:18px;font-size:13px;color:var(--muted)}
+.art-meta .pill{background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-weight:600;color:var(--navy)}
+.crumb{font-size:13px;color:var(--muted);padding:16px 0 0}
+.crumb a{color:var(--blue)}
+.art-wrap{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:48px;padding:36px 0 64px;align-items:start}
+@media(max-width:900px){.art-wrap{grid-template-columns:1fr;gap:24px} aside.toc{display:none}}
+article.prose{max-width:760px;font-size:16.5px}
+article.prose h2{margin:38px 0 14px;font-size:clamp(20px,2.2vw,26px);line-height:1.35;color:var(--navy);scroll-margin-top:90px}
+article.prose h3{margin:26px 0 10px;font-size:18px;color:var(--navy)}
+article.prose p{margin:0 0 16px}
+article.prose>p:first-of-type{font-size:17.5px;background:#F4F7F9;border-left:3px solid var(--aqua);padding:16px 20px;border-radius:0 4px 4px 0}
+article.prose ul,article.prose ol{margin:0 0 18px 22px}
+article.prose li{margin-bottom:8px}
+article.prose blockquote{margin:0 0 18px;padding:12px 18px;border-left:3px solid var(--blue-brand);background:#F4F7F9;color:#33475a}
+article.prose code{font-family:"IBM Plex Mono",monospace;font-size:.92em;background:#EEF3F7;padding:1px 6px;border-radius:3px}
+article.prose pre{background:#0F2233;color:#E8F0F6;padding:16px;border-radius:5px;overflow-x:auto;margin:0 0 18px}
+article.prose pre code{background:none;color:inherit;padding:0}
+.tblwrap{overflow-x:auto;margin:0 0 22px;border:1px solid var(--line);border-radius:5px}
+article.prose table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:420px}
+article.prose th{background:var(--navy);color:#fff;text-align:left;padding:10px 14px;font-weight:600}
+article.prose td{padding:9px 14px;border-top:1px solid var(--line)}
+article.prose tbody tr:nth-child(even){background:#FAFCFD}
+aside.toc{position:sticky;top:96px;font-size:13.5px;border-left:1px solid var(--line);padding-left:18px}
+aside.toc b{display:block;margin-bottom:10px;color:var(--navy);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+aside.toc a{display:block;padding:5px 0;color:var(--muted);line-height:1.45;border-left:2px solid transparent;padding-left:10px;margin-left:-12px}
+aside.toc a:hover{color:var(--blue);border-left-color:var(--aqua)}
+.authorbox{margin:40px 0 0;padding:20px;border:1px solid var(--line);border-radius:6px;background:#fff;display:flex;gap:16px;align-items:flex-start}
+.authorbox .av{flex:0 0 52px;height:52px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:18px}
+.authorbox h4{font-size:15px;color:var(--navy);margin-bottom:4px}
+.authorbox p{font-size:13.5px;color:var(--muted);margin:0}
+.cta-art{margin:36px 0 0;padding:26px;border-radius:6px;background:var(--navy);color:#fff}
+.cta-art h3{color:#fff;margin:0 0 8px;font-size:20px}
+.cta-art p{color:#C9D6E2;font-size:14.5px;margin:0 0 16px}
+.cta-art .btn-art{display:inline-flex;align-items:center;height:42px;padding:0 20px;border-radius:4px;background:var(--aqua);color:#fff;font-weight:600;font-size:14.5px;margin-right:10px}
+.cta-art a.alt{color:#fff;text-decoration:underline;font-size:14.5px}
+.tags{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-size:12.5px;background:#EEF3F7;color:#33475a;border-radius:999px;padding:4px 12px}
+.art-band{background:#EEF3F7;border-bottom:1px solid var(--line);overflow:hidden}
+.art-band img{display:block;width:100%;height:clamp(190px,26vw,360px);object-fit:cover;object-position:center 18%}
+.poster{margin:40px 0 0;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fff}
+.poster img{display:block;width:100%;height:auto}
+.poster figcaption{font-size:13px;color:var(--muted);padding:10px 14px;border-top:1px solid var(--line);background:#FAFCFD}
+.fig{margin:0 0 22px}
+.fig img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:5px}
+.fig figcaption{font-size:13px;color:var(--muted);padding-top:8px}
+.peers{margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+.peers b{display:block;margin-bottom:8px;color:var(--navy);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.peers a{display:block;padding:4px 0;color:var(--muted);font-size:13px;line-height:1.45}
+.peers a:hover{color:var(--blue)}
+</style>
+<!-- calc-assets -->
+<!-- ai-layer:start (generated by scripts/build_ai_layer.py) -->
+<!-- AI/LLM layer: llms.txt · llms-full.txt · md/ · JSON-LD -->
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta name="author" content="Siamraj Public Company Limited">
+<link rel="alternate" type="text/markdown" href="../md/guru/gas-entrainment.md">
+<link rel="canonical" href="https://www.flowcore-waterpump.com/guru/gas-entrainment.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="FlowCore — Siamraj PLC">
+<meta property="og:title" content="ก๊าซปนในท่อดูด: แยก Gas Entrainment ออกจาก Cavitation ให้ถูกต้นเหตุ | Pump Guru — FlowCore">
+<meta property="og:description" content="อาการปั๊มกินลม จ่ายไม่นิ่ง และใบพัดสึก มักถูกวินิจฉัยว่า cavitation ทั้งที่ต้นเหตุคืออากาศหรือก๊าซที่ถูกดูดเข้าไป บทความนี้แยกกลไกสองอย่างนี้ด้วยตัวเลขและอาการจริง ไล่ 5 ต้นเหตุของ gas entrainment และวิธีออกแบบ vortex breaker">
+<meta property="og:url" content="https://www.flowcore-waterpump.com/guru/gas-entrainment.html">
+<meta property="og:image" content="https://www.flowcore-waterpump.com/guru/img/gas-entrainment.jpg">
+<meta name="twitter:image" content="https://www.flowcore-waterpump.com/guru/img/gas-entrainment.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ก๊าซปนในท่อดูด: แยก Gas Entrainment ออกจาก Cavitation ให้ถูกต้นเหตุ | Pump Guru — FlowCore">
+<meta name="twitter:description" content="อาการปั๊มกินลม จ่ายไม่นิ่ง และใบพัดสึก มักถูกวินิจฉัยว่า cavitation ทั้งที่ต้นเหตุคืออากาศหรือก๊าซที่ถูกดูดเข้าไป บทความนี้แยกกลไกสองอย่างนี้ด้วยตัวเลขและอาการจริง ไล่ 5 ต้นเหตุของ gas entrainment และวิธีออกแบบ vortex breaker">
+<link rel="alternate" type="application/rss+xml" title="Pump Guru — FlowCore" href="https://www.flowcore-waterpump.com/feed.xml">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://www.flowcore-waterpump.com/#organization",
+   "name": "Siamraj Public Company Limited",
+   "alternateName": "FlowCore",
+   "email": "pump@siamrajplc.com",
+   "telephone": "02 743 5010",
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "289/9 Moo 10, Old Rain Way Road, Samrong, Phrapradaeng, Samutprakarn 10130",
+    "addressLocality": "Samut Prakan",
+    "addressCountry": "TH"
+   },
+   "url": "https://www.flowcore-waterpump.com/"
+  },
+  {
+   "@type": "BlogPosting",
+   "headline": "ก๊าซปนในท่อดูด: แยก Gas Entrainment ออกจาก Cavitation ให้ถูกต้นเหตุ",
+   "description": "อาการปั๊มกินลม จ่ายไม่นิ่ง และใบพัดสึก มักถูกวินิจฉัยว่า cavitation ทั้งที่ต้นเหตุคืออากาศหรือก๊าซที่ถูกดูดเข้าไป บทความนี้แยกกลไกสองอย่างนี้ด้วยตัวเลขและอาการจริง ไล่ 5 ต้นเหตุของ gas entrainment และวิธีออกแบบ vortex breaker",
+   "inLanguage": "th-TH",
+   "datePublished": "2026-12-08",
+   "dateModified": "2026-12-08",
+   "author": {
+    "@type": "Person",
+    "name": "ปฏิภาณ สุขเสงี่ยม",
+    "jobTitle": "Sales Engineer — EPS, Siamraj Public Company Limited",
+    "worksFor": {
+     "@id": "https://www.flowcore-waterpump.com/#organization"
+    }
+   },
+   "publisher": {
+    "@id": "https://www.flowcore-waterpump.com/#organization"
+   },
+   "articleSection": "NPSH & Cavitation",
+   "keywords": "ก๊าซในท่อดูดปั๊มเกิดจากอะไร",
+   "isPartOf": {
+    "@id": "https://www.flowcore-waterpump.com/guru/#blog"
+   },
+   "audience": {
+    "@type": "Audience",
+    "audienceType": "Thai engineers and maintenance technicians",
+    "geographicArea": {
+     "@type": "Country",
+     "name": "Thailand"
+    }
+   },
+   "about": [
+    {
+     "@type": "Thing",
+     "name": "Centrifugal pump"
+    },
+    {
+     "@type": "Thing",
+     "name": "Net positive suction head"
+    }
+   ],
+   "image": [
+    "https://www.flowcore-waterpump.com/guru/img/gas-entrainment.jpg"
+   ],
+   "@id": "https://www.flowcore-waterpump.com/guru/gas-entrainment.html#article",
+   "url": "https://www.flowcore-waterpump.com/guru/gas-entrainment.html",
+   "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://www.flowcore-waterpump.com/guru/gas-entrainment.html"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "inLanguage": "th-TH",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "NPSHA สูงแล้วทำไมปั๊มยังกินลม",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "ได้ เพราะ gas entrainment ไม่ได้ขึ้นกับ NPSHA อย่างเดียว แต่ขึ้นกับความเร็วของเหลวที่ไหลลงท่อดูดเทียบกับความเร็วลอยตัวของฟองก๊าซ. ในกรณีศึกษาหอกลั่น ท่อดูดยาว 60 ฟุตและ NPSHA สูงเกิน 50 ฟุต แต่ความเร็วในท่อ 10 ft/sec และหัวฉีดถอนของเหลว 5 ft/sec ที่ระดับของเหลวเหนือหัวฉีดเพียง 6 นิ้ว ก็ยังดึงแกนก๊าซลงปั๊มได้."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "หรี่วาล์วด้านส่งแล้วปั๊มเงียบลงผิดปกติ เกิดจากอะไร",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "เกิดจาก gas entrainment ไม่ใช่ cavitation. การหรี่วาล์วด้านส่งลดอัตราการไหล ทำให้ก๊าซสะสมบริเวณตาใบพัดเร็วขึ้นจนเข้าสู่สภาวะก๊าซบล็อก (Gas-bound) ปั๊มจึงเงียบลงอย่างผิดปกติพร้อมอัตราการไหลตกต่ำมาก แทนที่เสียงแตกเปรี๊ยะจะค่อยๆ ลดลงแบบกรณี cavitation."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "ปั๊มเกิดสภาวะ gas-bound แล้วต้องไล่ก๊าซอย่างไร",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "ต้องไล่ก๊าซ (Vent) ออกพร้อมกับของเหลวบางส่วนก่อนสตาร์ทใหม่ เพราะปั๊มในสภาวะนี้ไม่สามารถล่อน้ำใหม่ได้ด้วยตัวเอง. การไล่จะง่ายขึ้นหากใช้ตัวขับเคลื่อนแบบปรับความเร็วได้ เช่น สตีมเทอร์ไบน์ หรือติดตั้งสายระบายย้อนกลับ (Recycle line) ไปยังพื้นที่ไอของภาชนะทางดูด เพื่อไม่ให้ปั๊มต้องสู้กับแรงดันด้านส่งขณะไล่ก๊าซ."
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://www.flowcore-waterpump.com/index.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Pump Guru — ก๊าซปนในท่อดูด: แยก Gas Entrainment ออกจาก Cavitation ให้ถูกต้นเหตุ",
+     "item": "https://www.flowcore-waterpump.com/guru/gas-entrainment.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<!-- ai-layer:end -->
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="../index.html"><img src="../flowcore-logo.png" alt="FlowCore"></a>
+    <nav class="nav-links">
+      <a href="../index.html#products">ผลิตภัณฑ์</a>
+      <a href="../selector.html">โปรแกรมเลือกปั๊ม</a>
+      <a href="../tdh.html">คำนวณ TDH</a>
+      <a href="index.html">Pump Guru</a>
+      <a href="calculators.html">เครื่องมือคำนวณ</a>
+      <a href="../index.html#contact">ติดต่อ</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-ghost" href="../index.html#contact">ขอใบเสนอราคา</a>
+      <a class="btn btn-primary" href="../selector.html">เลือกปั๊ม</a>
+    </div>
+  </div>
+</header>
+
+<div class="art-hero"><div class="wrap">
+<div class="crumb"><a href="../index.html">หน้าแรก</a> › <a href="index.html">Pump Guru</a> › <a href="index.html#c-npsh">NPSH &amp; Cavitation</a></div>
+<span class="eyebrow" style="margin-top:18px">NPSH &amp; Cavitation</span>
+<h1>ก๊าซปนในท่อดูด: แยก Gas Entrainment ออกจาก Cavitation ให้ถูกต้นเหตุ</h1>
+<div class="art-meta">
+<span class="pill">NPSH &amp; Cavitation</span>
+<span>อ่านประมาณ 20 นาที</span>
+<span>โดย ปฏิภาณ สุขเสงี่ยม</span>
+<span>ปรับปรุง 2026-12-08</span>
+</div>
+</div></div>
+
+<div class="wrap art-wrap">
+<article class="prose">
+<h2 id="h-บทนำ-ปัญหาก๊าซในทางดูดของปั๊มและการวินิจฉัยเบื้องต้น">บทนำ: ปัญหาก๊าซในทางดูดของปั๊มและการวินิจฉัยเบื้องต้น</h2>
+<p>ในระบบการสูบจ่ายของเหลวด้วยปั๊มหอยโฆ่ง (Centrifugal Pump) ปัญหาก๊าซปนเปื้อนเข้าทางด้านดูด (Suction Side Gas Entrainment) ถือเป็นหนึ่งในอุปสรรคทางกลศาสตร์ของไหลที่สร้างความสับสนให้กับผู้ปฏิบัติงานมากที่สุด เนื่องจากปรากฏการณ์นี้มักแสดงอาการผิดปกติที่คล้ายคลึงกับปัญหาทางกลชนิดอื่นอย่างแยกได้ยาก ได้แก่ เฮดปั๊มลดลง (Loss of pump head), เสียงดังผิดปกติ (Noisy operation) และ ประสิทธิภาพการทำงานที่ไม่แน่นอน (Erratic performance)</p>
+<p>"So What?" — ทำไมการวินิจฉัยจึงต้องใช้วิธีตัดข้อสงสัย (Diagnosis by Elimination): เนื่องจากอาการสั่น สะเทือน และเสียงดังของปั๊มที่เกิดจากก๊าซปนเปื้อน มีความทับซ้อนกับปัญหา Cavitation หรือสภาวะการไหลวนย้อนกลับ (Recirculation) หากผู้ปฏิบัติงานไม่เข้าใจกลไกที่แท้จริง แล้วตัดสินใจรื้อถอนเปลี่ยนชิ้นส่วนเครื่องกล เช่น ใบพัด หรือชุดซีล โดยหลับตาเดาสาเหตุ จะนำไปสู่การแก้ไขปัญหาที่ไม่ตรงจุด เสียค่าใช้จ่ายซ่อมบำรุงสูง และปัญหากลับมาเกิดซ้ำเรื่อยๆ ดังนั้น การวินิจฉัยปัญหานี้จึงจำเป็นต้องใช้วิธีการ ตัดข้อสงสัยจากสาเหตุอื่นออกไปทีละข้อ (Diagnosis by elimination) โดยการประเมินสภาพการไหล พฤติกรรมของของเหลว และโครงสร้างทางกายภาพของท่อทางดูดเพื่อค้นหาต้นตอที่แท้จริง</p>
+<p>เพื่อเริ่มกระบวนการวินิจฉัยได้อย่างแม่นยำ ลำดับแรกผู้เรียนต้องสามารถแยกแยะความแตกต่างเชิงลึกระหว่างการเกิดโพรงอากาศ (Cavitation) และการที่มีก๊าซปนเปื้อนเข้ามาในระบบ (Gas Entrainment) ให้ได้อย่างชัดเจน</p>
+<h2 id="h-การเปรียบเทียบเชิงลึก-cavitation-กับ-gas-entrainment">การเปรียบเทียบเชิงลึก: Cavitation กับ Gas Entrainment</h2>
+<p>แม้ว่าก๊าซปนเปื้อนที่ไม่สามารถควบแน่นได้ (Noncondensable entrained gas) จะส่งเสียงดัง แตกเปรี๊ยะ (Crackling noise) คล้ายกับเสียงกัดกร่อนของการเกิด Cavitation หรือการไหลวนย้อนกลับในใบพัด (Impeller recirculation) แต่ในทางกลศาสตร์ของไหล สภาวะทั้งสองมีกลไกทางกายภาพและนัยสำคัญต่อปั๊มที่ต่างกันโดยสิ้นเชิง:</p>
+<ul><li>Cavitation: เกิดจากการลดลงของความดันจนทำให้ของเหลวเปลี่ยนสถานะกลายเป็นไอ (Vapor phase) ซึ่งเป็นก๊าซที่ สามารถควบแน่นกลับเป็นของเหลวได้ (Condensable) เมื่อความดันเพิ่มสูงขึ้นบริเวณทางออกใบพัด การยุบตัวอย่างรุนแรงของฟองไอจะสร้างคลื่นกระแทก (Micro-jet) กัดกร่อนเนื้อโลหะ</li><li>Gas Entrainment: เกิดจากก๊าซภายนอกที่ไม่สามารถควบแน่นได้ (Noncondensable gas) หลุดปะปนเข้ามาในกระแสของเหลว ก๊าซประเภทนี้จะไหลผ่านใบพัดและออกจากปั๊มไปพร้อมกับของเหลวโดยไม่เปลี่ยนสถานะกลับ</li></ul>
+<ul><li>ความเสียหายระยะยาว: ความเสียหายเชิงกลต่อโครงสร้างตัวปั๊มในระยะยาวที่เกิดจากก๊าซปนเปื้อนนั้น ถือว่าน้อยมากจนแทบไม่มีนัยสำคัญ (Negligible) เมื่อเปรียบเทียบกับการกัดกร่อนรุนแรงที่เกิดจาก Cavitation</li></ul>
+<p>ขั้นตอนการทำ Discharge Valve Test เพื่อแยกแยะอาการ: ผู้ปฏิบัติงานสามารถทดสอบแยกแยะระหว่างอาการ Cavitation ระดับเบา กับ Gas Entrainment หน้างานได้ด้วย การหรี่วาล์วด้านส่ง (Discharge Valve Test) ตามลำดับขั้นตอนดังนี้:</p>
+<ul><li>บันทึกระดับเสียงแตกเปรี๊ยะ แรงดัน และพฤติกรรมการไหลของปั๊มขณะเปิดใช้งาน ณ จุดทำงานปกติ</li><li>ค่อยๆ ปิดหรี่วาล์วด้านส่ง (Discharge Valve) เพื่อปรับจุดทำงานของปั๊มให้ย้อนกลับไปบนเส้นโค้งประสิทธิภาพ (Run the pump back upon the curve)</li></ul>
+<ul><li>สังเกตการเปลี่ยนแปลงของระบบอย่างใกล้ชิด:</li><li>หากสาเหตุมาจาก Cavitation: เสียงดังแตกเปรี๊ยะจะค่อยๆ ลดลงอย่างเห็นได้ชัด (ยกเว้นกรณีที่ปั๊มมีปัญหา Suction Recirculation รุนแรง)</li></ul>
+<ul><li>หากสาเหตุมาจาก Gas Entrainment: การหรี่วาล์วด้านส่งจะเป็นการลดอัตราการไหล ทำให้ก๊าซสะสมบริเวณตาใบพัดเร็วขึ้น จนเกิดการอุดตันหรือเกิดสภาวะก๊าซบล็อก (Gas-bound) ส่งผลให้ปั๊มเงียบลงอย่างผิดปกติพร้อมกับอัตราการไหลตกสู่น้อยมาก (Low flow)</li></ul>
+<h3>ตารางเปรียบเทียบ Cavitation กับ Gas Entrainment</h3>
+<div class="tblwrap"><table><thead><tr><th>หัวข้อเปรียบเทียบ</th><th>Cavitation</th><th>Gas Entrainment</th><th>นัยสำคัญต่อผู้ปฏิบัติงาน</th></tr></thead><tbody><tr><td>ธรรมชาติและที่มาของก๊าซ</td><td>เกิดจากสถานะไอของของเหลวเอง (Vapor phase) ซึ่งควบแน่นกลับได้ (Condensable)</td><td>เป็นก๊าซภายนอกที่ไม่สามารถควบแน่นได้ (Noncondensable gas) ปนเข้ามาในทางดูด</td><td>Cavitation เกิดการยุบตัวทำลายผิวโลหะ ส่วน Gas Entrainment จะไหลผ่านปั๊มไปในสถานะก๊าซ</td></tr><tr><td>ผลการทดสอบ Discharge Valve Test</td><td>เสียงดังแตกเปรี๊ยะจะลดลงเมื่อค่อยๆ หรี่วาล์วด้านส่ง</td><td>ปั๊มจะเกิดสภาวะก๊าซบล็อก (Gas-bound) อัตราการไหลตกต่ำ หรือทำงานเงียบผิดปกติ</td><td>ใช้เป็นเครื่องมือวินิจฉัยแยกแยะสาเหตุได้อย่างรวดเร็วและแม่นยำหน้างาน</td></tr><tr><td>ความเสียหายต่อปั๊มระยะยาว</td><td>สูงมาก (เกิด Micro-jet กัดกร่อนใบพัดและเสื้อปั๊มเป็นหลุมรวงผึ้ง)</td><td>น้อยมากจนแทบไม่มีนัยสำคัญ (Negligible)</td><td>Gas Entrainment กระทบต่อ Head และ Flow แต่ไม่ทำลายโครงสร้างเครื่องกลรุนแรงเท่า Cavitation</td></tr></tbody></table></div>
+<p>เมื่อเข้าใจความแตกต่างพื้นฐานแล้ว ลำดับถัดไปคือการเจาะลึกกลไกทางฟิสิกส์ที่ก๊าซเข้าไปสะสมและขัดขวางการทำงานภายในใบพัดปั๊มจนเกิดสภาวะ Gas-Bound</p>
+<h2 id="h-กลไกการเกิด-gas-bound-และผลกระทบต่อใบพัดปั๊มชนิดต่างๆ">กลไกการเกิด Gas-Bound และผลกระทบต่อใบพัดปั๊มชนิดต่างๆ</h2>
+<p>ในทางพลศาสตร์ของไหล เมื่อของเหลวที่มีก๊าซปนเปื้อนไหลเข้าสู่ทางเข้าปั๊ม ปรากฏการณ์หมุนปั่นก่อนเข้าใบพัด (Pre-rotation) จะส่งผลให้เกิด แรงเหวี่ยง (Centrifuge effect) ภายในกระแสของไหล</p>
+<p>กลไกทางฟิสิกส์ของการแยกเฟส (Centrifugal Separation): การแยกตัวของก๊าซและของเหลว ณ ตาใบพัด เกิดขึ้นจาก ความแตกต่างของความหนาแน่นเชิงปริมาตร (Volumetric density differential) เนื่องจากของเหลวมีความหนาแน่นสูงกว่าก๊าซหลายร้อยเท่า แรงเหวี่ยงจากการหมุนของใบพัดจึงเหวี่ยงของเหลวที่มีมวลมากกว่าออกไปทางด้านนอกเข้าสู่ร่องใบพัด (Impeller vane passages) ขณะที่ก๊าซซึ่งมีความหนาแน่นต่ำกว่าและแรงเหวี่ยงน้อยกว่า จะถูกดักและสะสมอยู่ตรงกลางศูนย์กลางการหมุน นั่นคือบริเวณ ตาใบพัด (Impeller Eye)</p>
+<p>เมื่อปริมาณก๊าซสะสมมากขึ้น ฟองอากาศจะขวางทางไหล เกิดปรากฏการณ์ฟองอากาศอุดตัน (Bubble choking effect) ซึ่งบั่นทอนค่า Net Positive Suction Head Available (NPSHA) ให้ลดต่ำลง หากปริมาตรก๊าซเพิ่มขึ้นจนเต็มตาใบพัด การไหลของของเหลวจะหยุดลงโดยสิ้นเชิง เข้าสู่สภาวะ ก๊าซบล็อก (Gas-bound state)</p>
+<p>ปั๊มที่ตกอยู่ในสภาวะ Gas-bound จะไม่สามารถล่อน้ำใหม่ได้ด้วยตัวเอง (Not re-prime itself) จำเป็นต้องทำการไล่ก๊าซ (Vent) ออกพร้อมกับของเหลวบางส่วนเพื่อสตาร์ตเครื่องใหม่ โดยการระบายก๊าซจะทำได้ง่ายขึ้นหากใช้ตัวขับเคลื่อนแบบปรับความเร็วได้ (Variable speed driver) เช่น สตีมเทอร์ไบน์ หรือการติดตั้งสายระบายย้อนกลับ (Recycle line) ป้อนกลับไปยังพื้นที่ไอ (Vapor space) ของภาชนะทางดูด ซึ่งช่วยให้ปั๊มไม่ต้องทำงานต่อสู้กับแรงดันด้านส่งขณะไล่ก๊าซ</p>
+<h3>ความทนทานต่อก๊าซปนเปื้อน (% Entrained Gas Volume) ของใบพัดประเภทต่างๆ</h3>
+<p>จากข้อมูลเชิงประเมินใน [SOURCE_IMAGE_1] (FIGURE 1) และ [SOURCE_IMAGE_3] (FIGURE 2) สามารถสรุปความสามารถในการรองรับก๊าซปนเปื้อนของใบพัดแต่ละประเภทได้ดังนี้:</p>
+<ul><li>ปริมาณก๊าซปนเปื้อน 2% (2% Entrained Gas Volume): ไม่ส่งผลกระทบให้เส้นโค้งเฮด (Head curve) ลดลงอย่างมีนัยสำคัญในทุกประเภทใบพัด</li><li>ปั๊มหอยโฆ่งมาตรฐานทั่วไป (Standard Centrifugal Pumps): สามารถรองรับปริมาณก๊าซปนเปื้อนได้สูงสุดประมาณ 3% โดยปริมาตร ณ สภาวะทางดูดโดยไม่เกิดปัญหาต่อการทำงาน</li></ul>
+<ul><li>ใบพัดแบบปิด (Enclosed Impeller เช่น LaBour): เมื่อมีก๊าซปนเปื้อน 5% จะสูญเสียเฮด (Head loss) สูงถึง 22% (ดังปรากฏใน [SOURCE_IMAGE_1]) เนื่องจากมี Wear rings และช่องทางเดินของไหลแบบปิดที่ดักให้ก๊าซสะสมตัวได้ง่าย</li><li>ใบพัดแบบเปิด (Open Impeller เช่น Goulds paper stock): เมื่อมีก๊าซปนเปื้อน 5% จะสูญเสียเฮดเพียง 12% (ดังปรากฏใน [SOURCE_IMAGE_3]) และใบพัดแบบเปิดสำหรับงาน เยื่อกระดาษ (Paper stock) บางชนิด ทนก๊าซปนเปื้อนได้สูงสุดถึง 10% เนื่องจากระยะห่าง (Clearance) ระหว่างเสื้อปั๊มและใบพัดสร้างความปั่นป่วน (Turbulence) ช่วยตีฟองอากาศให้แตกตัวและหลุดออกไปได้ดีกว่า</li></ul>
+<ul><li>ใบพัดแบบเว้า (Recessed Impeller Pump): มีความทนทานสูงสุด โดยสามารถรองรับปริมาณก๊าซปนเปื้อนได้สูงถึง 18% ก่อนจะเกิดสภาวะ Gas-bound</li><li>การแก้ไขด้วยการเพิ่มขนาดใบพัด (Impeller Oversizing): ในขั้นตอนการออกแบบ หากประเมินแล้วว่าระบบมีโอกาสเกิดก๊าซปนเปื้อนจนทำให้เฮดตก วิศวกรสามารถเลือกใช้แนวทางชดเชยด้วยการเผื่อขนาดใบพัดให้ใหญ่ขึ้น (Oversizing the impeller) เพื่อรักษาเฮดและอัตราการไหลให้อยู่ในระดับที่ต้องการ</li></ul>
+<p>หลังจากเข้าใจกลไกภายในตัวปั๊มแล้ว ขั้นต่อไปคือการสำรวจต้นตอ 5 ประการในระบบทางดูดที่เป็นตัวการนำก๊าซเข้ามา</p>
+<h2 id="h-5-ต้นเหตุสำคัญของการเกิด-gas-entrainment-ในระบบทางดูด">5 ต้นเหตุสำคัญของการเกิด Gas Entrainment ในระบบทางดูด</h2>
+<p>การแก้ไขปัญหาก๊าซปนเปื้อนได้อย่างเด็ดขาด ต้องเริ่มจากการวิเคราะห์และชี้เป้าต้นทางของก๊าซในระบบทางดูด ซึ่งเกิดจาก 5 สาเหตุหลัก ดังนี้:</p>
+<ul><li>การเกิดน้ำวน (Vortexing): การหมุนวนของของเหลวบริเวณทางออกของภาชนะที่ดึงเอาอากาศหรือก๊าซจากพื้นที่เหนือของเหลวลงมาในท่อทางดูด</li><li>ของเหลวที่เคยเกิดการแฟลช (Flashed process liquid conveying flashed gas): กระแสของเหลวในกระบวนการที่เกิดการระเหยฉับพลัน (Flash) กลายเป็นไอ แล้วพัดพาเอาไอหรือก๊าซดังกล่าวเข้าสู่ท่อทางดูดของปั๊ม</li></ul>
+<ul><li>การฉีดก๊าซที่ไม่ละลายในของเหลวเข้าสู่ระบบ (Injection of non-dissolving gas): การเติมก๊าซลงในของเหลวสูบจ่ายโดยที่ก๊าซนั้นไม่สามารถละลายกลายเป็นเนื้อเดียวกับของเหลวได้ (Do not go into solution)</li><li>การรั่วซึมในระบบสุญญากาศหรือสภาวะ Suction Lift: การรั่วไหลของอากาศภายนอกผ่านทางวาล์ว ซีล แฟลนจ์ หรืออุปกรณ์ในระบบที่มีแรงดันทางดูดเป็นสุญญากาศ หรือปั๊มทำงานในสภาวะต้องดูดของเหลวจากที่ต่ำ (Suction Lift)</li></ul>
+<ul><li>การเกิดก๊าซจากปฏิกิริยาเคมีที่ยังไม่สมบูรณ์ (Gas evolution from chemical reaction): ปฏิกิริยาเคมีที่ยังดำเนินอยู่และปล่อยก๊าซออกมาในกระแสของเหลว (หากมีแนวโน้มเกิดก๊าซจากปฏิกิริยา ควรออกแบบท่อทางเข้าให้มีสาย Vent ไอป้อนกลับไปยังพื้นที่ไอของภาชนะทางดูด)</li></ul>
+<p>ข้อแนะนำเพิ่มเติมสำหรับการผสมก๊าซและของเหลว (Intended Gas-Liquid Mixing): หากกระบวนการผลิตมีความจำเป็นต้องผสมก๊าซเข้ากับของเหลว (Liquid-gas mixing) ห้ามปล่อยให้ก๊าซไหลผ่านท่อทางดูดและตัวปั๊มโดยเด็ดขาด แต่ควรทำการผสมก๊าซที่ด้านส่งของปั๊มโดยใช้ มิกเซอร์แบบคงที่ (Discharge Static Mixer) แทน เพื่อป้องกันไม่ให้ปั๊มสูญเสียประสิทธิภาพหรือเกิดสภาวะ Gas-bound</p>
+<p>ในบรรดาสาเหตุทั้ง 5 ประการ ปัญหาน้ำวน (Vortexing) คือสาเหตุที่พบได้บ่อยที่สุด โดยเฉพาะในอุปกรณ์กระบวนการผลิต เช่น หอกลั่น (Column Bottoms Reboilers) และ ถังแยกก๊าซแบบเข้าตามแนวเส้นสัมผัส (Tangential Flash Gas Separators) ซึ่งจำเป็นต้องได้รับการออกแบบอุปกรณ์ Vortex Breaker อย่างถูกต้อง</p>
+<h2 id="h-ปัญหาน้ำวน-vortexing-และแนวทางการออกแบบอุปกรณ์ป้องกัน-vortex">ปัญหาน้ำวน (Vortexing) และแนวทางการออกแบบอุปกรณ์ป้องกัน (Vortex Breakers)</h2>
+<p>การเกิดน้ำวนในภาชนะเป็นไปตามกฎการอนุรักษ์โมเมนตัมเชิงมุม (Conservation of angular momentum) เมื่อของเหลวไหลเข้าหาทางออก ความเร็วในแนวรัศมีหมุน (Tangential velocity) จะเพิ่มขึ้นตามรัศมีที่ลดลง พัฒนาการของน้ำวนแบ่งออกเป็น 4 ระยะ ตามภาพ [SOURCE_IMAGE_5] (FIGURE 3) ดังนี้:</p>
+<ul><li>Incoherent surface swirl: การหมุนวนที่ผิวหน้าอย่างกระจัดกระจาย ไร้ทิศทางแน่นอน</li><li>Surface dimple with coherent surface swirl: เกิดรอยบุ๋มที่ผิวหน้าพร้อมการหมุนวนที่มีทิศทางชัดเจน</li></ul>
+<ul><li>Vortex pulling air bubbles to intake: น้ำวนหมุนแรงขึ้นจนเริ่มดึงฟองอากาศลงสู่ท่อทางเข้า</li><li>Fully developed vortex with air core to nozzle outlet: น้ำวนพัฒนาเต็มที่จนเกิดแกนอากาศ (Air core) ยาวต่อเนื่องจากผิวหน้าลงไปถึงปากท่อทางออก (Nozzle outlet)</li></ul>
+<h3>กรณีศึกษาเชิงลึก: ปัญหาน้ำวนในหอกลั่น (Column Vortexing)</h3>
+<p>ในระบบปั๊มดึงของเหลวใต้หอกลั่น (Column draw-off pump) มักพบปัญหาปั๊มทำงานไม่แน่นอนจากก๊าซปนเปื้อน ทั้งที่วิศวกรออกแบบให้มีระยะท่อทางดูดดิ่งยาวถึง 60 ฟุต และมีค่า NPSHA สูงเกิน 50 ฟุต</p>
+<p>สมดุลทางฟิสิกส์ — แรงลอยตัว vs ความเร็วไหลลง (Buoyancy Force vs Downward Velocity): ในธรรมชาติ ฟองก๊าซมีความหนาแน่นต่ำกว่าของเหลว จึงมีความเร็วในการลอยตัวขึ้นตามธรรมชาติ (Bubble rise velocity / Buoyancy) แต่ในกรณีศึกษานี้ เกิดความผิดพลาด 2 ประการ:</p>
+<ul><li>ผู้ออกแบบใช้ท่อทางดูดขนาดเล็กเกินไปเนื่องจากเห็นว่า NPSHA สูง ส่งผลให้ความเร็วของเหลวในท่อสูงถึง 10 ft/sec</li><li>หัวฉีดถอนของเหลว (Draw-off nozzle) ถูกออกแบบให้มีความเร็วทางออกสูงถึง 5 ft/sec โดยมีระดับของเหลวเหนือหัวฉีดสูงเพียง 6 นิ้ว (ดังแสดงใน [SOURCE_IMAGE_10] FIGURE 6a)</li></ul>
+<p>เมื่อ ความเร็วการไหลลงของของเหลว (Downward liquid velocity) สูงเกินกว่าความเร็วการลอยตัวขึ้นของฟองอากาศ (Upward bubble rise velocity) ฟองอากาศและแกนก๊าซจากน้ำวนจะถูกกระแสของเหลวหนีบและดึงลงสู่ท่อทางดูดอย่างต่อเนื่อง โดยแรงกดจากความสูงคงที่ (Static head 60 ฟุต) ไม่สามารถหยุดยั้งปรากฏการณ์นี้ได้</p>
+<h3>แนวทางการออกแบบอุปกรณ์ป้องกันน้ำวน (Vortex Breakers)</h3>
+<p>อุปกรณ์ป้องกันน้ำวนชนิดต่างๆ มีกลไก ข้อกำหนด และข้อจำกัดในการใช้งานดังสรุปในตาราง:</p>
+<div class="tblwrap"><table><thead><tr><th>ประเภทอุปกรณ์ Vortex Breaker</th><th>กลไกการทำงาน</th><th>ข้อกำหนดขนาด/ความเร็ว (Design Criteria)</th><th>ข้อจำกัด/ข้อควรระวัง</th><th>รูปภาพอ้างอิง</th></tr></thead><tbody><tr><td>"Hat" Type Vortex Breaker</td><td>ครอบปิดหัวฉีดทางออกเพื่อลดความเร็วทางออกที่ได้ผล (Effective outlet velocity) โดยผิวของเหลวจะสัมผัสเฉพาะความเร็ว Annular และมีครีบช่วยสร้างแรงเฉือน (Shear) ทำลายน้ำวน</td><td>• ควบคุม Annular velocity ไม่เกิน 1 ft/sec (เป้าหมายออกแบบ 1/2 ft/sec) • เส้นผ่านศูนย์กลาง Hat: 4d ถึง 5d • ช่องเปิด Annular: d/2 ถึง d/3</td><td>ต้องมีพื้นที่ Annular กว้างเพียงพอเพื่อไม่ให้ความเร็วเกินสเปก</td><td>[SOURCE_IMAGE_6] (FIGURE 4) [SOURCE_IMAGE_7]</td></tr><tr><td>"Cross" Type Vortex Breaker</td><td>ติดตั้งแผ่นกากบาทเหนือหรือเสียบลงในหัวฉีด เพื่อเพิ่มแรงเฉือน (Shear) ป้องกันน้ำวนระดับเบา</td><td>เลือกขนาดแผ่นกากบาทให้พอดีกับท่อทางออก</td><td>ไม่สามารถหยุดน้ำวนที่รุนแรงได้ และส่งผลให้ค่า NPSHA ลดลง</td><td>[SOURCE_IMAGE_6] (FIGURE 5) [SOURCE_IMAGE_8]</td></tr><tr><td>Plate Extension</td><td>ยื่นแผ่นบังคับทิศทางและลดความเร็วของเหลวเหนือหัวฉีดทางออก</td><td>ควบคุมความเร็วของเหลวที่ขอบแผ่น (Plate edge velocity) \le 1/2 ft/sec</td><td>เหมาะสำหรับจุดถอนของเหลวที่มีข้อจำกัดเรื่องพื้นที่</td><td>[SOURCE_IMAGE_9] [SOURCE_IMAGE_10] (FIGURE 6b)</td></tr><tr><td>Slotted Pipe Vortex Breaker</td><td>ต่อท่อเจาะรูสล็อตปลายปิดเข้ากับหัวฉีด กระจายการดูด เป็นโซลูชันที่มีประสิทธิภาพสูงสุด</td><td>• พื้นที่รวมสล็อต (Slot area) = 3 เท่าของพื้นที่ตัดกำลังท่อ • ความเร็วเข้าสล็อต \le 1 ft/sec</td><td>ขึ้นอยู่กับพื้นที่ Downcomer และโครงสร้างภายในภาชนะ</td><td>[SOURCE_IMAGE_9] [SOURCE_IMAGE_10] (FIGURE 6c)</td></tr></tbody></table></div>
+<p>สรุปได้ว่า การวินิจฉัยปัญหาด้วยวิธีการตัดข้อสงสัย การเข้าใจหลักพลศาสตร์ของไหลบริเวณตาใบพัด ตลอดจนการเลือกประเภทใบพัดและการออกแบบอุปกรณ์ Vortex Breaker ที่ถูกต้อง คือหัวใจสำคัญในการป้องกันปัญหาก๊าซปนเปื้อนอย่างยั่งยืน ซึ่งช่วยให้ระบบสูบจ่ายในโรงงานอุตสาหกรรมทำงานได้อย่างราบรื่น มีเสถียรภาพ และมีประสิทธิภาพสูงสุด</p>
+<h2 id="h-คำถามที่พบบ่อย">คำถามที่พบบ่อย</h2>
+<h3>NPSHA สูงแล้วทำไมปั๊มยังกินลม</h3>
+<p>ได้ เพราะ gas entrainment ไม่ได้ขึ้นกับ NPSHA อย่างเดียว แต่ขึ้นกับความเร็วของเหลวที่ไหลลงท่อดูดเทียบกับความเร็วลอยตัวของฟองก๊าซ. ในกรณีศึกษาหอกลั่น ท่อดูดยาว 60 ฟุตและ NPSHA สูงเกิน 50 ฟุต แต่ความเร็วในท่อ 10 ft/sec และหัวฉีดถอนของเหลว 5 ft/sec ที่ระดับของเหลวเหนือหัวฉีดเพียง 6 นิ้ว ก็ยังดึงแกนก๊าซลงปั๊มได้.</p>
+<h3>หรี่วาล์วด้านส่งแล้วปั๊มเงียบลงผิดปกติ เกิดจากอะไร</h3>
+<p>เกิดจาก gas entrainment ไม่ใช่ cavitation. การหรี่วาล์วด้านส่งลดอัตราการไหล ทำให้ก๊าซสะสมบริเวณตาใบพัดเร็วขึ้นจนเข้าสู่สภาวะก๊าซบล็อก (Gas-bound) ปั๊มจึงเงียบลงอย่างผิดปกติพร้อมอัตราการไหลตกต่ำมาก แทนที่เสียงแตกเปรี๊ยะจะค่อยๆ ลดลงแบบกรณี cavitation.</p>
+<h3>ปั๊มเกิดสภาวะ gas-bound แล้วต้องไล่ก๊าซอย่างไร</h3>
+<p>ต้องไล่ก๊าซ (Vent) ออกพร้อมกับของเหลวบางส่วนก่อนสตาร์ทใหม่ เพราะปั๊มในสภาวะนี้ไม่สามารถล่อน้ำใหม่ได้ด้วยตัวเอง. การไล่จะง่ายขึ้นหากใช้ตัวขับเคลื่อนแบบปรับความเร็วได้ เช่น สตีมเทอร์ไบน์ หรือติดตั้งสายระบายย้อนกลับ (Recycle line) ไปยังพื้นที่ไอของภาชนะทางดูด เพื่อไม่ให้ปั๊มต้องสู้กับแรงดันด้านส่งขณะไล่ก๊าซ.</p>
+<figure class="poster"><a href="img/gas-entrainment.jpg" target="_blank" rel="noopener"><img src="img/gas-entrainment.jpg" alt="โปสเตอร์สรุป: ก๊าซปนในท่อดูด: แยก Gas Entrainment ออกจาก Cavitation ให้ถูกต้นเหตุ" loading="lazy"></a><figcaption>โปสเตอร์สรุปบทความ — คลิกเพื่อเปิดรูปเต็ม</figcaption></figure>
+<!-- /prose -->
+<div class="authorbox">
+<div class="av">ป</div>
+<div>
+<h4>ปฏิภาณ สุขเสงี่ยม</h4>
+<p>Sales Engineer — EPS, Siamraj Public Company Limited — เขียนจากงานเลือกปั๊มและแก้ปัญหาหน้างานจริง</p>
+</div></div>
+<div class="cta-art">
+<h3>ให้ทีมวิศวกรช่วยตรวจระบบคุณไหม</h3>
+<p>ส่งข้อมูลท่อดูด ระดับน้ำ และอัตราการไหลมาให้ทีมวิศวกร FlowCore ตรวจ NPSH กับจุดทำงานให้ — ตอบกลับภายในวันทำการ</p>
+<a class="btn-art" href="../index.html#contact">ขอใบเสนอราคา</a>
+<a class="alt" href="../selector.html">ลองเลือกปั๊มเอง</a>
+</div>
+<div class="tags"><span>gas entrainment</span><span>gas bound</span><span>vortex breaker</span><span>cavitation</span><span>ท่อดูด</span><span>NPSH &amp; Cavitation</span></div>
+</article>
+<aside class="toc"><b>ในบทความนี้</b><a href="#h-บทนำ-ปัญหาก๊าซในทางดูดของปั๊มและการวินิจฉัยเบื้องต้น">บทนำ: ปัญหาก๊าซในทางดูดของปั๊มและการวินิจฉัยเบื้องต้น</a><a href="#h-การเปรียบเทียบเชิงลึก-cavitation-กับ-gas-entrainment">การเปรียบเทียบเชิงลึก: Cavitation กับ Gas Entrainment</a><a href="#h-กลไกการเกิด-gas-bound-และผลกระทบต่อใบพัดปั๊มชนิดต่างๆ">กลไกการเกิด Gas-Bound และผลกระทบต่อใบพัดปั๊มชนิดต่างๆ</a><a href="#h-5-ต้นเหตุสำคัญของการเกิด-gas-entrainment-ในระบบทางดูด">5 ต้นเหตุสำคัญของการเกิด Gas Entrainment ในระบบทางดูด</a><a href="#h-ปัญหาน้ำวน-vortexing-และแนวทางการออกแบบอุปกรณ์ป้องกัน-vortex">ปัญหาน้ำวน (Vortexing) และแนวทางการออกแบบอุปกรณ์ป้องกัน (Vortex Breakers)</a><a href="#h-คำถามที่พบบ่อย">คำถามที่พบบ่อย</a><div class="peers"><b>บทความในหมวดเดียวกัน</b><a href="cavitation-two-stages.html">คาวิเทชันในปั๊มหอยโข่ง: 2 ระยะของฟองไอ และสัญญาณเตือนที่ได้ยินก่อนปั๊มพัง</a><a href="rpm-npshr-affinity.html">เพิ่มความเร็วรอบปั๊ม: Q ขึ้นเท่าไร H ขึ้นเท่าไร และ NPSHr พุ่งแค่ไหน</a><a href="npsh-margin-cavitation.html">NPSHr ไม่คงที่ — ทำไมปั๊มที่เลือกผ่านตอนแรก ยังคาวิเตทตอนเดินจริง</a></div></aside>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="fbottom" style="border-top:1px solid var(--line);margin-top:40px;padding:22px 0;font-size:13px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px">
+      <span>© 2026 Siamraj Public Company Limited · FlowCore</span>
+      <span>ตัวเลขเส้นโค้งอ้างอิงจากผลทดสอบผู้ผลิต · ควรยืนยันด้วยโปรแกรมเลือกปั๊ม</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
