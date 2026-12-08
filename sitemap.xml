@@ -85,14 +85,44 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://www.flowcore-waterpump.com/guru/canned-motor-pump-risks.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.flowcore-waterpump.com/guru/casing-split-pressure.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://www.flowcore-waterpump.com/guru/cavitation-two-stages.html</loc>
     <lastmod>2026-12-08</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://www.flowcore-waterpump.com/guru/chemical-pump-failure-causes.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.flowcore-waterpump.com/guru/chemical-vs-slurry-materials.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://www.flowcore-waterpump.com/guru/gas-entrainment.html</loc>
     <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.flowcore-waterpump.com/guru/high-speed-pump.html</loc>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -175,8 +205,20 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://www.flowcore-waterpump.com/guru/pump-failure-oversizing.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://www.flowcore-waterpump.com/guru/pump-testing.html</loc>
     <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.flowcore-waterpump.com/guru/recirculation-warning-signs.html</loc>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -225,6 +267,18 @@
   <url>
     <loc>https://www.flowcore-waterpump.com/guru/suction-piping-5-rules.html</loc>
     <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.flowcore-waterpump.com/guru/sump-intake-vortex.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.flowcore-waterpump.com/guru/system-head-and-spec.html</loc>
+    <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

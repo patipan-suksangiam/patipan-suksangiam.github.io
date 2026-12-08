@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>แรงดันและตัวเรือนปั๊ม: Radially Split vs Axially Split และเกณฑ์ API 610 | Pump Guru — FlowCore</title>
+<meta name="description" content="ตัวเรือนปั๊มคือภาชนะรับแรงดันที่คนมักดูแค่ขนาด บทความนี้เปรียบเรือนแบบ radially split กับ axially split ทั้งด้านแรงดันที่รับได้ การซ่อมบำรุง และการเลือกใช้ตาม API 610 พร้อมเกณฑ์คำนวณที่ผู้ซื้อควรตรวจในใบเสนอ">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+<style>
+.art-hero{padding:44px 0 8px;background:linear-gradient(180deg,#F4F7F9 0%,#fff 100%);border-bottom:1px solid var(--line)}
+.art-hero .eyebrow{display:inline-block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--aqua);font-weight:600;margin-bottom:12px}
+.art-hero h1{font-size:clamp(26px,3.4vw,40px);line-height:1.28;max-width:900px;color:var(--navy)}
+.art-meta{display:flex;flex-wrap:wrap;gap:18px;margin-top:18px;font-size:13px;color:var(--muted)}
+.art-meta .pill{background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-weight:600;color:var(--navy)}
+.crumb{font-size:13px;color:var(--muted);padding:16px 0 0}
+.crumb a{color:var(--blue)}
+.art-wrap{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:48px;padding:36px 0 64px;align-items:start}
+@media(max-width:900px){.art-wrap{grid-template-columns:1fr;gap:24px} aside.toc{display:none}}
+article.prose{max-width:760px;font-size:16.5px}
+article.prose h2{margin:38px 0 14px;font-size:clamp(20px,2.2vw,26px);line-height:1.35;color:var(--navy);scroll-margin-top:90px}
+article.prose h3{margin:26px 0 10px;font-size:18px;color:var(--navy)}
+article.prose p{margin:0 0 16px}
+article.prose>p:first-of-type{font-size:17.5px;background:#F4F7F9;border-left:3px solid var(--aqua);padding:16px 20px;border-radius:0 4px 4px 0}
+article.prose ul,article.prose ol{margin:0 0 18px 22px}
+article.prose li{margin-bottom:8px}
+article.prose blockquote{margin:0 0 18px;padding:12px 18px;border-left:3px solid var(--blue-brand);background:#F4F7F9;color:#33475a}
+article.prose code{font-family:"IBM Plex Mono",monospace;font-size:.92em;background:#EEF3F7;padding:1px 6px;border-radius:3px}
+article.prose pre{background:#0F2233;color:#E8F0F6;padding:16px;border-radius:5px;overflow-x:auto;margin:0 0 18px}
+article.prose pre code{background:none;color:inherit;padding:0}
+.tblwrap{overflow-x:auto;margin:0 0 22px;border:1px solid var(--line);border-radius:5px}
+article.prose table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:420px}
+article.prose th{background:var(--navy);color:#fff;text-align:left;padding:10px 14px;font-weight:600}
+article.prose td{padding:9px 14px;border-top:1px solid var(--line)}
+article.prose tbody tr:nth-child(even){background:#FAFCFD}
+aside.toc{position:sticky;top:96px;font-size:13.5px;border-left:1px solid var(--line);padding-left:18px}
+aside.toc b{display:block;margin-bottom:10px;color:var(--navy);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+aside.toc a{display:block;padding:5px 0;color:var(--muted);line-height:1.45;border-left:2px solid transparent;padding-left:10px;margin-left:-12px}
+aside.toc a:hover{color:var(--blue);border-left-color:var(--aqua)}
+.authorbox{margin:40px 0 0;padding:20px;border:1px solid var(--line);border-radius:6px;background:#fff;display:flex;gap:16px;align-items:flex-start}
+.authorbox .av{flex:0 0 52px;height:52px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:18px}
+.authorbox h4{font-size:15px;color:var(--navy);margin-bottom:4px}
+.authorbox p{font-size:13.5px;color:var(--muted);margin:0}
+.cta-art{margin:36px 0 0;padding:26px;border-radius:6px;background:var(--navy);color:#fff}
+.cta-art h3{color:#fff;margin:0 0 8px;font-size:20px}
+.cta-art p{color:#C9D6E2;font-size:14.5px;margin:0 0 16px}
+.cta-art .btn-art{display:inline-flex;align-items:center;height:42px;padding:0 20px;border-radius:4px;background:var(--aqua);color:#fff;font-weight:600;font-size:14.5px;margin-right:10px}
+.cta-art a.alt{color:#fff;text-decoration:underline;font-size:14.5px}
+.tags{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-size:12.5px;background:#EEF3F7;color:#33475a;border-radius:999px;padding:4px 12px}
+.art-band{background:#EEF3F7;border-bottom:1px solid var(--line);overflow:hidden}
+.art-band img{display:block;width:100%;height:clamp(190px,26vw,360px);object-fit:cover;object-position:center 18%}
+.poster{margin:40px 0 0;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fff}
+.poster img{display:block;width:100%;height:auto}
+.poster figcaption{font-size:13px;color:var(--muted);padding:10px 14px;border-top:1px solid var(--line);background:#FAFCFD}
+.fig{margin:0 0 22px}
+.fig img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:5px}
+.fig figcaption{font-size:13px;color:var(--muted);padding-top:8px}
+.peers{margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+.peers b{display:block;margin-bottom:8px;color:var(--navy);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.peers a{display:block;padding:4px 0;color:var(--muted);font-size:13px;line-height:1.45}
+.peers a:hover{color:var(--blue)}
+</style>
+<!-- calc-assets -->
+<!-- ai-layer:start (generated by scripts/build_ai_layer.py) -->
+<!-- AI/LLM layer: llms.txt · llms-full.txt · md/ · JSON-LD -->
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta name="author" content="Siamraj Public Company Limited">
+<link rel="alternate" type="text/markdown" href="../md/guru/casing-split-pressure.md">
+<link rel="canonical" href="https://www.flowcore-waterpump.com/guru/casing-split-pressure.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="FlowCore — Siamraj PLC">
+<meta property="og:title" content="แรงดันและตัวเรือนปั๊ม: Radially Split vs Axially Split และเกณฑ์ API 610 | Pump Guru — FlowCore">
+<meta property="og:description" content="ตัวเรือนปั๊มคือภาชนะรับแรงดันที่คนมักดูแค่ขนาด บทความนี้เปรียบเรือนแบบ radially split กับ axially split ทั้งด้านแรงดันที่รับได้ การซ่อมบำรุง และการเลือกใช้ตาม API 610 พร้อมเกณฑ์คำนวณที่ผู้ซื้อควรตรวจในใบเสนอ">
+<meta property="og:url" content="https://www.flowcore-waterpump.com/guru/casing-split-pressure.html">
+<meta property="og:image" content="https://www.flowcore-waterpump.com/guru/img/casing-split-pressure.jpg">
+<meta name="twitter:image" content="https://www.flowcore-waterpump.com/guru/img/casing-split-pressure.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="แรงดันและตัวเรือนปั๊ม: Radially Split vs Axially Split และเกณฑ์ API 610 | Pump Guru — FlowCore">
+<meta name="twitter:description" content="ตัวเรือนปั๊มคือภาชนะรับแรงดันที่คนมักดูแค่ขนาด บทความนี้เปรียบเรือนแบบ radially split กับ axially split ทั้งด้านแรงดันที่รับได้ การซ่อมบำรุง และการเลือกใช้ตาม API 610 พร้อมเกณฑ์คำนวณที่ผู้ซื้อควรตรวจในใบเสนอ">
+<link rel="alternate" type="application/rss+xml" title="Pump Guru — FlowCore" href="https://www.flowcore-waterpump.com/feed.xml">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://www.flowcore-waterpump.com/#organization",
+   "name": "Siamraj Public Company Limited",
+   "alternateName": "FlowCore",
+   "email": "pump@siamrajplc.com",
+   "telephone": "02 743 5010",
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "289/9 Moo 10, Old Rain Way Road, Samrong, Phrapradaeng, Samutprakarn 10130",
+    "addressLocality": "Samut Prakan",
+    "addressCountry": "TH"
+   },
+   "url": "https://www.flowcore-waterpump.com/"
+  },
+  {
+   "@type": "BlogPosting",
+   "headline": "แรงดันและตัวเรือนปั๊ม: Radially Split vs Axially Split และเกณฑ์ API 610",
+   "description": "ตัวเรือนปั๊มคือภาชนะรับแรงดันที่คนมักดูแค่ขนาด บทความนี้เปรียบเรือนแบบ radially split กับ axially split ทั้งด้านแรงดันที่รับได้ การซ่อมบำรุง และการเลือกใช้ตาม API 610 พร้อมเกณฑ์คำนวณที่ผู้ซื้อควรตรวจในใบเสนอ",
+   "inLanguage": "th-TH",
+   "datePublished": "2026-12-15",
+   "dateModified": "2026-12-15",
+   "author": {
+    "@type": "Person",
+    "name": "ปฏิภาณ สุขเสงี่ยม",
+    "jobTitle": "Sales Engineer — EPS, Siamraj Public Company Limited",
+    "worksFor": {
+     "@id": "https://www.flowcore-waterpump.com/#organization"
+    }
+   },
+   "publisher": {
+    "@id": "https://www.flowcore-waterpump.com/#organization"
+   },
+   "articleSection": "มาตรฐาน วัสดุ & ซีล",
+   "keywords": "ตัวเรือนปั๊ม radial กับ axial ต่างกันอย่างไร",
+   "isPartOf": {
+    "@id": "https://www.flowcore-waterpump.com/guru/#blog"
+   },
+   "audience": {
+    "@type": "Audience",
+    "audienceType": "Thai engineers and maintenance technicians",
+    "geographicArea": {
+     "@type": "Country",
+     "name": "Thailand"
+    }
+   },
+   "about": [
+    {
+     "@type": "Thing",
+     "name": "Centrifugal pump"
+    },
+    {
+     "@type": "Thing",
+     "name": "Net positive suction head"
+    }
+   ],
+   "image": [
+    "https://www.flowcore-waterpump.com/guru/img/casing-split-pressure.jpg"
+   ],
+   "@id": "https://www.flowcore-waterpump.com/guru/casing-split-pressure.html#article",
+   "url": "https://www.flowcore-waterpump.com/guru/casing-split-pressure.html",
+   "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://www.flowcore-waterpump.com/guru/casing-split-pressure.html"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "inLanguage": "th-TH",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "ทำไมปั๊มที่สูบของเหลว SG ต่ำกว่า 0.7 จึงต้องใช้เรือนแบบ Radially Split",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "ต้องใช้ Radially Split Casing เพราะ API-610 กำหนดให้ใช้ Radially Split Casing เมื่อเข้าเกณฑ์ใดเกณฑ์หนึ่ง ได้แก่ แรงดันจ่ายสูงสุดเกิน 1,000 psig (70 bar) อุณหภูมิสูงกว่า 450°F (235°C) หรือ SG ต่ำกว่า 0.7 แม้ฉบับที่ 8 จะขยายเพดานของ Axially Split ขึ้นเป็น 1,450 psig (100 bar) แต่เงื่อนไข SG ต่ำกว่า 0.7 ยังคงบังคับใช้"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Metal Bellows Seal ทนแรงดันสถิตได้เท่าไร และต้องระวังอะไรเมื่อเลือกเรือนปั๊ม",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "ซีลแบบ Metal Bellows ทนแรงดันสถิตได้ไม่เกิน 350 ถึง 400 psig (24.0 ถึง 27.5 bar) หากกำหนดให้ฝั่งทางดูดต้องรับแรงดันจ่ายสูงสุด จะต้องเปลี่ยนไปใช้ Pusher Type Seal พร้อมระบบระบายความร้อนภายนอก ซึ่งทำให้ระบบซับซ้อนและลดความน่าเชื่อถือลง"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "ทำไมจึงไม่ควรเลือกเรือนปั๊มแบบ Segmental Ring สำหรับงานแรงดันสูง",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "ไม่ควร เพราะเรือนแบบ Segmental Ring ประกอบจากหลายท่อนและมีรอยต่อจำนวนมาก จึงเสี่ยงต่อการรั่วซึมและมีภาระบำรุงรักษาสูง ทั้งยังไม่ผ่านมาตรฐาน API-610 และถูกเลิกใช้ในอุตสาหกรรมกลั่นน้ำมันของสหรัฐอเมริกามาตั้งแต่ช่วงกลางปี ค.ศ. 1930"
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://www.flowcore-waterpump.com/index.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Pump Guru — แรงดันและตัวเรือนปั๊ม: Radially Split vs Axially Split และเกณฑ์ API 610",
+     "item": "https://www.flowcore-waterpump.com/guru/casing-split-pressure.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<!-- ai-layer:end -->
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="../index.html"><img src="../flowcore-logo.png" alt="FlowCore"></a>
+    <nav class="nav-links">
+      <a href="../index.html#products">ผลิตภัณฑ์</a>
+      <a href="../selector.html">โปรแกรมเลือกปั๊ม</a>
+      <a href="../tdh.html">คำนวณ TDH</a>
+      <a href="index.html">Pump Guru</a>
+      <a href="calculators.html">เครื่องมือคำนวณ</a>
+      <a href="../index.html#contact">ติดต่อ</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-ghost" href="../index.html#contact">ขอใบเสนอราคา</a>
+      <a class="btn btn-primary" href="../selector.html">เลือกปั๊ม</a>
+    </div>
+  </div>
+</header>
+
+<div class="art-hero"><div class="wrap">
+<div class="crumb"><a href="../index.html">หน้าแรก</a> › <a href="index.html">Pump Guru</a> › <a href="index.html#c-standard">มาตรฐาน วัสดุ &amp; ซีล</a></div>
+<span class="eyebrow" style="margin-top:18px">มาตรฐาน วัสดุ &amp; ซีล</span>
+<h1>แรงดันและตัวเรือนปั๊ม: Radially Split vs Axially Split และเกณฑ์ API 610</h1>
+<div class="art-meta">
+<span class="pill">มาตรฐาน วัสดุ &amp; ซีล</span>
+<span>อ่านประมาณ 24 นาที</span>
+<span>โดย ปฏิภาณ สุขเสงี่ยม</span>
+<span>ปรับปรุง 2026-12-15</span>
+</div>
+</div></div>
+
+<div class="wrap art-wrap">
+<article class="prose">
+<h2 id="h-พื้นฐานสำคัญเกี่ยวกับแรงดันและตัวเรือนปั๊ม-fundamentals-of-p">พื้นฐานสำคัญเกี่ยวกับแรงดันและตัวเรือนปั๊ม (Fundamentals of Pump Pressure Ratings &amp; Casing Joints)</h2>
+<p>ในการออกแบบและการเลือกใช้ปั๊มสำหรับโรงงานอุตสาหกรรม หัวใจสำคัญประการแรกที่วิศวกรต้องพิจารณาคือ "พิกัดแรงดันของตัวเรือนปั๊ม (Pump Casing Pressure Rating)" ซึ่งเป็นดรรชนีชี้วัดความทนทานและความปลอดภัยของโครงสร้างปั๊มภายใต้สภาวะการทำงานจริง</p>
+<p>Maximum Allowable Working Pressure (MAWP) คือ แรงดันสูงสุดที่ตัวเรือนปั๊ม (Pump Casing) สามารถกักเก็บได้อย่างปลอดภัย ณ อุณหภูมิใช้งานที่กำหนด (Intended Service Temperature)</p>
+<p>พิกัด MAWP ไม่ใช่ค่าคงที่ที่กำหนดไว้ลอยๆ แต่เป็นผลลัพธ์จากการสังเคราะห์ปัจจัยหลัก 3 ประการ:</p>
+<ul><li>เรขาคณิตของตัวเรือนปั๊ม (Casing Geometry): ความหนา รูปร่าง โครงสร้างรองรับ และที่สำคัญที่สุดคือ รูปแบบรอยต่อตัวเรือน (Casing Joint)</li><li>วัสดุที่ใช้ในการผลิต (Fabricated Material): คุณสมบัติทางกลและความเค้นที่ยอมรับได้ (Allowable Stress, \sigma) ของโลหะหล่อหรือโลหะขึ้นรูป</li></ul>
+<ul><li>อุณหภูมิใช้งาน (Intended Service Temperature): เมื่ออุณหภูมิของเหลวสูงขึ้น ความแข็งแรง (Strength) และความแข็งเกร็ง (Stiffness) ของเนื้อโลหะจะลดลงอย่างมีนัยสำคัญ ส่งผลให้ค่า MAWP ลดลงตามไปด้วย</li></ul>
+<p>[แรงดันสถิต + แรงดันพลศาสตร์] ---&gt; ตัวเรือนปั๊ม (Casing Geometry &amp; Material) &lt;--- [อุณหภูมิใช้งาน (Temperature)]</p>
+<p>Maximum Allowable Working Pressure (MAWP)</p>
+<h3>การกำหนดพิกัดแรงดันตามเกณฑ์มาตรฐาน ASME และปัจจัยคุณภาพเนื้อโลหะ</h3>
+<p>ในการคำนวณ MAWP มาตรฐานอุตสาหกรรมอย่าง API-610 กำหนดให้ใช้อัตราความเค้นที่ยอมรับได้ตาม ASME Section VIII, Division 1 ซึ่งเป็นมาตรฐานหม้อน้ำและถังแรงดัน โดยมีการคำนวณที่ครอบคลุม Safety Factor สูงเพื่อชดเชยความคลาดเคลื่อนจากการประเมินความเค้นแบบดั้งเดิม</p>
+<p>ในการออกแบบยังต้องคูณ ปัจจัยความสมบูรณ์ของงานหล่อ (Casting Integrity Factor) ซึ่งกำหนดไว้ที่ 0.8 สำหรับเนื้อโลหะหล่อทั่วไป เว้นแต่จะมีการตรวจหาวิบัติด้วยวิธีไม่ทำลายสภาพแบบปริมาตร (Volumetric Non-Destructive Examination - NDE) จึงจะสามารถปรับเพิ่มปัจจัยนี้ขึ้นได้</p>
+<p>นอกจากนี้ ในปัจจุบันหากวิศวกรผู้ผลิตนำเทคโนโลยี การวิเคราะห์ไฟไนต์เอลิเมนต์ (Finite Element Analysis - FEA) ที่ผ่านการตรวจสอบความถูกต้อง (Verified Model) มาใช้วิเคราะห์คำนวณความเค้นเฉพาะจุดได้อย่างแม่นยำ จะได้รับอนุญาตให้ใช้เกณฑ์ความเค้นที่สูงขึ้นตาม ASME Section VIII, Division 2 ได้ ซึ่งช่วยให้การออกแบบตัวเรือนมีความบางลง น้ำหนักลดลง แต่ยังคงความปลอดภัยตามมาตรฐานสูงสุด</p>
+<p>💡 คำแนะนำจากประสบการณ์ (Educator's Practical Tip): นักศึกษาและวิศวกรฝึกหัดมักสับสนระหว่าง MAWP กับ Maximum Discharge Pressure (P_{d,max}) จงจำไว้ว่า MAWP คือ "ความสามารถในการรับแรงดันของโครงสร้างตัวเรือน" ส่วน Maximum Discharge Pressure คือ "แรงดันสูงสุดที่ระบบไฮดรอลิกและใบพัดปั๊มสามารถสร้างขึ้นได้จริง" ในการออกแบบที่ปลอดภัย ค่า MAWP ณ อุณหภูมิใช้งาน ต้องมีค่าไม่น้อยกว่า P_{d,max} เสมอ!</p>
+<p>เพื่อประเด็นด้านการผลิต ถอดประกอบ และบำรุงรักษา ตัวเรือนปั๊มจึงต้องถูกสร้างให้มี "รอยต่อตัวเรือน (Casing Joint)" ซึ่งทิศทางวางตัวของรอยต่อนี้เองที่เป็นปัจจัยเชิงเรขาคณิตข้อแรกในการกำหนดขีดจำกัดสูงสุดของการรับแรงดัน</p>
+<h2 id="h-การเปรียบเทียบเชิงลึก-radially-split-vs-axially-split-casing">การเปรียบเทียบเชิงลึก: Radially Split vs. Axially Split Casings</h2>
+<p>รอยต่อตัวเรือนปั๊มแบ่งออกเป็น 2 ประเภทหลักตามทิศทางเมื่อเทียบกับแกนแนวเพลา (Shaft Axis) คือ Radially Split Casing (รอยต่อตั้งฉากกับแกนเพลา) และ Axially Split Casing (รอยต่อขนานกับแกนเพลา)</p>
+<p>Radially Split Casing Axially Split Casing</p>
+<p>Joint Flat Planes Joint Long Seam</p>
+<h3>หลักการทางกลศาสตร์: เหตุใด Radially Split จึงทนแรงดันได้สูงกว่า Axially Split?</h3>
+<p>เหตุผลทางวิศวกรรมกลศาสตร์ที่ทำให้ Radially Split Casing ทนแรงดันได้สูงกว่าอย่างมหาศาล สรุปได้จากสภาวะการกระจายตัวของความเค้น (Stress Distribution):</p>
+<ul><li>Radially Split Casing (หน้าแปลนวงแหวนตั้งฉาก): แรงดันภายในปั๊มจะกระทำต่อรอยต่อทรงกลมในลักษณะความเค้นตามแนวเส้นรอบวง (Hoop Stress) สลักเกลียว (Bolts) ยึดฝาปิดจะเรียงตัวเป็นวงกลมรอบแกนเพลา ทำให้รับแรงดึง (Tensile Load) กระจายสม่ำเสมอเท่ากันทุกตัว หน้าสัมผัสของประเก็น (Gasket Sealing Surface) ไม่เกิดการเสียรูปหรือการงัดตัว จึงรักษาความหนาแน่นของซีลที่แรงดันสูงระดับหมื่น psig ได้อย่างมั่นคง</li><li>Axially Split Casing (หน้าแปลนยาวขนานแกนเพลา): เมื่อแรงดันภายในปั๊มสูงขึ้น แรงดันจะพยายามดันให้ตัวเรือนประกบท่อนบนและท่อนล่างแยกออกจากกัน เกิด แรงงัด (Prying Action) และ โมเมนต์ดัด (Bending Moment) กระทบต่อหน้าแปลนตามแนวยาว ส่งผลให้เกิด การแอ่นตัวของหน้าแปลน (Flange Deflection) สลักเกลียวที่ยึดตลอดแนวจะรับภาระไม่เท่ากัน เกิดจุดอ่อนของการรั่วซึมตามรอยต่อแนวยาว การแก้ไขด้วยการเพิ่มความหนาหน้าแปลนและขนาดสลักเกลียวจะทำให้ต้นทุนผลิตสูงเกินคุ้มค่าทางเศรษฐศาสตร์</li></ul>
+<h3>ตารางเปรียบเทียบคุณลักษณะสำคัญ (Comparative Matrix)</h3>
+<div class="tblwrap"><table><thead><tr><th>หัวข้อเปรียบเทียบ</th><th>Radially Split Casing</th><th>Axially Split Casing</th></tr></thead><tbody><tr><td>ทิศทางของรอยต่อ</td><td>ตั้งฉากกับแกนเพลา (Right angle to shaft axis)</td><td>ขนานกับแกนเพลา (Parallel to shaft axis)</td></tr><tr><td>ขีดจำกัดแรงดัน (API-610 7th Ed)</td><td>บังคับใช้เมื่อ P_{d,max} &gt; 1,000 psig (70 bar), Temp &gt; 450^\circF หรือ SG &lt; 0.7</td><td>จำกัดแรงดันไม่เกิน 1,000 psig (70 bar) ในงานไฮโดรคาร์บอน</td></tr><tr><td>ขีดจำกัดแรงดัน (API-610 8th Ed)</td><td>ยังคงเป็นข้อบังคับหลักสำหรับสภาวะแรงดัน &gt; 1,450 psig (100 bar), Temp &gt; 450^\circF หรือ SG &lt; 0.7</td><td>ขยายขีดจำกัดแนะนำเพิ่มขึ้นเป็น 1,450 psig (100 bar)</td></tr><tr><td>แรงดันสูงสุดในทางปฏิบัติ</td><td>สูงสุดถึง 14,000 psig (965 bar)</td><td>2,500 - 2,750 psig (175 - 190 bar) (งาน Water Injection / Boiler Feed)</td></tr><tr><td>ข้อดีหลัก (Key Advantages)</td><td>• ทนแรงดันและอุณหภูมิสูงได้ยอดเยี่ยม • แบบ One-piece มีซีลแรงดันสูงเพียงจุดเดียว • ถอดบำรุงรักษาชิ้นส่วนภายในได้โดยไม่ต้องปลดท่อหรือเคลื่อนย้ายตัวขับ</td><td>• ต้นทุนการผลิตต่ำกว่าในปั๊มแนวนอนขนาดใหญ่ • ตรวจสอบและบำรุงรักษาชิ้นส่วนภายใน (Rotor assembly) ได้ง่ายเพียงเปิดฝาบน</td></tr><tr><td>ข้อเสีย/ข้อจำกัดหลัก</td><td>• แบบ Segmental ring มีรอยต่อมากเสี่ยงต่อการรั่วซึม • ราคาสูงในปั๊มแนวนอนหลายขั้นตอนขนาดใหญ่</td><td>• เกิดการแอ่นตัวของหน้าแปลนแนวยาวเมื่อแรงดันสูง • เสี่ยงต่อการรั่วซึมของประเก็นรอยต่อ (Split Joint Gasket) • ค่าใช้จ่ายตัวเรือนสูงขึ้นทวีคูณหากพยายามทำแรงดันสูง</td></tr><tr><td>การนำไปใช้งานที่เหมาะสม</td><td>• ปั๊ม Overhung ขนาดเล็ก (ทั้งแนวนอนและแนวตั้ง) • ปั๊มแนวตั้งขนาดกลางถึงขนาดใหญ่ • ปั๊มแรงดันสูงมากและงานไฮโดรคาร์บอนวิกฤต</td><td>• ปั๊มแนวนอน Stage เดียวแบบ Double Suction • ปั๊มแนวนอนหลายขั้นตอน (Multistage) แรงดันปานกลาง</td></tr></tbody></table></div>
+<h3>เจาะลึก Radially Split Casing (Radial Joint Details)</h3>
+<p>ตัวเรือนปั๊มประเภทนี้แบ่งออกเป็น 2 รูปแบบโครงสร้างย่อยที่สำคัญ:</p>
+<ul><li>แบบชิ้นเดียวพร้อมฝาปิด (One-piece with cover or head):</li><li>โครงสร้างหลักเป็นกระบอกหล่อชิ้นเดียว มีซีลรับแรงดันสูง (High-pressure seal) เพียงจุดเดียวที่ฝาปิดด้าน Outboard</li></ul>
+<ul><li>ข้อได้เปรียบด้านการบำรุงรักษา: สามารถถอดประกอบชิ้นส่วนตลับลูกปืนและใบพัดออกมาทางด้านหลัง (Back pull-out) ได้โดย ไม่ต้องปลดข้อต่อท่อทางดูด/ทางจ่าย (Suction/Discharge connections) และ ไม่ต้องเคลื่อนย้ายตัวขับ (Driver)</li><li>แบบชิ้นส่วนวงแหวน (Segmental Ring / Ring Section):</li></ul>
+<ul><li>ประกอบขึ้นจากเสื้อปั๊มแต่ละ Stage ต่อกันเป็นท่อนๆ แล้วยึดดึงร้อยรวมกันด้วยสลักเกลียวยาว (Tie bolts)</li><li>แม้จะมีต้นทุนการหล่อต่ำ แต่มีข้อเสียร้ายแรงคือ มีรอยต่อตัวเรือนจำนวนมาก ส่งผลให้ภาระการบำรุงรักษาสูงและเสี่ยงต่อการรั่วซึม</li></ul>
+<ul><li>สถานะทางมาตรฐาน: ไม่ผ่านมาตรฐาน API-610 และถูกเลิกใช้งานในอุตสาหกรรมกลั่นน้ำมันของสหรัฐอเมริกามาตั้งแต่ช่วงกลางปี ค.ศ. 1930 (ปัจจุบันคงเหลือใช้งานเฉพาะในปั๊มน้ำอุตสาหกรรมขนาดเล็กเท่านั้น)</li></ul>
+<h3>เจาะลึก Axially Split Casing (Axial Joint Details)</h3>
+<p>แม้ปั๊ม Axially Split จะได้รับความนิยมในระบบปั๊มหลายขั้นตอนแนวนอนเนื่องจากเปิดฝาด้านบนเพื่อซ่อมบำรุงได้สะดวก แต่มีข้อจำกัดทางวิศวกรรมที่สำคัญ:</p>
+<ul><li>ปัญหาการรั่วซึมในโรงกลั่น: ผู้ประกอบการโรงกลั่นน้ำมันมักประสบปัญหาในการรักษาความแน่นหนาไม่ให้เกิดการรั่วซึมบริเวณประเก็นรอยต่อแนวยาว (Split Joint Gasket) เมื่อต้องเผชิญกับวงรอบความร้อน (Thermal cycling) และแรงดันสูง</li><li>ข้อจำกัดทางเศรษฐศาสตร์: แม้ว่าจะมีการใช้งานในระบบฉีดน้ำเข้าบ่อขุดเจาะ (Water Injection) และระบบป้อนน้ำหม้อน้ำ (Boiler Feed Water) ในระดับแรงดัน 2,500 - 2,750 psig (175 - 190 bar) แต่หากพยายามออกแบบให้รับแรงดันสูงกว่านี้ ความหนาของตัวเรือนและขนาดของสลักเกลียวจะใหญ่โตจนต้นทุนผลิตสูงเกินกว่าการใช้ตัวเรือนแบบ Radially Split Barrel Pump</li></ul>
+<h2 id="h-เกณฑ์ความปลอดภัย-มาตรฐาน-api-610-และการคำนวณทางวิศวกรรม-api-">เกณฑ์ความปลอดภัย มาตรฐาน API-610 และการคำนวณทางวิศวกรรม (API-610 Safety Criteria, Special Rules &amp; Calculations)</h2>
+<p>มาตรฐาน API-610 (Standard for Centrifugal Pumps for General Refinery Service) ถูกกำหนดขึ้นเพื่อสร้างขอบเขตความปลอดภัยขั้นสูงสุดสำหรับปั๊มที่ใช้งานกับสารไฮโดรคาร์บอน</p>
+<h3>ข้อกำหนดพิกัดสภาวะวิกฤตสำหรับงานไฮโดรคาร์บอน (Hydrocarbon Service Limits)</h3>
+<p>ตามมาตรฐาน API-610 7th Edition ได้กำหนดเงื่อนไขบังคับเด็ดขาดไว้ว่า จะต้องใช้ตัวเรือนปั๊มแบบ Radially Split Casing เท่านั้น หากสภาวะการทำงานเข้าเกณฑ์ข้อใดข้อหนึ่งต่อไปนี้:</p>
+<ul><li>แรงดันทางด้านจ่ายสูงสุด (P_{d,max}) &gt; 1,000 psig (70 bar)</li><li>อุณหภูมิของของเหลวที่สูบ (Pumping Temperature) &gt; 450^\circF (235^\circC)</li></ul>
+<ul><li>ความถ่วงจำเพาะของของเหลว (Liquid Specific Gravity, SG) &lt; 0.7</li></ul>
+<p>การเปลี่ยนแปลงใน API-610 8th Edition: มีการปรับขยายขีดจำกัดแรงดันทางจ่ายสูงสุดสำหรับ Axially Split Casing ขึ้นเป็น 1,450 psig (100 bar) เนื่องจากความก้าวหน้าในการออกแบบหน้าแปลนและการใช้วัสดุประเก็นที่มีประสิทธิภาพสูงขึ้น</p>
+<h3>สูตรการคำนวณทางวิศวกรรมสำหรับแรงดันทางจ่ายสูงสุด (P_{d,max})</h3>
+<p>การคำนวณแรงดันทางด้านจ่ายสูงสุด P_{d,max} ที่ตัวเรือนปั๊มจะต้องเผชิญ มีสูตรจำแนกตามประเภทของตัวขับและการใช้งานดังนี้:</p>
+<h3>ปั๊มความเร็วรอบคงที่ (Fixed Speed Centrifugal Pump):</h3>
+<p>P_{d,max} = P_{s,max} + 1.05 (\Delta P_{max}) f_H</p>
+<h3>ปั๊มความเร็วรอบปรับได้ (Variable Speed Centrifugal Pump):</h3>
+<p>P_{d,max} = P_{s,max} + (\Delta P_{max}) f_H (f_N)^2</p>
+<p>โดยที่:</p>
+<ul><li>P_{s,max} = แรงดันทางดูดสูงสุดที่อาจเกิดขึ้นในระบบ (Maximum Suction Pressure)</li><li>\Delta P_{max} = แรงดันเฮดต่างสูงสุด ณ ค่าความถ่วงจำเพาะพิกัด (Maximum Differential Pressure)</li></ul>
+<ul><li>f_H = ปัจจัยรองรับค่าความคลาดเคลื่อนเป็นบวกของเฮด ณ จุดปิดวาล์ว (Shut-off Head Tolerance Factor)</li><li>f_N = ปัจจัยรองรับความเร็วรอบเกินจนถึงจุดตัดการทำงาน (Overspeed to Trip Factor)</li></ul>
+<h3>ปั๊มน้ำหม้อน้ำแบบปรับความเร็วรอบ (Variable Speed Boiler Feed Pump):</h3>
+<p>เนื่องจากระบบป้อนน้ำหม้อน้ำทำงานตามกราฟความต้านทานของระบบ (System Resistance) มาตรฐานจึงยอมรับการคำนวณแรงดันจ่ายสูงสุด ณ สภาวะการทำงานต่อเนื่องสูงสุด (Continuous Maximum Rating - CMR): P_{d,max} = P_{s,max} + P_{CMR}</p>
+<p>หมายเหตุ: หากเกิดเหตุการณ์เกียร์ตัวขับหมุนเกินความเร็ว (Overspeed) ขณะวาล์วปิดสนิท แรงดันที่เพิ่มขึ้น 10 - 15\% จะถือเป็นสภาวะแรงดันเกินชั่วขณะ (Momentary Excursion) ซึ่งได้รับการชดเชยด้วย Safety Margin ของการทดสอบ Hydrostatic Test</p>
+<h2 id="h-ปั๊มขยับปริมาตรบวก-positive-displacement-pump">ปั๊มขยับปริมาตรบวก (Positive Displacement Pump):</h2>
+<p>ปั๊มประเภทนี้จะสร้างแรงดันสูงขึ้นเรื่อยๆ ตามความต้านทานจนกว่าโครงสร้างจะพังทลาย กฎความปลอดภัยคือต้องติดตั้ง Relief Valve ทางด้านจ่ายเสมอ โดยคิดค่าสะสมแรงดัน (Accumulation Pressure) ไม่เกิน 20\%: P_{d,max} = P_{set} (1 + f_A)</p>
+<p>โดยที่ P_{set} คือ แรงดันตั้งเปิดของ Relief Valve และ f_A คือ ปัจจัยสะสมแรงดันของวาล์ว (Accumulation Factor)</p>
+<h2 id="h-สูตรการปรับค่า-mawp-ตามอุณหภูมิใช้งาน-temperature-correction">สูตรการปรับค่า MAWP ตามอุณหภูมิใช้งาน (Temperature Correction):</h2>
+<p>สำหรับปั๊มที่มีโครงสร้างเดิมอยู่แล้ว MAWP ณ อุณหภูมิใช้งาน T คำนวณจาก: MAWP_T = MAWP_0 ( \sigma_T/\sigma_0 )</p>
+<p>โดยที่ \sigma_T คือ ความเค้นที่ยอมรับได้ ณ อุณหภูมิใช้งาน และ \sigma_0 คือ ความเค้นที่ยอมรับได้ ณ อุณหภูมิออกแบบมาตรฐาน (โดยทั่วไปคือ 100^\circF หรือ 40^\circC)</p>
+<h2 id="h-สูตรประเมินแรงดันสำหรับการทดสอบในโรงงานด้วยน้ำเย็น-cold-wate">สูตรประเมินแรงดันสำหรับการทดสอบในโรงงานด้วยน้ำเย็น (Cold Water Shop Test):</h2>
+<p>เมื่อสูบของเหลวที่มีความถ่วงจำเพาะต่ำ (Low SG) ต้องตรวจสอบว่าแรงดันขณะทดสอบด้วยน้ำเย็นในโรงงานสูงกว่าแรงดันใช้งานหรือไม่: P_{d,test} = P_{s,test} + ( \frac{H_{max}}{2.31} ) f_H</p>
+<h3>ความดันการทดสอบไฮโดรสแตติก (Hydrostatic Test Pressure)</h3>
+<p>ตัวเรือนปั๊มทุกชิ้นต้องผ่านการทดสอบความแข็งแรงและความแน่นหนาด้วยน้ำเย็นในโรงงาน โดยใช้สูตร:</p>
+<p>P_{hydro} = 1.5 × P_{design}</p>
+<p>โดย P_{design} คือแรงดันออกแบบขั้นต่ำ (MDP) ซึ่งคิดจากค่าที่สูงกว่าระหว่าง P_{d,max} หรือ P_{d,test} การทดสอบที่แรงดัน 1.5 เท่านี้เป็นการรับประกันความปลอดภัยของโครงสร้างก่อนนำไปใช้งานจริง</p>
+<h3>ข้อถกเถียงเรื่องตัวเรือนแบบแรงดันคู่ และลำดับการปิดวาล์ว (Dual Pressure Casings Controversy &amp; Valve Isolation Sequence)</h3>
+<p>ในปั๊มหลายขั้นตอนขนาดใหญ่ (เช่น Barrel Pump) ตัวเรือนจะถูกแบ่งออกเป็นพื้นที่แรงดันต่ำ (ฝั่งทางดูด: Suction Region A = P_s + 75 psi) และพื้นที่แรงดันสูง (ฝั่งทางจ่าย: Discharge Region B = P_{d,max})</p>
+<p>การออกแบบตัวเรือนให้รับแรงดันแยกกันตามพื้นที่ (Dual Pressure Casing) เป็นวิธีประหยัดที่แพร่หลายในโรงไฟฟ้า อย่างไรก็ตาม API-610 เปิดช่องให้ผู้ซื้อระบุออปชันให้ ทุบริเวณของตัวเรือนต้องรับแรงดันจ่ายสูงสุด (P_{d,max}) ได้ ซึ่งก่อให้เกิดข้อถกเถียงทางวิศวกรรมเนื่องจาก ผลกระทบเชิงลบ 2 ประการ:</p>
+<ul><li>ข้อจำกัดเชิงวิศวกรรมของซีล (Shaft Seal Compromise): ปั๊มที่สูบสารไฮโดรคาร์บอนร้อน (Hot charge pumps) เหมาะอย่างยิ่งกับการใช้ซีลแบบ Metal Bellows Seal แต่ซีลชนิดนี้ทนแรงดันสถิต (Static Pressure) ได้ไม่เกิน 350 - 400 psig (24.0 - 27.5 bar) หากบังคับให้ฝั่งทางดูดต้องรับแรงดันจ่ายสูงสุด วิศวกรจะต้องเปลี่ยนไปใช้ Pusher Type Seal ซึ่งต้องเพิ่มระบบระบายความร้อนภายนอกเพื่อปกป้องประเก็นยางโอริง (Dynamic Elastomer Gasket) ทำให้ระบบซับซ้อนและลดความน่าเชื่อถือลง</li><li>ขนาดของ Cartridge Seal Flange: หน้าแปลนยึดชุดซีลจะมีขนาดใหญ่และหนามาก จนกลายเป็นภาระและอุปสรรคต่อการขนย้ายและซ่อมบำรุง</li></ul>
+<p>การปิดวาล์วปลด isolation แบบถูกต้อง vs ผิดพลาด</p>
+<p>[ผิดพลาด] ปิด Suction Valve ---&gt; (ยังไม่ทันเปิด Drain / เกิด Leak ผ่าน Discharge Valve)</p>
+<h3>เจาะลึก Insight: สาเหตุที่แท้จริงจาก "ลำดับการปิดวาล์ว (Valve Isolation Sequence)"</h3>
+<p>ที่มาของความวิตกกังวลจนต้องสั่งออกแบบตัวเรือนเป็นแรงดันจ่ายทั้งหมด ไม่ได้เกิดจากความบกพร่องของปั๊ม แต่เกิดจาก พฤติกรรมการปฏิบัติงานของผู้ควบคุมเครื่อง (Operating Practices):</p>
+<ul><li>ลำดับขั้นตอนที่ถูกต้อง (Standard Isolation Sequence): ต้องทำการ ปิดวาล์วทางจ่าย (Block Discharge) arrow เปิดวาล์วระบายแรงดัน (Open Drain) arrow แล้วจึงปิดวาล์วทางดูด (Block Suction) หากปฏิบัติตามนี้ ฝั่งทางดูดจะไม่มีทางสัมผัสกับแรงดันจ่ายสูงเลย</li><li>ลำดับขั้นตอนที่ผิดพลาด (Operating Error): หากผู้ปฏิบัติงานทำการ ปิดวาล์วทางดูดก่อนเปิดวาล์วระบาย (Blocking suction before opening a drain) หากวาล์วทางจ่ายมีรั่วซึมเพียงเล็กน้อย แรงดันด้านจ่ายจะดันย้อนกลับเข้ามาอัดน้ำที่ขังอยู่ ส่งผลให้ เรือนปั๊มฝั่งทางดูดหรือท่อทางดูด (Suction Piping) เกิดการระเบิดแตกพัง catastrophic rupture!</li></ul>
+<p>💡 คำแนะนำจากประสบการณ์ (Educator's Practical Tip): การแก้ไขความเสี่ยงจากการปิดวาล์วผิดลำดับด้วยการสั่งซื้อปั๊มแบบ Full Discharge Pressure ทั่วทั้งตัวเรือน เป็นการแก้ปัญหาที่ปลายเหตุและแลกมาด้วยข้อเสียของ Mechanical Seal แต่ทางออกเชิงวิศวกรรมที่ถูกต้องและคุ้มค่ากว่า คือการติดตั้ง แผ่นจานรวบรวมแรงดันเกิน (Burst Disc) หรือ Safety Relief Valve ในตำแหน่งท่อทางดูดอย่างเหมาะสม!</p>
+<h3>สรุปขั้นตอนการประเมินและแนวทางตัดสินใจสำหรับผู้เรียน (Practical Evaluation Checklist)</h3>
+<p>เพื่อให้ผู้เรียนนำความรู้ไปประยุกต์ใช้ประเมินสเปกตัวเรือนปั๊มได้อย่างเป็นระบบ ให้ปฏิบัติตาม Checklist 6 ขั้นตอน ตามลำดับดังนี้:</p>
+<ul><li>[ ] ตรวจสอบชนิดรอยต่อตัวเรือน (Casing Joint Selection): พิจารณาว่าสภาวะใช้งานเข้าเกณฑ์บังคับของ API-610 หรือไม่ (Radially Split เท่านั้นหาก P_{d,max} &gt; 1,000 psig (หรือ 1,450 psig ใน Ed. 8), T &gt; 450^\circF, หรือ SG &lt; 0.7)</li><li>[ ] คำนวณแรงดันทางจ่ายสูงสุด (P_{d,max}): เลือกใช้สูตรคำนวณ P_{d,max} ให้ถูกต้องตามประเภทปั๊ม (Fixed speed, Variable speed, Boiler feed หรือ Positive Displacement)</li></ul>
+<ul><li>[ ] เปรียบเทียบ P_{d,max} กับ MAWP_T: ตรวจสอบว่าค่า MAWP_0 ของตัวเรือนเมื่อปรับค่าตามอุณหภูมิใช้งาน (MAWP_T = MAWP_0 × \sigma_T/\sigma_0) มีค่าไม่น้อยกว่า P_{d,max}</li><li>[ ] ตรวจสอบพิกัดแรงดันหน้าแปลน (Flange Ratings): ตรวจสอบว่าหน้าแปลนทางดูดและทางจ่าย (Nozzles &amp; Flanges) มีพิกัดรับแรงดันไม่ต่ำกว่าพิกัดของตัวเรือนปั๊มในบริเวณที่เชื่อมต่ออยู่</li></ul>
+<ul><li>[ ] ประเมินแรงดัน Shop Test ด้วยน้ำเย็น (P_{d,test}): หากของเหลวใช้งานมี SG &lt; 1.0 ต้องคำนวณ P_{d,test} เพื่อให้มั่นใจว่าแรงดันออกแบบขั้นต่ำ (MDP) ครอบคลุมแรงดันที่จะเกิดขึ้นขณะทดสอบด้วยน้ำเย็นในโรงงาน</li><li>[ ] วิเคราะห์ข้อกำหนด Dual Pressure Casing: พิจารณาข้อดี-ข้อเสีย หากผู้ซื้อระบุให้ฝั่งทางดูดต้องรับแรงดันจ่ายสูงสุด ตรวจสอบผลกระทบต่อขีดจำกัดแรงดันสถิตของ Metal Bellows Seal (350 - 400 psig) และลำดับการปิดวาล์วของระบบ</li></ul>
+<h3>📌 Key Takeaways (สรุป 3 ข้อสำคัญที่นักศึกษาต้องจดจำ)</h3>
+<ul><li>กลศาสตร์รอยต่อกำหนดพิกัดความปลอดภัย: Radially Split Casing กระจายความเค้นสลักเกลียวสม่ำเสมอเป็นวงกลม จึงทนแรงดันได้สูงมาก (ได้ถึง 14,000 psig) ส่วน Axially Split Casing มีข้อจำกัดเรื่องการแอ่นตัวของหน้าแปลนตามแนวยาว จึงเหมาะกับงานแรงดันปานกลางที่เน้นความสะดวกในการเปิดฝาบำรุงรักษา</li><li>MAWP แปรผันตามอุณหภูมิใช้งาน: ความแข็งแรงและความแข็งเกร็งของเนื้อโลหะจะลดลงเมื่ออุณหภูมิสูงขึ้น การประเมินความปลอดภัยของตัวเรือนปั๊มต้องคิดคำนวณพิกัด MAWP ณ อุณหภูมิใช้งานจริง (MAWP_T) เสมอ ไม่ใช่ดูเพียงตัวเลขที่อุณหภูมิห้อง</li></ul>
+<ul><li><strong> API-610 คือบรรทัดฐานของงานไฮโดรคาร์บอน:</strong> เพื่อป้องกันอุบัติภัยรั่วซึมร้ายแรง มาตรฐาน API-610 จึงบังคับใช้ Radially Split Casing เมื่อแรงดันจ่าย &gt; 1,000 psig (1,450 psig ใน Ed. 8), อุณหภูมิ &gt; 450^\circF หรือ SG &lt; 0.7 และควรระวังการปิดวาล์วผิดลำดับทางฝั่งทางดูดเพื่อป้องกันตัวเรือนระเบิดเสียหาย</li></ul>
+<h2 id="h-คำถามที่พบบ่อย">คำถามที่พบบ่อย</h2>
+<h3>ทำไมปั๊มที่สูบของเหลว SG ต่ำกว่า 0.7 จึงต้องใช้เรือนแบบ Radially Split</h3>
+<p>ต้องใช้ Radially Split Casing เพราะ API-610 กำหนดให้ใช้ Radially Split Casing เมื่อเข้าเกณฑ์ใดเกณฑ์หนึ่ง ได้แก่ แรงดันจ่ายสูงสุดเกิน 1,000 psig (70 bar) อุณหภูมิสูงกว่า 450°F (235°C) หรือ SG ต่ำกว่า 0.7 แม้ฉบับที่ 8 จะขยายเพดานของ Axially Split ขึ้นเป็น 1,450 psig (100 bar) แต่เงื่อนไข SG ต่ำกว่า 0.7 ยังคงบังคับใช้</p>
+<h3>Metal Bellows Seal ทนแรงดันสถิตได้เท่าไร และต้องระวังอะไรเมื่อเลือกเรือนปั๊ม</h3>
+<p>ซีลแบบ Metal Bellows ทนแรงดันสถิตได้ไม่เกิน 350 ถึง 400 psig (24.0 ถึง 27.5 bar) หากกำหนดให้ฝั่งทางดูดต้องรับแรงดันจ่ายสูงสุด จะต้องเปลี่ยนไปใช้ Pusher Type Seal พร้อมระบบระบายความร้อนภายนอก ซึ่งทำให้ระบบซับซ้อนและลดความน่าเชื่อถือลง</p>
+<h3>ทำไมจึงไม่ควรเลือกเรือนปั๊มแบบ Segmental Ring สำหรับงานแรงดันสูง</h3>
+<p>ไม่ควร เพราะเรือนแบบ Segmental Ring ประกอบจากหลายท่อนและมีรอยต่อจำนวนมาก จึงเสี่ยงต่อการรั่วซึมและมีภาระบำรุงรักษาสูง ทั้งยังไม่ผ่านมาตรฐาน API-610 และถูกเลิกใช้ในอุตสาหกรรมกลั่นน้ำมันของสหรัฐอเมริกามาตั้งแต่ช่วงกลางปี ค.ศ. 1930</p>
+<figure class="poster"><a href="img/casing-split-pressure.jpg" target="_blank" rel="noopener"><img src="img/casing-split-pressure.jpg" alt="โปสเตอร์สรุป: แรงดันและตัวเรือนปั๊ม: Radially Split vs Axially Split และเกณฑ์ API 610" loading="lazy"></a><figcaption>โปสเตอร์สรุปบทความ — คลิกเพื่อเปิดรูปเต็ม</figcaption></figure>
+<!-- /prose -->
+<div class="authorbox">
+<div class="av">ป</div>
+<div>
+<h4>ปฏิภาณ สุขเสงี่ยม</h4>
+<p>Sales Engineer — EPS, Siamraj Public Company Limited — เขียนจากงานเลือกปั๊มและแก้ปัญหาหน้างานจริง</p>
+</div></div>
+<div class="cta-art">
+<h3>ให้ทีมวิศวกรช่วยตรวจระบบคุณไหม</h3>
+<p>ส่งข้อมูลท่อดูด ระดับน้ำ และอัตราการไหลมาให้ทีมวิศวกร FlowCore ตรวจ NPSH กับจุดทำงานให้ — ตอบกลับภายในวันทำการ</p>
+<a class="btn-art" href="../index.html#contact">ขอใบเสนอราคา</a>
+<a class="alt" href="../selector.html">ลองเลือกปั๊มเอง</a>
+</div>
+<div class="tags"><span>casing</span><span>API 610</span><span>radially split</span><span>แรงดัน</span><span>ซ่อมบำรุง</span><span>มาตรฐาน วัสดุ &amp; ซีล</span></div>
+</article>
+<aside class="toc"><b>ในบทความนี้</b><a href="#h-พื้นฐานสำคัญเกี่ยวกับแรงดันและตัวเรือนปั๊ม-fundamentals-of-p">พื้นฐานสำคัญเกี่ยวกับแรงดันและตัวเรือนปั๊ม (Fundamentals of Pump Pressure Ratings &amp; Casing Joints)</a><a href="#h-การเปรียบเทียบเชิงลึก-radially-split-vs-axially-split-casing">การเปรียบเทียบเชิงลึก: Radially Split vs. Axially Split Casings</a><a href="#h-เกณฑ์ความปลอดภัย-มาตรฐาน-api-610-และการคำนวณทางวิศวกรรม-api-">เกณฑ์ความปลอดภัย มาตรฐาน API-610 และการคำนวณทางวิศวกรรม (API-610 Safety Criteria, Special Rules &amp; Calculations)</a><a href="#h-ปั๊มขยับปริมาตรบวก-positive-displacement-pump">ปั๊มขยับปริมาตรบวก (Positive Displacement Pump):</a><a href="#h-สูตรการปรับค่า-mawp-ตามอุณหภูมิใช้งาน-temperature-correction">สูตรการปรับค่า MAWP ตามอุณหภูมิใช้งาน (Temperature Correction):</a><a href="#h-สูตรประเมินแรงดันสำหรับการทดสอบในโรงงานด้วยน้ำเย็น-cold-wate">สูตรประเมินแรงดันสำหรับการทดสอบในโรงงานด้วยน้ำเย็น (Cold Water Shop Test):</a><a href="#h-คำถามที่พบบ่อย">คำถามที่พบบ่อย</a><div class="peers"><b>บทความในหมวดเดียวกัน</b><a href="rotor-balancing-criteria.html">เกณฑ์ถ่วงสมดุลโรเตอร์: เลือก UFM / SEM / SCVM ให้ตรงงาน</a><a href="pump-testing.html">ทดสอบปั๊มก่อนรับมอบ: ทำอะไรบ้าง อ่านผลอย่างไร และจุดไหนที่ผู้ซื้อควรถาม</a><a href="chemical-vs-slurry-materials.html">ของไหลกำหนดอายุปั๊ม: 3 กลไกสึกหรอ และการเลือกวัสดุ chemical vs slurry</a></div></aside>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="fbottom" style="border-top:1px solid var(--line);margin-top:40px;padding:22px 0;font-size:13px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px">
+      <span>© 2026 Siamraj Public Company Limited · FlowCore</span>
+      <span>ตัวเลขเส้นโค้งอ้างอิงจากผลทดสอบผู้ผลิต · ควรยืนยันด้วยโปรแกรมเลือกปั๊ม</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

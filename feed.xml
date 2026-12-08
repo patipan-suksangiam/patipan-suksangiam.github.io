@@ -6,7 +6,79 @@
     <description>บทความเทคนิคปั๊มหอยโข่งสำหรับวิศวกรไทย โดย Siamraj Public Company Limited</description>
     <language>th-th</language>
     <atom:link href="https://www.flowcore-waterpump.com/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Tue, 08 Dec 2026 09:00:00 +0700</lastBuildDate>
+    <lastBuildDate>Tue, 15 Dec 2026 09:00:00 +0700</lastBuildDate>
+    <item>
+      <title>Canned Motor Pump ในงานเคมี: ความเสี่ยงที่ต้องเฝ้า และอุปกรณ์วินิจฉัย</title>
+      <link>https://www.flowcore-waterpump.com/guru/canned-motor-pump-risks.html</link>
+      <guid isPermaLink="true">https://www.flowcore-waterpump.com/guru/canned-motor-pump-risks.html</guid>
+      <description>Canned motor pump ตัดปัญหาซีลรั่วได้ แต่ย้ายความเสี่ยงไปที่ขดลวด ปลอกกั้น และการระบายความร้อน บทความนี้แยกอันตรายจากคุณสมบัติสารเคมี ความเสี่ยงจากการเดินนอกสภาวะ และอุปกรณ์ตรวจวัดที่ต้องมีเพื่อจับอาการก่อนขดลวดไหม้</description>
+      <category>ปั๊มไร้ซีล &amp; สารเคมี</category>
+      <pubDate>Tue, 15 Dec 2026 09:00:00 +0700</pubDate>
+    </item>
+    <item>
+      <title>แรงดันและตัวเรือนปั๊ม: Radially Split vs Axially Split และเกณฑ์ API 610</title>
+      <link>https://www.flowcore-waterpump.com/guru/casing-split-pressure.html</link>
+      <guid isPermaLink="true">https://www.flowcore-waterpump.com/guru/casing-split-pressure.html</guid>
+      <description>ตัวเรือนปั๊มคือภาชนะรับแรงดันที่คนมักดูแค่ขนาด บทความนี้เปรียบเรือนแบบ radially split กับ axially split ทั้งด้านแรงดันที่รับได้ การซ่อมบำรุง และการเลือกใช้ตาม API 610 พร้อมเกณฑ์คำนวณที่ผู้ซื้อควรตรวจในใบเสนอ</description>
+      <category>มาตรฐาน วัสดุ &amp; ซีล</category>
+      <pubDate>Tue, 15 Dec 2026 09:00:00 +0700</pubDate>
+    </item>
+    <item>
+      <title>ปั๊มเคมีเสียเพราะอะไร: 3 ต้นเหตุที่เกิดก่อนปั๊มจะสึก</title>
+      <link>https://www.flowcore-waterpump.com/guru/chemical-pump-failure-causes.html</link>
+      <guid isPermaLink="true">https://www.flowcore-waterpump.com/guru/chemical-pump-failure-causes.html</guid>
+      <description>ปั๊มในงานเคมีไม่ได้พังเพราะวัสดุไม่ดีอย่างเดียว — ความเสียหายส่วนใหญ่เริ่มจากของเหลวที่เปลี่ยนสภาพ การเดินนอกช่วงที่ออกแบบ และการติดตั้งที่ปล่อยให้ก๊าซหรือของแข็งเข้าเรือนปั๊ม บทความนี้ไล่ 3 กลไกหลักพร้อมเช็กลิสต์ก่อนติดตั้ง</description>
+      <category>ปั๊มไร้ซีล &amp; สารเคมี</category>
+      <pubDate>Tue, 15 Dec 2026 09:00:00 +0700</pubDate>
+    </item>
+    <item>
+      <title>ของไหลกำหนดอายุปั๊ม: 3 กลไกสึกหรอ และการเลือกวัสดุ chemical vs slurry</title>
+      <link>https://www.flowcore-waterpump.com/guru/chemical-vs-slurry-materials.html</link>
+      <guid isPermaLink="true">https://www.flowcore-waterpump.com/guru/chemical-vs-slurry-materials.html</guid>
+      <description>กัดกร่อน การขัดสี และการกัดกร่อนร่วมกับการสึก เป็นคนละกลไกและแก้ด้วยวัสดุคนละแบบ บทความนี้แยก 3 กลไกให้เห็นด้วยตาราง ไล่หลักการเลือกวัสดุ และเปรียบโครงสร้างปั๊มเคมีกับปั๊มสลักกี้ว่าทำไมใช้แทนกันไม่ได้</description>
+      <category>มาตรฐาน วัสดุ &amp; ซีล</category>
+      <pubDate>Tue, 15 Dec 2026 09:00:00 +0700</pubDate>
+    </item>
+    <item>
+      <title>ปั๊มความเร็วรอบสูง: Disk Friction, Inducer และขีดจำกัดที่ต้องรู้</title>
+      <link>https://www.flowcore-waterpump.com/guru/high-speed-pump.html</link>
+      <guid isPermaLink="true">https://www.flowcore-waterpump.com/guru/high-speed-pump.html</guid>
+      <description>ปั๊มความเร็วรอบสูงให้เฮดสูงในตัวเล็ก แต่แลกมาด้วยแรงฉุดจาน (disk friction) ความร้อนที่ซีล และ NPSHr ที่แย่ลง บทความนี้ไล่ประสิทธิภาพไฮดรอลิกที่หายไป การเตรียมซีลก่อนเดินเครื่อง และบทบาทของ inducer ต่อ suction specific speed</description>
+      <category>เลือกปั๊ม &amp; Hydraulics</category>
+      <pubDate>Tue, 15 Dec 2026 09:00:00 +0700</pubDate>
+    </item>
+    <item>
+      <title>ปั๊มเสียไม่ใช่เพราะปั๊ม: Oversizing, BEP และการคุยข้อมูลกับผู้ขาย</title>
+      <link>https://www.flowcore-waterpump.com/guru/pump-failure-oversizing.html</link>
+      <guid isPermaLink="true">https://www.flowcore-waterpump.com/guru/pump-failure-oversizing.html</guid>
+      <description>ปั๊มส่วนใหญ่ที่เสียเร็วไม่ได้เลือกผิดรุ่น แต่ถูกเลือกด้วยข้อมูลกระบวนการที่ไม่ครบและเผื่อเกินจนต้องเดินห่าง BEP บทความนี้แสดงความเชื่อมโยงระหว่างขนาดที่ใหญ่เกินกับอายุปั๊ม และชุดข้อมูลที่ต้องแลกเปลี่ยนกับผู้ขายก่อนเซ็นPO</description>
+      <category>เลือกปั๊ม &amp; Hydraulics</category>
+      <pubDate>Tue, 15 Dec 2026 09:00:00 +0700</pubDate>
+    </item>
+    <item>
+      <title>Recirculation ในปั๊ม: 4 สัญญาณเตือนที่เห็นได้ก่อนปั๊มสึก</title>
+      <link>https://www.flowcore-waterpump.com/guru/recirculation-warning-signs.html</link>
+      <guid isPermaLink="true">https://www.flowcore-waterpump.com/guru/recirculation-warning-signs.html</guid>
+      <description>อาการสั่น กระแสแกว่ง และเสียงแตกที่ความถี่ต่ำ อาจไม่ได้มาจากตลับลูกปืน แต่มาจากการไหลย้อนกลับภายในปั๊ม บทความนี้ชี้ 4 สัญญาณที่ตรวจได้หน้างาน วิธีอ่านความไม่เสถียรบนเส้นโค้ง และเส้นแบ่งระหว่าง recirculation กับคาวิเทชัน</description>
+      <category>อาการเสีย &amp; ซ่อมบำรุง</category>
+      <pubDate>Tue, 15 Dec 2026 09:00:00 +0700</pubDate>
+    </item>
+    <item>
+      <title>ออกแบบบ่อสูบและทางเข้าปั๊ม: หยุดน้ำวนก่อนปั๊มกินลม</title>
+      <link>https://www.flowcore-waterpump.com/guru/sump-intake-vortex.html</link>
+      <guid isPermaLink="true">https://www.flowcore-waterpump.com/guru/sump-intake-vortex.html</guid>
+      <description>ปั๊มที่ดูดจากบ่อมักมีปัญหาร่วมกันคือน้ำวนและอากาศเข้า ซึ่งเกิดจากระยะจุ่มท่อดูด ผนังบ่อ และความเร็วการไหล ไม่ใช่จากตัวปั๊ม บทความนี้แยกเสียงน้ำวนออกจาก cavitation และไล่เทคนิคกับอุปกรณ์กันน้ำวนที่ใช้ได้จริง</description>
+      <category>การติดตั้ง &amp; ระบบท่อ</category>
+      <pubDate>Tue, 15 Dec 2026 09:00:00 +0700</pubDate>
+    </item>
+    <item>
+      <title>System Head, NPSHA และการเขียนสเปกปั๊ม: เริ่มจาก Hydraulic Gradient</title>
+      <link>https://www.flowcore-waterpump.com/guru/system-head-and-spec.html</link>
+      <guid isPermaLink="true">https://www.flowcore-waterpump.com/guru/system-head-and-spec.html</guid>
+      <description>สเปกปั๊มที่ผิดมักไม่ได้ผิดที่ตัวปั๊ม แต่ผิดที่ระบบที่เอามาคำนวณ บทความนี้ไล่ตั้งแต่ hydraulic gradient ตามเส้นทางท่อ, NPSHA ที่กันคาวิเทชัน, Total System Head และ Rated Flow ไปจนถึงการแยก Functional Spec กับ Detailed Design Spec ให้ผู้ขายเสนอของตรงกัน</description>
+      <category>เลือกปั๊ม &amp; Hydraulics</category>
+      <pubDate>Tue, 15 Dec 2026 09:00:00 +0700</pubDate>
+    </item>
     <item>
       <title>ตลับลูกปืน DACB: วางทิศทางและตั้ง Preload ให้ไม่พังก่อนกำหนด</title>
       <link>https://www.flowcore-waterpump.com/guru/bearing-preload-dacb.html</link>

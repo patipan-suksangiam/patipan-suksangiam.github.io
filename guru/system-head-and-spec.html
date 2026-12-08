@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>System Head, NPSHA และการเขียนสเปกปั๊ม: เริ่มจาก Hydraulic Gradient | Pump Guru — FlowCore</title>
+<meta name="description" content="สเปกปั๊มที่ผิดมักไม่ได้ผิดที่ตัวปั๊ม แต่ผิดที่ระบบที่เอามาคำนวณ บทความนี้ไล่ตั้งแต่ hydraulic gradient ตามเส้นทางท่อ, NPSHA ที่กันคาวิเทชัน, Total System Head และ Rated Flow ไปจนถึงการแยก Functional Spec กับ Detailed Design Spec ให้ผู้ขายเสนอของตรงกัน">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+<style>
+.art-hero{padding:44px 0 8px;background:linear-gradient(180deg,#F4F7F9 0%,#fff 100%);border-bottom:1px solid var(--line)}
+.art-hero .eyebrow{display:inline-block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--aqua);font-weight:600;margin-bottom:12px}
+.art-hero h1{font-size:clamp(26px,3.4vw,40px);line-height:1.28;max-width:900px;color:var(--navy)}
+.art-meta{display:flex;flex-wrap:wrap;gap:18px;margin-top:18px;font-size:13px;color:var(--muted)}
+.art-meta .pill{background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-weight:600;color:var(--navy)}
+.crumb{font-size:13px;color:var(--muted);padding:16px 0 0}
+.crumb a{color:var(--blue)}
+.art-wrap{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:48px;padding:36px 0 64px;align-items:start}
+@media(max-width:900px){.art-wrap{grid-template-columns:1fr;gap:24px} aside.toc{display:none}}
+article.prose{max-width:760px;font-size:16.5px}
+article.prose h2{margin:38px 0 14px;font-size:clamp(20px,2.2vw,26px);line-height:1.35;color:var(--navy);scroll-margin-top:90px}
+article.prose h3{margin:26px 0 10px;font-size:18px;color:var(--navy)}
+article.prose p{margin:0 0 16px}
+article.prose>p:first-of-type{font-size:17.5px;background:#F4F7F9;border-left:3px solid var(--aqua);padding:16px 20px;border-radius:0 4px 4px 0}
+article.prose ul,article.prose ol{margin:0 0 18px 22px}
+article.prose li{margin-bottom:8px}
+article.prose blockquote{margin:0 0 18px;padding:12px 18px;border-left:3px solid var(--blue-brand);background:#F4F7F9;color:#33475a}
+article.prose code{font-family:"IBM Plex Mono",monospace;font-size:.92em;background:#EEF3F7;padding:1px 6px;border-radius:3px}
+article.prose pre{background:#0F2233;color:#E8F0F6;padding:16px;border-radius:5px;overflow-x:auto;margin:0 0 18px}
+article.prose pre code{background:none;color:inherit;padding:0}
+.tblwrap{overflow-x:auto;margin:0 0 22px;border:1px solid var(--line);border-radius:5px}
+article.prose table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:420px}
+article.prose th{background:var(--navy);color:#fff;text-align:left;padding:10px 14px;font-weight:600}
+article.prose td{padding:9px 14px;border-top:1px solid var(--line)}
+article.prose tbody tr:nth-child(even){background:#FAFCFD}
+aside.toc{position:sticky;top:96px;font-size:13.5px;border-left:1px solid var(--line);padding-left:18px}
+aside.toc b{display:block;margin-bottom:10px;color:var(--navy);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+aside.toc a{display:block;padding:5px 0;color:var(--muted);line-height:1.45;border-left:2px solid transparent;padding-left:10px;margin-left:-12px}
+aside.toc a:hover{color:var(--blue);border-left-color:var(--aqua)}
+.authorbox{margin:40px 0 0;padding:20px;border:1px solid var(--line);border-radius:6px;background:#fff;display:flex;gap:16px;align-items:flex-start}
+.authorbox .av{flex:0 0 52px;height:52px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:18px}
+.authorbox h4{font-size:15px;color:var(--navy);margin-bottom:4px}
+.authorbox p{font-size:13.5px;color:var(--muted);margin:0}
+.cta-art{margin:36px 0 0;padding:26px;border-radius:6px;background:var(--navy);color:#fff}
+.cta-art h3{color:#fff;margin:0 0 8px;font-size:20px}
+.cta-art p{color:#C9D6E2;font-size:14.5px;margin:0 0 16px}
+.cta-art .btn-art{display:inline-flex;align-items:center;height:42px;padding:0 20px;border-radius:4px;background:var(--aqua);color:#fff;font-weight:600;font-size:14.5px;margin-right:10px}
+.cta-art a.alt{color:#fff;text-decoration:underline;font-size:14.5px}
+.tags{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-size:12.5px;background:#EEF3F7;color:#33475a;border-radius:999px;padding:4px 12px}
+.art-band{background:#EEF3F7;border-bottom:1px solid var(--line);overflow:hidden}
+.art-band img{display:block;width:100%;height:clamp(190px,26vw,360px);object-fit:cover;object-position:center 18%}
+.poster{margin:40px 0 0;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fff}
+.poster img{display:block;width:100%;height:auto}
+.poster figcaption{font-size:13px;color:var(--muted);padding:10px 14px;border-top:1px solid var(--line);background:#FAFCFD}
+.fig{margin:0 0 22px}
+.fig img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:5px}
+.fig figcaption{font-size:13px;color:var(--muted);padding-top:8px}
+.peers{margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+.peers b{display:block;margin-bottom:8px;color:var(--navy);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.peers a{display:block;padding:4px 0;color:var(--muted);font-size:13px;line-height:1.45}
+.peers a:hover{color:var(--blue)}
+</style>
+<!-- calc-assets -->
+<!-- ai-layer:start (generated by scripts/build_ai_layer.py) -->
+<!-- AI/LLM layer: llms.txt · llms-full.txt · md/ · JSON-LD -->
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta name="author" content="Siamraj Public Company Limited">
+<link rel="alternate" type="text/markdown" href="../md/guru/system-head-and-spec.md">
+<link rel="canonical" href="https://www.flowcore-waterpump.com/guru/system-head-and-spec.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="FlowCore — Siamraj PLC">
+<meta property="og:title" content="System Head, NPSHA และการเขียนสเปกปั๊ม: เริ่มจาก Hydraulic Gradient | Pump Guru — FlowCore">
+<meta property="og:description" content="สเปกปั๊มที่ผิดมักไม่ได้ผิดที่ตัวปั๊ม แต่ผิดที่ระบบที่เอามาคำนวณ บทความนี้ไล่ตั้งแต่ hydraulic gradient ตามเส้นทางท่อ, NPSHA ที่กันคาวิเทชัน, Total System Head และ Rated Flow ไปจนถึงการแยก Functional Spec กับ Detailed Design Spec ให้ผู้ขายเสนอของตรงกัน">
+<meta property="og:url" content="https://www.flowcore-waterpump.com/guru/system-head-and-spec.html">
+<meta property="og:image" content="https://www.flowcore-waterpump.com/guru/img/system-head-and-spec.jpg">
+<meta name="twitter:image" content="https://www.flowcore-waterpump.com/guru/img/system-head-and-spec.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="System Head, NPSHA และการเขียนสเปกปั๊ม: เริ่มจาก Hydraulic Gradient | Pump Guru — FlowCore">
+<meta name="twitter:description" content="สเปกปั๊มที่ผิดมักไม่ได้ผิดที่ตัวปั๊ม แต่ผิดที่ระบบที่เอามาคำนวณ บทความนี้ไล่ตั้งแต่ hydraulic gradient ตามเส้นทางท่อ, NPSHA ที่กันคาวิเทชัน, Total System Head และ Rated Flow ไปจนถึงการแยก Functional Spec กับ Detailed Design Spec ให้ผู้ขายเสนอของตรงกัน">
+<link rel="alternate" type="application/rss+xml" title="Pump Guru — FlowCore" href="https://www.flowcore-waterpump.com/feed.xml">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://www.flowcore-waterpump.com/#organization",
+   "name": "Siamraj Public Company Limited",
+   "alternateName": "FlowCore",
+   "email": "pump@siamrajplc.com",
+   "telephone": "02 743 5010",
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "289/9 Moo 10, Old Rain Way Road, Samrong, Phrapradaeng, Samutprakarn 10130",
+    "addressLocality": "Samut Prakan",
+    "addressCountry": "TH"
+   },
+   "url": "https://www.flowcore-waterpump.com/"
+  },
+  {
+   "@type": "BlogPosting",
+   "headline": "System Head, NPSHA และการเขียนสเปกปั๊ม: เริ่มจาก Hydraulic Gradient",
+   "description": "สเปกปั๊มที่ผิดมักไม่ได้ผิดที่ตัวปั๊ม แต่ผิดที่ระบบที่เอามาคำนวณ บทความนี้ไล่ตั้งแต่ hydraulic gradient ตามเส้นทางท่อ, NPSHA ที่กันคาวิเทชัน, Total System Head และ Rated Flow ไปจนถึงการแยก Functional Spec กับ Detailed Design Spec ให้ผู้ขายเสนอของตรงกัน",
+   "inLanguage": "th-TH",
+   "datePublished": "2026-12-15",
+   "dateModified": "2026-12-15",
+   "author": {
+    "@type": "Person",
+    "name": "ปฏิภาณ สุขเสงี่ยม",
+    "jobTitle": "Sales Engineer — EPS, Siamraj Public Company Limited",
+    "worksFor": {
+     "@id": "https://www.flowcore-waterpump.com/#organization"
+    }
+   },
+   "publisher": {
+    "@id": "https://www.flowcore-waterpump.com/#organization"
+   },
+   "articleSection": "เลือกปั๊ม & Hydraulics",
+   "keywords": "คำนวณ Total System Head ของปั๊มอย่างไร",
+   "isPartOf": {
+    "@id": "https://www.flowcore-waterpump.com/guru/#blog"
+   },
+   "audience": {
+    "@type": "Audience",
+    "audienceType": "Thai engineers and maintenance technicians",
+    "geographicArea": {
+     "@type": "Country",
+     "name": "Thailand"
+    }
+   },
+   "about": [
+    {
+     "@type": "Thing",
+     "name": "Centrifugal pump"
+    },
+    {
+     "@type": "Thing",
+     "name": "Net positive suction head"
+    }
+   ],
+   "image": [
+    "https://www.flowcore-waterpump.com/guru/img/system-head-and-spec.jpg"
+   ],
+   "@id": "https://www.flowcore-waterpump.com/guru/system-head-and-spec.html#article",
+   "url": "https://www.flowcore-waterpump.com/guru/system-head-and-spec.html",
+   "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://www.flowcore-waterpump.com/guru/system-head-and-spec.html"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "inLanguage": "th-TH",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "ควรระบุค่า NPSHA ในสเปกเป็นค่าต่ำสุดหรือค่าปกติ",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "ต้องระบุเป็นค่าที่มีอยู่จริงในสภาวะปกติ (Value normally available) และห้ามใส่ค่าเผื่อซ่อนเร้น เพราะการระบุ NPSHA ต่ำเกินจริงจะทำให้ได้ปั๊มขนาดใหญ่เกินจำเป็น (Oversized Pump) หรือปั๊มที่ถูกออกแบบซับซ้อนเกินความจำเป็นมาใช้งาน"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Data Sheet ของปั๊มควรยาวแค่ไหน",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "ควรสรุปข้อมูลทางเทคนิคทั้งหมดไว้ใน Basic Data Sheet ความยาวเพียงหน้าเดียว เพราะเอกสารหลายหน้าจะรุ่มร่ามและใช้งานยาก หากระบบซับซ้อนให้แนบเอกสารเพิ่มเติม (Supplementary sheets) แทนการอัดข้อมูลทั้งหมดลงใน Data Sheet หลัก"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "ปั๊มเคมีควรอ้างอิงมาตรฐานอะไรในสเปก",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "เลือกอ้างอิงมาตรฐานให้ตรงกับประเภทงาน เช่น ANSI B73.1M-1991 สำหรับปั๊มหอยโข่งแบบดูดทางปลายท่อแนวนอนในกระบวนการเคมี และ API-610 7th edition สำหรับปั๊มหอยโข่งในอุตสาหกรรมกลั่นปิโตรเลียม สิ่งสำคัญคือต้องเลี่ยงการอ้างอิงซ้อนหลายชั้น เพราะจะทำให้ข้อกำหนดซับซ้อนเกินกว่าจะนำไปปฏิบัติตามได้จริง"
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://www.flowcore-waterpump.com/index.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Pump Guru — System Head, NPSHA และการเขียนสเปกปั๊ม: เริ่มจาก Hydraulic Gradient",
+     "item": "https://www.flowcore-waterpump.com/guru/system-head-and-spec.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<!-- ai-layer:end -->
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="../index.html"><img src="../flowcore-logo.png" alt="FlowCore"></a>
+    <nav class="nav-links">
+      <a href="../index.html#products">ผลิตภัณฑ์</a>
+      <a href="../selector.html">โปรแกรมเลือกปั๊ม</a>
+      <a href="../tdh.html">คำนวณ TDH</a>
+      <a href="index.html">Pump Guru</a>
+      <a href="calculators.html">เครื่องมือคำนวณ</a>
+      <a href="../index.html#contact">ติดต่อ</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-ghost" href="../index.html#contact">ขอใบเสนอราคา</a>
+      <a class="btn btn-primary" href="../selector.html">เลือกปั๊ม</a>
+    </div>
+  </div>
+</header>
+
+<div class="art-hero"><div class="wrap">
+<div class="crumb"><a href="../index.html">หน้าแรก</a> › <a href="index.html">Pump Guru</a> › <a href="index.html#c-sizing">เลือกปั๊ม &amp; Hydraulics</a></div>
+<span class="eyebrow" style="margin-top:18px">เลือกปั๊ม &amp; Hydraulics</span>
+<h1>System Head, NPSHA และการเขียนสเปกปั๊ม: เริ่มจาก Hydraulic Gradient</h1>
+<div class="art-meta">
+<span class="pill">เลือกปั๊ม &amp; Hydraulics</span>
+<span>อ่านประมาณ 23 นาที</span>
+<span>โดย ปฏิภาณ สุขเสงี่ยม</span>
+<span>ปรับปรุง 2026-12-15</span>
+</div>
+</div></div>
+
+<div class="wrap art-wrap">
+<article class="prose">
+<h2 id="h-บทนำและหลักการทำงานพื้นฐานตาม-hydraulic-gradient">บทนำและหลักการทำงานพื้นฐานตาม Hydraulic Gradient</h2>
+<p>ในฐานะวิศวกรออกแบบ สิ่งแรกที่คุณต้องท่องจำให้ขึ้นใจคือ "ปั๊มไม่ใช่เครื่องสร้างแรงดันโดยตรง แต่คือเครื่องมือเพิ่มพลังงานให้กับของเหลว" วัตถุประสงค์พื้นฐานที่สุดของปั๊มในระบบไฮดรอลิก คือการจ่ายพลังงานเพื่อส่งของเหลวเอาชนะ ระดับลาดไฮดรอลิก (Hydraulic Gradient) โดยเคลื่อนย้ายของเหลวจากถังฝั่งดูด (Suction Reservoir) ไปยังถังฝั่งจ่าย (Discharge Reservoir) ซึ่งมีความสูงและแรงดันที่แตกต่างกัน ตามที่ปรากฏในแผนภาพระดับพลังงาน (Figure 1)</p>
+<p>ในการคำนวณและออกแบบระบบ ผู้เรียนต้องตระหนักเสมอว่า ปั๊มคือแหล่งพลังงานเพียงหนึ่งเดียวในระบบไฮดรอลิก ที่ต้องแบกรับภาระการจ่ายพลังงานทั้งหมดให้ครอบคลุมองค์ประกอบหลัก 2 ส่วน ได้แก่:</p>
+<ul><li>การเอาชนะความต่างของระดับความสูงและแรงดันระหว่างถังฝั่งดูดและถังฝั่งจ่าย (Static Head)</li><li>การเอาชนะการสูญเสียพลังงานจากแรงเสียดทานในระบบท่อและอุปกรณ์ทั้งฝั่งดูดและฝั่งจ่าย (Friction Losses)</li></ul>
+<h3>หน้าที่พื้นฐาน 6 ประการของปั๊ม (Pump Requirements):</h3>
+<ul><li>เคลื่อนย้ายปริมาณของเหลวตามที่กำหนดผ่านระบบ (Move a specified volume of liquid through a given system)</li><li>มีความคุ้มค่าและประสิทธิภาพทางพลังงาน (Be energy efficient)</li></ul>
+<ul><li>ปฏิบัติตามกฎหมายและข้อบังคับที่เกี่ยวข้องกับการรั่วซึม (Comply with any applicable laws regarding leakage)</li><li>บรรลุระยะเวลาเฉลี่ยระหว่างการซ่อมบำรุงและการเปลี่ยนใหม่ที่กำหนด (Achieve certain mean time between overhauls and replacement)</li></ul>
+<ul><li>ได้รับการส่งมอบตรงเวลาพร้อมเอกสารข้อมูลที่สมบูรณ์ (Be delivered on time with complete documentation)</li><li>ดำเนินการทั้งหมดภายใต้ต้นทุนที่ต่ำที่สุด (All at minimal cost)</li></ul>
+<p>หากเราพิจารณาระดับพลังงาน (Energy Level) ในระบบไฮดรอลิกตามแผนภาพ Figure 1 จะสามารถแบ่งสภาวะพลังงานออกเป็น 4 จุดวิกฤต ดังนี้:</p>
+<ul><li>จุดที่ 1 (Exhaust/Suction Source): ระดับพลังงาน ณ แหล่งของเหลวฝั่งดูด (P_1)</li><li>จุดที่ 2 (Pump Suction): ระดับพลังงาน ณ ทางเข้าฝั่งดูดของปั๊ม</li></ul>
+<ul><li>จุดที่ 3 (Pump Discharge): ระดับพลังงาน ณ ทางออกจากปั๊มหลังจากได้รับพลังงานอัดฉีด (Pumping Energy)</li><li>จุดที่ 4 (Discharge Point): ระดับพลังงาน ณ จุดจ่ายของเหลวปลายทาง (P_2)</li></ul>
+<p>นอกเหนือจากพลังงานที่ปั๊มต้องส่งออกไปเพื่อดันของเหลวให้ถึงปลายทางแล้ว สภาวะแรงดันที่ทางเข้าฝั่งดูดของปั๊ม (Point 2: Pump Suction) ถือเป็นจุดวิกฤตที่สุด หากพลังงานฝั่งดูดลดต่ำลงเกินขอบเขตความปลอดภัย จะนำไปสู่ปรากฏการณ์ร้ายแรงที่จะทำลายเครื่องจักรอุปกรณ์ภายในปั๊มโดยทันที</p>
+<h2 id="h-ค่า-npsha-และการป้องกันปรากฏการณ์-cavitation">ค่า NPSHA และการป้องกันปรากฏการณ์ Cavitation</h2>
+<p>พลังงานที่มีอยู่จริง ณ ฝั่งดูดของปั๊มจะต้องมีระยะขอบคงเหลือ (Net Margin) อยู่สูงกว่า แรงดันไอของของเหลว (Vapor Pressure) ณ อุณหภูมิใช้งานเสมอ ระยะขอบคงเหลือน้ำหนักพลังงานนี้เรียกว่า Net Positive Suction Head Available (NPSHA)</p>
+<p>หากแรงดันฝั่งดูดลดต่ำลงจนข้ามขีดจำกัดความปลอดภัย ค่า NPSHA จะไม่เพียงพอและก่อให้เกิด ปรากฏการณ์ Cavitation (การเกิดโพรงไอ) ซึ่งก็คือการเดือดกลายเป็นไอของของเหลวที่ทางดูดของปั๊ม Cavitation ไม่เพียงแต่ทำให้การไหลหยุดชะงัก แต่ยังส่งผลเสียรุนแรงต่อระบบใน 2 ลักษณะ ได้แก่:</p>
+<ul><li>การลดทอนประสิทธิภาพทางไฮดรอลิก: ปริมาณไอระเหยที่เกิดขึ้นมากเกินไปจะเข้าไปบดบังช่องทางการไหลภายในใบพัด ส่งผลให้ความสามารถในการส่งอัตราการไหลและเฮดของปั๊มลดลงอย่างรวดเร็ว</li><li>การกัดกร่อนจาก Cavitation (Cavitation Erosion): เมื่อฟองไอเหล่านี้ถูกดันเคลื่อนที่ไปยังบริเวณภายในปั๊มที่มีแรงดันสูงขึ้น ฟองไอจะเกิดการยุบตัวลงอย่างรุนแรงทันที (Collapse) แรงกระแทกจากการยุบตัวจะเจาะกัดกร่อนเนื้อโลหะของใบพัดและเรือนปั๊มจนเป็นรูมด ซึ่งทำให้อายุการใช้งานของปั๊มสั้นลงอย่างมาก</li></ul>
+<p>⚠️ ข้อควรระวังสำคัญในการระบุค่า NPSHA (NPSHA Margin Warning) ค่า NPSHA ที่ระบุในเอกสารข้อกำหนดต้องสะท้อนถึง "ค่าที่มีอยู่จริงในสภาวะปกติ" (Value normally available) ห้ามใส่ "ค่าเผื่อซ่อนเร้น" (Hidden Margin) หรือระบุเป็นค่าต่ำสุดที่เป็นไปได้ซึ่งบวกค่าเผื่อไว้หนาเกินจริง (Possible minimum value with a hefty hidden margin) เพราะการระบุ NPSHA ต่ำเกินจริงจะส่งผลเสียทำให้คุณได้ปั๊มที่ไม่เหมาะสมมาใช้งาน เช่น ได้ปั๊มขนาดใหญ่เกินจำเป็น (Oversized Pump) หรือได้ปั๊มที่ถูกออกแบบมาอย่างซับซ้อนเพื่อรองรับค่า NPSHA ต่ำผิดปกติโดยไม่จำเป็น</p>
+<p>การคำนวณสภาวะแรงดันฝั่งดูดและค่า NPSHA ที่แม่นยำ จะเป็นฐานสำคัญในการกำหนดเฮดรวมของระบบ (Total System Head) และอัตราการไหลออกแบบ (Rated Flow) ในขั้นตอนถัดไป</p>
+<h2 id="h-การคำนวณ-total-system-head-และการกำหนด-rated-flow">การคำนวณ Total System Head และการกำหนด Rated Flow</h2>
+<p>ในการคำนวณ Total System Head (เฮดรวมของระบบ) วิศวกรจะเริ่มจากการประเมินการทำงานตามสภาวะออกแบบอุดมคติ ซึ่งประกอบด้วย อัตราการไหลปกติ (Normal Pump Flow) และ Static Head (ผลต่างความสูงและแรงดันระหว่างถัง) จากนั้นให้บวกเพิ่มด้วย การสูญเสียจากแรงเสียดทานในท่อ (Piping Friction Losses) และ แรงดันตกผ่านวาล์วควบคุม (Control Valve Pressure Drop)</p>
+<p>สิ่งที่วิศวกรต้องจำให้ขึ้นใจคือ ค่าเฮดเสียดทานในท่อ (Friction Head) จะแปรผันตามกำลังสองของอัตราส่วนการไหล (Friction head varies as the square of the flow ratio) หมายความว่าหากอัตราการไหลในระบบเพิ่มขึ้น การสูญเสียจากแรงเสียดทานจะเพิ่มขึ้นเป็นพหุคูณตามกำลังสอง</p>
+<p>ในความเป็นจริง สภาวะการทำงานของระบบกระบวนการผลิตมีการเปลี่ยนแปลงอยู่ตลอดเวลา (Operating Condition Changes) ซึ่งเกิดจาก 5 สาเหตุหลัก ได้แก่:</p>
+<ul><li>การลดกำลังการผลิตของกระบวนการ (Process unit downturn)</li><li>การผันผวนของอัตราการไหลเพื่อรองรับสภาวะชั่วคราว (Flow swing to cover upset or transient)</li></ul>
+<ul><li>การเปลี่ยนแปลงของ Static Head: ระดับของเหลวหรือแรงดันภายในภาชนะฝั่งดูดและฝั่งจ่ายเปลี่ยนแปลงตามเวลา</li><li>การเปลี่ยนแปลงของ Friction Head: เกิดจากความต้านทานในท่อที่สูงขึ้น เช่น เกิดตะกรันเกาะหรือการอุดตันภายในท่อ (Fouling/Scaling) ซึ่งทำให้เส้นผ่านศูนย์กลางการไหลลดลง หรือเกิดจากการที่ถังฝั่งจ่ายมีระดับของเหลวสูงขึ้น</li></ul>
+<ul><li>การสึกหรอของตัวปั๊มเอง (Pump wear)</li></ul>
+<p>จากปัจจัยข้างต้น วิศวกรจะนำช่วงสภาวะการทำงานมาคำนวณหา Rated Flow (อัตราการไหลออกแบบ) เพื่อนำไปจับคู่กับข้อมูลประสิทธิภาพที่ผู้ผลิตระบุไว้ (เช่น กำลังไฟฟ้า, NPSHA, ความเร็วรอบ)</p>
+<h3>หลักการกำหนด Rated Flow และขีดจำกัดช่วงการไหล (Range of Flow Limit):</h3>
+<ul><li>ข้อจำกัดทางกายภาพ: ปั๊มทุกชนิดไม่สามารถทำงานครอบคลุมช่วงการไหลได้ตั้งแต่ "อัตราไหลสูงสุดจนถึงศูนย์" (ยกเว้น ปั๊มลูกสูบแบบ Direct acting steam pumps) ดังนั้น ปั๊มหอยโข่ง (Centrifugal Pump) ซึ่งเป็นปั๊มที่นิยมใช้มากที่สุด แม้จะทำงานได้ครอบคลุมช่วงการไหลที่กว้างหากออกแบบอย่างเหมาะสม แต่ก็ยังมีขีดจำกัดการไหลขั้นต่ำและขั้นสูงสุด</li><li>การเลือก Rated Flow: หากช่วงการไหลของระบบกว้างมาก คุณอาจตั้ง Rated Flow ไว้ที่ อัตราการไหลสูงสุด (Maximum Rate) หรือเลือกตั้งไว้ที่ อัตราการไหลที่ใช้งานบ่อยที่สุด หรือ อัตราการไหลที่มีประสิทธิภาพสูงสุด (Most Frequent / Efficient Flow Rate) ก็ได้</li></ul>
+<ul><li>การตั้ง Flow Margin: ควรตั้งค่าเผื่อการไหล (Flow Margin) ให้พอดีสำหรับรองรับสภาวะผันผวนชั่วคราวและการสึกหรอของปั๊ม แต่ห้ามตั้งค่าเผื่อใหญ่เกินความจำเป็น</li></ul>
+<p>เมื่อคำนวณตัวเลขทางไฮดรอลิกได้ครบถ้วน ขั้นตอนสำคัญถัดไปคือการแปลงความต้องการเหล่านี้ให้อยู่ในรูป "เอกสารข้อกำหนดทางวิศวกรรม" (Specifications) ที่ชัดเจน</p>
+<h2 id="h-การจัดทำข้อกำหนดวิศวกรรม-functional-spec-vs-detailed-design-">การจัดทำข้อกำหนดวิศวกรรม: Functional Spec vs Detailed Design Spec</h2>
+<p>การสื่อสารความต้องการของวิศวกรไปยังผู้ผลิตปั๊ม ต้องอาศัยเอกสารข้อกำหนด (Specification) ที่เรียบเรียงอย่างเป็นระบบ ความหนาหรือปริมาณหน้าของเอกสารไม่ได้เป็นตัวชี้วัดคุณภาพของสเปก เอกสารที่หนาเกินไปมักล้มเหลวในการระบุความต้องการที่แท้จริง</p>
+<p>รูปแบบการเขียนสเปกแบ่งออกเป็น 2 แนวทางหลัก ซึ่งมีข้อดีและข้อควรระวังแตกต่างกัน:</p>
+<div class="tblwrap"><table><thead><tr><th>หัวข้อประเมิน</th><th>Simple Functional Specification (สเปกเชิงฟังก์ชันอย่างง่าย)</th><th>Detailed Functional &amp; Manufacture Specification (สเปกฟังก์ชันและการผลิตแบบละเอียด)</th></tr></thead><tbody><tr><td>ขอบเขตข้อมูลที่ให้ผู้ผลิต</td><td>ระบุเฉพาะหน้าที่ที่ปั๊มต้องทำ (What to do) โดยให้อิสระแก่ผู้ผลิตในการออกแบบ</td><td>ระบุทั้งฟังก์ชัน สภาวะการทำงาน ข้อกำหนดการออกแบบ วัสดุ และมาตรฐานการผลิตอย่างครบถ้วน</td></tr><tr><td>ความยืดหยุ่นในการออกแบบ</td><td>สูงมาก ผู้ผลิตมีอิสระเต็มที่ในการเสนอรูปแบบและโครงสร้างปั๊ม</td><td>ต่ำถึงปานกลาง การออกแบบต้องอยู่ภายใต้กรอบมาตรฐานที่ผู้ซื้อกำหนด</td></tr><tr><td>ข้อดี</td><td>เปิดโอกาสให้ได้งานออกแบบที่แปลกใหม่และมีประสิทธิภาพ สำหรับโจทย์การสูบที่เฉพาะตัว</td><td>ลดค่าใช้จ่ายแอบแฝงในการประเมินซองข้อเสนอราคา เหมาะกับงานทั่วไปที่ไม่ซับซ้อน</td></tr><tr><td>ข้อควรระวัง</td><td>เขียนให้ครอบคลุมได้ยาก และต้องใช้ผู้เชี่ยวชาญประเมินวิศวกรรมเบื้องหลังคำเสนอราคาอย่างละเอียด</td><td>ต้องระวังไม่ให้เอกสารหนาแน่นเกินไปจนบดบังสาระสำคัญของความต้องการที่แท้จริง</td></tr></tbody></table></div>
+<h3>องค์ประกอบสำคัญ รายละเอียดเชิงลึก และมาตรฐานอุตสาหกรรม</h3>
+<p>เอกสารสเปกที่ดีต้องระบุองค์ประกอบพื้นฐาน 5 ประการแรก ได้แก่: สภาวะแวดล้อมในการทำงาน (Operating environment), คุณสมบัติของของเหลวที่จะสูบ (Liquid to be pumped), ประสิทธิภาพและอายุการใช้งาน (Pump performance and life), วัสดุที่ใช้ในการก่อสร้าง (Materials of construction), และ ขอบเขตการจัดหา/จุดตัดระบบ (Extent of supply / Terminal points / Battery limits)</p>
+<p>นอกจากนี้ รายละเอียดเชิงลึกจาก Table 1 ในเอกสารอ้างอิงที่วิศวกรต้องใส่ใจเป็นพิเศษ ได้แก่:</p>
+<ul><li>Degree of Redundancy (สัดส่วนสำรองของระบบ): สัดส่วนความสามารถสำรองของระบบปั๊มกรณีที่ปั๊มหลักหยุดทำงาน โดยทั่วไปกำหนดเป็น 100%, 50%, 25% หรือ 0% ตามความสำคัญของประเภทบริการ (Service Type)</li><li>Bearing &amp; Impeller Life (อายุการใช้งานชิ้นส่วน): ข้อมูลอายุการใช้งานจริงของชิ้นส่วนปั๊มหาได้ยากเนื่องจากขาดแคลนข้อมูลความน่าเชื่อถือ ดังนั้น ในสเปกทั่วไปจึงมักระบุอายุการใช้งานต่ำสุดเฉพาะ ตลับลูกปืน (Antifriction Bearings) และ ใบพัดขั้นแรก (First Stage Impeller) ของปั๊มหอยโข่งพลังงานสูงเท่านั้น</li></ul>
+<ul><li>Materials Guarantee Caveat (ข้อจำกัดการรับประกันวัสดุ): เนื่องจากผู้ผลิตปั๊มไม่ได้เป็นผู้ควบคุมคุณสมบัติของของเหลว ผู้ผลิตจึง รับประกันเฉพาะว่าวัสดุนั้นเป็นไปตามสเปกการผลิตของผู้ผลิตเท่านั้น (Conform to their producing specification) ผู้ผลิตไม่ได้รับประกันว่าวัสดุนั้นจะทนทานต่อสารเคมีหรือของเหลวที่สูบได้จริง ดังนั้น ผู้ซื้อต้องเป็นผู้รับผิดชอบการเลือกวัสดุให้เหมาะสมจากประสบการณ์ใช้งาน</li><li>Extent of Supply / Terminal Points: ควรทำสรุปขอบเขตงานจัดหาและจุดตัดระบบให้อยู่ในรูปรายการเช็กลิสต์หรือแผนภาพ เพื่อความชัดเจนในการส่งมอบงาน</li></ul>
+<ul><li>หลักการ Data Sheet หน้าเดียว: ข้อมูลทางเทคนิคทั้งหมดควรสรุปไว้ใน Basic Data Sheet ที่มีความยาวเพียงหน้าเดียวเท่านั้น ("a sheet") เอกสารหลายหน้าจะรุ่มร่ามและใช้งานยาก หากระบบมีความซับซ้อน ให้ใช้วิธีแนบเอกสารเพิ่มเติม (Supplementary sheets) แทนการอัดแน่นลงใน Data Sheet หลัก</li></ul>
+<p>สำหรับมาตรฐานอุตสาหกรรม (Industry Standards) ที่นิยมนำมาใช้อ้างอิงเพื่อลดความซับซ้อนของเอกสาร ได้แก่:</p>
+<ul><li>ANSI B73.1M-1991: สำหรับปั๊มหอยโข่งแบบดูดทางปลายท่อแนวนอน (Horizontal end suction pumps) ในกระบวนการเคมี</li><li>API-610 7th edition: สำหรับปั๊มหอยโข่งในอุตสาหกรรมกลั่นปิโตรเลียม (Petroleum refining)</li></ul>
+<p>⛔ กฎเหล็ก (Cardinal Rule): ห้ามเขียนสเปกอ้างอิงซ้อนอ้างอิงหลายชั้น (Avoid multiple tiered references) เพราะจะทำให้ข้อกำหนดซับซ้อนเกินกว่าจะนำไปปฏิบัติตามได้จริง ตัวอย่างเช่น การระบุข้อกำหนดทางกฎหมาย ให้ระบุชื่อกฎหมายและข้อบังคับฉบับที่ต้องปฏิบัติตามโดยตรง การเขียนข้อความครอบจักรวาลว่า "ต้องปฏิบัติตามกฎระเบียบท้องถิ่น รัฐ และสหรัฐทั้งหมด" ไม่ได้ช่วยเพิ่มคุณค่าใดๆ ให้กับเอกสารสเปกเลย</p>
+<p>เมื่อจัดทำสเปกทางเทคนิคสมบูรณ์แล้ว ลำดับถัดไปคือการกำหนดเงื่อนไขเชิงพาณิชย์และการเลือกกลยุทธ์จัดซื้อผู้ผลิต</p>
+<h2 id="h-กลยุทธ์การจัดซื้อและการเลือกผู้ผลิต-specify-and-evaluate-vs-">กลยุทธ์การจัดซื้อและการเลือกผู้ผลิต: Specify-and-Evaluate vs Partnership-Purchasing</h2>
+<p>เมื่อเข้าสู่ขั้นตอนการจัดซื้อและคัดเลือกผู้ผลิต วิศวกรและฝ่ายจัดซื้อสามารถเลือกดำเนินงานได้ 2 แนวทางหลัก ซึ่งมีปรัชญาและผลลัพธ์ที่แตกต่างกันอย่างสิ้นเชิง:</p>
+<div class="tblwrap"><table><thead><tr><th>หัวข้อเปรียบเทียบ</th><th>Specify-and-Evaluate (กำหนดสเปกและประเมินผล)</th><th>Partnership-Purchasing (พันธมิตรร่วมมือ)</th></tr></thead><tbody><tr><td>ลักษณะการทำงาน</td><td>จัดทำสเปกรายละเอียดสูง ส่งคำขอราคา เปิดรับซองแข่งขัน แล้วนำข้อมูลตัวเลขทั้งหมดมาประเมินผล</td><td>เลือกผู้ผลิตที่มีศักยภาพสูงเพียง 1 ราย ทำงานร่วมกันโดยให้สเปกขั้นต่ำ แล้วให้ผู้ผลิตเสนอตัวปั๊มที่ดีที่สุด</td></tr><tr><td>หลักเกณฑ์การประเมิน</td><td>ประเมินผ่านตารางถ่วงน้ำหนัก (Weighted Matrix): การใช้พลังงาน, ค่าบำรุงรักษา, ความเสี่ยงการหยุดผลิต, ราคาซื้อ, และกำหนดส่งมอบ</td><td>ประเมินศักยภาพและคุณภาพในภาพรวมของผู้ผลิตก่อนการสั่งซื้อ จากนั้นตกลงราคาตามดัชนีราคาอ้างอิง</td></tr><tr><td>ผลลัพธ์เชิงคุณค่า/ความเสี่ยง</td><td>ได้อุปกรณ์ที่ทำหน้าที่ตามสเปกในราคาต่ำ แต่อาจมีค่าใช้จ่ายสูงในการจัดทำสเปก ประเมินผล และต้องตรวจรับอย่างเข้มงวด</td><td>ให้ผลลัพธ์ดีกว่าอย่างชัดเจนในด้านนวัตกรรมการออกแบบ (Innovation in design) และความน่าเชื่อถือของผลิตภัณฑ์ (Product reliability)</td></tr></tbody></table></div>
+<h3>ปัจจัยในการวิเคราะห์ผู้ผลิตสำหรับวิธี Partnership-Purchasing</h3>
+<p>หากเลือกใช้วิธีพันธมิตรร่วมมือ (Partnership-Purchasing) ผู้ซื้อต้องวิเคราะห์ศักยภาพของผู้ผลิตใน 5 ด้านหลัก ได้แก่:</p>
+<ul><li>กระบวนการทางวิศวกรรมคำสั่งซื้อและการผลิต (Order engineering and manufacturing processes)</li><li>การเน้นย้ำเรื่องคุณภาพในฐานะองค์ประกอบพื้นฐานของทุกกระบวนการ (Emphasis on quality as an inherent facet of all processes)</li></ul>
+<ul><li>ปรัชญาการออกแบบผลิตภัณฑ์ (Product design philosophy)</li><li>รายละเอียดการออกแบบสำหรับปั๊มประเภทนั้นๆ (Detail designs for the class of pump required)</li></ul>
+<ul><li>ประสบการณ์ตรงกับปั๊มประเภทดังกล่าว (Experience with the class of pump required)</li></ul>
+<h3>การบริหารสัญญาจัดซื้อและข้อกำหนดเชิงพาณิชย์ (Commercial Terms &amp; Order Rules)</h3>
+<p>ในด้านการบริหารสัญญาจัดซื้อ วิศวกรต้องตระหนักถึงเงื่อนไขเชิงพาณิชย์และขั้นตอนการดำเนินงานดังนี้:</p>
+<ul><li>เงื่อนไขการชำระเงิน (Terms of Payment): วิศวกรควรกำหนดเงื่อนไขการชำระเงินผูกติดกับ ความสำเร็จของงวดงานผลิต (Manufacturing Milestones) ซึ่งจะช่วยเร่งรัดกระบวนการผลิตของผู้ผลิต และรับประกันการส่งมอบปั๊มตรงตามกำหนดเวลา</li><li>ระยะเวลาส่งมอบ (Delivery Period): ต้องระวังอย่ากำหนดระยะเวลาส่งมอบสั้นเกินไป เพราะจะเสร็จสิ้นด้วยการเร่งรัดลัดขั้นตอนการผลิต (Shortcuts) ส่งผลให้ได้ปั๊มที่ไม่สมบูรณ์และล้มเหลวในการใช้งานจริง</li></ul>
+<ul><li>การประชุม Pre-award Meeting: จัดประชุมก่อนลงนามสัญญาเพื่อเคลียร์ข้อสงสัยในคำเสนอราคา และตกลงผังการติดตั้ง (Basic unit plot plan) ของอุปกรณ์เสริมร่วมกัน</li><li>การประชุม Post-award Meeting: จัดประชุมภายใน 1 เดือนหลังออกใบสั่งซื้อ เพื่อยืนยันว่าผู้ผลิตเข้าใจคำสั่งซื้อตรงกันและเริ่มกระบวนการผลิตแล้ว</li></ul>
+<ul><li>กฎเหล็กการบริหารคำสั่งซื้อ (Order Management Rule): ห้ามเปลี่ยนแปลงคำสั่งซื้อ (Don't change the order) หลังจากออกใบสั่งซื้อแล้ว เว้นแต่จะเป็นการเปลี่ยนแปลงที่เกี่ยวข้องกับความปลอดภัย หรือปัญหาด้านประสิทธิภาพขั้นรุนแรงเท่านั้น</li></ul>
+<h2 id="h-สรุปภาพรวมและแบบฝึกหัดทบทวนความเข้าใจ-lesson-summary-review">สรุปภาพรวมและแบบฝึกหัดทบทวนความเข้าใจ (Lesson Summary &amp; Review)</h2>
+<h3>กฎเหล็กของการเลือกปั๊มหอยโข่ง</h3>
+<ul><li>เข้าใจระบบไฮดรอลิกและ NPSHA ก่อนเลือกปั๊ม: คำนวณ Static Head, Friction Head (ซึ่งแปรผันตามกำลังสองของอัตราส่วนการไหล) และระบุค่า NPSHA ที่มีอยู่จริงโดยห้ามใส่ Hidden Margin เพื่อป้องกันการเกิด Cavitation และการได้ปั๊ม Oversized</li><li>กำหนดสเปกให้ชัดเจน กระชับ และตรงประเด็น: สรุปข้อมูลลงใน Basic Data Sheet ความยาวเพียงหน้าเดียว หลีกเลี่ยงการใช้อ้างอิงซ้อนหลายชั้น (Avoid multiple tiered references) และเลือกใช้วัสดุโดยเข้าใจข้อจำกัดการรับประกันของผู้ผลิต</li></ul>
+<ul><li>มุ่งเน้นความร่วมมือกับผู้ผลิตเพื่อคุณภาพระยะยาว: การจัดซื้อแบบ Partnership-Purchasing ให้ผลลัพธ์สูงสุดในด้านนวัตกรรมการออกแบบและความน่าเชื่อถือของปั๊ม เหนือกว่าการแข่งขันตัดราคาเพียงอย่างเดียว</li></ul>
+<h3>แบบฝึกหัดทบทวนความรู้ (Q&amp;A Review)</h3>
+<p>คำถามที่ 1: ปรากฏการณ์ Cavitation เกิดขึ้นได้อย่างไร และส่งผลกระทบต่อปั๊มในลักษณะใดบ้าง?</p>
+<p>คำตอบ: Cavitation เกิดจากพลังงานฝั่งดูดของปั๊มลดต่ำลงจนแรงดัน ณ ทางเข้าปั๊มตกต่ำกว่าแรงดันไอ (Vapor Pressure) ของของเหลว ส่งผลให้ของเหลวเดือดกลายเป็นโพรงไอ Cavitation สร้างความเสียหาย 2 ต่อ คือ 1) ปริมาณไอระเหยจะบดบังการไหลและลดทอนประสิทธิภาพทางไฮดรอลิกของปั๊ม และ 2) เมื่อฟองไอเคลื่อนที่ไปยังบริเวณที่มีแรงดันสูงกว่า ฟองไอจะยุบตัวลงอย่างรุนแรง ก่อให้เกิดการกัดกร่อนจาก Cavitation (Cavitation Erosion) เจาะเนื้อโลหะใบพัดจนทำให้อายุการใช้งานสั้นลงอย่างมาก</p>
+<p>คำถามที่ 2: หากระบบไฮดรอลิกมีการเพิ่มอัตราการไหล (Flow Rate) เป็น 2 เท่าของอัตราการไหลเดิม ค่าเฮดเสียดทานในท่อ (Friction Head) จะเปลี่ยนแปลงไปอย่างไร?</p>
+<p>คำตอบ: ค่าเฮดเสียดทานในท่อ (Friction Head) จะแปรผันตาม กำลังสองของอัตราส่วนการไหล (Friction head varies as the square of the flow ratio) ตามความสัมพันธ์: Friction Head Ratio = (Q_2/Q_1)^2 ดังนั้น หากเพิ่มอัตราการไหลเป็น 2 เท่า (Q_2/Q_1 = 2) ค่าเฮดเสียดทานในท่อจะเพิ่มขึ้นเป็น 2^2 = 4 เท่าของค่าเดิม การเข้าใจความสัมพันธ์กำลังสองนี้ช่วยป้องกันไม่ให้วิศวกรประเมิน Friction Head ต่ำเกินไปเมื่อมีการขยายกำลังการผลิต</p>
+<p>คำถามที่ 3: เหตุใดแนวทางการจัดซื้อแบบ Partnership-Purchasing จึงให้ผลลัพธ์ที่ดีกว่าวิธี Specify-and-Evaluate ในมุมมองด้านวิศวกรรม?</p>
+<p>คำตอบ: เพราะวิธี Partnership-Purchasing ดำเนินงานบนพื้นฐานความร่วมมือทางวิศวกรรม โดยเลือกผู้ผลิตชั้นนำเพียง 1 รายจากประวัติ ประสบการณ์ และปรัชญาการเน้นย้ำคุณภาพ แล้วทำงานร่วมกันภายใต้สเปกขั้นต่ำ ทำให้เปิดกว้างต่อ นวัตกรรมในการออกแบบ (Innovation in design) และได้ ความน่าเชื่อถือของผลิตภัณฑ์ (Product reliability) สูงกว่าวิธี Specify-and-Evaluate ที่มุ่งเน้นทำสเปกหนาแน่นเพื่อเปรียบเทียบตัวเลขประมูลราคาแข่งกันเป็นหลัก</p>
+<h2 id="h-คำถามที่พบบ่อย">คำถามที่พบบ่อย</h2>
+<h3>ควรระบุค่า NPSHA ในสเปกเป็นค่าต่ำสุดหรือค่าปกติ</h3>
+<p>ต้องระบุเป็นค่าที่มีอยู่จริงในสภาวะปกติ (Value normally available) และห้ามใส่ค่าเผื่อซ่อนเร้น เพราะการระบุ NPSHA ต่ำเกินจริงจะทำให้ได้ปั๊มขนาดใหญ่เกินจำเป็น (Oversized Pump) หรือปั๊มที่ถูกออกแบบซับซ้อนเกินความจำเป็นมาใช้งาน</p>
+<h3>Data Sheet ของปั๊มควรยาวแค่ไหน</h3>
+<p>ควรสรุปข้อมูลทางเทคนิคทั้งหมดไว้ใน Basic Data Sheet ความยาวเพียงหน้าเดียว เพราะเอกสารหลายหน้าจะรุ่มร่ามและใช้งานยาก หากระบบซับซ้อนให้แนบเอกสารเพิ่มเติม (Supplementary sheets) แทนการอัดข้อมูลทั้งหมดลงใน Data Sheet หลัก</p>
+<h3>ปั๊มเคมีควรอ้างอิงมาตรฐานอะไรในสเปก</h3>
+<p>เลือกอ้างอิงมาตรฐานให้ตรงกับประเภทงาน เช่น ANSI B73.1M-1991 สำหรับปั๊มหอยโข่งแบบดูดทางปลายท่อแนวนอนในกระบวนการเคมี และ API-610 7th edition สำหรับปั๊มหอยโข่งในอุตสาหกรรมกลั่นปิโตรเลียม สิ่งสำคัญคือต้องเลี่ยงการอ้างอิงซ้อนหลายชั้น เพราะจะทำให้ข้อกำหนดซับซ้อนเกินกว่าจะนำไปปฏิบัติตามได้จริง</p>
+<figure class="poster"><a href="img/system-head-and-spec.jpg" target="_blank" rel="noopener"><img src="img/system-head-and-spec.jpg" alt="โปสเตอร์สรุป: System Head, NPSHA และการเขียนสเปกปั๊ม: เริ่มจาก Hydraulic Gradient" loading="lazy"></a><figcaption>โปสเตอร์สรุปบทความ — คลิกเพื่อเปิดรูปเต็ม</figcaption></figure>
+<!-- /prose -->
+<div class="authorbox">
+<div class="av">ป</div>
+<div>
+<h4>ปฏิภาณ สุขเสงี่ยม</h4>
+<p>Sales Engineer — EPS, Siamraj Public Company Limited — เขียนจากงานเลือกปั๊มและแก้ปัญหาหน้างานจริง</p>
+</div></div>
+<div class="cta-art">
+<h3>ให้ทีมวิศวกรช่วยตรวจระบบคุณไหม</h3>
+<p>ส่งข้อมูลท่อดูด ระดับน้ำ และอัตราการไหลมาให้ทีมวิศวกร FlowCore ตรวจ NPSH กับจุดทำงานให้ — ตอบกลับภายในวันทำการ</p>
+<a class="btn-art" href="../index.html#contact">ขอใบเสนอราคา</a>
+<a class="alt" href="../selector.html">ลองเลือกปั๊มเอง</a>
+</div>
+<div class="tags"><span>system head</span><span>NPSHA</span><span>สเปกปั๊ม</span><span>hydraulic gradient</span><span>rated flow</span><span>เลือกปั๊ม &amp; Hydraulics</span></div>
+</article>
+<aside class="toc"><b>ในบทความนี้</b><a href="#h-บทนำและหลักการทำงานพื้นฐานตาม-hydraulic-gradient">บทนำและหลักการทำงานพื้นฐานตาม Hydraulic Gradient</a><a href="#h-ค่า-npsha-และการป้องกันปรากฏการณ์-cavitation">ค่า NPSHA และการป้องกันปรากฏการณ์ Cavitation</a><a href="#h-การคำนวณ-total-system-head-และการกำหนด-rated-flow">การคำนวณ Total System Head และการกำหนด Rated Flow</a><a href="#h-การจัดทำข้อกำหนดวิศวกรรม-functional-spec-vs-detailed-design-">การจัดทำข้อกำหนดวิศวกรรม: Functional Spec vs Detailed Design Spec</a><a href="#h-กลยุทธ์การจัดซื้อและการเลือกผู้ผลิต-specify-and-evaluate-vs-">กลยุทธ์การจัดซื้อและการเลือกผู้ผลิต: Specify-and-Evaluate vs Partnership-Purchasing</a><a href="#h-สรุปภาพรวมและแบบฝึกหัดทบทวนความเข้าใจ-lesson-summary-review">สรุปภาพรวมและแบบฝึกหัดทบทวนความเข้าใจ (Lesson Summary &amp; Review)</a><a href="#h-คำถามที่พบบ่อย">คำถามที่พบบ่อย</a><div class="peers"><b>บทความในหมวดเดียวกัน</b><a href="pump-curve-operating-point.html">อ่านเส้นโค้งปั๊มและหา Operating Point: ทำไมจุดทำงานถึงไม่ตรงที่ออกแบบ</a><a href="minimum-flow-5-elements.html">อัตราการไหลขั้นต่ำของปั๊ม: 5 องค์ประกอบที่กำหนดว่าปั๊มเดินต่ำสุดได้เท่าไร</a><a href="oversized-pump-trim.html">ปั๊ม oversized แก้อย่างไร: คำนวณเงินที่หายไป แล้วลดขนาดใบพัด</a><a href="viscosity-effects.html">ของเหลวหนืดทำให้ปั๊มหอยโข่งจ่ายน้อยลงแค่ไหน</a></div></aside>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="fbottom" style="border-top:1px solid var(--line);margin-top:40px;padding:22px 0;font-size:13px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px">
+      <span>© 2026 Siamraj Public Company Limited · FlowCore</span>
+      <span>ตัวเลขเส้นโค้งอ้างอิงจากผลทดสอบผู้ผลิต · ควรยืนยันด้วยโปรแกรมเลือกปั๊ม</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

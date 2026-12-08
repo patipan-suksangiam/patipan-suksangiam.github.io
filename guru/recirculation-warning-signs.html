@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Recirculation ในปั๊ม: 4 สัญญาณเตือนที่เห็นได้ก่อนปั๊มสึก | Pump Guru — FlowCore</title>
+<meta name="description" content="อาการสั่น กระแสแกว่ง และเสียงแตกที่ความถี่ต่ำ อาจไม่ได้มาจากตลับลูกปืน แต่มาจากการไหลย้อนกลับภายในปั๊ม บทความนี้ชี้ 4 สัญญาณที่ตรวจได้หน้างาน วิธีอ่านความไม่เสถียรบนเส้นโค้ง และเส้นแบ่งระหว่าง recirculation กับคาวิเทชัน">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+<style>
+.art-hero{padding:44px 0 8px;background:linear-gradient(180deg,#F4F7F9 0%,#fff 100%);border-bottom:1px solid var(--line)}
+.art-hero .eyebrow{display:inline-block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--aqua);font-weight:600;margin-bottom:12px}
+.art-hero h1{font-size:clamp(26px,3.4vw,40px);line-height:1.28;max-width:900px;color:var(--navy)}
+.art-meta{display:flex;flex-wrap:wrap;gap:18px;margin-top:18px;font-size:13px;color:var(--muted)}
+.art-meta .pill{background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-weight:600;color:var(--navy)}
+.crumb{font-size:13px;color:var(--muted);padding:16px 0 0}
+.crumb a{color:var(--blue)}
+.art-wrap{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:48px;padding:36px 0 64px;align-items:start}
+@media(max-width:900px){.art-wrap{grid-template-columns:1fr;gap:24px} aside.toc{display:none}}
+article.prose{max-width:760px;font-size:16.5px}
+article.prose h2{margin:38px 0 14px;font-size:clamp(20px,2.2vw,26px);line-height:1.35;color:var(--navy);scroll-margin-top:90px}
+article.prose h3{margin:26px 0 10px;font-size:18px;color:var(--navy)}
+article.prose p{margin:0 0 16px}
+article.prose>p:first-of-type{font-size:17.5px;background:#F4F7F9;border-left:3px solid var(--aqua);padding:16px 20px;border-radius:0 4px 4px 0}
+article.prose ul,article.prose ol{margin:0 0 18px 22px}
+article.prose li{margin-bottom:8px}
+article.prose blockquote{margin:0 0 18px;padding:12px 18px;border-left:3px solid var(--blue-brand);background:#F4F7F9;color:#33475a}
+article.prose code{font-family:"IBM Plex Mono",monospace;font-size:.92em;background:#EEF3F7;padding:1px 6px;border-radius:3px}
+article.prose pre{background:#0F2233;color:#E8F0F6;padding:16px;border-radius:5px;overflow-x:auto;margin:0 0 18px}
+article.prose pre code{background:none;color:inherit;padding:0}
+.tblwrap{overflow-x:auto;margin:0 0 22px;border:1px solid var(--line);border-radius:5px}
+article.prose table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:420px}
+article.prose th{background:var(--navy);color:#fff;text-align:left;padding:10px 14px;font-weight:600}
+article.prose td{padding:9px 14px;border-top:1px solid var(--line)}
+article.prose tbody tr:nth-child(even){background:#FAFCFD}
+aside.toc{position:sticky;top:96px;font-size:13.5px;border-left:1px solid var(--line);padding-left:18px}
+aside.toc b{display:block;margin-bottom:10px;color:var(--navy);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+aside.toc a{display:block;padding:5px 0;color:var(--muted);line-height:1.45;border-left:2px solid transparent;padding-left:10px;margin-left:-12px}
+aside.toc a:hover{color:var(--blue);border-left-color:var(--aqua)}
+.authorbox{margin:40px 0 0;padding:20px;border:1px solid var(--line);border-radius:6px;background:#fff;display:flex;gap:16px;align-items:flex-start}
+.authorbox .av{flex:0 0 52px;height:52px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:18px}
+.authorbox h4{font-size:15px;color:var(--navy);margin-bottom:4px}
+.authorbox p{font-size:13.5px;color:var(--muted);margin:0}
+.cta-art{margin:36px 0 0;padding:26px;border-radius:6px;background:var(--navy);color:#fff}
+.cta-art h3{color:#fff;margin:0 0 8px;font-size:20px}
+.cta-art p{color:#C9D6E2;font-size:14.5px;margin:0 0 16px}
+.cta-art .btn-art{display:inline-flex;align-items:center;height:42px;padding:0 20px;border-radius:4px;background:var(--aqua);color:#fff;font-weight:600;font-size:14.5px;margin-right:10px}
+.cta-art a.alt{color:#fff;text-decoration:underline;font-size:14.5px}
+.tags{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-size:12.5px;background:#EEF3F7;color:#33475a;border-radius:999px;padding:4px 12px}
+.art-band{background:#EEF3F7;border-bottom:1px solid var(--line);overflow:hidden}
+.art-band img{display:block;width:100%;height:clamp(190px,26vw,360px);object-fit:cover;object-position:center 18%}
+.poster{margin:40px 0 0;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fff}
+.poster img{display:block;width:100%;height:auto}
+.poster figcaption{font-size:13px;color:var(--muted);padding:10px 14px;border-top:1px solid var(--line);background:#FAFCFD}
+.fig{margin:0 0 22px}
+.fig img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:5px}
+.fig figcaption{font-size:13px;color:var(--muted);padding-top:8px}
+.peers{margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+.peers b{display:block;margin-bottom:8px;color:var(--navy);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.peers a{display:block;padding:4px 0;color:var(--muted);font-size:13px;line-height:1.45}
+.peers a:hover{color:var(--blue)}
+</style>
+<!-- calc-assets -->
+<!-- ai-layer:start (generated by scripts/build_ai_layer.py) -->
+<!-- AI/LLM layer: llms.txt · llms-full.txt · md/ · JSON-LD -->
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta name="author" content="Siamraj Public Company Limited">
+<link rel="alternate" type="text/markdown" href="../md/guru/recirculation-warning-signs.md">
+<link rel="canonical" href="https://www.flowcore-waterpump.com/guru/recirculation-warning-signs.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="FlowCore — Siamraj PLC">
+<meta property="og:title" content="Recirculation ในปั๊ม: 4 สัญญาณเตือนที่เห็นได้ก่อนปั๊มสึก | Pump Guru — FlowCore">
+<meta property="og:description" content="อาการสั่น กระแสแกว่ง และเสียงแตกที่ความถี่ต่ำ อาจไม่ได้มาจากตลับลูกปืน แต่มาจากการไหลย้อนกลับภายในปั๊ม บทความนี้ชี้ 4 สัญญาณที่ตรวจได้หน้างาน วิธีอ่านความไม่เสถียรบนเส้นโค้ง และเส้นแบ่งระหว่าง recirculation กับคาวิเทชัน">
+<meta property="og:url" content="https://www.flowcore-waterpump.com/guru/recirculation-warning-signs.html">
+<meta property="og:image" content="https://www.flowcore-waterpump.com/guru/img/recirculation-warning-signs.jpg">
+<meta name="twitter:image" content="https://www.flowcore-waterpump.com/guru/img/recirculation-warning-signs.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Recirculation ในปั๊ม: 4 สัญญาณเตือนที่เห็นได้ก่อนปั๊มสึก | Pump Guru — FlowCore">
+<meta name="twitter:description" content="อาการสั่น กระแสแกว่ง และเสียงแตกที่ความถี่ต่ำ อาจไม่ได้มาจากตลับลูกปืน แต่มาจากการไหลย้อนกลับภายในปั๊ม บทความนี้ชี้ 4 สัญญาณที่ตรวจได้หน้างาน วิธีอ่านความไม่เสถียรบนเส้นโค้ง และเส้นแบ่งระหว่าง recirculation กับคาวิเทชัน">
+<link rel="alternate" type="application/rss+xml" title="Pump Guru — FlowCore" href="https://www.flowcore-waterpump.com/feed.xml">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://www.flowcore-waterpump.com/#organization",
+   "name": "Siamraj Public Company Limited",
+   "alternateName": "FlowCore",
+   "email": "pump@siamrajplc.com",
+   "telephone": "02 743 5010",
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "289/9 Moo 10, Old Rain Way Road, Samrong, Phrapradaeng, Samutprakarn 10130",
+    "addressLocality": "Samut Prakan",
+    "addressCountry": "TH"
+   },
+   "url": "https://www.flowcore-waterpump.com/"
+  },
+  {
+   "@type": "BlogPosting",
+   "headline": "Recirculation ในปั๊ม: 4 สัญญาณเตือนที่เห็นได้ก่อนปั๊มสึก",
+   "description": "อาการสั่น กระแสแกว่ง และเสียงแตกที่ความถี่ต่ำ อาจไม่ได้มาจากตลับลูกปืน แต่มาจากการไหลย้อนกลับภายในปั๊ม บทความนี้ชี้ 4 สัญญาณที่ตรวจได้หน้างาน วิธีอ่านความไม่เสถียรบนเส้นโค้ง และเส้นแบ่งระหว่าง recirculation กับคาวิเทชัน",
+   "inLanguage": "th-TH",
+   "datePublished": "2026-12-15",
+   "dateModified": "2026-12-15",
+   "author": {
+    "@type": "Person",
+    "name": "ปฏิภาณ สุขเสงี่ยม",
+    "jobTitle": "Sales Engineer — EPS, Siamraj Public Company Limited",
+    "worksFor": {
+     "@id": "https://www.flowcore-waterpump.com/#organization"
+    }
+   },
+   "publisher": {
+    "@id": "https://www.flowcore-waterpump.com/#organization"
+   },
+   "articleSection": "อาการเสีย & ซ่อมบำรุง",
+   "keywords": "อาการ recirculation ในปั๊มเป็นอย่างไร",
+   "isPartOf": {
+    "@id": "https://www.flowcore-waterpump.com/guru/#blog"
+   },
+   "audience": {
+    "@type": "Audience",
+    "audienceType": "Thai engineers and maintenance technicians",
+    "geographicArea": {
+     "@type": "Country",
+     "name": "Thailand"
+    }
+   },
+   "about": [
+    {
+     "@type": "Thing",
+     "name": "Centrifugal pump"
+    },
+    {
+     "@type": "Thing",
+     "name": "Net positive suction head"
+    }
+   ],
+   "image": [
+    "https://www.flowcore-waterpump.com/guru/img/recirculation-warning-signs.jpg"
+   ],
+   "@id": "https://www.flowcore-waterpump.com/guru/recirculation-warning-signs.html#article",
+   "url": "https://www.flowcore-waterpump.com/guru/recirculation-warning-signs.html",
+   "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://www.flowcore-waterpump.com/guru/recirculation-warning-signs.html"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "inLanguage": "th-TH",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "เดินปั๊มที่อัตราการไหลต่ำกว่ากี่เปอร์เซ็นต์ BEP จึงเริ่มเสี่ยง",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "แนวปฏิบัติคือหลีกเลี่ยงการเดินปั๊มที่ต่ำกว่า 50–60% BEP เป็นเวลานาน เพราะช่วงนั้นคือโซนที่การไหลย้อนกลับลุกลามถึงระดับทำลาย (Onset of Damaging Recirculation) หากจำเป็นต้องเดินต่ำกว่านั้น ต้องตรวจสอบจุดเริ่มเสียหายของปั๊มแต่ละเครื่องก่อน และควรลดความเร็วรอบผ่าน VSD เพื่อลดความรุนแรงของคาวิเทชันและพัลส์ความดันลง"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "ทำไมปั๊มน้ำป้อนหม้อน้ำจึงสึกที่ 60% Load แต่ไม่สึกที่ 100%",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "ความเสียหายเกิดจากการไหลย้อนกลับด้านทางเข้าใบพัดในสภาวะ Partial Load ไม่ใช่จากภาระเต็มพิกัด ในกรณีศึกษานี้ปั๊มเดินที่ 100% Load ต่อเนื่องกว่า 50,000 ชั่วโมงโดยไม่พบรอยกัดกร่อนเลย แต่หลังเดินที่ 60% Load นาน 1,000 ชั่วโมง และ 80% Load นาน 1,100 ชั่วโมง กลับตรวจพบร่องลึก 2–4 มิลลิเมตรบนด้านหน้าใบพัด และแก้ไขได้ด้วยการติดตั้งวงแหวนทางเข้า (Inlet Ring) ที่ตาใบพัด"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "ขยายระยะ Gap B ช่วยลดแรงกระแทกได้มากแค่ไหน",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "ช่วยได้แต่ต้องขยายมากกว่าที่คาด เพราะระดับพัลส์ความดันและความเค้นพลศาสตร์ลดลงตามกฎกำลัง (Gap B)^-0.77 กล่าวคือถ้าต้องการลดแรงกระตุ้นลงครึ่งหนึ่งหรือ 50% ต้องขยายระยะ Gap B ประมาณ 2.5 เท่า ทั้งยังต้องระวังว่าการตัดปลายใบพัดเพื่อเพิ่ม Gap B จะทำให้เฮดลดลง เว้นแต่จะเพิ่มความเร็วรอบชดเชยได้"
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://www.flowcore-waterpump.com/index.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Pump Guru — Recirculation ในปั๊ม: 4 สัญญาณเตือนที่เห็นได้ก่อนปั๊มสึก",
+     "item": "https://www.flowcore-waterpump.com/guru/recirculation-warning-signs.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<!-- ai-layer:end -->
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="../index.html"><img src="../flowcore-logo.png" alt="FlowCore"></a>
+    <nav class="nav-links">
+      <a href="../index.html#products">ผลิตภัณฑ์</a>
+      <a href="../selector.html">โปรแกรมเลือกปั๊ม</a>
+      <a href="../tdh.html">คำนวณ TDH</a>
+      <a href="index.html">Pump Guru</a>
+      <a href="calculators.html">เครื่องมือคำนวณ</a>
+      <a href="../index.html#contact">ติดต่อ</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-ghost" href="../index.html#contact">ขอใบเสนอราคา</a>
+      <a class="btn btn-primary" href="../selector.html">เลือกปั๊ม</a>
+    </div>
+  </div>
+</header>
+
+<div class="art-hero"><div class="wrap">
+<div class="crumb"><a href="../index.html">หน้าแรก</a> › <a href="index.html">Pump Guru</a> › <a href="index.html#c-troubleshoot">อาการเสีย &amp; ซ่อมบำรุง</a></div>
+<span class="eyebrow" style="margin-top:18px">อาการเสีย &amp; ซ่อมบำรุง</span>
+<h1>Recirculation ในปั๊ม: 4 สัญญาณเตือนที่เห็นได้ก่อนปั๊มสึก</h1>
+<div class="art-meta">
+<span class="pill">อาการเสีย &amp; ซ่อมบำรุง</span>
+<span>อ่านประมาณ 28 นาที</span>
+<span>โดย ปฏิภาณ สุขเสงี่ยม</span>
+<span>ปรับปรุง 2026-12-15</span>
+</div>
+</div></div>
+
+<div class="wrap art-wrap">
+<article class="prose">
+<h2 id="h-บทนำและกลไกพื้นฐาน-การไหลย้อนกลับ-flow-recirculation-ต้นตอคว">บทนำและกลไกพื้นฐาน: การไหลย้อนกลับ (Flow Recirculation) ต้นตอความไม่เสถียร</h2>
+<p>ในระบบปั๊มเหวี่ยง (Centrifugal Pumps) ความไม่เสถียรทางไฮดรอลิกส่วนใหญ่ที่เกิดขึ้นเมื่อปั๊มทำงานในช่วงอัตราการไหลต่ำกว่าจุดสมรรถนะสูงสุด (Partial Load) มีต้นตอมาจากปรากฏการณ์ การไหลย้อนกลับ (Flow Recirculation) ซึ่งจำแนกออกเป็น 2 บริเวณหลักตามกลไกการเกิด ได้แก่:</p>
+<ul><li>การไหลย้อนกลับด้านทางเข้าใบพัด (Impeller Inlet Recirculation): เกิดขึ้นบริเวณตาใบพัด (Impeller Eye) และขอบทางเข้าใบพัด (Vane Leading Edges) ส่งผลให้เกิดกระแสหมุนวนย้อนกลับออกไปทางท่อดูดด้านเหนือปั๊ม (Upstream)</li><li>การไหลย้อนกลับด้านทางออกใบพัด (Impeller Outlet Recirculation): เกิดขึ้นบริเวณขอบทางออกใบพัด (Impeller Outlet) ต่อเนื่องไปยังชิ้นส่วนคงที่ของเรือนปั๊ม (Casing) เช่น ใบผันน้ำ (Diffuser Vanes), สันก้นหอย (Volute Cutwater), เรือนวงแหวน (Annular Casing) หรือช่องไหลย้อนกลับ (Return Channels)</li></ul>
+<h3>สาเหตุเชิงกายภาพของการไหลย้อนกลับ</h3>
+<p>การเกิดการไหลย้อนกลับทั้งสองด้านมีกลไกทางฟิสิกส์เชิงเปรียบเทียบดังนี้:</p>
+<ul><li>กลไกการเกิดการไหลย้อนกลับด้านทางเข้า (Impeller Inlet Recirculation):</li><li>การลดความเร็วของของไหล (Deceleration of velocity): ความเร็วของของไหลในท่อดูดด้านเหนือใบพัด (c_{0u}) ลดลงอย่างรวดเร็วเมื่อเทียบกับความเร็วบริเวณคอใบพัด (Impeller throat)</li></ul>
+<ul><li>ความชันความดันในแนวตั้งฉาก (Pressure gradients): เกิดความแตกต่างของความดันในทิศทางตั้งฉากกับทิศทางการไหลหลัก</li><li>มุมปะทะที่มากเกินไป (Excessive incidence): ความแตกต่างระหว่างมุมใบพัด (\beta_{1}) กับมุมทิศทางการไหลจริงของของไหล (\beta_{1flu}) ที่ขอบทางเข้าใบพัดมีค่าสูงเกินไป</li></ul>
+<ul><li>กลไกการเกิดการไหลย้อนกลับด้านทางออก (Impeller Outlet Recirculation):</li><li>การลดความเร็วสัมบูรณ์ด้านทางออก (Deceleration of absolute velocity): ความเร็วสัมบูรณ์ของของไหล (c_2) ลดลงอย่างฉับพลันจากทางออกใบพัดไปยังพื้นที่คอของเรือนปั๊มหรือ Diffuser (a)</li></ul>
+<ul><li>มุมปะทะที่ใบผันน้ำหรือสันก้นหอย (Incidence at diffuser vanes or volute cutwater): ทิศทางลำน้ำที่ออกจากใบพัดทำมุมปะทะเบี่ยงเบนไปจากมุมของใบผันน้ำหรือลิ้นสันก้นหอย</li><li>ความชันความดันในแนวตั้งฉากกับการไหลหลัก (Pressure gradients perpendicular to main flow): เกิดความชันความดันในแนวรัศมีและแนวแกน โดยเฉพาะอย่างยิ่งในปั๊มประเภท Semi-axial หรือ Axial pumps</li></ul>
+<p>ข้อคิดสำคัญ (Key Insight) และขอบเขตการทำงานที่เหมาะสม (Optimum Design Window): ในปั๊มเหวี่ยงทุกเครื่อง เมื่อลดอัตราการไหลลงถึงระดับหนึ่งจะเกิด "Onset of Recirculation" เสมอ ซึ่งในระดับเริ่มต้นมักไม่ก่อให้เกิดอันตราย อย่างไรก็ตาม สิ่งที่วิศวกรต้องควบคุมคือไม่ให้ปั๊มตกเข้าสู่สภาวะ "Onset of Damaging Recirculation"</p>
+<p>ตามทฤษฎีการออกแบบของ Guelich &amp; McCloskey ปั๊มจะมี "พื้นที่การทำงานที่เหมาะสมที่สุด" (Optimum Range of Recirculating Flow) ดังแสดงใน Figure 1 (Optimum Amount of Recirculation) ซึ่งเป็นขอบเขตสมดุลระหว่าง:</p>
+<ul><li>ขอบเขตด้านซ้าย (Unstable Q-H Curve): หากปริมาณการไหลย้อนกลับมีน้อยเกินไป จะทำให้เส้นโค้ง Q-H เกิดความไม่เสถียร (เกิดกราฟตก Drooping หรือเกิด Saddle)</li><li>ขอบเขตด้านขวา (Damaging Recirculation &amp; Cavitation Erosion): หากปริมาณการไหลย้อนกลับมีมากเกินไป (L_{cav} พุ่งสูงขึ้น) จะก่อให้เกิดแรงกระตุ้นไฮดรอลิก พัลส์ความดัน และการกัดกร่อนจากคาวิเทชันที่ทำลายชิ้นส่วนปั๊ม</li></ul>
+<p>การเข้าใจกลไกและขอบเขตการไหลย้อนกลับนี้ จะเป็นรากฐานสำคัญในการนำสัญญาณเตือนทางกายภาพหน้างานมาใช้ประเมินสภาวะปั๊มอย่างเป็นระบบ</p>
+<h2 id="h-4-สัญญาณเตือนทางกายภาพ-physical-warning-signs-และการตรวจวินิ">4 สัญญาณเตือนทางกายภาพ (Physical Warning Signs) และการตรวจวินิจฉัย</h2>
+<p>การประเมินสภาวะความไม่เสถียรทางไฮดรอลิกหน้างาน สามารถตรวจจับได้ผ่าน 4 สัญญาณเตือนหลัก โดยก่อนเข้าสู่การวินิจฉัย วิศวกรต้องเข้าใจ นิยามตัวแปรทางเรขาคณิต (Geometrical Parameters) ที่เกี่ยวข้องเพื่อการสื่อสารและแก้ไขที่แม่นยำ:</p>
+<h3>คำนิยามพารามิเตอร์ทางเรขาคณิตสำคัญ:</h3>
+<ul><li>d_{11} หรือ D_1 (Impeller eye diameter): เส้นผ่านศูนย์กลางทางเข้าตาใบพัด</li><li>d_{1,in} หรือ d_{1eff} (Impeller vane inlet diameter): เส้นผ่านศูนย์กลางขอบทางเข้าของใบพัดจุดที่ของไหลเริ่มสัมผัสใบ</li></ul>
+<ul><li>b_2 (Impeller exit width): ความกว้างของทางออกใบพัด</li><li>b_3 (Diffuser inlet width): ความกว้างทางเข้าของใบผันน้ำหรือเรือนปั๊ม</li></ul>
+<ul><li>a (Diffuser/Volute throat area): พื้นที่คอของ Diffuser หรือเรือนก้นหอย</li><li>Gap A (Radial clearance between impeller shroud/hub and casing): ระยะห่างในแนวรัศมีระหว่างแผ่นปิดใบพัด (Shroud/Hub) กับเรือนปั๊ม</li></ul>
+<ul><li>Gap B (Radial/Axial clearance between impeller blade exit and diffuser/volute cutwater): ระยะห่างระหว่างปลายใบพัดด้านทางออกกับขอบทางเข้าของใบผันน้ำหรือสันก้นหอย</li></ul>
+<h3>เสียงและความถี่คาวิเทชัน (Cavitation Noise - CNL)</h3>
+<p>ระดับเสียงคาวิเทชันแบ่งออกเป็น 2 ประเภทการตรวจวัด:</p>
+<ul><li>เสียงที่ส่งผ่านของเหลว (Fluid-borne noise): ตรวจวัดพัลส์ความดันในตัวของเหลวย่านความถี่สูง 1  ถึง  180  kHz</li><li>เสียงที่ส่งผ่านโครงสร้างแข็ง (Solid-borne noise): ตรวจวัดความสั่นสะเทือนผ่านตัวเรือนปั๊มย่านความถี่ 10  ถึง  180  kHz</li></ul>
+<p>เมื่ออัตราการไหล (Q/Q_{BEP}) ลดต่ำลงจนเกิด Damaging Recirculation ระดับเสียงทั้งสองย่านจะพุ่งสูงขึ้นอย่างฉับพลัน สะท้อนถึงการ implode ของฟองอากาศในลำน้ำย้อนกลับ</p>
+<h3>แรงพัลส์ของความดันและแรงกระตุ้นทางไฮดรอลิก (Pressure Pulsations &amp; Hydraulic Excitation Forces)</h3>
+<p>การไหลย้อนกลับสร้างแรงกระทำทางไฮดรอลิกผันผวน ทั้งแรงตามแนวรัศมี (Radial thrust force, F_r) และแรงตามแกน (Axial thrust force, F_{ax}) พร้อมทั้งพัลส์ความดันความถี่ต่ำ (Low-frequency pressure pulsations)</p>
+<p>ข้อควรระวังในการวินิจฉัย: การเพิ่มขึ้นอย่างฉับพลันของพัลส์ความดันความถี่ต่ำ อาจเกิดจาก การเรโซแนนซ์ของคลื่นนิ่ง (Standing wave resonance) ในระบบท่อได้เช่นกัน ดังนั้น วิศวกรต้องทำการวิเคราะห์สเปกตรัมความถี่ (Frequency Spectrum Analysis) อย่างละเอียดเพื่อแยกแยะระหว่างกลไกไฮดรอลิกภายในปั๊มกับการเรโซแนนซ์ในท่อ</p>
+<h3>รูปแบบการสั่นสะเทือน (Vibration Spectrum Characteristics)</h3>
+<p>พฤติกรรมการไหลที่ไม่เสถียรจะแสดงลักษณะพีคการสั่นสะเทือนบนสเปกตรัมที่แตกต่างกัน ดังสรุปในตาราง:</p>
+<div class="tblwrap"><table><thead><tr><th>รูปแบบการสั่นสะเทือน (Observed Vibration Spectrum)</th><th>ช่วงอัตราการไหล (Q/Q_{BEP})</th><th>กลไกและสาเหตุทางไฮดรอลิก (Hydraulic Causes &amp; Mechanisms)</th><th>แนวทางแก้ไขทางเทคนิค (Possible Technical Remedies)</th></tr></thead><tbody><tr><td>1. Subsynchronous peak (พีคความถี่ต่ำกว่าความเร็วรอบ f &lt; f_n)</td><td>&lt; 1.0 หรือ &gt; 1.0</td><td>• การหมุนวนของของไหลในซีลแลบิรินธ์ (Labyrinth preswirl) สูงขึ้น และ Rotor damping ลดลง • แบริ่งสูญเสียโหลดเนื่องจากแรงรัศมี (F_r) เปลี่ยนทิศทาง • เกิด Rotating stall ในใบพัดหรือ Diffuser</td><td>• เพิ่มความแข็งเกร็ง (Stiffness) และ Damping ของโรเตอร์ โดยใช้ Plain labyrinths หรือ Shallow serrations • ลด Preswirl โดยติดตั้ง Swirl brake • ปรับออกแบบใบพัดหรือ Diffuser ใหม่</td></tr><tr><td>2. Synchronous vibration (สั่นสะเทือนความถี่ 1X หรือ f = f_n)</td><td>ทุกช่วงอัตราการไหล</td><td>• ความไม่สมดุลทางไฮดรอลิก (Hydraulic unbalance) จากความคลาดเคลื่อนในการหล่อ/ผลิตใบพัด (Pitch mismatch)</td><td>• ลดความคลาดเคลื่อนในการหล่อใบพัด (เช่น ใช้ Precision casting หรือ Ceramic core) • เพิ่มความเข้มงวดในขั้นตอนการตรวจสอบคุณภาพ (QC)</td></tr><tr><td>3. Supersynchronous peaks (พีคความถี่สูงกว่าความเร็วรอบ f &gt; f_n)</td><td>ทุกช่วงอัตราการไหล</td><td>• พัลส์ความดันจากกระแสวนท้ายใบพัด (Wake flow at blade trailing edge) • แรงรัศมีไม่เป็นศูนย์ที่ความถี่ใบพัดตัด (Z_i · f_n) เมื่อจำนวนใบพัด (Z_i) และใบผันน้ำ (Z_z) เข้าเงื่อนไข $</td><td>Z_i - Z_z</td></tr><tr><td>4. Broad band shaft vibrations (การสั่นสะเทือนย่านกว้าง)</td><td>โดยทั่วไป &lt; 50\%</td><td>• การไหลย้อนกลับรุนแรงที่ทางเข้าและทางออกใบพัด • พื้นที่คอ Diffuser/Volute (a) หรือตาใบพัด (d_{11}) ใหญ่เกินไป ทำให้เกิด มุมปะทะ (Incidence) สูง</td><td>• ลดพื้นที่คอ Diffuser/Volute หรือลดขนาดตาใบพัด • เพิ่ม Damping ให้โรเตอร์ (ติดตั้ง Swirl brakes, ปรับปรุง Labyrinth)</td></tr><tr><td>5. Structural resonances (การกำทอนของโครงสร้าง)</td><td>ต่ำกว่าความเร็วรอบเพลา (ไม่ขึ้นกับความเร็วรอบ)</td><td>• โครงสร้าง (เต้าแบริ่ง, ฐานปั๊ม, ท่อ) ถูกกระตุ้นด้วยแรงไฮดรอลิกย่านกว้างจากการพุ่งยุบของฟองคาวิเทชันที่ไม่คงที่ (Fluctuating cavities)</td><td>• ลดขอบเขตการเกิดคาวิเทชัน (เพิ่ม NPSHA, ปรับโปรไฟล์ขอบทางเข้าใบพัด)</td></tr><tr><td>6. Rotating stall</td><td>โดยทั่วไป &lt; 90\%</td><td>• เกิดกลุ่มการแยกตัวของการไหล (Stall cells) หมุนวนใน Diffuser หรือใบพัดด้วยความถี่ต่ำกว่าความเร็วรอบ</td><td>• ออกแบบชิ้นส่วนไฮดรอลิกใหม่ • เพิ่ม Rotor damping (Swirl brakes)</td></tr><tr><td>7. Surge-like strong low frequency pulsations</td><td>อัตราการไหลต่ำมาก</td><td>• เกิดแกนไอน้ำ (Vapor core) ในท่อดูดที่ NPSHA ต่ำ เนื่องจากเกิดการไหลย้อนกลับรุนแรงที่ทางเข้า</td><td>• ติดตั้งอุปกรณ์จัดทิศทางการไหลด้านเหนือทางเข้า (Flow straightener, Inlet ring, Back-flow catcher) • เติมอากาศเข้าท่อดูด (Air admission - ถ้ากระบวนการยอมรับได้)</td></tr></tbody></table></div>
+<h3>กรอบความคิดเชิงวินิจฉัยหน้างาน (Diagnostic Decision Workflow)</h3>
+<p>เพื่อเชื่อมโยงสัญญาณเตือนทั้ง 4 ประการ วิศวกรควรปฏิบัติตามลำดับขั้นตอนการตัดสินใจดังนี้:</p>
+<p>เมื่อตรวจพบสัญญาณเตือนทางกายภาพ ขั้นตอนถัดไปคือการอ่านร่องรอยความไม่เสถียรที่สะท้อนออกมาบนเส้นโค้งสมรรถนะ (Q-H Curve)</p>
+<h2 id="h-การอ่านสัญญาณจากเส้นโค้งสมรรถนะ-head-capacity-q-h-curve-inst">การอ่านสัญญาณจากเส้นโค้งสมรรถนะ (Head/Capacity (Q-H) Curve Instabilities)</h2>
+<p>เส้นโค้งความสัมพันธ์ระหว่างอัตราการไหลและเฮด (Q-H  Curve) เป็นลายนิ้วมือทางไฮดรอลิกที่สำคัญ ตารางด้านล่างเปรียบเทียบรูปแบบความผิดปกติ กลไกทางฟิสิกส์ และพารามิเตอร์เรขาคณิตที่ใช้ในการปรับแก้ไข (ตาม Nomenclature ของ Guelich &amp; McCloskey):</p>
+<div class="tblwrap"><table><thead><tr><th>รูปแบบความผิดปกติของเส้นโค้ง Q-H</th><th>กระบวนการทางไฮดรอลิกที่เป็นสาเหตุ</th><th>พารามิเตอร์ทางเรขาคณิตและแนวทางปรับแก้ (Geometric Remedies)</th></tr></thead><tbody><tr><td>1. กราฟตกหรือแบนใกล้จุดปิดทางออก (HCC drooping / Flat towards shut-off) (พบบ่อยในปั๊ม n_q &lt; 30)</td><td>• การไหลย้อนกลับที่ทางเข้าหรือทางออกใบพัดมีไม่เพียงพอ ส่งผลให้การเพิ่มขึ้นของ Centrifugal head หรือการแลกเปลี่ยนโมเมนตัมระหว่างใบพัดกับ Diffuser ต่ำเกินไปที่อัตราการไหลต่ำ</td><td>• เลื่อนขอบทางเข้าใบพัดไปข้างหน้า (ลด d_{1,in}) • เลื่อนขอบทางออกใบผันน้ำไปข้างหน้า (ลด d_{02}) • เพิ่มขนาด d_{11} (เพิ่มอัตราส่วน d_{11}/d_{1,in}) • ลดขนาดเส้นผ่านศูนย์กลางดุมใบพัด (Hub diameter) • ลดระยะ Gap A หรือเพิ่ม Overlap ให้เหมาะสม • เพิ่มความกว้างคอ Diffuser (b_3) หรือความกว้างทางออกใบพัด (b_2) • ลดระยะ Gap B (สำหรับปั๊ม n_q ต่ำ แต่ต้องระวังพัลส์ความดันพุ่งสูง)</td></tr><tr><td>2. เฮดหรือกำลังสูงเกินไปที่จุด shut-off (Excessive shut-off head / Power)</td><td>• เกิดการไหลย้อนกลับที่ทางเข้าหรือทางออกใบพัดมากเกินไป (Excessive recirculation)</td><td>• ลดขนาดเส้นผ่านศูนย์กลางทางเข้า d_{11} (ลด d_{11}/d_{1,in}) • ตัดถอยขอบทางเข้าใบผันน้ำ (Cut back return vane) • ติดตั้งวงแหวนทางเข้า (Inlet ring) • ลดความกว้างทางเข้า Diffuser (b_3) หรือความกว้างทางออกใบพัด (b_2)</td></tr><tr><td>3. กราฟเกิดแอ่งกระทะหรือช่วงแบน (Saddle type instability / Flat position) (พบบ่อยในปั๊ม n_q &lt; 60)</td><td>• เกิดการแยกตัวของการไหล (Flow separation) ใน Diffuser หรือ Volute ที่ยังไม่พัฒนาเป็นการไหลย้อนกลับสมบูรณ์ • มีการเปลี่ยนรูปแบบการไหล (Shifting flow patterns) อย่างฉับพลัน</td><td>• ลดระยะ Gap A และกำหนดระยะ Overlap ของ Shroud ให้เหมาะสม • ออกแบบความลาดเอียงและเรขาคณิตของแต่ละ Stage ในปั๊มหลายสูบให้ต่างกันเล็กน้อย (Stage stacking variations) เพื่อกระจายการเกิด Flow separation ไม่ให้เกิดขึ้นพร้อมกัน</td></tr><tr><td>4. กราฟดิ่งลงอย่างรวดเร็วที่อัตราการไหลสูง (HCC too steep at high flow rates)</td><td>• การเร่งความเร็วของของไหลมากเกินไปใน Diffuser หรือ Volute • เกิดคาวิเทชันภายในช่องทางไหลของ Diffuser หรือ Volute</td><td>• เพิ่มพื้นที่คอ (Throat area, a) ของ Diffuser หรือ Volute</td></tr></tbody></table></div>
+<h3>ข้อตระหนักเชิงวิศวกรรมเรื่องการแลกเปลี่ยนสมรรถนะ (Trade-offs)</h3>
+<p>การปรับแต่งเรขาคณิตเพื่อแก้ไขกราฟตก (Drooping Q-H) โดยการกระตุ้นให้เกิดการไหลย้อนกลับเพิ่มขึ้นนั้น แม้จะช่วยเพิ่มเฮด ณ จุดปิดทางออก (H_{shut-off}) และทำให้กราฟเสถียรขึ้นได้ แต่ผู้เชี่ยวชาญต้องระวังผลกระทบข้างเคียง (Side effects) ที่หลีกเลี่ยงไม่ได้ คือ ประสิทธิภาพสูงสุด (\eta_{BEP}) และเฮด ณ จุดทำงานที่ดีที่สุด (H_{BEP}) อาจลดลง ซึ่งเป็นไปตามแนวคิด Optimizing Design Window</p>
+<p>การปล่อยให้ความไม่เสถียรทางไฮดรอลิกเกิดขึ้นต่อเนื่อง ไม่เพียงทำให้เส้นโค้ง Q-H เสียรูป แต่จะนำไปสู่การกัดกร่อนจากคาวิเทชันและความล้มเหลวเชิงกลของชิ้นส่วนปั๊ม</p>
+<h2 id="h-ปรากฏการณ์คาวิเทชัน-การกัดกร่อน-cavitation-erosion-และความเส">ปรากฏการณ์คาวิเทชัน การกัดกร่อน (Cavitation Erosion) และความเสียหายของอุปกรณ์</h2>
+<p>เมื่อการไหลย้อนกลับทำให้ความดันเฉพาะที่ลดต่ำลงจนถึงความดันไอน้ำ (p &lt; p_v) ฟองไอน้ำจะก่อตัวขึ้นและถูกกระแสน้ำพัดพาไปยังบริเวณที่มีความดันสูงกว่า ก่อนจะพุ่งยุบตัวอย่างรุนแรง (Implosion) ปลดปล่อย Microjets กระแทกพื้นผิวโลหะจนเกิดการกัดกร่อน (Erosion)</p>
+<h3>ตำแหน่งการเกิดคาวิเทชันบนใบพัด (Impeller Blade Cavitation Patterns)</h3>
+<p>รูปแบบและความเสียหายจากคาวิเทชันจำแนกตามตำแหน่งและสภาวะการไหลได้ 6 รูปแบบหลัก (อ้างอิง Table 4 ใน Source Context):</p>
+<ul><li>ด้านหลังใบพัด บริเวณขอบทางเข้า (Suction Side near Leading Edge): เกิดจากมุมปะทะสูง (High incidence) ในสภาวะ Partial Load หรือโปรไฟล์ขอบใบพัดไม่เหมาะสม</li><li>ด้านหลังใบพัด ภายในช่องใบพัด (Suction Side Channel Cavitation): เกิดขึ้นที่ช่วงอัตราการไหลต่ำ (Q/Q_{BEP} \approx 0.15 - 0.3) โดยเกิด Vortex Cavitation ก่อตัวขึ้นด้านท้ายของฟองอากาศขนาดใหญ่ที่เกาะติดใบพัด (Attached Cavity) กระแสวนนี้จะพัดพาฟองอากาศไป implode และกัดกร่อนเนื้อโลหะลึกเข้าไปในช่องใบพัด</li></ul>
+<ul><li>ด้านหน้าใบพัด สภาวะอัตราการไหลสูงเกินไป (Pressure Side at Run-out, Q &gt; Q_{SL}): เกิดจากมุมปะทะติดลบ (Negative incidence) เนื่องจากอัตราการไหลสูงเกินไป ทำให้เกิด Sheet cavitation ด้านหน้าใบพัด</li><li>ด้านหน้าใบพัด สภาวะ Partial Load บริเวณครึ่งนอกของความกว้างใบพัด (Q &lt; Q_{SL}): การไหลย้อนกลับสภาวะ Partial Load ทำให้เกิด Shear Flow และกระแสวน (Vortex) ในลำน้ำ ฟองอากาศใน Free stream ถูกพัดมาตกกระทบและ implode ใส่ด้านหน้าใบพัด</li></ul>
+<ul><li>ด้านหน้าใบพัด สภาวะ Partial Load บริเวณใกล้ดุมใบพัด (Pressure Side near Hub): เกิดจากการไหลย้อนกลับช่วง Partial Load ที่รุนแรงจนสร้าง มุมปะทะติดลบเฉพาะที่ขึ้นบริเวณดุมใบพัด (Negative incidence near hub) ซึ่งต้องแยกแยะออกจากกรณี High flow (Q &gt; Q_{SL}) โดยพิจารณาจากประวัติการเดินเครื่อง</li><li>บริเวณ Hub, Shroud และส่วนโค้งรัศมีมุมใบพัด (Fillet Radii &amp; Corner Vortex Cavitation): เกิดจากรัศมีส่วนโค้งมุม (Fillet radii) มีขนาดใหญ่เกินไป ร่วมกับการออกแบบมุมใบพัดไม่สอดคล้องกับทิศทางการไหลจริง ส่งผลให้เกิดกระแสวนบริเวณมุม (Corner vortex cavitation)</li></ul>
+<h3>ความล้มเหลวของชิ้นส่วนปั๊ม (Component Failure Mechanisms)</h3>
+<p>แรงกระทำทางไฮดรอลิกและความสั่นสะเทือนส่งผลให้เกิดความเสียหายใน 6 ชิ้นส่วนหลัก (อ้างอิง Table 2 ใน Source Context):</p>
+<h3>การแตกหักของใบพัด ใบผันน้ำ โบลต์ยึด หรือท่อเครื่องมือวัด (Fracture of blades, diffuser vanes, tie bolts, instrument piping):</h3>
+<ul><li>สาเหตุไฮดรอลิก: ความเค้นพลศาสตร์สูง (High dynamic stresses) ที่ถูกกระตุ้นจากพัลส์ความดันจากการกระแทกของกระแสวนท้ายใบพัด (Impulse/Wake flow impingement)</li><li>สมการความสัมพันธ์เชิงประสบการณ์ของ Gap B: ระดับพัลส์ความดันและความเค้นพลศาสตร์จะลดลงตามกฎกำลังของระยะ Gap B ดังสมการ: Dynamic Stress / Pressure Pulsation \propto (Gap B)^{-0.77} (นัยสำคัญทางวิศวกรรม: หากต้องการลดระดับพัลส์ความดันและแรงกระตุ้นลง ครึ่งหนึ่ง (50%) จะต้องขยายระยะ Gap B เพิ่มขึ้นประมาณ 2.5 เท่า)</li></ul>
+<ul><li>ข้อควรระวังในการแก้ไข: การตัดปลายใบพัดเพื่อเพิ่ม Gap B จะทำให้เฮดของปั๊มลดลง เว้นแต่จะสามารถเพิ่มความเร็วรอบ (n) ได้ และการขยายพื้นที่คอ Diffuser ไม่ควรเกิน 3%</li></ul>
+<h3>การแตกหักของแผ่นปิดข้างใบพัด (Side plate breakage):</h3>
+<ul><li>สาเหตุไฮดรอลิก: ความเค้นพลศาสตร์สูง ร่วมกับ สภาวะการกำทอน (Resonance) ซึ่งเกิดขึ้นเมื่อจำนวนใบพัด (Z_i) และใบผันน้ำ (Z_z) เข้าเงื่อนไข |Z_i - Z_z| = 2 และความถี่การกระตุ้นจากการหมุนของใบพัด (Z_i · n/60) มีค่าเข้าใกล้ความถี่ธรรมชาติ (Natural frequency) ของแผ่นปิดข้าง</li><li>แนวทางแก้ไข: ขยายระยะ Gap B, เปลี่ยนแปลงความถี่ธรรมชาติโดยเพิ่มความหนาแผ่นปิด หรือปรับเปลี่ยนจับคู่จำนวนใบพัด Z_i / Z_z</li></ul>
+<h3>ซีลทางกลล้มเหลว (Mechanical seals failure):</h3>
+<ul><li>สาเหตุไฮดรอลิก: พัลส์ความดันความถี่สูงจากคาวิเทชัน, แรงพัลส์ความดันจากการแยกตัวของการไหลย้อนกลับ, และการสั่นสะเทือนของเพลา</li><li>แนวทางแก้ไข: ลดปริมาตรช่องว่าง (Cavity volume) โดยปรับออกแบบใบพัดและทางเข้าใหม่</li></ul>
+<h3>การสึกหรอของซีลแลบิรินธ์มากเกินไป (Excessive labyrinth wear):</h3>
+<ul><li>สาเหตุไฮดรอลิก: แรงกระทำตามแนวรัศมี (F_r) สูงเกินไปจากความไม่สมมาตรของการไหลรอบใบพัด (เช่น การใช้ Single volute, ความคลาดเคลื่อนงานหล่อ, ความต้านทานในช่องทางไหลไม่เท่ากัน)</li><li>แนวทางแก้ไข: เปลี่ยนไปใช้เรือนปั๊มแบบ Double volute และกำจัดต้นเหตุความไม่สมมาตรของการไหล</li></ul>
+<h2 id="h-แบริ่งรับแรงตามแนวรัศมีล้มเหลว-failure-of-radial-bearings">แบริ่งรับแรงตามแนวรัศมีล้มเหลว (Failure of radial bearings):</h2>
+<ul><li>สาเหตุไฮดรอลิก: แรงรัศมี (F_r) สูงเกินไปร่วมกับระดับความสั่นสะเทือนรุนแรง</li><li>แนวทางแก้ไข: ลดความไม่สมมาตรของการไหลและแก้ไขปัญหา rotor dynamic ตามตารางสเปกตรัมการสั่นสะเทือน</li></ul>
+<h2 id="h-แบริ่งรับแรงตามแนวแกนล้มเหลว-failure-of-axial-bearings">แบริ่งรับแรงตามแนวแกนล้มเหลว (Failure of axial bearings):</h2>
+<ul><li>สาเหตุไฮดรอลิก: การผันผวนอย่างรุนแรงของแรงตามแนวแกน (Axial thrust excursions) ซึ่งมีสาเหตุหลักจากการสึกหรอของซีลแลบิรินธ์</li><li>กลไกเชิงลึกในปั๊มหลายสูบ (Multistage Pumps): เมื่อการรั่วไหลผ่านแลบิรินธ์เพิ่มขึ้น จะไปเปลี่ยนสัดส่วนความเร็วการหมุนของของไหล (\omega) รอบแผ่น Hub และ Shroud โดยการรั่วไหลที่สูงขึ้นจะลดความเร็วการหมุนของของไหลรอบ Hub (\omega_{hub}) แต่ไปเพิ่มความเร็วการหมุนรอบ Shroud (\omega_{shroud}) ส่งผลให้สมดุลแรงแกนเปลี่ยนทิศทางอย่างกะทันหันจนแบริ่งรับแรงแกนพังเสียหาย</li></ul>
+<ul><li>แนวทางแก้ไข: เปลี่ยนวงแหวนกันสึก (Wear rings), ปรับระยะ Gap A และกำหนดระยะ Overlap ให้ถูกต้อง</li></ul>
+<p>เพื่อให้อุปกรณ์มีอายุการใช้งานที่ยาวนาน การเข้าใจกรณีศึกษาจริงในอุตสาหกรรมจะช่วยให้มองเห็นขั้นตอนการใช้วิธีวินิจฉัยและมาตรการแก้ไขได้อย่างชัดเจน</p>
+<h3>ถอดบทเรียนกรณีศึกษา (Case Study) และสรุปแนวทางปฏิบัติ</h3>
+<h3>กรณีศึกษา: การแก้ปัญหาปั๊มน้ำป้อนหม้อน้ำ (Boiler Feed Pump Cavitation Erosion)</h3>
+<ul><li>บริบทและปัญหา: ปั๊มน้ำป้อนหม้อน้ำในโรงไฟฟ้าเครื่องหนึ่ง เดินเครื่อง ณ ภาระเต็มพิกัด (100% Load) ต่อเนื่องมากกว่า 50,000 ชั่วโมง โดยไม่เคยพบร่องรอยการกัดกร่อนจากคาวิเทชันเลย ต่อมา กระบวนการผลิตจำเป็นต้องเปลี่ยนรูปแบบการเดินเครื่องมาที่สภาวะ Partial Load โดยเดินเครื่องที่ 60% Load เป็นเวลา 1,000 ชั่วโมง และ 80% Load เป็นเวลา 1,100 ชั่วโมง ตรวจพบความเสียหายจากการกัดกร่อนบนด้านหน้าใบพัด (Pressure Side) ลึกถึง 2–4 มิลลิเมตร</li></ul>
+<ul><li>กระบวนการวินิจฉัยหน้างาน: เนื่องจากคาวิเทชันเกิดขึ้นด้าน Pressure Side ในช่วงโหลดต่ำ ทีมวิศวกรจึงตั้งสมมติฐานว่าเกิดจาก Inlet Flow Recirculation จึงได้ทำการติดตั้งเครื่องมือวัดระดับเสียงคาวิเทชัน 2 ย่านความถี่:</li><li>Fluid-borne noise (1  ถึง  180  kHz)</li></ul>
+<ul><li>Solid-borne noise (10  ถึง  180  kHz)</li></ul>
+<p>ผลการวัด (อ้างอิง Figure 2 &amp; 3): ระดับเสียงที่ 100% Flow และ 80% Flow มีค่าต่ำและใกล้เคียงกันมาก แต่ระดับเสียงพุ่งสูงขึ้นอย่างรุนแรงที่ 60% Flow ซึ่งเป็นหลักฐานยืนยันว่า การเดินเครื่องที่ 60% Load เป็นต้นเหตุของการกัดกร่อนทั้งหมด</p>
+<ul><li>มาตรการแก้ไขที่ประสบความสำเร็จ: ทีมวิศวกรได้ทำการออกแบบและติดตั้ง วงแหวนทางเข้า (Inlet Ring) ที่บริเวณตาใบพัด เพื่อควบคุมการชะลอตัวของความเร็วและลดผลกระทบของ Shear flow จากการไหลย้อนกลับ</li><li>ผลลัพธ์: ระดับเสียงคาวิเทชันทั้ง Fluid-borne และ Solid-borne noise ที่สภาวะ 60% Flow ลดลงมาจนเท่ากับระดับเสียง ณ สภาวะ 100% Flow (ตามกราฟเส้นด้าย modified) และปัญหาการกัดกร่อนหยุดลงโดยเด็ดขาด</li></ul>
+<h3>สรุปข้อคิดสำหรับผู้เรียน (Takeaway Checklist)</h3>
+<p>5 มาตรการสำคัญในการป้องกันและแก้ไขปัญหาความไม่เสถียรทางไฮดรอลิกและคาวิเทชันในระบบปั๊มอุตสาหกรรม:</p>
+<ul><li>ปรับปรุงขั้นตอนการปฏิบัติการ (Operational Procedure Optimization): หลีกเลี่ยงการรันปั๊มที่สภาวะ Partial Load ต่ำกว่า 50–60% BEP เป็นเวลานาน หากจำเป็น ต้องตรวจสอบตำแหน่ง Onset of Damaging Recirculation ของปั๊มเครื่องนั้นๆ</li><li>เพิ่มค่า NPSHA ในระบบ (Maximize NPSH Available): เพื่อเพิ่มระยะห่างความดัน ป้องกันไม่ให้ความดันเฉพาะที่ลดต่ำลงจนถึงความดันไอน้ำ (p_v)</li></ul>
+<ul><li>ลดความเร็วรอบการทำงาน (Speed Reduction via VSD): การลดความเร็วรอบเพลาลงเมื่อต้องทำงานที่อัตราการไหลต่ำ จะช่วยลดระดับความรุนแรงของคาวิเทชันและพัลส์ความดันลงอย่างมหาศาล (ตามกฎการพ้องกำลัง)</li><li>เลือกใช้วัสดุที่ทนต่อคาวิเทชันสูง (High Cavitation Resistance Materials): เลือกใช้วัสดุโครงสร้างใบพัดที่มีความทนทานต่อแรงกระแทกของคาวิเทชันสูงขึ้น เช่น Duplex Stainless Steel หรือ Cobalt-based alloys</li></ul>
+<ul><li>ปรับแต่งเรขาคณิตชิ้นส่วนทางเข้าและใบพัด (Geometric Modifications): ปรับโปรไฟล์ขอบทางเข้าใบพัด (Leading edge profiling) หรือติดตั้งอุปกรณ์จัดระเบียบการไหล เช่น Inlet Ring หรือ Back-flow Catcher เพื่อยับยั้งการหมุนวนของการไหลย้อนกลับโดยไม่สูญเสียประสิทธิภาพหลักของปั๊ม</li></ul>
+<h2 id="h-คำถามที่พบบ่อย">คำถามที่พบบ่อย</h2>
+<h3>เดินปั๊มที่อัตราการไหลต่ำกว่ากี่เปอร์เซ็นต์ BEP จึงเริ่มเสี่ยง</h3>
+<p>แนวปฏิบัติคือหลีกเลี่ยงการเดินปั๊มที่ต่ำกว่า 50–60% BEP เป็นเวลานาน เพราะช่วงนั้นคือโซนที่การไหลย้อนกลับลุกลามถึงระดับทำลาย (Onset of Damaging Recirculation) หากจำเป็นต้องเดินต่ำกว่านั้น ต้องตรวจสอบจุดเริ่มเสียหายของปั๊มแต่ละเครื่องก่อน และควรลดความเร็วรอบผ่าน VSD เพื่อลดความรุนแรงของคาวิเทชันและพัลส์ความดันลง</p>
+<h3>ทำไมปั๊มน้ำป้อนหม้อน้ำจึงสึกที่ 60% Load แต่ไม่สึกที่ 100%</h3>
+<p>ความเสียหายเกิดจากการไหลย้อนกลับด้านทางเข้าใบพัดในสภาวะ Partial Load ไม่ใช่จากภาระเต็มพิกัด ในกรณีศึกษานี้ปั๊มเดินที่ 100% Load ต่อเนื่องกว่า 50,000 ชั่วโมงโดยไม่พบรอยกัดกร่อนเลย แต่หลังเดินที่ 60% Load นาน 1,000 ชั่วโมง และ 80% Load นาน 1,100 ชั่วโมง กลับตรวจพบร่องลึก 2–4 มิลลิเมตรบนด้านหน้าใบพัด และแก้ไขได้ด้วยการติดตั้งวงแหวนทางเข้า (Inlet Ring) ที่ตาใบพัด</p>
+<h3>ขยายระยะ Gap B ช่วยลดแรงกระแทกได้มากแค่ไหน</h3>
+<p>ช่วยได้แต่ต้องขยายมากกว่าที่คาด เพราะระดับพัลส์ความดันและความเค้นพลศาสตร์ลดลงตามกฎกำลัง (Gap B)^-0.77 กล่าวคือถ้าต้องการลดแรงกระตุ้นลงครึ่งหนึ่งหรือ 50% ต้องขยายระยะ Gap B ประมาณ 2.5 เท่า ทั้งยังต้องระวังว่าการตัดปลายใบพัดเพื่อเพิ่ม Gap B จะทำให้เฮดลดลง เว้นแต่จะเพิ่มความเร็วรอบชดเชยได้</p>
+<figure class="poster"><a href="img/recirculation-warning-signs.jpg" target="_blank" rel="noopener"><img src="img/recirculation-warning-signs.jpg" alt="โปสเตอร์สรุป: Recirculation ในปั๊ม: 4 สัญญาณเตือนที่เห็นได้ก่อนปั๊มสึก" loading="lazy"></a><figcaption>โปสเตอร์สรุปบทความ — คลิกเพื่อเปิดรูปเต็ม</figcaption></figure>
+<!-- /prose -->
+<div class="authorbox">
+<div class="av">ป</div>
+<div>
+<h4>ปฏิภาณ สุขเสงี่ยม</h4>
+<p>Sales Engineer — EPS, Siamraj Public Company Limited — เขียนจากงานเลือกปั๊มและแก้ปัญหาหน้างานจริง</p>
+</div></div>
+<div class="cta-art">
+<h3>ให้ทีมวิศวกรช่วยตรวจระบบคุณไหม</h3>
+<p>ส่งข้อมูลท่อดูด ระดับน้ำ และอัตราการไหลมาให้ทีมวิศวกร FlowCore ตรวจ NPSH กับจุดทำงานให้ — ตอบกลับภายในวันทำการ</p>
+<a class="btn-art" href="../index.html#contact">ขอใบเสนอราคา</a>
+<a class="alt" href="../selector.html">ลองเลือกปั๊มเอง</a>
+</div>
+<div class="tags"><span>recirculation</span><span>สั่น</span><span>เส้นโค้งปั๊ม</span><span>คาวิเทชัน</span><span>วินิจฉัย</span><span>อาการเสีย &amp; ซ่อมบำรุง</span></div>
+</article>
+<aside class="toc"><b>ในบทความนี้</b><a href="#h-บทนำและกลไกพื้นฐาน-การไหลย้อนกลับ-flow-recirculation-ต้นตอคว">บทนำและกลไกพื้นฐาน: การไหลย้อนกลับ (Flow Recirculation) ต้นตอความไม่เสถียร</a><a href="#h-4-สัญญาณเตือนทางกายภาพ-physical-warning-signs-และการตรวจวินิ">4 สัญญาณเตือนทางกายภาพ (Physical Warning Signs) และการตรวจวินิจฉัย</a><a href="#h-การอ่านสัญญาณจากเส้นโค้งสมรรถนะ-head-capacity-q-h-curve-inst">การอ่านสัญญาณจากเส้นโค้งสมรรถนะ (Head/Capacity (Q-H) Curve Instabilities)</a><a href="#h-ปรากฏการณ์คาวิเทชัน-การกัดกร่อน-cavitation-erosion-และความเส">ปรากฏการณ์คาวิเทชัน การกัดกร่อน (Cavitation Erosion) และความเสียหายของอุปกรณ์</a><a href="#h-แบริ่งรับแรงตามแนวรัศมีล้มเหลว-failure-of-radial-bearings">แบริ่งรับแรงตามแนวรัศมีล้มเหลว (Failure of radial bearings):</a><a href="#h-แบริ่งรับแรงตามแนวแกนล้มเหลว-failure-of-axial-bearings">แบริ่งรับแรงตามแนวแกนล้มเหลว (Failure of axial bearings):</a><a href="#h-คำถามที่พบบ่อย">คำถามที่พบบ่อย</a><div class="peers"><b>บทความในหมวดเดียวกัน</b><a href="bearing-preload-dacb.html">ตลับลูกปืน DACB: วางทิศทางและตั้ง Preload ให้ไม่พังก่อนกำหนด</a><a href="internal-recirculation.html">Recirculation ในปั๊ม: อาการ เกณฑ์ค่า S และการดัดแปลงเรือนปั๊ม</a><a href="venting-air-lock.html">ไล่อากาศในปั๊ม: ทำไม "primed" แล้วยังมีลมค้างในเรือนปั๊ม</a><a href="pump-care-storage.html">เก็บปั๊มหอยโข่งให้ยังใช้งานได้: กฎเหล็ก 3 ข้อ ตั้งแต่ขนย้ายถึงเดินเครื่องแรก</a></div></aside>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="fbottom" style="border-top:1px solid var(--line);margin-top:40px;padding:22px 0;font-size:13px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px">
+      <span>© 2026 Siamraj Public Company Limited · FlowCore</span>
+      <span>ตัวเลขเส้นโค้งอ้างอิงจากผลทดสอบผู้ผลิต · ควรยืนยันด้วยโปรแกรมเลือกปั๊ม</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

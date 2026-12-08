@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Canned Motor Pump ในงานเคมี: ความเสี่ยงที่ต้องเฝ้า และอุปกรณ์วินิจฉัย | Pump Guru — FlowCore</title>
+<meta name="description" content="Canned motor pump ตัดปัญหาซีลรั่วได้ แต่ย้ายความเสี่ยงไปที่ขดลวด ปลอกกั้น และการระบายความร้อน บทความนี้แยกอันตรายจากคุณสมบัติสารเคมี ความเสี่ยงจากการเดินนอกสภาวะ และอุปกรณ์ตรวจวัดที่ต้องมีเพื่อจับอาการก่อนขดลวดไหม้">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+<style>
+.art-hero{padding:44px 0 8px;background:linear-gradient(180deg,#F4F7F9 0%,#fff 100%);border-bottom:1px solid var(--line)}
+.art-hero .eyebrow{display:inline-block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--aqua);font-weight:600;margin-bottom:12px}
+.art-hero h1{font-size:clamp(26px,3.4vw,40px);line-height:1.28;max-width:900px;color:var(--navy)}
+.art-meta{display:flex;flex-wrap:wrap;gap:18px;margin-top:18px;font-size:13px;color:var(--muted)}
+.art-meta .pill{background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-weight:600;color:var(--navy)}
+.crumb{font-size:13px;color:var(--muted);padding:16px 0 0}
+.crumb a{color:var(--blue)}
+.art-wrap{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:48px;padding:36px 0 64px;align-items:start}
+@media(max-width:900px){.art-wrap{grid-template-columns:1fr;gap:24px} aside.toc{display:none}}
+article.prose{max-width:760px;font-size:16.5px}
+article.prose h2{margin:38px 0 14px;font-size:clamp(20px,2.2vw,26px);line-height:1.35;color:var(--navy);scroll-margin-top:90px}
+article.prose h3{margin:26px 0 10px;font-size:18px;color:var(--navy)}
+article.prose p{margin:0 0 16px}
+article.prose>p:first-of-type{font-size:17.5px;background:#F4F7F9;border-left:3px solid var(--aqua);padding:16px 20px;border-radius:0 4px 4px 0}
+article.prose ul,article.prose ol{margin:0 0 18px 22px}
+article.prose li{margin-bottom:8px}
+article.prose blockquote{margin:0 0 18px;padding:12px 18px;border-left:3px solid var(--blue-brand);background:#F4F7F9;color:#33475a}
+article.prose code{font-family:"IBM Plex Mono",monospace;font-size:.92em;background:#EEF3F7;padding:1px 6px;border-radius:3px}
+article.prose pre{background:#0F2233;color:#E8F0F6;padding:16px;border-radius:5px;overflow-x:auto;margin:0 0 18px}
+article.prose pre code{background:none;color:inherit;padding:0}
+.tblwrap{overflow-x:auto;margin:0 0 22px;border:1px solid var(--line);border-radius:5px}
+article.prose table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:420px}
+article.prose th{background:var(--navy);color:#fff;text-align:left;padding:10px 14px;font-weight:600}
+article.prose td{padding:9px 14px;border-top:1px solid var(--line)}
+article.prose tbody tr:nth-child(even){background:#FAFCFD}
+aside.toc{position:sticky;top:96px;font-size:13.5px;border-left:1px solid var(--line);padding-left:18px}
+aside.toc b{display:block;margin-bottom:10px;color:var(--navy);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+aside.toc a{display:block;padding:5px 0;color:var(--muted);line-height:1.45;border-left:2px solid transparent;padding-left:10px;margin-left:-12px}
+aside.toc a:hover{color:var(--blue);border-left-color:var(--aqua)}
+.authorbox{margin:40px 0 0;padding:20px;border:1px solid var(--line);border-radius:6px;background:#fff;display:flex;gap:16px;align-items:flex-start}
+.authorbox .av{flex:0 0 52px;height:52px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:18px}
+.authorbox h4{font-size:15px;color:var(--navy);margin-bottom:4px}
+.authorbox p{font-size:13.5px;color:var(--muted);margin:0}
+.cta-art{margin:36px 0 0;padding:26px;border-radius:6px;background:var(--navy);color:#fff}
+.cta-art h3{color:#fff;margin:0 0 8px;font-size:20px}
+.cta-art p{color:#C9D6E2;font-size:14.5px;margin:0 0 16px}
+.cta-art .btn-art{display:inline-flex;align-items:center;height:42px;padding:0 20px;border-radius:4px;background:var(--aqua);color:#fff;font-weight:600;font-size:14.5px;margin-right:10px}
+.cta-art a.alt{color:#fff;text-decoration:underline;font-size:14.5px}
+.tags{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-size:12.5px;background:#EEF3F7;color:#33475a;border-radius:999px;padding:4px 12px}
+.art-band{background:#EEF3F7;border-bottom:1px solid var(--line);overflow:hidden}
+.art-band img{display:block;width:100%;height:clamp(190px,26vw,360px);object-fit:cover;object-position:center 18%}
+.poster{margin:40px 0 0;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fff}
+.poster img{display:block;width:100%;height:auto}
+.poster figcaption{font-size:13px;color:var(--muted);padding:10px 14px;border-top:1px solid var(--line);background:#FAFCFD}
+.fig{margin:0 0 22px}
+.fig img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:5px}
+.fig figcaption{font-size:13px;color:var(--muted);padding-top:8px}
+.peers{margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+.peers b{display:block;margin-bottom:8px;color:var(--navy);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.peers a{display:block;padding:4px 0;color:var(--muted);font-size:13px;line-height:1.45}
+.peers a:hover{color:var(--blue)}
+</style>
+<!-- calc-assets -->
+<!-- ai-layer:start (generated by scripts/build_ai_layer.py) -->
+<!-- AI/LLM layer: llms.txt · llms-full.txt · md/ · JSON-LD -->
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta name="author" content="Siamraj Public Company Limited">
+<link rel="alternate" type="text/markdown" href="../md/guru/canned-motor-pump-risks.md">
+<link rel="canonical" href="https://www.flowcore-waterpump.com/guru/canned-motor-pump-risks.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="FlowCore — Siamraj PLC">
+<meta property="og:title" content="Canned Motor Pump ในงานเคมี: ความเสี่ยงที่ต้องเฝ้า และอุปกรณ์วินิจฉัย | Pump Guru — FlowCore">
+<meta property="og:description" content="Canned motor pump ตัดปัญหาซีลรั่วได้ แต่ย้ายความเสี่ยงไปที่ขดลวด ปลอกกั้น และการระบายความร้อน บทความนี้แยกอันตรายจากคุณสมบัติสารเคมี ความเสี่ยงจากการเดินนอกสภาวะ และอุปกรณ์ตรวจวัดที่ต้องมีเพื่อจับอาการก่อนขดลวดไหม้">
+<meta property="og:url" content="https://www.flowcore-waterpump.com/guru/canned-motor-pump-risks.html">
+<meta property="og:image" content="https://www.flowcore-waterpump.com/guru/img/canned-motor-pump-risks.jpg">
+<meta name="twitter:image" content="https://www.flowcore-waterpump.com/guru/img/canned-motor-pump-risks.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Canned Motor Pump ในงานเคมี: ความเสี่ยงที่ต้องเฝ้า และอุปกรณ์วินิจฉัย | Pump Guru — FlowCore">
+<meta name="twitter:description" content="Canned motor pump ตัดปัญหาซีลรั่วได้ แต่ย้ายความเสี่ยงไปที่ขดลวด ปลอกกั้น และการระบายความร้อน บทความนี้แยกอันตรายจากคุณสมบัติสารเคมี ความเสี่ยงจากการเดินนอกสภาวะ และอุปกรณ์ตรวจวัดที่ต้องมีเพื่อจับอาการก่อนขดลวดไหม้">
+<link rel="alternate" type="application/rss+xml" title="Pump Guru — FlowCore" href="https://www.flowcore-waterpump.com/feed.xml">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://www.flowcore-waterpump.com/#organization",
+   "name": "Siamraj Public Company Limited",
+   "alternateName": "FlowCore",
+   "email": "pump@siamrajplc.com",
+   "telephone": "02 743 5010",
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "289/9 Moo 10, Old Rain Way Road, Samrong, Phrapradaeng, Samutprakarn 10130",
+    "addressLocality": "Samut Prakan",
+    "addressCountry": "TH"
+   },
+   "url": "https://www.flowcore-waterpump.com/"
+  },
+  {
+   "@type": "BlogPosting",
+   "headline": "Canned Motor Pump ในงานเคมี: ความเสี่ยงที่ต้องเฝ้า และอุปกรณ์วินิจฉัย",
+   "description": "Canned motor pump ตัดปัญหาซีลรั่วได้ แต่ย้ายความเสี่ยงไปที่ขดลวด ปลอกกั้น และการระบายความร้อน บทความนี้แยกอันตรายจากคุณสมบัติสารเคมี ความเสี่ยงจากการเดินนอกสภาวะ และอุปกรณ์ตรวจวัดที่ต้องมีเพื่อจับอาการก่อนขดลวดไหม้",
+   "inLanguage": "th-TH",
+   "datePublished": "2026-12-15",
+   "dateModified": "2026-12-15",
+   "author": {
+    "@type": "Person",
+    "name": "ปฏิภาณ สุขเสงี่ยม",
+    "jobTitle": "Sales Engineer — EPS, Siamraj Public Company Limited",
+    "worksFor": {
+     "@id": "https://www.flowcore-waterpump.com/#organization"
+    }
+   },
+   "publisher": {
+    "@id": "https://www.flowcore-waterpump.com/#organization"
+   },
+   "articleSection": "ปั๊มไร้ซีล & สารเคมี",
+   "keywords": "canned motor pump มีความเสี่ยงอะไรบ้าง",
+   "isPartOf": {
+    "@id": "https://www.flowcore-waterpump.com/guru/#blog"
+   },
+   "audience": {
+    "@type": "Audience",
+    "audienceType": "Thai engineers and maintenance technicians",
+    "geographicArea": {
+     "@type": "Country",
+     "name": "Thailand"
+    }
+   },
+   "about": [
+    {
+     "@type": "Thing",
+     "name": "Centrifugal pump"
+    },
+    {
+     "@type": "Thing",
+     "name": "Net positive suction head"
+    }
+   ],
+   "image": [
+    "https://www.flowcore-waterpump.com/guru/img/canned-motor-pump-risks.jpg"
+   ],
+   "@id": "https://www.flowcore-waterpump.com/guru/canned-motor-pump-risks.html#article",
+   "url": "https://www.flowcore-waterpump.com/guru/canned-motor-pump-risks.html",
+   "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://www.flowcore-waterpump.com/guru/canned-motor-pump-risks.html"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "inLanguage": "th-TH",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "ทำไม canned motor pump ต้องมีของเหลวไหลเวียนภายในมอเตอร์",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "เพราะปั๊มประเภทนี้ไม่มีซีลกันรั่วภายนอก จึงใช้น้ำเคมีส่วนหนึ่งที่สูบส่งหมุนเวียนกลับเข้าห้องโรเตอร์เพื่อหล่อลื่นแบริ่งและระบายความร้อนให้มอเตอร์โดยตรง ของเหลวจึงต้องคงสภาพเป็นของเหลวตลอดเวลา หากเกิดการเดือด แข็งตัว หรือกลายเป็นโพลิเมอร์ ฟิล์มหล่อลื่นจะถูกทำลายและปั๊มล้มเหลวอย่างรวดเร็ว"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "canned motor pump เดินใกล้จุดปิดได้ไหม",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "ทำได้แต่ต้องมีมาตรการป้องกัน เพราะที่อัตราการไหลต่ำความร้อนจากมอเตอร์จะสะสมในน้ำเคมีหมุนเวียนจนสารเสี่ยงเดือดและฟิล์มหล่อลื่นแบริ่งเสียหาย วิธีที่ใช้คือติดตั้งรูระบายย้อนกลับ (By-pass orifice) เพื่อรักษาอัตราการหมุนเวียนขั้นต่ำอย่างต่อเนื่อง"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "หุ้มฉนวนกันความร้อนที่ตัวปั๊มทำให้มอเตอร์ร้อนเกินได้หรือไม่",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "ได้ หากไม่ได้วิเคราะห์การระบายความร้อนก่อน ฉนวนที่หุ้มเรือนปั๊มอาจขัดขวางการระบายความร้อนตามธรรมชาติและทำให้เกิดปัญหาความร้อนสะสมในมอเตอร์จนฉลากหุ้มขดลวดเสื่อมสภาพ ก่อนติดตั้งฉนวนจึงควรประเมินร่วมกับอุปกรณ์ควบคุมอุณหภูมิ เช่น เสื้อน้ำเย็นหรืออุปกรณ์แลกเปลี่ยนความร้อน"
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://www.flowcore-waterpump.com/index.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Pump Guru — Canned Motor Pump ในงานเคมี: ความเสี่ยงที่ต้องเฝ้า และอุปกรณ์วินิจฉัย",
+     "item": "https://www.flowcore-waterpump.com/guru/canned-motor-pump-risks.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<!-- ai-layer:end -->
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="../index.html"><img src="../flowcore-logo.png" alt="FlowCore"></a>
+    <nav class="nav-links">
+      <a href="../index.html#products">ผลิตภัณฑ์</a>
+      <a href="../selector.html">โปรแกรมเลือกปั๊ม</a>
+      <a href="../tdh.html">คำนวณ TDH</a>
+      <a href="index.html">Pump Guru</a>
+      <a href="calculators.html">เครื่องมือคำนวณ</a>
+      <a href="../index.html#contact">ติดต่อ</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-ghost" href="../index.html#contact">ขอใบเสนอราคา</a>
+      <a class="btn btn-primary" href="../selector.html">เลือกปั๊ม</a>
+    </div>
+  </div>
+</header>
+
+<div class="art-hero"><div class="wrap">
+<div class="crumb"><a href="../index.html">หน้าแรก</a> › <a href="index.html">Pump Guru</a> › <a href="index.html#c-sealless">ปั๊มไร้ซีล &amp; สารเคมี</a></div>
+<span class="eyebrow" style="margin-top:18px">ปั๊มไร้ซีล &amp; สารเคมี</span>
+<h1>Canned Motor Pump ในงานเคมี: ความเสี่ยงที่ต้องเฝ้า และอุปกรณ์วินิจฉัย</h1>
+<div class="art-meta">
+<span class="pill">ปั๊มไร้ซีล &amp; สารเคมี</span>
+<span>อ่านประมาณ 13 นาที</span>
+<span>โดย ปฏิภาณ สุขเสงี่ยม</span>
+<span>ปรับปรุง 2026-12-15</span>
+</div>
+</div></div>
+
+<div class="wrap art-wrap">
+<article class="prose">
+<h2 id="h-บทนำ-ทำความรู้จักกับ-canned-motor-pump-และความสำคัญในการใช้ง">บทนำ: ทำความรู้จักกับ Canned Motor Pump และความสำคัญในการใช้งาน</h2>
+<p>ปั๊มมอเตอร์แบบกระป๋อง หรือ Canned Motor Pump (CMP) จัดเป็นปั๊มประเภทไร้ซีล (Sealless Pump) ที่ออกแบบมาเพื่อแก้ปัญหาเฉพาะทางในการสูบส่งของเหลวเคมีอันตราย ของเหลวที่มีมูลค่าสูง หรือสารระเหยง่าย โดยใช้โครงสร้างปิดผนึกสมบูรณ์ไร้รอยต่อของเพลาเดินเครื่อง ซึ่งแตกต่างจากปั๊มเคมีทั่วไปแบบมีซีลเชิงกล (Mechanical Seal)</p>
+<p>ในมุมมองวิศวกรรมการออกแบบและบริหารจัดการต้นทุน คุณค่าของการเลือกใช้ Canned Motor Pump สรุปได้สองมิติหลัก:</p>
+<ul><li>คุณค่าที่จับต้องและคำนวณมูลค่าได้ตรงตามจริง: การใช้ปั๊มไร้ซีลสามารถ ขจัดปัญหาการรั่วไหลและการปล่อยสารเคมีสู่ภายนอกได้อย่างเด็ดขาด (Elimination of leakage and emissions) ซึ่งช่วยประหยัดต้นทุนจากการสูญเสียเคมีภัณฑ์ราคาแพง โดยสามารถคำนวณเปรียบเทียบเป็นมูลค่าตัวเงินที่ประหยัดได้ชัดเจนเมื่อเทียบกับปั๊มแบบมีซีล</li><li>คุณค่าเชิงคุณภาพและสังคมที่วัดมูลค่าเป็นตัวเงินได้ยาก: ช่วย ลดค่าใช้จ่ายในการดูแลรักษาความสะอาดและบำรุงรักษาพื้นที่ (Housekeeping costs), ยกระดับความปลอดภัยในโรงงาน (Safety), ขจัดปัญหากลิ่นรบกวน (Odor control) ตลอดจน สร้างความมั่นใจและความสัมพันธ์อันดีกับชุมชนและพนักงาน (Public and employee relations)</li></ul>
+<p>กลไกทางวิศวกรรมพื้นฐานที่ผู้ปฏิบัติงานต้องเข้าใจ: ปั๊มประเภทนี้ไม่มีซีลกันรั่วภายนอก แต่จะใช้น้ำเคมีส่วนหนึ่งที่สูบส่งหมุนเวียนกลับเข้ามาภายในห้องโรเตอร์เพื่อทำหน้าที่ หล่อลื่นแบริ่ง (Bearing lubrication) และ ระบายความร้อนให้มอเตอร์ (Motor cooling loop) โดยตรง ด้วยกลไกการทำงานนี้ สภาพทางกายภาพและพฤติกรรมของสารเคมีจึงส่งผลต่อสมรรถนะและความเสถียรของเครื่องจักรโดยตรง</p>
+<p>การเข้าใจกลไกการหมุนเวียนของเหลวภายในเป็นเพียงจุดเริ่มต้น ทว่าการใช้งาน Canned Motor Pump ให้ประสบความสำเร็จและยาวนาน จำเป็นต้องวิเคราะห์พฤติกรรมและคุณสมบัติทางเคมีของสารที่จะสูบส่งอย่างลึกซึ้ง เพื่อป้องกันความเสียหายร้ายแรงที่อาจเกิดขึ้นภายในตัวปั๊ม</p>
+<h2 id="h-คุณสมบัติทางเคมีที่ต้องเฝ้าระวัง-chemical-characteristics-ha">คุณสมบัติทางเคมีที่ต้องเฝ้าระวัง (Chemical Characteristics Hazards)</h2>
+<p>ผู้ใช้งานและผู้จัดจำหน่ายต้องร่วมมือกันแลกเปลี่ยนข้อมูลและดึงทรัพยากรที่มีอยู่ออกมาวิเคราะห์ล่วงหน้าว่า สารเคมีจะมีพฤติกรรมอย่างไรเมื่อเข้าไปอยู่ภายในปั๊มไร้ซีล เนื่องจากสารเคมีถูกนำไปใช้หล่อลื่นแบริ่งและระบายความร้อนหากสารเกิดการเปลี่ยนแปลงสถานะหรือคุณลักษณะ ฟิล์มหล่อลื่นที่แบริ่งจะถูกทำลายทันที นำไปสู่การล้มเหลวอย่างรวดเร็ว (Rapid failure) พฤติกรรมทางเคมี 5 ประการที่ต้องคาดการณ์และป้องกัน ได้แก่:</p>
+<ul><li>การกัดกร่อน (Corrosion): สารเคมีทำปฏิกิริยาทางเคมีกับปลอกกระป๋องกั้น (Can/Liner) แบริ่ง หรือชิ้นส่วนโครงสร้างภายใน จนทำให้ชิ้นส่วนบางลงและสูญเสียความแข็งแรง</li><li>การเดือด (Boil): สารเคมีเปลี่ยนสถานะเป็นไอภายในวงจรระบายความร้อนเนื่องจากความร้อนสะสมหรือความดันตก ทำให้เกิดโพรงไอ ขจัดฟิล์มหล่อลื่นที่แบริ่ง จนเกิดการเสียดสีแบบแห้ง</li></ul>
+<ul><li>การสลายตัว (Decompose): สารเคมีแตกตัวจากความร้อนหรือแรงเชียร์ ส่งผลให้คุณสมบัติการหล่อลื่นเปลี่ยนแปลงไป หรือเกิดก๊าซติดค้างในเรือนมอเตอร์</li><li>การแข็งตัว/จุดเยือกแข็ง (Freeze): สารเคมีเปลี่ยนสถานะเป็นของแข็งหรือตกผลึกเมื่ออุณหภูมิลดลง ทำให้แบริ่งติดขัด หรืออุดตันท่อหมุนเวียนภายใน</li></ul>
+<ul><li>การเกิดโพลิเมอร์ (Polymerize): สารเคมีรวมตัวเป็นสายโมเลกุลยาวหรือตะกอนเหนียว จับตัวเกาะติดแบริ่งและช่องระบายความร้อน ขัดขวางการหมุนของโรเตอร์อย่างรุนแรง</li></ul>
+<p>นอกจากคุณสมบัติทางเคมีของของเหลวแล้ว สภาวะการเดินเครื่อง โหมดการทำงาน และสภาพแวดล้อมในการติดตั้ง ถือเป็นปัจจัยวิกฤตทางอุทกศาสตร์ที่ต้องนำมาประเมินร่วมกันอย่างหลีกเลี่ยงไม่ได้</p>
+<h2 id="h-โหมดการทำงาน-สภาพแวดล้อม-และความเสี่ยงทางอุทกศาสตร์-applicat">โหมดการทำงาน สภาพแวดล้อม และความเสี่ยงทางอุทกศาสตร์ (Application &amp; Operating Risks)</h2>
+<p>การวิเคราะห์ลักษณะการใช้งานต้องประเมินวัตถุประสงค์ของกระบวนการอย่างครอบคลุม เช่น งานส่งถ่าย (Transfer), งานดึงน้ำควบแน่นกลับ (Condensate return), งานต้มซ้ำ (Reboiler) หรือการทำงานเป็นงวด (Batch operation) รวมถึงรูปแบบการเดินเครื่องว่าเป็นการทำงาน แบบต่อเนื่อง (Continuous) หรือ เป็นช่วงๆ (Intermittent) ตลอดจนสภาพแวดล้อมการติดตั้งว่าอยู่ใน พื้นที่ห่างไกล (Remote), ตากแดดตากฝน (Exposed to the elements) หรือ พื้นที่อันตรายที่เสี่ยงต่อการระเบิด (Hazardous location)</p>
+<p>คำถามสำคัญทางวิศวกรรมที่ต้องตอบให้ได้คือ "อัตราการไหลมีโอกาสแกว่งตัวครอบคลุมตลอดเส้นโค้งสมรรถนะ (Can the flow range over the complete curve?) หรือไม่" การเดินปั๊ม ณ จุดสุดทางของเส้นโค้งสมรรถนะก่อให้เกิดความเสี่ยงทางอุทกศาสตร์รุนแรง ดังเปรียบเทียบในตาราง:</p>
+<div class="tblwrap"><table><thead><tr><th>สภาวะการทำงานวิกฤต</th><th>ผลกระทบและความเสี่ยง (Impact)</th><th>แนวทางแก้ไขและป้องกัน (Solution / Prevention)</th></tr></thead><tbody><tr><td>สภาวะใกล้จุดปิด (Close to shut-off)</td><td>อัตราการไหลต่ำเกินไป ส่งผลให้ความร้อนจากมอเตอร์สะสมในน้ำเคมีหมุนเวียน สารเคมีเสี่ยงต่อการเดือด ฟิล์มหล่อลื่นแบริ่งเสียหาย</td><td>ติดตั้งรูระบายย้อนกลับ (By-pass orifice) เพื่อรักษาระดับอัตราการหมุนเวียนขั้นต่ำอย่างต่อเนื่อง ป้องกันความร้อนสะสม</td></tr><tr><td>สภาวะอัตราไหลสูงสุดขอบขวา (Extreme right of the curve)</td><td>อัตราการไหลสูงเกินไป ทำให้ค่า NPSH ที่ระบบมี (NPSHa) ต่ำกว่าที่ปั๊มต้องการ (NPSHr) เกิดโพรงไอน้ำ (Cavitation) แบริ่งรับแรงแกนสูงเกินพิกัด ชิ้นส่วนชำรุดเสียหาย</td><td>ประเมินความต้องการกระบวนการร่วมกับคุณสมบัติของเหลว เพื่อควบคุมสภาวะทำงาน และทำการ ปรับแต่ง/ดัดแปลงปั๊ม (Pump modifications) ให้เหมาะสม</td></tr></tbody></table></div>
+<p>เมื่อสามารถวิเคราะห์สภาวะการทำงานและความเสี่ยงทางอุทกศาสตร์ได้อย่างครบถ้วนแล้ว ขั้นตอนต่อไปคือการตกลงเลือกใช้อุปกรณ์วินิจฉัยและอุปกรณ์ควบคุมอุณหภูมิที่เหมาะสมเพื่อเฝ้าระวังระบบ</p>
+<h2 id="h-ระบบอุปกรณ์วินิจฉัยและอุปกรณ์ควบคุม-diagnostics-control-devi">ระบบอุปกรณ์วินิจฉัยและอุปกรณ์ควบคุม (Diagnostics &amp; Control Devices)</h2>
+<p>เพื่อความมั่นใจในความคุ้มค่าและความปลอดภัย ผู้ใช้งานและผู้จัดจำหน่ายต้องตกลงร่วมกันในการติดตั้งอุปกรณ์วินิจฉัยและอุปกรณ์ควบคุมสภาพแวดล้อมที่สอดคล้องกับพฤติกรรมสารเคมี:</p>
+<h3>อุปกรณ์วินิจฉัย (Diagnostic Devices)</h3>
+<ul><li>อุปกรณ์ตรวจจับการสึกหรอของแบริ่ง (Bearing wear monitors)</li><li>อุปกรณ์ระบุทิศทางการหมุนของโรเตอร์ (Rotation indicators)</li></ul>
+<ul><li>อุปกรณ์วินิจฉัยสภาพมอเตอร์ (Motor diagnostic devices)</li><li>เซนเซอร์วัดอุณหภูมิแบริ่ง (Bearing temperature sensors)</li></ul>
+<ul><li>เซนเซอร์ตรวจจับการรั่วไหลเข้าสู่เรือนมอเตอร์ชั้นนอก (Leak sensors)</li><li>เซนเซอร์วัดอัตราการไหลในวงจร (Flow sensors)</li></ul>
+<h3>อุปกรณ์ควบคุมอุณหภูมิและกระบวนการ (Control Devices)</h3>
+<ul><li>เสื้อน้ำเย็นหรือเสื้อไอน้ำทวนอุณหภูมิ (Water or steam jacket)</li><li>อุปกรณ์แลกเปลี่ยนความร้อนแบบระบายความร้อนด้วยน้ำ (Water-cooled heat exchanger)</li></ul>
+<ul><li>อุปกรณ์แลกเปลี่ยนความร้อนในท่อหมุนเวียนภายนอก (Heat exchanger in the circulation line)</li><li>การหุ้มเสื้อทวนอุณหภูมิครอบคลุมทั้งตัวปั๊มและมอเตอร์ (Complete jacketing of the pump and motor)</li></ul>
+<p>ข้อควรระวังสำคัญเรื่องอุณหภูมิ: ในกรณีที่มีการติดตั้งฉนวนกันความร้อน (Insulation) หุ้มเรือนปั๊ม ต้องวิเคราะห์อย่างรอบคอบว่า ฉนวนดังกล่าวจะขัดขวางการระบายความร้อนธรรมชาติ และก่อให้เกิดปัญหาความร้อนสะสมในมอเตอร์ (Motor heat problems) จนฉลากหุ้มขดลวดมอเตอร์เสื่อมสภาพหรือไม่</p>
+<p>การเลือกใช้อุปกรณ์เฝ้าระวังที่ถูกต้องจะสมบูรณ์ได้ ต้องเชื่อมโยงเข้ากับกลยุทธ์การบำรุงรักษาเชิงป้องกัน เพื่อสร้างความคุ้มค่าและอายุการใช้งานที่ยาวนาน</p>
+<h2 id="h-กลยุทธ์การบำรุงรักษาและบทสรุปเพื่อการใช้งานที่ยั่งยืน-mainte">กลยุทธ์การบำรุงรักษาและบทสรุปเพื่อการใช้งานที่ยั่งยืน (Maintenance &amp; Summary Checklist)</h2>
+<p>ปัจจัยสุดท้ายที่มีความสำคัญสูงสุดคือ แผนการบำรุงรักษา (Planned Maintenance Program) ผู้ใช้งานและผู้จัดจำหน่ายต้องนำข้อมูลประสบการณ์ร่วมกัน (User's and supplier's experience) มาประเมินว่า สารเคมีชนิดนั้นๆ ในโหมดการทำงานดังกล่าว จำเป็นต้องกำหนด รอบการบำรุงรักษาที่ถี่กว่าปกติ (More frequent maintenance intervals than normal) หรือไม่</p>
+<p>การตรวจสอบและเปลี่ยนชิ้นส่วนสึกหรอที่มีราคาไม่แพง เช่น แบริ่ง (Bearings) และ ปะเก็น (Gaskets) ตามกำหนดเวลาอย่างเคร่งครัด สามารถป้องกันการเสียหายรุนแรงแบบพังทลาย (Major failure) ของตัวโรเตอร์และสเตเตอร์ ซึ่งจะช่วยประหยัดค่าใช้จ่ายในระยะยาวได้อย่างมหาศาล</p>
+<h3>Checklist สรุปความรู้สำหรับการวิเคราะห์และทบทวนก่อนการใช้งานจริง:</h3>
+<ul><li>การวิเคราะห์ล่วงหน้าก่อนการติดตั้ง (Up-front Analysis): หัวใจสำคัญที่สุดของการประหยัดค่าใช้จ่ายระยะยาว (Long-term savings) คือการวิเคราะห์ลักษณะการใช้งาน สภาพกระบวนการ และพฤติกรรมสารเคมีอย่างถี่ถ้วนตั้งแต่ขั้นวางแผน โดยอาศัยความเชี่ยวชาญในผลิตภัณฑ์ของผู้จัดจำหน่าย (Supplier's knowledge)</li><li>การประเมินกลไกพฤติกรรมสารเคมี 5 ประการ: ตรวจสอบและคาดการณ์พฤติกรรมของสารเคมี ได้แก่ การกัดกร่อน, การเดือด, การสลายตัว, การแข็งตัว, และการเกิดโพลิเมอร์ ซึ่งส่งผลกระทบโดยตรงต่อวงจรน้ำหมุนเวียนหล่อลื่นแบริ่งและระบายความร้อนมอเตอร์</li></ul>
+<ul><li>การวิเคราะห์เส้นโค้งสมรรถนะและปรับแต่งปั๊ม (Curve &amp; Pump Modifications): ประเมินว่าอัตราการไหลมีการแกว่งตัวครอบคลุมตลอดเส้นโค้งสมรรถนะหรือไม่ หากต้องทำงานใกล้จุดปิด (Close to shut-off) ต้องติดตั้ง By-pass orifice หรือหากทำงานขอบขวา (Extreme right) ต้องดัดแปลงปั๊มเพื่อป้องกัน Cavitation</li><li>กำหนดรอบการบำรุงรักษาจากประสบการณ์ร่วม (Experience-based Maintenance Intervals): ใช้ประสบการณ์ร่วมของผู้ใช้งานและผู้ขายในการพิจารณากำหนดรอบบำรุงรักษาที่ถี่กว่าปกติ รุดเปลี่ยนแบริ่งและปะเก็นตามระยะเพื่อป้องกันความเสียหายใหญ่ต่อมอเตอร์</li></ul>
+<h2 id="h-คำถามที่พบบ่อย">คำถามที่พบบ่อย</h2>
+<h3>ทำไม canned motor pump ต้องมีของเหลวไหลเวียนภายในมอเตอร์</h3>
+<p>เพราะปั๊มประเภทนี้ไม่มีซีลกันรั่วภายนอก จึงใช้น้ำเคมีส่วนหนึ่งที่สูบส่งหมุนเวียนกลับเข้าห้องโรเตอร์เพื่อหล่อลื่นแบริ่งและระบายความร้อนให้มอเตอร์โดยตรง ของเหลวจึงต้องคงสภาพเป็นของเหลวตลอดเวลา หากเกิดการเดือด แข็งตัว หรือกลายเป็นโพลิเมอร์ ฟิล์มหล่อลื่นจะถูกทำลายและปั๊มล้มเหลวอย่างรวดเร็ว</p>
+<h3>canned motor pump เดินใกล้จุดปิดได้ไหม</h3>
+<p>ทำได้แต่ต้องมีมาตรการป้องกัน เพราะที่อัตราการไหลต่ำความร้อนจากมอเตอร์จะสะสมในน้ำเคมีหมุนเวียนจนสารเสี่ยงเดือดและฟิล์มหล่อลื่นแบริ่งเสียหาย วิธีที่ใช้คือติดตั้งรูระบายย้อนกลับ (By-pass orifice) เพื่อรักษาอัตราการหมุนเวียนขั้นต่ำอย่างต่อเนื่อง</p>
+<h3>หุ้มฉนวนกันความร้อนที่ตัวปั๊มทำให้มอเตอร์ร้อนเกินได้หรือไม่</h3>
+<p>ได้ หากไม่ได้วิเคราะห์การระบายความร้อนก่อน ฉนวนที่หุ้มเรือนปั๊มอาจขัดขวางการระบายความร้อนตามธรรมชาติและทำให้เกิดปัญหาความร้อนสะสมในมอเตอร์จนฉลากหุ้มขดลวดเสื่อมสภาพ ก่อนติดตั้งฉนวนจึงควรประเมินร่วมกับอุปกรณ์ควบคุมอุณหภูมิ เช่น เสื้อน้ำเย็นหรืออุปกรณ์แลกเปลี่ยนความร้อน</p>
+<figure class="poster"><a href="img/canned-motor-pump-risks.jpg" target="_blank" rel="noopener"><img src="img/canned-motor-pump-risks.jpg" alt="โปสเตอร์สรุป: Canned Motor Pump ในงานเคมี: ความเสี่ยงที่ต้องเฝ้า และอุปกรณ์วินิจฉัย" loading="lazy"></a><figcaption>โปสเตอร์สรุปบทความ — คลิกเพื่อเปิดรูปเต็ม</figcaption></figure>
+<!-- /prose -->
+<div class="authorbox">
+<div class="av">ป</div>
+<div>
+<h4>ปฏิภาณ สุขเสงี่ยม</h4>
+<p>Sales Engineer — EPS, Siamraj Public Company Limited — เขียนจากงานเลือกปั๊มและแก้ปัญหาหน้างานจริง</p>
+</div></div>
+<div class="cta-art">
+<h3>ให้ทีมวิศวกรช่วยตรวจระบบคุณไหม</h3>
+<p>ส่งข้อมูลท่อดูด ระดับน้ำ และอัตราการไหลมาให้ทีมวิศวกร FlowCore ตรวจ NPSH กับจุดทำงานให้ — ตอบกลับภายในวันทำการ</p>
+<a class="btn-art" href="../index.html#contact">ขอใบเสนอราคา</a>
+<a class="alt" href="../selector.html">ลองเลือกปั๊มเอง</a>
+</div>
+<div class="tags"><span>canned motor</span><span>ขดลวด</span><span>sealless</span><span>ตรวจวัด</span><span>ระบายความร้อน</span><span>ปั๊มไร้ซีล &amp; สารเคมี</span></div>
+</article>
+<aside class="toc"><b>ในบทความนี้</b><a href="#h-บทนำ-ทำความรู้จักกับ-canned-motor-pump-และความสำคัญในการใช้ง">บทนำ: ทำความรู้จักกับ Canned Motor Pump และความสำคัญในการใช้งาน</a><a href="#h-คุณสมบัติทางเคมีที่ต้องเฝ้าระวัง-chemical-characteristics-ha">คุณสมบัติทางเคมีที่ต้องเฝ้าระวัง (Chemical Characteristics Hazards)</a><a href="#h-โหมดการทำงาน-สภาพแวดล้อม-และความเสี่ยงทางอุทกศาสตร์-applicat">โหมดการทำงาน สภาพแวดล้อม และความเสี่ยงทางอุทกศาสตร์ (Application &amp; Operating Risks)</a><a href="#h-ระบบอุปกรณ์วินิจฉัยและอุปกรณ์ควบคุม-diagnostics-control-devi">ระบบอุปกรณ์วินิจฉัยและอุปกรณ์ควบคุม (Diagnostics &amp; Control Devices)</a><a href="#h-กลยุทธ์การบำรุงรักษาและบทสรุปเพื่อการใช้งานที่ยั่งยืน-mainte">กลยุทธ์การบำรุงรักษาและบทสรุปเพื่อการใช้งานที่ยั่งยืน (Maintenance &amp; Summary Checklist)</a><a href="#h-คำถามที่พบบ่อย">คำถามที่พบบ่อย</a><div class="peers"><b>บทความในหมวดเดียวกัน</b><a href="sealless-pump-selection.html">ปั๊มไร้ซีล: Canned Motor กับ Magnetic Drive ต่างกันตรงไหน และเลือกแบบไหน</a><a href="sealless-hazardous-area.html">ปั๊มไร้ซีลในพื้นที่อันตราย: การแบ่งพื้นที่ตาม NEC และสิ่งที่เปลี่ยนในการเลือกปั๊ม</a><a href="hydrofluoric-acid-pump.html">ปั๊มสำหรับกรดไฮโดรฟลูออริก (HF): วัสดุที่อยู่ไม่ได้ และตัวเลือกที่อยู่ได้</a><a href="magnetic-drive-pump.html">Magnetic Drive Pump: Secondary Containment, ต้นทุนตลอดอายุ และการอ่านอาการเสีย</a></div></aside>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="fbottom" style="border-top:1px solid var(--line);margin-top:40px;padding:22px 0;font-size:13px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px">
+      <span>© 2026 Siamraj Public Company Limited · FlowCore</span>
+      <span>ตัวเลขเส้นโค้งอ้างอิงจากผลทดสอบผู้ผลิต · ควรยืนยันด้วยโปรแกรมเลือกปั๊ม</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ปั๊มเคมีเสียเพราะอะไร: 3 ต้นเหตุที่เกิดก่อนปั๊มจะสึก | Pump Guru — FlowCore</title>
+<meta name="description" content="ปั๊มในงานเคมีไม่ได้พังเพราะวัสดุไม่ดีอย่างเดียว — ความเสียหายส่วนใหญ่เริ่มจากของเหลวที่เปลี่ยนสภาพ การเดินนอกช่วงที่ออกแบบ และการติดตั้งที่ปล่อยให้ก๊าซหรือของแข็งเข้าเรือนปั๊ม บทความนี้ไล่ 3 กลไกหลักพร้อมเช็กลิสต์ก่อนติดตั้ง">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+<style>
+.art-hero{padding:44px 0 8px;background:linear-gradient(180deg,#F4F7F9 0%,#fff 100%);border-bottom:1px solid var(--line)}
+.art-hero .eyebrow{display:inline-block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--aqua);font-weight:600;margin-bottom:12px}
+.art-hero h1{font-size:clamp(26px,3.4vw,40px);line-height:1.28;max-width:900px;color:var(--navy)}
+.art-meta{display:flex;flex-wrap:wrap;gap:18px;margin-top:18px;font-size:13px;color:var(--muted)}
+.art-meta .pill{background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-weight:600;color:var(--navy)}
+.crumb{font-size:13px;color:var(--muted);padding:16px 0 0}
+.crumb a{color:var(--blue)}
+.art-wrap{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:48px;padding:36px 0 64px;align-items:start}
+@media(max-width:900px){.art-wrap{grid-template-columns:1fr;gap:24px} aside.toc{display:none}}
+article.prose{max-width:760px;font-size:16.5px}
+article.prose h2{margin:38px 0 14px;font-size:clamp(20px,2.2vw,26px);line-height:1.35;color:var(--navy);scroll-margin-top:90px}
+article.prose h3{margin:26px 0 10px;font-size:18px;color:var(--navy)}
+article.prose p{margin:0 0 16px}
+article.prose>p:first-of-type{font-size:17.5px;background:#F4F7F9;border-left:3px solid var(--aqua);padding:16px 20px;border-radius:0 4px 4px 0}
+article.prose ul,article.prose ol{margin:0 0 18px 22px}
+article.prose li{margin-bottom:8px}
+article.prose blockquote{margin:0 0 18px;padding:12px 18px;border-left:3px solid var(--blue-brand);background:#F4F7F9;color:#33475a}
+article.prose code{font-family:"IBM Plex Mono",monospace;font-size:.92em;background:#EEF3F7;padding:1px 6px;border-radius:3px}
+article.prose pre{background:#0F2233;color:#E8F0F6;padding:16px;border-radius:5px;overflow-x:auto;margin:0 0 18px}
+article.prose pre code{background:none;color:inherit;padding:0}
+.tblwrap{overflow-x:auto;margin:0 0 22px;border:1px solid var(--line);border-radius:5px}
+article.prose table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:420px}
+article.prose th{background:var(--navy);color:#fff;text-align:left;padding:10px 14px;font-weight:600}
+article.prose td{padding:9px 14px;border-top:1px solid var(--line)}
+article.prose tbody tr:nth-child(even){background:#FAFCFD}
+aside.toc{position:sticky;top:96px;font-size:13.5px;border-left:1px solid var(--line);padding-left:18px}
+aside.toc b{display:block;margin-bottom:10px;color:var(--navy);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+aside.toc a{display:block;padding:5px 0;color:var(--muted);line-height:1.45;border-left:2px solid transparent;padding-left:10px;margin-left:-12px}
+aside.toc a:hover{color:var(--blue);border-left-color:var(--aqua)}
+.authorbox{margin:40px 0 0;padding:20px;border:1px solid var(--line);border-radius:6px;background:#fff;display:flex;gap:16px;align-items:flex-start}
+.authorbox .av{flex:0 0 52px;height:52px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:18px}
+.authorbox h4{font-size:15px;color:var(--navy);margin-bottom:4px}
+.authorbox p{font-size:13.5px;color:var(--muted);margin:0}
+.cta-art{margin:36px 0 0;padding:26px;border-radius:6px;background:var(--navy);color:#fff}
+.cta-art h3{color:#fff;margin:0 0 8px;font-size:20px}
+.cta-art p{color:#C9D6E2;font-size:14.5px;margin:0 0 16px}
+.cta-art .btn-art{display:inline-flex;align-items:center;height:42px;padding:0 20px;border-radius:4px;background:var(--aqua);color:#fff;font-weight:600;font-size:14.5px;margin-right:10px}
+.cta-art a.alt{color:#fff;text-decoration:underline;font-size:14.5px}
+.tags{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-size:12.5px;background:#EEF3F7;color:#33475a;border-radius:999px;padding:4px 12px}
+.art-band{background:#EEF3F7;border-bottom:1px solid var(--line);overflow:hidden}
+.art-band img{display:block;width:100%;height:clamp(190px,26vw,360px);object-fit:cover;object-position:center 18%}
+.poster{margin:40px 0 0;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fff}
+.poster img{display:block;width:100%;height:auto}
+.poster figcaption{font-size:13px;color:var(--muted);padding:10px 14px;border-top:1px solid var(--line);background:#FAFCFD}
+.fig{margin:0 0 22px}
+.fig img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:5px}
+.fig figcaption{font-size:13px;color:var(--muted);padding-top:8px}
+.peers{margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+.peers b{display:block;margin-bottom:8px;color:var(--navy);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.peers a{display:block;padding:4px 0;color:var(--muted);font-size:13px;line-height:1.45}
+.peers a:hover{color:var(--blue)}
+</style>
+<!-- calc-assets -->
+<!-- ai-layer:start (generated by scripts/build_ai_layer.py) -->
+<!-- AI/LLM layer: llms.txt · llms-full.txt · md/ · JSON-LD -->
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta name="author" content="Siamraj Public Company Limited">
+<link rel="alternate" type="text/markdown" href="../md/guru/chemical-pump-failure-causes.md">
+<link rel="canonical" href="https://www.flowcore-waterpump.com/guru/chemical-pump-failure-causes.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="FlowCore — Siamraj PLC">
+<meta property="og:title" content="ปั๊มเคมีเสียเพราะอะไร: 3 ต้นเหตุที่เกิดก่อนปั๊มจะสึก | Pump Guru — FlowCore">
+<meta property="og:description" content="ปั๊มในงานเคมีไม่ได้พังเพราะวัสดุไม่ดีอย่างเดียว — ความเสียหายส่วนใหญ่เริ่มจากของเหลวที่เปลี่ยนสภาพ การเดินนอกช่วงที่ออกแบบ และการติดตั้งที่ปล่อยให้ก๊าซหรือของแข็งเข้าเรือนปั๊ม บทความนี้ไล่ 3 กลไกหลักพร้อมเช็กลิสต์ก่อนติดตั้ง">
+<meta property="og:url" content="https://www.flowcore-waterpump.com/guru/chemical-pump-failure-causes.html">
+<meta property="og:image" content="https://www.flowcore-waterpump.com/guru/img/chemical-pump-failure-causes.jpg">
+<meta name="twitter:image" content="https://www.flowcore-waterpump.com/guru/img/chemical-pump-failure-causes.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ปั๊มเคมีเสียเพราะอะไร: 3 ต้นเหตุที่เกิดก่อนปั๊มจะสึก | Pump Guru — FlowCore">
+<meta name="twitter:description" content="ปั๊มในงานเคมีไม่ได้พังเพราะวัสดุไม่ดีอย่างเดียว — ความเสียหายส่วนใหญ่เริ่มจากของเหลวที่เปลี่ยนสภาพ การเดินนอกช่วงที่ออกแบบ และการติดตั้งที่ปล่อยให้ก๊าซหรือของแข็งเข้าเรือนปั๊ม บทความนี้ไล่ 3 กลไกหลักพร้อมเช็กลิสต์ก่อนติดตั้ง">
+<link rel="alternate" type="application/rss+xml" title="Pump Guru — FlowCore" href="https://www.flowcore-waterpump.com/feed.xml">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://www.flowcore-waterpump.com/#organization",
+   "name": "Siamraj Public Company Limited",
+   "alternateName": "FlowCore",
+   "email": "pump@siamrajplc.com",
+   "telephone": "02 743 5010",
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "289/9 Moo 10, Old Rain Way Road, Samrong, Phrapradaeng, Samutprakarn 10130",
+    "addressLocality": "Samut Prakan",
+    "addressCountry": "TH"
+   },
+   "url": "https://www.flowcore-waterpump.com/"
+  },
+  {
+   "@type": "BlogPosting",
+   "headline": "ปั๊มเคมีเสียเพราะอะไร: 3 ต้นเหตุที่เกิดก่อนปั๊มจะสึก",
+   "description": "ปั๊มในงานเคมีไม่ได้พังเพราะวัสดุไม่ดีอย่างเดียว — ความเสียหายส่วนใหญ่เริ่มจากของเหลวที่เปลี่ยนสภาพ การเดินนอกช่วงที่ออกแบบ และการติดตั้งที่ปล่อยให้ก๊าซหรือของแข็งเข้าเรือนปั๊ม บทความนี้ไล่ 3 กลไกหลักพร้อมเช็กลิสต์ก่อนติดตั้ง",
+   "inLanguage": "th-TH",
+   "datePublished": "2026-12-15",
+   "dateModified": "2026-12-15",
+   "author": {
+    "@type": "Person",
+    "name": "ปฏิภาณ สุขเสงี่ยม",
+    "jobTitle": "Sales Engineer — EPS, Siamraj Public Company Limited",
+    "worksFor": {
+     "@id": "https://www.flowcore-waterpump.com/#organization"
+    }
+   },
+   "publisher": {
+    "@id": "https://www.flowcore-waterpump.com/#organization"
+   },
+   "articleSection": "ปั๊มไร้ซีล & สารเคมี",
+   "keywords": "ปั๊มเคมีเสียหายเพราะอะไร",
+   "isPartOf": {
+    "@id": "https://www.flowcore-waterpump.com/guru/#blog"
+   },
+   "audience": {
+    "@type": "Audience",
+    "audienceType": "Thai engineers and maintenance technicians",
+    "geographicArea": {
+     "@type": "Country",
+     "name": "Thailand"
+    }
+   },
+   "about": [
+    {
+     "@type": "Thing",
+     "name": "Centrifugal pump"
+    },
+    {
+     "@type": "Thing",
+     "name": "Net positive suction head"
+    }
+   ],
+   "image": [
+    "https://www.flowcore-waterpump.com/guru/img/chemical-pump-failure-causes.jpg"
+   ],
+   "@id": "https://www.flowcore-waterpump.com/guru/chemical-pump-failure-causes.html#article",
+   "url": "https://www.flowcore-waterpump.com/guru/chemical-pump-failure-causes.html",
+   "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://www.flowcore-waterpump.com/guru/chemical-pump-failure-causes.html"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "inLanguage": "th-TH",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "ปั๊มเคมีควรเลือกแบบมีซีลหรือแบบไร้ซีล",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "ต้องเลือกจากลักษณะของเหลวที่สูบเป็นหลัก เพราะปั๊มแต่ละประเภทมีข้อจำกัดต่างกัน ปั๊มแบบมีซีลกลเหมาะกับของเหลวที่มีของแข็งปนเปื้อน สลัมรี่เบา และของเหลวที่มีความหนืดสูงเกิน 150 cP ส่วนปั๊มแบบไร้ซีลเหมาะกับสารระเหยง่าย กรดที่มี pH 0–3 และด่างที่มักตกผลึกบริเวณหน้าซีลซึ่งมี pH 10–14"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "ปั๊มไร้ซีลสูบไม่ขึ้นเพราะอะไร",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "สาเหตุที่พบบ่อยคือปั๊มตกอยู่ในสภาวะติดก๊าซ (Vapor-bound) จากความร้อนของกระแสไฟฟ้าวนในชุดขับเคลื่อนแม่เหล็กที่ถ่ายเทเข้าของเหลวหล่อลื่นจนเดือดเป็นไอ แล้วฟองก๊าซไปสะสมบริเวณตาใบพัด อาการนี้แก้ที่ระบบหมุนเวียน เช่น ใช้ระบบหมุนเวียนแบบอัดแรงดันหรือระบบหล่อลื่นแบบแยกทิศทาง ไม่ใช่การเพิ่มรอบปั๊ม"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "ต้องเผื่อ NPSHA สูงกว่า NPSHR เท่าไร",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "แนวทางที่ใช้กันคือ NPSHA ควรมากกว่า NPSHR อยู่ 2 ถึง 5 ฟุต เพื่อกันระยะขอบสำหรับความคลาดเคลื่อนของการคำนวณและการเปลี่ยนแปลงหน้างาน นอกจากนี้ควรติดตั้งท่อตรงยาวอย่างน้อย 2 เท่าของเส้นผ่านศูนย์กลางท่อก่อนถึงหน้าแปลนทางดูด เพื่อลดความปั่นป่วนที่ตาใบพัดซึ่งเป็นต้นเหตุของ Cavitation ระยะเริ่มต้น"
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://www.flowcore-waterpump.com/index.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Pump Guru — ปั๊มเคมีเสียเพราะอะไร: 3 ต้นเหตุที่เกิดก่อนปั๊มจะสึก",
+     "item": "https://www.flowcore-waterpump.com/guru/chemical-pump-failure-causes.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<!-- ai-layer:end -->
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="../index.html"><img src="../flowcore-logo.png" alt="FlowCore"></a>
+    <nav class="nav-links">
+      <a href="../index.html#products">ผลิตภัณฑ์</a>
+      <a href="../selector.html">โปรแกรมเลือกปั๊ม</a>
+      <a href="../tdh.html">คำนวณ TDH</a>
+      <a href="index.html">Pump Guru</a>
+      <a href="calculators.html">เครื่องมือคำนวณ</a>
+      <a href="../index.html#contact">ติดต่อ</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-ghost" href="../index.html#contact">ขอใบเสนอราคา</a>
+      <a class="btn btn-primary" href="../selector.html">เลือกปั๊ม</a>
+    </div>
+  </div>
+</header>
+
+<div class="art-hero"><div class="wrap">
+<div class="crumb"><a href="../index.html">หน้าแรก</a> › <a href="index.html">Pump Guru</a> › <a href="index.html#c-sealless">ปั๊มไร้ซีล &amp; สารเคมี</a></div>
+<span class="eyebrow" style="margin-top:18px">ปั๊มไร้ซีล &amp; สารเคมี</span>
+<h1>ปั๊มเคมีเสียเพราะอะไร: 3 ต้นเหตุที่เกิดก่อนปั๊มจะสึก</h1>
+<div class="art-meta">
+<span class="pill">ปั๊มไร้ซีล &amp; สารเคมี</span>
+<span>อ่านประมาณ 16 นาที</span>
+<span>โดย ปฏิภาณ สุขเสงี่ยม</span>
+<span>ปรับปรุง 2026-12-15</span>
+</div>
+</div></div>
+
+<div class="wrap art-wrap">
+<article class="prose">
+<h2 id="h-บทนำ-ทำความรู้จักประเภทปั๊มในอุตสาหกรรมเคมี">บทนำ: ทำความรู้จักประเภทปั๊มในอุตสาหกรรมเคมี</h2>
+<p>ในอุตสาหกรรมกระบวนการเคมี (Chemical Processing Industries: CPI) ปั๊มถือเป็นอุปกรณ์หลักในการเคลื่อนย้ายของเหลวในกระบวนการผลิต การเลือกประเภทปั๊มและการใช้งานอย่างถูกต้องมีผลโดยตรงต่อความน่าเชื่อถือ (Reliability) ของระบบ ช่วยลดค่าใช้จ่ายในการดำเนินงานและการบำรุงรักษาในระยะยาว รวมถึงช่วยควบคุมการรั่วไหลของสารเคมีสู่สิ่งแวดล้อม (Fugitive Emissions) ให้อยู่ในระดับต่ำกว่า 500 ppm ตามข้อกำหนดด้านสิ่งแวดล้อมขององค์กรพิทักษ์สิ่งแวดล้อม (EPA)</p>
+<p>ปั๊มที่นิยมใช้ในอุตสาหกรรมเคมีแบ่งออกเป็น 2 ประเภทหลัก ได้แก่ ปั๊มแบบมีซีลกล (Mechanically Sealed ANSI Pumps) ตามมาตรฐาน ASME/ANSI B73.1M และ ปั๊มแบบไร้ซีล (Sealless / Magnetic Drive Pumps) ซึ่งแต่ละประเภทมีจุดเด่นและการนำไปใช้งานที่เหมาะสมต่างกัน ดังตารางเปรียบเทียบต่อไปนี้</p>
+<div class="tblwrap"><table><thead><tr><th>ประเภทปั๊ม</th><th>จุดเด่น / การใช้งานที่เหมาะสม</th></tr></thead><tbody><tr><td>ปั๊มแบบมีซีลกล (Mechanically Sealed ANSI Pumps)</td><td>• เหมาะสำหรับของเหลวที่มีของแข็งปนเปื้อน (เช่น Sodium Chlorate, Alum, Sodium Carbonate, น้ำเสียเคมี) • เหมาะกับสลัมรี่เบา (Silver Nitrate, Acetone Slurries) • เหมาะกับของเหลวที่มีความหนืดสูงเกิน 150 cP (เช่น Black Liquor, Titanium Dioxide) และของเหลวที่มีสารเส้นใย • นิยมใช้ใบพัดแบบเปิด (Open) หรือครึ่งเปิด (Semi-open) ซึ่งสามารถปรับระยะใบพัดจากภายนอกเพื่อฟื้นฟูประสิทธิภาพได้ง่าย โดยไม่ต้องเปลี่ยน Wear Rings เหมือนใบพัดแบบปิด</td></tr><tr><td>ปั๊มแบบไร้ซีล (Sealless / Magnetic Drive Pumps)</td><td>• เหมาะสำหรับขจัดปัญหาการรั่วไหลของสารระเหยง่าย (เช่น สารประกอบอินทรีย์ระเหยง่าย 149 ชนิดตามกำหนดของ EPA) • เหมาะกับของเหลวที่หล่อลื่นได้ไม่ดี (กรดที่มี pH 0–3 เช่น Sulfuric Acid, Hydrochloric Acid) • เหมาะกับสารที่มักตกผลึกบริเวณหน้าซีล (ด่างที่มี pH 10–14 เช่น Sodium Hydroxide, Potassium Hydroxide) • มักใช้ใบพัดแบบปิด (Enclosed Impeller) เพื่อลดแรงดันแกน และมีช่องหมุนเวียนของเหลวขนาดเล็กภายในเพื่อระบายความร้อนและหล่อลื่นตลับลูกปืน</td></tr></tbody></table></div>
+<p>เมื่อเราทราบถึงความแตกต่างและข้อจำกัดของปั๊มแต่ละประเภทแล้ว ขั้นตอนถัดไปคือการทำความเข้าใจถึงปัจจัยทางกลศาสตร์และสภาวะการทำงานที่มักเป็นสาเหตุหลักทำให้ปั๊มเกิดความเสียหายก่อนเวลาอันควร</p>
+<h2 id="h-3-สาเหตุหลักที่ทำให้ปั๊มเคมีเกิดความเสียหายและล้มเหลว">3 สาเหตุหลักที่ทำให้ปั๊มเคมีเกิดความเสียหายและล้มเหลว</h2>
+<p>ตลับลูกปืน (Bearings) และซีลกล (Mechanical Seals) เป็นชิ้นส่วนที่เกิดการชำรุดและล้มเหลวบ่อยที่สุดในระบบปั๊ม โดยสาเหตุสำคัญ 3 ประการที่ทำให้ปั๊มเคมีเสียหายก่อนกำหนด ได้แก่:</p>
+<ul><li>การทำงานในสภาวะอัตราการไหลต่ำ (Low-Flow Operation / Throttling)</li><li>สาเหตุ: การนำปั๊มกระบวนการมาตรฐานมาบีบวาล์วทางจ่าย (Throttling) เพื่อใช้งานในสภาวะอัตราการไหลต่ำ (ช่วง 0 ถึง 100 gpm) ซึ่งพบได้บ่อยในกระบวนการผลิตเคมีแบบ Batch เช่น MIBK และ PTBP</li></ul>
+<ul><li>ผลกระทบ: การบีบวาล์วในปั๊มเรือนหอยแบบขยายตัว (Expanding Volute) ทำให้กระจายแรงดันรอบใบพัดไม่เท่ากัน เกิดแรงสัดส่วนรัศมี (Radial Load) สูงมาก ส่งผลให้เพลาเกิดการโก่งตัว (Shaft Deflection) นำไปสู่การชำรุดเสียหายก่อนเวลาอันควรของตลับลูกปืนและซีลกล</li><li>วิธีแก้ไข/ป้องกัน: เลือกใช้ปั๊มที่ออกแบบมาสำหรับสภาวะ Low-flow โดยเฉพาะ ซึ่งใช้เรือนปั๊มแบบก้นหอยวงกลม (Concentric / Circular Volute) ร่วมกับใบพัดแบบรัศมี (Radial Vane Impeller) การออกแบบเรือนปั๊มแบบวงกลมนี้ช่วยรักษาการกระจายแรงดันรอบใบพัดให้สม่ำเสมอแม้ในสภาวะอัตราการไหลต่ำ จึงลดแรงรัศมีลงได้สูงสุดถึง 85% เมื่อเทียบกับเรือนปั๊มแบบ Expanding Volute และลดการโก่งตัวของเพลาได้อย่างมีประสิทธิภาพ นอกจากนี้ยังสามารถเลือกใช้ปั๊มแบบ Regenerative Turbine ได้ แต่ต้องพิจารณาว่าปั๊มประเภทนี้มีระยะห่างระหว่างชิ้นส่วนหมุนชิดมาก (Close running clearances) จึงเหมาะสำหรับใช้งานกับของเหลวที่สะอาดเท่านั้น</li></ul>
+<ul><li>การเกิดฟองก๊าซและการเดือดเป็นไอภายในปั๊ม (Flashing &amp; Vapor-bound)</li><li>สาเหตุ: ในปั๊มแบบ Magnetic Drive ความร้อนที่เกิดจากกระแสไฟฟ้าวน (Eddy Currents) ในชุดขับเคลื่อนแม่เหล็กจะถ่ายเทไปยังของเหลวที่หมุนเวียนหล่อลื่นภายใน</li></ul>
+<ul><li>ผลกระทบ: หากของเหลวมีอุณหภูมิสูงขึ้นจนเดือดกลายเป็นไอ (Flashing) บริเวณตลับลูกปืน จะทำให้ฟิล์มหล่อลื่นล้มเหลว ตลับลูกปืนสึกหรอทันที หรือหากฟองก๊าซไหลวนไปสะสมบริเวณตาใบพัด (Impeller Eye) จะทำให้ปั๊มตกอยู่ในสภาวะติดก๊าซ (Vapor-bound) จนไม่สามารถสูบส่งของเหลวได้</li><li>วิธีแก้ไข/ป้องกัน: เลือกรุ่นที่มีระบบหมุนเวียนแบบอัดแรงดัน (Pressurized Circulation Circuit) เพื่อรักษาแรงดันของเหลวหล่อลื่นไม่ให้เดือดกลายเป็นไอ หรือใช้ระบบหล่อลื่นแบบแยกทิศทาง (Dual Path) ที่แยกการจ่ายของเหลวหล่อลื่นไปยังตลับลูกปืนและชุดแม่เหล็กออกจากกัน</li></ul>
+<ul><li>การจัดวางท่อและแนวเพลาไม่เหมาะสม (Pipe Strain &amp; Misalignment)</li><li>สาเหตุ: การติดตั้งท่อทางดูดและทางจ่ายที่ไม่ได้ระยะ ทำให้เกิดแรงรั้งจากท่อ (Pipe Strain) มากระทำต่อหน้าแปลนปั๊ม รวมถึงการตั้งแนวเพลา (Alignment) ระหว่างปั๊มและมอเตอร์ไม่ตรงตามมาตรฐาน</li></ul>
+<ul><li>ผลกระทบ: เกิดภาระโหลดสูงผิดปกติที่ตลับลูกปืน เพลาเบี่ยงเบน และส่งผลให้ซีลกลของปั๊ม ANSI เสียอย่างรวดเร็ว</li><li>บริบทสำหรับปั๊ม Mag Drive: แม้ปั๊มไร้ซีล Mag Drive จะไม่มีซีลกลและไม่มีเพลาขับต่อตรงถึงตัวใบพัด จึงลดปัญหาความเสียหายของซีลจากแรงรั้งท่อได้ แต่การตั้งแนวเพลาและติดตั้งฐานมอเตอร์ (Motor-to-frame alignment) ให้เป๊ะยังคงมีความสำคัญสูงสุด เพื่อป้องกันความเสียหายต่อชุดแม่เหล็กตัวนอก (Outer Drive Magnet) และตลับลูกปืนของตัวขับเคลื่อน</li></ul>
+<h3>สรุปจุดวิกฤตที่ผู้เริ่มต้นต้องระวัง</h3>
+<ul><li>การบีบวาล์วเดินปั๊มต่ำกว่าสเปก: สร้างแรงรัศมีมหาศาล ทำลายเพลา ซีล และตลับลูกปืน</li><li>ความร้อนสะสมใน Mag Drive: เปลี่ยนของเหลวให้กลายเป็นไอ ทำให้ปั๊มแห้ง (Vapor-bound) และตลับลูกปืนพัง</li></ul>
+<ul><li>แรงรั้งจากท่อและการตั้งแนวเพลาเบี้ยว: สาเหตุหลักที่ทำให้ตลับลูกปืนและซีลกลชำรุดก่อนเวลาอันควร</li></ul>
+<p>นอกจากปัจจัยทางกลศาสตร์และสภาวะการทำงานแล้ว คุณสมบัติทางเคมีของสารที่สูบส่งก็เป็นอีกหนึ่งปัจจัยวิกฤตที่ส่งผลต่ออายุการใช้งานของปั๊ม โดยเฉพาะปั๊มแบบไร้ซีล</p>
+<h2 id="h-ปัจจัยด้านคุณสมบัติสารเคมีที่ส่งผลต่อการล้มเหลวของปั๊มแบบไร้">ปัจจัยด้านคุณสมบัติสารเคมีที่ส่งผลต่อการล้มเหลวของปั๊มแบบไร้ซีล</h2>
+<p>พฤติกรรมเฉพาะตัวของสารเคมีแต่ละชนิดส่งผลกระทบอย่างมากต่อปั๊มแบบไร้ซีล (Mag Drive) เนื่องจากตัวสารเคมีในกระบวนการต้องทำหน้าที่เป็นสารหล่อลื่นและระบายความร้อนให้กับตลับลูกปืนภายในด้วย ดังรายละเอียดในตารางต่อไปนี้</p>
+<div class="tblwrap"><table><thead><tr><th>ชื่อสารเคมี / สภาวะ</th><th>พฤติกรรม / ปัญหาที่เกิดขึ้น</th><th>แนวทางแก้ไข / ป้องกันที่ระบุในเอกสาร</th></tr></thead><tbody><tr><td>Benzene</td><td>แข็งตัวที่อุณหภูมิ 42°F เมื่อสัมผัสอากาศเย็น</td><td>ควบคุมอุณหภูมิในพื้นที่ติดตั้ง หรือใช้อุปกรณ์ป้องกันความเย็น</td></tr><tr><td>Toluene Diisocyanate (TDI)</td><td>แข็งตัวที่อุณหภูมิ 72°F และเริ่มเกิดการรวมตัวเป็นโพลิเมอร์ (Polymerize) ที่อุณหภูมิ 127°F</td><td>ติดตั้งเสื้อท่อความร้อน (Heating Jackets) หรือควบคุมอุณหภูมิอย่างเข้มงวด</td></tr><tr><td>Maleic Anhydride</td><td>แข็งตัวที่อุณหภูมิ 130°F</td><td>ใช้เสื้อท่อความร้อน (Heating Jackets) หรือระบบควบคุมอุณหภูมิ</td></tr><tr><td>Butadiene &amp; Formaldehyde</td><td>เกิดปฏิกิริยาโพลิเมอร์จากความร้อนสะสมค้าง (Residual Heat) ในส่วนขับเคลื่อนและตลับลูกปืนเมื่อหยุดปั๊ม (Shut-down)</td><td>ออกแบบระบบระบายความร้อน หรือเฝ้าระวังความร้อนสะสมหลังปิดการทำงานเพื่อป้องกันการตกค้าง</td></tr><tr><td>สารกัดกร่อนและสารขัดสี (Abrasives &amp; Solids)</td><td>อนุภาคของแข็งขัดสีตลับลูกปืน และอุดตันช่องหมุนเวียนขนาดเล็ก</td><td>• ใช้วัสดุตลับลูกปืน Silicon Carbide (SiC) • ใช้ระบบล้างย้อน (Backflushing) เพื่อไล่อนุภาคออกจากชุดขับเคลื่อน • ติดตั้งตัวแลกเปลี่ยนความร้อน (Heat Exchanger) หรือใช้อุปกรณ์ที่มีห้องแยก (Isolation Chambers) / ตัวกรอง</td></tr><tr><td>การเดินปั๊มออกนอกเส้นโค้งสมรรถนะ (Off-Curve Operation)</td><td>การเดินปั๊มที่จุด Shut-off หรือ Extreme Right (ขวาเจิ่ง) ของ Pump Curve</td><td>ควบคุมสภาวะการทำงานเพื่อไม่ให้กระทบต่อค่า NPSHR ป้องกันมอเตอร์ทำงานเกินกำลัง (Overload) และลดแรงดันแกน (Excessive Thrust)</td></tr></tbody></table></div>
+<p>การเข้าใจคุณสมบัติของสารเคมีช่วยให้เราเลือกปั๊มได้ถูกประเภท แต่การที่จะทำให้ปั๊มทำงานได้อย่างยาวนานและมีเสถียรภาพจริงนั้น ต้องพึ่งพาขั้นตอนการติดตั้งและการบำรุงรักษาที่ถูกต้อง</p>
+<h2 id="h-รายการเช็กลิสต์การติดตั้งและแนวทางป้องกันเบื้องต้น-best-prac">รายการเช็กลิสต์การติดตั้งและแนวทางป้องกันเบื้องต้น (Best Practices)</h2>
+<p>การเลือกปั๊มที่เหมาะสมอาจไม่มีความหมายหากตกหล่นในขั้นตอนการติดตั้ง ผู้ปฏิบัติงานควรยึดถือรายการเช็กลิสต์และข้อปฏิบัติตามลำดับดังนี้:</p>
+<ul><li>การออกแบบท่อทางดูด (Suction Piping Design):</li><li>คำนวณและออกแบบให้ค่า NPSHA (Net Positive Suction Head Available) หรือค่าแรงดันหัวดูดสุทธิที่มีอยู่ในระบบ มีมากกว่าค่า NPSHR (Net Positive Suction Head Required) หรือค่าแรงดันหัวดูดสุทธิที่ปั๊มต้องการ โดยใช้สูตรแนะนำ: NPSHA &gt; NPSHR + 2 ถึง 5 ฟุต</li></ul>
+<ul><li>ติดตั้งท่อตรงยาวอย่างน้อย 2 เท่าของเส้นผ่านศูนย์กลางท่อ (2D) ก่อนถึงหน้าแปลนทางดูดของปั๊ม เพื่อลดความปั่นป่วนของของเหลวที่ตาใบพัด (Impeller Eye) ซึ่งเป็นสาเหตุของการเกิด Cavitation ระยะเริ่มต้น</li><li>การดูแลระบบหล่อลื่นและซีลน้ำมัน (Lubrication &amp; Oil Seals):</li></ul>
+<ul><li>เปลี่ยนมาใช้ ซีลน้ำมันแบบ Labyrinth (ทำจาก Carbon-filled Teflon, Bronze หรือ Stainless Steel) ซึ่งเป็นซีลแบบไม่สัมผัส (Non-contacting) แทนการใช้ Buna-rubber lip seals เดิมที่มีอายุการใช้งานเพียง 3–6 เดือน เพื่อป้องกันสารปนเปื้อนเข้าตลับลูกปืนและลดการรั่วไหลของน้ำมัน</li><li>ติดตั้ง ช่องมองระดับน้ำมันแบบตาแมว (Bull's Eye Sight Glass) หรือเลือกใช้ Constant-level oilers รุ่นใหม่ เพื่อควบคุมระดับน้ำมันหล่อลื่นให้แม่นยำ</li></ul>
+<ul><li>ข้อแนะนำเชิงปฏิบัติ (Practical Tip): การหมั่นสังเกตและตรวจเช็กช่องมองระดับน้ำมันระหว่างเดินตรวจเครื่องประจำวัน (Daily Rounds) คือกฎเหล็กพื้นฐานที่ช่วยป้องกันตลับลูกปืนพังเสียหายได้อย่างมีประสิทธิภาพที่สุด เนื่องจากช่วยป้องกันทั้งสภาวะน้ำมันขาด (Under-filling) และน้ำมันเกิน (Over-filling) ซึ่งสร้างความร้อนสะสมสูงในตลับลูกปืน</li><li>การตั้งแนวเพลาและฐานปั๊ม (Alignment &amp; Baseplate):</li></ul>
+<ul><li>เลือกใช้แท่นฐานที่มีความแข็งแรงสูง (Rigid frame foot) หรือฐานปั๊มที่มีความราบเรียบระดับ 0.002 นิ้ว/ฟุต พร้อมสกรูปรับแนวเพลา</li><li>ควบคุมการตั้งแนวเพลา (Alignment) ระหว่างปั๊มและมอเตอร์ให้มีความคลาดเคลื่อน ไม่เกิน 0.002 นิ้ว ขณะใช้งานจริง เพื่อลดผลกระทบจากแรงรั้งของท่อ</li></ul>
+<ul><li>การเฝ้าระวังและตรวจวัดสภาพปั๊ม (Condition Monitoring):</li><li>สำหรับปั๊ม Mag Drive ให้ติดตั้ง อุปกรณ์ตรวจวัดอุณหภูมิ (Temperature Detection) เพื่อตรวจจับการอุดตันในช่องทางหมุนเวียนภายใน</li></ul>
+<ul><li>ติดตั้ง อุปกรณ์วัดกำลังไฟฟ้า (Power Monitoring) ร่วมกับ Low Amp Relays เพื่อสั่งตัดการทำงานทันทีหากเกิดสภาวะการเดินปั๊มแห้ง (Dry-run)</li></ul>
+<p>เมื่อปฏิบัติตามขั้นตอนการติดตั้งและการเฝ้าระวังอย่างครบถ้วนแล้ว ต่อไปนี้คือสรุปแก่นความคิดสำคัญสำหรับผู้เริ่มต้นใช้งานปั๊มอุตสาหกรรมเคมี</p>
+<h2 id="h-สรุปบทเรียนสำหรับผู้เรียนระดับเริ่มต้น-summary-for-beginners">สรุปบทเรียนสำหรับผู้เรียนระดับเริ่มต้น (Summary for Beginners)</h2>
+<p>บทสรุปหัวใจสำคัญ: การยืดอายุการใช้งานปั๊มเคมีและการลดค่าใช้จ่ายในโรงงาน ไม่ใช่เพียงเรื่องของการซ่อมแซมเมื่อปั๊มเสีย แต่คือการเลือกปั๊มให้เหมาะกับสารเคมี และการติดตั้งที่ถูกต้องตั้งแต่แรกเริ่ม</p>
+<ul><li>ไม่มีปั๊มที่เหมาะกับทุกงาน (No Universal Pump): ปั๊มแบบมีซีลกล (ANSI) มีความคุ้มค่าสูงสำหรับงานที่มีของแข็ง ความหนืดสูง หรือเป็นเส้นใย ในขณะที่ปั๊มไร้ซีล (Mag Drive) คือทางเลือกหลักในการควบคุมการรั่วไหลของสารพิษและสารระเหยอันตราย</li><li>หลีกเลี่ยงการใช้งานผิดสภาวะ: การบีบวาล์วเพื่อวิ่ง Low-flow หรือการปล่อยให้ปั๊มทำงานนอกเส้นสมรรถนะ (Off-Curve) คือตัวการหลักที่สร้างแรงรัศมีและความร้อนสะสม จนทำลายตลับลูกปืนและซีลกล</li></ul>
+<ul><li>การติดตั้งสำคัญเท่ากับการเลือกปั๊ม: การออกแบบท่อทางดูด (NPSHA &gt; NPSHR + 2--5 ft, ระยะท่อตรง 2D), การตั้งแนวเพลาให้อยู่ในเกณฑ์ (\le 0.002 นิ้ว) และการติดเซนเซอร์เฝ้าระวังอุณหภูมิกับกำลังไฟฟ้า คือกุญแจสำคัญในการป้องกันการล้มเหลวก่อนเวลาอันควร</li></ul>
+<h2 id="h-คำถามที่พบบ่อย">คำถามที่พบบ่อย</h2>
+<h3>ปั๊มเคมีควรเลือกแบบมีซีลหรือแบบไร้ซีล</h3>
+<p>ต้องเลือกจากลักษณะของเหลวที่สูบเป็นหลัก เพราะปั๊มแต่ละประเภทมีข้อจำกัดต่างกัน ปั๊มแบบมีซีลกลเหมาะกับของเหลวที่มีของแข็งปนเปื้อน สลัมรี่เบา และของเหลวที่มีความหนืดสูงเกิน 150 cP ส่วนปั๊มแบบไร้ซีลเหมาะกับสารระเหยง่าย กรดที่มี pH 0–3 และด่างที่มักตกผลึกบริเวณหน้าซีลซึ่งมี pH 10–14</p>
+<h3>ปั๊มไร้ซีลสูบไม่ขึ้นเพราะอะไร</h3>
+<p>สาเหตุที่พบบ่อยคือปั๊มตกอยู่ในสภาวะติดก๊าซ (Vapor-bound) จากความร้อนของกระแสไฟฟ้าวนในชุดขับเคลื่อนแม่เหล็กที่ถ่ายเทเข้าของเหลวหล่อลื่นจนเดือดเป็นไอ แล้วฟองก๊าซไปสะสมบริเวณตาใบพัด อาการนี้แก้ที่ระบบหมุนเวียน เช่น ใช้ระบบหมุนเวียนแบบอัดแรงดันหรือระบบหล่อลื่นแบบแยกทิศทาง ไม่ใช่การเพิ่มรอบปั๊ม</p>
+<h3>ต้องเผื่อ NPSHA สูงกว่า NPSHR เท่าไร</h3>
+<p>แนวทางที่ใช้กันคือ NPSHA ควรมากกว่า NPSHR อยู่ 2 ถึง 5 ฟุต เพื่อกันระยะขอบสำหรับความคลาดเคลื่อนของการคำนวณและการเปลี่ยนแปลงหน้างาน นอกจากนี้ควรติดตั้งท่อตรงยาวอย่างน้อย 2 เท่าของเส้นผ่านศูนย์กลางท่อก่อนถึงหน้าแปลนทางดูด เพื่อลดความปั่นป่วนที่ตาใบพัดซึ่งเป็นต้นเหตุของ Cavitation ระยะเริ่มต้น</p>
+<figure class="poster"><a href="img/chemical-pump-failure-causes.jpg" target="_blank" rel="noopener"><img src="img/chemical-pump-failure-causes.jpg" alt="โปสเตอร์สรุป: ปั๊มเคมีเสียเพราะอะไร: 3 ต้นเหตุที่เกิดก่อนปั๊มจะสึก" loading="lazy"></a><figcaption>โปสเตอร์สรุปบทความ — คลิกเพื่อเปิดรูปเต็ม</figcaption></figure>
+<!-- /prose -->
+<div class="authorbox">
+<div class="av">ป</div>
+<div>
+<h4>ปฏิภาณ สุขเสงี่ยม</h4>
+<p>Sales Engineer — EPS, Siamraj Public Company Limited — เขียนจากงานเลือกปั๊มและแก้ปัญหาหน้างานจริง</p>
+</div></div>
+<div class="cta-art">
+<h3>ให้ทีมวิศวกรช่วยตรวจระบบคุณไหม</h3>
+<p>ส่งข้อมูลท่อดูด ระดับน้ำ และอัตราการไหลมาให้ทีมวิศวกร FlowCore ตรวจ NPSH กับจุดทำงานให้ — ตอบกลับภายในวันทำการ</p>
+<a class="btn-art" href="../index.html#contact">ขอใบเสนอราคา</a>
+<a class="alt" href="../selector.html">ลองเลือกปั๊มเอง</a>
+</div>
+<div class="tags"><span>ปั๊มเคมี</span><span>sealless</span><span>ความเสียหาย</span><span>ของเหลวกัดกร่อน</span><span>ติดตั้ง</span><span>ปั๊มไร้ซีล &amp; สารเคมี</span></div>
+</article>
+<aside class="toc"><b>ในบทความนี้</b><a href="#h-บทนำ-ทำความรู้จักประเภทปั๊มในอุตสาหกรรมเคมี">บทนำ: ทำความรู้จักประเภทปั๊มในอุตสาหกรรมเคมี</a><a href="#h-3-สาเหตุหลักที่ทำให้ปั๊มเคมีเกิดความเสียหายและล้มเหลว">3 สาเหตุหลักที่ทำให้ปั๊มเคมีเกิดความเสียหายและล้มเหลว</a><a href="#h-ปัจจัยด้านคุณสมบัติสารเคมีที่ส่งผลต่อการล้มเหลวของปั๊มแบบไร้">ปัจจัยด้านคุณสมบัติสารเคมีที่ส่งผลต่อการล้มเหลวของปั๊มแบบไร้ซีล</a><a href="#h-รายการเช็กลิสต์การติดตั้งและแนวทางป้องกันเบื้องต้น-best-prac">รายการเช็กลิสต์การติดตั้งและแนวทางป้องกันเบื้องต้น (Best Practices)</a><a href="#h-สรุปบทเรียนสำหรับผู้เรียนระดับเริ่มต้น-summary-for-beginners">สรุปบทเรียนสำหรับผู้เรียนระดับเริ่มต้น (Summary for Beginners)</a><a href="#h-คำถามที่พบบ่อย">คำถามที่พบบ่อย</a><div class="peers"><b>บทความในหมวดเดียวกัน</b><a href="sealless-pump-selection.html">ปั๊มไร้ซีล: Canned Motor กับ Magnetic Drive ต่างกันตรงไหน และเลือกแบบไหน</a><a href="sealless-hazardous-area.html">ปั๊มไร้ซีลในพื้นที่อันตราย: การแบ่งพื้นที่ตาม NEC และสิ่งที่เปลี่ยนในการเลือกปั๊ม</a><a href="hydrofluoric-acid-pump.html">ปั๊มสำหรับกรดไฮโดรฟลูออริก (HF): วัสดุที่อยู่ไม่ได้ และตัวเลือกที่อยู่ได้</a><a href="magnetic-drive-pump.html">Magnetic Drive Pump: Secondary Containment, ต้นทุนตลอดอายุ และการอ่านอาการเสีย</a></div></aside>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="fbottom" style="border-top:1px solid var(--line);margin-top:40px;padding:22px 0;font-size:13px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px">
+      <span>© 2026 Siamraj Public Company Limited · FlowCore</span>
+      <span>ตัวเลขเส้นโค้งอ้างอิงจากผลทดสอบผู้ผลิต · ควรยืนยันด้วยโปรแกรมเลือกปั๊ม</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

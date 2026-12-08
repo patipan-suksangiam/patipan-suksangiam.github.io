@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ออกแบบบ่อสูบและทางเข้าปั๊ม: หยุดน้ำวนก่อนปั๊มกินลม | Pump Guru — FlowCore</title>
+<meta name="description" content="ปั๊มที่ดูดจากบ่อมักมีปัญหาร่วมกันคือน้ำวนและอากาศเข้า ซึ่งเกิดจากระยะจุ่มท่อดูด ผนังบ่อ และความเร็วการไหล ไม่ใช่จากตัวปั๊ม บทความนี้แยกเสียงน้ำวนออกจาก cavitation และไล่เทคนิคกับอุปกรณ์กันน้ำวนที่ใช้ได้จริง">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+<style>
+.art-hero{padding:44px 0 8px;background:linear-gradient(180deg,#F4F7F9 0%,#fff 100%);border-bottom:1px solid var(--line)}
+.art-hero .eyebrow{display:inline-block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--aqua);font-weight:600;margin-bottom:12px}
+.art-hero h1{font-size:clamp(26px,3.4vw,40px);line-height:1.28;max-width:900px;color:var(--navy)}
+.art-meta{display:flex;flex-wrap:wrap;gap:18px;margin-top:18px;font-size:13px;color:var(--muted)}
+.art-meta .pill{background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-weight:600;color:var(--navy)}
+.crumb{font-size:13px;color:var(--muted);padding:16px 0 0}
+.crumb a{color:var(--blue)}
+.art-wrap{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:48px;padding:36px 0 64px;align-items:start}
+@media(max-width:900px){.art-wrap{grid-template-columns:1fr;gap:24px} aside.toc{display:none}}
+article.prose{max-width:760px;font-size:16.5px}
+article.prose h2{margin:38px 0 14px;font-size:clamp(20px,2.2vw,26px);line-height:1.35;color:var(--navy);scroll-margin-top:90px}
+article.prose h3{margin:26px 0 10px;font-size:18px;color:var(--navy)}
+article.prose p{margin:0 0 16px}
+article.prose>p:first-of-type{font-size:17.5px;background:#F4F7F9;border-left:3px solid var(--aqua);padding:16px 20px;border-radius:0 4px 4px 0}
+article.prose ul,article.prose ol{margin:0 0 18px 22px}
+article.prose li{margin-bottom:8px}
+article.prose blockquote{margin:0 0 18px;padding:12px 18px;border-left:3px solid var(--blue-brand);background:#F4F7F9;color:#33475a}
+article.prose code{font-family:"IBM Plex Mono",monospace;font-size:.92em;background:#EEF3F7;padding:1px 6px;border-radius:3px}
+article.prose pre{background:#0F2233;color:#E8F0F6;padding:16px;border-radius:5px;overflow-x:auto;margin:0 0 18px}
+article.prose pre code{background:none;color:inherit;padding:0}
+.tblwrap{overflow-x:auto;margin:0 0 22px;border:1px solid var(--line);border-radius:5px}
+article.prose table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:420px}
+article.prose th{background:var(--navy);color:#fff;text-align:left;padding:10px 14px;font-weight:600}
+article.prose td{padding:9px 14px;border-top:1px solid var(--line)}
+article.prose tbody tr:nth-child(even){background:#FAFCFD}
+aside.toc{position:sticky;top:96px;font-size:13.5px;border-left:1px solid var(--line);padding-left:18px}
+aside.toc b{display:block;margin-bottom:10px;color:var(--navy);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+aside.toc a{display:block;padding:5px 0;color:var(--muted);line-height:1.45;border-left:2px solid transparent;padding-left:10px;margin-left:-12px}
+aside.toc a:hover{color:var(--blue);border-left-color:var(--aqua)}
+.authorbox{margin:40px 0 0;padding:20px;border:1px solid var(--line);border-radius:6px;background:#fff;display:flex;gap:16px;align-items:flex-start}
+.authorbox .av{flex:0 0 52px;height:52px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:18px}
+.authorbox h4{font-size:15px;color:var(--navy);margin-bottom:4px}
+.authorbox p{font-size:13.5px;color:var(--muted);margin:0}
+.cta-art{margin:36px 0 0;padding:26px;border-radius:6px;background:var(--navy);color:#fff}
+.cta-art h3{color:#fff;margin:0 0 8px;font-size:20px}
+.cta-art p{color:#C9D6E2;font-size:14.5px;margin:0 0 16px}
+.cta-art .btn-art{display:inline-flex;align-items:center;height:42px;padding:0 20px;border-radius:4px;background:var(--aqua);color:#fff;font-weight:600;font-size:14.5px;margin-right:10px}
+.cta-art a.alt{color:#fff;text-decoration:underline;font-size:14.5px}
+.tags{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-size:12.5px;background:#EEF3F7;color:#33475a;border-radius:999px;padding:4px 12px}
+.art-band{background:#EEF3F7;border-bottom:1px solid var(--line);overflow:hidden}
+.art-band img{display:block;width:100%;height:clamp(190px,26vw,360px);object-fit:cover;object-position:center 18%}
+.poster{margin:40px 0 0;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fff}
+.poster img{display:block;width:100%;height:auto}
+.poster figcaption{font-size:13px;color:var(--muted);padding:10px 14px;border-top:1px solid var(--line);background:#FAFCFD}
+.fig{margin:0 0 22px}
+.fig img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:5px}
+.fig figcaption{font-size:13px;color:var(--muted);padding-top:8px}
+.peers{margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+.peers b{display:block;margin-bottom:8px;color:var(--navy);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.peers a{display:block;padding:4px 0;color:var(--muted);font-size:13px;line-height:1.45}
+.peers a:hover{color:var(--blue)}
+</style>
+<!-- calc-assets -->
+<!-- ai-layer:start (generated by scripts/build_ai_layer.py) -->
+<!-- AI/LLM layer: llms.txt · llms-full.txt · md/ · JSON-LD -->
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta name="author" content="Siamraj Public Company Limited">
+<link rel="alternate" type="text/markdown" href="../md/guru/sump-intake-vortex.md">
+<link rel="canonical" href="https://www.flowcore-waterpump.com/guru/sump-intake-vortex.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="FlowCore — Siamraj PLC">
+<meta property="og:title" content="ออกแบบบ่อสูบและทางเข้าปั๊ม: หยุดน้ำวนก่อนปั๊มกินลม | Pump Guru — FlowCore">
+<meta property="og:description" content="ปั๊มที่ดูดจากบ่อมักมีปัญหาร่วมกันคือน้ำวนและอากาศเข้า ซึ่งเกิดจากระยะจุ่มท่อดูด ผนังบ่อ และความเร็วการไหล ไม่ใช่จากตัวปั๊ม บทความนี้แยกเสียงน้ำวนออกจาก cavitation และไล่เทคนิคกับอุปกรณ์กันน้ำวนที่ใช้ได้จริง">
+<meta property="og:url" content="https://www.flowcore-waterpump.com/guru/sump-intake-vortex.html">
+<meta property="og:image" content="https://www.flowcore-waterpump.com/guru/img/sump-intake-vortex.jpg">
+<meta name="twitter:image" content="https://www.flowcore-waterpump.com/guru/img/sump-intake-vortex.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ออกแบบบ่อสูบและทางเข้าปั๊ม: หยุดน้ำวนก่อนปั๊มกินลม | Pump Guru — FlowCore">
+<meta name="twitter:description" content="ปั๊มที่ดูดจากบ่อมักมีปัญหาร่วมกันคือน้ำวนและอากาศเข้า ซึ่งเกิดจากระยะจุ่มท่อดูด ผนังบ่อ และความเร็วการไหล ไม่ใช่จากตัวปั๊ม บทความนี้แยกเสียงน้ำวนออกจาก cavitation และไล่เทคนิคกับอุปกรณ์กันน้ำวนที่ใช้ได้จริง">
+<link rel="alternate" type="application/rss+xml" title="Pump Guru — FlowCore" href="https://www.flowcore-waterpump.com/feed.xml">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://www.flowcore-waterpump.com/#organization",
+   "name": "Siamraj Public Company Limited",
+   "alternateName": "FlowCore",
+   "email": "pump@siamrajplc.com",
+   "telephone": "02 743 5010",
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "289/9 Moo 10, Old Rain Way Road, Samrong, Phrapradaeng, Samutprakarn 10130",
+    "addressLocality": "Samut Prakan",
+    "addressCountry": "TH"
+   },
+   "url": "https://www.flowcore-waterpump.com/"
+  },
+  {
+   "@type": "BlogPosting",
+   "headline": "ออกแบบบ่อสูบและทางเข้าปั๊ม: หยุดน้ำวนก่อนปั๊มกินลม",
+   "description": "ปั๊มที่ดูดจากบ่อมักมีปัญหาร่วมกันคือน้ำวนและอากาศเข้า ซึ่งเกิดจากระยะจุ่มท่อดูด ผนังบ่อ และความเร็วการไหล ไม่ใช่จากตัวปั๊ม บทความนี้แยกเสียงน้ำวนออกจาก cavitation และไล่เทคนิคกับอุปกรณ์กันน้ำวนที่ใช้ได้จริง",
+   "inLanguage": "th-TH",
+   "datePublished": "2026-12-15",
+   "dateModified": "2026-12-15",
+   "author": {
+    "@type": "Person",
+    "name": "ปฏิภาณ สุขเสงี่ยม",
+    "jobTitle": "Sales Engineer — EPS, Siamraj Public Company Limited",
+    "worksFor": {
+     "@id": "https://www.flowcore-waterpump.com/#organization"
+    }
+   },
+   "publisher": {
+    "@id": "https://www.flowcore-waterpump.com/#organization"
+   },
+   "articleSection": "การติดตั้ง & ระบบท่อ",
+   "keywords": "ออกแบบบ่อสูบปั๊มอย่างไรไม่ให้น้ำวน",
+   "isPartOf": {
+    "@id": "https://www.flowcore-waterpump.com/guru/#blog"
+   },
+   "audience": {
+    "@type": "Audience",
+    "audienceType": "Thai engineers and maintenance technicians",
+    "geographicArea": {
+     "@type": "Country",
+     "name": "Thailand"
+    }
+   },
+   "about": [
+    {
+     "@type": "Thing",
+     "name": "Centrifugal pump"
+    },
+    {
+     "@type": "Thing",
+     "name": "Net positive suction head"
+    }
+   ],
+   "image": [
+    "https://www.flowcore-waterpump.com/guru/img/sump-intake-vortex.jpg"
+   ],
+   "@id": "https://www.flowcore-waterpump.com/guru/sump-intake-vortex.html#article",
+   "url": "https://www.flowcore-waterpump.com/guru/sump-intake-vortex.html",
+   "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://www.flowcore-waterpump.com/guru/sump-intake-vortex.html"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "inLanguage": "th-TH",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "ปากท่อดูดต้องจมน้ำลึกเท่าไรจึงจะไม่เกิดน้ำวน",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "เกณฑ์ขั้นต่ำคือระดับความจม S ไม่น้อยกว่า 1.25 เท่าของเส้นผ่านศูนย์กลางปากกระดิ่ง (1.25D) สำหรับงานระบายน้ำฝนและควบคุมน้ำท่วม ซึ่งต้องติดตั้งคานยับยั้งน้ำวนร่วมด้วย ส่วนงานปั๊มที่เดินต่อเนื่องต้องเผื่อถึง 1.75D และต้องตรวจดรรชนีการไหล Q/√(gS^5) ไม่ให้เกิน 0.40 ประกอบกัน เพราะถ้าเกินค่านี้หรือจมต่ำกว่าเกณฑ์ การออกแบบบ่อจะซับซ้อนขึ้นทันที"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "ความเร็วน้ำเข้าบ่อสูบควรอยู่ที่เท่าไร",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "ค่าที่ใช้เป็นเกณฑ์คือประมาณ 1 ft/s ในช่องทางเข้าก่อนถึงปากกระดิ่ง เพื่อให้กระแสน้ำกระจายตัวสม่ำเสมอและลดพลังงานหมุนที่สะสมอยู่ ส่วนความเร็วเฉลี่ยที่ปากกระดิ่งไม่ควรเกิน 6 ft/s และหากระดับน้ำมีจำกัดจนรักษาความจมไม่ได้ การขยายขนาดปากกระดิ่งเพื่อลดความเร็วทางเข้าเหลือ 3.3 ft/s คือทางเลือกที่ปลอดภัยกว่า"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "บ่อสูบหลายปั๊มใช้ผนังแบ่งช่องสั้นได้ไหม",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "ห้ามใช้ผนังแบ่งช่องขนาดสั้นเด็ดขาด เพราะบริเวณปลายผนังด้านหน้าจะเกิดการแยกตัวของลำน้ำและชั้นแรงเชียร์ที่ก่อน้ำวนขนาดใหญ่ทันทีเมื่อมีปั๊มบางตัวหยุดทำงาน ถ้าสร้างผนังยาวไม่ได้ การปล่อยให้เป็นบ่อเปิดโล่งจะปลอดภัยกว่าการใส่ผนังสั้น ส่วนทางเลือกที่ถูกต้องที่สุดคือผนังยาว ซึ่งจัดทิศการไหลให้เป็นลำตรงและกั้นแผ่นกั้นน้ำเพื่อซ่อมบำรุงปั๊มทีละห้องได้"
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://www.flowcore-waterpump.com/index.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Pump Guru — ออกแบบบ่อสูบและทางเข้าปั๊ม: หยุดน้ำวนก่อนปั๊มกินลม",
+     "item": "https://www.flowcore-waterpump.com/guru/sump-intake-vortex.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<!-- ai-layer:end -->
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="../index.html"><img src="../flowcore-logo.png" alt="FlowCore"></a>
+    <nav class="nav-links">
+      <a href="../index.html#products">ผลิตภัณฑ์</a>
+      <a href="../selector.html">โปรแกรมเลือกปั๊ม</a>
+      <a href="../tdh.html">คำนวณ TDH</a>
+      <a href="index.html">Pump Guru</a>
+      <a href="calculators.html">เครื่องมือคำนวณ</a>
+      <a href="../index.html#contact">ติดต่อ</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-ghost" href="../index.html#contact">ขอใบเสนอราคา</a>
+      <a class="btn btn-primary" href="../selector.html">เลือกปั๊ม</a>
+    </div>
+  </div>
+</header>
+
+<div class="art-hero"><div class="wrap">
+<div class="crumb"><a href="../index.html">หน้าแรก</a> › <a href="index.html">Pump Guru</a> › <a href="index.html#c-install">การติดตั้ง &amp; ระบบท่อ</a></div>
+<span class="eyebrow" style="margin-top:18px">การติดตั้ง &amp; ระบบท่อ</span>
+<h1>ออกแบบบ่อสูบและทางเข้าปั๊ม: หยุดน้ำวนก่อนปั๊มกินลม</h1>
+<div class="art-meta">
+<span class="pill">การติดตั้ง &amp; ระบบท่อ</span>
+<span>อ่านประมาณ 18 นาที</span>
+<span>โดย ปฏิภาณ สุขเสงี่ยม</span>
+<span>ปรับปรุง 2026-12-15</span>
+</div>
+</div></div>
+
+<div class="wrap art-wrap">
+<article class="prose">
+<h2 id="h-บทนำและหลักการพื้นฐานของการจัดวางปั๊มในบ่อสูบ-sump-intake-de">บทนำและหลักการพื้นฐานของการจัดวางปั๊มในบ่อสูบ (Sump &amp; Intake Design Fundamentals)</h2>
+<p>ในการออกแบบสถานีสูบน้ำทางอุทกวิทยา การจัดวางตำแหน่งของเครื่องสูบน้ำแนวตั้ง ทั้งประเภท Vertical Turbine, Mixed Flow หรือ Axial Flow Pump ไว้ภายในบ่อสูบ (Sump) ถือเป็นปัจจัยวิกฤตที่มีผลโดยตรงต่อประสิทธิภาพการทำงาน อายุกระแสการไหล และเสถียรภาพของเครื่องสูบน้ำ บทเรียนจาก Herman Greutink (วิศวกรผู้เชี่ยวชาญและรองประธานฝ่ายเทคนิคของ Johnston Pump Company) ชี้ให้เห็นว่า ความล้มเหลวของระบบสูบน้ำส่วนใหญ่ไม่ได้เกิดจากตัวเครื่องสูบน้ำ แต่เกิดจากการจัดวางทางเรขาคณิตของบ่อสูบและการควบคุมความเร็วการไหลที่ไม่เหมาะสม</p>
+<p>เพื่อป้องกันการเกิดกระแสปั่นป่วนและการดึงอากาศเข้าสู่ตัวปั๊ม วิศวกรจำเป็นต้องออกแบบโดยควบคุมเกณฑ์ความเร็วการไหลและระดับความจมของปากกระดิ่งปั๊ม (Pump Bell) ตามเกณฑ์มาตรฐานทางอุทกวิทยา ดังนี้:</p>
+<ul><li>ความเร็วการไหลเข้าบ่อสูบ (Approach Sump Velocity): ความเร็วของกระแสน้ำในช่องทางเข้า (Forebay) ก่อนจะไหลเข้าสู่ปากกระดิ่งปั๊ม ควรได้รับการควบคุมให้อยู่ที่ประมาณ 1 ft/s เพื่อให้กระแสน้ำกระจายตัวอย่างสม่ำเสมอ และลดการเกิดพลังงานการหมุนเวียนสะสม</li><li>ความเร็วการไหลสูงสุดที่ปากกระดิ่ง (Maximum Bell Entrance Velocity): เกณฑ์การออกแบบมาตรฐานกำหนดให้ความเร็วการไหลเฉลี่ยบริเวณปากกระดิ่ง (D) มีค่าไม่เกิน 6 ft/s อย่างไรก็ดี เนื่องจากขนาดเส้นผ่านศูนย์กลางปากกระดิ่งมีความแตกต่างกันไปตามการออกแบบของผู้ผลิตแต่ละราย สัดส่วนทางเรขาคณิตของบ่อสูบจึงต้องได้รับการปรับให้สอดคล้องกัน</li></ul>
+<ul><li>การขยายขนาดปากกระดิ่ง (Enlarged Bell Diameter): ในกรณีที่ข้อจำกัดทางโครงสร้างทำให้ไม่สามารถรักษาระดับความจมน้ำได้ตามเกณฑ์ การขยายเส้นผ่านศูนย์กลางปากกระดิ่งเพื่อลดความเร็วเฉลี่ยทางเข้าเหลือ 3.3 ft/s ถือเป็นทางเลือกทางวิศวกรรมที่ปลอดภัย (Conservative) แม้จะเพิ่มต้นทุนวัสดุเล็กน้อย แต่ให้ผลคุ้มค่าอย่างมหาศาลในการสร้างสภาวะการไหลที่เรียบและสม่ำเสมอ</li></ul>
+<p>ข้อกำหนดระดับความจมต่ำสุดและดรรชนีการไหลไร้มิติ (USACE Design Criteria &amp; Minimum Submergence) ตามเกณฑ์ข้อกำหนดการออกแบบของ U.S. Army Corps of Engineers (USACE ETL 1110-2-313) ประสิทธิภาพการสูบน้ำที่ดีเยี่ยมตามผลการทดลองแบบจำลองและใช้งานจริง จะเกิดขึ้นเมื่อระดับความจม (S) และอัตราการไหล (Q) เป็นไปตามดรรชนีการไหลไร้มิติ (Dimensionless Flow Ratio) ดังนี้: \frac{Q}{\sqrt{g S^5}} \le 0.40 (โดยที่ Q คืออัตราการไหล (cfs), g คือความเร่งเนื่องจากแรงโน้มถ่วง 32.2 ft/s^2, และ S คือระดับความจมจากผิวน้ำถึงปากกระดิ่ง (ft))</p>
+<p>หากอัตราการไหลเกินกว่าค่าดรรชนีนี้ หรือระดับความจมต่ำกว่าเกณฑ์ การออกแบบบ่อสูบจะต้องมีความซับซ้อนมากยิ่งขึ้น โดยเกณฑ์ระดับความจมต่ำสุด (Minimum Submergence: S) ของปากกระดิ่งปั๊มขนาดเส้นผ่านศูนย์กลาง D แบ่งตามลักษณะการใช้งาน ได้แก่:</p>
+<ul><li>งานปั๊มระบายน้ำฝนและควบคุมน้ำท่วม (Storm Water &amp; Flood Control Pumps): กำหนดระดับความจมต่ำสุด S \ge 1.25D (โดยต้องมีการติดตั้งคานยับยั้งน้ำวน หรือ Vortex Suppressor Beam ร่วมด้วย)</li><li>งานปั๊มที่ทำงานต่อเนื่อง (Continuous Service Pumps): กำหนดระดับความจมต่ำสุด S \ge 1.75D</li></ul>
+<p>การกำหนดระดับความจม ความเร็วการไหลเข้าบ่อสูบ 1 ft/s และความเร็วทางเข้าปากกระดิ่ง ถือเป็นปราการด่านแรกในการสร้างเสถียรภาพทางไฮดรอลิก อย่างไรก็ตาม หากสภาพการจัดวางในพื้นที่จริงไม่สอดคล้องกับเกณฑ์เหล่านี้ พลังงานการหมุนเวียนที่สะสมอยู่ในมวลน้ำจะกลั่นตัวและพัฒนาไปสู่ "ปรากฏการณ์น้ำวน" (Vortex Dynamics) ซึ่งส่งผลกระทบโดยตรงต่อสมรรถนะของระบบสูบน้ำ</p>
+<h2 id="h-การเจาะลึกปรากฏการณ์น้ำวนและการแยกแยะเสียง-vortex-dynamics-n">การเจาะลึกปรากฏการณ์น้ำวนและการแยกแยะเสียง (Vortex Dynamics &amp; Noise Differentiation)</h2>
+<p>ในทางกลศาสตร์ของไหล ธรรมชาติของน้ำวนมีหลักการพื้นฐานที่สำคัญคือ "น้ำวนใช้พลังงานเพียงเล็กน้อยในการเกิดขึ้น ดังนั้น จึงใช้พลังงานเพียงเล็กน้อยเช่นกันในการกำจัดมันออกไป" แต่ปรากฏการณ์ที่สร้างความเสียหายและสร้างความสับสนในการวินิจฉัยมากที่สุดคือ น้ำวนใต้ผิวน้ำ (Submerged Vortices)</p>
+<p>ในเชิงกายภาพ น้ำวนใต้ผิวน้ำเกิดขึ้นจากมวลน้ำหมุนวน (Swirling Masses) บริเวณรอบๆ หรือใต้ตัวปั๊ม แกนของน้ำวน (Vortex Core) จะยึดเกาะเข้ากับพื้นบ่อสูบหรือผนังบ่อสูบ พฤติกรรมของแกนน้ำวนนี้มีลักษณะไม่ต่อเนื่อง (Un-steady) โดยจะก่อตัว กวาดหมุนวน และสลายตัวลงเป็นรอบๆ เมื่อแกนน้ำวนก่อตัวขึ้น แรงดัน ณ จุดสัมผัสจะลดต่ำลงอย่างฉับพลัน เกิดการดึงมวลอากาศหรือสร้างสภาวะความดันต่ำเฉพาะจุด แล้วดับไปเมื่อแกนน้ำวนขาดออกจากกัน พฤติกรรมที่ดังๆ หายๆ นี้มักทำให้วิศวกรเข้าใจผิดคิดว่าเป็นปัญหาการเกิดโพรงอากาศ (Cavitation)</p>
+<p>เพื่อให้การวินิจฉัย ณ หน้างานเป็นไปอย่างแม่นยำ วิศวกรต้องเข้าใจความแตกต่างทางฟิสิกส์ระหว่างปรากฏการณ์ทั้งสอง ดังรายละเอียดในตารางเปรียบเทียบต่อไปนี้:</p>
+<h3>ตารางเปรียบเทียบ: เสียงจากน้ำวนใต้ผิวน้ำ VS ปัญหาการเกิดโพรงอากาศ (Cavitation)</h3>
+<div class="tblwrap"><table><thead><tr><th>ประเด็นการเปรียบเทียบ</th><th>รายละเอียดความแตกต่างระหว่างน้ำวนใต้ผิวน้ำกับ Cavitation</th></tr></thead><tbody><tr><td>ลักษณะและรูปแบบของเสียง (Noise Pattern &amp; Behavior)</td><td>น้ำวนใต้ผิวน้ำ: เสียงรบกวนมีพฤติกรรมดังๆ หายๆ เป็นช่วงๆ (Comes and goes) เปลี่ยนแปลงไปตามจังหวะการก่อตัว ยืดออก และสลายตัวของแกนน้ำวนใต้ผิวน้ำ Cavitation: เสียงดังกรอบแกรบอย่างต่อเนื่องตลอดเวลา (คล้ายเสียงหินกรวดวิ่งผ่านปั๊ม) ตราบใดที่สภาวะการทำงานของระบบยังคงเดิม</td></tr><tr><td>กลไกทางฟิสิกส์ของการเกิด (Physical Mechanism)</td><td>น้ำวนใต้ผิวน้ำ: เกิดจากโครงสร้างการหมุนวนของมวลน้ำชั่วคราว ที่ทำให้เกิดความดันตกเฉพาะจุดบริเวณจุดยึดเกาะของแกนน้ำวนบนพื้นหรือผนังบ่อ โดยไม่ได้เกิดจากสภาวะความดันของระบบโดยรวม Cavitation: เกิดจากความดันของของไหลในระบบลดต่ำลงจนถึงหรือต่ำกว่าแรงดันไอของน้ำ (Vapor Pressure) ทำให้ของไหลเปลี่ยนสถานะเป็นฟองไอและระเบิดตัว (Implosion) อย่างต่อเนื่องเมื่อผ่านใบพัด</td></tr><tr><td>ความสัมพันธ์กับ NPSH และแนวทางแก้ไข (NPSH Relationship &amp; Focus)</td><td>น้ำวนใต้ผิวน้ำ: ไม่ได้เกิดจากการขาดแคลนค่า NPSH (Net Positive Suction Head) การเพิ่มระดับน้ำอย่างเดียวอาจไม่ช่วยแก้ปัญหา แต่ต้องแก้ด้วยการใช้อุปกรณ์ขัดขวางการหมุนวน Cavitation: เกิดจากค่า NPSHA มีค่าน้อยกว่า NPSHR โดยตรง การแก้ไขจำเป็นต้องเพิ่มค่า NPSHA หรือปรับเปลี่ยนทางไฮดรอลิกเพื่อลดค่า NPSHR ของปั๊ม</td></tr></tbody></table></div>
+<p>เมื่อวิศวกรสามารถแยกแยะพฤติกรรมทางอุทกวิทยาได้ชัดเจนว่า เสียงที่เกิดขึ้นเป็นผลมาจากน้ำวนใต้ผิวน้ำมิใช่ Cavitation การแก้ไขปัญหาจะทำได้อย่างตรงจุด โดยไม่จำเป็นต้องลงทุนปรับเปลี่ยนระบบสูบน้ำทั้งหมด แต่ใช้การติดตั้งอุปกรณ์ยับยั้งน้ำวนเฉพาะจุดเข้ามาควบคุมวงจรการไหลแทน</p>
+<h2 id="h-เทคนิคและอุปกรณ์พื้นฐานในการยับยั้งน้ำวน-vortex-mitigation-s">เทคนิคและอุปกรณ์พื้นฐานในการยับยั้งน้ำวน (Vortex Mitigation Strategies &amp; Devices)</h2>
+<p>เนื่องจากแกนน้ำวนใต้ผิวน้ำสะสมพลังงานไว้ไม่สูงนัก การขัดขวางและสลายพลังงานการหมุนวนบริเวณพื้นและผนังบ่อสูบจึงสามารถทำได้ง่ายโดยใช้อุปกรณ์ปรับทิศทางการไหล (Flow Anti-rotation Devices)</p>
+<p>เทคนิคและอุปกรณ์มาตรฐาน 4 ประการในการบรรเทาและกำจัดน้ำวนใต้ผิวน้ำ ได้แก่:</p>
+<ul><li>การติดตั้งกรวยใต้กระดิ่ง (Place a Cone Under the Bell): ติดตั้งโครงสร้างรูปกรวยบริเวณพื้นบ่อตรงตำแหน่งใต้ศูนย์กลางปากกระดิ่งพอดี กรวยจะทำหน้าที่สลายจุดยึดเกาะของแกนน้ำวนบนพื้นบ่อ และกระจายกระแสน้ำที่ไหลจากด้านล่างให้พุ่งออกไปทางข้างทางอย่างสม่ำเสมอ</li><li>การใช้แผ่นแยกการไหล (Employ Splitters): ติดตั้งแผ่นกั้นแนวตั้ง (Splitter Plate) ใต้ปากกระดิ่งหรือระหว่างผนังด้านหลังบ่อสูบ อุปกรณ์นี้จะตัดวงจรการหมุนเวียน (Circulation) ของมวลน้ำ ป้องกันไม่ให้มวลน้ำเกิดการรวมตัวของโมเมนตัมเชิงมุมจนกลายเป็นแกนน้ำวน</li></ul>
+<ul><li>การลบมุมหรือเติมเต็มมุมทางเข้า (Fill-in Intake Corners): ปรับแก้เรขาคณิตของบ่อสูบโดยใช้แผ่นปาดมุมหรือการพอกคอนกรีตบริเวณมุมอับของบ่อ (Corner Fillets) เพื่อกำจัดโซนน้ำนิ่ง (Stagnation Zone) ซึ่งเป็นแหล่งบ่มเพาะมวลน้ำหมุนวน</li><li>การใช้ตะแกรงกระจายการไหล (Use Diffuser Screens): ติดตั้งตะแกรงโปร่งบริเวณทางเข้าก่อนถึงตัวปั๊ม ตะแกรงจะสร้างแรงต้านทางไฮดรอลิกเล็กน้อยเพื่อสลายพลังงานการหมุน (Rotational Energy) และดัดทิศทางกระแสน้ำให้ไหลเป็นลำตรงเรียบ (Uniform Parallel Flow) เข้าสู่ตัวปั๊ม</li></ul>
+<p>แม้อุปกรณ์ยับยั้งน้ำวนทั้ง 4 ชนิดจะสามารถสลายแกนน้ำวนเฉพาะจุดได้อย่างมีประสิทธิภาพ แต่ในทางวิศวกรรมการไหล อุปกรณ์เหล่านี้เป็นเพียงการแก้ปัญหาที่ปลายเหตุ หากโครงสร้างทางเรขาคณิตและการควบคุมความเร็วการไหลโดยรวมของบ่อสูบยังคงสร้างกระแสเจ็ท หรือชั้นแรงเชียร์ (Shear Layer) ที่รุนแรง</p>
+<h2 id="h-ปัจจัยความเร็วการไหลและโครงสร้างผนังบ่อสูบ-velocity-control-">ปัจจัยความเร็วการไหลและโครงสร้างผนังบ่อสูบ (Velocity Control &amp; Wall Geometry)</h2>
+<p>ความเร็วของการไหลตลอดลำน้ำตั้งแต่Forebay จนถึงปากกระดิ่ง ตลอดจนรูปทรงเรขาคณิตของผนังบ่อสูบ เป็นตัวกำหนดอายุกระแสการทำงาน (Lifespan) ของเครื่องสูบน้ำอย่างแท้จริง วิศวกรจำเป็นต้องวางผังโครงสร้างบ่อสูบตามหลักการทางไฮดรอลิกดังต่อไปนี้:</p>
+<ul><li>ความเร็วการไหลสูงกับอายุปั๊ม (High Velocity &amp; Pump Life):</li><li>เครื่องสูบน้ำที่ผลิตในปัจจุบัน สำหรับค่าอัตราส่ง (Head) และอัตราการสูบ (Capacity) เท่ากัน มักถูกออกแบบให้หมุนด้วยความเร็วรอบ (RPM) สูงกว่าเครื่องสูบน้ำ ยุคก่อนปี 1960 ถึงประมาณเท่าตัว</li></ul>
+<ul><li>ผลลัพธ์จากการหมุนด้วยความเร็วรอบสูงคือ ความเค้นพลศาสตร์ (Dynamic Stress) และการกัดเซาะที่เพิ่มขึ้นอย่างมาก ส่งผลให้ความถี่ในการซ่อมบำรุงสูงขึ้นอย่างหลีกเลี่ยงไม่ได้</li><li>การเลือกใช้เครื่องสูบน้ำรอบหมุนต่ำสำหรับงานสูบต่อเนื่อง (Continuous Service) แม้จะมีราคาเครื่องในตอนเริ่มต้นสูงกว่า แต่ความประหยัดจากค่าบำรุงรักษาและระยะเวลาหยุดทำงาน (Downtime) ตลอดอายุการใช้งาน จะคุ้มค่ากว่าการเลือกเครื่องราคาถูกที่หมุนด้วยความเร็วรอบสูงอย่างมหาศาล</li></ul>
+<ul><li>การสลายกระแสเจ็ท (Jet Stream Breakup):</li><li>กระแสน้ำความเร็วสูงจากท่อส่งเข้า (Conduit Outlet) ที่พุ่งตรงเข้าหาปั๊มเป็นสาเหตุหลักของการสึกหรอเฉียบพลันและใบพัดรับแรงไม่เท่ากัน</li></ul>
+<ul><li>ต้องทำการกระจายพลังงานของกระแสเจ็ทด้วยการติดตั้ง แนวเสาเข็ม (Piling), ตะแกรง (Screens), หรือ แผ่นกั้นสลายแรงดัน (Baffles) ในพื้นที่ Forebay ก่อนถึงห้องสูบ เพื่อกระจายมวลน้ำไปยังปั๊มทุกตัวอย่างเท่าเทียมกัน (ดังแสดงในมาตรฐาน HI และ USACE)</li><li>ข้อห้ามเรื่องผนังแบ่งช่องขนาดสั้น (Short Dividing Walls):</li></ul>
+<ul><li>ห้ามใช้ผนังแบ่งช่องขนาดสั้นโดยเด็ดขาด: ในสถานีสูบน้ำที่มีปั๊มหลายตัว หากใช้ผนังแบ่งช่องขนาดสั้น บริเวณปลายผนังด้านหน้าจะเกิดการแยกตัวของลำน้ำ (Flow Separation) และสร้างชั้นแรงเชียร์ (Shear Layer) ที่ก่อให้เกิดน้ำวนขนาดใหญ่รุนแรงทันทีที่มีปั๊มบางตัวหยุดทำงาน</li><li>การไม่มีผนังเลยยังดีกว่าการมีผนังขนาดสั้น: ในสถานีสูบน้ำแบบหลายตัว หากไม่สามารถสร้างผนังยาวได้ การปล่อยให้เป็นบ่อเปิดโล่ง (Open Sump) จะปลอดภัยจากปรากฏการณ์น้ำวนมากกว่าการใส่ผนังสั้น</li></ul>
+<ul><li>การเลือกใช้ผนังยาว (Long Walls): เป็นโครงสร้างที่ถูกต้องที่สุด ผนังยาวช่วยจัดทิศทางการไหลให้เป็นลำตรง ค้ำยันโครงสร้างปั๊ม และช่วยให้สามารถกั้นแผ่นกั้นน้ำ (Stop Logs) เพื่อระบายน้ำซ่อมบำรุงปั๊มทีละห้องได้อย่างสะดวก</li><li>เกณฑ์การทดสอบแบบจำลองทางอุทกวิทยา (Intake Model Tests):</li></ul>
+<ul><li>หากการออกแบบบ่อสูบไม่สามารถปฏิบัติตามมาตรฐานสากล เช่น Hydraulic Institute Standards (14th Edition) หรือ British Hydromechanics Research Association (BHRA) ได้ จำเป็นต้องทำการทดสอบแบบจำลองทางกายภาพ (Physical Model Test)</li><li>การทดสอบแบบจำลองเป็นข้อบังคับที่ไม่ควรละเลยสำหรับสถานีสูบน้ำขนาดใหญ่ที่มีอัตราการสูบมากกว่า 50,000 gpm (ประมาณ 11,350 m^3/h) ขึ้นไป</li></ul>
+<h2 id="h-สรุปประเด็นสำคัญสำหรับผู้เรียน-key-takeaways-for-aspiring-en">สรุปประเด็นสำคัญสำหรับผู้เรียน (Key Takeaways for Aspiring Engineers)</h2>
+<ul><li>ควบคุมความเร็วและระดับความจมคือเกณฑ์บังคับด่านแรก: คำนวณระดับความจม S ให้ได้ตามมาตรฐาน (1.25D สำหรับงานควบคุมน้ำท่วมร่วมกับคานลดน้ำวน และ 1.75D สำหรับงานสูบต่อเนื่อง) ควบคุมดรรชนีการไหลไร้มิติ \frac{Q}{\sqrt{g S^5}} \le 0.40 และรักษาความเร็วเข้าบ่อสูบไว้ที่ 1 ft/s หากระดับน้ำมีจำกัด ให้แก้ปัญหาด้วยการขยายขนาดปากกระดิ่งเพื่อลดความเร็วทางเข้าเหลือ 3.3 ft/s</li><li>แยกแยะอาการเสียงดังเพื่อแก้ปัญหาให้ตรงจุดโดยไม่สิ้นเปลือง: จำไว้เสมอว่าเสียงจากน้ำวนใต้ผิวน้ำจะดังๆ หายๆ เป็นช่วงๆ ตามการก่อตัวและสลายตัวของแกนน้ำวน ไม่เหมือนกับ Cavitation ที่เกิดต่อเนื่อง การเข้าใจจุดนี้ช่วยให้แก้ปัญหาได้ตรงจุดด้วยอุปกรณ์ราคาต่ำ เช่น กรวยใต้กระดิ่ง หรือ Splitters โดยไม่ต้องเสียงบประมาณไปกับการปรับแก้ระบบ NPSH</li></ul>
+<ul><li>หลีกเลี่ยงผนังแบ่งช่องขนาดสั้นอย่างเด็ดขาด: ผนังแบ่งช่องขนาดสั้นเป็นตัวการสร้างชั้นแรงเชียร์และน้ำวนปั่นป่วนเมื่อมีปั๊มบางตัวหยุดทำงาน ให้เลือกใช้ "ผนังยาว" ที่ยืดออกไปถึงด้านหน้าห้องสูบ หรือเลือกใช้ "บ่อเปิดโล่ง (Open Sump)" หากไม่สามารถสร้างผนังยาวได้</li><li>คำนึงถึงต้นทุนตลอดอายุการใช้งาน (Total Cost of Ownership): แม้การเลือกปั๊มรอบหมุนต่ำและการติดตั้งโครงสร้างสลายพลังงานน้ำ (Baffles/Piling) ใน Forebay จะเพิ่มค่าก่อสร้างแรกเริ่ม แต่ผลตอบแทนที่ได้คือการลดแรงสั่นสะเทือน ลดความถี่ในการซ่อมบำรุง และยืดอายุการใช้งานของเครื่องสูบน้ำได้อย่างมหาศาล</li></ul>
+<h2 id="h-คำถามที่พบบ่อย">คำถามที่พบบ่อย</h2>
+<h3>ปากท่อดูดต้องจมน้ำลึกเท่าไรจึงจะไม่เกิดน้ำวน</h3>
+<p>เกณฑ์ขั้นต่ำคือระดับความจม S ไม่น้อยกว่า 1.25 เท่าของเส้นผ่านศูนย์กลางปากกระดิ่ง (1.25D) สำหรับงานระบายน้ำฝนและควบคุมน้ำท่วม ซึ่งต้องติดตั้งคานยับยั้งน้ำวนร่วมด้วย ส่วนงานปั๊มที่เดินต่อเนื่องต้องเผื่อถึง 1.75D และต้องตรวจดรรชนีการไหล Q/√(gS^5) ไม่ให้เกิน 0.40 ประกอบกัน เพราะถ้าเกินค่านี้หรือจมต่ำกว่าเกณฑ์ การออกแบบบ่อจะซับซ้อนขึ้นทันที</p>
+<h3>ความเร็วน้ำเข้าบ่อสูบควรอยู่ที่เท่าไร</h3>
+<p>ค่าที่ใช้เป็นเกณฑ์คือประมาณ 1 ft/s ในช่องทางเข้าก่อนถึงปากกระดิ่ง เพื่อให้กระแสน้ำกระจายตัวสม่ำเสมอและลดพลังงานหมุนที่สะสมอยู่ ส่วนความเร็วเฉลี่ยที่ปากกระดิ่งไม่ควรเกิน 6 ft/s และหากระดับน้ำมีจำกัดจนรักษาความจมไม่ได้ การขยายขนาดปากกระดิ่งเพื่อลดความเร็วทางเข้าเหลือ 3.3 ft/s คือทางเลือกที่ปลอดภัยกว่า</p>
+<h3>บ่อสูบหลายปั๊มใช้ผนังแบ่งช่องสั้นได้ไหม</h3>
+<p>ห้ามใช้ผนังแบ่งช่องขนาดสั้นเด็ดขาด เพราะบริเวณปลายผนังด้านหน้าจะเกิดการแยกตัวของลำน้ำและชั้นแรงเชียร์ที่ก่อน้ำวนขนาดใหญ่ทันทีเมื่อมีปั๊มบางตัวหยุดทำงาน ถ้าสร้างผนังยาวไม่ได้ การปล่อยให้เป็นบ่อเปิดโล่งจะปลอดภัยกว่าการใส่ผนังสั้น ส่วนทางเลือกที่ถูกต้องที่สุดคือผนังยาว ซึ่งจัดทิศการไหลให้เป็นลำตรงและกั้นแผ่นกั้นน้ำเพื่อซ่อมบำรุงปั๊มทีละห้องได้</p>
+<figure class="poster"><a href="img/sump-intake-vortex.jpg" target="_blank" rel="noopener"><img src="img/sump-intake-vortex.jpg" alt="โปสเตอร์สรุป: ออกแบบบ่อสูบและทางเข้าปั๊ม: หยุดน้ำวนก่อนปั๊มกินลม" loading="lazy"></a><figcaption>โปสเตอร์สรุปบทความ — คลิกเพื่อเปิดรูปเต็ม</figcaption></figure>
+<!-- /prose -->
+<div class="authorbox">
+<div class="av">ป</div>
+<div>
+<h4>ปฏิภาณ สุขเสงี่ยม</h4>
+<p>Sales Engineer — EPS, Siamraj Public Company Limited — เขียนจากงานเลือกปั๊มและแก้ปัญหาหน้างานจริง</p>
+</div></div>
+<div class="cta-art">
+<h3>ให้ทีมวิศวกรช่วยตรวจระบบคุณไหม</h3>
+<p>ส่งข้อมูลท่อดูด ระดับน้ำ และอัตราการไหลมาให้ทีมวิศวกร FlowCore ตรวจ NPSH กับจุดทำงานให้ — ตอบกลับภายในวันทำการ</p>
+<a class="btn-art" href="../index.html#contact">ขอใบเสนอราคา</a>
+<a class="alt" href="../selector.html">ลองเลือกปั๊มเอง</a>
+</div>
+<div class="tags"><span>บ่อสูบ</span><span>vortex</span><span>อากาศเข้า</span><span>intake</span><span>ระยะจุ่ม</span><span>การติดตั้ง &amp; ระบบท่อ</span></div>
+</article>
+<aside class="toc"><b>ในบทความนี้</b><a href="#h-บทนำและหลักการพื้นฐานของการจัดวางปั๊มในบ่อสูบ-sump-intake-de">บทนำและหลักการพื้นฐานของการจัดวางปั๊มในบ่อสูบ (Sump &amp; Intake Design Fundamentals)</a><a href="#h-การเจาะลึกปรากฏการณ์น้ำวนและการแยกแยะเสียง-vortex-dynamics-n">การเจาะลึกปรากฏการณ์น้ำวนและการแยกแยะเสียง (Vortex Dynamics &amp; Noise Differentiation)</a><a href="#h-เทคนิคและอุปกรณ์พื้นฐานในการยับยั้งน้ำวน-vortex-mitigation-s">เทคนิคและอุปกรณ์พื้นฐานในการยับยั้งน้ำวน (Vortex Mitigation Strategies &amp; Devices)</a><a href="#h-ปัจจัยความเร็วการไหลและโครงสร้างผนังบ่อสูบ-velocity-control-">ปัจจัยความเร็วการไหลและโครงสร้างผนังบ่อสูบ (Velocity Control &amp; Wall Geometry)</a><a href="#h-สรุปประเด็นสำคัญสำหรับผู้เรียน-key-takeaways-for-aspiring-en">สรุปประเด็นสำคัญสำหรับผู้เรียน (Key Takeaways for Aspiring Engineers)</a><a href="#h-คำถามที่พบบ่อย">คำถามที่พบบ่อย</a><div class="peers"><b>บทความในหมวดเดียวกัน</b><a href="suction-piping-5-rules.html">5 กฎออกแบบท่อทางดูด ที่ตัดปัญหา NPSH ก่อนปั๊มเข้าระบบ</a><a href="nozzle-loading.html">Nozzle Loading: แรงที่ท่อส่งถ่ายมาที่ปั๊ม และทางเลือกที่ใช้ได้จริง</a></div></aside>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="fbottom" style="border-top:1px solid var(--line);margin-top:40px;padding:22px 0;font-size:13px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px">
+      <span>© 2026 Siamraj Public Company Limited · FlowCore</span>
+      <span>ตัวเลขเส้นโค้งอ้างอิงจากผลทดสอบผู้ผลิต · ควรยืนยันด้วยโปรแกรมเลือกปั๊ม</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
