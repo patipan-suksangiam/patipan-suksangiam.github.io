@@ -179,7 +179,7 @@ aside.toc a:hover{color:var(--blue);border-left-color:var(--aqua)}
 <p>ทุกเครื่องมือใช้สมการเดียวกับบทความใน Pump Guru คำนวณในเบราว์เซอร์ของคุณ ไม่มีการส่งข้อมูลออก ไม่ต้องสมัคร ใช้หน้างานบนมือถือได้</p>
 </div></div>
 <div class="wrap calcwrap">
-<div class="calc-hub-list"><a href="#c-affinity"><b>กฎ Affinity: เปลี่ยนความเร็วรอบ</b><span>Q, H, กำลัง และ NPSHr เปลี่ยนเท่าไรเมื่อเปลี่ยน rpm</span></a><a href="#c-shutoff"><b>ประเมิน Shutoff Head</b><span>จากเส้นผ่านศูนย์กลางใบพัดกับความเร็วรอบ</span></a><a href="#c-thermal"><b>อุณหภูมิน้ำขึ้น + minimum flow</b><span>ΔT ในปั๊ม และอัตราการไหลต่ำสุดเชิงความร้อน</span></a><a href="#c-motor"><b>BHP และขนาดมอเตอร์</b><span>คำนวณกำลังเพลา เผื่อซีล แล้วเลือกขนาดมอเตอร์</span></a><a href="#c-trim"><b>เจียรใบพัด + เงินที่ประหยัด</b><span>Q, H, P ใหม่ และค่าไฟที่ลดได้ต่อปี</span></a><a href="#c-efficiency"><b>ประสิทธิภาพ, Ns, ค่าไฟ</b><span>whp/bhp, specific speed และค่าไฟต่อปี</span></a><a href="#c-balance"><b>เกณฑ์ถ่วงสมดุล RUB</b><span>RUB, eccentricity และเกรด ISO ที่เทียบเท่า</span></a><a href="#c-npsha"><b>NPSHa + margin</b><span>คำนวณ NPSHa และเช็ค margin ตาม HI 9.6.1 / API 610</span></a><a href="#c-velocity"><b>ความเร็วน้ำในท่อดูด</b><span>ความเร็วในท่อและขนาดท่อที่ควรใช้</span></a><a href="#c-visc"><b>เพดานความหนืดของปั๊ม</b><span>เกณฑ์ 300(D−1) SSU</span></a></div>
+<div class="calc-hub-list"><a href="#c-affinity"><b>กฎ Affinity: เปลี่ยนความเร็วรอบ</b><span>Q, H, กำลัง และ NPSHr เปลี่ยนเท่าไรเมื่อเปลี่ยน rpm</span></a><a href="#c-shutoff"><b>ประเมิน Shutoff Head</b><span>จากเส้นผ่านศูนย์กลางใบพัดกับความเร็วรอบ</span></a><a href="#c-thermal"><b>อุณหภูมิน้ำขึ้น + minimum flow</b><span>ΔT ในปั๊ม และอัตราการไหลต่ำสุดเชิงความร้อน</span></a><a href="#c-motor"><b>BHP และขนาดมอเตอร์</b><span>คำนวณกำลังเพลา เผื่อซีล แล้วเลือกขนาดมอเตอร์</span></a><a href="#c-trim"><b>เจียรใบพัด + เงินที่ประหยัด</b><span>Q, H, P ใหม่ และค่าไฟที่ลดได้ต่อปี</span></a><a href="#c-efficiency"><b>ประสิทธิภาพ, Ns, ค่าไฟ</b><span>whp/bhp, specific speed และค่าไฟต่อปี</span></a><a href="#c-balance"><b>เกณฑ์ถ่วงสมดุล RUB</b><span>RUB, eccentricity และเกรด ISO ที่เทียบเท่า</span></a><a href="#c-npsha"><b>NPSHa + margin</b><span>คำนวณ NPSHa และเช็ค margin ตาม HI 9.6.1 / API 610</span></a><a href="#c-velocity"><b>ความเร็วน้ำในท่อดูด</b><span>ความเร็วในท่อและขนาดท่อที่ควรใช้</span></a><a href="#c-visc"><b>เพดานความหนืดของปั๊ม</b><span>เกณฑ์ 300(D−1) SSU</span></a><a href="#c-sump"><b>บ่อสูบ: ระดับความจม + ดรรชนีน้ำวน</b><span>S ≥ 1.25D/1.75D และ Q/√(g·S⁵) เทียบ 0.40</span></a><a href="#c-highspeed"><b>ปั๊มรอบสูง: Nss + ความเร็วไถลซีล</b><span>Nss เทียบ 11,000/24,000 และ π·D·N/60</span></a></div>
 
 <section class="calcsec" id="c-affinity">
   <div class="calc" data-calc="affinity"></div>
@@ -220,6 +220,14 @@ aside.toc a:hover{color:var(--blue);border-left-color:var(--aqua)}
 <section class="calcsec" id="c-visc">
   <div class="calc" data-calc="visc"></div>
   <p class="calcsec-src">ทฤษฎีและตัวอย่างตัวเลข: <a href="viscosity-effects.html">เพดานความหนืดของปั๊ม — อ่านบทความ</a></p>
+</section>
+<section class="calcsec" id="c-sump">
+  <div class="calc" data-calc="sump"></div>
+  <p class="calcsec-src">ทฤษฎีและตัวอย่างตัวเลข: <a href="sump-intake-vortex.html">บ่อสูบ: ระดับความจม + ดรรชนีน้ำวน — อ่านบทความ</a></p>
+</section>
+<section class="calcsec" id="c-highspeed">
+  <div class="calc" data-calc="highspeed"></div>
+  <p class="calcsec-src">ทฤษฎีและตัวอย่างตัวเลข: <a href="high-speed-pump.html">ปั๊มรอบสูง: Nss + ความเร็วไถลซีล — อ่านบทความ</a></p>
 </section>
 </div>
 

@@ -351,8 +351,81 @@
             : { ok: true, text: 'อยู่ในเกณฑ์ แต่ยังต้องแก้เส้นโค้งด้วย viscosity correction factor ของ Hydraulic Institute ก่อนเลือกมอเตอร์' }
         };
       }
+    },
+
+    /* 11) บ่อสูบ / น้ำวน — sump-intake-vortex */
+    sump: {
+      title: 'เช็กระดับความจมและดรรชนีน้ำวนในบ่อสูบ',
+      intro: 'ป้อนขนาดปากกระดิ่งกับอัตราการไหล ระบบจะเทียบระดับความจมขั้นต่ำตามงาน (1.25D งานระบายน้ำที่มีคานกันน้ำวน / 1.75D งานเดินต่อเนื่อง) และคำนวณดรรชนีไร้มิติ Q/√(g·S⁵) เทียบเกณฑ์ 0.40',
+      formula: 'S ≥ 1.25D หรือ 1.75D · Fr = Q / √(g·S⁵) ≤ 0.40 · V = Q/A',
+      fields: [
+        { id: 'q', label: 'อัตราการไหล Q', unit: 'm³/h', value: 300, step: 1 },
+        { id: 'd', label: 'เส้นผ่านศูนย์กลางปากกระดิ่ง D', unit: 'mm', value: 300, step: 5 },
+        { id: 'svc', label: 'ลักษณะงาน', type: 'select', options: [['flood', 'ระบายน้ำ/ควบคุมน้ำท่วม (1.25D + คานกันน้ำวน)'], ['cont', 'เดินต่อเนื่อง (1.75D)']], value: 'flood' }
+      ],
+      compute: function (v) {
+        var qs = v.q / 3600;
+        var dm = v.d / 1000;
+        var k = (v.svc === 'cont') ? 1.75 : 1.25;
+        var s = k * dm;
+        var a = Math.PI * dm * dm / 4;
+        var vel = qs / a;
+        var fr = qs / Math.sqrt(9.81 * Math.pow(s, 5));
+        var okFr = fr <= 0.40;
+        var okV = vel <= 1.5;
+        return {
+          rows: [
+            row('ระดับความจมขั้นต่ำ S', n(s, 3), 'm', { strong: true }),
+            row('S / D', n(s / dm, 2), '×'),
+            row('ความเร็วที่ปากกระดิ่ง', n(vel, 2), 'm/s'),
+            row('ดรรชนีการไหล Q/√(g·S⁵)', n(fr, 3), '', { strong: true }),
+            row('เกณฑ์ดรรชนี', '≤ 0.40', ''),
+            row('ปากกระดิ่ง', 'DN' + n(v.d, 0), 'mm')
+          ],
+          verdict: (!okFr || !okV)
+            ? { ok: false, text: (okFr ? '' : 'ดรรชนี '+n(fr,2)+' เกิน 0.40 — เพิ่มระดับความจมหรือขยายปากกระดิ่งก่อน ') + (okV ? '' : 'ความเร็วปากกระดิ่ง '+n(vel,2)+' m/s สูงเกิน 1.5 m/s ทำให้เกิดน้ำวน ') + 'ถ้าจำเป็นต้องใช้ค่าเดิม ให้ติดตั้งคานกันน้ำวนและยืนยันด้วยแบบจำลอง/ผู้ผลิต' }
+            : { ok: true, text: 'ผ่านทั้งสองเกณฑ์ที่ค่าเริ่มต้นนี้ — แต่ระยะจุ่มจริงต้องวัดจากระดับน้ำต่ำสุดที่ปั๊มต้องเดิน ไม่ใช่ระดับปกติ' }
+        };
+      }
+    },
+
+    /* 12) ปั๊มความเร็วรอบสูง — high-speed-pump */
+    highspeed: {
+      title: 'ปั๊มความเร็วรอบสูง: Nss และความเร็วไถลของซีล',
+      intro: 'ปั๊มความเร็วรอบสูงได้เฮดสูงแต่ NPSHr แย่และซีลรับความเร็วไถลมาก — คำนวณ Nss แบบ English เทียบขีด API 11,000 (ทั่วไป) กับ ~24,000 (มี inducer) และความเร็วไถลที่หน้าซีล',
+      formula: 'Nss = N·√Q(gpm) / NPSHr(ft)^0.75 · v = π·D·N/60',
+      fields: [
+        { id: 'n', label: 'ความเร็วรอบ N', unit: 'rpm', value: 15000, step: 100 },
+        { id: 'q', label: 'อัตราการไหล Q', unit: 'm³/h', value: 20, step: 0.5 },
+        { id: 'npshr', label: 'NPSHr ที่จุดทำงาน', unit: 'm', value: 4, step: 0.1 },
+        { id: 'dseal', label: 'เส้นผ่านศูนย์กลางหน้าซีล', unit: 'mm', value: 32, step: 1 }
+      ],
+      compute: function (v) {
+        var qgpm = v.q * 4.402867;
+        var npshft = v.npshr * 3.28084;
+        var nss = v.n * Math.sqrt(qgpm) / Math.pow(npshft, 0.75);
+        var ssv = Math.PI * (v.dseal / 1000) * v.n / 60;
+        var sealWarn = ssv > 25;
+        var msg;
+        if (nss > 24000) msg = 'Nss '+n(nss,0)+' เกิน ~24,000 แม้ใช้ inducer — ต้องเพิ่ม NPSHa หรือลดรอบ';
+        else if (nss > 11000) msg = 'Nss '+n(nss,0)+' เกินขีด 11,000 ของปั๊มทั่วไป — ต้องใช้ inducer (รับได้ถึง ~24,000) และยืนยันกับผู้ผลิต';
+        else msg = 'Nss '+n(nss,0)+' อยู่ในขีด 11,000 ที่ปั๊มใบพัดธรรมดารับได้';
+        if (sealWarn) msg += ' · ความเร็วไถลซีล '+n(ssv,1)+' m/s สูงกว่า 25 m/s ต้องใช้ซีลที่ออกแบบสำหรับงานนี้';
+        return {
+          rows: [
+            row('Nss (English)', n(nss, 0), '', { strong: true }),
+            row('ขีดจำกัดปั๊มทั่วไป', '11,000', ''),
+            row('ขีดจำกัดเมื่อมี inducer', '~24,000', ''),
+            row('ความเร็วไถลหน้าซีล', n(ssv, 1), 'm/s', { strong: true }),
+            row('ความเร็วไถลหน้าซีล', n(ssv * 3.28084, 1), 'ft/s'),
+            row('Q ที่ใช้คำนวณ', n(qgpm, 1), 'gpm')
+          ],
+          verdict: (nss > 11000 || sealWarn) ? { ok: false, text: msg } : { ok: true, text: msg }
+        };
+      }
     }
   };
+
 
   /* ---------------------------------------------------------------- renderer */
   function fmtInput(f) {
