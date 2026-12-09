@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ปั๊มหอยโข่งมาตรฐาน ANSI B73.1: โครงสร้างที่ต้องรู้ก่อนซื้อหรือซ่อม | Pump Guru — FlowCore</title>
+<meta name="description" content="มาตรฐาน ANSI B73.1 กำหนดมิติ ขีดจำกัด และอะไหล่ที่สับเปลี่ยนได้ ทำให้ปั๊มเคมีซ่อมได้โดยไม่ต้องรื้อระบบทั้งชุด บทความนี้ไล่ตระกูล B73.1 ถึง B73.5 กลไกเปลี่ยนความเร็วเป็นแรงดัน และจุดที่ทำให้ปั๊มหยุดมากที่สุดคือห้องซีล">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+<style>
+.art-hero{padding:44px 0 8px;background:linear-gradient(180deg,#F4F7F9 0%,#fff 100%);border-bottom:1px solid var(--line)}
+.art-hero .eyebrow{display:inline-block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--aqua);font-weight:600;margin-bottom:12px}
+.art-hero h1{font-size:clamp(26px,3.4vw,40px);line-height:1.28;max-width:900px;color:var(--navy)}
+.art-meta{display:flex;flex-wrap:wrap;gap:18px;margin-top:18px;font-size:13px;color:var(--muted)}
+.art-meta .pill{background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-weight:600;color:var(--navy)}
+.crumb{font-size:13px;color:var(--muted);padding:16px 0 0}
+.crumb a{color:var(--blue)}
+.art-wrap{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:48px;padding:36px 0 64px;align-items:start}
+@media(max-width:900px){.art-wrap{grid-template-columns:1fr;gap:24px} aside.toc{display:none}}
+article.prose{max-width:760px;font-size:16.5px}
+article.prose h2{margin:38px 0 14px;font-size:clamp(20px,2.2vw,26px);line-height:1.35;color:var(--navy);scroll-margin-top:90px}
+article.prose h3{margin:26px 0 10px;font-size:18px;color:var(--navy)}
+article.prose p{margin:0 0 16px}
+article.prose>p:first-of-type{font-size:17.5px;background:#F4F7F9;border-left:3px solid var(--aqua);padding:16px 20px;border-radius:0 4px 4px 0}
+article.prose ul,article.prose ol{margin:0 0 18px 22px}
+article.prose li{margin-bottom:8px}
+article.prose blockquote{margin:0 0 18px;padding:12px 18px;border-left:3px solid var(--blue-brand);background:#F4F7F9;color:#33475a}
+article.prose code{font-family:"IBM Plex Mono",monospace;font-size:.92em;background:#EEF3F7;padding:1px 6px;border-radius:3px}
+article.prose pre{background:#0F2233;color:#E8F0F6;padding:16px;border-radius:5px;overflow-x:auto;margin:0 0 18px}
+article.prose pre code{background:none;color:inherit;padding:0}
+.tblwrap{overflow-x:auto;margin:0 0 22px;border:1px solid var(--line);border-radius:5px}
+article.prose table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:420px}
+article.prose th{background:var(--navy);color:#fff;text-align:left;padding:10px 14px;font-weight:600}
+article.prose td{padding:9px 14px;border-top:1px solid var(--line)}
+article.prose tbody tr:nth-child(even){background:#FAFCFD}
+aside.toc{position:sticky;top:96px;font-size:13.5px;border-left:1px solid var(--line);padding-left:18px}
+aside.toc b{display:block;margin-bottom:10px;color:var(--navy);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+aside.toc a{display:block;padding:5px 0;color:var(--muted);line-height:1.45;border-left:2px solid transparent;padding-left:10px;margin-left:-12px}
+aside.toc a:hover{color:var(--blue);border-left-color:var(--aqua)}
+.authorbox{margin:40px 0 0;padding:20px;border:1px solid var(--line);border-radius:6px;background:#fff;display:flex;gap:16px;align-items:flex-start}
+.authorbox .av{flex:0 0 52px;height:52px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:18px}
+.authorbox h4{font-size:15px;color:var(--navy);margin-bottom:4px}
+.authorbox p{font-size:13.5px;color:var(--muted);margin:0}
+.cta-art{margin:36px 0 0;padding:26px;border-radius:6px;background:var(--navy);color:#fff}
+.cta-art h3{color:#fff;margin:0 0 8px;font-size:20px}
+.cta-art p{color:#C9D6E2;font-size:14.5px;margin:0 0 16px}
+.cta-art .btn-art{display:inline-flex;align-items:center;height:42px;padding:0 20px;border-radius:4px;background:var(--aqua);color:#fff;font-weight:600;font-size:14.5px;margin-right:10px}
+.cta-art a.alt{color:#fff;text-decoration:underline;font-size:14.5px}
+.tags{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-size:12.5px;background:#EEF3F7;color:#33475a;border-radius:999px;padding:4px 12px}
+.art-band{background:#EEF3F7;border-bottom:1px solid var(--line);overflow:hidden}
+.art-band img{display:block;width:100%;height:clamp(190px,26vw,360px);object-fit:cover;object-position:center 18%}
+.poster{margin:40px 0 0;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fff}
+.poster img{display:block;width:100%;height:auto}
+.poster figcaption{font-size:13px;color:var(--muted);padding:10px 14px;border-top:1px solid var(--line);background:#FAFCFD}
+.fig{margin:0 0 22px}
+.fig img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:5px}
+.fig figcaption{font-size:13px;color:var(--muted);padding-top:8px}
+.peers{margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+.peers b{display:block;margin-bottom:8px;color:var(--navy);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.peers a{display:block;padding:4px 0;color:var(--muted);font-size:13px;line-height:1.45}
+.peers a:hover{color:var(--blue)}
+</style>
+<!-- calc-assets -->
+<!-- ai-layer:start (generated by scripts/build_ai_layer.py) -->
+<!-- AI/LLM layer: llms.txt · llms-full.txt · md/ · JSON-LD -->
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta name="author" content="Siamraj Public Company Limited">
+<link rel="alternate" type="text/markdown" href="../md/guru/ansi-pump-basics.md">
+<link rel="canonical" href="https://www.flowcore-waterpump.com/guru/ansi-pump-basics.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="FlowCore — Siamraj PLC">
+<meta property="og:title" content="ปั๊มหอยโข่งมาตรฐาน ANSI B73.1: โครงสร้างที่ต้องรู้ก่อนซื้อหรือซ่อม | Pump Guru — FlowCore">
+<meta property="og:description" content="มาตรฐาน ANSI B73.1 กำหนดมิติ ขีดจำกัด และอะไหล่ที่สับเปลี่ยนได้ ทำให้ปั๊มเคมีซ่อมได้โดยไม่ต้องรื้อระบบทั้งชุด บทความนี้ไล่ตระกูล B73.1 ถึง B73.5 กลไกเปลี่ยนความเร็วเป็นแรงดัน และจุดที่ทำให้ปั๊มหยุดมากที่สุดคือห้องซีล">
+<meta property="og:url" content="https://www.flowcore-waterpump.com/guru/ansi-pump-basics.html">
+<meta property="og:image" content="https://www.flowcore-waterpump.com/guru/img/ansi-pump-basics.jpg">
+<meta name="twitter:image" content="https://www.flowcore-waterpump.com/guru/img/ansi-pump-basics.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ปั๊มหอยโข่งมาตรฐาน ANSI B73.1: โครงสร้างที่ต้องรู้ก่อนซื้อหรือซ่อม | Pump Guru — FlowCore">
+<meta name="twitter:description" content="มาตรฐาน ANSI B73.1 กำหนดมิติ ขีดจำกัด และอะไหล่ที่สับเปลี่ยนได้ ทำให้ปั๊มเคมีซ่อมได้โดยไม่ต้องรื้อระบบทั้งชุด บทความนี้ไล่ตระกูล B73.1 ถึง B73.5 กลไกเปลี่ยนความเร็วเป็นแรงดัน และจุดที่ทำให้ปั๊มหยุดมากที่สุดคือห้องซีล">
+<link rel="alternate" type="application/rss+xml" title="Pump Guru — FlowCore" href="https://www.flowcore-waterpump.com/feed.xml">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://www.flowcore-waterpump.com/#organization",
+   "name": "Siamraj Public Company Limited",
+   "alternateName": "FlowCore",
+   "email": "pump@siamrajplc.com",
+   "telephone": "02 743 5010",
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "289/9 Moo 10, Old Rain Way Road, Samrong, Phrapradaeng, Samutprakarn 10130",
+    "addressLocality": "Samut Prakan",
+    "addressCountry": "TH"
+   },
+   "url": "https://www.flowcore-waterpump.com/"
+  },
+  {
+   "@type": "BlogPosting",
+   "headline": "ปั๊มหอยโข่งมาตรฐาน ANSI B73.1: โครงสร้างที่ต้องรู้ก่อนซื้อหรือซ่อม",
+   "description": "มาตรฐาน ANSI B73.1 กำหนดมิติ ขีดจำกัด และอะไหล่ที่สับเปลี่ยนได้ ทำให้ปั๊มเคมีซ่อมได้โดยไม่ต้องรื้อระบบทั้งชุด บทความนี้ไล่ตระกูล B73.1 ถึง B73.5 กลไกเปลี่ยนความเร็วเป็นแรงดัน และจุดที่ทำให้ปั๊มหยุดมากที่สุดคือห้องซีล",
+   "inLanguage": "th-TH",
+   "datePublished": "2026-12-22",
+   "dateModified": "2026-12-22",
+   "author": {
+    "@type": "Person",
+    "name": "ปฏิภาณ สุขเสงี่ยม",
+    "jobTitle": "Sales Engineer — EPS, Siamraj Public Company Limited",
+    "worksFor": {
+     "@id": "https://www.flowcore-waterpump.com/#organization"
+    }
+   },
+   "publisher": {
+    "@id": "https://www.flowcore-waterpump.com/#organization"
+   },
+   "articleSection": "มาตรฐาน วัสดุ & ซีล",
+   "keywords": "ปั๊มหอยโข่งมาตรฐาน ANSI B73.1 คืออะไร",
+   "isPartOf": {
+    "@id": "https://www.flowcore-waterpump.com/guru/#blog"
+   },
+   "audience": {
+    "@type": "Audience",
+    "audienceType": "Thai engineers and maintenance technicians",
+    "geographicArea": {
+     "@type": "Country",
+     "name": "Thailand"
+    }
+   },
+   "about": [
+    {
+     "@type": "Thing",
+     "name": "Centrifugal pump"
+    },
+    {
+     "@type": "Thing",
+     "name": "Net positive suction head"
+    }
+   ],
+   "image": [
+    "https://www.flowcore-waterpump.com/guru/img/ansi-pump-basics.jpg"
+   ],
+   "@id": "https://www.flowcore-waterpump.com/guru/ansi-pump-basics.html#article",
+   "url": "https://www.flowcore-waterpump.com/guru/ansi-pump-basics.html",
+   "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://www.flowcore-waterpump.com/guru/ansi-pump-basics.html"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "inLanguage": "th-TH",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "ANSI B73.1 กำหนดอะไรที่คนซื้อปั๊มต้องดู",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "มาตรฐานกำหนดมิติการเชื่อมต่อ ขนาดหน้าแปลน ตำแหน่งขารอง และขีดจำกัดการทำงานในขนาดปั๊มที่กำหนดไว้ ไหลสูงสุดถึง 3,600 rpm พร้อม Class 150/300 ทำให้ปั๊มต่างผู้ผลิตสับเปลี่ยนกันได้ในระบบเดิม"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "เมื่อของเหลวมีอนุภาคแข็งควรใช้ใบพัดแบบใด",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "เลือกใบพัดแบบเปิด เพราะปรับระยะห่างระหว่างใบพัดกับเรือนปั๊มได้เมื่อใบสึกในระยะ 0.125 นิ้ว (3.18 มม.) ช่วยยืดอายุในของเหลวที่มีของแข็งปะปน แต่แลกมาด้วยประสิทธิภาพที่ต่ำกว่าใบพัดแบบปิดซึ่งมีระยะห่างแน่นอน"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "ทำไมห้องซีลจึงเป็นจุดที่ทำให้ปั๊มหยุดมากที่สุด",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "ห้องซีลมีชิ้นส่วนที่ต้องแนบชิดกันและมีของเหลวไหลผ่านตลอดเวลา ความร้อนและของแข็งจึงทำลายหน้าซีลก่อนชิ้นส่วนอื่น การตรวจ flush plan และอายุตลับลูกปืนที่ L10 17,500 ชั่วโมงช่วยวางแผนเปลี่ยนซีลก่อนปั๊มหยุดกะทันหัน"
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://www.flowcore-waterpump.com/index.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Pump Guru — ปั๊มหอยโข่งมาตรฐาน ANSI B73.1: โครงสร้างที่ต้องรู้ก่อนซื้อหรือซ่อม",
+     "item": "https://www.flowcore-waterpump.com/guru/ansi-pump-basics.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<!-- ai-layer:end -->
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="../index.html"><img src="../flowcore-logo.png" alt="FlowCore"></a>
+    <nav class="nav-links">
+      <a href="../index.html#products">ผลิตภัณฑ์</a>
+      <a href="../selector.html">โปรแกรมเลือกปั๊ม</a>
+      <a href="../tdh.html">คำนวณ TDH</a>
+      <a href="index.html">Pump Guru</a>
+      <a href="calculators.html">เครื่องมือคำนวณ</a>
+      <a href="../index.html#contact">ติดต่อ</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-ghost" href="../index.html#contact">ขอใบเสนอราคา</a>
+      <a class="btn btn-primary" href="../selector.html">เลือกปั๊ม</a>
+    </div>
+  </div>
+</header>
+
+<div class="art-hero"><div class="wrap">
+<div class="crumb"><a href="../index.html">หน้าแรก</a> › <a href="index.html">Pump Guru</a> › <a href="index.html#c-standard">มาตรฐาน วัสดุ &amp; ซีล</a></div>
+<span class="eyebrow" style="margin-top:18px">มาตรฐาน วัสดุ &amp; ซีล</span>
+<h1>ปั๊มหอยโข่งมาตรฐาน ANSI B73.1: โครงสร้างที่ต้องรู้ก่อนซื้อหรือซ่อม</h1>
+<div class="art-meta">
+<span class="pill">มาตรฐาน วัสดุ &amp; ซีล</span>
+<span>อ่านประมาณ 20 นาที</span>
+<span>โดย ปฏิภาณ สุขเสงี่ยม</span>
+<span>ปรับปรุง 2026-12-22</span>
+</div>
+</div></div>
+
+<div class="wrap art-wrap">
+<article class="prose">
+<h2 id="h-กำเนิดของมาตรฐาน-ansi-และปัญหาที่มันเข้ามาแก้">กำเนิดของมาตรฐาน ANSI และปัญหาที่มันเข้ามาแก้</h2>
+<p>ก่อนปี 1960 ปั๊มแต่ละยี่ห้อถูกออกแบบโครงสร้าง มิติ และตำแหน่งจุดเชื่อมต่อตามมาตรฐานของผู้ผลิตเอง (Proprietary designs) พอปั๊มตัวหนึ่งชำรุดและต้องเปลี่ยน วิศวกรโรงงานจะพบว่าปั๊มต่างยี่ห้อติดตั้งแทนกันไม่ได้ ต้องแก้ระบบท่อ (Piping modification) ดัดแปลงแท่นปั๊ม (Baseplate redesign) และเทฐานรากคอนกรีตใหม่ (Foundation re-coring) ทั้งชุด ผลคือการหยุดรบกวนกระบวนการผลิต (Downtime) ที่ยาวนานและมีค่าใช้จ่ายสูงกว่าค่าตัวปั๊มหลายเท่า</p>
+<p>ทางแก้คือมาตรฐานกลางที่ทุกเจ้าใช้ร่วมกัน อุตสาหกรรมเริ่มจากมาตรฐาน AVS (American Voluntary Standard) ในช่วงปี 1960s ถึง 1970s ก่อนที่ ANSI จะร่วมกับ ASME ต่อยอดเป็น ANSI/ASME B73.1M-1991 (Specification for Horizontal End Suction Centrifugal Pumps for Chemical Process) ซึ่งกลายเป็นบรรทัดฐานหลักของปั๊มกระบวนการเคมีทั่วโลกจนถึงปัจจุบัน</p>
+<p>หัวใจของมาตรฐานนี้คือ <strong>ความสามารถในการสับเปลี่ยนทดแทนกันได้ของมิติ (Dimensional Interchangeability)</strong> ครอบคลุมขนาดปั๊มมาตรฐาน 20 ขนาด ปั๊มต่างยี่ห้อที่รหัสขนาดเดียวกันจึงถอดเปลี่ยนแทนกันได้ 100% โดยไม่ต้องแก้ท่อหรือฐานรากเดิม มิติที่ถูกล็อกไว้มีสี่กลุ่ม</p>
+<ul><li><strong>มิติการติดตั้งทางไฮดรอลิก (Mounting Dimensions):</strong> ความสูงศูนย์กลางเพลา ขนาดและตำแหน่งรูหน้าแปลนดูดและส่ง</li><li><strong>มิติชิ้นส่วนขับเคลื่อน (Drive Component Dimensions):</strong> ความยาวและขนาดเส้นผ่านศูนย์กลางแกนเพลาฝั่งขาเข้า</li><li><strong>มิติแท่นรองรับและฐานราก (Baseplate &amp; Foundation Envelope):</strong> ขนาดแท่นปั๊มและตำแหน่งรูโบลต์ยึดแท่น</li><li><strong>ข้อกำหนดทางกลและขีดจำกัดการใช้งาน (Mechanical &amp; Operating Limits):</strong> แรงดันและอุณหภูมิใช้งาน รูระบายและเกจวัด ตลอดจนมิติห้องซีล (Seal chamber)</li></ul>
+<p>ตระกูลเดียวกันยังขยายไปยังปั๊มเคมีประเภทอื่น ดังนี้</p>
+<div class="tblwrap"><table><thead><tr><th>มาตรฐาน</th><th>ประเภทปั๊มที่ครอบคลุม</th></tr></thead><tbody><tr><td>ANSI/ASME B73.1M-1991</td><td>Horizontal End Suction Centrifugal Pumps (ปั๊มนอนทางดูดด้านหน้า)</td></tr><tr><td>ANSI/ASME B73.2M-1991</td><td>Vertical In-Line Centrifugal Pumps (ปั๊มแขวนท่อแนวตั้ง)</td></tr><tr><td>ANSI/ASME B73.3M</td><td>Sealless Magnetic Drive Centrifugal Pumps (ปั๊มไร้ซีลขับเคลื่อนด้วยแม่เหล็ก)</td></tr><tr><td>ANSI/ASME B73.5M</td><td>Thermoplastic and Thermoset Polymer Material Centrifugal Pumps (ปั๊มวัสดุพอลิเมอร์)</td></tr></tbody></table></div>
+<p>มุมตัดสินใจหน้างาน: ตอนขอใบเสนอราคา ให้ล็อกรหัสขนาด B73.1 แทนการล็อกยี่ห้อ เพราะสิ่งที่ซื้อจริงคือมิติที่สลับได้ในอีกสิบปีข้างหน้า แต่ถ้างานต้องการปั๊มแนวตั้ง ไร้ซีล หรือวัสดุพลาสติก ต้องระบุให้ตรงตระกูล B73.2M, B73.3M หรือ B73.5M เพราะมิติแต่ละตระกูลสลับข้ามกันไม่ได้</p>
+<h2 id="h-จากความเร็วสู่แรงดัน-กลไกที่ต้องเห็นภาพก่อนซ่อม">จากความเร็วสู่แรงดัน: กลไกที่ต้องเห็นภาพก่อนซ่อม</h2>
+<p>ปั๊มตาม ANSI/ASME B73.1M จัดเป็น <strong>ปั๊มหอยโข่งแบบทางดูดเข้าด้านหน้า (End Suction Centrifugal Pump)</strong> เพิ่มพลังงานให้ของเหลวโดยถ่ายโอนพลังงานกลหมุนจากมอเตอร์ผ่านเพลา เข้าสู่พลังงานไฮดรอลิกในรูปของแรงดันสถิต การแปลงพลังงานเกิดเป็นสามขั้นตอน</p>
+<ol><li><strong>การดูดของเหลวเข้าสู่ศูนย์กลาง (Suction &amp; Energy Entry):</strong> ของเหลวถูกแรงดันบรรยากาศหรือแรงดันสถิตจากระบบดันเข้าท่อดูดด้านหน้า เข้าสู่ "ตาใบพัด" (Impeller eye) ตามแนวแกนเพลา</li><li><strong>การสร้างพลังงานจลน์ด้วยความเร็วรอบ (Velocity Generation):</strong> ใบพัดที่มีใบเวนโค้ง (Angled vanes) หมุนด้วยความเร็วสูง ถ่ายโอนพลังงานกลเป็นพลังงานจลน์ แรงเหวี่ยงหนีศูนย์กลาง (Centrifugal force) เหวี่ยงของเหลวออกตามร่องใบเวนจนเร็วสุดที่ปลายใบพัด</li><li><strong>การแปลงความเร็วเป็นแรงดันสถิต (Pressure Conversion):</strong> ของเหลวความเร็วสูงถูกรวบรวมในเรือนปั๊ม (Casing/Volute) ที่มีพื้นที่หน้าตัดการไหลค่อยๆ ขยายขึ้น ตามหลักการของแบร์นุลลี (Bernoulli's Principle) ความเร็วจึงลดลงและพลังงานจลน์ถูกแปลงกลับเป็นแรงดันสูงสุดก่อนออกทางท่อส่ง</li></ol>
+<p>การกักของเหลวไม่ให้รั่วตามแนวเพลา ทำได้สองทาง คือปะเก็นเชือก (Mechanical packing) ในห้องซีลแบบเดิม (Stuffing box) หรือซีลกล (Mechanical seal) ในห้องซีล (Seal chamber)</p>
+<p>มุมตัดสินใจหน้างาน: เวลาปั๊มให้เฮดไม่ถึงและคนส่วนใหญ่โทษความเร็วรอบ ให้ไล่ย้อนสามขั้นนี้ก่อน ขั้นที่หนึ่งคือของเหลวเข้าไม่เต็มตาใบพัดเพราะทางดูดตันหรือมีอากาศ ขั้นที่สามคือของเหลวไหลวนกลับภายในเพราะระยะใบพัดกับเรือนปั๊มกว้างเกิน ทั้งสองอย่างแก้ได้โดยไม่ต้องแตะมอเตอร์</p>
+<h2 id="h-โครงสร้างและชิ้นส่วนสำคัญ">โครงสร้างและชิ้นส่วนสำคัญ</h2>
+<h3>ใบพัด: เปิดหรือปิด</h3>
+<p>ใบพัดแบ่งเป็นสองประเภทหลัก คือ <strong>ใบพัดแบบเปิด (Open Impeller)</strong> และ <strong>ใบพัดแบบปิด (Closed Impeller)</strong> งานเคมีที่ของเหลวมีอนุภาคแข็งปะปนจึงมักเลือกใบพัดแบบเปิด เพราะปรับระยะห่างได้เมื่อใบสึก</p>
+<p>เหตุผลอยู่ที่การปรับระยะห่างตามแนวแกน (Axial Clearance Adjustment) ใบเวนด้านหน้าและแผ่นซับสึกเกิดการสึกหรอจนระยะห่างการทำงาน (Critical operating clearance) กว้างขึ้น ของเหลวความดันสูงจากทางส่งจึงไหลวนกลับทางดูด (Internal recirculation) เสียเฮดและประสิทธิภาพตก ใบพัดเปิดจึงมีระบบปรับระยะตามแนวแกน ให้หมุนปรับเพลาขยับใบพัดเข้าใกล้เรือนปั๊มกลับสู่ระยะวิกฤตได้ โดยไม่ต้องถอดเรือนปั๊ม</p>
+<div class="tblwrap"><table><thead><tr><th>ประเด็นเปรียบเทียบ</th><th>ใบพัดแบบเปิด (Open Impeller)</th><th>ใบพัดแบบปิด (Closed Impeller)</th></tr></thead><tbody><tr><td>ลักษณะโครงสร้าง (Mechanical Structure)</td><td>ไม่มีแผ่นปิดหน้า-หลัง หรือมีแผ่นหลังด้านเดียว เผยให้เห็นใบเวนชัดเจน</td><td>มีแผ่น shroud ประกบปิดหน้าและหลังครอบใบเวนไว้ภายใน</td></tr><tr><td>ความเหมาะสมกับของเหลว (Fluid Compatibility)</td><td>เหมาะกับสารเคมีที่มีของแข็งปะปน สารแขวนลอย และของเหลวที่มีก๊าซดักอยู่ (Entrained gases)</td><td>เหมาะกับของเหลวสะอาด งานเคมีเบา (Light duty) ปิโตรเคมี หรือระบบยูทิลิตี้</td></tr><tr><td>การฟื้นฟูประสิทธิภาพ (Clearance Maintenance)</td><td>ปรับระยะห่างตามแนวแกนได้ (Axial adjustment) เพื่อตั้งระยะใบพัดกับเรือนปั๊ม</td><td>ปรับระยะแนวแกนไม่ได้ ต้องเปลี่ยนแหวนกันสึก (Wear rings) ใหม่เมื่อสึกหรอ</td></tr><tr><td>ความเสี่ยงการกัดกร่อนร่องแคบ (Crevice Corrosion)</td><td>ต่ำมาก เนื่องจากไม่มีซอกอับทางไฮดรอลิก</td><td>สูง บริเวณแหวนกันสึกเกิดการกัดกร่อนตามร่องแคบได้ง่ายในสารเคมี</td></tr></tbody></table></div>
+<p>ใบพัดเปิดที่ทำงาน ณ ความเร็วรอบสูง 3,600 RPM สร้างแรงดันตามแนวแกน (Axial thrust force) เพิ่มขึ้นแบบทวีคูณตามอัตราเร็วรอบ จึงต้องสมดุลทางไฮดรอลิกและใช้ตลับลูกปืนเม็ดกลมแบบสัมผัสสองทิศทาง (Angular contact bearing pairs) ที่ฝั่งขับเคลื่อนรองรับแรงแกน</p>
+<p>มุมตัดสินใจหน้างาน: ถ้าของเหลวมีของแข็งหรือก๊าซดักอยู่ ให้ใบพัดเปิดและเผื่อเวลาช่างไว้ปรับระยะทุกครั้งที่ประสิทธิภาพตก เพราะหมุนปรับครั้งเดียวถูกกว่าถอดเรือนปั๊มมาก ของเหลวสะอาดงานเบาจึงค่อยใช้ใบพัดปิด ซึ่งฟื้นฟูได้ด้วยการเปลี่ยนแหวนกันสึก</p>
+<h3>เรือนปั๊มและข้อกำหนดที่บังคับ</h3>
+<p>เรือนปั๊มรวบรวมของเหลวความเร็วสูง ชะลอความเร็วเป็นแรงดัน และควบคุม <strong>แรงรัศมีไฮดรอลิก (Hydraulic Radial Thrust Load)</strong> ไม่ให้กระทำต่อเพลาและตลับลูกปืนมากเกินไป แบ่งเป็นสามรูปแบบ</p>
+<ul><li><strong>Circular Volute:</strong> ทรงกลมสมมาตร สำหรับอัตราการไหลต่ำมากๆ (Extremely low flows) ลดแรงรัศมีให้ต่ำและสม่ำเสมอรอบทิศทาง</li><li><strong>Single Volute:</strong> เรือนเดี่ยว สร้างง่าย นิยมที่สุดในปั๊ม ANSI ให้ประสิทธิภาพสูง ณ จุดทำงานออกแบบ (Best Efficiency Point)</li><li><strong>Double Volute:</strong> ผนัง (Rib) แบ่งช่องไหลเป็นสองช่อง ใช้ในปั๊มขนาดใหญ่ แรงสองฝั่งหักล้างกันจนแรงรัศมีที่เพลาลดลงมาก ณ อัตราไหลต่ำหรือสูงกว่า BEP</li></ul>
+<p>ข้อกำหนดบังคับมีสามข้อ คือหน้าแปลนดูดและส่งต้องได้ <strong>ANSI/ASME B16.5 Class 150 หรือ Class 300</strong> เรือนปั๊มทุกใบต้องผ่านการทดสอบแรงดันน้ำ (Hydrostatic Test) ที่ <strong>1.5 เท่า</strong> ของแรงดันออกแบบสูงสุดของวัสดุนั้น และผนังต้องเผื่อการกัดกร่อนเคมีอย่างน้อย <strong>0.125 นิ้ว (1/8 นิ้ว หรือ 3.18 มม.)</strong></p>
+<p>มุมตัดสินใจหน้างาน: ปั๊มที่เดินห่าง BEP บ่อยหรือไหลต่ำเป็นเวลานาน ให้คิด double volute ตั้งแต่เลือกสเปก จ่ายเพิ่มครั้งเดียวถูกกว่าการเปลี่ยนตลับลูกปืนและซีลซ้ำจากแรงรัศมี ส่วนปั๊มเล็กที่เดินใกล้ BEP ใช้ single volute ได้</p>
+<h3>ห้องซีล: จุดที่ทำให้ปั๊มหยุดมากที่สุด</h3>
+<p><strong>การล้มเหลวของซีลกล (Mechanical Seal Failure) คือสาเหตุอันดับ 1 ที่ทำให้ปั๊มต้องหยุดทำงาน</strong> ANSI/ASME B73.1M จึงกำหนดระยะห่างแนวรัศมี (Radial clearance) ระหว่างเพลากับผนังห้องซีลให้กว้างขึ้น เพื่อระบายความร้อนที่หน้าซีลและให้พื้นที่พอสำหรับซีลกลที่ทนทาน</p>
+<ul><li><strong>Standard Packed Box (Standard Bore):</strong> หน้าตัดแคบยาว เดิมสำหรับปะเก็นเชือก (Soft packing) ถ้าใส่ซีลกลพื้นที่ระบายความร้อนจะน้อย ความร้อนสะสมสูง จึงต้องมีระบบล้างซีลภายนอก (Flush Plan)</li><li><strong>Enlarged Bore:</strong> ขยายระยะห่างแนวรัศมีและเพิ่มปริมาตรของเหลวรอบหน้าซีล แต่ยังมีจุดบีบแคบ (Restriction) ที่ก้นห้อง จึงยังพึ่ง flush plan ในการใช้งานส่วนใหญ่</li><li><strong>Tapered Bore (Self-Venting Seal Chamber):</strong> ลาดเอียงเปิดกว้างไปด้านหลังใบพัด ไม่มีจุดบีบแคบ ภายในมีครีบ (Ribs) หรือใบเวนสร้างการหมุนเวียนแบบเหวี่ยง ดันเศษของแข็งและก๊าซออกจาก cavity กลับเข้าเรือนปั๊ม การหมุนเวียนนี้พาความร้อนออกจากหน้าซีลตลอดเวลา หน้าซีลจึงเย็นโดยมักไม่ต้องติดตั้งระบบล้างซีลภายนอก</li></ul>
+<p>มุมตัดสินใจหน้างาน: ถ้าสารเคมีมีของแข็งหรือก๊าซหลุดบ่อยและไม่อยากดูแล flush plan ตลอดอายุปั๊ม ให้จ่ายเพิ่มเอา tapered bore ตั้งแต่แรก แต่ถ้าเป็นปั๊มเดิม standard bore ที่เพิ่งเปลี่ยนมาใช้ซีลกล อย่าลืมต่อระบบล้างซีล ไม่งั้นซีลไหม้ในไม่กี่สัปดาห์</p>
+<h3>ตลับลูกปืนและแท่นปั๊ม</h3>
+<p>ANSI/ASME B73.1M บังคับให้อายุตลับลูกปืน (Calculated L10 bearing life) ทั้งแบบรับแรงรัศมีและแรงแกนไม่น้อยกว่า <strong>17,500 ชั่วโมง</strong> ตาม ANSI/AFBMA-9&amp;11 หรือเทียบเท่าทำงานต่อเนื่องเกิน 2 ปี ณ โหลดออกแบบ ฝั่งขับเคลื่อน (Coupling end) ใช้แบบเม็ดกลมร่องลึกสองแถว (Double row thrust bearing) หรือแบบสัมผัสสองทิศทางรับแรงแกน ฝั่งใบพัดใช้แบบร่องลึกแถวเดียว (Deep groove ball bearing) รับแรงรัศมี</p>
+<p>ตัวที่ฆ่าตลับลูกปืนก่อนกำหนดไม่ใช่ภาระ แต่คือ <strong>การปนเปื้อนในน้ำมันหล่อลื่น (Lubrication Contamination)</strong> สาเหตุอันดับ 1 ของการล้มเหลวก่อนกำหนด เสื้อตลับลูกปืนยุคใหม่จึงเปลี่ยนจากปะเก็นยาง Lip seals เป็น <strong>Labyrinth seals</strong> กันความชื้นและสารเคมีเข้าอ่างน้ำมัน พร้อมเพิ่มความจุอ่าง ติดแผงระบายความร้อน (Finned cooler) สำหรับงานอุณหภูมิสูง และทำกระจกมองระดับน้ำมัน (Sight glass) ขนาดใหญ่</p>
+<p>แท่นปั๊มรักษาการจัดศูนย์เพลา (Shaft alignment) ระหว่างปั๊มกับมอเตอร์ ถ้าเสียรูปจะเกิดแรงสั่นสะเทือน (Vibration) ที่ทำลายตลับลูกปืนและซีลอย่างรวดเร็ว มีสี่รูปแบบ</p>
+<ul><li><strong>Cast Iron (Camber Top):</strong> เหล็กหล่อหลังเต่า หนาหนัก พื้นผิวกลึงเรียบ ซับแรงสั่นสะเทือนได้ดีที่สุด</li><li><strong>Fabricated Steel:</strong> เหล็กกล้าขึ้นรูป คุ้มค่า เลือก Carbon Steel หรือ Stainless Steel ได้ นิยมเพิ่มสกรูปรับระดับและสกรูปรับศูนย์มอเตอร์</li><li><strong>Nonmetallic Composite (FRP):</strong> ไฟเบอร์กลาสสังเคราะห์ ทนการกัดกร่อนสารเคมีได้สูงสุด เหมาะกับโรงงานเคมีเข้มข้น</li><li><strong>Stilt / Spring Mounted:</strong> แท่นยกสูงหรือบนสปริง ทำความสะอาดง่าย รองรับการขยายตัวทางความร้อนของท่อ แต่ต้องคำนวณวิศวกรรมถี่ถ้วนกันความสั่นสะเทือนเรโซแนนซ์ (Resonance vibration)</li></ul>
+<p>มุมตัดสินใจหน้างาน: ถ้าปั๊มอยู่ในพื้นที่สารเคมีกระเซ็นหรือชื้นสูง การเพิ่ม labyrinth seal และ sight glass คุ้มกว่าการเปลี่ยนตลับลูกปืนปีละครั้งมาก ส่วนแท่นปั๊มให้เลือกตามสภาพพื้นที่จริง เพราะต้นทุนจริงของแท่นที่เสียรูปคือซีลและตลับลูกปืนที่เปลี่ยนตามมา</p>
+<h2 id="h-การติดตั้งและขีดจำกัดทางกลที่ต้องเคารพ">การติดตั้งและขีดจำกัดทางกลที่ต้องเคารพ</h2>
+<p>การเซ็นรับรองสเปกโดยไม่เช็คขีดจำกัดทีละข้อคือจุดที่ปัญหาหน้างานเริ่มต้น</p>
+<div class="tblwrap"><table><thead><tr><th>รายการ</th><th>ค่าที่มาตรฐานกำหนด</th><th>ใช้ตัดสินใจอย่างไร</th></tr></thead><tbody><tr><td>หน้าแปลนดูดและส่ง</td><td>ANSI/ASME B16.5 Class 150 หรือ Class 300</td><td>เช็คแรงดันระบบก่อนสั่ง อย่าดูแค่ขนาดท่อ</td></tr><tr><td>Hydrostatic test</td><td>1.5 เท่าของแรงดันออกแบบสูงสุดของวัสดุ</td><td>เป็นเพดานทดสอบ ไม่ใช่แรงดันใช้งาน</td></tr><tr><td>Corrosion allowance</td><td>อย่างน้อย 0.125 นิ้ว (1/8 นิ้ว หรือ 3.18 มม.)</td><td>ใช้ประเมินอายุผนังเรือนปั๊มกับสารกัดกร่อน</td></tr><tr><td>อายุตลับลูกปืน L10</td><td>ไม่น้อยกว่า 17,500 ชั่วโมง ตาม ANSI/AFBMA-9&amp;11</td><td>เป็นพื้นขั้นต่ำ ไม่ใช่เป้าหมายที่ดีที่สุด</td></tr><tr><td>อุณหภูมิของเหลว</td><td>สูงถึง 700°F (371°C)</td><td>เกินกว่านี้ต้องคุยผู้ผลิตเรื่องวัสดุและซีล</td></tr><tr><td>การจัดศูนย์เพลา</td><td>0.002 นิ้ว TIR (เป้าหมาย PIP 0.0005 นิ้ว TIR)</td><td>ตั้งเกณฑ์ยอมรับตอน commissioning ให้ชัด</td></tr></tbody></table></div>
+<p>ค่า alignment คือตัวเลขที่คนมองข้าม งานประกอบใหม่ตาม ANSI ดั้งเดิมยอมรับที่ 0.002 นิ้ว TIR ใช้เวลาตั้งศูนย์ราว 2 ชั่วโมง ขณะที่เป้าหมาย PIP บีบลงมาที่ 0.0005 นิ้ว TIR และใช้เวลาราว 15 นาที ตัวเลขที่ต่างกันสี่เท่านี้สะท้อนตรงไปที่แรงสั่นสะเทือนที่ซีลและตลับลูกปืนต้องรับ นอกจากนี้ การขยายตัวทางความร้อนของท่อ (Piping thermal expansion) และน้ำหนักท่อที่กดบนหน้าแปลนยังดันให้ศูนย์เพลาเคลื่อนหลังเดินเครื่องหลายชั่วโมง</p>
+<p>มุมตัดสินใจหน้างาน: ถ้าซีลรั่วซ้ำภายในไม่กี่สัปดาห์หลังซ่อม ให้วัด alignment และตรวจ pipe strain ก่อนซื้อซีลชุดใหม่ เพราะต้นเหตุอยู่ที่ศูนย์เพลาไม่ใช่วัสดุซีล และตอนรับงานติดตั้ง ให้กำหนดค่า TIR ไว้ในเอกสารส่งมอบตั้งแต่ต้น</p>
+<h3>เป้าหมาย PIP ที่ยกระดับจาก ANSI ดั้งเดิม</h3>
+<p>มาตรฐาน PIP (Process Industry Practices) RESP73H และ RESP73V เปลี่ยนเป้าหมายจากปั๊มที่ใส่แทนกันได้ เป็นปั๊มที่เดินได้ยาวและรั่วน้อยลง</p>
+<div class="tblwrap"><table><thead><tr><th>มิติการพัฒนา</th><th>ปั๊ม ANSI ดั้งเดิม</th><th>เป้าหมายมาตรฐาน PIP / ยุคใหม่</th></tr></thead><tbody><tr><td>ระยะเวลา MTBF (Mean Time Between Failure)</td><td>3 ปี</td><td>5+ ปีขึ้นไป</td></tr><tr><td>การรั่วไหล (Emissions)</td><td>1,000 ppm</td><td>0 ppm (Zero Emissions)</td></tr><tr><td>การจัดศูนย์เพลา</td><td>0.002 นิ้ว TIR (ใช้เวลา 2 ชม.)</td><td>0.0005 นิ้ว TIR (ใช้เวลา 15 นาที)</td></tr><tr><td>ความแข็งแรงของเพลา</td><td>เพลาเรียวมีปลอกรอง (Sleeved)</td><td>เพลาตัน (Solid Shaft) ควบคุม L³/D⁴</td></tr></tbody></table></div>
+<p>มุมตัดสินใจหน้างาน: ถ้าโรงงานมีเป้าหมายลด emission หรือปั๊มรั่วบ่อย การระบุ PIP ตั้งแต่ตอนขอใบเสนอราคาถูกกว่าการแก้ทีหลัง เพราะสิ่งที่เพิ่มมาคือเพลาตัน เกณฑ์ alignment ที่แน่นขึ้น และเป้า MTBF ที่สูงขึ้น ซึ่งกระทบราคาทั้งใบ</p>
+<h2 id="h-สรุปสำหรับช่างเทคนิคและวิศวกรใหม่">สรุปสำหรับช่างเทคนิคและวิศวกรใหม่</h2>
+<p>ความทนทานของปั๊ม ANSI มาจากการเลือกให้ตรงกับเงื่อนไข ไม่ใช่ราคา</p>
+<ul><li><strong>ล็อกรหัสขนาด B73.1 ก่อนล็อกยี่ห้อ</strong> เพราะมิติที่สลับได้คือมูลค่าจริงของมาตรฐาน 20 ขนาด และเปลี่ยนปั๊มในอีกหลายปีได้โดยไม่ต้องรื้อท่อ</li><li><strong>ของเหลวมีของแข็งหรือก๊าซ ให้ใบพัดเปิด</strong> พร้อมระบบปรับระยะตามแนวแกนที่ฟื้นประสิทธิภาพได้โดยไม่ต้องถอดเรือนปั๊ม</li><li><strong>3,600 RPM คือตัวคูณของแรงแกน</strong> ใบพัดเปิดที่รอบสูงต้องสมดุลทางไฮดรอลิกและใช้ตลับลูกปืนแบบ angular contact pairs ฝั่งขับเคลื่อน</li><li><strong>ซีลคือจุดที่ทำให้ปั๊มหยุดมากที่สุด</strong> ถ้าเลี่ยง flush plan ไม่ได้จริงๆ ให้เลือก tapered bore ที่มีครีบไล่ของแข็งและระบายความร้อนในตัว</li><li><strong>17,500 ชั่วโมงคือพื้น ไม่ใช่เพดาน</strong> และสาเหตุที่ตลับลูกปืนตายก่อนกำหนดมักเป็นการปนเปื้อนในน้ำมัน</li><li><strong>ก่อนเปลี่ยนซีลครั้งถัดไป ให้ตรวจ alignment</strong> เพราะ 0.002 นิ้ว TIR คือเกณฑ์เก่า และ PIP บีบลงถึง 0.0005 นิ้ว TIR</li><li><strong>เช็คเพดานทางกลทุกครั้งที่เปลี่ยนของเหลว</strong> ทั้ง Class 150/300 อุณหภูมิ 700°F (371°C) และ corrosion allowance 0.125 นิ้ว</li></ul>
+<h2 id="h-คำถามที่พบบ่อย">คำถามที่พบบ่อย</h2>
+<h3>ANSI B73.1 กำหนดอะไรที่คนซื้อปั๊มต้องดู</h3>
+<p>มาตรฐานกำหนดมิติการเชื่อมต่อ ขนาดหน้าแปลน ตำแหน่งขารอง และขีดจำกัดการทำงานในขนาดปั๊มที่กำหนดไว้ ไหลสูงสุดถึง 3,600 rpm พร้อม Class 150/300 ทำให้ปั๊มต่างผู้ผลิตสับเปลี่ยนกันได้ในระบบเดิม</p>
+<h3>เมื่อของเหลวมีอนุภาคแข็งควรใช้ใบพัดแบบใด</h3>
+<p>เลือกใบพัดแบบเปิด เพราะปรับระยะห่างระหว่างใบพัดกับเรือนปั๊มได้เมื่อใบสึกในระยะ 0.125 นิ้ว (3.18 มม.) ช่วยยืดอายุในของเหลวที่มีของแข็งปะปน แต่แลกมาด้วยประสิทธิภาพที่ต่ำกว่าใบพัดแบบปิดซึ่งมีระยะห่างแน่นอน</p>
+<h3>ทำไมห้องซีลจึงเป็นจุดที่ทำให้ปั๊มหยุดมากที่สุด</h3>
+<p>ห้องซีลมีชิ้นส่วนที่ต้องแนบชิดกันและมีของเหลวไหลผ่านตลอดเวลา ความร้อนและของแข็งจึงทำลายหน้าซีลก่อนชิ้นส่วนอื่น การตรวจ flush plan และอายุตลับลูกปืนที่ L10 17,500 ชั่วโมงช่วยวางแผนเปลี่ยนซีลก่อนปั๊มหยุดกะทันหัน</p>
+<figure class="poster"><a href="img/ansi-pump-basics.jpg" target="_blank" rel="noopener"><img src="img/ansi-pump-basics.jpg" alt="โปสเตอร์สรุป: ปั๊มหอยโข่งมาตรฐาน ANSI B73.1: โครงสร้างที่ต้องรู้ก่อนซื้อหรือซ่อม" loading="lazy"></a><figcaption>โปสเตอร์สรุปบทความ — คลิกเพื่อเปิดรูปเต็ม</figcaption></figure>
+<!-- /prose -->
+<div class="authorbox">
+<div class="av">ป</div>
+<div>
+<h4>ปฏิภาณ สุขเสงี่ยม</h4>
+<p>Sales Engineer — EPS, Siamraj Public Company Limited — เขียนจากงานเลือกปั๊มและแก้ปัญหาหน้างานจริง</p>
+</div></div>
+<div class="cta-art">
+<h3>ให้ทีมวิศวกรช่วยตรวจระบบคุณไหม</h3>
+<p>ส่งข้อมูลท่อดูด ระดับน้ำ และอัตราการไหลมาให้ทีมวิศวกร FlowCore ตรวจ NPSH กับจุดทำงานให้ — ตอบกลับภายในวันทำการ</p>
+<a class="btn-art" href="../index.html#contact">ขอใบเสนอราคา</a>
+<a class="alt" href="../selector.html">ลองเลือกปั๊มเอง</a>
+</div>
+<div class="tags"><span>ANSI B73.1</span><span>ปั๊มเคมี</span><span>open impeller</span><span>mechanical seal</span><span>PIP</span><span>มาตรฐาน วัสดุ &amp; ซีล</span></div>
+</article>
+<aside class="toc"><b>ในบทความนี้</b><a href="#h-กำเนิดของมาตรฐาน-ansi-และปัญหาที่มันเข้ามาแก้">กำเนิดของมาตรฐาน ANSI และปัญหาที่มันเข้ามาแก้</a><a href="#h-จากความเร็วสู่แรงดัน-กลไกที่ต้องเห็นภาพก่อนซ่อม">จากความเร็วสู่แรงดัน: กลไกที่ต้องเห็นภาพก่อนซ่อม</a><a href="#h-โครงสร้างและชิ้นส่วนสำคัญ">โครงสร้างและชิ้นส่วนสำคัญ</a><a href="#h-การติดตั้งและขีดจำกัดทางกลที่ต้องเคารพ">การติดตั้งและขีดจำกัดทางกลที่ต้องเคารพ</a><a href="#h-สรุปสำหรับช่างเทคนิคและวิศวกรใหม่">สรุปสำหรับช่างเทคนิคและวิศวกรใหม่</a><a href="#h-คำถามที่พบบ่อย">คำถามที่พบบ่อย</a><div class="peers"><b>บทความในหมวดเดียวกัน</b><a href="rotor-balancing-criteria.html">เกณฑ์ถ่วงสมดุลโรเตอร์: เลือก UFM / SEM / SCVM ให้ตรงงาน</a><a href="pump-testing.html">ทดสอบปั๊มก่อนรับมอบ: ทำอะไรบ้าง อ่านผลอย่างไร และจุดไหนที่ผู้ซื้อควรถาม</a><a href="chemical-vs-slurry-materials.html">ของไหลกำหนดอายุปั๊ม: 3 กลไกสึกหรอ และการเลือกวัสดุ chemical vs slurry</a><a href="casing-split-pressure.html">แรงดันและตัวเรือนปั๊ม: Radially Split vs Axially Split และเกณฑ์ API 610</a></div></aside>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="fbottom" style="border-top:1px solid var(--line);margin-top:40px;padding:22px 0;font-size:13px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px">
+      <span>© 2026 Siamraj Public Company Limited · FlowCore</span>
+      <span>ตัวเลขเส้นโค้งอ้างอิงจากผลทดสอบผู้ผลิต · ควรยืนยันด้วยโปรแกรมเลือกปั๊ม</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

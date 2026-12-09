@@ -3,6 +3,23 @@
  "language": "th-TH",
  "articles": [
   {
+   "slug": "ansi-pump-basics",
+   "title": "ปั๊มหอยโข่งมาตรฐาน ANSI B73.1: โครงสร้างที่ต้องรู้ก่อนซื้อหรือซ่อม",
+   "description": "มาตรฐาน ANSI B73.1 กำหนดมิติ ขีดจำกัด และอะไหล่ที่สับเปลี่ยนได้ ทำให้ปั๊มเคมีซ่อมได้โดยไม่ต้องรื้อระบบทั้งชุด บทความนี้ไล่ตระกูล B73.1 ถึง B73.5 กลไกเปลี่ยนความเร็วเป็นแรงดัน และจุดที่ทำให้ปั๊มหยุดมากที่สุดคือห้องซีล",
+   "cluster": "standard",
+   "cluster_label": "มาตรฐาน วัสดุ & ซีล",
+   "primary_query": "ปั๊มหอยโข่งมาตรฐาน ANSI B73.1 คืออะไร",
+   "cover": "img/ansi-pump-basics.jpg",
+   "tags": "ANSI B73.1,ปั๊มเคมี,open impeller,mechanical seal,PIP",
+   "order": "41",
+   "date_published": "2026-12-22",
+   "date_modified": "2026-12-22",
+   "author": "ปฏิภาณ สุขเสงี่ยม",
+   "role": "Sales Engineer — EPS, Siamraj Public Company Limited",
+   "read_min": 20,
+   "file": "guru/ansi-pump-basics.html"
+  },
+  {
    "slug": "bearing-preload-dacb",
    "title": "ตลับลูกปืน DACB: วางทิศทางและตั้ง Preload ให้ไม่พังก่อนกำหนด",
    "description": "การระบุฝั่งตลับลูกปืน, รูปแบบการจัดวาง 4 แบบ, กลไก ball skid, วิธีสร้าง preload และขั้นตอน run-in / heat run หลังติดตั้งที่ตรวจได้จริง",
@@ -103,6 +120,40 @@
    "role": "Sales Engineer — EPS, Siamraj Public Company Limited",
    "read_min": 26,
    "file": "guru/chemical-vs-slurry-materials.html"
+  },
+  {
+   "slug": "chopper-pump",
+   "title": "Chopper Pump: ปั๊มตัดย่อยของแข็งที่ลดการอุดตันและ Downtime ในระบบน้ำเสีย",
+   "description": "ของแข็งอย่างเส้นผม เศษผ้า และพลาสติกคือต้นเหตุที่ทำให้ปั๊มน้ำเสียหยุดกะทันหัน บทความนี้ไล่กลไก Positive Chopping ตั้งแต่ Cutter Bar ถึงการเฉือนที่ขอบใบพัด เปรียบเทียบต้นทุนตลอดอายุกับปั๊ม Non-clog ที่ต้อง Oversize และยก 5 จุดใช้งานจริงในระบบบำบัดน้ำเสียกับงานอุตสาหกรรมหนัก",
+   "cluster": "sizing",
+   "cluster_label": "เลือกปั๊ม & Hydraulics",
+   "primary_query": "chopper pump ต่างจากปั๊มน้ำเสียทั่วไปอย่างไร",
+   "cover": "img/chopper-pump.jpg",
+   "tags": "chopper pump,ปั๊มตัดย่อย,น้ำเสีย,Positive Chopping,non-clog",
+   "order": "38",
+   "date_published": "2026-12-22",
+   "date_modified": "2026-12-22",
+   "author": "ปฏิภาณ สุขเสงี่ยม",
+   "role": "Sales Engineer — EPS, Siamraj Public Company Limited",
+   "read_min": 20,
+   "file": "guru/chopper-pump.html"
+  },
+  {
+   "slug": "fccu-slurry-pump",
+   "title": "ปั๊มสลัดจ์ใน FCCU: ทำไมสึกเร็ว และ Fully Lined แก้อย่างไร",
+   "description": "ก้นหอ Fractionator ของ FCCU มี cat fines ผสมสลัดจ์ที่อุณหภูมิและความดันสูง ปั๊มจึงสึกจากด้านในออกมา บทความนี้อธิบายกลไกการสึกหรอ โครงสร้าง Fully Lined Slurry Pump ที่ลดความเร็วรอบแล้วแบกการสึกด้วยซับใน และขั้นตอนอุ่นปั๊มที่พลาดแล้วซับในแตกร้าว",
+   "cluster": "standard",
+   "cluster_label": "มาตรฐาน วัสดุ & ซีล",
+   "primary_query": "ปั๊มสลัดจ์ FCCU สึกหรอเพราะอะไร และแก้ด้วยปั๊มแบบไหน",
+   "cover": "img/fccu-slurry-pump.jpg",
+   "tags": "FCCU,slurry pump,fully lined,28% chrome,โรงกลั่น",
+   "order": "40",
+   "date_published": "2026-12-22",
+   "date_modified": "2026-12-22",
+   "author": "ปฏิภาณ สุขเสงี่ยม",
+   "role": "Sales Engineer — EPS, Siamraj Public Company Limited",
+   "read_min": 20,
+   "file": "guru/fccu-slurry-pump.html"
   },
   {
    "slug": "gas-entrainment",
@@ -594,6 +645,23 @@
    "role": "Sales Engineer — EPS, Siamraj Public Company Limited",
    "read_min": 13,
    "file": "guru/venting-air-lock.html"
+  },
+  {
+   "slug": "vertical-turbine-pump",
+   "title": "ปั๊มเทอร์ไบน์แนวตั้ง: เลือกแบบไหนให้งานน้ำและสารเคมีในโรงกลั่น",
+   "description": "ปั๊มเทอร์ไบน์แนวตั้งแก้ปัญหา NPSH ต่ำและประหยัดพื้นที่ แต่แทบทั้งหมดเป็นงานผลิตตามสั่ง บทความนี้แยกปั๊มจ่ายน้ำกับปั๊มอัดแรงดัน เทียบ Packing Box กับ Mechanical Seal ไล่สาเหตุแรงสั่นสะเทือนตั้งแต่ปูนเกราต์ถึง upthrust และอธิบาย Can/Barrel Pump ที่ใช้กับงานสารเคมี",
+   "cluster": "sizing",
+   "cluster_label": "เลือกปั๊ม & Hydraulics",
+   "primary_query": "ปั๊มเทอร์ไบน์แนวตั้งใช้ในงานไหน และเลือกอย่างไร",
+   "cover": "img/vertical-turbine-pump.jpg",
+   "tags": "vertical turbine,ปั๊มแนวตั้ง,can pump,barrel pump,NPSH",
+   "order": "39",
+   "date_published": "2026-12-22",
+   "date_modified": "2026-12-22",
+   "author": "ปฏิภาณ สุขเสงี่ยม",
+   "role": "Sales Engineer — EPS, Siamraj Public Company Limited",
+   "read_min": 20,
+   "file": "guru/vertical-turbine-pump.html"
   },
   {
    "slug": "vfd-speed-control",

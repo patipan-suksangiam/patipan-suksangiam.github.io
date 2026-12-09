@@ -6,7 +6,39 @@
     <description>บทความเทคนิคปั๊มหอยโข่งสำหรับวิศวกรไทย โดย Siamraj Public Company Limited</description>
     <language>th-th</language>
     <atom:link href="https://www.flowcore-waterpump.com/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Tue, 15 Dec 2026 09:00:00 +0700</lastBuildDate>
+    <lastBuildDate>Tue, 22 Dec 2026 09:00:00 +0700</lastBuildDate>
+    <item>
+      <title>ปั๊มหอยโข่งมาตรฐาน ANSI B73.1: โครงสร้างที่ต้องรู้ก่อนซื้อหรือซ่อม</title>
+      <link>https://www.flowcore-waterpump.com/guru/ansi-pump-basics.html</link>
+      <guid isPermaLink="true">https://www.flowcore-waterpump.com/guru/ansi-pump-basics.html</guid>
+      <description>มาตรฐาน ANSI B73.1 กำหนดมิติ ขีดจำกัด และอะไหล่ที่สับเปลี่ยนได้ ทำให้ปั๊มเคมีซ่อมได้โดยไม่ต้องรื้อระบบทั้งชุด บทความนี้ไล่ตระกูล B73.1 ถึง B73.5 กลไกเปลี่ยนความเร็วเป็นแรงดัน และจุดที่ทำให้ปั๊มหยุดมากที่สุดคือห้องซีล</description>
+      <category>มาตรฐาน วัสดุ &amp; ซีล</category>
+      <pubDate>Tue, 22 Dec 2026 09:00:00 +0700</pubDate>
+    </item>
+    <item>
+      <title>Chopper Pump: ปั๊มตัดย่อยของแข็งที่ลดการอุดตันและ Downtime ในระบบน้ำเสีย</title>
+      <link>https://www.flowcore-waterpump.com/guru/chopper-pump.html</link>
+      <guid isPermaLink="true">https://www.flowcore-waterpump.com/guru/chopper-pump.html</guid>
+      <description>ของแข็งอย่างเส้นผม เศษผ้า และพลาสติกคือต้นเหตุที่ทำให้ปั๊มน้ำเสียหยุดกะทันหัน บทความนี้ไล่กลไก Positive Chopping ตั้งแต่ Cutter Bar ถึงการเฉือนที่ขอบใบพัด เปรียบเทียบต้นทุนตลอดอายุกับปั๊ม Non-clog ที่ต้อง Oversize และยก 5 จุดใช้งานจริงในระบบบำบัดน้ำเสียกับงานอุตสาหกรรมหนัก</description>
+      <category>เลือกปั๊ม &amp; Hydraulics</category>
+      <pubDate>Tue, 22 Dec 2026 09:00:00 +0700</pubDate>
+    </item>
+    <item>
+      <title>ปั๊มสลัดจ์ใน FCCU: ทำไมสึกเร็ว และ Fully Lined แก้อย่างไร</title>
+      <link>https://www.flowcore-waterpump.com/guru/fccu-slurry-pump.html</link>
+      <guid isPermaLink="true">https://www.flowcore-waterpump.com/guru/fccu-slurry-pump.html</guid>
+      <description>ก้นหอ Fractionator ของ FCCU มี cat fines ผสมสลัดจ์ที่อุณหภูมิและความดันสูง ปั๊มจึงสึกจากด้านในออกมา บทความนี้อธิบายกลไกการสึกหรอ โครงสร้าง Fully Lined Slurry Pump ที่ลดความเร็วรอบแล้วแบกการสึกด้วยซับใน และขั้นตอนอุ่นปั๊มที่พลาดแล้วซับในแตกร้าว</description>
+      <category>มาตรฐาน วัสดุ &amp; ซีล</category>
+      <pubDate>Tue, 22 Dec 2026 09:00:00 +0700</pubDate>
+    </item>
+    <item>
+      <title>ปั๊มเทอร์ไบน์แนวตั้ง: เลือกแบบไหนให้งานน้ำและสารเคมีในโรงกลั่น</title>
+      <link>https://www.flowcore-waterpump.com/guru/vertical-turbine-pump.html</link>
+      <guid isPermaLink="true">https://www.flowcore-waterpump.com/guru/vertical-turbine-pump.html</guid>
+      <description>ปั๊มเทอร์ไบน์แนวตั้งแก้ปัญหา NPSH ต่ำและประหยัดพื้นที่ แต่แทบทั้งหมดเป็นงานผลิตตามสั่ง บทความนี้แยกปั๊มจ่ายน้ำกับปั๊มอัดแรงดัน เทียบ Packing Box กับ Mechanical Seal ไล่สาเหตุแรงสั่นสะเทือนตั้งแต่ปูนเกราต์ถึง upthrust และอธิบาย Can/Barrel Pump ที่ใช้กับงานสารเคมี</description>
+      <category>เลือกปั๊ม &amp; Hydraulics</category>
+      <pubDate>Tue, 22 Dec 2026 09:00:00 +0700</pubDate>
+    </item>
     <item>
       <title>Canned Motor Pump ในงานเคมี: ความเสี่ยงที่ต้องเฝ้า และอุปกรณ์วินิจฉัย</title>
       <link>https://www.flowcore-waterpump.com/guru/canned-motor-pump-risks.html</link>

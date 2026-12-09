@@ -18,12 +18,15 @@
 - [TDH & NPSHa Calculator](md/tdh.md)
 - [Factory & Production Facility](md/factory.md)
 - [Pump Calculators](md/guru/calculators.md)
+- [Pump Guru — ปั๊มหอยโข่งมาตรฐาน ANSI B73.1: โครงสร้างที่ต้องรู้ก่อนซื้อหรือซ่อม](md/guru/ansi-pump-basics.md)
 - [Pump Guru — ตลับลูกปืน DACB: วางทิศทางและตั้ง Preload ให้ไม่พังก่อนกำหนด](md/guru/bearing-preload-dacb.md)
 - [Pump Guru — Canned Motor Pump ในงานเคมี: ความเสี่ยงที่ต้องเฝ้า และอุปกรณ์วินิจฉัย](md/guru/canned-motor-pump-risks.md)
 - [Pump Guru — แรงดันและตัวเรือนปั๊ม: Radially Split vs Axially Split และเกณฑ์ API 610](md/guru/casing-split-pressure.md)
 - [Pump Guru — คาวิเทชันในปั๊มหอยโข่ง: 2 ระยะของฟองไอ และสัญญาณเตือนที่ได้ยินก่อนปั๊มพัง](md/guru/cavitation-two-stages.md)
 - [Pump Guru — ปั๊มเคมีเสียเพราะอะไร: 3 ต้นเหตุที่เกิดก่อนปั๊มจะสึก](md/guru/chemical-pump-failure-causes.md)
 - [Pump Guru — ของไหลกำหนดอายุปั๊ม: 3 กลไกสึกหรอ และการเลือกวัสดุ chemical vs slurry](md/guru/chemical-vs-slurry-materials.md)
+- [Pump Guru — Chopper Pump: ปั๊มตัดย่อยของแข็งที่ลดการอุดตันและ Downtime ในระบบน้ำเสีย](md/guru/chopper-pump.md)
+- [Pump Guru — ปั๊มสลัดจ์ใน FCCU: ทำไมสึกเร็ว และ Fully Lined แก้อย่างไร](md/guru/fccu-slurry-pump.md)
 - [Pump Guru — ก๊าซปนในท่อดูด: แยก Gas Entrainment ออกจาก Cavitation ให้ถูกต้นเหตุ](md/guru/gas-entrainment.md)
 - [Pump Guru — ปั๊มความเร็วรอบสูง: Disk Friction, Inducer และขีดจำกัดที่ต้องรู้](md/guru/high-speed-pump.md)
 - [Pump Guru — ปั๊มสำหรับกรดไฮโดรฟลูออริก (HF): วัสดุที่อยู่ไม่ได้ และตัวเลือกที่อยู่ได้](md/guru/hydrofluoric-acid-pump.md)
@@ -53,6 +56,7 @@
 - [Pump Guru — ออกแบบบ่อสูบและทางเข้าปั๊ม: หยุดน้ำวนก่อนปั๊มกินลม](md/guru/sump-intake-vortex.md)
 - [Pump Guru — System Head, NPSHA และการเขียนสเปกปั๊ม: เริ่มจาก Hydraulic Gradient](md/guru/system-head-and-spec.md)
 - [Pump Guru — ไล่อากาศในปั๊ม: ทำไม "primed" แล้วยังมีลมค้างในเรือนปั๊ม](md/guru/venting-air-lock.md)
+- [Pump Guru — ปั๊มเทอร์ไบน์แนวตั้ง: เลือกแบบไหนให้งานน้ำและสารเคมีในโรงกลั่น](md/guru/vertical-turbine-pump.md)
 - [Pump Guru — VFD กับปั๊มหอยโข่ง: ความถี่ แรงดัน ทอร์ก และกำลังเปลี่ยนไปอย่างไร](md/guru/vfd-speed-control.md)
 - [Pump Guru — ของเหลวหนืดทำให้ปั๊มหอยโข่งจ่ายน้อยลงแค่ไหน](md/guru/viscosity-effects.md)
 - [Pump Guru](md/guru/index.md)
@@ -71,12 +75,15 @@
 - [TDH & NPSHa Calculator](tdh.html)
 - [Factory & Production Facility](factory.html)
 - [Pump Calculators](guru/calculators.html)
+- [Pump Guru — ปั๊มหอยโข่งมาตรฐาน ANSI B73.1: โครงสร้างที่ต้องรู้ก่อนซื้อหรือซ่อม](guru/ansi-pump-basics.html)
 - [Pump Guru — ตลับลูกปืน DACB: วางทิศทางและตั้ง Preload ให้ไม่พังก่อนกำหนด](guru/bearing-preload-dacb.html)
 - [Pump Guru — Canned Motor Pump ในงานเคมี: ความเสี่ยงที่ต้องเฝ้า และอุปกรณ์วินิจฉัย](guru/canned-motor-pump-risks.html)
 - [Pump Guru — แรงดันและตัวเรือนปั๊ม: Radially Split vs Axially Split และเกณฑ์ API 610](guru/casing-split-pressure.html)
 - [Pump Guru — คาวิเทชันในปั๊มหอยโข่ง: 2 ระยะของฟองไอ และสัญญาณเตือนที่ได้ยินก่อนปั๊มพัง](guru/cavitation-two-stages.html)
 - [Pump Guru — ปั๊มเคมีเสียเพราะอะไร: 3 ต้นเหตุที่เกิดก่อนปั๊มจะสึก](guru/chemical-pump-failure-causes.html)
 - [Pump Guru — ของไหลกำหนดอายุปั๊ม: 3 กลไกสึกหรอ และการเลือกวัสดุ chemical vs slurry](guru/chemical-vs-slurry-materials.html)
+- [Pump Guru — Chopper Pump: ปั๊มตัดย่อยของแข็งที่ลดการอุดตันและ Downtime ในระบบน้ำเสีย](guru/chopper-pump.html)
+- [Pump Guru — ปั๊มสลัดจ์ใน FCCU: ทำไมสึกเร็ว และ Fully Lined แก้อย่างไร](guru/fccu-slurry-pump.html)
 - [Pump Guru — ก๊าซปนในท่อดูด: แยก Gas Entrainment ออกจาก Cavitation ให้ถูกต้นเหตุ](guru/gas-entrainment.html)
 - [Pump Guru — ปั๊มความเร็วรอบสูง: Disk Friction, Inducer และขีดจำกัดที่ต้องรู้](guru/high-speed-pump.html)
 - [Pump Guru — ปั๊มสำหรับกรดไฮโดรฟลูออริก (HF): วัสดุที่อยู่ไม่ได้ และตัวเลือกที่อยู่ได้](guru/hydrofluoric-acid-pump.html)
@@ -106,6 +113,7 @@
 - [Pump Guru — ออกแบบบ่อสูบและทางเข้าปั๊ม: หยุดน้ำวนก่อนปั๊มกินลม](guru/sump-intake-vortex.html)
 - [Pump Guru — System Head, NPSHA และการเขียนสเปกปั๊ม: เริ่มจาก Hydraulic Gradient](guru/system-head-and-spec.html)
 - [Pump Guru — ไล่อากาศในปั๊ม: ทำไม "primed" แล้วยังมีลมค้างในเรือนปั๊ม](guru/venting-air-lock.html)
+- [Pump Guru — ปั๊มเทอร์ไบน์แนวตั้ง: เลือกแบบไหนให้งานน้ำและสารเคมีในโรงกลั่น](guru/vertical-turbine-pump.html)
 - [Pump Guru — VFD กับปั๊มหอยโข่ง: ความถี่ แรงดัน ทอร์ก และกำลังเปลี่ยนไปอย่างไร](guru/vfd-speed-control.html)
 - [Pump Guru — ของเหลวหนืดทำให้ปั๊มหอยโข่งจ่ายน้อยลงแค่ไหน](guru/viscosity-effects.html)
 - [Pump Guru](guru/index.html)
@@ -114,6 +122,10 @@
 
 > บทความเจาะลึกเรื่องปั๊มหอยโข่งสำหรับวิศวกรไทย (เนื้อหาภาษาไทย ตัวเลขเส้นโค้งจริงของ FlowCore)
 
+- [ปั๊มหอยโข่งมาตรฐาน ANSI B73.1: โครงสร้างที่ต้องรู้ก่อนซื้อหรือซ่อม](md/guru/ansi-pump-basics.md) · [ansi-pump-basics.html](guru/ansi-pump-basics.html) — มาตรฐาน วัสดุ & ซีล, เผยแพร่ 2026-12-22
+- [Chopper Pump: ปั๊มตัดย่อยของแข็งที่ลดการอุดตันและ Downtime ในระบบน้ำเสีย](md/guru/chopper-pump.md) · [chopper-pump.html](guru/chopper-pump.html) — เลือกปั๊ม & Hydraulics, เผยแพร่ 2026-12-22
+- [ปั๊มสลัดจ์ใน FCCU: ทำไมสึกเร็ว และ Fully Lined แก้อย่างไร](md/guru/fccu-slurry-pump.md) · [fccu-slurry-pump.html](guru/fccu-slurry-pump.html) — มาตรฐาน วัสดุ & ซีล, เผยแพร่ 2026-12-22
+- [ปั๊มเทอร์ไบน์แนวตั้ง: เลือกแบบไหนให้งานน้ำและสารเคมีในโรงกลั่น](md/guru/vertical-turbine-pump.md) · [vertical-turbine-pump.html](guru/vertical-turbine-pump.html) — เลือกปั๊ม & Hydraulics, เผยแพร่ 2026-12-22
 - [Canned Motor Pump ในงานเคมี: ความเสี่ยงที่ต้องเฝ้า และอุปกรณ์วินิจฉัย](md/guru/canned-motor-pump-risks.md) · [canned-motor-pump-risks.html](guru/canned-motor-pump-risks.html) — ปั๊มไร้ซีล & สารเคมี, เผยแพร่ 2026-12-15
 - [แรงดันและตัวเรือนปั๊ม: Radially Split vs Axially Split และเกณฑ์ API 610](md/guru/casing-split-pressure.md) · [casing-split-pressure.html](guru/casing-split-pressure.html) — มาตรฐาน วัสดุ & ซีล, เผยแพร่ 2026-12-15
 - [ปั๊มเคมีเสียเพราะอะไร: 3 ต้นเหตุที่เกิดก่อนปั๊มจะสึก](md/guru/chemical-pump-failure-causes.md) · [chemical-pump-failure-causes.html](guru/chemical-pump-failure-causes.html) — ปั๊มไร้ซีล & สารเคมี, เผยแพร่ 2026-12-15

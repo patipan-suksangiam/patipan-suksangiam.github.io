@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ปั๊มสลัดจ์ใน FCCU: ทำไมสึกเร็ว และ Fully Lined แก้อย่างไร | Pump Guru — FlowCore</title>
+<meta name="description" content="ก้นหอ Fractionator ของ FCCU มี cat fines ผสมสลัดจ์ที่อุณหภูมิและความดันสูง ปั๊มจึงสึกจากด้านในออกมา บทความนี้อธิบายกลไกการสึกหรอ โครงสร้าง Fully Lined Slurry Pump ที่ลดความเร็วรอบแล้วแบกการสึกด้วยซับใน และขั้นตอนอุ่นปั๊มที่พลาดแล้วซับในแตกร้าว">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+<style>
+.art-hero{padding:44px 0 8px;background:linear-gradient(180deg,#F4F7F9 0%,#fff 100%);border-bottom:1px solid var(--line)}
+.art-hero .eyebrow{display:inline-block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--aqua);font-weight:600;margin-bottom:12px}
+.art-hero h1{font-size:clamp(26px,3.4vw,40px);line-height:1.28;max-width:900px;color:var(--navy)}
+.art-meta{display:flex;flex-wrap:wrap;gap:18px;margin-top:18px;font-size:13px;color:var(--muted)}
+.art-meta .pill{background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-weight:600;color:var(--navy)}
+.crumb{font-size:13px;color:var(--muted);padding:16px 0 0}
+.crumb a{color:var(--blue)}
+.art-wrap{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:48px;padding:36px 0 64px;align-items:start}
+@media(max-width:900px){.art-wrap{grid-template-columns:1fr;gap:24px} aside.toc{display:none}}
+article.prose{max-width:760px;font-size:16.5px}
+article.prose h2{margin:38px 0 14px;font-size:clamp(20px,2.2vw,26px);line-height:1.35;color:var(--navy);scroll-margin-top:90px}
+article.prose h3{margin:26px 0 10px;font-size:18px;color:var(--navy)}
+article.prose p{margin:0 0 16px}
+article.prose>p:first-of-type{font-size:17.5px;background:#F4F7F9;border-left:3px solid var(--aqua);padding:16px 20px;border-radius:0 4px 4px 0}
+article.prose ul,article.prose ol{margin:0 0 18px 22px}
+article.prose li{margin-bottom:8px}
+article.prose blockquote{margin:0 0 18px;padding:12px 18px;border-left:3px solid var(--blue-brand);background:#F4F7F9;color:#33475a}
+article.prose code{font-family:"IBM Plex Mono",monospace;font-size:.92em;background:#EEF3F7;padding:1px 6px;border-radius:3px}
+article.prose pre{background:#0F2233;color:#E8F0F6;padding:16px;border-radius:5px;overflow-x:auto;margin:0 0 18px}
+article.prose pre code{background:none;color:inherit;padding:0}
+.tblwrap{overflow-x:auto;margin:0 0 22px;border:1px solid var(--line);border-radius:5px}
+article.prose table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:420px}
+article.prose th{background:var(--navy);color:#fff;text-align:left;padding:10px 14px;font-weight:600}
+article.prose td{padding:9px 14px;border-top:1px solid var(--line)}
+article.prose tbody tr:nth-child(even){background:#FAFCFD}
+aside.toc{position:sticky;top:96px;font-size:13.5px;border-left:1px solid var(--line);padding-left:18px}
+aside.toc b{display:block;margin-bottom:10px;color:var(--navy);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+aside.toc a{display:block;padding:5px 0;color:var(--muted);line-height:1.45;border-left:2px solid transparent;padding-left:10px;margin-left:-12px}
+aside.toc a:hover{color:var(--blue);border-left-color:var(--aqua)}
+.authorbox{margin:40px 0 0;padding:20px;border:1px solid var(--line);border-radius:6px;background:#fff;display:flex;gap:16px;align-items:flex-start}
+.authorbox .av{flex:0 0 52px;height:52px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:18px}
+.authorbox h4{font-size:15px;color:var(--navy);margin-bottom:4px}
+.authorbox p{font-size:13.5px;color:var(--muted);margin:0}
+.cta-art{margin:36px 0 0;padding:26px;border-radius:6px;background:var(--navy);color:#fff}
+.cta-art h3{color:#fff;margin:0 0 8px;font-size:20px}
+.cta-art p{color:#C9D6E2;font-size:14.5px;margin:0 0 16px}
+.cta-art .btn-art{display:inline-flex;align-items:center;height:42px;padding:0 20px;border-radius:4px;background:var(--aqua);color:#fff;font-weight:600;font-size:14.5px;margin-right:10px}
+.cta-art a.alt{color:#fff;text-decoration:underline;font-size:14.5px}
+.tags{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-size:12.5px;background:#EEF3F7;color:#33475a;border-radius:999px;padding:4px 12px}
+.art-band{background:#EEF3F7;border-bottom:1px solid var(--line);overflow:hidden}
+.art-band img{display:block;width:100%;height:clamp(190px,26vw,360px);object-fit:cover;object-position:center 18%}
+.poster{margin:40px 0 0;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fff}
+.poster img{display:block;width:100%;height:auto}
+.poster figcaption{font-size:13px;color:var(--muted);padding:10px 14px;border-top:1px solid var(--line);background:#FAFCFD}
+.fig{margin:0 0 22px}
+.fig img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:5px}
+.fig figcaption{font-size:13px;color:var(--muted);padding-top:8px}
+.peers{margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+.peers b{display:block;margin-bottom:8px;color:var(--navy);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.peers a{display:block;padding:4px 0;color:var(--muted);font-size:13px;line-height:1.45}
+.peers a:hover{color:var(--blue)}
+</style>
+<!-- calc-assets -->
+<!-- ai-layer:start (generated by scripts/build_ai_layer.py) -->
+<!-- AI/LLM layer: llms.txt · llms-full.txt · md/ · JSON-LD -->
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta name="author" content="Siamraj Public Company Limited">
+<link rel="alternate" type="text/markdown" href="../md/guru/fccu-slurry-pump.md">
+<link rel="canonical" href="https://www.flowcore-waterpump.com/guru/fccu-slurry-pump.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="FlowCore — Siamraj PLC">
+<meta property="og:title" content="ปั๊มสลัดจ์ใน FCCU: ทำไมสึกเร็ว และ Fully Lined แก้อย่างไร | Pump Guru — FlowCore">
+<meta property="og:description" content="ก้นหอ Fractionator ของ FCCU มี cat fines ผสมสลัดจ์ที่อุณหภูมิและความดันสูง ปั๊มจึงสึกจากด้านในออกมา บทความนี้อธิบายกลไกการสึกหรอ โครงสร้าง Fully Lined Slurry Pump ที่ลดความเร็วรอบแล้วแบกการสึกด้วยซับใน และขั้นตอนอุ่นปั๊มที่พลาดแล้วซับในแตกร้าว">
+<meta property="og:url" content="https://www.flowcore-waterpump.com/guru/fccu-slurry-pump.html">
+<meta property="og:image" content="https://www.flowcore-waterpump.com/guru/img/fccu-slurry-pump.jpg">
+<meta name="twitter:image" content="https://www.flowcore-waterpump.com/guru/img/fccu-slurry-pump.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ปั๊มสลัดจ์ใน FCCU: ทำไมสึกเร็ว และ Fully Lined แก้อย่างไร | Pump Guru — FlowCore">
+<meta name="twitter:description" content="ก้นหอ Fractionator ของ FCCU มี cat fines ผสมสลัดจ์ที่อุณหภูมิและความดันสูง ปั๊มจึงสึกจากด้านในออกมา บทความนี้อธิบายกลไกการสึกหรอ โครงสร้าง Fully Lined Slurry Pump ที่ลดความเร็วรอบแล้วแบกการสึกด้วยซับใน และขั้นตอนอุ่นปั๊มที่พลาดแล้วซับในแตกร้าว">
+<link rel="alternate" type="application/rss+xml" title="Pump Guru — FlowCore" href="https://www.flowcore-waterpump.com/feed.xml">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://www.flowcore-waterpump.com/#organization",
+   "name": "Siamraj Public Company Limited",
+   "alternateName": "FlowCore",
+   "email": "pump@siamrajplc.com",
+   "telephone": "02 743 5010",
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "289/9 Moo 10, Old Rain Way Road, Samrong, Phrapradaeng, Samutprakarn 10130",
+    "addressLocality": "Samut Prakan",
+    "addressCountry": "TH"
+   },
+   "url": "https://www.flowcore-waterpump.com/"
+  },
+  {
+   "@type": "BlogPosting",
+   "headline": "ปั๊มสลัดจ์ใน FCCU: ทำไมสึกเร็ว และ Fully Lined แก้อย่างไร",
+   "description": "ก้นหอ Fractionator ของ FCCU มี cat fines ผสมสลัดจ์ที่อุณหภูมิและความดันสูง ปั๊มจึงสึกจากด้านในออกมา บทความนี้อธิบายกลไกการสึกหรอ โครงสร้าง Fully Lined Slurry Pump ที่ลดความเร็วรอบแล้วแบกการสึกด้วยซับใน และขั้นตอนอุ่นปั๊มที่พลาดแล้วซับในแตกร้าว",
+   "inLanguage": "th-TH",
+   "datePublished": "2026-12-22",
+   "dateModified": "2026-12-22",
+   "author": {
+    "@type": "Person",
+    "name": "ปฏิภาณ สุขเสงี่ยม",
+    "jobTitle": "Sales Engineer — EPS, Siamraj Public Company Limited",
+    "worksFor": {
+     "@id": "https://www.flowcore-waterpump.com/#organization"
+    }
+   },
+   "publisher": {
+    "@id": "https://www.flowcore-waterpump.com/#organization"
+   },
+   "articleSection": "มาตรฐาน วัสดุ & ซีล",
+   "keywords": "ปั๊มสลัดจ์ FCCU สึกหรอเพราะอะไร และแก้ด้วยปั๊มแบบไหน",
+   "isPartOf": {
+    "@id": "https://www.flowcore-waterpump.com/guru/#blog"
+   },
+   "audience": {
+    "@type": "Audience",
+    "audienceType": "Thai engineers and maintenance technicians",
+    "geographicArea": {
+     "@type": "Country",
+     "name": "Thailand"
+    }
+   },
+   "about": [
+    {
+     "@type": "Thing",
+     "name": "Centrifugal pump"
+    },
+    {
+     "@type": "Thing",
+     "name": "Net positive suction head"
+    }
+   ],
+   "image": [
+    "https://www.flowcore-waterpump.com/guru/img/fccu-slurry-pump.jpg"
+   ],
+   "@id": "https://www.flowcore-waterpump.com/guru/fccu-slurry-pump.html#article",
+   "url": "https://www.flowcore-waterpump.com/guru/fccu-slurry-pump.html",
+   "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://www.flowcore-waterpump.com/guru/fccu-slurry-pump.html"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "inLanguage": "th-TH",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "ทำไมปั๊มก้นหอ FCCU จึงสึกจากด้านในออกมา",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "สลัดจ์ที่ก้นหอมี cat fines ผสมอยู่และไหลด้วยความเร็วสูงผ่านใบพัดและซับใน อนุภาคแข็งจะครูดผิวที่สัมผัสก่อน การสึกจึงเริ่มที่ซับในและใบพัดซึ่งรับของเหลวโดยตรง แล้วลุกลามถึงตัวเรือนเมื่อซับในบางลง"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "ซับในแบบเปลี่ยนได้ช่วยเรื่องอะไร",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "ซับในทำหน้าที่เป็นชิ้นส่วน sacrificial ที่รับการสึกแทนตัวเรือนปั๊ม เมื่อสึกถึงเกณฑ์ก็ถอดเปลี่ยนได้โดยไม่ต้องเปลี่ยนตัวเรือนและไม่ต้องตัดท่อใหม่ งานซ่อมจึงสั้นลงและต้นทุนอะไหล่ต่ำกว่าการเปลี่ยนปั๊มทั้งลูก"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "ก่อนเดินปั๊มสลัดจ์อุณหภูมิสูงต้องทำอะไร",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "ต้องอุ่นปั๊มก่อน โดยฉีด hot oil ที่อุณหภูมิต่ำกว่า 250°F เข้าทาง casing drain หรือ seal flush ที่ความดันสูงกว่าด้าน discharge และคุมอัตราการอุ่นไม่เกิน 150°F ต่อชั่วโมง ถ้าอุ่นเร็วเกิน ซับในและใบพัดจะแตกร้าวจาก thermal shock"
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://www.flowcore-waterpump.com/index.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Pump Guru — ปั๊มสลัดจ์ใน FCCU: ทำไมสึกเร็ว และ Fully Lined แก้อย่างไร",
+     "item": "https://www.flowcore-waterpump.com/guru/fccu-slurry-pump.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<!-- ai-layer:end -->
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="../index.html"><img src="../flowcore-logo.png" alt="FlowCore"></a>
+    <nav class="nav-links">
+      <a href="../index.html#products">ผลิตภัณฑ์</a>
+      <a href="../selector.html">โปรแกรมเลือกปั๊ม</a>
+      <a href="../tdh.html">คำนวณ TDH</a>
+      <a href="index.html">Pump Guru</a>
+      <a href="calculators.html">เครื่องมือคำนวณ</a>
+      <a href="../index.html#contact">ติดต่อ</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-ghost" href="../index.html#contact">ขอใบเสนอราคา</a>
+      <a class="btn btn-primary" href="../selector.html">เลือกปั๊ม</a>
+    </div>
+  </div>
+</header>
+
+<div class="art-hero"><div class="wrap">
+<div class="crumb"><a href="../index.html">หน้าแรก</a> › <a href="index.html">Pump Guru</a> › <a href="index.html#c-standard">มาตรฐาน วัสดุ &amp; ซีล</a></div>
+<span class="eyebrow" style="margin-top:18px">มาตรฐาน วัสดุ &amp; ซีล</span>
+<h1>ปั๊มสลัดจ์ใน FCCU: ทำไมสึกเร็ว และ Fully Lined แก้อย่างไร</h1>
+<div class="art-meta">
+<span class="pill">มาตรฐาน วัสดุ &amp; ซีล</span>
+<span>อ่านประมาณ 20 นาที</span>
+<span>โดย ปฏิภาณ สุขเสงี่ยม</span>
+<span>ปรับปรุง 2026-12-22</span>
+</div>
+</div></div>
+
+<div class="wrap art-wrap">
+<article class="prose">
+<h2 id="h-fccu-ทำงานอย่างไร-และทำไมก้นหอถึงเต็มไปด้วยของแข็ง">FCCU ทำงานอย่างไร และทำไมก้นหอถึงเต็มไปด้วยของแข็ง</h2>
+<p>หน่วย Fluid Catalytic Cracking Unit (FCCU) เป็นกระบวนการที่สร้างมูลค่าให้โรงกลั่นมากที่สุดกระบวนการหนึ่ง หน้าที่ของมันคือเปลี่ยนวัตถุดิบหนัก ได้แก่ น้ำมันเตาหนักจากหอกลั่นบรรยากาศ (Straight run heavy gas oil) และน้ำมันส่วนบนจากหอกลั่นสุญญากาศ (Flasher tops) ให้กลายเป็นผลิตภัณฑ์ที่ขายได้ในราคาสูงกว่า ผ่านการแตกโมเลกุลด้วยตัวเร่งปฏิกิริยา (Catalyst) ผลผลิตหลักคือน้ำมันเบนซินค่าออกเทนสูง (High octane gasoline) น้ำมันดีเซลและเชื้อเพลิงเบา (Light fuel oils) และก๊าซเบาที่มีโอเลฟินส์สูง (Olefin-rich light gases)</p>
+<p>หัวใจของหน่วยคือภาชนะหลักสามใบที่ต่อเนื่องกันเป็นวงจร โดยมีตัวเร่งปฏิกิริยาเป็นตัวพาความร้อนและพา Coke หมุนวนอยู่ตลอดเวลา</p>
+<ul><li><strong>Reactor</strong> เป็นภาชนะแนวตั้งที่น้ำมันซึ่งระเหยแล้วสัมผัสกับอนุภาคตัวเร่งปฏิกิริยาในสภาวะ Fluidized catalyst เกิดปฏิกิริยาแตกตัวได้ไฮโดรคาร์บอนที่เบาลง ระหว่างปฏิกิริยาเขม่าคาร์บอน (Coke) จะเกาะสะสมบนผิวตัวเร่งปฏิกิริยาจนหมดสภาพ</li><li><strong>Regenerator</strong> รับตัวเร่งปฏิกิริยาที่เสื่อมสภาพ ตัวเร่งที่ใช้แล้วถูกแยกออกทางไซโคลน (Cyclones) ที่ด้านบน Reactor แล้วไหลลงสู่ Regenerator เพื่อเผา Coke ออกด้วยอากาศ คืนคุณสมบัติให้ตัวเร่งและส่งกลับไปเวียนใช้ใหม่</li><li><strong>Main Fractionator</strong> รับไอผลิตภัณฑ์ที่แตกตัวแล้วจากด้านบน Reactor ผ่านเส้นท่อไอเข้าสู่ก้นหอ แล้วกลั่นแยกออกเป็นผลิตภัณฑ์ที่มีช่วงจุดเดือดต่างกันตามระดับถาด</li></ul>
+<p>จุดที่ทำให้เกิดปัญหาทั้งหมดอยู่ที่ประสิทธิภาพของไซโคลน ในทางปฏิบัติไซโคลนบน Reactor ทำงานได้ไม่ถึง 100% อนุภาคตัวเร่งปฏิกิริยาฐานอลูมินา (Alumina-based catalyst) ขนาดเล็กและเขม่า Coke ส่วนหนึ่งจึงหลุดรอดปะปนไปกับไอไฮโดรคาร์บอนเข้าสู่หอแยกกลั่น</p>
+<p>เมื่อไอเหล่านี้ป้อนเข้าด้านล่างของหอ น้ำมันก้นหอจะถูกสูบหมุนเวียนขึ้นไปผ่านส่วนสัมผัสไอ (Vapor contact section) เพื่อลดอุณหภูมิไอ (Desuperheat) และล้างดักจับอนุภาค (Scrub) ไม่ให้น้ำมันไหม้เกรียมเป็น Coke ผลข้างเคียงคือ น้ำมันก้นหอ (Main Column Bottoms) กลายเป็นของเหลวที่บรรจุอนุภาคอลูมินาซึ่งแข็งและกัดกร่อนสูงหมุนเวียนอยู่ตลอดเวลา</p>
+<p>ของเหลวลักษณะนี้ป้อนเข้าด้านดูดของ Main Column Bottoms Pump หรือ FCCU Bottoms Pump ปั๊มตัวนี้จึงไม่ได้สูบน้ำมันอย่างเดียว แต่สูบส่วนผสมของน้ำมัน อนุภาคอลูมินา และ Coke ซึ่งคือ Slurry เต็มรูปแบบ</p>
+<h2 id="h-สภาวะงานที่รุนแรงและกลไกการสึกหรอของปั๊มสลัดจ์">สภาวะงานที่รุนแรงและกลไกการสึกหรอของปั๊มสลัดจ์</h2>
+<p>การสูบของเหลวบริเวณก้นหอ FCCU จัดเป็นงาน Severe-duty ที่หนักที่สุดงานหนึ่งในโรงกลั่น ตัวเลขสี่ตัวนี้คือกรอบที่ผู้เลือกปั๊มต้องรองรับทั้งหมด ไม่ใช่แค่ค่าสูงสุดตัวใดตัวหนึ่ง</p>
+<div class="tblwrap"><table><thead><tr><th>พารามิเตอร์การทำงาน</th><th>ค่าการทำงาน</th></tr></thead><tbody><tr><td>อุณหภูมิของเหลว</td><td>350°F ถึง 800°F</td></tr><tr><td>ความดันระบบ</td><td>สูงถึง 600 psig</td></tr><tr><td>อัตราการไหล</td><td>สูงถึง 12,000 gpm</td></tr><tr><td>ระยะส่ง (Head)</td><td>90 ถึง 900 ฟุต</td></tr></tbody></table></div>
+<p>อุณหภูมิระดับ 800°F หมายความว่าซีลจักรกลและตลับลูกปืนทำงานใกล้ขีดจำกัดของ elastomer และน้ำมันหล่อลื่น ขณะที่อัตราไหลถึง 12,000 gpm พร้อมเฮดเกือบ 900 ฟุตบังคับให้ตัวปั๊มต้องมีขนาดใหญ่ตามไปด้วย และปั๊มขนาดนี้มักเดินด้วยความเร็วรอบสูงเพื่อให้ได้เฮดตามพิกัด ซึ่งเร่งการสึกหรอโดยตรง</p>
+<p>กลไกทำลายปั๊มไม่ได้มาจากอุณหภูมิเพียงอย่างเดียว อนุภาคอลูมินาเป็นของแข็งที่มีความแข็งสูงและมีคม ในของเหลวที่ไหลด้วยความเร็วสูง อนุภาคจะชนผิวโลหะซ้ำแล้วซ้ำอีกจนเนื้อวัสดุถูกตัดออก ทิศทางการสึกหรอที่พบเสมอคือ</p>
+<ul><li><strong>Impeller</strong> ใบพัดสึกที่ขอบทางเข้าและปลายใบ ทางออกของใบพัดแคบลงจนสมรรถนะตก</li><li><strong>Casing</strong> ผนังห้องปั๊มสึกเป็นร่องตรงจุดที่ของเหลวเปลี่ยนทิศ เกิดการไหลวนซ้ำเติมความรุนแรงขึ้นเอง</li><li><strong>Wear rings</strong> ระยะห่างระหว่างแหวนกันสึกขยายเร็วเมื่อโดนอนุภาคขัด พอระยะห่างกว้างขึ้น ของเหลวก็ไหลย้อนกลับภายในมากขึ้น ประสิทธิภาพตกและเกิดการสึกซ้ำในจุดที่ไม่ควรเกิด</li></ul>
+<p>จุดที่อันตรายคือวงจรป้อนกลับนี้ ระยะห่างที่ขยายเพิ่มทำให้มีของเหลวไหลย้อนมากขึ้น ความเร็วในช่องแคบสูงขึ้น การสึกหรอในรอบถัดไปจึงเร็วขึ้น ปั๊มที่ผ่านการใช้งานหนักมาระยะหนึ่งจะเสื่อมแบบเร่ง ไม่ใช่แบบเส้นตรง</p>
+<p>สิ่งที่ทำให้เรื่องยากขึ้นในยุคนี้คือความเข้มข้นของตัวเร่งปฏิกิริยาในของเหลว ระบบ FCCU ยุคใหม่ซึ่งใช้กระบวนการแบบ UOP หมุนเวียนน้ำมันก้นหอในวงปิดผ่าน Heat Exchanger กลับเข้าหอแยกกลั่น ทำให้อนุภาคถูกปั่นให้เข้มข้นขึ้นแทนที่จะถูกเจือจางด้วยการป้อนกลับเข้า Reactor โดยตรงเหมือนระบบเดิม ตารางต่อไปนี้คือส่วนต่างที่ผู้ใช้งานต้องเผื่อไว้ในสเปกปั๊ม</p>
+<div class="tblwrap"><table><thead><tr><th>ประเด็นการเปรียบเทียบ</th><th>ระบบ FCCU แบบเดิม (Conventional Process)</th><th>ระบบ FCCU ยุคใหม่ (เช่น UOP Process)</th></tr></thead><tbody><tr><td>รูปแบบการไหลของสารก้นหอ</td><td>ป้อนน้ำมันก้นหอบางส่วนหมุนเวียนกลับเข้า Reactor โดยตรง</td><td>หมุนเวียนน้ำมันก้นหอแบบวนลูปปิด (Closed-loop) ผ่าน Heat Exchanger กลับเข้าหอแยกกลั่น</td></tr><tr><td>ความเข้มข้นของ Catalyst</td><td>ปกติ 0.25% ถึง 0.5% โดยน้ำหนัก (อาจสูงถึง 1% ถึง 1.5% ขณะเกิดสภาวะ Upset)</td><td>ปกติสูงถึง 2% โดยน้ำหนัก และอาจพุ่งสูงได้ถึง 29% ในสภาวะ Upset รุนแรง</td></tr><tr><td>ผลกระทบต่อปั๊ม API แบบเดิม</td><td>ชิ้นส่วนภายในกัดกร่อนและสึกหรอ ต้องซ่อมหรือเปลี่ยนหลายครั้งต่อปี</td><td>ชิ้นส่วนภายในถูกกัดกร่อนทำลายเสียหายอย่างสิ้นเชิงภายในเวลาเพียงไม่กี่วันหรือไม่กี่สัปดาห์</td></tr></tbody></table></div>
+<p>ปั๊มที่เผื่อไว้สำหรับ 2% ไม่มีทางรอดเมื่อของเหลวกลายเป็นของแข็งเกือบหนึ่งในสามโดยน้ำหนัก แม้เพียงช่วงสั้น ๆ ของ Upset</p>
+<p>ปั๊มที่ใช้กันมาแต่เดิมคือ Conventional Double Volute API Pump ซึ่งออกแบบโดยเน้นประสิทธิภาพไฮดรอลิกสูงสุดกับของเหลวสะอาด ระยะห่างภายในจึงแน่นและความเร็วรอบสูง ซึ่งเหมาะกับน้ำมันใส แต่เมื่อของเหลวมีอนุภาคอลูมินา ระยะห่างที่แน่นกลายเป็นช่องทางให้อนุภาคบดขยี้ผิวโลหะตลอดเวลา และความเร็วรอบที่สูงก็เพิ่มพลังงานจลน์ของอนุภาคตามกำลังสอง</p>
+<p>ผลลัพธ์เชิงเศรษฐศาสตร์เห็นได้ชัดเมื่อเทียบต้นทุนสะสมตามเวลาการเดินเครื่อง (Operating Time ในระดับเดือน)</p>
+<ul><li><strong>ปั๊ม API แบบเดิม (Coated API Pump)</strong> มีเส้นค่าใช้จ่ายบำรุงรักษาและเปลี่ยนอะไหล่สะสมที่พุ่งขึ้นแบบก้าวกระโดด เพราะชิ้นส่วนภายในถูกทำลายบ่อยจนต้องถอดซ่อมใหญ่หลายรอบต่อปี</li><li><strong>ปั๊มแบบซับใน (Fully Lined Slurry Pump)</strong> มีต้นทุนติดตั้งแรกสูงกว่า แต่เส้นค่าใช้จ่ายสะสมแบนและต่ำกว่าอย่างชัดเจนเมื่อเวลาผ่านไป เพราะเครื่องไม่สึกจนต้องหยุดเดินนอกแผน</li></ul>
+<p>ความล้มเหลวบ่อยของปั๊ม API แบบเดิมไม่ได้มีต้นทุนแค่ค่าอะไหล่ แต่สร้างความเสี่ยงด้านความปลอดภัย จากโอกาสที่ไฮโดรคาร์บอนอุณหภูมิและความดันสูงจะรั่วซึมทางซีลหรือเรือนปั๊มที่แตกร้าว และเมื่อปั๊มเสียกลางคัน โรงกลั่นต้อง Shutdown หลายวันเพื่อซ่อม ซึ่งใหญ่กว่าค่าปั๊มหลายเท่า</p>
+<h2 id="h-fully-lined-slurry-pump-ลดความเร็วรอบ-แล้วแบกการสึกหรอด้วยซั">Fully Lined Slurry Pump: ลดความเร็วรอบ แล้วแบกการสึกหรอด้วยซับใน</h2>
+<p>แนวคิดของปั๊มชนิดนี้กลับด้านกับปั๊มกระบวนการทั่วไปโดยสิ้นเชิง แทนที่จะเร่งความเร็วรอบและบีบระยะห่างให้แน่นเพื่อประสิทธิภาพสูงสุด Fully Lined Slurry Pump เลือกลดความเร็วรอบลงมาอยู่ในช่วง 870 ถึง 1,770 rpm พร้อมใช้ใบพัดขนาดใหญ่ขึ้นเพื่อชดเชยเฮดที่หายไป และจ่ายของเหลวในย่าน 80 ถึง 110% BEP ซึ่งเป็นช่วงที่การไหลเข้าตาใบพัดสม่ำเสมอที่สุด</p>
+<p>ความเร็วปลายใบพัด (Tip speed) ที่ลดลงคือหัวใจของอายุการใช้งาน เพราะอัตราการสึกหรอขึ้นกับความเร็วของของเหลวที่ผิว ไม่ใช่แค่ความเข้มข้นของอนุภาค ใบพัดที่หมุนช้าลงจึงลดอัตราการสึกหรอที่ผิวโลหะลงอย่างมาก</p>
+<h3>แผ่นซับในทนการกัดกร่อน (Replaceable Liners)</h3>
+<p>เรือนแรงดัน (Pressure casing) ด้านในถูกปกป้องด้วยแผ่นซับในที่หล่อจากวัสดุ 28% Chrome Iron ซึ่งทนการขัดสีได้สูงมาก แผ่นซับในถอดเปลี่ยนแยกชิ้นได้อิสระ ผิวสัมผัสแต่งละเอียดถึงระดับ 125 rms เพื่อลดการไหลวนปั่นป่วน (Turbulence) ของกระแสของเหลวในห้องปั๊ม</p>
+<p>ประโยชน์ที่ผู้ใช้ได้รับจริงคืออายุห้องปั๊มยาวกว่าชิ้นส่วนเหล็กกล้า CA6NM ที่เคลือบผิวแบบ Diffusion coated ถึง 5 ถึง 6 เท่า และเมื่อสึกก็เปลี่ยนเฉพาะแผ่นซับใน ไม่ต้องเปลี่ยนโครงเสื้อปั๊มหลักซึ่งเป็นงานหล่อชิ้นใหญ่</p>
+<h3>ใบพัดและการยึดเพลา (Impeller Design &amp; Mounting)</h3>
+<p>ใบพัดเป็นแบบปิด (Enclosed impeller) หล่อจาก 28% Chrome Iron เช่นเดียวกับซับใน ช่องเปิดภายในใบพัดทำขนาดใหญ่เพื่อลดแรงเสียดทานและป้องกันก้อน Coke อุดตัน ทางด้านหน้าและด้านหลังของแผ่นขอบใบพัดมี Repelling Vanes หรือใบพัดขนาดเล็กที่สร้างแรงปั่นเหวี่ยงดันของเหลวป้อนกลับ ป้องกันอนุภาค Slurry ไหลย้อนเข้าไปสะสมบริเวณซอกซีล</p>
+<p>การยึดใบพัดเข้ากับเพลาทำได้สองแบบคือ Tapered polygon หรือ Straight bore ล็อกตำแหน่งด้วยน็อตครอบใบพัด (Enclosed impeller nut) แล้วขันยึดซ้ำด้วยสลักเกลียวล็อก (Locking bolt) ให้รับแรงบิดสูงในสภาวะ Upset ได้</p>
+<p>Repelling Vanes คือชิ้นส่วนที่ทดแทนระบบล้างซีลด้วยน้ำมันสะอาด (Clean oil flush) ในปั๊มที่ใช้ Wear ring แบบเดิม ผู้ใช้จึงตัดระบบ auxiliary ที่ต้องเฝ้าระวังออกไปได้ทั้งระบบ ระบบล็อกที่แน่นหนายังกันใบพัดคลายตัวเมื่อรับภาระกระแทก</p>
+<h3>เพลาและชุดตลับลูกปืนทนงานหนัก (Shaft &amp; Bearing Assembly)</h3>
+<p>เพลาขนาดใหญ่ถูกออกแบบให้มีความแข็งเกร็งตามมาตรฐาน API-610 โดยมีค่าดัชนีการโก่งตัว L³/D⁴ ต่ำเพื่อลดการสั่นสะเทือน ชุดตลับลูกปืนเป็น Heavy-duty 7300 Series ประกอบด้วย Duplex angular contact thrust bearings ติดตั้งแบบ Back-to-back และ Anti-friction radial bearings โดยมีอายุการใช้งานตามพิกัด L-10 ไม่น้อยกว่า 100,000 ชั่วโมง</p>
+<p>การหล่อลื่นทำได้ทั้ง Ring oil, Flood oil, Oil mist และ Forced feed แต่มีข้อกำหนดทางวิศวกรรมที่ต้องเข้าใจให้ถูก คือ Oil mist ไม่สามารถใช้ระบายความร้อนของตลับลูกปืนที่ได้รับความร้อนถ่ายเทมาจากภายนอกได้ เช่น ความร้อนที่ส่งผ่านเพลาอุณหภูมิสูงเข้ามา เพราะระบบ mist พาความร้อนออกจากเรือนไม่พอ กรณีนี้ต้องใช้ระบบหล่อลื่นที่มีการหมุนเวียนน้ำมันจริง</p>
+<p>เพลาที่แข็งเกร็งช่วยยืดอายุซีลจักรกลและตลับลูกปืน เพราะการโก่งตัวเพียงไม่กี่ไมครอนที่หน้าซีลคือสาเหตุของการรั่วและรอยแตกร้าวบนหน้าสัมผัส การขจัดการสั่นสะเทือนตั้งแต่ต้นทางจึงตัดปัญหาการหยุดปั๊มกลางรอบซ่อม</p>
+<h3>ซีลจักรกลและปลอกแกน (Mechanical Seal &amp; Shaft Sleeve)</h3>
+<p>เรือนซีล (Seal chamber) ถอดออกเพื่อทดสอบแรงดัน (Hydrotest) ก่อนติดตั้งจริงได้ ปลอกแกน (Shaft sleeve) ทำจาก Stainless Steel 316 ทรงตรง ซึ่งช่วยให้ปรับระยะห่างใบพัดได้โดยไม่กระทบตำแหน่งซีล และยึดแน่นด้วย Ringfeder locking collar</p>
+<p>Ringfeder คืออุปกรณ์ล็อกทางกลที่บีบอัดปลอกแกนให้รัดแน่นกับเพลาด้วยแรงขัน ต่างจาก Set screws ที่เสี่ยงหลุดลื่นเมื่อโดนความร้อน และไม่ต้องใช้ Grafoil packing เพื่อสร้างการซีล เพราะตัวคอลลาร์สร้างการยึดแบบโลหะสัมผัสโลหะได้โดยตรง ผลคือปลอกแกนไม่หมุนฟรีหรือไถลบนเพลาเมื่อเกิด Upset รุนแรง และตัดเส้นทางรั่วซึมของสารเคมีผ่านร่องเพลา</p>
+<h2 id="h-การเดินเครื่อง-การอุ่นปั๊ม-และการบำรุงรักษา">การเดินเครื่อง การอุ่นปั๊ม และการบำรุงรักษา</h2>
+<p>ปั๊มที่ดีแค่ไหนก็พังได้ถ้าเริ่มเดินเครื่องผิดวิธี ปัญหาที่พบบ่อยของงานอุณหภูมิสูงคือการแตกร้าวจากความเค้นความร้อน (Thermal shock) ซึ่งทำให้แผ่นซับในและใบพัดโลหะหล่อโครเมียมสูง (High-Chrome Iron) แตกร้าว</p>
+<p>ขั้นตอนอุ่นปั๊มก่อนเริ่มเดินเครื่องทำได้โดยฉีด Hot oil ที่อุณหภูมิเริ่มต้นต่ำกว่า 250°F เข้าทาง Casing drain หรือ Seal flush connection ที่ความดันสูงกว่าความดันด้าน Discharge ทางฝั่งปลายน้ำ (at a pressure higher than the downstream discharge pressure) เพื่อให้ของร้อนไหลเข้าห้องปั๊มจริง</p>
+<p>ระหว่างอุ่นต้องควบคุมอัตราการเพิ่มอุณหภูมิไม่เกิน 150°F ต่อชั่วโมง และแช่ (Soak) ปั๊มทิ้งไว้อย่างน้อย 1 ชั่วโมง เมื่ออุณหภูมิตัวปั๊มใกล้สภาวะทำงานจริงโดยต่างกันไม่เกิน 150°F จึงเริ่มเดินเครื่องได้</p>
+<p>ก่อนกดสตาร์ทต้องเปิดระบบน้ำเย็นระบายความร้อนให้ Bearing frames และ Pedestals รวมถึงจ่าย Flush oil ให้ Mechanical seals ทันที เพราะตลับลูกปืนและหน้าซีลที่ร้อนจัดจะเสียหายถ้าไม่มีของไหลพาความร้อนออก</p>
+<h3>ข้อแนะนำห้าประการสำหรับการเดินเครื่องระยะยาว</h3>
+<ul><li><strong>ติดตั้ง Dual Strainers ด้าน Suction</strong> เพื่อถอดสเตรนเนอร์ออกมาล้างทีละชุดได้โดยไม่ต้องหยุดปั๊ม</li><li><strong>ใช้ใบพัด Slurry เพื่อขยายรูสเตรนเนอร์</strong> เพราะช่องเปิดใบพัดที่กว้างขึ้นยอมให้ตะแกรงมีรูใหญ่ขึ้นได้ ส่งผลให้ยืดรอบการถอดล้างสเตรนเนอร์ออกไปได้ถึง 300%</li><li><strong>ติดตั้งเส้นท่อ Minimum Flow Bypass</strong> เพื่อป้องกันปั๊ม Stall และให้ปั๊มเดินที่จุด BEP (80 ถึง 110%) ได้ต่อเนื่อง</li><li><strong>ใช้ Mechanical Seal แบบ Cartridge Canister</strong> เพื่อความสะดวกในการประกอบ และทดสอบ Hydrotest ได้ก่อนติดตั้งจริง</li><li><strong>พิจารณาระบบ Double Seal</strong> เพื่อความปลอดภัยสูงสุด และให้หน้าซีลตัวใน (Inboard seal face) สัมผัสของเหลวสะอาดตลอดเวลา</li></ul>
+<h3>แนวทางการบำรุงรักษา</h3>
+<ul><li><strong>โครงสร้างแบบ Back Pull-Out</strong> ให้ช่างถอดเปลี่ยนแผ่นซับในและใบพัดได้จากด้านหลัง โดยไม่ต้องถอดท่อ Suction หรือ Discharge</li><li><strong>การปรับระยะห่างใบพัด</strong> ทำได้หลังประกอบเสร็จ โดยขยับชุด Thrust bearing cartridge แล้วใส่แผ่นซิม (Shims) ล็อกตำแหน่งเพลาให้เที่ยงตรง</li><li><strong>การตรวจน้ำมันหล่อลื่น</strong> ใช้ช่องมองระดับน้ำมัน (Bulls eye) ขนาด 2 นิ้วที่ด้านข้างเต้ารับลูกปืน ดูระดับและสภาพน้ำมันได้จากภายนอก</li><li><strong>เครื่องมือมาตรฐาน</strong> งาน Rebuild ทั้งหมดใช้เพียงเครื่องมือช่างทั่วไปในโรงงาน และชิ้นส่วนสึกหรอทุกชิ้นเปลี่ยนใหม่ได้ตามค่า Clearance มาตรฐาน</li></ul>
+<h2 id="h-ผลงานหน้างานและตัวเลขความคุ้มค่า">ผลงานหน้างานและตัวเลขความคุ้มค่า</h2>
+<p>ตัวเลขที่ผู้ใช้สนใจที่สุดคือรอบบำรุงรักษา ปั๊มชนิดนี้ขยายรอบซ่อมใหญ่จากเดิมที่ต้องทำหลายครั้งต่อปี ออกไปเป็น 3 ถึง 5 ปีต่อการบำรุงรักษาหนึ่งครั้ง ซึ่งเปลี่ยนงานซ่อมของโรงกลั่นจากงานฉุกเฉินเป็นงานตามแผน</p>
+<p>ฐานการใช้งานจริงกว้างพอที่จะพิสูจน์ได้ ปั๊มเทคโนโลยีนี้ถูกติดตั้งใช้งานหลายร้อยตัวในโรงกลั่นชั้นนำทั่วโลก ตัวอย่างที่ชัดเจนคือปั๊มในหน่วย UOP FCCU แห่งหนึ่งซึ่งเปิดเดินเครื่องต่อเนื่องมาตั้งแต่ปี ค.ศ. 1991 และต้องการเพียงการบำรุงรักษาตามแผนปกติเท่านั้น</p>
+<p>เมื่อแปลงเป็นภาษาการเงิน ผลลัพธ์แบ่งได้เป็นสามข้อ</p>
+<ul><li><strong>ตัดค่าใช้จ่ายในการเปลี่ยนปั๊มและชิ้นส่วนสิ้นเปลืองบ่อยครั้ง</strong> ต้นทุนการเป็นเจ้าของ (Cost of Ownership) ตลอดอายุใช้งานลดลงตามแนวเส้นค่าใช้จ่ายสะสมที่แบนเรียบ</li><li><strong>ตัดความเสี่ยงต่ออุบัติเหตุร้ายแรง</strong> สภาพแวดล้อมการทำงานปลอดภัยขึ้น เพราะไม่มีปัญหาสารเคมีอุณหภูมิสูงรั่วซึมเป็นรอบ ๆ</li><li><strong>ตัดการสูญเสียโอกาสทางการค้าจากการ Shutdown</strong> โรงกลั่นไม่ต้องหยุดผลิตนอกแผนหลายวันเพื่อซ่อมปั๊ม ซึ่งเป็นการสูญเสียรายได้ที่ใหญ่กว่าค่าอะไหล่หลายเท่า</li></ul>
+<h2 id="h-บทสรุป">บทสรุป</h2>
+<p>ปั๊มก้นหอ FCCU เป็นจุดที่ข้อจำกัดของปั๊มกระบวนการแบบเดิมปรากฏชัดที่สุด เพราะของเหลวที่ไหลผ่านไม่ใช่ของเหลวสะอาดที่ปั๊ม API ถูกออกแบบมา และความเข้มข้นของอนุภาคในระบบยุคใหม่ก็สูงกว่าที่ระบบเดิมเคยเผชิญหลายเท่า</p>
+<p>Fully Lined Slurry Pump แก้ปัญหาที่ต้นเหตุด้วยการลดความเร็วรอบ ลดความเร็วปลายใบพัด ยอมให้ระยะห่างภายในกว้างขึ้น และย้ายภาระการสึกหรอไปที่แผ่นซับในที่เปลี่ยนได้ ตัวเลขที่ยืนยันคือรอบซ่อมใหญ่ 3 ถึง 5 ปี อายุตลับลูกปืนตามพิกัด L-10 100,000 ชั่วโมง และเครื่องที่เดินต่อเนื่องมาตั้งแต่ปี ค.ศ. 1991 โดยไม่ต้องซ่อมนอกแผน</p>
+<p>การตัดสินใจซื้อจึงควรชั่งด้วยต้นทุนตลอดอายุใช้งาน ไม่ใช่ราคาเครื่องตอนเสนอขาย เพราะส่วนต่างราคาแรกถูกกลบด้วยค่าอะไหล่ ค่าแรง และรายได้ที่หายจากการหยุดผลิตภายในรอบซ่อมแรก</p>
+<h2 id="h-คำถามที่พบบ่อย">คำถามที่พบบ่อย</h2>
+<h3>ทำไมปั๊มก้นหอ FCCU จึงสึกจากด้านในออกมา</h3>
+<p>สลัดจ์ที่ก้นหอมี cat fines ผสมอยู่และไหลด้วยความเร็วสูงผ่านใบพัดและซับใน อนุภาคแข็งจะครูดผิวที่สัมผัสก่อน การสึกจึงเริ่มที่ซับในและใบพัดซึ่งรับของเหลวโดยตรง แล้วลุกลามถึงตัวเรือนเมื่อซับในบางลง</p>
+<h3>ซับในแบบเปลี่ยนได้ช่วยเรื่องอะไร</h3>
+<p>ซับในทำหน้าที่เป็นชิ้นส่วน sacrificial ที่รับการสึกแทนตัวเรือนปั๊ม เมื่อสึกถึงเกณฑ์ก็ถอดเปลี่ยนได้โดยไม่ต้องเปลี่ยนตัวเรือนและไม่ต้องตัดท่อใหม่ งานซ่อมจึงสั้นลงและต้นทุนอะไหล่ต่ำกว่าการเปลี่ยนปั๊มทั้งลูก</p>
+<h3>ก่อนเดินปั๊มสลัดจ์อุณหภูมิสูงต้องทำอะไร</h3>
+<p>ต้องอุ่นปั๊มก่อน โดยฉีด hot oil ที่อุณหภูมิต่ำกว่า 250°F เข้าทาง casing drain หรือ seal flush ที่ความดันสูงกว่าด้าน discharge และคุมอัตราการอุ่นไม่เกิน 150°F ต่อชั่วโมง ถ้าอุ่นเร็วเกิน ซับในและใบพัดจะแตกร้าวจาก thermal shock</p>
+<figure class="poster"><a href="img/fccu-slurry-pump.jpg" target="_blank" rel="noopener"><img src="img/fccu-slurry-pump.jpg" alt="โปสเตอร์สรุป: ปั๊มสลัดจ์ใน FCCU: ทำไมสึกเร็ว และ Fully Lined แก้อย่างไร" loading="lazy"></a><figcaption>โปสเตอร์สรุปบทความ — คลิกเพื่อเปิดรูปเต็ม</figcaption></figure>
+<!-- /prose -->
+<div class="authorbox">
+<div class="av">ป</div>
+<div>
+<h4>ปฏิภาณ สุขเสงี่ยม</h4>
+<p>Sales Engineer — EPS, Siamraj Public Company Limited — เขียนจากงานเลือกปั๊มและแก้ปัญหาหน้างานจริง</p>
+</div></div>
+<div class="cta-art">
+<h3>ให้ทีมวิศวกรช่วยตรวจระบบคุณไหม</h3>
+<p>ส่งข้อมูลท่อดูด ระดับน้ำ และอัตราการไหลมาให้ทีมวิศวกร FlowCore ตรวจ NPSH กับจุดทำงานให้ — ตอบกลับภายในวันทำการ</p>
+<a class="btn-art" href="../index.html#contact">ขอใบเสนอราคา</a>
+<a class="alt" href="../selector.html">ลองเลือกปั๊มเอง</a>
+</div>
+<div class="tags"><span>FCCU</span><span>slurry pump</span><span>fully lined</span><span>28% chrome</span><span>โรงกลั่น</span><span>มาตรฐาน วัสดุ &amp; ซีล</span></div>
+</article>
+<aside class="toc"><b>ในบทความนี้</b><a href="#h-fccu-ทำงานอย่างไร-และทำไมก้นหอถึงเต็มไปด้วยของแข็ง">FCCU ทำงานอย่างไร และทำไมก้นหอถึงเต็มไปด้วยของแข็ง</a><a href="#h-สภาวะงานที่รุนแรงและกลไกการสึกหรอของปั๊มสลัดจ์">สภาวะงานที่รุนแรงและกลไกการสึกหรอของปั๊มสลัดจ์</a><a href="#h-fully-lined-slurry-pump-ลดความเร็วรอบ-แล้วแบกการสึกหรอด้วยซั">Fully Lined Slurry Pump: ลดความเร็วรอบ แล้วแบกการสึกหรอด้วยซับใน</a><a href="#h-การเดินเครื่อง-การอุ่นปั๊ม-และการบำรุงรักษา">การเดินเครื่อง การอุ่นปั๊ม และการบำรุงรักษา</a><a href="#h-ผลงานหน้างานและตัวเลขความคุ้มค่า">ผลงานหน้างานและตัวเลขความคุ้มค่า</a><a href="#h-บทสรุป">บทสรุป</a><a href="#h-คำถามที่พบบ่อย">คำถามที่พบบ่อย</a><div class="peers"><b>บทความในหมวดเดียวกัน</b><a href="rotor-balancing-criteria.html">เกณฑ์ถ่วงสมดุลโรเตอร์: เลือก UFM / SEM / SCVM ให้ตรงงาน</a><a href="pump-testing.html">ทดสอบปั๊มก่อนรับมอบ: ทำอะไรบ้าง อ่านผลอย่างไร และจุดไหนที่ผู้ซื้อควรถาม</a><a href="chemical-vs-slurry-materials.html">ของไหลกำหนดอายุปั๊ม: 3 กลไกสึกหรอ และการเลือกวัสดุ chemical vs slurry</a><a href="casing-split-pressure.html">แรงดันและตัวเรือนปั๊ม: Radially Split vs Axially Split และเกณฑ์ API 610</a></div></aside>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="fbottom" style="border-top:1px solid var(--line);margin-top:40px;padding:22px 0;font-size:13px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px">
+      <span>© 2026 Siamraj Public Company Limited · FlowCore</span>
+      <span>ตัวเลขเส้นโค้งอ้างอิงจากผลทดสอบผู้ผลิต · ควรยืนยันด้วยโปรแกรมเลือกปั๊ม</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

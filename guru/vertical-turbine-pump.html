@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ปั๊มเทอร์ไบน์แนวตั้ง: เลือกแบบไหนให้งานน้ำและสารเคมีในโรงกลั่น | Pump Guru — FlowCore</title>
+<meta name="description" content="ปั๊มเทอร์ไบน์แนวตั้งแก้ปัญหา NPSH ต่ำและประหยัดพื้นที่ แต่แทบทั้งหมดเป็นงานผลิตตามสั่ง บทความนี้แยกปั๊มจ่ายน้ำกับปั๊มอัดแรงดัน เทียบ Packing Box กับ Mechanical Seal ไล่สาเหตุแรงสั่นสะเทือนตั้งแต่ปูนเกราต์ถึง upthrust และอธิบาย Can/Barrel Pump ที่ใช้กับงานสารเคมี">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+<style>
+.art-hero{padding:44px 0 8px;background:linear-gradient(180deg,#F4F7F9 0%,#fff 100%);border-bottom:1px solid var(--line)}
+.art-hero .eyebrow{display:inline-block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--aqua);font-weight:600;margin-bottom:12px}
+.art-hero h1{font-size:clamp(26px,3.4vw,40px);line-height:1.28;max-width:900px;color:var(--navy)}
+.art-meta{display:flex;flex-wrap:wrap;gap:18px;margin-top:18px;font-size:13px;color:var(--muted)}
+.art-meta .pill{background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-weight:600;color:var(--navy)}
+.crumb{font-size:13px;color:var(--muted);padding:16px 0 0}
+.crumb a{color:var(--blue)}
+.art-wrap{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:48px;padding:36px 0 64px;align-items:start}
+@media(max-width:900px){.art-wrap{grid-template-columns:1fr;gap:24px} aside.toc{display:none}}
+article.prose{max-width:760px;font-size:16.5px}
+article.prose h2{margin:38px 0 14px;font-size:clamp(20px,2.2vw,26px);line-height:1.35;color:var(--navy);scroll-margin-top:90px}
+article.prose h3{margin:26px 0 10px;font-size:18px;color:var(--navy)}
+article.prose p{margin:0 0 16px}
+article.prose>p:first-of-type{font-size:17.5px;background:#F4F7F9;border-left:3px solid var(--aqua);padding:16px 20px;border-radius:0 4px 4px 0}
+article.prose ul,article.prose ol{margin:0 0 18px 22px}
+article.prose li{margin-bottom:8px}
+article.prose blockquote{margin:0 0 18px;padding:12px 18px;border-left:3px solid var(--blue-brand);background:#F4F7F9;color:#33475a}
+article.prose code{font-family:"IBM Plex Mono",monospace;font-size:.92em;background:#EEF3F7;padding:1px 6px;border-radius:3px}
+article.prose pre{background:#0F2233;color:#E8F0F6;padding:16px;border-radius:5px;overflow-x:auto;margin:0 0 18px}
+article.prose pre code{background:none;color:inherit;padding:0}
+.tblwrap{overflow-x:auto;margin:0 0 22px;border:1px solid var(--line);border-radius:5px}
+article.prose table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:420px}
+article.prose th{background:var(--navy);color:#fff;text-align:left;padding:10px 14px;font-weight:600}
+article.prose td{padding:9px 14px;border-top:1px solid var(--line)}
+article.prose tbody tr:nth-child(even){background:#FAFCFD}
+aside.toc{position:sticky;top:96px;font-size:13.5px;border-left:1px solid var(--line);padding-left:18px}
+aside.toc b{display:block;margin-bottom:10px;color:var(--navy);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+aside.toc a{display:block;padding:5px 0;color:var(--muted);line-height:1.45;border-left:2px solid transparent;padding-left:10px;margin-left:-12px}
+aside.toc a:hover{color:var(--blue);border-left-color:var(--aqua)}
+.authorbox{margin:40px 0 0;padding:20px;border:1px solid var(--line);border-radius:6px;background:#fff;display:flex;gap:16px;align-items:flex-start}
+.authorbox .av{flex:0 0 52px;height:52px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:18px}
+.authorbox h4{font-size:15px;color:var(--navy);margin-bottom:4px}
+.authorbox p{font-size:13.5px;color:var(--muted);margin:0}
+.cta-art{margin:36px 0 0;padding:26px;border-radius:6px;background:var(--navy);color:#fff}
+.cta-art h3{color:#fff;margin:0 0 8px;font-size:20px}
+.cta-art p{color:#C9D6E2;font-size:14.5px;margin:0 0 16px}
+.cta-art .btn-art{display:inline-flex;align-items:center;height:42px;padding:0 20px;border-radius:4px;background:var(--aqua);color:#fff;font-weight:600;font-size:14.5px;margin-right:10px}
+.cta-art a.alt{color:#fff;text-decoration:underline;font-size:14.5px}
+.tags{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-size:12.5px;background:#EEF3F7;color:#33475a;border-radius:999px;padding:4px 12px}
+.art-band{background:#EEF3F7;border-bottom:1px solid var(--line);overflow:hidden}
+.art-band img{display:block;width:100%;height:clamp(190px,26vw,360px);object-fit:cover;object-position:center 18%}
+.poster{margin:40px 0 0;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fff}
+.poster img{display:block;width:100%;height:auto}
+.poster figcaption{font-size:13px;color:var(--muted);padding:10px 14px;border-top:1px solid var(--line);background:#FAFCFD}
+.fig{margin:0 0 22px}
+.fig img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:5px}
+.fig figcaption{font-size:13px;color:var(--muted);padding-top:8px}
+.peers{margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+.peers b{display:block;margin-bottom:8px;color:var(--navy);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.peers a{display:block;padding:4px 0;color:var(--muted);font-size:13px;line-height:1.45}
+.peers a:hover{color:var(--blue)}
+</style>
+<!-- calc-assets -->
+<!-- ai-layer:start (generated by scripts/build_ai_layer.py) -->
+<!-- AI/LLM layer: llms.txt · llms-full.txt · md/ · JSON-LD -->
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta name="author" content="Siamraj Public Company Limited">
+<link rel="alternate" type="text/markdown" href="../md/guru/vertical-turbine-pump.md">
+<link rel="canonical" href="https://www.flowcore-waterpump.com/guru/vertical-turbine-pump.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="FlowCore — Siamraj PLC">
+<meta property="og:title" content="ปั๊มเทอร์ไบน์แนวตั้ง: เลือกแบบไหนให้งานน้ำและสารเคมีในโรงกลั่น | Pump Guru — FlowCore">
+<meta property="og:description" content="ปั๊มเทอร์ไบน์แนวตั้งแก้ปัญหา NPSH ต่ำและประหยัดพื้นที่ แต่แทบทั้งหมดเป็นงานผลิตตามสั่ง บทความนี้แยกปั๊มจ่ายน้ำกับปั๊มอัดแรงดัน เทียบ Packing Box กับ Mechanical Seal ไล่สาเหตุแรงสั่นสะเทือนตั้งแต่ปูนเกราต์ถึง upthrust และอธิบาย Can/Barrel Pump ที่ใช้กับงานสารเคมี">
+<meta property="og:url" content="https://www.flowcore-waterpump.com/guru/vertical-turbine-pump.html">
+<meta property="og:image" content="https://www.flowcore-waterpump.com/guru/img/vertical-turbine-pump.jpg">
+<meta name="twitter:image" content="https://www.flowcore-waterpump.com/guru/img/vertical-turbine-pump.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ปั๊มเทอร์ไบน์แนวตั้ง: เลือกแบบไหนให้งานน้ำและสารเคมีในโรงกลั่น | Pump Guru — FlowCore">
+<meta name="twitter:description" content="ปั๊มเทอร์ไบน์แนวตั้งแก้ปัญหา NPSH ต่ำและประหยัดพื้นที่ แต่แทบทั้งหมดเป็นงานผลิตตามสั่ง บทความนี้แยกปั๊มจ่ายน้ำกับปั๊มอัดแรงดัน เทียบ Packing Box กับ Mechanical Seal ไล่สาเหตุแรงสั่นสะเทือนตั้งแต่ปูนเกราต์ถึง upthrust และอธิบาย Can/Barrel Pump ที่ใช้กับงานสารเคมี">
+<link rel="alternate" type="application/rss+xml" title="Pump Guru — FlowCore" href="https://www.flowcore-waterpump.com/feed.xml">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://www.flowcore-waterpump.com/#organization",
+   "name": "Siamraj Public Company Limited",
+   "alternateName": "FlowCore",
+   "email": "pump@siamrajplc.com",
+   "telephone": "02 743 5010",
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "289/9 Moo 10, Old Rain Way Road, Samrong, Phrapradaeng, Samutprakarn 10130",
+    "addressLocality": "Samut Prakan",
+    "addressCountry": "TH"
+   },
+   "url": "https://www.flowcore-waterpump.com/"
+  },
+  {
+   "@type": "BlogPosting",
+   "headline": "ปั๊มเทอร์ไบน์แนวตั้ง: เลือกแบบไหนให้งานน้ำและสารเคมีในโรงกลั่น",
+   "description": "ปั๊มเทอร์ไบน์แนวตั้งแก้ปัญหา NPSH ต่ำและประหยัดพื้นที่ แต่แทบทั้งหมดเป็นงานผลิตตามสั่ง บทความนี้แยกปั๊มจ่ายน้ำกับปั๊มอัดแรงดัน เทียบ Packing Box กับ Mechanical Seal ไล่สาเหตุแรงสั่นสะเทือนตั้งแต่ปูนเกราต์ถึง upthrust และอธิบาย Can/Barrel Pump ที่ใช้กับงานสารเคมี",
+   "inLanguage": "th-TH",
+   "datePublished": "2026-12-22",
+   "dateModified": "2026-12-22",
+   "author": {
+    "@type": "Person",
+    "name": "ปฏิภาณ สุขเสงี่ยม",
+    "jobTitle": "Sales Engineer — EPS, Siamraj Public Company Limited",
+    "worksFor": {
+     "@id": "https://www.flowcore-waterpump.com/#organization"
+    }
+   },
+   "publisher": {
+    "@id": "https://www.flowcore-waterpump.com/#organization"
+   },
+   "articleSection": "เลือกปั๊ม & Hydraulics",
+   "keywords": "ปั๊มเทอร์ไบน์แนวตั้งใช้ในงานไหน และเลือกอย่างไร",
+   "isPartOf": {
+    "@id": "https://www.flowcore-waterpump.com/guru/#blog"
+   },
+   "audience": {
+    "@type": "Audience",
+    "audienceType": "Thai engineers and maintenance technicians",
+    "geographicArea": {
+     "@type": "Country",
+     "name": "Thailand"
+    }
+   },
+   "about": [
+    {
+     "@type": "Thing",
+     "name": "Centrifugal pump"
+    },
+    {
+     "@type": "Thing",
+     "name": "Net positive suction head"
+    }
+   ],
+   "image": [
+    "https://www.flowcore-waterpump.com/guru/img/vertical-turbine-pump.jpg"
+   ],
+   "@id": "https://www.flowcore-waterpump.com/guru/vertical-turbine-pump.html#article",
+   "url": "https://www.flowcore-waterpump.com/guru/vertical-turbine-pump.html",
+   "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://www.flowcore-waterpump.com/guru/vertical-turbine-pump.html"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "inLanguage": "th-TH",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "ปั๊มเทอร์ไบน์แนวตั้งรับ NPSH ต่ำได้อย่างไร",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "ชุด Bowl และใบพัดอยู่ในบ่อหรือถังใต้ระดับน้ำ จึงลดระยะดูดที่ปั๊มต้องยกของเหลวขึ้นมา เหลือเพียงเศษส่วนของงานที่ปั๊มดูดจากผิวน้ำ ข้อจำกัดจึงย้ายไปอยู่ที่ระดับน้ำต่ำสุดของบ่อและ Ss ฝั่งดูดแทน"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "งานน้ำควรใช้ Packing Box หรือ Mechanical Seal",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Packing Box รับงานน้ำทั่วไปที่ยอมให้มีน้ำหยดหล่อลื่นเล็กน้อยและบำรุงรักษาง่าย ส่วน Mechanical Seal เลือกเมื่อต้องลดการรั่วหรือของเหลวมีมูลค่าและเป็นอันตราย ในโรงปิโตรเคมีจึงเปลี่ยนมาใช้ Mechanical Seal มากขึ้น แต่ต้องมี flush plan รองรับ"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Ss 15,000 ที่บทความอ้างถึงหมายความว่าอะไร",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Ss คือ Suction Specific Speed ใช้บอกว่ารูปทรงทางดูดรับของเหลวได้แค่ไหน ปั๊มเหวี่ยงแนวนอนทั่วไปจำกัดที่ 11,000 แต่ใบพัดเทอร์ไบน์แนวตั้งที่ออกแบบถูกต้องรับได้ถึง 15,000 โดยต้องประเมิน curve และเฝ้าระวัง recirculation ฝั่งดูดควบคู่กัน"
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://www.flowcore-waterpump.com/index.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Pump Guru — ปั๊มเทอร์ไบน์แนวตั้ง: เลือกแบบไหนให้งานน้ำและสารเคมีในโรงกลั่น",
+     "item": "https://www.flowcore-waterpump.com/guru/vertical-turbine-pump.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<!-- ai-layer:end -->
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="../index.html"><img src="../flowcore-logo.png" alt="FlowCore"></a>
+    <nav class="nav-links">
+      <a href="../index.html#products">ผลิตภัณฑ์</a>
+      <a href="../selector.html">โปรแกรมเลือกปั๊ม</a>
+      <a href="../tdh.html">คำนวณ TDH</a>
+      <a href="index.html">Pump Guru</a>
+      <a href="calculators.html">เครื่องมือคำนวณ</a>
+      <a href="../index.html#contact">ติดต่อ</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-ghost" href="../index.html#contact">ขอใบเสนอราคา</a>
+      <a class="btn btn-primary" href="../selector.html">เลือกปั๊ม</a>
+    </div>
+  </div>
+</header>
+
+<div class="art-hero"><div class="wrap">
+<div class="crumb"><a href="../index.html">หน้าแรก</a> › <a href="index.html">Pump Guru</a> › <a href="index.html#c-sizing">เลือกปั๊ม &amp; Hydraulics</a></div>
+<span class="eyebrow" style="margin-top:18px">เลือกปั๊ม &amp; Hydraulics</span>
+<h1>ปั๊มเทอร์ไบน์แนวตั้ง: เลือกแบบไหนให้งานน้ำและสารเคมีในโรงกลั่น</h1>
+<div class="art-meta">
+<span class="pill">เลือกปั๊ม &amp; Hydraulics</span>
+<span>อ่านประมาณ 20 นาที</span>
+<span>โดย ปฏิภาณ สุขเสงี่ยม</span>
+<span>ปรับปรุง 2026-12-22</span>
+</div>
+</div></div>
+
+<div class="wrap art-wrap">
+<article class="prose">
+<h2 id="h-บทบาทของปั๊มเทอร์ไบน์แนวตั้งในโรงงานปิโตรเคมี-introduction-c">บทบาทของปั๊มเทอร์ไบน์แนวตั้งในโรงงานปิโตรเคมี (Introduction &amp; Core Value)</h2>
+<p>น้ำคือสารสาธารณูปโภค (Utility) และตัวกลางแลกเปลี่ยนความร้อนที่สำคัญระดับวิกฤตของโรงงานปิโตรเคมี แหล่งน้ำดิบมาจากประปาอุตสาหกรรม บ่อบาดาลลึก แม่น้ำ ทะเลสาบ หรือมหาสมุทร ปั๊มเทอร์ไบน์แนวตั้งชนิดมีตัวกระจายแรงดัน (Vertical Diffuser / Turbine Pump) จึงเป็นอุปกรณ์หลักของน้ำบริการ (Service Water) น้ำหอหล่อเย็น (Cooling Water) น้ำดับเพลิง (Fire Pump) และการอัดแรงดันกลับลงแปลงน้ำมัน (Oil Field Pressurization)</p>
+<p>ตัวปั๊มยังใช้ขับเคลื่อนของเหลวในกระบวนการ (Process Fluids) ตั้งแต่น้ำมันดิบ (Crude Oil) ก๊าซปิโตรเลียมเหลว (LPG) โพรเพน (Propane) บิวเทน (Butane) แอมโมเนียไร้น้ำ (Anhydrous Ammonia) ที่มักเก็บในโพรงถ้ำใต้ดิน (Underground Caverns) ไปจนถึงกำมะถันเหลว (Liquid Sulphur)</p>
+<p>คุณสมบัติสามประการที่ทำให้ปั๊มประเภทนี้เป็นตัวเลือกอันดับต้น:</p>
+<ul><li><strong>รองรับสภาวะ NPSH ต่ำ (Low NPSH Applications):</strong> ทำงานได้เมื่อค่า Net Positive Suction Head Available (NPSHA) ต่ำมาก ช่วยป้องกันมวลโพรงก๊าซ (Cavitation) ที่เป็นสาเหตุของการสึกหรอในตัวปั๊ม</li><li><strong>ความยืดหยุ่นของโครงสร้าง (Versatility of Construction):</strong> ปรับชนิดวัสดุ ตำแหน่งท่อทางเข้า–ทางออก จำนวนสเตจ (Multi-staging) และรูปแบบการติดตั้งได้ตามข้อกำหนดกระบวนการ</li><li><strong>ประหยัดพื้นที่ติดตั้ง (Minimal Floorspace Requirements):</strong> ตัวเรือนแนวตั้งลดพื้นที่ระนาบพื้นดิน (Floorspace) เหลือน้อยที่สุด ลดต้นทุนโครงสร้างและพื้นที่อาคาร</li></ul>
+<p>ผู้ใช้บางกลุ่มกำหนดค่า Suction Specific Speed (Ss) ฝั่งสูบไม่เกิน 11,000 ซึ่งจำเป็นสำหรับปั๊มเหวี่ยงแนวนอนบางประเภท แต่หากใบพัดของปั๊มเทอร์ไบน์แนวตั้งออกแบบถูกต้อง ปั๊มจะทำงานที่ Ss สูงถึง <strong>15,000</strong> ได้โดยไม่เกิดปัญหา สิ่งที่ต้องทำควบคู่คือประเมินช่วงการทำงานบนกราฟสมรรถนะ (Pump Curve) และเฝ้าระวังการไหลวนกลับฝั่งสูบ (Recirculation)</p>
+<h2 id="h-ปั๊มจ่ายน้ำและปั๊มอัดแรงดัน-supply-water-re-pressurization-p">ปั๊มจ่ายน้ำและปั๊มอัดแรงดัน (Supply Water &amp; Re-pressurization Pumps)</h2>
+<p>การเลือกประเภท โครงสร้าง และวัสดุของปั๊มจัดส่งน้ำ (Supply Water Pumps) ขึ้นอยู่กับแหล่งน้ำดิบ สภาวะความกัดกร่อน และแรงดันที่ต้องการ ตารางนี้สรุปคุณลักษณะของแต่ละประเภท</p>
+<div class="tblwrap"><table><thead><tr><th>ประเภทปั๊ม</th><th>แหล่งน้ำ/ของเหลวที่ใช้</th><th>วัสดุที่ใช้ในการก่อสร้าง</th><th>คุณลักษณะแรงดัน/หัวน้ำ (Head per Stage)</th></tr></thead><tbody><tr><td>Deepwell Pumps</td><td>น้ำใต้ดิน (Underground Aquifers)</td><td>Head &amp; Bowl: เหล็กกล้าหรือเหล็กหล่อ; Impeller: บรอนซ์ (Bronze)</td><td>สูบน้ำจากบ่อลึก มีทั้งแบบ Line-shaft (หล่อลื่นด้วยน้ำหรือน้ำมัน ตามมาตรฐาน AWWA) และแบบมอเตอร์จมน้ำ (Submersible Motor)</td></tr><tr><td>Service Water / Plant Water Pumps (Fresh Water)</td><td>สระน้ำ, แม่น้ำ, ทะเลสาบ (น้ำจืด)</td><td>Column &amp; Head: เหล็กกล้า (Steel); Bowl: เหล็กหล่อ (Cast Iron); Impeller: บรอนซ์ (Bronze)</td><td>Axial Flow (Propeller): Head 5–20 ฟุต/สเตจ; Mixed Flow: Head 20–60 ฟุต/สเตจ</td></tr><tr><td>Service Water Pumps (Sea / Brackish Water)</td><td>น้ำกร่อย หรือ น้ำทะเล</td><td>วัสดุมาตรฐานเคลือบผิว (Coated) หรือ Stainless Steel (316, 316L, Duplex) หรือ Nickel Aluminum Bronze</td><td>Mixed flow หรือ Axial flow ที่ทนต่อคลอไรด์และเกลือในทะเล</td></tr><tr><td>Cooling Tower Pumps</td><td>น้ำหอหล่อเย็น / น้ำบริการในโรงงาน</td><td>ใช้วัสดุมาตรฐานเดียวกับงานน้ำจืด (Fresh Water Standard)</td><td>Head ตั้งแต่ 50 ฟุตขึ้นไปต่อสเตจ</td></tr><tr><td>Oil Field Re-pressurization Pumps</td><td>น้ำที่ได้จากกระบวนการผลิตน้ำมัน (Produced Water) ซึ่งมีความกัดกร่อนสูง</td><td>Bowl: สแตนเลส (Stainless Steel); Barrel &amp; Head: เหล็กกล้าเคลือบผิว (Coated Steel)</td><td>แรงดันสูงมาก (High Pressure) ทำแรงดันสูงสุดได้ถึง 4,500 psi</td></tr></tbody></table></div>
+<h3>Packing Box กับ Mechanical Seal: ระบบซีลเพลาที่ต้องเลือกให้ตรงงาน</h3>
+<p><strong>Packing Box (ชุดซองกาบซีล)</strong> เป็นระบบซีลพื้นฐานของปั๊ม Line-shaft ในงานน้ำ กาบซีลต้องยอมให้น้ำหยดรั่วเล็กน้อยตลอดเวลาเพื่อระบายความร้อนจากแรงเสียดทานและหล่อลื่นหน้าสัมผัส การขันแน่นจนไม่มีน้ำหยดจะทำให้เพลาและชุดซีลไหม้อย่างรวดเร็ว จึงนับเป็นศิลปะทางวิศวกรรม</p>
+<p><strong>Mechanical Seal (แมคคานิเคิลซีล)</strong> โรงงานปิโตรเคมีนิยมเปลี่ยนมาใช้มากขึ้นเพื่อลดภาระงานบำรุงรักษา แต่ต้องติดตั้งด้วยความแม่นยำสูงและดูแลอย่างถูกวิธี การเลือกซีลให้ตรงกับสภาวะหน้างานจึงลด downtime และแรงงานซ่อมบำรุงอย่างมีนัยสำคัญ</p>
+<h3>การติดตั้งแบบระบายแรงดันใต้พื้นผิว (Subterranean Throttled Discharge)</h3>
+<p>ในระบบที่สูบของเหลวจากแหล่งเก็บเปิดสู่บรรยากาศหรือมีท่อระบาย (Atmospheric or Vented Bodies of Liquid) มีเทคนิคติดตั้งปั๊มแนวตั้งที่ไม่มีตัวปั๊มโผล่พ้นพื้นผิวโลก แรงดันทั้งหมดถูกควบคุมและปรับลด (Throttled) อยู่ใต้ระดับพื้นดิน แล้ววนส่งกลับเข้าสู่แหล่งน้ำจืดหรือแหล่งจ่ายน้ำ วิธีนี้จัดการพื้นที่และควบคุมสภาวะทางกลได้อย่างปลอดภัย</p>
+<h2 id="h-งานสารเคมีและปั๊มแบบ-can-barrel-pumping-raw-stock-product">งานสารเคมีและปั๊มแบบ Can/Barrel (Pumping Raw Stock &amp; Product)</h2>
+<p>การส่งถ่ายสารเคมี ผลิตภัณฑ์ และวัตถุดิบปิโตรเคมีมีข้อกำหนดความปลอดภัยเข้มงวดกว่าว่างานน้ำมาก ปั๊มแนวตั้งในส่วนนี้เกือบทั้งหมดออกแบบตามมาตรฐาน <strong>API 610</strong> ตัวเรือนรับแรงดัน (Pressure Containment Construction) ต้องเป็นไปตาม <strong>ASME Section VIII</strong> พร้อม Mechanical Seal ที่เหมาะกับสมบัติของสารนั้นเพื่อป้องกันการรั่วไหลสู่สิ่งแวดล้อม</p>
+<h3>งานผลิตตามสั่ง (Made-to-Order Nature)</h3>
+<p>ปั๊มเทอร์ไบน์แนวตั้งในอุตสาหกรรมปิโตรเคมีเกือบทั้งหมดเป็นงานผลิตตามสั่ง (Made to Order) ชิ้นส่วนสำเร็จรูปพร้อมขาย (Off-the-shelf) มีเพียงของพื้นฐาน เช่น เรือนปั๊มมาตรฐาน (Standard Bowls) ใบพัดมาตรฐาน (Impellers) หัวจ่ายเหล็กหล่อ (Cast Iron Heads) และข้อต่อเพลาเกลียวขนาดเล็ก (Threaded Shaft Couplings)</p>
+<p>ด้วยเหตุนี้ การสื่อสารระหว่างผู้ใช้งาน (User) ที่ปรึกษา (Consultant) และผู้ผลิต (Manufacturer) จึงเป็นปัจจัยวิกฤตที่สุดในการกำหนดรายละเอียดให้ตรงกับสภาวะการทำงานจริง</p>
+<h3>โครงสร้างและคุณประโยชน์ของ Can/Barrel Pump</h3>
+<p>เมื่อค่า NPSHA ต่ำมาก ปั๊มแนวตั้งจะถูกออกแบบให้สวมในกระบอกสวมทึบที่เรียกว่า <strong>Can</strong> หรือ <strong>Barrel Pump</strong></p>
+<ul><li><strong>แก้ปัญหา NPSHA ต่ำและสูบของเหลวได้จนหมดถัง:</strong> ใบพัดสเตจแรกแบบค่า NPSHR ต่ำพิเศษ (First-stage Low-NPSHR Impeller) ทำให้ปั๊มทำงานได้แม้ NPSHA ที่ระดับพื้นดินเข้าใกล้ศูนย์ ดูดของเหลวออกจากถังเก็บ (Tankage) ได้เกือบถึงก้นถัง และลดความยาวของ Can ซึ่งประหยัดงบประมาณการขุดเจาะ</li><li><strong>ทำหน้าที่เป็น Booster Pump:</strong> ใช้เป็นปั๊มอัดส่งต่อ (Booster) จากคลังเก็บสาร (Tank Farms) ไปยังปั๊มท่อส่งหลักแนวนอน (Horizontal Pipeline Pump) และเป็นปั๊มส่งสารผ่านท่อแรงดันสูง (High-pressure Pipeline Pump) ได้ถึงขนาด 2,000 แรงม้า (hp)</li></ul>
+<p>ลำดับชั้นของชุดปั๊มจากบนลงล่างคือ Driver, Discharge Head Assembly ที่ติดตั้ง Mechanical Seal ที่เพลา, ส่วน Suction และ Discharge Nozzle ภายใน Outer Can/Barrel ซึ่งห่อหุ้ม Column Assembly และ Bowl Assembly หลายสเตจ โดยสเตจแรกเป็นใบพัด Low-NPSHR ที่ทำงานที่ NPSHA เป็นศูนย์จากถังเก็บ</p>
+<h3>ตำแหน่ง Thrust Bearing: Motor หรือ Pump (European Style)</h3>
+<ul><li><strong>ติดตั้งที่ Motor (มาตรฐานทั่วไป):</strong> รับแรงแกน (Thrust) ที่ตลับลูกปืนมอเตอร์ ถอดประกอบและบำรุงรักษาง่าย</li><li><strong>ติดตั้งที่ตัว Pump (สไตล์ยุโรป – European Style):</strong> ประคองเพลาได้ดีกว่า ลดระยะส่าย (Runout) บริเวณซีล ทำให้ Mechanical Seal อายุยาวขึ้น</li><li><strong>ข้อแลกเปลี่ยน (Trade-offs):</strong> ความสูงรวมของมอเตอร์และ Head Assembly เพิ่มขึ้น เสี่ยงต่อแรงสั่นสะเทือน (Vibration) จากความถี่ธรรมชาติ และซ่อมบำรุงยากขึ้นเพราะต้องถอดชิ้นส่วนมากเพื่อเข้าถึงซีล</li></ul>
+<h3>วัสดุเรือนปั๊มและใบพัด (Bowls &amp; Impellers)</h3>
+<p>ข้อกำหนดวัสดุใน API 610 เน้นปั๊มเหวี่ยงแนวนอน (Horizontal Centrifugal Pumps) จึงกำหนดให้ใช้เหล็กกล้าหล่อ (Cast Steel) แต่สำหรับเรือนปั๊ม (Bowls) และใบพัดของปั๊มเทอร์ไบน์แนวตั้ง Cast Steel มักก่อปัญหาการหล่อตามมาและมีค่าซ่อมแซมสูงมาก ทางเลือกที่ดีกว่าคือ <strong>Stainless Steel ซีรีส์ 300 (300 Series) หรือ Duplex Stainless Steel</strong> ซึ่งหล่อง่ายและทนการกัดกร่อนกว่า</p>
+<h3>งานสภาวะวิกฤตและสภาวะพิเศษ</h3>
+<ul><li><strong>กำมะถันเหลว (Liquid Sulphur):</strong> ของเหลวอุณหภูมิสูงที่แข็งตัวง่าย ต้องใช้ปั๊มหุ้มด้วยไอน้ำหรือน้ำมันร้อน (Steam or Hot Oil Jacketing) ตลอดความยาวปั๊มตั้งแต่ส่วนบนลงไปถึงส่วนล่าง</li><li><strong>ปั๊มหมุนเวียนน้ำมันร้อน (Hot Oil Circulating Pumps):</strong> ใช้ในระบบถ่ายเทความร้อน (Heat Transfer) โครงสร้างต้องทนแรงเค้นจากผลต่างอุณหภูมิที่ต่างกันมาก (Temperature Differentials) และทนแรงกด/แรงดึงจากท่อส่ง (Pipe Loading)</li><li><strong>การต่อปั๊มแบบอนุกรม (Series Application):</strong> ปั๊ม multistage ขนาด 12 นิ้วรับแรงดันได้จำกัดที่ 1,500 psi ตามโครงสร้างเพลา หากระบบต้องการ 4,500 psi การนำปั๊ม 3 ตัวต่ออนุกรมกันจะแบ่งการทำแรงดันและบรรลุเป้าหมายได้ทันที</li></ul>
+<h2 id="h-ข้อกำหนดการติดตั้ง-การเดินเครื่อง-และการแก้ปัญหาแรงสั่นสะเทื">ข้อกำหนดการติดตั้ง การเดินเครื่อง และการแก้ปัญหาแรงสั่นสะเทือน (Installation &amp; Troubleshooting)</h2>
+<p>ตลับลูกปืนเพลา (Lineshaft Bearings) เป็นจุดที่สึกหรอมากที่สุด การเลือกวัสดุจึงต้องอิงสมบัติทางเคมีและกายภาพของของเหลวเป็นหลัก</p>
+<div class="tblwrap"><table><thead><tr><th>ชนิดของเหลว/สภาวะการทำงาน</th><th>วัสดุ Bearing ที่แนะนำ</th><th>ข้อควรระวัง/เหตุผลทางวิศวกรรม</th></tr></thead><tbody><tr><td>น้ำที่มีสารกัดกร่อน/ทราย (Sand / Abrasives)</td><td>ยาง (Rubber) ร่วมกับเพลาชุบแข็ง (Hard / Hard-faced Shafting)</td><td>ยางมีความยืดหยุ่นสูง ทนทานต่อการขัดสีของสารแขวนลอยเมื่อจับคู่กับเพลาแข็ง</td></tr><tr><td>สารปิโตรเคมี (Petrochemicals)</td><td>ห้ามใช้ Rubber ให้ใช้ Hard Bearings (Nitronic 60 ถึง Carbide)</td><td>สารปิโตรเคมีส่วนใหญ่ทำลายและกัดกร่อนยาง ต้องใช้ Hard Bearings คู่กับเพลา 17-4pH, Nitronic 50 หรือ Hard-faced</td></tr><tr><td>สารระเหยเบาและคอนเดนเสท (Light Ends &amp; Condensate)</td><td>Metal-filled Graphite</td><td>หล่อลื่นในตัวเองสูง เหมาะกับของเหลวความหนืดต่ำมากและไม่มีสารขัดสี</td></tr><tr><td>น้ำมัน (Oils)</td><td>เหล็กหล่อ (Cast Iron)</td><td>Cast Iron ใช้เป็น Bearing ในน้ำมันได้ดี หรือนำไปเคลือบผิว (Coated) เพื่อป้องกันการกัดกร่อนในงานสูบน้ำ</td></tr></tbody></table></div>
+<h3>ตัวเลือกทางโครงสร้างและการติดตั้ง (Structural Variations)</h3>
+<ul><li><strong>ท่อทางเข้า–ทางออกใต้ฐาน (Below-base Discharge/Suction):</strong> ตัวเลือกเพิ่มจากรูปแบบปกติที่เป็น Above-base Discharge ช่วยจัดวางท่อได้สะดวกขึ้น</li><li><strong>ทิศทางการติดตั้ง:</strong> ทำได้หลายทิศตามข้อจำกัดพื้นที่ ทั้งตั้งตรง (Vertical) กลับหัว (Upside Down) แนวนอน (Horizontal) หรือวางเอียงทำมุม (Angled)</li><li><strong>ระบบขับเคลื่อน (Drivers):</strong> รองรับมอเตอร์แนวตั้งแบบ Hollow Shaft หรือ Solid Shaft, มอเตอร์จมน้ำ (Submersible Motor) หรือชุดเกียร์มุมฉาก (Right Angle Gears) ร่วมกับเครื่องยนต์</li></ul>
+<h3>กฎเหล็กสามข้อของการผลิตและติดตั้ง (The Three Basics)</h3>
+<p>ปั๊มจะไม่สั่นก็ต่อเมื่อชิ้นส่วนทุกชิ้นถูกผลิตและประกอบตามสามข้อนี้</p>
+<ol><li><strong>ความตรงของเพลา (Straightness of Shafting)</strong></li><li><strong>ความร่วมศูนย์ (Concentricity)</strong></li><li><strong>ความขนาน (Parallelism)</strong></li></ol>
+<p>การทดสอบเบื้องต้นทำได้โดยยกใบพัดพ้นตำแหน่งนั่ง (Seat) แล้ว<strong>หมุนเพลาปั๊มด้วยมือเปล่า</strong> ต้องลื่นไหลตลอดการหมุน หากติดขัด ห้ามเดินเครื่องเด็ดขาดจนกว่าจะแก้ไข เพราะเพลาที่ไม่ตรงหรือชิ้นส่วนที่ไม่ร่วมศูนย์จะกลายเป็นแรงสั่นสะเทือนและความเสียหายต่อซีล</p>
+<h3>ทิศทางการหมุน (Rotation Direction)</h3>
+<ul><li>ปั๊มแนวตั้งส่วนใหญ่ (Vertical Turbine, Mixed Flow, Axial Flow) หมุน<strong>ทวนเข็มนาฬิกา (Counter-clockwise)</strong> เมื่อมองจากด้านบนลงมา ยกเว้นรุ่นเก่ามากบางรุ่น</li><li><strong>Threaded Lineshaft (เพลาต่อเกลียว):</strong> ต้องตรวจทิศทางการหมุนของมอเตอร์เดี่ยวก่อนต่อเข้ากับเพลาปั๊ม มิฉะนั้นเกลียวจะคลายตัวเมื่อเดินเครื่อง</li><li><strong>Slipfit Connection:</strong> ต้อง<strong>ถอดชิ้นส่วน Slipfit ออกก่อนทดสอบทิศทางการหมุนของมอเตอร์</strong> หากปล่อยไว้ชิ้นส่วนอาจครูดติด (Galling) และเสียหายรุนแรง</li></ul>
+<h3>การไล่หาสาเหตุแรงสั่นสะเทือน (Troubleshooting Decision Tree)</h3>
+<p>เมื่อพบระยะส่ายสูง (Runout) ให้หมุนปรับ Flange Coupling ไปที่ 90 องศา หรือ 180 องศา ถ้ายังไม่หาย ให้ตรวจสิ่งสกปรกที่ตกค้างระหว่างหน้าแปลน (Butting Faces) ซึ่งเป็นสาเหตุที่พบบ่อย รวมถึงความตรงของเพลาและ alignment ฐานมอเตอร์</p>
+<p>หากเป็นแรงสั่นสะเทือน ให้ไล่ตามลำดับ</p>
+<ol><li><strong>ปลด Coupling แล้วรันมอเตอร์เดี่ยว (Uncoupled Motor):</strong> แยกว่าปัญหาอยู่ที่ตัวขับหรือตัวปั๊ม</li><li><strong>ถ้ามอเตอร์เดี่ยวยังสั่น:</strong> กด Stop หรือชะลอความเร็วแล้วสังเกต</li><li>สั่นลดลงตามความเร็วรอบ คือ <strong>Unbalance</strong> ของมอเตอร์ ต้องนำไปถ่วงสมดุลใหม่ (Rebalance)</li><li>สั่นหายทันที คือ <strong>Critical Speed หรือ Resonance</strong> เมื่อความถี่ธรรมชาติของชุด Motor/Head ใกล้ความเร็วรอบใช้งาน</li><li>พบได้ยาก (Rare) คือความไม่สมดุลทางไฟฟ้าระหว่างสายเฟส (Electric Unbalance)</li><li><strong>ถ้ามอเตอร์เดี่ยวไม่สั่นแต่สั่นเมื่อต่อปั๊ม:</strong> ทดลอง<strong>คลาย Anchor Bolts ออกประมาณ 2 เกลียว</strong> หากค่าการสั่นเปลี่ยนไปต้องปรับการเชื่อมต่อท่อใหม่ และตรวจปูนเกราต์ (Grout) ใต้หน้าแปลน Can/Barrel</li><li><strong>กรณีใช้ Variable Frequency Drive (VFD):</strong> หากเกิด Resonance ที่ช่วงความเร็วใด ให้ตั้งค่าบล็อกช่วงความเร็วนั้น (<strong>Block Out Speeds</strong>) ในระบบควบคุม</li></ol>
+<h3>กรณีศึกษาหน้างาน: ปูนเกราต์ที่ไม่แน่นหนา</h3>
+<p>ในโครงการติดตั้งปั๊ม Barrel (Can Pump) 4 ตัวที่เหมือนกัน (Identical Units) มี 1 ตัวสั่นรุนแรงต่อเนื่อง แม้เปลี่ยนมอเตอร์ลูกใหม่และยกตัวปั๊มเปลี่ยนทั้งชุดแล้ว ตัวอาคารยังสั่นไม่หาย</p>
+<p>การตรวจสอบเชิงลึกพบว่าสาเหตุไม่ได้มาจากมอเตอร์หรือตัวปั๊ม แต่มาจาก<strong>ปูนเกราต์ใต้หน้าแปลนกระบอก Can/Barrel ที่ไม่สมบูรณ์และไม่แน่นหนาพอ</strong> การรองรับที่ไม่ดีทำให้ความแข็งเกร็ง (Stiffness) ของฐานลดลง ความถี่ธรรมชาติ (Natural Frequency) ของระบบจึงถูกดึงลงมาตรงกับความเร็วรอบใช้งาน (Running Speed) เกิด Resonance รุนแรง เมื่อเทปูนเกราต์ใหม่เต็มพื้นที่ แรงสั่นสะเทือนก็หายทันที ปัญหาแบบเดียวกันพบบ่อยในปั๊มบนคานเหล็ก (Beams) หรือแผ่นพื้น (Slabs) ที่ไม่แข็งแรงพอ</p>
+<h3>แรงดันยกขึ้น (Upthrust)</h3>
+<p>ในการเริ่มเดินเครื่อง (Start-up) ปั๊มแนวตั้งหลายชนิดเกิดแรงแกนยกตัวขึ้น (Upthrust) ชุดตลับลูกปืน (Bearing System) ของปั๊มและมอเตอร์จึงต้องรองรับแรงนี้ทั้งช่วงเริ่มเดินเครื่อง และบางแอปพลิเคชันต้องอยู่สภาวะ Continuous Upthrust ตลอดเวลา</p>
+<p>หากปั๊มสั่น เสียงดัง หรือสึกหรอผิดปกติต่อเนื่อง การเปลี่ยนชิ้นส่วนซ้ำๆ ไม่ใช่การแก้ปัญหาที่ยั่งยืน ต้องวิเคราะห์ตั้งแต่สภาวะการไหล (Flow) ค่า Head อัตราการไหล (Capacity) การเทปูนเกราต์ ฐานรองรับ ไปจนถึงวัสดุ</p>
+<h2 id="h-บทสรุป">บทสรุป</h2>
+<p>ปั๊มเทอร์ไบน์แนวตั้งดูเรียบง่ายในเชิงโครงสร้าง แต่ทุกจุดที่กำหนดอายุการใช้งานเป็นรายละเอียดที่มองไม่เห็นจากภายนอก ทั้งความตรงของเพลา ความร่วมศูนย์ของชิ้นส่วน ความแน่นหนาของปูนเกราต์ และวัสดุตลับลูกปืนที่ต้องตรงกับของเหลวที่สูบ</p>
+<p>สิ่งที่กำหนดสเปกจริงจึงไม่ใช่ขนาดท่อหรือพิกัดมอเตอร์ แต่คือค่า NPSHA ที่หน้างานมีอยู่ เฮดต่อสเตจที่ระบบต้องการ และสมบัติการกัดกร่อนของของเหลว งานปิโตรเคมีแทบทั้งหมดเป็นงานผลิตตามสั่ง การคุยรายละเอียดตั้งแต่ต้นระหว่างผู้ใช้ ที่ปรึกษา และผู้ผลิตจึงถูกกว่าการแก้ที่หน้างาน เพราะแรงสั่นสะเทือนส่วนใหญ่ที่เจอไม่ได้เกิดจากตัวปั๊ม แต่เกิดระหว่างการติดตั้งและประกอบเข้าด้วยกัน</p>
+<h2 id="h-คำถามที่พบบ่อย">คำถามที่พบบ่อย</h2>
+<h3>ปั๊มเทอร์ไบน์แนวตั้งรับ NPSH ต่ำได้อย่างไร</h3>
+<p>ชุด Bowl และใบพัดอยู่ในบ่อหรือถังใต้ระดับน้ำ จึงลดระยะดูดที่ปั๊มต้องยกของเหลวขึ้นมา เหลือเพียงเศษส่วนของงานที่ปั๊มดูดจากผิวน้ำ ข้อจำกัดจึงย้ายไปอยู่ที่ระดับน้ำต่ำสุดของบ่อและ Ss ฝั่งดูดแทน</p>
+<h3>งานน้ำควรใช้ Packing Box หรือ Mechanical Seal</h3>
+<p>Packing Box รับงานน้ำทั่วไปที่ยอมให้มีน้ำหยดหล่อลื่นเล็กน้อยและบำรุงรักษาง่าย ส่วน Mechanical Seal เลือกเมื่อต้องลดการรั่วหรือของเหลวมีมูลค่าและเป็นอันตราย ในโรงปิโตรเคมีจึงเปลี่ยนมาใช้ Mechanical Seal มากขึ้น แต่ต้องมี flush plan รองรับ</p>
+<h3>Ss 15,000 ที่บทความอ้างถึงหมายความว่าอะไร</h3>
+<p>Ss คือ Suction Specific Speed ใช้บอกว่ารูปทรงทางดูดรับของเหลวได้แค่ไหน ปั๊มเหวี่ยงแนวนอนทั่วไปจำกัดที่ 11,000 แต่ใบพัดเทอร์ไบน์แนวตั้งที่ออกแบบถูกต้องรับได้ถึง 15,000 โดยต้องประเมิน curve และเฝ้าระวัง recirculation ฝั่งดูดควบคู่กัน</p>
+<figure class="poster"><a href="img/vertical-turbine-pump.jpg" target="_blank" rel="noopener"><img src="img/vertical-turbine-pump.jpg" alt="โปสเตอร์สรุป: ปั๊มเทอร์ไบน์แนวตั้ง: เลือกแบบไหนให้งานน้ำและสารเคมีในโรงกลั่น" loading="lazy"></a><figcaption>โปสเตอร์สรุปบทความ — คลิกเพื่อเปิดรูปเต็ม</figcaption></figure>
+<!-- /prose -->
+<div class="authorbox">
+<div class="av">ป</div>
+<div>
+<h4>ปฏิภาณ สุขเสงี่ยม</h4>
+<p>Sales Engineer — EPS, Siamraj Public Company Limited — เขียนจากงานเลือกปั๊มและแก้ปัญหาหน้างานจริง</p>
+</div></div>
+<div class="cta-art">
+<h3>ให้ทีมวิศวกรช่วยตรวจระบบคุณไหม</h3>
+<p>ส่งข้อมูลท่อดูด ระดับน้ำ และอัตราการไหลมาให้ทีมวิศวกร FlowCore ตรวจ NPSH กับจุดทำงานให้ — ตอบกลับภายในวันทำการ</p>
+<a class="btn-art" href="../index.html#contact">ขอใบเสนอราคา</a>
+<a class="alt" href="../selector.html">ลองเลือกปั๊มเอง</a>
+</div>
+<div class="tags"><span>vertical turbine</span><span>ปั๊มแนวตั้ง</span><span>can pump</span><span>barrel pump</span><span>NPSH</span><span>เลือกปั๊ม &amp; Hydraulics</span></div>
+</article>
+<aside class="toc"><b>ในบทความนี้</b><a href="#h-บทบาทของปั๊มเทอร์ไบน์แนวตั้งในโรงงานปิโตรเคมี-introduction-c">บทบาทของปั๊มเทอร์ไบน์แนวตั้งในโรงงานปิโตรเคมี (Introduction &amp; Core Value)</a><a href="#h-ปั๊มจ่ายน้ำและปั๊มอัดแรงดัน-supply-water-re-pressurization-p">ปั๊มจ่ายน้ำและปั๊มอัดแรงดัน (Supply Water &amp; Re-pressurization Pumps)</a><a href="#h-งานสารเคมีและปั๊มแบบ-can-barrel-pumping-raw-stock-product">งานสารเคมีและปั๊มแบบ Can/Barrel (Pumping Raw Stock &amp; Product)</a><a href="#h-ข้อกำหนดการติดตั้ง-การเดินเครื่อง-และการแก้ปัญหาแรงสั่นสะเทื">ข้อกำหนดการติดตั้ง การเดินเครื่อง และการแก้ปัญหาแรงสั่นสะเทือน (Installation &amp; Troubleshooting)</a><a href="#h-บทสรุป">บทสรุป</a><a href="#h-คำถามที่พบบ่อย">คำถามที่พบบ่อย</a><div class="peers"><b>บทความในหมวดเดียวกัน</b><a href="pump-curve-operating-point.html">อ่านเส้นโค้งปั๊มและหา Operating Point: ทำไมจุดทำงานถึงไม่ตรงที่ออกแบบ</a><a href="minimum-flow-5-elements.html">อัตราการไหลขั้นต่ำของปั๊ม: 5 องค์ประกอบที่กำหนดว่าปั๊มเดินต่ำสุดได้เท่าไร</a><a href="oversized-pump-trim.html">ปั๊ม oversized แก้อย่างไร: คำนวณเงินที่หายไป แล้วลดขนาดใบพัด</a><a href="viscosity-effects.html">ของเหลวหนืดทำให้ปั๊มหอยโข่งจ่ายน้อยลงแค่ไหน</a></div></aside>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="fbottom" style="border-top:1px solid var(--line);margin-top:40px;padding:22px 0;font-size:13px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px">
+      <span>© 2026 Siamraj Public Company Limited · FlowCore</span>
+      <span>ตัวเลขเส้นโค้งอ้างอิงจากผลทดสอบผู้ผลิต · ควรยืนยันด้วยโปรแกรมเลือกปั๊ม</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
