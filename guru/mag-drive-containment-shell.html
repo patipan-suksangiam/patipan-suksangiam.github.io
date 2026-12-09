@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mag Drive: ตัวเรือนกั้นกักโลหะหรือเซรามิก และตลับลูกปืน 4 แบบที่ต้องรู้ | Pump Guru — FlowCore</title>
+<meta name="description" content="ปั๊ม Mag Drive ไม่มีซีลก็จริง แต่จุดตายย้ายไปอยู่ที่อื่น ตัวเรือนกั้นกักโลหะทนแรงดันได้สูงแต่เกิด Eddy Current จนร้อนใกล้ 1000°F เมื่อวิ่งแห้ง ขณะที่เซรามิกไม่มี Eddy Current แต่เสี่ยงแตกร้าว บทความนี้เทียบวัสดุตัวเรือน ตลับลูกปืน 4 รูปแบบ และเกณฑ์อัตราการไหลต่ำสุดที่ต้องเฝ้าระวัง">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+<style>
+.art-hero{padding:44px 0 8px;background:linear-gradient(180deg,#F4F7F9 0%,#fff 100%);border-bottom:1px solid var(--line)}
+.art-hero .eyebrow{display:inline-block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--aqua);font-weight:600;margin-bottom:12px}
+.art-hero h1{font-size:clamp(26px,3.4vw,40px);line-height:1.28;max-width:900px;color:var(--navy)}
+.art-meta{display:flex;flex-wrap:wrap;gap:18px;margin-top:18px;font-size:13px;color:var(--muted)}
+.art-meta .pill{background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-weight:600;color:var(--navy)}
+.crumb{font-size:13px;color:var(--muted);padding:16px 0 0}
+.crumb a{color:var(--blue)}
+.art-wrap{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:48px;padding:36px 0 64px;align-items:start}
+@media(max-width:900px){.art-wrap{grid-template-columns:1fr;gap:24px} aside.toc{display:none}}
+article.prose{max-width:760px;font-size:16.5px}
+article.prose h2{margin:38px 0 14px;font-size:clamp(20px,2.2vw,26px);line-height:1.35;color:var(--navy);scroll-margin-top:90px}
+article.prose h3{margin:26px 0 10px;font-size:18px;color:var(--navy)}
+article.prose p{margin:0 0 16px}
+article.prose>p:first-of-type{font-size:17.5px;background:#F4F7F9;border-left:3px solid var(--aqua);padding:16px 20px;border-radius:0 4px 4px 0}
+article.prose ul,article.prose ol{margin:0 0 18px 22px}
+article.prose li{margin-bottom:8px}
+article.prose blockquote{margin:0 0 18px;padding:12px 18px;border-left:3px solid var(--blue-brand);background:#F4F7F9;color:#33475a}
+article.prose code{font-family:"IBM Plex Mono",monospace;font-size:.92em;background:#EEF3F7;padding:1px 6px;border-radius:3px}
+article.prose pre{background:#0F2233;color:#E8F0F6;padding:16px;border-radius:5px;overflow-x:auto;margin:0 0 18px}
+article.prose pre code{background:none;color:inherit;padding:0}
+.tblwrap{overflow-x:auto;margin:0 0 22px;border:1px solid var(--line);border-radius:5px}
+article.prose table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:420px}
+article.prose th{background:var(--navy);color:#fff;text-align:left;padding:10px 14px;font-weight:600}
+article.prose td{padding:9px 14px;border-top:1px solid var(--line)}
+article.prose tbody tr:nth-child(even){background:#FAFCFD}
+aside.toc{position:sticky;top:96px;font-size:13.5px;border-left:1px solid var(--line);padding-left:18px}
+aside.toc b{display:block;margin-bottom:10px;color:var(--navy);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+aside.toc a{display:block;padding:5px 0;color:var(--muted);line-height:1.45;border-left:2px solid transparent;padding-left:10px;margin-left:-12px}
+aside.toc a:hover{color:var(--blue);border-left-color:var(--aqua)}
+.authorbox{margin:40px 0 0;padding:20px;border:1px solid var(--line);border-radius:6px;background:#fff;display:flex;gap:16px;align-items:flex-start}
+.authorbox .av{flex:0 0 52px;height:52px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:18px}
+.authorbox h4{font-size:15px;color:var(--navy);margin-bottom:4px}
+.authorbox p{font-size:13.5px;color:var(--muted);margin:0}
+.cta-art{margin:36px 0 0;padding:26px;border-radius:6px;background:var(--navy);color:#fff}
+.cta-art h3{color:#fff;margin:0 0 8px;font-size:20px}
+.cta-art p{color:#C9D6E2;font-size:14.5px;margin:0 0 16px}
+.cta-art .btn-art{display:inline-flex;align-items:center;height:42px;padding:0 20px;border-radius:4px;background:var(--aqua);color:#fff;font-weight:600;font-size:14.5px;margin-right:10px}
+.cta-art a.alt{color:#fff;text-decoration:underline;font-size:14.5px}
+.tags{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-size:12.5px;background:#EEF3F7;color:#33475a;border-radius:999px;padding:4px 12px}
+.art-band{background:#EEF3F7;border-bottom:1px solid var(--line);overflow:hidden}
+.art-band img{display:block;width:100%;height:clamp(190px,26vw,360px);object-fit:cover;object-position:center 18%}
+.poster{margin:40px 0 0;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fff}
+.poster img{display:block;width:100%;height:auto}
+.poster figcaption{font-size:13px;color:var(--muted);padding:10px 14px;border-top:1px solid var(--line);background:#FAFCFD}
+.fig{margin:0 0 22px}
+.fig img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:5px}
+.fig figcaption{font-size:13px;color:var(--muted);padding-top:8px}
+.peers{margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+.peers b{display:block;margin-bottom:8px;color:var(--navy);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.peers a{display:block;padding:4px 0;color:var(--muted);font-size:13px;line-height:1.45}
+.peers a:hover{color:var(--blue)}
+</style>
+<!-- calc-assets -->
+<!-- ai-layer:start (generated by scripts/build_ai_layer.py) -->
+<!-- AI/LLM layer: llms.txt · llms-full.txt · md/ · JSON-LD -->
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta name="author" content="Siamraj Public Company Limited">
+<link rel="alternate" type="text/markdown" href="../md/guru/mag-drive-containment-shell.md">
+<link rel="canonical" href="https://www.flowcore-waterpump.com/guru/mag-drive-containment-shell.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="FlowCore — Siamraj PLC">
+<meta property="og:title" content="Mag Drive: ตัวเรือนกั้นกักโลหะหรือเซรามิก และตลับลูกปืน 4 แบบที่ต้องรู้ | Pump Guru — FlowCore">
+<meta property="og:description" content="ปั๊ม Mag Drive ไม่มีซีลก็จริง แต่จุดตายย้ายไปอยู่ที่อื่น ตัวเรือนกั้นกักโลหะทนแรงดันได้สูงแต่เกิด Eddy Current จนร้อนใกล้ 1000°F เมื่อวิ่งแห้ง ขณะที่เซรามิกไม่มี Eddy Current แต่เสี่ยงแตกร้าว บทความนี้เทียบวัสดุตัวเรือน ตลับลูกปืน 4 รูปแบบ และเกณฑ์อัตราการไหลต่ำสุดที่ต้องเฝ้าระวัง">
+<meta property="og:url" content="https://www.flowcore-waterpump.com/guru/mag-drive-containment-shell.html">
+<meta property="og:image" content="https://www.flowcore-waterpump.com/guru/img/mag-drive-containment-shell.jpg">
+<meta name="twitter:image" content="https://www.flowcore-waterpump.com/guru/img/mag-drive-containment-shell.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Mag Drive: ตัวเรือนกั้นกักโลหะหรือเซรามิก และตลับลูกปืน 4 แบบที่ต้องรู้ | Pump Guru — FlowCore">
+<meta name="twitter:description" content="ปั๊ม Mag Drive ไม่มีซีลก็จริง แต่จุดตายย้ายไปอยู่ที่อื่น ตัวเรือนกั้นกักโลหะทนแรงดันได้สูงแต่เกิด Eddy Current จนร้อนใกล้ 1000°F เมื่อวิ่งแห้ง ขณะที่เซรามิกไม่มี Eddy Current แต่เสี่ยงแตกร้าว บทความนี้เทียบวัสดุตัวเรือน ตลับลูกปืน 4 รูปแบบ และเกณฑ์อัตราการไหลต่ำสุดที่ต้องเฝ้าระวัง">
+<link rel="alternate" type="application/rss+xml" title="Pump Guru — FlowCore" href="https://www.flowcore-waterpump.com/feed.xml">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://www.flowcore-waterpump.com/#organization",
+   "name": "Siamraj Public Company Limited",
+   "alternateName": "FlowCore",
+   "email": "pump@siamrajplc.com",
+   "telephone": "02 743 5010",
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "289/9 Moo 10, Old Rain Way Road, Samrong, Phrapradaeng, Samutprakarn 10130",
+    "addressLocality": "Samut Prakan",
+    "addressCountry": "TH"
+   },
+   "url": "https://www.flowcore-waterpump.com/"
+  },
+  {
+   "@type": "BlogPosting",
+   "headline": "Mag Drive: ตัวเรือนกั้นกักโลหะหรือเซรามิก และตลับลูกปืน 4 แบบที่ต้องรู้",
+   "description": "ปั๊ม Mag Drive ไม่มีซีลก็จริง แต่จุดตายย้ายไปอยู่ที่อื่น ตัวเรือนกั้นกักโลหะทนแรงดันได้สูงแต่เกิด Eddy Current จนร้อนใกล้ 1000°F เมื่อวิ่งแห้ง ขณะที่เซรามิกไม่มี Eddy Current แต่เสี่ยงแตกร้าว บทความนี้เทียบวัสดุตัวเรือน ตลับลูกปืน 4 รูปแบบ และเกณฑ์อัตราการไหลต่ำสุดที่ต้องเฝ้าระวัง",
+   "inLanguage": "th-TH",
+   "datePublished": "2026-12-22",
+   "dateModified": "2026-12-22",
+   "author": {
+    "@type": "Person",
+    "name": "ปฏิภาณ สุขเสงี่ยม",
+    "jobTitle": "Sales Engineer — EPS, Siamraj Public Company Limited",
+    "worksFor": {
+     "@id": "https://www.flowcore-waterpump.com/#organization"
+    }
+   },
+   "publisher": {
+    "@id": "https://www.flowcore-waterpump.com/#organization"
+   },
+   "articleSection": "ปั๊มไร้ซีล & สารเคมี",
+   "keywords": "ตัวเรือนกั้นกัก Mag Drive โลหะกับเซรามิกต่างกันอย่างไร",
+   "isPartOf": {
+    "@id": "https://www.flowcore-waterpump.com/guru/#blog"
+   },
+   "audience": {
+    "@type": "Audience",
+    "audienceType": "Thai engineers and maintenance technicians",
+    "geographicArea": {
+     "@type": "Country",
+     "name": "Thailand"
+    }
+   },
+   "about": [
+    {
+     "@type": "Thing",
+     "name": "Centrifugal pump"
+    },
+    {
+     "@type": "Thing",
+     "name": "Net positive suction head"
+    }
+   ],
+   "image": [
+    "https://www.flowcore-waterpump.com/guru/img/mag-drive-containment-shell.jpg"
+   ],
+   "@id": "https://www.flowcore-waterpump.com/guru/mag-drive-containment-shell.html#article",
+   "url": "https://www.flowcore-waterpump.com/guru/mag-drive-containment-shell.html",
+   "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://www.flowcore-waterpump.com/guru/mag-drive-containment-shell.html"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "inLanguage": "th-TH",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "ตัวเรือนกั้นกักเซรามิกดีกว่าตัวเรือนโลหะจริงหรือ",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "ไม่ใช่ทุกงาน ข้อดีจริงของเซรามิกคือไม่มี Eddy Current จึงไม่มีความร้อน 15% ของพิกัดชุดขัดแม่เหล็กถ่ายลงของเหลว แต่รับแรงดันและอุณหภูมิได้จำกัดกว่าและแตกร้าวได้เมื่อโดน shock งานแรงดันสูงหรือ Heavy Duty จึงยังใช้ Hastelloy หรือสแตนเลส"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "ทำไมปั๊ม Mag Drive วิ่งแห้งแล้วเสียหายเร็ว",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "เพราะไม่มีของเหลวพาความร้อนออก ตัวเรือนโลหะหนา 0.060 นิ้วจะร้อนจาก Eddy Current พุ่งใกล้ 1000°F อย่างรวดเร็ว จนแม่เหล็กเสื่อมและตัวเรือนเสียหายฉับพลัน ตัวเรือนเซรามิกไม่มีภาระนี้ แต่ความเสี่ยงย้ายไปที่แรงเสียดทานของตลับลูกปืนแทน"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "ต้องรักษาอัตราการไหลต่ำสุดเท่าไรจึงปลอดภัย",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "ขึ้นกับกำลังที่สูญเสียในตัวปั๊ม ถ้าปั๊มจ่ายเพียง 1 gpm ความร้อนที่สะสมจะดันอุณหภูมิของเหลวขึ้นราว 7.5°F ต่อรอบการไหลเวียน จึงต้องกำหนดอัตราการไหลต่ำสุดร่วมกับผู้ผลิตและเฝ้าระวังอุณหภูมิของเหลว ไม่ใช่รอจนปั๊มดังหรือสั่น"
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://www.flowcore-waterpump.com/index.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Pump Guru — Mag Drive: ตัวเรือนกั้นกักโลหะหรือเซรามิก และตลับลูกปืน 4 แบบที่ต้องรู้",
+     "item": "https://www.flowcore-waterpump.com/guru/mag-drive-containment-shell.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<!-- ai-layer:end -->
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="../index.html"><img src="../flowcore-logo.png" alt="FlowCore"></a>
+    <nav class="nav-links">
+      <a href="../index.html#products">ผลิตภัณฑ์</a>
+      <a href="../selector.html">โปรแกรมเลือกปั๊ม</a>
+      <a href="../tdh.html">คำนวณ TDH</a>
+      <a href="index.html">Pump Guru</a>
+      <a href="calculators.html">เครื่องมือคำนวณ</a>
+      <a href="../index.html#contact">ติดต่อ</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-ghost" href="../index.html#contact">ขอใบเสนอราคา</a>
+      <a class="btn btn-primary" href="../selector.html">เลือกปั๊ม</a>
+    </div>
+  </div>
+</header>
+
+<div class="art-hero"><div class="wrap">
+<div class="crumb"><a href="../index.html">หน้าแรก</a> › <a href="index.html">Pump Guru</a> › <a href="index.html#c-sealless">ปั๊มไร้ซีล &amp; สารเคมี</a></div>
+<span class="eyebrow" style="margin-top:18px">ปั๊มไร้ซีล &amp; สารเคมี</span>
+<h1>Mag Drive: ตัวเรือนกั้นกักโลหะหรือเซรามิก และตลับลูกปืน 4 แบบที่ต้องรู้</h1>
+<div class="art-meta">
+<span class="pill">ปั๊มไร้ซีล &amp; สารเคมี</span>
+<span>อ่านประมาณ 20 นาที</span>
+<span>โดย ปฏิภาณ สุขเสงี่ยม</span>
+<span>ปรับปรุง 2026-12-22</span>
+</div>
+</div></div>
+
+<div class="wrap art-wrap">
+<article class="prose">
+<h2 id="h-จุดกำเนิดของปั๊ม-mag-drive-และเหตุผลที่งานกระบวนการเปลี่ยนมา">จุดกำเนิดของปั๊ม Mag Drive และเหตุผลที่งานกระบวนการเปลี่ยนมาใช้</h2>
+<p>เทคโนโลยีปั๊มขับเคลื่อนด้วยแม่เหล็ก (Magnetic Drive Pump หรือ Mag Drive) เริ่มหลังสงครามโลกครั้งที่ 2 ในรูปอุปกรณ์เล็กที่ใช้ไฟต่ำ เช่น ปั๊มหมุนเวียนน้ำตู้ปลา กินไฟต่ำกว่า <strong>100 วัตต์</strong> แรงบิด (Torque Capability) ของแม่เหล็กถาวรยุคนั้นยังต่ำ จึงจำกัดอยู่แค่ภาระเบา</p>
+<p>จุดเปลี่ยนมาจาก <strong>แม่เหล็กธาตุหายาก (Rare Earth Magnets)</strong> ทั้ง <strong>ซาแมเรียม-โคบอลต์</strong> และ <strong>นีโอดิเมียม-เหล็ก-โบรอน</strong> ซึ่งให้สนามแม่เหล็กเข้มและแรงบิดสูงขึ้นมาก จน <strong>ลดขนาดและน้ำหนักของชุดขัดแม่เหล็ก (Magnetic Coupling)</strong> ได้อย่างมีนัยสำคัญ ปั๊ม Mag Drive จึงขยับจากอุปกรณ์ครัวเรือนไปเป็นปั๊มอุตสาหกรรมขนาดใหญ่ในงานเคมีและปิโตรเคมี</p>
+<p>ในอุตสาหกรรมกระบวนการผลิต ปั๊มแบบไร้ซีล (Sealless Pump) ชนิดนี้เข้ามาแทนปั๊ม Centrifugal แบบมีซีลตามมาตรฐาน ANSI/ASME B73.1 (Specification for Horizontal End Suction Centrifugal Pumps for Chemical Process) ด้วยเหตุผลหลัก 3 ประการ</p>
+<ul><li><strong>ขจัดปัญหาการรั่วไหลของของเหลวอย่างสิ้นเชิง (Zero Liquid Leakage):</strong> ปิดผนึกด้วยตัวเรือนกั้นกัก (Containment Shell) ไม่ต้องใช้ชุดผนึกเพลาเชิงกล (Mechanical Seal) ความเสี่ยงการรั่วไหลต่อบุคลากรและสิ่งแวดล้อมจึงหมดไป</li><li><strong>ป้องกันการตกผลึกและการปนเปื้อนในระบบ (Crystallization &amp; Contamination Prevention):</strong> เหมาะกับของเหลวที่ตกผลึกแข็งเมื่อสัมผัสอากาศ และตัดปัญหาสารหล่อลื่นหรือแก๊สจาก Seal Flush ปนเปื้อนของเหลวกระบวนการ</li><li><strong>รองรับของเหลวกัดกร่อนสูง (Corrosive Fluid Handling):</strong> ลำเลียงเคมีภัณฑ์อันตรายและของเหลวออกฤทธิ์รุนแรงได้อย่างมีเสถียรภาพ และลดความถี่ในการเปลี่ยนชุดซีล</li></ul>
+<p>ข้อควรระวังที่มักถูกมองข้ามคือ ปั๊มชนิดนี้ใช้ <strong>ของเหลวที่สูบเป็นทั้งสารหล่อลื่นและสารระบายความร้อนให้ตลับลูกปืนภายใน</strong> การไม่มีซีลจึงไม่ได้แปลว่าทนทุกสภาวะ การเข้าใจตัวเรือนกั้นกักและระบบตลับลูกปืนจึงเป็นเงื่อนไขแรกของการวางแผนป้องกันการขาดน้ำหล่อลื่น</p>
+<h2 id="h-ตัวเรือนกั้นกัก-โลหะกับอโลหะแลกเปลี่ยนอะไรกัน">ตัวเรือนกั้นกัก: โลหะกับอโลหะแลกเปลี่ยนอะไรกัน</h2>
+<p>ตัวเรือนกั้นกัก (Containment Shell หรือ Rear Casing) วางคั่นระหว่างชุดแม่เหล็กตัวนอก (Outer Magnet) ที่ต่อกับมอเตอร์ กับชุดแม่เหล็กตัวใน (Inner Magnet) ที่ต่อกับใบพัด จึงต้องกักของเหลวไว้และยอมให้สนามแม่เหล็กส่งแรงบิดผ่าน วัสดุที่เลือกจึงกำหนดทั้งความต้านทานสารเคมีและพฤติกรรมทางแม่เหล็กไฟฟ้า</p>
+<p>ตัวเรือนโลหะใช้โลหะผสมนิกเกิลอย่าง Hastelloy หรือสแตนเลสสติล ครองงานกระบวนการหนักในฝั่งยุโรปมานาน ส่วนตัวเรือนอโลหะ (Non-Metallic) ใช้เซรามิกเซอร์โคเนีย (Zirconia Ceramics) หรือพลาสติกวิศวกรรมสมรรถนะสูง โดยอาศัยแม่เหล็กธาตุหายากชดเชยกำลังที่สูญเสียไปกับผนัง</p>
+<div class="tblwrap"><table><thead><tr><th>ประเด็นเปรียบเทียบ</th><th>ตัวเรือนโลหะ (Metallic Shell)</th><th>ตัวเรือนอโลหะ (Non-Metallic Shell)</th></tr></thead><tbody><tr><td>ประวัติและการใช้งานหลัก</td><td>มาตรฐานดั้งเดิมของงานอุตสาหกรรมหนัก (Heavy Duty / Process Pumps) นิยมสูงในทวีปยุโรป</td><td>พัฒนาจากปั๊มขนาดเล็ก จนปัจจุบันครอบคลุมงานเคมีอุตสาหกรรมทั่วไปได้อย่างแพร่หลาย</td></tr><tr><td>วัสดุที่ใช้ทำตัวเรือน</td><td>โลหะผสมนิกเกิล (Hastelloy) หรือสแตนเลสสติล (Stainless Steel)</td><td>เซรามิกเซอร์โคเนีย (Zirconia Ceramics) หรือพลาสติกวิศวกรรม (Plastics)</td></tr><tr><td>การเกิดกระแสไฟฟ้าวน (Eddy Currents)</td><td>เกิดกระแสไฟฟ้าวน เพราะเป็นตัวนำไฟฟ้าที่วางคั่นอยู่ในสนามแม่เหล็กหมุนรอบ</td><td>ไม่เกิดกระแสไฟฟ้าวน (Zero Eddy Currents) เพราะเป็นวัสดุฉนวนไฟฟ้า</td></tr><tr><td>ความร้อนที่ถ่ายลงของเหลวขณะทำงานปกติ</td><td>ตัวเรือนนิกเกิลอัลลอยหนา 0.060 นิ้ว สูญเสียจาก Eddy Currents 15% ของพิกัดชุดขัดแม่เหล็ก หรือราว 1.1 kW ในปั๊มที่ใช้ coupling 10 hp และปล่อยลงของเหลวตลอดเวลา</td><td>ไม่มี Eddy Current Loss จึงไม่มีภาระความร้อนส่วนนี้เพิ่มเข้าไปในของเหลวเลย</td></tr><tr><td>ความเสี่ยงเมื่อเกิดการวิ่งแห้ง (Dry Running)</td><td>อุณหภูมิพุ่งขึ้นเร็วจนใกล้ 1000°F จาก Eddy Currents เสี่ยงแม่เหล็กเสื่อมสภาพและตัวเรือนพังเสียหายฉับพลัน</td><td>ไม่มีความร้อนสะสมจาก Eddy Currents ความเสี่ยงหลักจึงย้ายไปที่แรงเสียดทานทางกลของตลับลูกปืน</td></tr><tr><td>ความทนต่อสภาวะอัตราการไหลต่ำ</td><td>มีฮีตเตอร์ในตัวที่ปล่อยความร้อนคงที่ ความร้อนจึงสะสมเร็วเมื่อของเหลวไหลน้อย</td><td>ทนได้เหนือกว่าอย่างชัดเจน เพราะไม่มีการสูญเสียจาก Eddy Currents มาเป็นภาระความร้อนเพิ่ม</td></tr></tbody></table></div>
+<h2 id="h-ตลับลูกปืน-4-รูปแบบและการรับแรงในแนวรัศมี">ตลับลูกปืน 4 รูปแบบและการรับแรงในแนวรัศมี</h2>
+<p>หลักวิเคราะห์ สเกลคำนวณ และพฤติกรรมไฮดรอลิกในที่นี้ ใช้ตรงกับ <strong>ปั๊ม Mag Drive แบบ Single Stage ความเร็วจำเพาะต่ำ (Low Specific Speed ราว 400–800 rpm·gpm^0.5/H^0.75) ในช่วงกำลัง 1–30 hp</strong> เป็นหลัก ปั๊มนอกช่วงนี้ต้องตรวจสมมติฐานก่อน</p>
+<p>เมื่ออัตราการไหลเบี่ยงออกจากจุดประสิทธิภาพสูงสุด (Best Efficiency Point: BEP) ใบพัดจะรับแรงในแนวรัศมี (Radial Load) สูงขึ้นจากความไม่สมดุลของความดันรอบตัวเรือน และรุนแรงที่สุดใกล้สภาวะปิดวาล์วทางส่ง (Shut-off) ในปั๊มแบบมี Seal ภาระที่กดตลับลูกปืนสูงกว่าแรงที่กระทำต่อใบพัดถึง <strong>2 เท่า</strong> เพราะระยะสแปน (L) ระหว่างใบพัดกับตลับลูกปืนตัวแรกถูกยืดออกเพื่อเว้นที่ให้ Mechanical Seal</p>
+<p>ปั๊ม Mag Drive ไม่มีข้อจำกัดนั้น ตลับลูกปืนตัวแรกวาง <strong>ใกล้ใบพัดมาก</strong> แรงกดจึงสูงกว่าแรงที่ใบพัดเพียงเล็กน้อย ทำให้ทนการเบี่ยงเบนของใบพัด (Impeller Deflection) ได้ดี การเบี่ยงเบนระดับ <strong>0.005 นิ้ว</strong> สร้างปัญหารุนแรงต่ออายุ Mechanical Seal แต่ไม่มีผลทางกลกับปั๊ม Mag Drive</p>
+<div class="tblwrap"><table><thead><tr><th>รูปแบบ</th><th>ลักษณะโครงสร้าง</th><th>ข้อดี</th><th>ข้อเสีย</th></tr></thead><tbody><tr><td>Type 1 (เพลาหมุน - ชุดส่งกำลังแยก)</td><td>ใบพัดกับชุดแม่เหล็กตัวในต่อผ่านเพลาหมุน ตลับลูกปืนตัวหน้ายึดอยู่กับที่ (Stationary Bearing) ใกล้ใบพัด และมีตลับลูกปืนตัวหลังยึดในตัวเรือนกั้นกัก</td><td>ตลับลูกปืนตัวหน้ารับแรงในแนวรัศมีได้ดีกว่า Type 4</td><td>ต้นทุนการผลิตสูงและโครงสร้างซับซ้อนกว่า Type 3 และ Type 4</td></tr><tr><td>Type 2 (เพลาหมุน - ระยะสแปนยาว)</td><td>ใบพัดกับชุดแม่เหล็กต่อด้วยเพลาหมุน ตลับลูกปืนตัวหน้ายึดอยู่กับที่ใกล้ใบพัด</td><td>ตลับลูกปืนตัวหน้ารับแรงได้สูงกว่า Type 1</td><td>ระยะสแปนระหว่างตลับลูกปืนยาวที่สุดในบรรดาทุกแบบ เสี่ยง Dry Running หรือ Vapor Lock ที่ตลับลูกปืนตัวหลัง เพราะของเหลวหล่อลื่นเข้าไปได้ยาก</td></tr><tr><td>Type 3 (เพลาคงที่ - ชุดตลับลูกปืนหมุนตามใบพัด)</td><td>ใบพัดกับชุดแม่เหล็กหลอมรวมเป็นชิ้นเดียว หมุนรอบเพลาที่ยึดตรึงสองด้าน (Stationary Shaft) ตลับลูกปืนหมุนไปพร้อมชุดใบพัด</td><td>ตลับลูกปืนตัวหน้ารับแรงได้สูงที่สุดในทั้ง 4 รูปแบบ ระยะสแปนเข้าใกล้ศูนย์ การยึดเพลาสองด้านรับมวลหมุนได้สมดุล ขจัดแรงดัดแบบ Cantilever ลดความเค้นสะสมบนชิ้นส่วนพลาสติกวิศวกรรม ช่องทางไหลไม่ตันง่าย</td><td>มวลรวมของชิ้นส่วนที่หมุนมีมากกว่า</td></tr><tr><td>Type 4 (เพลายื่นออกจากตัวเรือนกั้นกัก)</td><td>ใบพัดกับชุดแม่เหล็กหลอมรวมเป็นชิ้นเดียว หมุนรอบเพลายึดตรึงแบบ Cantilever ที่ยื่นออกมาจากตัวเรือนกั้นกัก</td><td>โครงสร้างเรียบง่าย ทางไหลของเหลวระบายสะดวก</td><td>ตัวเรือนกั้นกัก (Rear Casing) ต้องรับแรงดัด (Bending Moment) ของเพลาทั้งหมดแต่ผู้เดียว เบ้าเสียบเพลาจึงต้องแข็งแรงมาก และเสี่ยงเสียรูปจากความร้อนและความเค้น (Creep) หากทำจากวัสดุอโลหะ</td></tr></tbody></table></div>
+<p>Type 1 นิยมในปั๊มตัวเรือนโลหะ ส่วน Type 3 เป็นมาตรฐานหลักของปั๊มตัวเรือนอโลหะ เพราะการยึดเพลาสองด้านตัดแรงดัดแบบ Cantilever ออกจากชิ้นส่วนที่เปราะกว่าโลหะ</p>
+<p>ตลับลูกปืนของปั๊มใช้ของเหลวที่สูบหล่อลื่น (Product-Lubricated Bearings) วัสดุคือ <strong>ซินเทอร์ซิลิคอนคาร์ไบด์บริสุทธิ์ (Pure Sintered Silicon Carbide: SiC)</strong> ซึ่งแข็งใกล้เคียงเพชร เมื่อฟิล์มของเหลวสมบูรณ์ ผิวสัมผัสจะถูกแยกด้วยฟิล์มไฮโดรไดนามิก (Hydrodynamic Film) อัตราการสึกหรอจึงลดถึงระดับศูนย์ (Zero Wear) ตลอดอายุการใช้งาน</p>
+<h2 id="h-ความร้อนสะสมเมื่ออัตราการไหลต่ำ">ความร้อนสะสมเมื่ออัตราการไหลต่ำ</h2>
+<p>ตลับลูกปืน Mag Drive รับแรงแนวรัศมีที่ Shut-off ได้ดีกว่าปั๊มมีซีล แต่เมื่อการไหลลดต่ำ ปัญหาหลักย้ายจากแรงทางกลไปเป็น <strong>วิกฤตความร้อนสะสม</strong> ในตัวเรือนปั๊ม</p>
+<p>อุณหภูมิของเหลวที่เพิ่มขึ้น (ΔT) คำนวณจากสมการพลังงาน</p>
+<p><code>ΔT = H / (778 · C_p · η)</code></p>
+<p>โดยที่</p>
+<ul><li>ΔT คืออุณหภูมิของเหลวที่เพิ่มขึ้น (°F)</li><li>H คือเฮดรวมของปั๊ม (Total Dynamic Head, ft)</li><li>C_p คือความร้อนจำเพาะของของเหลว (Specific Heat, Btu/lb·°F)</li><li>η คือประสิทธิภาพรวมของปั๊ม เขียนเป็นค่าทศนิยม</li></ul>
+<p>สมการนี้ตั้งอยู่บนหลักว่าความสูญเสียพลังงานทั้งหมดในปั๊มกลายเป็นความร้อนและถ่ายลงสู่ของเหลว เมื่อการไหลเข้าใกล้ศูนย์ (Shut-off) ประสิทธิภาพ η กลายเป็น <strong>ศูนย์</strong> ตัวหารหายไป และ ΔT พุ่งขึ้นแบบทวีคูณ</p>
+<p>ความสูญเสียในปั๊ม Mag Drive แบ่งเป็น 3 ประเภท</p>
+<ul><li><strong>การสูญเสียทางไฮดรอลิกและการเสียดทาน (Hydraulic, Leakage &amp; Friction Losses):</strong> เกิดจากการหมุนวนของใบพัดและแรงเสียดทานดิส (Disk Friction) รุ่นใหม่ลดได้ด้วยแม่เหล็กแรงสูงที่ช่วยลดมวลหมุนตัวใน</li><li><strong>แรงเสียดทานที่ตลับลูกปืน (Bearing Friction Losses):</strong> คิดเป็นสัดส่วนน้อยที่สุดในบรรดาความสูญเสียทั้งหมด ตัวอย่าง ปั๊ม ANSI ขนาด 1½ × 1 × 6 สูญเสียจากแรงเสียดทานตลับลูกปืนเพียง <strong>0.1 ถึง 0.26 hp</strong> หรือ <strong>3% ถึง 9%</strong> ของกำลังไฟฟ้าที่จุด Shut-off</li><li><strong>การสูญเสียจากกระแสไฟฟ้าวน (Eddy Current Losses) ในตัวเรือนโลหะ:</strong> เกิดเฉพาะปั๊มตัวเรือน Hastelloy หรือสแตนเลส เมื่อตัวนำไฟฟ้าถูกสนามแม่เหล็กหมุนตัดผ่านตลอดเวลา ตัวเรือนนิกเกิลอัลลอยหนา <strong>0.060 นิ้ว</strong> สูญเสียสูงถึง <strong>15% ของพิกัดชุดขัดแม่เหล็ก</strong> ปั๊มที่ใช้ coupling <strong>10 hp</strong> จึงถ่ายความร้อนลงของเหลวตรง ๆ ถึง <strong>1.5 hp หรือราว 1.1 kW</strong> อย่างคงที่</li></ul>
+<p>ตัวเลขนี้เทียบเท่ากับ <strong>ฮีตเตอร์ 1.1 kW ที่เปิดทิ้งไว้ในปั๊มตลอดเวลา</strong> ไม่ขึ้นกับอัตราการไหล ความร้อนระดับนี้ทำให้ของเหลวที่ไหลเพียง <strong>1 gpm</strong> มีอุณหภูมิพุ่งขึ้น <strong>7.5°F</strong> ทันที ไม่ได้มาจากภาระไฮดรอลิกเลย</p>
+<p>ตัวเรือนอโลหะได้เปรียบขาดในประเด็นนี้ เพราะ Eddy Current Loss = 0 ไม่มีความร้อนคงที่มาซ้อนทับความร้อนจากการไหลต่ำ ผู้ที่เลือกตัวเรือนโลหะต้องยอมรับว่าช่วงปลอดภัยด้านอัตราการไหลต่ำสุดแคบกว่า</p>
+<h2 id="h-dry-running-และ-thermal-shock">Dry Running และ Thermal Shock</h2>
+<p>Dry Running และสภาวะที่มีของเหลวเพียงบางส่วน (Semi-dry Running) เป็น <strong>สาเหตุการชำรุดอันดับหนึ่ง</strong> ของปั๊ม Mag Drive แต่กลไกความเสียหายต่างกันตามวัสดุตัวเรือน</p>
+<ul><li><strong>Dry Running ในตัวเรือนโลหะ:</strong> Eddy Currents สร้างความร้อนมหาศาลป้อนเข้าตัวเรือนที่ไม่มีของเหลวระบาย อุณหภูมิพุ่งขึ้นเกือบ <strong>1000°F</strong> ในเวลาอันสั้น ระดับนี้ทำลายแม่เหล็กถาวร (Demagnetize) และทำให้ตัวเรือนเสียรูปทรงอย่างสิ้นเชิง <strong>ห้ามเปิดลองเครื่องสั้น ๆ (Jogging) เพื่อเช็กทิศทางการหมุนของมอเตอร์ในปั๊มตัวเรือนโลหะขณะไม่มีของเหลวโดยเด็ดขาด</strong></li><li><strong>Dry Running ในตัวเรือนอโลหะ:</strong> ไม่มีความร้อนจาก Eddy Currents แต่ความเสี่ยงตกอยู่ที่ <strong>เพลาและตลับลูกปืน</strong> ที่ต้องรับแรงเสียดทานจากการสัมผัสแห้ง (Dry Contact Friction)</li></ul>
+<p>คู่ตลับลูกปืนกับเพลาให้พฤติกรรมต่างกันชัดเจนเมื่อปั๊มขาดน้ำทางดูด (Broken Suction)</p>
+<div class="tblwrap"><table><thead><tr><th>คู่ตลับลูกปืน / เพลา</th><th>พฤติกรรมอุณหภูมิเพลาเมื่อ Dry Running</th><th>ระดับความเสี่ยงและข้อพิจารณา</th></tr></thead><tbody><tr><td>Carbon Bushing กับ Silicon Carbide Shaft</td><td>สัมประสิทธิ์ความเสียดทานแห้งต่ำ อุณหภูมิเพลาค่อย ๆ เพิ่มขึ้นอย่างสม่ำเสมอและช้า</td><td>มีช่วงเวลาปลอดภัย (Forgiving Time) ให้ผู้ปฏิบัติงานหรือระบบตรวจวัดสั่งปิดปั๊มได้ทัน</td></tr><tr><td>Silicon Carbide Bushing กับ SiC Shaft (SiC/SiC)</td><td>สัมประสิทธิ์ความเสียดทานต่ำที่สุดเมื่อเปียก แต่เมื่อแห้งสนิทความเสียดทานพุ่งขึ้นทันทีทันใด</td><td>เกิดอุณหภูมิพุ่งขึ้นแบบฉับพลัน (Instantaneous Temperature Rise) เสี่ยงเพลาล็อกและแตกหักทันที</td></tr></tbody></table></div>
+<p>อ่านเป็นกราฟได้ว่า Carbon/SiC ไล่ขึ้นเป็นเส้นชันต่ำต่อเนื่อง ส่วน SiC/SiC เกือบเป็นเส้นตั้งฉากทันทีที่ฟิล์มของเหลวหมด ระบบที่มี Forgiving Time ยังเปิดโอกาสให้ตรวจพบและสั่งหยุด แต่ระบบที่พุ่งฉับพลันต้องป้องกันเชิงคาดการณ์</p>
+<p>เมื่อเพลาร้อนจัดจากการทำงานแห้งแล้วมีของเหลวเย็นจ่ายเข้ามาทันที วัสดุจะเผชิญ <strong>ช็อกความร้อน (Thermal Shock)</strong> จากการหดตัวกะทันหัน ขีดทนของแต่ละชนิดต่างกันมาก</p>
+<ul><li><strong>อลูมินาเซรามิก (Alumina Ceramic):</strong> ทน Thermal Shock ได้เพียง <strong>200°F</strong></li><li><strong>ซินเทอร์ซิลิคอนคาร์ไบด์ (Sintered Silicon Carbide):</strong> ทนได้สูงถึง <strong>600°F</strong></li></ul>
+<p>ที่ SiC ทนได้สูงกว่ามาจากคุณสมบัติคู่ คือ <strong>สัมประสิทธิ์การขยายตัวทางความร้อนต่ำมาก (Low Thermal Expansion Coefficient)</strong> กับ <strong>การนำความร้อนสูงมาก (High Thermal Conductivity)</strong> ความร้อนจึงกระจายทั่วเนื้อวัสดุเร็ว อุณหภูมิภายในทัดเทียมกัน ความเค้นจากการขยายตัว (Thermal Strains) จึงต่ำจนไม่แตกร้าว</p>
+<p>แม้ผลทดลองในห้องปฏิบัติการจะพบว่าคู่ Carbon/SiC ทนการวิ่งแห้งได้ชั่วระยะหนึ่ง งานจริงยัง <strong>ห้ามปล่อยให้ปั๊ม Mag Drive ทำงานแห้งโดยเด็ดขาด</strong> ด้วยปัจจัยเสี่ยง 5 ประการ</p>
+<ul><li>ปั๊มส่วนใหญ่ยังเป็นตัวเรือนโลหะ ซึ่งพังทลายจากความร้อน 1000°F ของ Eddy Currents ในไม่กี่วินาที</li><li>คราบของเหลวค้างเก่าบนเพลาและตลับลูกปืน สารเคมีที่แห้งเกรอะกรังจะดันค่าสัมประสิทธิ์ความเสียดทานของ Carbon ให้สูงขึ้นจนร้อนรุนแรง</li><li>สารขัดสีและสารแขวนลอยในของเหลวทำลายความเรียบผิว (Surface Finish) ของเพลา SiC จนแรงเสียดทานสูงผิดปกติ</li><li>แรงสั่นสะเทือนจากอุปกรณ์ข้างเคียง อาจตรงกับความถี่ธรรมชาติ (Natural Frequency) ของชิ้นส่วนหมุนขณะแห้ง ทำให้ตลับลูกปืนกระแทกแตกหัก</li><li>ข้อจำกัดของระบบท่อต่อการระบายอากาศ ท่อที่ปิดล็อกทั้งทางส่งและทางดูดกั้นไม่ให้อากาศไหลเวียนมาระบายความร้อนเพลา</li></ul>
+<h2 id="h-ระบบเฝ้าระวังและการกำหนดอัตราการไหลต่ำสุด">ระบบเฝ้าระวังและการกำหนดอัตราการไหลต่ำสุด</h2>
+<p>อุปกรณ์เฝ้าระวังที่เลือกให้ตรงกับปั๊มและกระบวนการ คือชั้นป้องกันที่คุ้มที่สุดสำหรับ Minimum Flow และ Dry Running</p>
+<ul><li><strong>Pressure Switch หรือ Flow Switch:</strong> แม่นยำและน่าเชื่อถือสูง เหมาะกับของเหลวสะอาด และไม่มีข้อจำกัดเรื่องเดินสายไฟฟ้าเข้าไปในพื้นที่อันตราย (Hazardous Area)</li><li><strong>Electrical Current Monitor:</strong> ติดตั้งง่ายในตู้สตาร์ตเตอร์นอกพื้นที่อันตราย แต่มีข้อจำกัดวิกฤต เมื่อมอเตอร์ทำงานต่ำกว่า <strong>50% ของ Rated Load</strong> กระแสจะสูญเสียความไวและไม่ตอบสนองต่อภาระทางกล เพราะกราฟกระแสของ induction motor แบนราบในช่วงภาระต่ำ</li><li><strong>Electrical Power Monitor:</strong> เหมาะที่สุดสำหรับปั๊ม Mag Drive เพราะกำลังไฟฟ้าขาเข้า (kW) ยังไวและแปรเป็นเส้นตรงกับภาระ แม้มอเตอร์ทำงานต่ำกว่า 50% ของ Rated Load จึงแยก Low Flow ออกจาก Dry Running ได้แม่นยำ</li><li><strong>Flowmeter หรือ Differential Temperature Measurement:</strong> วัดอุณหภูมิผลต่างทางเข้า-ทางส่ง เสริมเมื่อต้องแยกอัตราการไหลต่ำมากออกจาก Shut-off ซึ่งกำลังไฟฟ้าของสองสภาวะใกล้กันเกินกว่าที่ Power Monitor จะแยกได้</li></ul>
+<p>การกำหนดอัตราการไหลต่ำสุด (Minimum Continuous Flow Rate) ต้องแยกปัจจัยจำกัดหลักออกเป็น 2 กรณีที่เป็นอิสระต่อกัน</p>
+<ul><li><strong>กรณีจำกัดด้วยแรงในแนวรัศมี (Radial Load Limitation):</strong> ตัวแปรของเหลวที่ต้องใช้คำนวณคือ <strong>ความถ่วงจำเพาะ (S.G.)</strong> เพราะแรงไฮดรอลิกแปรผันตรงกับน้ำหนักของเหลว</li><li><strong>กรณีจำกัดด้วยความร้อนสะสม (Temperature Rise Limitation):</strong> ตัวแปรที่ต้องใช้คือ <strong>ความร้อนจำเพาะ (C_p)</strong> เพราะความสามารถในการดูดซับความร้อนของของเหลวขึ้นกับค่านี้</li></ul>
+<p>ทั้งสองกรณีต้องวิเคราะห์แยกกัน ปั๊มเดียวกันอาจติดเพดานที่แรงแนวรัศมีในระบบหนึ่ง แต่ไปติดเพดานที่ความร้อนในอีกระบบ การวิเคราะห์ให้ถูกกรณีจึงกำหนดอายุตลับลูกปืนจริง</p>
+<h2 id="h-คำถามที่พบบ่อย">คำถามที่พบบ่อย</h2>
+<h3>ตัวเรือนกั้นกักเซรามิกดีกว่าตัวเรือนโลหะจริงหรือ</h3>
+<p>ไม่ใช่ทุกงาน ข้อดีจริงของเซรามิกคือไม่มี Eddy Current จึงไม่มีความร้อน 15% ของพิกัดชุดขัดแม่เหล็กถ่ายลงของเหลว แต่รับแรงดันและอุณหภูมิได้จำกัดกว่าและแตกร้าวได้เมื่อโดน shock งานแรงดันสูงหรือ Heavy Duty จึงยังใช้ Hastelloy หรือสแตนเลส</p>
+<h3>ทำไมปั๊ม Mag Drive วิ่งแห้งแล้วเสียหายเร็ว</h3>
+<p>เพราะไม่มีของเหลวพาความร้อนออก ตัวเรือนโลหะหนา 0.060 นิ้วจะร้อนจาก Eddy Current พุ่งใกล้ 1000°F อย่างรวดเร็ว จนแม่เหล็กเสื่อมและตัวเรือนเสียหายฉับพลัน ตัวเรือนเซรามิกไม่มีภาระนี้ แต่ความเสี่ยงย้ายไปที่แรงเสียดทานของตลับลูกปืนแทน</p>
+<h3>ต้องรักษาอัตราการไหลต่ำสุดเท่าไรจึงปลอดภัย</h3>
+<p>ขึ้นกับกำลังที่สูญเสียในตัวปั๊ม ถ้าปั๊มจ่ายเพียง 1 gpm ความร้อนที่สะสมจะดันอุณหภูมิของเหลวขึ้นราว 7.5°F ต่อรอบการไหลเวียน จึงต้องกำหนดอัตราการไหลต่ำสุดร่วมกับผู้ผลิตและเฝ้าระวังอุณหภูมิของเหลว ไม่ใช่รอจนปั๊มดังหรือสั่น</p>
+<figure class="poster"><a href="img/mag-drive-containment-shell.jpg" target="_blank" rel="noopener"><img src="img/mag-drive-containment-shell.jpg" alt="โปสเตอร์สรุป: Mag Drive: ตัวเรือนกั้นกักโลหะหรือเซรามิก และตลับลูกปืน 4 แบบที่ต้องรู้" loading="lazy"></a><figcaption>โปสเตอร์สรุปบทความ — คลิกเพื่อเปิดรูปเต็ม</figcaption></figure>
+<!-- /prose -->
+<div class="authorbox">
+<div class="av">ป</div>
+<div>
+<h4>ปฏิภาณ สุขเสงี่ยม</h4>
+<p>Sales Engineer — EPS, Siamraj Public Company Limited — เขียนจากงานเลือกปั๊มและแก้ปัญหาหน้างานจริง</p>
+</div></div>
+<div class="cta-art">
+<h3>ให้ทีมวิศวกรช่วยตรวจระบบคุณไหม</h3>
+<p>ส่งข้อมูลท่อดูด ระดับน้ำ และอัตราการไหลมาให้ทีมวิศวกร FlowCore ตรวจ NPSH กับจุดทำงานให้ — ตอบกลับภายในวันทำการ</p>
+<a class="btn-art" href="../index.html#contact">ขอใบเสนอราคา</a>
+<a class="alt" href="../selector.html">ลองเลือกปั๊มเอง</a>
+</div>
+<div class="tags"><span>mag drive</span><span>containment shell</span><span>eddy current</span><span>SiC bearing</span><span>sealless</span><span>ปั๊มไร้ซีล &amp; สารเคมี</span></div>
+</article>
+<aside class="toc"><b>ในบทความนี้</b><a href="#h-จุดกำเนิดของปั๊ม-mag-drive-และเหตุผลที่งานกระบวนการเปลี่ยนมา">จุดกำเนิดของปั๊ม Mag Drive และเหตุผลที่งานกระบวนการเปลี่ยนมาใช้</a><a href="#h-ตัวเรือนกั้นกัก-โลหะกับอโลหะแลกเปลี่ยนอะไรกัน">ตัวเรือนกั้นกัก: โลหะกับอโลหะแลกเปลี่ยนอะไรกัน</a><a href="#h-ตลับลูกปืน-4-รูปแบบและการรับแรงในแนวรัศมี">ตลับลูกปืน 4 รูปแบบและการรับแรงในแนวรัศมี</a><a href="#h-ความร้อนสะสมเมื่ออัตราการไหลต่ำ">ความร้อนสะสมเมื่ออัตราการไหลต่ำ</a><a href="#h-dry-running-และ-thermal-shock">Dry Running และ Thermal Shock</a><a href="#h-ระบบเฝ้าระวังและการกำหนดอัตราการไหลต่ำสุด">ระบบเฝ้าระวังและการกำหนดอัตราการไหลต่ำสุด</a><a href="#h-คำถามที่พบบ่อย">คำถามที่พบบ่อย</a><div class="peers"><b>บทความในหมวดเดียวกัน</b><a href="sealless-pump-selection.html">ปั๊มไร้ซีล: Canned Motor กับ Magnetic Drive ต่างกันตรงไหน และเลือกแบบไหน</a><a href="sealless-hazardous-area.html">ปั๊มไร้ซีลในพื้นที่อันตราย: การแบ่งพื้นที่ตาม NEC และสิ่งที่เปลี่ยนในการเลือกปั๊ม</a><a href="hydrofluoric-acid-pump.html">ปั๊มสำหรับกรดไฮโดรฟลูออริก (HF): วัสดุที่อยู่ไม่ได้ และตัวเลือกที่อยู่ได้</a><a href="magnetic-drive-pump.html">Magnetic Drive Pump: Secondary Containment, ต้นทุนตลอดอายุ และการอ่านอาการเสีย</a></div></aside>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="fbottom" style="border-top:1px solid var(--line);margin-top:40px;padding:22px 0;font-size:13px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px">
+      <span>© 2026 Siamraj Public Company Limited · FlowCore</span>
+      <span>ตัวเลขเส้นโค้งอ้างอิงจากผลทดสอบผู้ผลิต · ควรยืนยันด้วยโปรแกรมเลือกปั๊ม</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

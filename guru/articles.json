@@ -241,6 +241,23 @@
    "file": "guru/internal-recirculation.html"
   },
   {
+   "slug": "mag-drive-containment-shell",
+   "title": "Mag Drive: ตัวเรือนกั้นกักโลหะหรือเซรามิก และตลับลูกปืน 4 แบบที่ต้องรู้",
+   "description": "ปั๊ม Mag Drive ไม่มีซีลก็จริง แต่จุดตายย้ายไปอยู่ที่อื่น ตัวเรือนกั้นกักโลหะทนแรงดันได้สูงแต่เกิด Eddy Current จนร้อนใกล้ 1000°F เมื่อวิ่งแห้ง ขณะที่เซรามิกไม่มี Eddy Current แต่เสี่ยงแตกร้าว บทความนี้เทียบวัสดุตัวเรือน ตลับลูกปืน 4 รูปแบบ และเกณฑ์อัตราการไหลต่ำสุดที่ต้องเฝ้าระวัง",
+   "cluster": "sealless",
+   "cluster_label": "ปั๊มไร้ซีล & สารเคมี",
+   "primary_query": "ตัวเรือนกั้นกัก Mag Drive โลหะกับเซรามิกต่างกันอย่างไร",
+   "cover": "img/mag-drive-containment-shell.jpg",
+   "tags": "mag drive,containment shell,eddy current,SiC bearing,sealless",
+   "order": "42",
+   "date_published": "2026-12-22",
+   "date_modified": "2026-12-22",
+   "author": "ปฏิภาณ สุขเสงี่ยม",
+   "role": "Sales Engineer — EPS, Siamraj Public Company Limited",
+   "read_min": 20,
+   "file": "guru/mag-drive-containment-shell.html"
+  },
+  {
    "slug": "magnetic-coupling",
    "title": "คับปลิ้งแม่เหล็กในปั๊มไร้รัว: แบบ Face-to-Face กับ Co-axial ต่างกันตรงไหน",
    "description": "คับปลิ้งแม่เหล็กคือหัวใจที่ทำให้ปั๊มไม่ต้องมีซีลเพลา — แต่การเลือกแบบ face-to-face หรือ co-axial เปลี่ยนทั้งความยาวเพลา แรงต้าน และจุดที่พังได้ บทความนี้อธิบายการส่งแรงผ่าน containment shell, การเลือกวัสดุ และสภาวะที่คับปลิ้งหลุด",
@@ -373,6 +390,23 @@
    "role": "Sales Engineer — EPS, Siamraj Public Company Limited",
    "read_min": 23,
    "file": "guru/pump-care-storage.html"
+  },
+  {
+   "slug": "pump-curve-flat-vs-steep",
+   "title": "กราฟปั๊ม Flat หรือ Steep: เลือกทรงไหนเมื่อ Static Head เปลี่ยน",
+   "description": "ปั๊มที่จุดทำงานเดียวกันให้ผลต่างกันได้ถ้าทรงกราฟต่างกัน Rise to shutoff 10–20% คือกราฟแบนที่คุมแรงดันนิ่งแต่การไหลแกว่งเมื่อระดับน้ำเปลี่ยน ส่วนกราฟชัน 30% ขึ้นไปคุมการไหลได้แต่แรงดันปิดทางจ่ายสูง บทความนี้ให้เกณฑ์เลือกตามระบบ 3 แบบ พร้อมเช็กลิสต์ก่อนตัดสินใจ",
+   "cluster": "sizing",
+   "cluster_label": "เลือกปั๊ม & Hydraulics",
+   "primary_query": "กราฟปั๊มแบบ flat กับ steep ต่างกันอย่างไร",
+   "cover": "img/pump-curve-flat-vs-steep.jpg",
+   "tags": "pump curve,flat curve,steep curve,rise to shutoff,BEP",
+   "order": "43",
+   "date_published": "2026-12-22",
+   "date_modified": "2026-12-22",
+   "author": "ปฏิภาณ สุขเสงี่ยม",
+   "role": "Sales Engineer — EPS, Siamraj Public Company Limited",
+   "read_min": 15,
+   "file": "guru/pump-curve-flat-vs-steep.html"
   },
   {
    "slug": "pump-curve-operating-point",

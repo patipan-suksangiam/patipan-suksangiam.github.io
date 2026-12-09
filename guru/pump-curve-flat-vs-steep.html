@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>กราฟปั๊ม Flat หรือ Steep: เลือกทรงไหนเมื่อ Static Head เปลี่ยน | Pump Guru — FlowCore</title>
+<meta name="description" content="ปั๊มที่จุดทำงานเดียวกันให้ผลต่างกันได้ถ้าทรงกราฟต่างกัน Rise to shutoff 10–20% คือกราฟแบนที่คุมแรงดันนิ่งแต่การไหลแกว่งเมื่อระดับน้ำเปลี่ยน ส่วนกราฟชัน 30% ขึ้นไปคุมการไหลได้แต่แรงดันปิดทางจ่ายสูง บทความนี้ให้เกณฑ์เลือกตามระบบ 3 แบบ พร้อมเช็กลิสต์ก่อนตัดสินใจ">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+<style>
+.art-hero{padding:44px 0 8px;background:linear-gradient(180deg,#F4F7F9 0%,#fff 100%);border-bottom:1px solid var(--line)}
+.art-hero .eyebrow{display:inline-block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--aqua);font-weight:600;margin-bottom:12px}
+.art-hero h1{font-size:clamp(26px,3.4vw,40px);line-height:1.28;max-width:900px;color:var(--navy)}
+.art-meta{display:flex;flex-wrap:wrap;gap:18px;margin-top:18px;font-size:13px;color:var(--muted)}
+.art-meta .pill{background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-weight:600;color:var(--navy)}
+.crumb{font-size:13px;color:var(--muted);padding:16px 0 0}
+.crumb a{color:var(--blue)}
+.art-wrap{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:48px;padding:36px 0 64px;align-items:start}
+@media(max-width:900px){.art-wrap{grid-template-columns:1fr;gap:24px} aside.toc{display:none}}
+article.prose{max-width:760px;font-size:16.5px}
+article.prose h2{margin:38px 0 14px;font-size:clamp(20px,2.2vw,26px);line-height:1.35;color:var(--navy);scroll-margin-top:90px}
+article.prose h3{margin:26px 0 10px;font-size:18px;color:var(--navy)}
+article.prose p{margin:0 0 16px}
+article.prose>p:first-of-type{font-size:17.5px;background:#F4F7F9;border-left:3px solid var(--aqua);padding:16px 20px;border-radius:0 4px 4px 0}
+article.prose ul,article.prose ol{margin:0 0 18px 22px}
+article.prose li{margin-bottom:8px}
+article.prose blockquote{margin:0 0 18px;padding:12px 18px;border-left:3px solid var(--blue-brand);background:#F4F7F9;color:#33475a}
+article.prose code{font-family:"IBM Plex Mono",monospace;font-size:.92em;background:#EEF3F7;padding:1px 6px;border-radius:3px}
+article.prose pre{background:#0F2233;color:#E8F0F6;padding:16px;border-radius:5px;overflow-x:auto;margin:0 0 18px}
+article.prose pre code{background:none;color:inherit;padding:0}
+.tblwrap{overflow-x:auto;margin:0 0 22px;border:1px solid var(--line);border-radius:5px}
+article.prose table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:420px}
+article.prose th{background:var(--navy);color:#fff;text-align:left;padding:10px 14px;font-weight:600}
+article.prose td{padding:9px 14px;border-top:1px solid var(--line)}
+article.prose tbody tr:nth-child(even){background:#FAFCFD}
+aside.toc{position:sticky;top:96px;font-size:13.5px;border-left:1px solid var(--line);padding-left:18px}
+aside.toc b{display:block;margin-bottom:10px;color:var(--navy);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+aside.toc a{display:block;padding:5px 0;color:var(--muted);line-height:1.45;border-left:2px solid transparent;padding-left:10px;margin-left:-12px}
+aside.toc a:hover{color:var(--blue);border-left-color:var(--aqua)}
+.authorbox{margin:40px 0 0;padding:20px;border:1px solid var(--line);border-radius:6px;background:#fff;display:flex;gap:16px;align-items:flex-start}
+.authorbox .av{flex:0 0 52px;height:52px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:18px}
+.authorbox h4{font-size:15px;color:var(--navy);margin-bottom:4px}
+.authorbox p{font-size:13.5px;color:var(--muted);margin:0}
+.cta-art{margin:36px 0 0;padding:26px;border-radius:6px;background:var(--navy);color:#fff}
+.cta-art h3{color:#fff;margin:0 0 8px;font-size:20px}
+.cta-art p{color:#C9D6E2;font-size:14.5px;margin:0 0 16px}
+.cta-art .btn-art{display:inline-flex;align-items:center;height:42px;padding:0 20px;border-radius:4px;background:var(--aqua);color:#fff;font-weight:600;font-size:14.5px;margin-right:10px}
+.cta-art a.alt{color:#fff;text-decoration:underline;font-size:14.5px}
+.tags{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-size:12.5px;background:#EEF3F7;color:#33475a;border-radius:999px;padding:4px 12px}
+.art-band{background:#EEF3F7;border-bottom:1px solid var(--line);overflow:hidden}
+.art-band img{display:block;width:100%;height:clamp(190px,26vw,360px);object-fit:cover;object-position:center 18%}
+.poster{margin:40px 0 0;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fff}
+.poster img{display:block;width:100%;height:auto}
+.poster figcaption{font-size:13px;color:var(--muted);padding:10px 14px;border-top:1px solid var(--line);background:#FAFCFD}
+.fig{margin:0 0 22px}
+.fig img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:5px}
+.fig figcaption{font-size:13px;color:var(--muted);padding-top:8px}
+.peers{margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+.peers b{display:block;margin-bottom:8px;color:var(--navy);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.peers a{display:block;padding:4px 0;color:var(--muted);font-size:13px;line-height:1.45}
+.peers a:hover{color:var(--blue)}
+</style>
+<!-- calc-assets -->
+<!-- ai-layer:start (generated by scripts/build_ai_layer.py) -->
+<!-- AI/LLM layer: llms.txt · llms-full.txt · md/ · JSON-LD -->
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta name="author" content="Siamraj Public Company Limited">
+<link rel="alternate" type="text/markdown" href="../md/guru/pump-curve-flat-vs-steep.md">
+<link rel="canonical" href="https://www.flowcore-waterpump.com/guru/pump-curve-flat-vs-steep.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="FlowCore — Siamraj PLC">
+<meta property="og:title" content="กราฟปั๊ม Flat หรือ Steep: เลือกทรงไหนเมื่อ Static Head เปลี่ยน | Pump Guru — FlowCore">
+<meta property="og:description" content="ปั๊มที่จุดทำงานเดียวกันให้ผลต่างกันได้ถ้าทรงกราฟต่างกัน Rise to shutoff 10–20% คือกราฟแบนที่คุมแรงดันนิ่งแต่การไหลแกว่งเมื่อระดับน้ำเปลี่ยน ส่วนกราฟชัน 30% ขึ้นไปคุมการไหลได้แต่แรงดันปิดทางจ่ายสูง บทความนี้ให้เกณฑ์เลือกตามระบบ 3 แบบ พร้อมเช็กลิสต์ก่อนตัดสินใจ">
+<meta property="og:url" content="https://www.flowcore-waterpump.com/guru/pump-curve-flat-vs-steep.html">
+<meta property="og:image" content="https://www.flowcore-waterpump.com/guru/img/pump-curve-flat-vs-steep.jpg">
+<meta name="twitter:image" content="https://www.flowcore-waterpump.com/guru/img/pump-curve-flat-vs-steep.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="กราฟปั๊ม Flat หรือ Steep: เลือกทรงไหนเมื่อ Static Head เปลี่ยน | Pump Guru — FlowCore">
+<meta name="twitter:description" content="ปั๊มที่จุดทำงานเดียวกันให้ผลต่างกันได้ถ้าทรงกราฟต่างกัน Rise to shutoff 10–20% คือกราฟแบนที่คุมแรงดันนิ่งแต่การไหลแกว่งเมื่อระดับน้ำเปลี่ยน ส่วนกราฟชัน 30% ขึ้นไปคุมการไหลได้แต่แรงดันปิดทางจ่ายสูง บทความนี้ให้เกณฑ์เลือกตามระบบ 3 แบบ พร้อมเช็กลิสต์ก่อนตัดสินใจ">
+<link rel="alternate" type="application/rss+xml" title="Pump Guru — FlowCore" href="https://www.flowcore-waterpump.com/feed.xml">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://www.flowcore-waterpump.com/#organization",
+   "name": "Siamraj Public Company Limited",
+   "alternateName": "FlowCore",
+   "email": "pump@siamrajplc.com",
+   "telephone": "02 743 5010",
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "289/9 Moo 10, Old Rain Way Road, Samrong, Phrapradaeng, Samutprakarn 10130",
+    "addressLocality": "Samut Prakan",
+    "addressCountry": "TH"
+   },
+   "url": "https://www.flowcore-waterpump.com/"
+  },
+  {
+   "@type": "BlogPosting",
+   "headline": "กราฟปั๊ม Flat หรือ Steep: เลือกทรงไหนเมื่อ Static Head เปลี่ยน",
+   "description": "ปั๊มที่จุดทำงานเดียวกันให้ผลต่างกันได้ถ้าทรงกราฟต่างกัน Rise to shutoff 10–20% คือกราฟแบนที่คุมแรงดันนิ่งแต่การไหลแกว่งเมื่อระดับน้ำเปลี่ยน ส่วนกราฟชัน 30% ขึ้นไปคุมการไหลได้แต่แรงดันปิดทางจ่ายสูง บทความนี้ให้เกณฑ์เลือกตามระบบ 3 แบบ พร้อมเช็กลิสต์ก่อนตัดสินใจ",
+   "inLanguage": "th-TH",
+   "datePublished": "2026-12-22",
+   "dateModified": "2026-12-22",
+   "author": {
+    "@type": "Person",
+    "name": "ปฏิภาณ สุขเสงี่ยม",
+    "jobTitle": "Sales Engineer — EPS, Siamraj Public Company Limited",
+    "worksFor": {
+     "@id": "https://www.flowcore-waterpump.com/#organization"
+    }
+   },
+   "publisher": {
+    "@id": "https://www.flowcore-waterpump.com/#organization"
+   },
+   "articleSection": "เลือกปั๊ม & Hydraulics",
+   "keywords": "กราฟปั๊มแบบ flat กับ steep ต่างกันอย่างไร",
+   "isPartOf": {
+    "@id": "https://www.flowcore-waterpump.com/guru/#blog"
+   },
+   "audience": {
+    "@type": "Audience",
+    "audienceType": "Thai engineers and maintenance technicians",
+    "geographicArea": {
+     "@type": "Country",
+     "name": "Thailand"
+    }
+   },
+   "about": [
+    {
+     "@type": "Thing",
+     "name": "Centrifugal pump"
+    },
+    {
+     "@type": "Thing",
+     "name": "Net positive suction head"
+    }
+   ],
+   "image": [
+    "https://www.flowcore-waterpump.com/guru/img/pump-curve-flat-vs-steep.jpg"
+   ],
+   "@id": "https://www.flowcore-waterpump.com/guru/pump-curve-flat-vs-steep.html#article",
+   "url": "https://www.flowcore-waterpump.com/guru/pump-curve-flat-vs-steep.html",
+   "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://www.flowcore-waterpump.com/guru/pump-curve-flat-vs-steep.html"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "inLanguage": "th-TH",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Rise to shutoff เท่าไรจึงเรียกว่ากราฟแบน",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "กราฟแบนมี Rise to shutoff ราว 10% ถึง 20% เช่น shutoff 100 ft จ่ายสูงสุดที่ 110 ถึง 120 ft ส่วนกราฟชันมีค่า 30% ขึ้นไป ตัวเลขนี้คำนวณจากเฮดที่ปิดทางจ่ายเทียบค่าเฮดที่จุดออกแบบ จึงใช้ตัดสินทรงกราฟได้ก่อนเปิดแคตตาล็อก"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "ระดับน้ำในถังแกว่งควรใช้กราฟแบบไหน",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "ถ้าต้องการรักษาอัตราการไหลให้คงที่เมื่อระดับน้ำเปลี่ยน ให้กราฟชันเพราะเฮดเปลี่ยนมากแต่ Q ขยับน้อย แต่ถ้าปัญหาคือแรงดันเกินขีดท่อและวาล์ว กราฟแบนให้แรงดันปิดทางจ่ายต่ำกว่าและแลกมาด้วยการไหลที่แกว่งมากกว่า"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "กราฟแบนมีข้อเสียที่ต้องระวังอะไร",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "ข้อเสียหลักคือ Larger Flow Variations ทำให้จุดทำงานไหลออกไปไกลจาก BEP เมื่อระบบเปลี่ยน ต้องเช็ก NPSHa ที่อัตราการไหลสูงสุดและกำลังมอเตอร์ที่ปลายกราฟ เพราะปั๊มที่ประหยัดตอนออกแบบอาจกินไฟมากเมื่อระบบหลุดจากจุดที่คิดไว้"
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://www.flowcore-waterpump.com/index.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Pump Guru — กราฟปั๊ม Flat หรือ Steep: เลือกทรงไหนเมื่อ Static Head เปลี่ยน",
+     "item": "https://www.flowcore-waterpump.com/guru/pump-curve-flat-vs-steep.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<!-- ai-layer:end -->
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="../index.html"><img src="../flowcore-logo.png" alt="FlowCore"></a>
+    <nav class="nav-links">
+      <a href="../index.html#products">ผลิตภัณฑ์</a>
+      <a href="../selector.html">โปรแกรมเลือกปั๊ม</a>
+      <a href="../tdh.html">คำนวณ TDH</a>
+      <a href="index.html">Pump Guru</a>
+      <a href="calculators.html">เครื่องมือคำนวณ</a>
+      <a href="../index.html#contact">ติดต่อ</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-ghost" href="../index.html#contact">ขอใบเสนอราคา</a>
+      <a class="btn btn-primary" href="../selector.html">เลือกปั๊ม</a>
+    </div>
+  </div>
+</header>
+
+<div class="art-hero"><div class="wrap">
+<div class="crumb"><a href="../index.html">หน้าแรก</a> › <a href="index.html">Pump Guru</a> › <a href="index.html#c-sizing">เลือกปั๊ม &amp; Hydraulics</a></div>
+<span class="eyebrow" style="margin-top:18px">เลือกปั๊ม &amp; Hydraulics</span>
+<h1>กราฟปั๊ม Flat หรือ Steep: เลือกทรงไหนเมื่อ Static Head เปลี่ยน</h1>
+<div class="art-meta">
+<span class="pill">เลือกปั๊ม &amp; Hydraulics</span>
+<span>อ่านประมาณ 15 นาที</span>
+<span>โดย ปฏิภาณ สุขเสงี่ยม</span>
+<span>ปรับปรุง 2026-12-22</span>
+</div>
+</div></div>
+
+<div class="wrap art-wrap">
+<article class="prose">
+<h2 id="h-rise-to-shutoff-ตัวเลขเดียวที่บอกทรงกราฟปั๊ม">Rise to Shutoff: ตัวเลขเดียวที่บอกทรงกราฟปั๊ม</h2>
+<p>ปั๊มเหวี่ยงทุกตัวมีกราฟ Head–Capacity ของตัวเอง และสิ่งที่ทำให้กราฟแต่ละลูกมี "ทรง" ต่างกันไม่ได้อยู่ที่จุดพิกัดใช้งานเพียงจุดเดียว แต่อยู่ที่ระยะห่างระหว่างจุดนั้นกับจุดปิดวาล์วทางจ่าย (Shutoff) เมื่อวาล์วทางจ่ายปิดสนิท อัตราการไหลเป็นศูนย์ (Zero Flow) เฮดที่ปั๊มสร้างได้ ณ สภาวะนั้นเรียกว่า Shutoff Head หรือแรงดันปิดทางจ่าย และแรงดันรวมที่กระทำกับผนังท่อกับตัววาล์วจะเท่ากับ Pump Differential Head at Shutoff บวกกับแรงดันทางดูด (Suction Pressure) ไม่ใช่ค่าเดียวกับที่อ่านได้จากกราฟปั๊ม</p>
+<p>ตัวเลขที่ใช้วัดความชันของกราฟคือ เปอร์เซ็นต์การเพิ่มขึ้นของเฮดไปยังจุด Shutoff (Percentage Rise to Shutoff) คำนวณจากส่วนต่างระหว่างเฮดที่จุดปิดวาล์วกับเฮดที่จุดพิกัด หารด้วยเฮดที่จุดพิกัด</p>
+<p><code>Rise to shutoff (%) = (Head_shutoff − Head_rated) ÷ Head_rated × 100</code></p>
+<p>กราฟแบบราบ (Flat Curve) มีค่า Rise to shutoff ประมาณ 10% ถึง 20% ของเฮดที่จุดพิกัด ปั๊มที่ออกแบบให้ทำงานที่ 100 ft จึงมี Shutoff Head อยู่ราว 110 ft ถึง 120 ft เท่านั้น กราฟแบบชัน (Steep Curve) มีค่าสูงกว่านั้นชัดเจน เช่น 30% ขึ้นไป เส้นกราฟจึงลาดชันกว่ากันมากเมื่อวางเทียบในสเกลเดียวกัน</p>
+<p>ค่าเปอร์เซ็นต์นี้ไม่ได้เป็นแค่คำอธิบายรูปร่างกราฟ แต่กำหนดพฤติกรรมสองอย่างพร้อมกัน คือปั๊มจะเปลี่ยนอัตราการไหลมากแค่ไหนเมื่อระบบขยับ และแรงดันตอนปิดวาล์วจะกดท่อกับวาล์วหนักแค่ไหน สองข้อนี้คือเกณฑ์ที่ใช้ตัดสินว่าจะเลือกทรงไหนให้ระบบหนึ่งๆ</p>
+<h2 id="h-ระบบน้ำ-3-แบบที่ท้าให้กราฟปั๊มเปลี่ยนรูป">ระบบน้ำ 3 แบบที่ท้าให้กราฟปั๊มเปลี่ยนรูป</h2>
+<p>กราฟระบบ (System Head Curve) พล็อตความต้องการเฮดของระบบที่อัตราการไหลต่างๆ องค์ประกอบมีสองส่วน: แรงดันสถิตรวม (Total Static Head, Hs) ซึ่งเป็นความต่างระดับของเหลวระหว่างฝั่งดูดกับฝั่งจ่าย และไม่เปลี่ยนตามอัตราการไหล กับแรงเสียดทานในระบบ ซึ่งเกิดจากการไหลผ่านความขรุขระของผนังท่อ ข้อต่อ วาล์ว และอุปกรณ์ต่างๆ โดยเพิ่มขึ้นเป็นสัดส่วนกำลังสองเมื่ออัตราการไหลเพิ่ม</p>
+<p>สัดส่วนของสองส่วนนี้ต่างกันในแต่ละระบบ ทำให้กราฟระบบออกมา 3 ทรง และทรงของกราฟระบบเป็นตัวกำหนดว่ากราฟปั๊มแบบไหนจะเข้ากัน</p>
+<div class="tblwrap"><table><thead><tr><th>ประเภทระบบ</th><th>นิยาม</th><th>ลักษณะกราฟระบบ</th><th>กราฟปั๊มที่เหมาะ</th></tr></thead><tbody><tr><td>ระบบที่มีเฉพาะแรงเสียดทาน (All Friction Loss)</td><td>ความต้องการเฮดทั้งหมดเกิดจากความสูญเสียเนื่องจากแรงเสียดทานในระบบท่อเพียงอย่างเดียว</td><td>เริ่มจากจุดกำเนิด (Zero Flow, Zero Head) แล้วโค้งสูงขึ้นตามอัตราการไหล</td><td>Flat Curve ที่มี Rise to shutoff 10% ถึง 20%</td></tr><tr><td>ระบบที่แรงดันสถิตเป็นตัวหลัก (Static Dominated)</td><td>ความต้องการเฮดเกือบทั้งหมดมาจากความต่างระดับ ความเสียดทานในท่อมีน้อยจนแทบไม่มีผลต่อทรงกราฟ</td><td>เส้นเกือบตั้งฉากที่ค่า Hs ไม่ขยับตามอัตราการไหล</td><td>Steep Curve เพราะเฮดเปลี่ยนมากแต่ Q ขยับน้อย</td></tr><tr><td>ระบบผสม (Combination)</td><td>ความต้องการเฮดเป็นผลรวมของความต่างระดับ (Hs) และความสูญเสียจากแรงเสียดทาน</td><td>เริ่มที่ค่า Hs บนแกน Head ณ อัตราการไหลศูนย์ แล้วจึงโค้งสูงขึ้นตามอัตราการไหล</td><td>Flat Curve เมื่อแรงดันสถิตค่อนข้างคงที่ และ Steep Curve เมื่อระดับน้ำผันผวนและต้องการรักษาอัตราการไหล</td></tr></tbody></table></div>
+<p>อ่านตารางให้เป็นภาพเดียว ระบบที่มีแต่แรงเสียดทานกราฟเริ่มที่จุดกำเนิดเพราะไม่มีระดับความสูงให้ต้องเอาชนะ ระบบที่แรงดันสถิตเป็นตัวหลักกราฟเกือบเป็นเส้นตั้งฉากเพราะความต้องการเฮดแทบไม่ขยับตามอัตราการไหล ส่วนระบบผสมกราฟเริ่มที่ Hs บนแกน Head ณ อัตราการไหลศูนย์ แล้วจึงโค้งขึ้นตามแรงเสียดทาน</p>
+<p>แถวล่างของตารางคือจุดที่เปลี่ยนเกม เมื่อระดับน้ำในถังทางดูดเปลี่ยน ค่า Hs ของระบบผสมจะเปลี่ยนตาม เกิดเป็นชุดกราฟระบบ (Range of System Head Curves) ที่เลื่อนขึ้นลงทั้งชุด ไม่ใช่เส้นเดียวอีกต่อไป ปั๊มตัวเดียวจึงต้องรับมือกับจุดตัดที่ย้ายที่ทุกครั้งที่ระดับน้ำขยับ</p>
+<p>ผลคือระบบเดียวกันอาจต้องการปั๊มคนละทรงในแต่ละช่วงเวลา และปั๊มที่เลือกจากจุดทำงานเดียว ณ ระดับน้ำระดับหนึ่ง อาจไม่ใช่ปั๊มที่คุมระบบได้ตลอดช่วงระดับน้ำที่เกิดขึ้นจริง</p>
+<h2 id="h-flat-curve-กับ-steep-curve-เมื่อ-static-head-เปลี่ยน">Flat Curve กับ Steep Curve เมื่อ Static Head เปลี่ยน</h2>
+<p>เมื่อกราฟระบบเลื่อนขึ้นลง จุดตัดจะไต่ไปตามเส้นกราฟปั๊ม ความชันของกราฟปั๊มคือตัวกำหนดว่าการไต่นั้นกินระยะในแนวอัตราการไหลมากแค่ไหน กราฟราบที่มีเฮดเปลี่ยนเพียงเล็กน้อยตลอดช่วงการไหล จุดตัดต้องเลื่อนออกไปไกลในแนว Q เพื่อหาเฮดที่ตรงกับระบบใหม่ ขณะที่กราฟชันตอบสนองตรงกันข้าม คือเฮดเปลี่ยนมากแต่ Q ขยับน้อย</p>
+<div class="tblwrap"><table><thead><tr><th>คุณลักษณะ</th><th>ข้อดี (Advantages)</th><th>ข้อเสีย (Disadvantages)</th></tr></thead><tbody><tr><td>กราฟแบบราบ (Flat Curve)</td><td>Low Shutoff Pressure: แรงดันปิดทางจ่ายต่ำ ลดความเสี่ยงที่แรงดันจะเกินขีดจำกัดความปลอดภัยของท่อและวาล์ว · Small Operating Pressure Differences: แรงดันใช้งานเปลี่ยนแปลงน้อยมากเมื่อจุดทำงานขยับตามกราฟระบบ</td><td>Larger Flow Variations: เกิดการแกว่งของอัตราการไหลสูง เมื่อระดับน้ำในถังทางดูดผันผวน</td></tr><tr><td>กราฟแบบชัน (Steep Curve)</td><td>Smaller Flow Variations: อัตราการไหลเปลี่ยนแปลงน้อยกว่ามากเมื่อแรงดันสถิตผันผวน ทำให้ควบคุมปริมาณน้ำได้เสถียร · Additional Head Margin: มีแรงดันสำรองรองรับกรณีแรงดันสถิตของระบบเพิ่มขึ้นเกินคาด</td><td>High Shutoff Pressure: สร้างแรงดัน Shutoff สูง ต้องใช้ท่อและอุปกรณ์ที่ทนแรงดันได้สูงขึ้น · Larger Head Variations: แรงดันใช้งานเปลี่ยนแปลงมากเมื่อจุดทำงานขยับ</td></tr></tbody></table></div>
+<p>ข้อดีและข้อเสียข้างต้นเป็นคนละด้านของเหรียญเดียวกัน Flat Curve ให้แรงดันนิ่งและแรงดันปิดวาล์วต่ำ แต่ยอมแลกด้วยอัตราการไหลที่แกว่งเมื่อระดับน้ำเปลี่ยน Steep Curve รักษาอัตราการไหลให้เสถียรและมี Head Margin เหลือ แต่แลกด้วยแรงดันตอนปิดวาล์วที่สูงขึ้นมากและแรงดันใช้งานที่เปลี่ยนตามระดับน้ำ</p>
+<p>ผลหน้างานที่ต้องคิดล่วงหน้า ถ้าถังทางดูดกว้างและระดับน้ำขึ้นลงหลายเมตร ปลายทางเป็นกระบวนการที่ต้องการปริมาณน้ำสม่ำเสมอ กราฟราบจะทำให้ปั๊มวิ่งขึ้นลงตามระดับน้ำจนควบคุมปริมาณน้ำยาก แต่ถ้าท่อและวาล์วเป็นคลาสแรงดันเดิมที่เผื่อไว้ไม่มาก การเปลี่ยนไปใช้กราฟชันเพื่อแลกความเสถียรของอัตราการไหลอาจทำให้แรงดันตอนปิดวาล์วเกินพิกัดของอุปกรณ์ที่มีอยู่ ต้องเช็กสองด้านพร้อมกัน ไม่ใช่ดูด้านเดียว</p>
+<p>อีกจุดที่มักถูกมองข้ามคือทิศทางการเปลี่ยนระดับน้ำไม่ได้สำคัญเท่าขนาดของช่วงที่เปลี่ยน กราฟระบบจะเลื่อนขึ้นเมื่อระดับน้ำทางดูดลดลง และเลื่อนลงเมื่อระดับน้ำสูงขึ้น แต่ผลต่อเนื่องกับจุดทำงานเหมือนกัน คือจุดตัดวิ่งไปมาตามเส้นกราฟปั๊มตลอดเวลาที่ปั๊มเดินอยู่ ช่วงที่กว้างที่สุดของระดับน้ำจึงเป็นตัวกำหนดว่าปั๊มต้องรับสภาวะที่สุดโต่งแค่ไหน ไม่ใช่ระดับน้ำปกติที่ใช้ตอนออกแบบ</p>
+<h2 id="h-เลือกทรงกราฟให้ตรงกับระบบ">เลือกทรงกราฟให้ตรงกับระบบ</h2>
+<p>หลักเลือกทรงกราฟจับที่คำถามเดียวว่า อะไรสำคัญกว่ากันระหว่างการจำกัดแรงดันสูงสุด กับการรักษาอัตราการไหลให้คงที่ คำตอบเปลี่ยนตามระบบ ไม่มีทรงไหนดีกว่ากันทุกกรณี</p>
+<ul><li><strong>ระบบที่มีเฉพาะแรงเสียดทาน (All Friction Loss System):</strong> เลือก Flat Curve ที่มี Rise to shutoff อยู่ในช่วง 10% ถึง 20% เพื่อจำกัดแรงดันส่วนเกินขณะปิดวาล์วทางจ่ายให้ต่ำที่สุด และป้องกันความเสียหายต่อระบบท่อ</li><li><strong>ระบบที่มีแรงดันสถิตคงที่ (Constant Static Head System):</strong> หากไม่มีการเปลี่ยนแปลงของระดับน้ำทางดูด การใช้ Flat Curve ให้ความเสถียรด้านแรงดันใช้งานสูง และลดภาระโครงสร้างท่อ</li><li><strong>ระบบที่ระดับน้ำทางดูดเปลี่ยนแปลงสูง (Suction Tank Level Variations):</strong> หากถังทางดูดมีช่วงระดับน้ำผันผวนกว้าง ให้เลือก Steep Curve เมื่อกระบวนการต้องการอัตราการไหลที่ค่อนข้างคงที่และต้องการ Head Margin สำรอง หรือเลือก Flat Curve เมื่อข้อจำกัดของระบบเน้นการจำกัดแรงดันสูงสุดไม่ให้กระทบอุปกรณ์เดิม</li></ul>
+<p>ในทางปฏิบัติ ระบบที่ระดับน้ำแกว่งมักไม่ได้มีคำตอบเดียว การเลือก Steep Curve จะย้ายปัญหาไปที่แรงดันปิดวาล์วและภาระของท่อ ส่วนการเลือก Flat Curve จะย้ายปัญหาไปที่อัตราการไหลที่ไม่นิ่ง สิ่งที่ช่วยตัดสินได้จริงคือการเอาข้อมูลระดับน้ำต่ำสุดและสูงสุดมาวาดเป็นชุดกราฟระบบ แล้วดูว่าช่วง Q ที่เป็นไปได้กว้างแค่ไหน และเฮดสูงสุดที่เกิดขึ้นอยู่ในคลาสแรงดันของท่อหรือไม่</p>
+<h2 id="h-เรขาคณิตใบพัด-ความชันถูกกำหนดตั้งแต่ชั้นออกแบบ">เรขาคณิตใบพัด: ความชันถูกกำหนดตั้งแต่ชั้นออกแบบ</h2>
+<p>ความชันของกราฟไม่ได้เกิดจากความบังเอิญตอนหล่อเรือนปั๊ม แต่ถูกกำหนดจากเรขาคณิตทางด้านจ่ายของใบพัด (Impeller Discharge Geometry) ซึ่งมีปัจจัยกายภาพหลักสามอย่าง คือ จำนวนใบพัด (Number of Vanes) มุมทางออกของใบพัด (Vane Discharge Angle) และความกว้างทางออกของใบพัด (b2)</p>
+<p>การปรับแต่งเพื่อให้ได้ Rise to shutoff ตามที่ต้องการมีสองกลยุทธ์หลัก กลยุทธ์แรกคือเปลี่ยนจำนวนใบพัดและมุมทางออกเพื่อปรับความชัน พร้อมปรับความกว้างทางออก b2 ชดเชย เพื่อรักษาอัตราการไหล ณ จุดประสิทธิภาพสูงสุด (BEP Capacity) ให้อยู่ที่ตำแหน่งเดิม กลยุทธ์ที่สองคือล็อกมุมทางออกและ b2 ไว้ แล้วเปลี่ยนเฉพาะจำนวนใบพัดเพื่อปรับความชันของกราฟ</p>
+<p>ความต่างของสองกลยุทธ์นี้สำคัญตอนคุยกับผู้ผลิต ถ้าต้องการคงจุดทำงานเดิมไว้และเปลี่ยนแค่ความชัน ต้องถามให้ชัดว่าเขาชดเชย b2 หรือไม่ เพราะการเปลี่ยนจำนวนใบพัดอย่างเดียวจะลาก BEP ไปด้วย ทำให้จุดที่เคยเดินอยู่ไม่ใช่จุดประสิทธิภาพสูงสุดอีกต่อไป และกำลังที่ใช้ต่อหน่วยปริมาณน้ำจะสูงขึ้นโดยไม่จำเป็น</p>
+<h2 id="h-bep-และการปรับขนาดทางชลศาสตร์">BEP และการปรับขนาดทางชลศาสตร์</h2>
+<p>อัตราการไหล ณ จุดประสิทธิภาพสูงสุด (Best Efficiency Point, BEP Capacity) ถูกกำหนดร่วมกันระหว่างเรขาคณิตทางด้านจ่ายของใบพัดกับพื้นที่คอวอลูต (Volute Throat Area) ของเรือนปั๊ม สองอย่างนี้จึงต้องถูกออกแบบให้สอดคล้องกันตั้งแต่ต้น ไม่ใช่ปรับทีหลังแบบแยกส่วน</p>
+<p>ในทางปฏิบัติ วิศวกรสามารถเลื่อนอัตราการไหล ณ จุด BEP ขึ้นหรือลงได้ โดยปรับสัดส่วนความเร็วของของเหลวที่ออกจากใบพัดต่อความเร็วของของเหลวที่เข้าสู่คอวอลูต (Ratio of Liquid Velocity Leaving the Impeller to Liquid Velocity Entering the Volute Throat) กลไกนี้ทำให้โรงงานผู้ผลิตปรับขนาดทางชลศาสตร์ (Hydraulically Upsize หรือ Downsize) ของปั๊มที่มีอยู่เดิมได้ โดยไม่ต้องหล่อหรือเปลี่ยนเรือนปั๊มใหม่ทั้งหมด</p>
+<p>คุณค่าของมันอยู่ที่การย้าย BEP ให้ตรงกับอัตราการไหลใช้งานปกติ (Normal Operating Capacity) ปั๊มที่เดินห่างจาก BEP ไม่ว่าจะทางขวาหรือทางซ้ายจะสูญเสียประสิทธิภาพและรับแรงในแนวรัศมีเพิ่มขึ้น การปรับขนาดทางชลศาสตร์จึงเป็นการแก้ที่ตัวไฮดรอลิกโดยตรง แทนการแก้ที่วาล์วหรือการหรี่การไหล ซึ่งเป็นการทิ้งพลังงานไปกับความต้านทานที่สร้างขึ้นเอง</p>
+<p>ในทางกลับกัน การปรับขนาดทางชลศาสตร์ไม่ใช่การเปลี่ยนกำลังขับหรือความเร็วรอบ และไม่ได้แก้ปัญหาที่ต้นเหตุมาจากระบบ เช่น ระดับน้ำที่แกว่งหรือท่อที่ตัน การเลือกทรงกราฟและเลือก BEP ให้ตรงเป็นคนละชั้นของการตัดสินใจ แต่ต้องตอบให้สอดกัน</p>
+<h2 id="h-เช็กลิสต์ก่อนตัดสินใจเลือกทรงกราฟ">เช็กลิสต์ก่อนตัดสินใจเลือกทรงกราฟ</h2>
+<ul><li>คำนวณ Rise to shutoff ของปั๊มที่เสนอ และเทียบแรงดันปิดวาล์วรวม (Pump Differential Head at Shutoff + Suction Pressure) กับแรงดันปลอดภัยในการทำงาน (Safe Working Pressure) ของท่อและวาล์ว ไม่ใช่เทียบเฉพาะเฮดที่จุดพิกัด</li><li>วาดชุดกราฟระบบจากระดับน้ำต่ำสุดและสูงสุดที่เกิดขึ้นจริง ไม่ใช่ระดับน้ำออกแบบระดับเดียว แล้วดูว่าช่วง Q ที่จุดตัดกวาดไปนั้นกว้างเท่าไร</li><li>ตรวจว่าแรงดันใช้งานสูงสุดที่เกิดในระบบยังอยู่ในคลาสของอุปกรณ์เดิมหรือไม่ ก่อนตัดสินใจเปลี่ยนไปใช้กราฟชันเพื่อแลกความเสถียรของอัตราการไหล</li><li>ถามผู้ผลิตว่า BEP Capacity อยู่ที่เท่าไร และถ้ามีการปรับความชันกราฟ เขาปรับ b2 ชดเชยหรือไม่ เพื่อไม่ให้จุดทำงานเดิมหลุดออกจาก BEP</li></ul>
+<h2 id="h-คำถามที่พบบ่อย">คำถามที่พบบ่อย</h2>
+<h3>Rise to shutoff เท่าไรจึงเรียกว่ากราฟแบน</h3>
+<p>กราฟแบนมี Rise to shutoff ราว 10% ถึง 20% เช่น shutoff 100 ft จ่ายสูงสุดที่ 110 ถึง 120 ft ส่วนกราฟชันมีค่า 30% ขึ้นไป ตัวเลขนี้คำนวณจากเฮดที่ปิดทางจ่ายเทียบค่าเฮดที่จุดออกแบบ จึงใช้ตัดสินทรงกราฟได้ก่อนเปิดแคตตาล็อก</p>
+<h3>ระดับน้ำในถังแกว่งควรใช้กราฟแบบไหน</h3>
+<p>ถ้าต้องการรักษาอัตราการไหลให้คงที่เมื่อระดับน้ำเปลี่ยน ให้กราฟชันเพราะเฮดเปลี่ยนมากแต่ Q ขยับน้อย แต่ถ้าปัญหาคือแรงดันเกินขีดท่อและวาล์ว กราฟแบนให้แรงดันปิดทางจ่ายต่ำกว่าและแลกมาด้วยการไหลที่แกว่งมากกว่า</p>
+<h3>กราฟแบนมีข้อเสียที่ต้องระวังอะไร</h3>
+<p>ข้อเสียหลักคือ Larger Flow Variations ทำให้จุดทำงานไหลออกไปไกลจาก BEP เมื่อระบบเปลี่ยน ต้องเช็ก NPSHa ที่อัตราการไหลสูงสุดและกำลังมอเตอร์ที่ปลายกราฟ เพราะปั๊มที่ประหยัดตอนออกแบบอาจกินไฟมากเมื่อระบบหลุดจากจุดที่คิดไว้</p>
+<figure class="poster"><a href="img/pump-curve-flat-vs-steep.jpg" target="_blank" rel="noopener"><img src="img/pump-curve-flat-vs-steep.jpg" alt="โปสเตอร์สรุป: กราฟปั๊ม Flat หรือ Steep: เลือกทรงไหนเมื่อ Static Head เปลี่ยน" loading="lazy"></a><figcaption>โปสเตอร์สรุปบทความ — คลิกเพื่อเปิดรูปเต็ม</figcaption></figure>
+<!-- /prose -->
+<div class="authorbox">
+<div class="av">ป</div>
+<div>
+<h4>ปฏิภาณ สุขเสงี่ยม</h4>
+<p>Sales Engineer — EPS, Siamraj Public Company Limited — เขียนจากงานเลือกปั๊มและแก้ปัญหาหน้างานจริง</p>
+</div></div>
+<div class="cta-art">
+<h3>ให้ทีมวิศวกรช่วยตรวจระบบคุณไหม</h3>
+<p>ส่งข้อมูลท่อดูด ระดับน้ำ และอัตราการไหลมาให้ทีมวิศวกร FlowCore ตรวจ NPSH กับจุดทำงานให้ — ตอบกลับภายในวันทำการ</p>
+<a class="btn-art" href="../index.html#contact">ขอใบเสนอราคา</a>
+<a class="alt" href="../selector.html">ลองเลือกปั๊มเอง</a>
+</div>
+<div class="tags"><span>pump curve</span><span>flat curve</span><span>steep curve</span><span>rise to shutoff</span><span>BEP</span><span>เลือกปั๊ม &amp; Hydraulics</span></div>
+</article>
+<aside class="toc"><b>ในบทความนี้</b><a href="#h-rise-to-shutoff-ตัวเลขเดียวที่บอกทรงกราฟปั๊ม">Rise to Shutoff: ตัวเลขเดียวที่บอกทรงกราฟปั๊ม</a><a href="#h-ระบบน้ำ-3-แบบที่ท้าให้กราฟปั๊มเปลี่ยนรูป">ระบบน้ำ 3 แบบที่ท้าให้กราฟปั๊มเปลี่ยนรูป</a><a href="#h-flat-curve-กับ-steep-curve-เมื่อ-static-head-เปลี่ยน">Flat Curve กับ Steep Curve เมื่อ Static Head เปลี่ยน</a><a href="#h-เลือกทรงกราฟให้ตรงกับระบบ">เลือกทรงกราฟให้ตรงกับระบบ</a><a href="#h-เรขาคณิตใบพัด-ความชันถูกกำหนดตั้งแต่ชั้นออกแบบ">เรขาคณิตใบพัด: ความชันถูกกำหนดตั้งแต่ชั้นออกแบบ</a><a href="#h-bep-และการปรับขนาดทางชลศาสตร์">BEP และการปรับขนาดทางชลศาสตร์</a><a href="#h-เช็กลิสต์ก่อนตัดสินใจเลือกทรงกราฟ">เช็กลิสต์ก่อนตัดสินใจเลือกทรงกราฟ</a><a href="#h-คำถามที่พบบ่อย">คำถามที่พบบ่อย</a><div class="peers"><b>บทความในหมวดเดียวกัน</b><a href="pump-curve-operating-point.html">อ่านเส้นโค้งปั๊มและหา Operating Point: ทำไมจุดทำงานถึงไม่ตรงที่ออกแบบ</a><a href="minimum-flow-5-elements.html">อัตราการไหลขั้นต่ำของปั๊ม: 5 องค์ประกอบที่กำหนดว่าปั๊มเดินต่ำสุดได้เท่าไร</a><a href="oversized-pump-trim.html">ปั๊ม oversized แก้อย่างไร: คำนวณเงินที่หายไป แล้วลดขนาดใบพัด</a><a href="viscosity-effects.html">ของเหลวหนืดทำให้ปั๊มหอยโข่งจ่ายน้อยลงแค่ไหน</a></div></aside>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div class="fbottom" style="border-top:1px solid var(--line);margin-top:40px;padding:22px 0;font-size:13px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px">
+      <span>© 2026 Siamraj Public Company Limited · FlowCore</span>
+      <span>ตัวเลขเส้นโค้งอ้างอิงจากผลทดสอบผู้ผลิต · ควรยืนยันด้วยโปรแกรมเลือกปั๊ม</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

@@ -32,6 +32,7 @@
 - [Pump Guru — ปั๊มสำหรับกรดไฮโดรฟลูออริก (HF): วัสดุที่อยู่ไม่ได้ และตัวเลือกที่อยู่ได้](md/guru/hydrofluoric-acid-pump.md)
 - [Pump Guru — เจียรแต่งขอบใบพัด: overfiling vs underfiling ต่างกันตรงไหน](md/guru/impeller-vane-trimming.md)
 - [Pump Guru — Recirculation ในปั๊ม: อาการ เกณฑ์ค่า S และการดัดแปลงเรือนปั๊ม](md/guru/internal-recirculation.md)
+- [Pump Guru — Mag Drive: ตัวเรือนกั้นกักโลหะหรือเซรามิก และตลับลูกปืน 4 แบบที่ต้องรู้](md/guru/mag-drive-containment-shell.md)
 - [Pump Guru — คับปลิ้งแม่เหล็กในปั๊มไร้รัว: แบบ Face-to-Face กับ Co-axial ต่างกันตรงไหน](md/guru/magnetic-coupling.md)
 - [Pump Guru — Magnetic Drive Pump: Secondary Containment, ต้นทุนตลอดอายุ และการอ่านอาการเสีย](md/guru/magnetic-drive-pump.md)
 - [Pump Guru — อัตราการไหลขั้นต่ำของปั๊ม: 5 องค์ประกอบที่กำหนดว่าปั๊มเดินต่ำสุดได้เท่าไร](md/guru/minimum-flow-5-elements.md)
@@ -40,6 +41,7 @@
 - [Pump Guru — NPSHr ไม่คงที่ — ทำไมปั๊มที่เลือกผ่านตอนแรก ยังคาวิเตทตอนเดินจริง](md/guru/npsh-margin-cavitation.md)
 - [Pump Guru — ปั๊ม oversized แก้อย่างไร: คำนวณเงินที่หายไป แล้วลดขนาดใบพัด](md/guru/oversized-pump-trim.md)
 - [Pump Guru — เก็บปั๊มหอยโข่งให้ยังใช้งานได้: กฎเหล็ก 3 ข้อ ตั้งแต่ขนย้ายถึงเดินเครื่องแรก](md/guru/pump-care-storage.md)
+- [Pump Guru — กราฟปั๊ม Flat หรือ Steep: เลือกทรงไหนเมื่อ Static Head เปลี่ยน](md/guru/pump-curve-flat-vs-steep.md)
 - [Pump Guru — อ่านเส้นโค้งปั๊มและหา Operating Point: ทำไมจุดทำงานถึงไม่ตรงที่ออกแบบ](md/guru/pump-curve-operating-point.md)
 - [Pump Guru — ประสิทธิภาพปั๊ม: BEP, specific speed และการสูญเสีย 3 ทาง](md/guru/pump-efficiency-bep.md)
 - [Pump Guru — ปั๊มเสียไม่ใช่เพราะปั๊ม: Oversizing, BEP และการคุยข้อมูลกับผู้ขาย](md/guru/pump-failure-oversizing.md)
@@ -89,6 +91,7 @@
 - [Pump Guru — ปั๊มสำหรับกรดไฮโดรฟลูออริก (HF): วัสดุที่อยู่ไม่ได้ และตัวเลือกที่อยู่ได้](guru/hydrofluoric-acid-pump.html)
 - [Pump Guru — เจียรแต่งขอบใบพัด: overfiling vs underfiling ต่างกันตรงไหน](guru/impeller-vane-trimming.html)
 - [Pump Guru — Recirculation ในปั๊ม: อาการ เกณฑ์ค่า S และการดัดแปลงเรือนปั๊ม](guru/internal-recirculation.html)
+- [Pump Guru — Mag Drive: ตัวเรือนกั้นกักโลหะหรือเซรามิก และตลับลูกปืน 4 แบบที่ต้องรู้](guru/mag-drive-containment-shell.html)
 - [Pump Guru — คับปลิ้งแม่เหล็กในปั๊มไร้รัว: แบบ Face-to-Face กับ Co-axial ต่างกันตรงไหน](guru/magnetic-coupling.html)
 - [Pump Guru — Magnetic Drive Pump: Secondary Containment, ต้นทุนตลอดอายุ และการอ่านอาการเสีย](guru/magnetic-drive-pump.html)
 - [Pump Guru — อัตราการไหลขั้นต่ำของปั๊ม: 5 องค์ประกอบที่กำหนดว่าปั๊มเดินต่ำสุดได้เท่าไร](guru/minimum-flow-5-elements.html)
@@ -97,6 +100,7 @@
 - [Pump Guru — NPSHr ไม่คงที่ — ทำไมปั๊มที่เลือกผ่านตอนแรก ยังคาวิเตทตอนเดินจริง](guru/npsh-margin-cavitation.html)
 - [Pump Guru — ปั๊ม oversized แก้อย่างไร: คำนวณเงินที่หายไป แล้วลดขนาดใบพัด](guru/oversized-pump-trim.html)
 - [Pump Guru — เก็บปั๊มหอยโข่งให้ยังใช้งานได้: กฎเหล็ก 3 ข้อ ตั้งแต่ขนย้ายถึงเดินเครื่องแรก](guru/pump-care-storage.html)
+- [Pump Guru — กราฟปั๊ม Flat หรือ Steep: เลือกทรงไหนเมื่อ Static Head เปลี่ยน](guru/pump-curve-flat-vs-steep.html)
 - [Pump Guru — อ่านเส้นโค้งปั๊มและหา Operating Point: ทำไมจุดทำงานถึงไม่ตรงที่ออกแบบ](guru/pump-curve-operating-point.html)
 - [Pump Guru — ประสิทธิภาพปั๊ม: BEP, specific speed และการสูญเสีย 3 ทาง](guru/pump-efficiency-bep.html)
 - [Pump Guru — ปั๊มเสียไม่ใช่เพราะปั๊ม: Oversizing, BEP และการคุยข้อมูลกับผู้ขาย](guru/pump-failure-oversizing.html)
@@ -125,6 +129,8 @@
 - [ปั๊มหอยโข่งมาตรฐาน ANSI B73.1: โครงสร้างที่ต้องรู้ก่อนซื้อหรือซ่อม](md/guru/ansi-pump-basics.md) · [ansi-pump-basics.html](guru/ansi-pump-basics.html) — มาตรฐาน วัสดุ & ซีล, เผยแพร่ 2026-12-22
 - [Chopper Pump: ปั๊มตัดย่อยของแข็งที่ลดการอุดตันและ Downtime ในระบบน้ำเสีย](md/guru/chopper-pump.md) · [chopper-pump.html](guru/chopper-pump.html) — เลือกปั๊ม & Hydraulics, เผยแพร่ 2026-12-22
 - [ปั๊มสลัดจ์ใน FCCU: ทำไมสึกเร็ว และ Fully Lined แก้อย่างไร](md/guru/fccu-slurry-pump.md) · [fccu-slurry-pump.html](guru/fccu-slurry-pump.html) — มาตรฐาน วัสดุ & ซีล, เผยแพร่ 2026-12-22
+- [Mag Drive: ตัวเรือนกั้นกักโลหะหรือเซรามิก และตลับลูกปืน 4 แบบที่ต้องรู้](md/guru/mag-drive-containment-shell.md) · [mag-drive-containment-shell.html](guru/mag-drive-containment-shell.html) — ปั๊มไร้ซีล & สารเคมี, เผยแพร่ 2026-12-22
+- [กราฟปั๊ม Flat หรือ Steep: เลือกทรงไหนเมื่อ Static Head เปลี่ยน](md/guru/pump-curve-flat-vs-steep.md) · [pump-curve-flat-vs-steep.html](guru/pump-curve-flat-vs-steep.html) — เลือกปั๊ม & Hydraulics, เผยแพร่ 2026-12-22
 - [ปั๊มเทอร์ไบน์แนวตั้ง: เลือกแบบไหนให้งานน้ำและสารเคมีในโรงกลั่น](md/guru/vertical-turbine-pump.md) · [vertical-turbine-pump.html](guru/vertical-turbine-pump.html) — เลือกปั๊ม & Hydraulics, เผยแพร่ 2026-12-22
 - [Canned Motor Pump ในงานเคมี: ความเสี่ยงที่ต้องเฝ้า และอุปกรณ์วินิจฉัย](md/guru/canned-motor-pump-risks.md) · [canned-motor-pump-risks.html](guru/canned-motor-pump-risks.html) — ปั๊มไร้ซีล & สารเคมี, เผยแพร่ 2026-12-15
 - [แรงดันและตัวเรือนปั๊ม: Radially Split vs Axially Split และเกณฑ์ API 610](md/guru/casing-split-pressure.md) · [casing-split-pressure.html](guru/casing-split-pressure.html) — มาตรฐาน วัสดุ & ซีล, เผยแพร่ 2026-12-15
