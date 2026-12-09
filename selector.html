@@ -61,11 +61,6 @@
    "applicationCategory": "EngineeringApplication",
    "operatingSystem": "Any (web browser)",
    "browserRequirements": "Requires JavaScript",
-   "offers": {
-    "@type": "Offer",
-    "price": "0",
-    "priceCurrency": "THB"
-   },
    "publisher": {
     "@id": "https://www.flowcore-waterpump.com/#organization"
    },
@@ -561,8 +556,7 @@ function DutyStep({ duty, setDuty, groups, doSearch }) {
         <div><label className="block text-sm mb-1 font-medium text-slate-600">Density (kg/m³)</label><input type="number" className="w-full border rounded p-2" value={duty.density} onChange={e => set('density', e.target.value)} /></div>
         <div><label className="block text-sm mb-1 font-medium text-slate-600">Viscosity (cP)</label><input type="number" className="w-full border rounded p-2" value={duty.viscosity} onChange={e => set('viscosity', e.target.value)} /></div>
         <div><label className="block text-sm mb-1 font-medium text-slate-600">NPSHa (m, optional)</label><input type="number" className="w-full border rounded p-2" value={duty.npsha} onChange={e => set('npsha', e.target.value)} /></div>
-        <div><label className="block text-sm mb-1 font-medium text-slate-600">Elec. Rate (THB/kWh)</label><input type="number" step="any" className="w-full border rounded p-2" value={duty.elecRate} onChange={e => set('elecRate', e.target.value)} /></div>
-      </div>
+        </div>
       <p className="text-[11px] text-slate-400 mt-3">* Choose unit m³/h or L/s (1 m³/h = 0.2778 L/s) · Selection uses real per-impeller performance curves (interpolated between impellers)</p>
       <div className="flex justify-end mt-5">
         <button onClick={doSearch} disabled={!(parseFloat(duty.flow) > 0 && parseFloat(duty.head) > 0)} className="bg-blue-600 text-white px-8 py-2.5 rounded-lg font-semibold disabled:bg-slate-300 flex items-center gap-2"><i className="fa-solid fa-magnifying-glass"></i> Find Suitable Pumps</button>
@@ -704,15 +698,7 @@ function CurveStep({ group, size, q, h, motorKw, setMotorKw, next, back, duty, c
               </select>
             </div>
             <p className="text-[10px] text-emerald-600">Rec. IEC Motor: <b>{recMotor ? recMotor + ' kW' : '-'}</b> · curve points exceeding motor power are shown as red dashed lines</p>
-            <div className="bg-red-50 p-2 border border-red-200 rounded mt-2 text-xs">
-              <div className="font-bold text-red-700 pb-1 mb-1">Est. Electrical Cost / Hr (rate {rate} THB/kWh)</div>
-              <div className="grid grid-cols-2 gap-1 text-red-600 font-medium">
-                <div className="flex justify-between"><span>IE1:</span><span>{costs.IE1}</span></div>
-                <div className="flex justify-between"><span>IE2:</span><span>{costs.IE2}</span></div>
-                <div className="flex justify-between"><span>IE3:</span><span>{costs.IE3}</span></div>
-                <div className="flex justify-between"><span>IE4:</span><span>{costs.IE4}</span></div>
-              </div>
-            </div>
+            
           </div>
 
           <div className="bg-white border rounded-lg p-3">
@@ -1082,7 +1068,6 @@ function DatasheetStep({ db, group, size, duty, motorKw, opts, curveMode, back }
               <tr className="border-b border-slate-100"><td className="py-0.5 text-slate-600">Req. Flow Rate</td><td className="font-bold text-right text-blue-700">{duty.flow} {dUnit} ({qN > 0 ? (dUnit === 'm³/h' ? (qN).toFixed(2) + ' L/s' : (qN * 3.6).toFixed(2) + ' m³/h') : '-'})</td></tr>
               <tr className="border-b border-slate-100"><td className="py-0.5 text-slate-600">Req. Head</td><td className="font-bold text-right text-emerald-700">{duty.head} m</td></tr>
               <tr className="border-b border-slate-100"><td className="py-0.5 text-slate-600">NPSHa</td><td className="font-semibold text-right">{duty.npsha || '-'} m</td></tr>
-              <tr className="border-b border-slate-100"><td className="py-0.5 text-slate-600">Elec. Rate</td><td className="font-semibold text-right">{duty.elecRate} THB/kWh</td></tr>
             </tbody></table>
             <h4 className="font-bold bg-slate-200 px-2 py-0.5 mb-1.5 mt-4 uppercase">2. Pump Selection</h4>
             <table className="w-full"><tbody>
@@ -1105,14 +1090,6 @@ function DatasheetStep({ db, group, size, duty, motorKw, opts, curveMode, back }
               <tr className="border-b border-slate-100"><td className="py-0.5 text-slate-600">Shaft / Wear Ring</td><td className="font-semibold text-right">{selMat ? selMat.shaft : '-'} / {selMat ? selMat.wearRing : '-'}</td></tr>
               <tr className="border-b border-slate-100"><td className="py-0.5 text-slate-600">Seal</td><td className="font-semibold text-right">{opts.seal || '-'}</td></tr>
               <tr className="border-b border-slate-100"><td className="py-0.5 text-slate-600">Connection</td><td className="font-semibold text-right">{opts.connection || '-'}</td></tr>
-            </tbody></table>
-            <h4 className="font-bold bg-slate-200 px-2 py-0.5 mb-1.5 mt-4 uppercase">4. Elec. Cost / Hr</h4>
-            <table className="w-full"><tbody>
-              {['IE1', 'IE2', 'IE3', 'IE4'].map(c => {
-                const mEff = motorEffApprox(pwr, c);
-                const cost = (pwr !== null && pwr > 0) ? ((pwr / (mEff / 100)) * (parseFloat(duty.elecRate) || 0)).toFixed(2) : '-';
-                return <tr key={c} className="border-b border-slate-100"><td className="py-0.5 text-slate-600">{c}</td><td className="font-bold text-right text-red-600">{cost} THB</td></tr>;
-              })}
             </tbody></table>
             <p className="text-[9px] text-slate-400 mt-2">Note: efficiency / power / motor sizing are computed from real per-impeller performance curves (interpolated between impellers) — no Affinity Law</p>
           </div>
