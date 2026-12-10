@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>โปรแกรมเลือกปั๊ม (Selection Programs) — FlowCore</title>
-<meta name="description" content="รวมโปรแกรมเลือกปั๊มและคำนวณของ FlowCore และ Siamraj: ปั๊มหอยโข่ง SEEpex Corken Lobe Pump และ Travaini พร้อมเครื่องมือคำนวณ TDH และ NPSHa">
+<meta name="description" content="โปรแกรมเลือกปั๊มหอยโข่ง FlowCore จากอัตราการไหลและเฮดจริง พร้อมเครื่องมือคำนวณ TDH และ NPSHa ใช้ฟรีในเบราว์เซอร์">
 <link rel="canonical" href="https://www.flowcore-waterpump.com/selection-programs.html">
 <link rel="stylesheet" href="site.css">
 <style>
@@ -31,13 +31,13 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="FlowCore — Siamraj PLC">
 <meta property="og:title" content="โปรแกรมเลือกปั๊ม (Selection Programs) — FlowCore">
-<meta property="og:description" content="รวมโปรแกรมเลือกปั๊มและคำนวณของ FlowCore และ Siamraj: ปั๊มหอยโข่ง SEEpex Corken Lobe Pump และ Travaini พร้อมเครื่องมือคำนวณ TDH และ NPSHa">
+<meta property="og:description" content="โปรแกรมเลือกปั๊มหอยโข่ง FlowCore จากอัตราการไหลและเฮดจริง พร้อมเครื่องมือคำนวณ TDH และ NPSHa ใช้ฟรีในเบราว์เซอร์">
 <meta property="og:url" content="https://www.flowcore-waterpump.com/selection-programs.html">
 <meta property="og:image" content="https://www.flowcore-waterpump.com/images/hero-pump.jpg">
 <meta name="twitter:image" content="https://www.flowcore-waterpump.com/images/hero-pump.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="โปรแกรมเลือกปั๊ม (Selection Programs) — FlowCore">
-<meta name="twitter:description" content="รวมโปรแกรมเลือกปั๊มและคำนวณของ FlowCore และ Siamraj: ปั๊มหอยโข่ง SEEpex Corken Lobe Pump และ Travaini พร้อมเครื่องมือคำนวณ TDH และ NPSHa">
+<meta name="twitter:description" content="โปรแกรมเลือกปั๊มหอยโข่ง FlowCore จากอัตราการไหลและเฮดจริง พร้อมเครื่องมือคำนวณ TDH และ NPSHa ใช้ฟรีในเบราว์เซอร์">
 <link rel="alternate" type="application/rss+xml" title="Pump Guru — FlowCore" href="https://www.flowcore-waterpump.com/feed.xml">
 <script type="application/ld+json">
 {
@@ -64,11 +64,6 @@
    "applicationCategory": "EngineeringApplication",
    "operatingSystem": "Any (web browser)",
    "browserRequirements": "Requires JavaScript",
-   "offers": {
-    "@type": "Offer",
-    "price": "0",
-    "priceCurrency": "THB"
-   },
    "publisher": {
     "@id": "https://www.flowcore-waterpump.com/#organization"
    },
@@ -123,8 +118,8 @@
   <div class="wrap selhero">
     <span class="eyebrow">Selection Programs</span>
     <h1>โปรแกรมเลือกปั๊มของเรา — เลือกจากเส้นโค้งจริง ไม่ใช่การเดา</h1>
-    <p>ทุกโปรแกรมคำนวณในเบราว์เซอร์ของคุณ ใช้ข้อมูลสมรรถนะจริงของผู้ผลิต ใช้ฟรี ไม่ต้องสมัคร
-       เลือกโปรแกรมตามชนิดปั๊มที่ต้องการ แล้วส่งผลลัพธ์ให้ทีมวิศวกรตรวจสเปกอีกครั้งก่อนสั่งซื้อ</p>
+    <p>โปรแกรมเลือกปั๊มหอยโข่งของ FlowCore คำนวณในเบราว์เซอร์ของคุณ ใช้ข้อมูลสมรรถนะจริงของผู้ผลิต ใช้ฟรี ไม่ต้องสมัคร
+       เลือกรุ่นที่ต้องการแล้วส่งผลลัพธ์ให้ทีมวิศวกรตรวจสเปกอีกครั้งก่อนสั่งซื้อ</p>
 
     <div class="selgrid">
       <article class="selcard">
@@ -132,34 +127,6 @@
         <h2>FlowCore Selection Program</h2>
         <p>เลือกปั๊มหอยโข่ง EA/EAZ/EH/EAD/ES/EJT/EJ จากอัตราการไหลและเฮดที่ต้องการ พร้อมคำนวณกำลังมอเตอร์และดูจุดทำงานบนกราฟ</p>
         <a class="go" href="selector.html">เปิดโปรแกรม →</a>
-      </article>
-
-      <article class="selcard">
-        <div class="kicker">Progressive Cavity</div>
-        <h2>SEEpex Selection Program</h2>
-        <p>เลือกปั๊มสกรูแบบ Progressive Cavity ตามอัตราการไหล ความดัน และลักษณะสลัดจ์ พร้อมข้อมูลอะไหล่และซีล</p>
-        <a class="go" href="https://patipan-suksangiam.github.io/seepex-pump-selection-program/" target="_blank" rel="noopener">เปิดโปรแกรม →</a>
-      </article>
-
-      <article class="selcard">
-        <div class="kicker">Compressor</div>
-        <h2>Corken Compressor Selection</h2>
-        <p>เลือกคอมเพรสเซอร์ Corken สำหรับงานอัดก๊าซและถ่ายก๊าซ ตามอัตราการไหล แรงดัน และชนิดก๊าซ</p>
-        <a class="go" href="https://patipan-suksangiam.github.io/corken-compressor-selection-program/" target="_blank" rel="noopener">เปิดโปรแกรม →</a>
-      </article>
-
-      <article class="selcard">
-        <div class="kicker">Lobe / Rotary</div>
-        <h2>Lobe Pump Selector</h2>
-        <p>เลือกปั๊มโล้บสำหรับงานสุขาภิบาลและของเหลวหนืด คำนวณขนาดท่อและกำลังที่ต้องใช้</p>
-        <a class="go" href="https://patipan-suksangiam.github.io/lobe-pump-selector/" target="_blank" rel="noopener">เปิดโปรแกรม →</a>
-      </article>
-
-      <article class="selcard">
-        <div class="kicker">Vacuum</div>
-        <h2>Travaini (TCH) Selection</h2>
-        <p>เลือกปั๊มสุญญากาศ Travaini ตามอัตราการดูดอากาศและระดับสุญญากาศที่ต้องการ</p>
-        <a class="go" href="https://patipan-suksangiam.github.io/TCH_Selection/" target="_blank" rel="noopener">เปิดโปรแกรม →</a>
       </article>
 
       <article class="selcard">
