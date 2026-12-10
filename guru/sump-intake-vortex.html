@@ -19,7 +19,7 @@
 .crumb a{color:var(--blue)}
 .art-wrap{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:48px;padding:36px 0 64px;align-items:start}
 @media(max-width:900px){.art-wrap{grid-template-columns:1fr;gap:24px} aside.toc{display:none}}
-article.prose{max-width:760px;font-size:16.5px}
+article.prose{min-width:0;max-width:760px;font-size:16.5px}
 article.prose h2{margin:38px 0 14px;font-size:clamp(20px,2.2vw,26px);line-height:1.35;color:var(--navy);scroll-margin-top:90px}
 article.prose h3{margin:26px 0 10px;font-size:18px;color:var(--navy)}
 article.prose p{margin:0 0 16px}
@@ -30,7 +30,7 @@ article.prose blockquote{margin:0 0 18px;padding:12px 18px;border-left:3px solid
 article.prose code{font-family:"IBM Plex Mono",monospace;font-size:.92em;background:#EEF3F7;padding:1px 6px;border-radius:3px}
 article.prose pre{background:#0F2233;color:#E8F0F6;padding:16px;border-radius:5px;overflow-x:auto;margin:0 0 18px}
 article.prose pre code{background:none;color:inherit;padding:0}
-.tblwrap{overflow-x:auto;margin:0 0 22px;border:1px solid var(--line);border-radius:5px}
+.tblwrap{overflow-x:auto;max-width:100%;margin:0 0 22px;border:1px solid var(--line);border-radius:5px}
 article.prose table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:420px}
 article.prose th{background:var(--navy);color:#fff;text-align:left;padding:10px 14px;font-weight:600}
 article.prose td{padding:9px 14px;border-top:1px solid var(--line)}
@@ -62,6 +62,14 @@ aside.toc a:hover{color:var(--blue);border-left-color:var(--aqua)}
 .peers b{display:block;margin-bottom:8px;color:var(--navy);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
 .peers a{display:block;padding:4px 0;color:var(--muted);font-size:13px;line-height:1.45}
 .peers a:hover{color:var(--blue)}
+.related{padding:26px 0 10px;border-top:1px solid var(--line)}
+.related h2{font-size:clamp(19px,2.2vw,24px);color:var(--navy);margin:28px 0 16px}
+.rel-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.relcard{display:block;border:1px solid var(--line);border-radius:6px;background:#fff;padding:16px 18px;transition:border-color .18s,box-shadow .18s}
+.relcard span{display:block;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--aqua);font-weight:600;margin-bottom:6px}
+.relcard b{display:block;font-size:15px;line-height:1.45;color:var(--navy);font-weight:600}
+.relcard:hover{border-color:var(--blue-brand);box-shadow:0 6px 20px rgba(16,28,46,.08)}
+@media(max-width:640px){.rel-grid{grid-template-columns:1fr}}
 </style>
 <link rel="stylesheet" href="calc/calc.css">
 <script src="calc/calc.js" defer></script>
@@ -99,6 +107,21 @@ aside.toc a:hover{color:var(--blue);border-left-color:var(--aqua)}
     "addressLocality": "Samut Prakan",
     "addressCountry": "TH"
    },
+   "contactPoint": {
+    "@type": "ContactPoint",
+    "telephone": "+66 2743 5010",
+    "contactType": "customer service",
+    "areaServed": "TH",
+    "availableLanguage": [
+     "th",
+     "en"
+    ]
+   },
+   "sameAs": [
+    "https://www.siamrajpump.com/",
+    "https://www.siamrajplc.com/",
+    "https://line.me/R/ti/p/@922hjfkh"
+   ],
    "url": "https://www.flowcore-waterpump.com/"
   },
   {
@@ -298,6 +321,7 @@ aside.toc a:hover{color:var(--blue);border-left-color:var(--aqua)}
 </article>
 <aside class="toc"><b>ในบทความนี้</b><a href="#h-บทนำและหลักการพื้นฐานของการจัดวางปั๊มในบ่อสูบ-sump-intake-de">บทนำและหลักการพื้นฐานของการจัดวางปั๊มในบ่อสูบ (Sump &amp; Intake Design Fundamentals)</a><a href="#h-การเจาะลึกปรากฏการณ์น้ำวนและการแยกแยะเสียง-vortex-dynamics-n">การเจาะลึกปรากฏการณ์น้ำวนและการแยกแยะเสียง (Vortex Dynamics &amp; Noise Differentiation)</a><a href="#h-เทคนิคและอุปกรณ์พื้นฐานในการยับยั้งน้ำวน-vortex-mitigation-s">เทคนิคและอุปกรณ์พื้นฐานในการยับยั้งน้ำวน (Vortex Mitigation Strategies &amp; Devices)</a><a href="#h-ปัจจัยความเร็วการไหลและโครงสร้างผนังบ่อสูบ-velocity-control-">ปัจจัยความเร็วการไหลและโครงสร้างผนังบ่อสูบ (Velocity Control &amp; Wall Geometry)</a><a href="#h-สรุปประเด็นสำคัญสำหรับผู้เรียน-key-takeaways-for-aspiring-en">สรุปประเด็นสำคัญสำหรับผู้เรียน (Key Takeaways for Aspiring Engineers)</a><a href="#h-คำถามที่พบบ่อย">คำถามที่พบบ่อย</a><div class="peers"><b>บทความในหมวดเดียวกัน</b><a href="suction-piping-5-rules.html">5 กฎออกแบบท่อทางดูด ที่ตัดปัญหา NPSH ก่อนปั๊มเข้าระบบ</a><a href="nozzle-loading.html">Nozzle Loading: แรงที่ท่อส่งถ่ายมาที่ปั๊ม และทางเลือกที่ใช้ได้จริง</a></div></aside>
 </div>
+<section class="related"><div class="wrap"><h2>บทความที่เกี่ยวข้อง</h2><div class="rel-grid"><a class="relcard" href="suction-piping-5-rules.html"><span>การติดตั้ง &amp; ระบบท่อ</span><b>5 กฎออกแบบท่อทางดูด ที่ตัดปัญหา NPSH ก่อนปั๊มเข้าระบบ</b></a><a class="relcard" href="nozzle-loading.html"><span>การติดตั้ง &amp; ระบบท่อ</span><b>Nozzle Loading: แรงที่ท่อส่งถ่ายมาที่ปั๊ม และทางเลือกที่ใช้ได้จริง</b></a><a class="relcard" href="bearing-preload-dacb.html"><span>อาการเสีย &amp; ซ่อมบำรุง</span><b>ตลับลูกปืน DACB: วางทิศทางและตั้ง Preload ให้ไม่พังก่อนกำหนด</b></a></div></div></section>
 
 <footer>
   <div class="wrap">

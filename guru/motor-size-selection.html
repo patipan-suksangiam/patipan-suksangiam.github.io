@@ -19,7 +19,7 @@
 .crumb a{color:var(--blue)}
 .art-wrap{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:48px;padding:36px 0 64px;align-items:start}
 @media(max-width:900px){.art-wrap{grid-template-columns:1fr;gap:24px} aside.toc{display:none}}
-article.prose{max-width:760px;font-size:16.5px}
+article.prose{min-width:0;max-width:760px;font-size:16.5px}
 article.prose h2{margin:38px 0 14px;font-size:clamp(20px,2.2vw,26px);line-height:1.35;color:var(--navy);scroll-margin-top:90px}
 article.prose h3{margin:26px 0 10px;font-size:18px;color:var(--navy)}
 article.prose p{margin:0 0 16px}
@@ -30,7 +30,7 @@ article.prose blockquote{margin:0 0 18px;padding:12px 18px;border-left:3px solid
 article.prose code{font-family:"IBM Plex Mono",monospace;font-size:.92em;background:#EEF3F7;padding:1px 6px;border-radius:3px}
 article.prose pre{background:#0F2233;color:#E8F0F6;padding:16px;border-radius:5px;overflow-x:auto;margin:0 0 18px}
 article.prose pre code{background:none;color:inherit;padding:0}
-.tblwrap{overflow-x:auto;margin:0 0 22px;border:1px solid var(--line);border-radius:5px}
+.tblwrap{overflow-x:auto;max-width:100%;margin:0 0 22px;border:1px solid var(--line);border-radius:5px}
 article.prose table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:420px}
 article.prose th{background:var(--navy);color:#fff;text-align:left;padding:10px 14px;font-weight:600}
 article.prose td{padding:9px 14px;border-top:1px solid var(--line)}
@@ -62,6 +62,14 @@ aside.toc a:hover{color:var(--blue);border-left-color:var(--aqua)}
 .peers b{display:block;margin-bottom:8px;color:var(--navy);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
 .peers a{display:block;padding:4px 0;color:var(--muted);font-size:13px;line-height:1.45}
 .peers a:hover{color:var(--blue)}
+.related{padding:26px 0 10px;border-top:1px solid var(--line)}
+.related h2{font-size:clamp(19px,2.2vw,24px);color:var(--navy);margin:28px 0 16px}
+.rel-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.relcard{display:block;border:1px solid var(--line);border-radius:6px;background:#fff;padding:16px 18px;transition:border-color .18s,box-shadow .18s}
+.relcard span{display:block;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--aqua);font-weight:600;margin-bottom:6px}
+.relcard b{display:block;font-size:15px;line-height:1.45;color:var(--navy);font-weight:600}
+.relcard:hover{border-color:var(--blue-brand);box-shadow:0 6px 20px rgba(16,28,46,.08)}
+@media(max-width:640px){.rel-grid{grid-template-columns:1fr}}
 </style>
 <link rel="stylesheet" href="calc/calc.css">
 <script src="calc/calc.js" defer></script>
@@ -99,6 +107,21 @@ aside.toc a:hover{color:var(--blue);border-left-color:var(--aqua)}
     "addressLocality": "Samut Prakan",
     "addressCountry": "TH"
    },
+   "contactPoint": {
+    "@type": "ContactPoint",
+    "telephone": "+66 2743 5010",
+    "contactType": "customer service",
+    "areaServed": "TH",
+    "availableLanguage": [
+     "th",
+     "en"
+    ]
+   },
+   "sameAs": [
+    "https://www.siamrajpump.com/",
+    "https://www.siamrajplc.com/",
+    "https://line.me/R/ti/p/@922hjfkh"
+   ],
    "url": "https://www.flowcore-waterpump.com/"
   },
   {
@@ -296,6 +319,7 @@ aside.toc a:hover{color:var(--blue);border-left-color:var(--aqua)}
 </article>
 <aside class="toc"><b>ในบทความนี้</b><a href="#h-bhp-บนเส้นโค้งคำนวณจากอะไร">BHP บนเส้นโค้งคำนวณจากอะไร</a><a href="#h-ทำไม-bhp-จริงถึงเกินค่าบนเส้นโค้ง-4-ทางที่เจอบ่อย">ทำไม BHP จริงถึงเกินค่าบนเส้นโค้ง — 4 ทางที่เจอบ่อย</a><a href="#h-ตารางสรุป-ปัจจัยที่ทำให้-bhp-สูงกว่าที่คำนวณ">ตารางสรุป: ปัจจัยที่ทำให้ BHP สูงกว่าที่คำนวณ</a><a href="#h-กรณีศึกษา-เส้นโค้งบอก-7-5-hp-แต่เลือกมอเตอร์-10-hp-ก็ยัง-tri">กรณีศึกษา: เส้นโค้งบอก 7.5 hp แต่เลือกมอเตอร์ 10 hp ก็ยัง trip</a><a href="#h-เช็กลิสต์-6-ข้อก่อนเซ็นสั่งมอเตอร์">เช็กลิสต์ 6 ข้อก่อนเซ็นสั่งมอเตอร์</a><a href="#h-คำถามที่พบบ่อย">คำถามที่พบบ่อย</a><a href="#h-แหล่งอ้างอิง">แหล่งอ้างอิง</a><div class="peers"><b>บทความในหมวดเดียวกัน</b><a href="pump-curve-operating-point.html">อ่านเส้นโค้งปั๊มและหา Operating Point: ทำไมจุดทำงานถึงไม่ตรงที่ออกแบบ</a><a href="minimum-flow-5-elements.html">อัตราการไหลขั้นต่ำของปั๊ม: 5 องค์ประกอบที่กำหนดว่าปั๊มเดินต่ำสุดได้เท่าไร</a><a href="oversized-pump-trim.html">ปั๊ม oversized แก้อย่างไร: คำนวณเงินที่หายไป แล้วลดขนาดใบพัด</a><a href="viscosity-effects.html">ของเหลวหนืดทำให้ปั๊มหอยโข่งจ่ายน้อยลงแค่ไหน</a></div></aside>
 </div>
+<section class="related"><div class="wrap"><h2>บทความที่เกี่ยวข้อง</h2><div class="rel-grid"><a class="relcard" href="pump-curve-operating-point.html"><span>เลือกปั๊ม &amp; Hydraulics</span><b>อ่านเส้นโค้งปั๊มและหา Operating Point: ทำไมจุดทำงานถึงไม่ตรงที่ออกแบบ</b></a><a class="relcard" href="minimum-flow-5-elements.html"><span>เลือกปั๊ม &amp; Hydraulics</span><b>อัตราการไหลขั้นต่ำของปั๊ม: 5 องค์ประกอบที่กำหนดว่าปั๊มเดินต่ำสุดได้เท่าไร</b></a><a class="relcard" href="oversized-pump-trim.html"><span>เลือกปั๊ม &amp; Hydraulics</span><b>ปั๊ม oversized แก้อย่างไร: คำนวณเงินที่หายไป แล้วลดขนาดใบพัด</b></a></div></div></section>
 
 <footer>
   <div class="wrap">
