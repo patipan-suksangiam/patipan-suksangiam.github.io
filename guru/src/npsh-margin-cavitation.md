@@ -5,6 +5,7 @@ description: NPSHr ของปั๊มเพิ่มขึ้นตามอ�
 cluster: npsh
 cluster_label: NPSH & Cavitation
 primary_query: npsh margin เท่าไหร่
+cover: img/npsh-margin-cavitation.jpg
 series: EA
 date_published: 2026-12-08
 date_modified: 2026-12-08
