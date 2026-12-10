@@ -1874,12 +1874,6 @@ SOURCE: selection-programs.html  ·  MARKDOWN: md/selection-programs.md
 
 คำนวณหัวส่งทั้งหมดและ NPSHa ก่อนเลือกปั๊ม — เครื่องมือเต็มหน้าอยู่ในหมวดเครื่องมือคำนวณของ Pump Guru
 
-โปรแกรมของผลิตภัณฑ์อื่น (ลิงก์ภายนอก GitHub)
-
-- SEEpex — Progressive Cavity Pump
-- Viking — Lobe Pump
-- Travaini (TCH) — Vacuum Pump
-- Corken — Reciprocating Compressor
 ต้องการให้ทีมวิศวกรช่วยตรวจผลการเลือกปั๊มหรือออกสเปกเป็นเอกสาร? ส่งผลลัพธ์จากโปรแกรมพร้อมเงื่อนไขหน้างานมาที่ แบบฟอร์มติดต่อ หรือโทร 02-743-5010 ถึง 25
 
 © FlowCore — ปั๊มน้ำอุตสาหกรรมภายใต้การสนับสนุนของ Siamraj Public Company Limited
