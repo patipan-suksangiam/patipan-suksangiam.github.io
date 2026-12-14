@@ -1,5 +1,23 @@
 {
  "_comment": "สร้างโดย scripts/build_guru.py — ห้ามแก้ด้วยมือ",
  "language": "th-TH",
- "articles": []
+ "articles": [
+  {
+   "slug": "mechanical-seal-api-plans",
+   "title": "ซีลเชิงกลรั่วเพราะอะไร: API Plan 11/13/32/52/53/62 และการ์ตูนอธิบาย 12 หน้า",
+   "description": "ซีลเชิงกลไม่ได้รั่วเพราะตัวซีลอย่างเดียว น้ำในน้ำมันหล่อลื่นเพียง 200 ppm (0.002%) ลดอายุตลับลูกปืนได้ถึง 48% และที่ 6% ลดถึง 83% บทความนี้รวมหลักการควบคุมสภาพแวดล้อมซีล ตาราง API Plan ที่ใช้จริง และการ์ตูนอธิบาย 12 หน้าให้อ่านคู่กัน",
+   "cluster": "standard",
+   "cluster_label": "มาตรฐาน วัสดุ & ซีล",
+   "primary_query": "ระบบควบคุมสภาพแวดล้อมซีลเชิงกล (API Plan) มีอะไรบ้าง",
+   "cover": "img/mechanical-seal-api-plans.jpg",
+   "tags": "mechanical seal, API Plan, seal flush, barrier fluid, seal environment, TESS",
+   "order": "44",
+   "date_published": "2026-12-14",
+   "date_modified": "2026-12-14",
+   "author": "ปฏิภาณ สุขเสงี่ยม",
+   "role": "Sales Engineer — EPS, Siamraj Public Company Limited",
+   "read_min": 14,
+   "file": "guru/mechanical-seal-api-plans.html"
+  }
+ ]
 }

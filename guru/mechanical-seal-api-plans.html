@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ซีลเชิงกลรั่วเพราะอะไร: API Plan 11/13/32/52/53/62 และการ์ตูนอธิบาย 12 หน้า | Pump Guru — FlowCore</title>
+<meta name="description" content="ซีลเชิงกลไม่ได้รั่วเพราะตัวซีลอย่างเดียว น้ำในน้ำมันหล่อลื่นเพียง 200 ppm (0.002%) ลดอายุตลับลูกปืนได้ถึง 48% และที่ 6% ลดถึง 83% บทความนี้รวมหลักการควบคุมสภาพแวดล้อมซีล ตาราง API Plan ที่ใช้จริง และการ์ตูนอธิบาย 12 หน้าให้อ่านคู่กัน">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+<style>
+.art-hero{padding:44px 0 8px;background:linear-gradient(180deg,#F4F7F9 0%,#fff 100%);border-bottom:1px solid var(--line)}
+.art-hero .eyebrow{display:inline-block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--aqua);font-weight:600;margin-bottom:12px}
+.art-hero h1{font-size:clamp(26px,3.4vw,40px);line-height:1.28;max-width:900px;color:var(--navy)}
+.art-meta{display:flex;flex-wrap:wrap;gap:18px;margin-top:18px;font-size:13px;color:var(--muted)}
+.art-meta .pill{background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-weight:600;color:var(--navy)}
+.crumb{font-size:13px;color:var(--muted);padding:16px 0 0}
+.crumb a{color:var(--blue)}
+.art-wrap{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:48px;padding:36px 0 64px;align-items:start}
+@media(max-width:900px){.art-wrap{grid-template-columns:1fr;gap:24px} aside.toc{display:none}}
+article.prose{min-width:0;max-width:760px;font-size:16.5px}
+article.prose h2{margin:38px 0 14px;font-size:clamp(20px,2.2vw,26px);line-height:1.35;color:var(--navy);scroll-margin-top:90px}
+article.prose h3{margin:26px 0 10px;font-size:18px;color:var(--navy)}
+article.prose p{margin:0 0 16px}
+article.prose>p:first-of-type{font-size:17.5px;background:#F4F7F9;border-left:3px solid var(--aqua);padding:16px 20px;border-radius:0 4px 4px 0}
+article.prose ul,article.prose ol{margin:0 0 18px 22px}
+article.prose li{margin-bottom:8px}
+article.prose blockquote{margin:0 0 18px;padding:12px 18px;border-left:3px solid var(--blue-brand);background:#F4F7F9;color:#33475a}
+article.prose code{font-family:"IBM Plex Mono",monospace;font-size:.92em;background:#EEF3F7;padding:1px 6px;border-radius:3px}
+article.prose pre{background:#0F2233;color:#E8F0F6;padding:16px;border-radius:5px;overflow-x:auto;margin:0 0 18px}
+article.prose pre code{background:none;color:inherit;padding:0}
+.tblwrap{overflow-x:auto;max-width:100%;margin:0 0 22px;border:1px solid var(--line);border-radius:5px}
+article.prose table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:420px}
+article.prose th{background:var(--navy);color:#fff;text-align:left;padding:10px 14px;font-weight:600}
+article.prose td{padding:9px 14px;border-top:1px solid var(--line)}
+article.prose tbody tr:nth-child(even){background:#FAFCFD}
+aside.toc{position:sticky;top:96px;font-size:13.5px;border-left:1px solid var(--line);padding-left:18px}
+aside.toc b{display:block;margin-bottom:10px;color:var(--navy);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+aside.toc a{display:block;padding:5px 0;color:var(--muted);line-height:1.45;border-left:2px solid transparent;padding-left:10px;margin-left:-12px}
+aside.toc a:hover{color:var(--blue);border-left-color:var(--aqua)}
+.authorbox{margin:40px 0 0;padding:20px;border:1px solid var(--line);border-radius:6px;background:#fff;display:flex;gap:16px;align-items:flex-start}
+.authorbox .av{flex:0 0 52px;height:52px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:18px}
+.authorbox h4{font-size:15px;color:var(--navy);margin-bottom:4px}
+.authorbox p{font-size:13.5px;color:var(--muted);margin:0}
+.cta-art{margin:36px 0 0;padding:26px;border-radius:6px;background:var(--navy);color:#fff}
+.cta-art h3{color:#fff;margin:0 0 8px;font-size:20px}
+.cta-art p{color:#C9D6E2;font-size:14.5px;margin:0 0 16px}
+.cta-art .btn-art{display:inline-flex;align-items:center;height:42px;padding:0 20px;border-radius:4px;background:var(--aqua);color:#fff;font-weight:600;font-size:14.5px;margin-right:10px}
+.cta-art a.alt{color:#fff;text-decoration:underline;font-size:14.5px}
+.tags{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-size:12.5px;background:#EEF3F7;color:#33475a;border-radius:999px;padding:4px 12px}
+.art-band{background:#EEF3F7;border-bottom:1px solid var(--line);overflow:hidden}
+.art-band img{display:block;width:100%;height:clamp(190px,26vw,360px);object-fit:cover;object-position:center 18%}
+.poster{margin:40px 0 0;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fff}
+.poster img{display:block;width:100%;height:auto}
+.poster figcaption{font-size:13px;color:var(--muted);padding:10px 14px;border-top:1px solid var(--line);background:#FAFCFD}
+.fig{margin:0 0 22px}
+.fig img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:5px}
+.fig figcaption{font-size:13px;color:var(--muted);padding-top:8px}
+.peers{margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+.peers b{display:block;margin-bottom:8px;color:var(--navy);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.peers a{display:block;padding:4px 0;color:var(--muted);font-size:13px;line-height:1.45}
+.peers a:hover{color:var(--blue)}
+.related{padding:26px 0 10px;border-top:1px solid var(--line)}
+.related h2{font-size:clamp(19px,2.2vw,24px);color:var(--navy);margin:28px 0 16px}
+.rel-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.relcard{display:block;border:1px solid var(--line);border-radius:6px;background:#fff;padding:16px 18px;transition:border-color .18s,box-shadow .18s}
+.relcard span{display:block;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--aqua);font-weight:600;margin-bottom:6px}
+.relcard b{display:block;font-size:15px;line-height:1.45;color:var(--navy);font-weight:600}
+.relcard:hover{border-color:var(--blue-brand);box-shadow:0 6px 20px rgba(16,28,46,.08)}
+@media(max-width:640px){.rel-grid{grid-template-columns:1fr}}
+</style>
+<!-- calc-assets -->
+<!-- ai-layer:start (generated by scripts/build_ai_layer.py) -->
+<!-- AI/LLM layer: llms.txt · llms-full.txt · md/ · JSON-LD -->
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta name="author" content="Siamraj Public Company Limited">
+<link rel="alternate" type="text/markdown" href="../md/guru/mechanical-seal-api-plans.md">
+<link rel="canonical" href="https://www.flowcore-waterpump.com/guru/mechanical-seal-api-plans.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="FlowCore — Siamraj PLC">
+<meta property="og:title" content="ซีลเชิงกลรั่วเพราะอะไร: API Plan 11/13/32/52/53/62 และการ์ตูนอธิบาย 12 หน้า | Pump Guru — FlowCore">
+<meta property="og:description" content="ซีลเชิงกลไม่ได้รั่วเพราะตัวซีลอย่างเดียว น้ำในน้ำมันหล่อลื่นเพียง 200 ppm (0.002%) ลดอายุตลับลูกปืนได้ถึง 48% และที่ 6% ลดถึง 83% บทความนี้รวมหลักการควบคุมสภาพแวดล้อมซีล ตาราง API Plan ที่ใช้จริง และการ์ตูนอธิบาย 12 หน้าให้อ่านคู่กัน">
+<meta property="og:url" content="https://www.flowcore-waterpump.com/guru/mechanical-seal-api-plans.html">
+<meta property="og:image" content="https://www.flowcore-waterpump.com/guru/img/mechanical-seal-api-plans.jpg">
+<meta name="twitter:image" content="https://www.flowcore-waterpump.com/guru/img/mechanical-seal-api-plans.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ซีลเชิงกลรั่วเพราะอะไร: API Plan 11/13/32/52/53/62 และการ์ตูนอธิบาย 12 หน้า | Pump Guru — FlowCore">
+<meta name="twitter:description" content="ซีลเชิงกลไม่ได้รั่วเพราะตัวซีลอย่างเดียว น้ำในน้ำมันหล่อลื่นเพียง 200 ppm (0.002%) ลดอายุตลับลูกปืนได้ถึง 48% และที่ 6% ลดถึง 83% บทความนี้รวมหลักการควบคุมสภาพแวดล้อมซีล ตาราง API Plan ที่ใช้จริง และการ์ตูนอธิบาย 12 หน้าให้อ่านคู่กัน">
+<link rel="alternate" type="application/rss+xml" title="Pump Guru — FlowCore" href="https://www.flowcore-waterpump.com/feed.xml">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://www.flowcore-waterpump.com/#organization",
+   "name": "Siamraj Public Company Limited",
+   "alternateName": "FlowCore",
+   "email": "pump@siamrajplc.com",
+   "telephone": "02 743 5010",
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "289/9 Moo 10, Old Rain Way Road, Samrong, Phrapradaeng, Samutprakarn 10130",
+    "addressLocality": "Samut Prakan",
+    "addressCountry": "TH"
+   },
+   "contactPoint": {
+    "@type": "ContactPoint",
+    "telephone": "+66 2743 5010",
+    "contactType": "customer service",
+    "areaServed": "TH",
+    "availableLanguage": [
+     "th",
+     "en"
+    ]
+   },
+   "sameAs": [
+    "https://www.siamrajpump.com/",
+    "https://www.siamrajplc.com/",
+    "https://line.me/R/ti/p/@922hjfkh"
+   ],
+   "url": "https://www.flowcore-waterpump.com/"
+  },
+  {
+   "@type": "BlogPosting",
+   "headline": "ซีลเชิงกลรั่วเพราะอะไร: API Plan 11/13/32/52/53/62 และการ์ตูนอธิบาย 12 หน้า",
+   "description": "ซีลเชิงกลไม่ได้รั่วเพราะตัวซีลอย่างเดียว น้ำในน้ำมันหล่อลื่นเพียง 200 ppm (0.002%) ลดอายุตลับลูกปืนได้ถึง 48% และที่ 6% ลดถึง 83% บทความนี้รวมหลักการควบคุมสภาพแวดล้อมซีล ตาราง API Plan ที่ใช้จริง และการ์ตูนอธิบาย 12 หน้าให้อ่านคู่กัน",
+   "inLanguage": "th-TH",
+   "datePublished": "2026-12-14",
+   "dateModified": "2026-12-14",
+   "author": {
+    "@type": "Person",
+    "name": "ปฏิภาณ สุขเสงี่ยม",
+    "jobTitle": "Sales Engineer — EPS, Siamraj Public Company Limited",
+    "worksFor": {
+     "@id": "https://www.flowcore-waterpump.com/#organization"
+    }
+   },
+   "publisher": {
+    "@id": "https://www.flowcore-waterpump.com/#organization"
+   },
+   "articleSection": "มาตรฐาน วัสดุ & ซีล",
+   "keywords": "ระบบควบคุมสภาพแวดล้อมซีลเชิงกล (API Plan) มีอะไรบ้าง",
+   "isPartOf": {
+    "@id": "https://www.flowcore-waterpump.com/guru/#blog"
+   },
+   "audience": {
+    "@type": "Audience",
+    "audienceType": "Thai engineers and maintenance technicians",
+    "geographicArea": {
+     "@type": "Country",
+     "name": "Thailand"
+    }
+   },
+   "about": [
+    {
+     "@type": "Thing",
+     "name": "Centrifugal pump"
+    },
+    {
+     "@type": "Thing",
+     "name": "Net positive suction head"
+    }
+   ],
+   "image": [
+    "https://www.flowcore-waterpump.com/guru/img/mechanical-seal-api-plans.jpg"
+   ],
+   "@id": "https://www.flowcore-waterpump.com/guru/mechanical-seal-api-plans.html#article",
+   "url": "https://www.flowcore-waterpump.com/guru/mechanical-seal-api-plans.html",
+   "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://www.flowcore-waterpump.com/guru/mechanical-seal-api-plans.html"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "inLanguage": "th-TH",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Plan 52 กับ Plan 53 ต่างกันอย่างไร",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Plan 52 เป็นระบบแบร์ริเออร์ไม่เพิ่มแรงดัน ความดันต่ำกว่าห้องซีล จึงยอมให้สารแปรรูปรั่วเข้ามาได้เล็กน้อย เหมาะกับ Tandem Seal ส่วน Plan 53 เพิ่มแรงดันให้สูงกว่าความดันกระบวนการด้วยก๊าซเฉื่อย จึงกันการปล่อยมลพิษได้สมบูรณ์แบบและใช้กับ Double Seal"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "ทำไมน้ำในน้ำมันหล่อลื่นแค่นิดเดียวถึงทำให้ซีลพัง",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "เพราะตลับลูกปืนเสียก่อนแล้วลากซีลไปด้วย น้ำเพียง 0.002% (200 ppm) ลดอายุตลับลูกปืนลง 48% และที่ 6% ลดถึง 83% เมื่อเพลาขาดความมั่นคง หน้าซีลจึงเอียงและรั่วตามมา"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "ซีลของเหลวแม่เหล็กรับแรงดันได้แค่ไหน",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "รับแรงดันต่างได้ไม่เกิน 7 psi ถ้าเกิน ของเหลวแม่เหล็กจะถูกดันหลุดออกจากช่อง (เติมกลับได้) และถ้าอุณหภูมิเกิน 250 °F สนามแม่เหล็กจะอ่อนลงจนต้องมีระบบระบายความร้อนหรือเลือกสารแม่เหล็กชนิดพิเศษ"
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://www.flowcore-waterpump.com/index.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Pump Guru — ซีลเชิงกลรั่วเพราะอะไร: API Plan 11/13/32/52/53/62 และการ์ตูนอธิบาย 12 หน้า",
+     "item": "https://www.flowcore-waterpump.com/guru/mechanical-seal-api-plans.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<!-- ai-layer:end -->
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="../index.html"><img src="../flowcore-logo.png" alt="FlowCore"></a>
+    <nav class="nav-links">
+      <a href="../index.html#products">ผลิตภัณฑ์</a>
+      <a href="../selector.html">โปรแกรมเลือกปั๊ม</a>
+      <a href="../tdh.html">คำนวณ TDH</a>
+      <a href="index.html">Pump Guru</a>
+      <a href="calculators.html">เครื่องมือคำนวณ</a>
+      <a href="../index.html#contact">ติดต่อ</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-ghost" href="../index.html#contact">ขอใบเสนอราคา</a>
+      <a class="btn btn-primary" href="../selector.html">เลือกปั๊ม</a>
+    </div>
+  </div>
+</header>
+
+<div class="art-hero"><div class="wrap">
+<div class="crumb"><a href="../index.html">หน้าแรก</a> › <a href="index.html">Pump Guru</a> › <a href="index.html#c-standard">มาตรฐาน วัสดุ &amp; ซีล</a></div>
+<span class="eyebrow" style="margin-top:18px">มาตรฐาน วัสดุ &amp; ซีล</span>
+<h1>ซีลเชิงกลรั่วเพราะอะไร: API Plan 11/13/32/52/53/62 และการ์ตูนอธิบาย 12 หน้า</h1>
+<div class="art-meta">
+<span class="pill">มาตรฐาน วัสดุ &amp; ซีล</span>
+<span>อ่านประมาณ 14 นาที</span>
+<span>โดย ปฏิภาณ สุขเสงี่ยม</span>
+<span>ปรับปรุง 2026-12-14</span>
+</div>
+</div></div>
+
+<div class="wrap art-wrap">
+<article class="prose">
+<p>การควบคุมสภาพแวดล้อมของซีลเชิงกล (Seal Environmental Controls) มีหน้าที่หลัก 3 ข้อ คือ <strong>ปกป้องหน้าซีลจากการกัดกร่อนและการขัดสี</strong>, <strong>ควบคุมภาระทางไฮดรอลิก (Hydraulic Loading)</strong> และ <strong>ปรับปรุงฟิล์มหล่อลื่นระหว่างหน้าซีล</strong> พร้อมจัดการการรั่วซึมและมลพิษที่ปล่อยออกสู่อากาศ ระบบท่อมาตรฐานที่ใช้ทำหน้าที่นี้คือ API Plan 11, 13, 32, 52, 53, 54 และ 62 ซึ่งเลือกตามชนิดซีลและสภาวะของเหลว</p>
+<h2 id="h-ตัวเลขที่ต้องจำก่อนเลือก-plan">ตัวเลขที่ต้องจำก่อนเลือก Plan</h2>
+<p>ซีลเสียส่วนใหญ่ไม่ได้เริ่มที่หน้าซีล แต่เริ่มจากสิ่งที่ไหลมาถึงหน้าซีล — เศษขัดสี ความร้อน และเพลาที่แกว่ง ตัวเลขชุดนี้คือเหตุผลว่าทำไมต้องมีระบบควบคุมสภาพแวดล้อม</p>
+<div class="tblwrap"><table><thead><tr><th>ปัจจัย</th><th>ค่าที่วัดได้</th><th>ผลต่ออายุการใช้งาน</th></tr></thead><tbody><tr><td>น้ำปนในน้ำมันหล่อลื่นตลับลูกปืน</td><td>0.002% (200 ppm)</td><td>อายุตลับลูกปืนลดลง 48%</td></tr><tr><td>น้ำปนในน้ำมันหล่อลื่นตลับลูกปืน</td><td>6%</td><td>อายุตลับลูกปืนลดลง 83%</td></tr><tr><td>Shaft Flexibility Factor (L³/D⁴)</td><td>ไม่เกิน 50</td><td>เพลาแข็งพอ หน้าซีลไม่แยกจากกัน</td></tr><tr><td>Shaft Flexibility Factor กับซีลแบบ Stationary</td><td>ไม่เกิน 75</td><td>รับการเบี่ยงเบนของเพลาได้มากกว่าแบบ Rotating</td></tr><tr><td>ซีลของเหลวแม่เหล็ก (Ferrofluidic)</td><td>รับแรงดันต่างได้ไม่เกิน 7 psi</td><td>เกินกว่านี้ของเหลวแม่เหล็กถูกดันหลุด (เติมใหม่ได้)</td></tr><tr><td>ซีลของเหลวแม่เหล็ก</td><td>อุณหภูมิเกิน 250 °F</td><td>สนามแม่เหล็กอ่อนกำลัง ต้องมีระบบระบายความร้อน</td></tr><tr><td>PV Factor</td><td>แรงดัน × ความเร็วขัดถู</td><td>ดัชนีกำหนดความสามารถรับภาระของคู่หน้าซีล</td></tr></tbody></table></div>
+<h2 id="h-ฉบับการ์ตูน-12-หน้าที่อธิบายเรื่องเดียวกัน">ฉบับการ์ตูน: 12 หน้าที่อธิบายเรื่องเดียวกัน</h2>
+<p>อ่านเนื้อหาเชิงตัวเลขด้านบนแล้ว ต่อด้วยการ์ตูนชุดนี้เพื่อเห็นว่าอาการที่เจอหน้างานหน้าตาเป็นอย่างไร และแต่ละ Plan แก้ปัญหาตรงไหน — รูปเป็น JPG ขนาด 900 px โหลดแบบเลื่อนถึง (lazy) จึงไม่ถ่วงหน้า</p>
+<figure class="fig"><img src="img/mechanical-seal-api-plans/p01.jpg" alt="การ์ตูนหน้า 1: ช่างและวิศวกรตรวจพบซีลปั๊ม P-101 รั่ว คุยกันเรื่องสาเหตุที่ซีลเสีย" loading="lazy"><figcaption>การ์ตูนหน้า 1: ช่างและวิศวกรตรวจพบซีลปั๊ม P-101 รั่ว คุยกันเรื่องสาเหตุที่ซีลเสีย</figcaption></figure>
+<figure class="fig"><img src="img/mechanical-seal-api-plans/p02.jpg" alt="การ์ตูนหน้า 2: แยกอาการรั่วของซีลออกจากปัญหาอื่นในระบบปั๊ม" loading="lazy"><figcaption>การ์ตูนหน้า 2: แยกอาการรั่วของซีลออกจากปัญหาอื่นในระบบปั๊ม</figcaption></figure>
+<figure class="fig"><img src="img/mechanical-seal-api-plans/p03.jpg" alt="การ์ตูนหน้า 3: ระบบระบายความร้อนแบบเทอร์โมไซฟอน ต้องยกถังสูงกว่าแนวเพลาอย่างน้อย 18 นิ้ว ท่อขนาด 1/2 นิ้วลาดขึ้นตลอด และห้ามทำท่อดักก๊าซ" loading="lazy"><figcaption>การ์ตูนหน้า 3: ระบบระบายความร้อนแบบเทอร์โมไซฟอน ต้องยกถังสูงกว่าแนวเพลาอย่างน้อย 18 นิ้ว ท่อขนาด 1/2 นิ้วลาดขึ้นตลอด และห้ามทำท่อดักก๊าซ</figcaption></figure>
+<figure class="fig"><img src="img/mechanical-seal-api-plans/p04.jpg" alt="การ์ตูนหน้า 4: ผลของอุณหภูมิและความดันต่อหน้าซีล" loading="lazy"><figcaption>การ์ตูนหน้า 4: ผลของอุณหภูมิและความดันต่อหน้าซีล</figcaption></figure>
+<figure class="fig"><img src="img/mechanical-seal-api-plans/p05.jpg" alt="การ์ตูนหน้า 5: ระบบท่อช่วยซีลและการเลือก Plan ให้ตรงสภาพงาน" loading="lazy"><figcaption>การ์ตูนหน้า 5: ระบบท่อช่วยซีลและการเลือก Plan ให้ตรงสภาพงาน</figcaption></figure>
+<figure class="fig"><img src="img/mechanical-seal-api-plans/p06.jpg" alt="การ์ตูนหน้า 6: ระบบแบร์ริเออร์ Plan 52/53 พร้อมสวิตช์แรงดันสูง-ต่ำ สวิตช์ระดับ และวาล์วระบาย" loading="lazy"><figcaption>การ์ตูนหน้า 6: ระบบแบร์ริเออร์ Plan 52/53 พร้อมสวิตช์แรงดันสูง-ต่ำ สวิตช์ระดับ และวาล์วระบาย</figcaption></figure>
+<figure class="fig"><img src="img/mechanical-seal-api-plans/p07.jpg" alt="การ์ตูนหน้า 7: การตรวจและบำรุงรักษาระบบซีลระหว่างเดินเครื่อง" loading="lazy"><figcaption>การ์ตูนหน้า 7: การตรวจและบำรุงรักษาระบบซีลระหว่างเดินเครื่อง</figcaption></figure>
+<figure class="fig"><img src="img/mechanical-seal-api-plans/p08.jpg" alt="การ์ตูนหน้า 8: ข้อผิดพลาดจากการติดตั้งที่ทำให้ซีลเสียก่อนกำหนด" loading="lazy"><figcaption>การ์ตูนหน้า 8: ข้อผิดพลาดจากการติดตั้งที่ทำให้ซีลเสียก่อนกำหนด</figcaption></figure>
+<figure class="fig"><img src="img/mechanical-seal-api-plans/p09.jpg" alt="การ์ตูนหน้า 9: ความร้อนสะสมทำให้ซีลชำรุด การอุ่นปั๊มก่อนเดินเครื่องช่วยถนอมซีล" loading="lazy"><figcaption>การ์ตูนหน้า 9: ความร้อนสะสมทำให้ซีลชำรุด การอุ่นปั๊มก่อนเดินเครื่องช่วยถนอมซีล</figcaption></figure>
+<figure class="fig"><img src="img/mechanical-seal-api-plans/p10.jpg" alt="การ์ตูนหน้า 10: การเลือกวัสดุหน้าซีลและโอริงให้ตรงกับของเหลว" loading="lazy"><figcaption>การ์ตูนหน้า 10: การเลือกวัสดุหน้าซีลและโอริงให้ตรงกับของเหลว</figcaption></figure>
+<figure class="fig"><img src="img/mechanical-seal-api-plans/p11.jpg" alt="การ์ตูนหน้า 11: ระบบเครื่องมือวัดและการเฝ้าระวังซีล" loading="lazy"><figcaption>การ์ตูนหน้า 11: ระบบเครื่องมือวัดและการเฝ้าระวังซีล</figcaption></figure>
+<figure class="fig"><img src="img/mechanical-seal-api-plans/p12.jpg" alt="การ์ตูนหน้า 12: สรุปแนวคิด Totally Engineered Sealing System (TESS)" loading="lazy"><figcaption>การ์ตูนหน้า 12: สรุปแนวคิด Totally Engineered Sealing System (TESS)</figcaption></figure>
+<h2 id="h-api-plan-แต่ละแบบทำอะไร">API Plan แต่ละแบบทำอะไร</h2>
+<div class="tblwrap"><table><thead><tr><th>Plan</th><th>กลไก</th><th>เหมาะกับ</th><th>จุดที่ต้องระวัง</th></tr></thead><tbody><tr><td><strong>Plan 11</strong></td><td>นำของเหลวความดันสูงจากด้านจ่ายปั๊มผ่านออริฟิสกลับเข้าห้องซีล ระบายความร้อนและไล่ก๊าซ</td><td>ปั๊มทั่วไปที่ของเหลวสะอาดพอ</td><td>ออริฟิสต้องคำนวณให้อัตราการไหลพอ แต่ไม่ดันห้องซีลเกิน</td></tr><tr><td><strong>Plan 13</strong></td><td>หมุนเวียนของเหลวออกจากห้องซีลกลับด้านดูด เป็นจุดระบายอากาศส่วนบน (High Point Vent)</td><td>ปั๊มแนวตั้งและปั๊มสารแขวนลอย</td><td>ต้องมีท่อขึ้นถึงจุดสูงสุดจริง ไม่งั้นก๊าซยังค้าง</td></tr><tr><td><strong>Plan 32</strong></td><td>ฉีดของเหลวสะอาดจากภายนอกเข้าห้องซีล (External Flush) เจือจางมลสาร</td><td>ของเหลวมีเศษขัดสี ตกผลึก หรือร้อน</td><td>ต้องมีแหล่งของเหลวสะอาดและมีค่าใช้จ่ายตลอดอายุ</td></tr><tr><td><strong>Plan 52</strong></td><td>ระบบแบร์ริเออร์ไม่เพิ่มแรงดัน (Unpressurized) ความดันต่ำกว่าห้องซีล</td><td>Tandem Seal ที่ยอมให้สารแปรรูปรั่วเข้าได้เล็กน้อย</td><td>แรงดันต่ำกว่าแปลว่ามีการปนเข้ามา ต้องเฝ้าระวังระดับและแรงดัน</td></tr><tr><td><strong>Plan 53</strong></td><td>ระบบแบร์ริเออร์เพิ่มแรงดัน (Pressurized) ด้วยก๊าซเฉื่อยเหนือถัง ความดันสูงกว่ากระบวนการ</td><td>Double Seal งานที่ต้อง Zero Emissions</td><td>ต้องมีสวิตช์แรงดันสูง-ต่ำและระดับของเหลวที่ใช้งานได้จริง</td></tr><tr><td><strong>Plan 54</strong></td><td>เพิ่มปั๊มหมุนเวียนภายนอกให้ระบบ Plan 53</td><td>งานภาระความร้อนสูง</td><td>ต้องมีปั๊มสำรองและระบบตรวจการไหล</td></tr><tr><td><strong>Plan 62</strong></td><td>จ่ายไอน้ำ ก๊าซเฉื่อย หรือของเหลวที่ด้านบรรยากาศของซีล (Quench)</td><td>ของเหลวตกผลึก เกิดโค้ก หรือระบบสุญญากาศ</td><td>สื่อควอนช์ต้องไม่ปนเปื้อนของเหลวกระบวนการ</td></tr></tbody></table></div>
+<p>ในงานจริงไม่ได้ใช้ Plan เดียวโดด ๆ แต่ใช้ร่วมกันเป็นระบบ เช่น Plan 53 + 62 สำหรับงานร้อนที่ต้องกันการตกผลึก หรือ Plan 11 + 62 สำหรับปั๊มที่สูบของเหลวใกล้จุดเดือด</p>
+<h2 id="h-แบบทดสอบสั้น-10-ข้อ">แบบทดสอบสั้น 10 ข้อ</h2>
+<ol><li>หน้าที่หลัก 3 ประการของการควบคุมสภาพแวดล้อมของซีลเชิงกลคืออะไร</li><li>ปัจจัย PV ในอุตสาหกรรมซีลเชิงกลหมายถึงอะไร และสำคัญต่อหน้าซีลอย่างไร</li><li>ความแตกต่างด้านกลไกและสมมติฐานระหว่าง API Plan 11 และ Plan 32 คืออะไร</li><li>เหตุใด Plan 13 จึงเหมาะกับปั๊มแนวตั้ง</li><li>สภาวะความดันและการเล็ดลอดของสารแปรรูปใน Plan 52 และ Plan 53 ต่างกันอย่างไร</li><li>Shaft Flexibility Factor (L³/D⁴) หมายถึงอะไร และส่งผลต่ออายุซีลอย่างไร</li><li>ซีลแบบ Stationary Design ได้เปรียบแบบ Rotating อย่างไรเมื่อเพลาเบี่ยงเบน</li><li>น้ำปนเปื้อนในน้ำมันหล่อลื่นเล็กน้อยส่งผลต่ออายุตลับลูกปืนอย่างไร</li><li>การปรับแต่ง Wear Ring ไม่ถูกต้องส่งผลเสียต่อตลับลูกปืนและซีลอย่างไร</li><li>ซีลของเหลวแม่เหล็กมีข้อจำกัดด้านแรงดันและอุณหภูมิอย่างไร</li></ol>
+<h3>เฉลย</h3>
+<ol><li>ปกป้องซีลจากการกัดกร่อน/ขัดสี ควบคุมภาระทางไฮดรอลิก และปรับปรุงฟิล์มหล่อลื่นระหว่างหน้าซีล พร้อมจัดการการรั่วไหลและมลพิษ</li><li>PV = แรงดันใช้งาน × ความเร็วขัดถูของเพลา เป็นดัชนีกำหนดความสามารถรับภาระของคู่หน้าซีล การคุมแรงดันช่วยรักษาเสถียรภาพของฟิล์มหล่อลื่น</li><li>Plan 11 ใช้ของเหลวแปรรูปความดันสูงจากด้านจ่ายวนกลับมาฉีดหน้าซีล ส่วน Plan 32 ฉีดของเหลวสะอาดจากแหล่งภายนอก ตามแนวคิด "การเจือจางคือทางออก" เพื่อไล่เศษขัดสีและลดความร้อน</li><li>Plan 13 หมุนของเหลวจากห้องซีลกลับด้านดูด ทำหน้าที่เป็นจุดระบายอากาศส่วนบน ไล่ก๊าซที่สะสมในปั๊มแนวตั้งได้ดีและป้องกันหน้าซีลแห้ง</li><li>Plan 52 เป็นระบบไม่เพิ่มแรงดัน ความดันแบร์ริเออร์ต่ำกว่าห้องซีล จึงมีสารแปรรูปรั่วเข้ามาได้เล็กน้อย ส่วน Plan 53 เพิ่มแรงดันให้สูงกว่ากระบวนการ สารแปรรูปจึงไม่รั่วออก (Zero Emissions)</li><li>L³/D⁴ คือความยาวช่วงยื่นเพลายกกำลังสามหารด้วยเส้นผ่านศูนย์กลางเพลายกกำลังสี่ ค่ายิ่งสูงเพลายิ่งยืดหยุ่นและเบี่ยงเบน หน้าซีลสึกและรั่วง่าย แนะนำไม่เกิน 50 (หรือ 75 สำหรับซีลแบบ Stationary)</li><li>Stationary Design ให้สปริงหรือเบลโลว์อยู่นิ่งไม่หมุนตามเพลา หน้าซีลจึงไม่ต้องแกว่งตามการเบี่ยงเบนในทุกรอบ ลดการสั่นสะเทือนและรับค่า L³/D⁴ ได้สูงกว่า</li><li>น้ำเพียง 0.002% (200 ppm) ลดอายุตลับลูกปืนได้ 48% และที่ 6% ลดถึง 83% ซึ่งลากให้ซีลเสียตามมา</li><li>การกลึงขยาย Wear Ring เพื่อล้างรอยสึกโดยไม่ดูสมดุลไฮดรอลิก จะเปลี่ยนพื้นที่รับแรงดันและเพิ่มแรงแกนมหาศาลให้ตลับลูกปืน จนเพลาสั่นและทำลายซีล</li><li>รับแรงดันต่างได้ไม่เกิน 7 psi เกินกว่านั้นของเหลวแม่เหล็กถูกดันหลุด และถ้าอุณหภูมิเกิน 250 °F สนามแม่เหล็กจะอ่อนลง ต้องมีระบบระบายความร้อนหรือใช้สารแม่เหล็กชนิดพิเศษ</li></ol>
+<h2 id="h-แนวข้อสอบเชิงเรียงความ-5-ข้อ">แนวข้อสอบเชิงเรียงความ 5 ข้อ</h2>
+<ol><li>เปรียบเทียบข้อดี ข้อเสีย และสภาวะการใช้งานที่เหมาะสมระหว่างระบบแบร์ริเออร์แบบไม่เพิ่มแรงดัน (Plan 52) และแบบเพิ่มแรงดัน (Plan 53) พร้อมอธิบายกลไกการแจ้งเตือนเมื่อซีลตัวในล้มเหลว</li><li>จากแนวคิด Totally Engineered Sealing System (TESS) จงอธิบายว่าเหตุใดการเลือกซีลเพียงอย่างเดียวจึงไม่พอต่อการรับประกันอายุ 3 ปีตาม API-682 และต้องพิจารณาตัวปั๊ม สภาพแวดล้อมห้องซีล และเครื่องมือวัดอย่างไร</li><li>จงอธิบายความสัมพันธ์ระหว่างความสั่นสะเทือนของปั๊ม ประสิทธิภาพตลับลูกปืน และอายุซีลเชิงกล พร้อมระบุผลของการเดินปั๊มนอกจุด BEP</li><li>อธิบายหลักการและประโยชน์ของระบบล้างภายนอกและระบบควอนช์ (เช่น Plan 62) ชนิดของสื่อที่ใช้ และการแก้ปัญหาการตกผลึก การเกิดโค้ก และสภาวะสุญญากาศ</li><li>เทคโนโลยี Upstream Pumping กับ Magnetic Liquid Seal แก้ปัญหา Fugitive Emissions ต่างกันอย่างไร และมีข้อจำกัดใดเมื่อนำไปใช้ในปิโตรเคมี</li></ol>
+<h2 id="h-พจนานุกรมคำศัพท์สำคัญ">พจนานุกรมคำศัพท์สำคัญ</h2>
+<div class="tblwrap"><table><thead><tr><th>คำศัพท์</th><th>นิยาม</th></tr></thead><tbody><tr><td>Mechanical Seal</td><td>อุปกรณ์กั้นการรั่วตามแนวเพลาหมุน ทำงานด้วยฟิล์มหล่อลื่นบางมากระหว่างหน้าซีลที่หมุนกับหน้าซีลที่อยู่นิ่ง</td></tr><tr><td>PV Factor</td><td>ผลคูณแรงดันใช้งานกับความเร็วขัดถูของหน้าซีล ใช้ประเมินขีดรับภาระของคู่หน้าซีล</td></tr><tr><td>API Piping Plans</td><td>แผนผังท่อมาตรฐานตาม API 610/682 เพื่อจัดสภาพแวดล้อมรอบห้องซีล</td></tr><tr><td>Barrier Fluid</td><td>ของเหลวหล่อลื่นและระบายความร้อนในลูปปิดระหว่างซีลตัวในและตัวนอกของระบบซีลคู่</td></tr><tr><td>Shaft Flexibility Factor (L³/D⁴)</td><td>ดัชนีความยืดหยุ่นของเพลา ค่ายิ่งต่ำยิ่งแข็งเกร็งและเบี่ยงเบนน้อย</td></tr><tr><td>Stationary Seal Design</td><td>ซีลที่สปริงหรือเบลโลว์อยู่นิ่งกับซองซีล ไม่หมุนตามเพลา</td></tr><tr><td>Cartridge Seal</td><td>ชุดซีลประกอบสำเร็จจากโรงงานพร้อมปลอก ลดความผิดพลาดในการวัดระยะตอนติดตั้ง</td></tr><tr><td>Best Efficiency Point (BEP)</td><td>จุดทำงานที่ปั๊มมีประสิทธิภาพสูงสุดและแรงแนวรัศมีต่อเพลาน้อยที่สุด</td></tr><tr><td>Ferrofluidic Seal</td><td>ซีลที่ใช้ของเหลวมีอนุภาคแม่เหล็กถูกยึดด้วยแม่เหล็กถาวรเป็นโอริงของเหลว</td></tr><tr><td>Upstream Pumping</td><td>ซีลคู่ที่ใช้ร่องสไปรัลบนหน้าซีลปั๊มของเหลวแบร์ริเออร์แรงดันต่ำให้ไล่เข้าด้านแรงดันสูง</td></tr><tr><td>TESS</td><td>แนวคิดออกแบบและจัดซื้อระบบซีลแบบบูรณาการ ทั้งซีล ปั๊ม ห้องซีล และเครื่องมือวัด</td></tr></tbody></table></div>
+<h2 id="h-คำถามที่พบบ่อย">คำถามที่พบบ่อย</h2>
+<h3>Plan 52 กับ Plan 53 ต่างกันอย่างไร</h3>
+<p>Plan 52 เป็นระบบแบร์ริเออร์ไม่เพิ่มแรงดัน ความดันต่ำกว่าห้องซีล จึงยอมให้สารแปรรูปรั่วเข้ามาได้เล็กน้อย เหมาะกับ Tandem Seal ส่วน Plan 53 เพิ่มแรงดันให้สูงกว่าความดันกระบวนการด้วยก๊าซเฉื่อย จึงกันการปล่อยมลพิษได้สมบูรณ์แบบและใช้กับ Double Seal</p>
+<h3>ทำไมน้ำในน้ำมันหล่อลื่นแค่นิดเดียวถึงทำให้ซีลพัง</h3>
+<p>เพราะตลับลูกปืนเสียก่อนแล้วลากซีลไปด้วย น้ำเพียง 0.002% (200 ppm) ลดอายุตลับลูกปืนลง 48% และที่ 6% ลดถึง 83% เมื่อเพลาขาดความมั่นคง หน้าซีลจึงเอียงและรั่วตามมา</p>
+<h3>ซีลของเหลวแม่เหล็กรับแรงดันได้แค่ไหน</h3>
+<p>รับแรงดันต่างได้ไม่เกิน 7 psi ถ้าเกิน ของเหลวแม่เหล็กจะถูกดันหลุดออกจากช่อง (เติมกลับได้) และถ้าอุณหภูมิเกิน 250 °F สนามแม่เหล็กจะอ่อนลงจนต้องมีระบบระบายความร้อนหรือเลือกสารแม่เหล็กชนิดพิเศษ</p>
+<h2 id="h-แหล่งอ้างอิง">แหล่งอ้างอิง</h2>
+<ul><li>API 682 — Pumps, Shaft Sealing Systems for Centrifugal and Rotary Pumps (Piping Plans และข้อกำหนดระบบซีล)</li><li>API 610 / ISO 13709 — ข้อกำหนดปั๊มหอยโข่งสำหรับอุตสาหกรรมปิโตรเลียม ปิโตรเคมี และก๊าซธรรมชาติ</li><li>คู่มือการเรียนรู้และแนวข้อสอบ ระบบซีลเชิงกลและระบบควบคุมสภาพแวดล้อม (ชุดเดียวกับการ์ตูน 12 หน้าในบทความนี้)</li></ul>
+<figure class="poster"><a href="img/mechanical-seal-api-plans.jpg" target="_blank" rel="noopener"><img src="img/mechanical-seal-api-plans.jpg" alt="โปสเตอร์สรุป: ซีลเชิงกลรั่วเพราะอะไร: API Plan 11/13/32/52/53/62 และการ์ตูนอธิบาย 12 หน้า" loading="lazy"></a><figcaption>โปสเตอร์สรุปบทความ — คลิกเพื่อเปิดรูปเต็ม</figcaption></figure>
+<!-- /prose -->
+<div class="authorbox">
+<div class="av">ป</div>
+<div>
+<h4>ปฏิภาณ สุขเสงี่ยม</h4>
+<p>Sales Engineer — EPS, Siamraj Public Company Limited — เขียนจากงานเลือกปั๊มและแก้ปัญหาหน้างานจริง</p>
+</div></div>
+<div class="cta-art">
+<h3>ให้ทีมวิศวกรช่วยตรวจระบบคุณไหม</h3>
+<p>ส่งข้อมูลท่อดูด ระดับน้ำ และอัตราการไหลมาให้ทีมวิศวกร FlowCore ตรวจ NPSH กับจุดทำงานให้ — ตอบกลับภายในวันทำการ</p>
+<a class="btn-art" href="../index.html#contact">ขอใบเสนอราคา</a>
+<a class="alt" href="../selector.html">ลองเลือกปั๊มเอง</a>
+</div>
+<div class="tags"><span>mechanical seal</span><span>API Plan</span><span>seal flush</span><span>barrier fluid</span><span>seal environment</span><span>TESS</span><span>มาตรฐาน วัสดุ &amp; ซีล</span></div>
+</article>
+<aside class="toc"><b>ในบทความนี้</b><a href="#h-ตัวเลขที่ต้องจำก่อนเลือก-plan">ตัวเลขที่ต้องจำก่อนเลือก Plan</a><a href="#h-ฉบับการ์ตูน-12-หน้าที่อธิบายเรื่องเดียวกัน">ฉบับการ์ตูน: 12 หน้าที่อธิบายเรื่องเดียวกัน</a><a href="#h-api-plan-แต่ละแบบทำอะไร">API Plan แต่ละแบบทำอะไร</a><a href="#h-แบบทดสอบสั้น-10-ข้อ">แบบทดสอบสั้น 10 ข้อ</a><a href="#h-แนวข้อสอบเชิงเรียงความ-5-ข้อ">แนวข้อสอบเชิงเรียงความ 5 ข้อ</a><a href="#h-พจนานุกรมคำศัพท์สำคัญ">พจนานุกรมคำศัพท์สำคัญ</a><a href="#h-คำถามที่พบบ่อย">คำถามที่พบบ่อย</a><a href="#h-แหล่งอ้างอิง">แหล่งอ้างอิง</a></aside>
+</div>
+
+
+<footer>
+  <div class="wrap">
+    <div class="fbottom" style="border-top:1px solid var(--line);margin-top:40px;padding:22px 0;font-size:13px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px">
+      <span>© 2026 Siamraj Public Company Limited · FlowCore</span>
+      <span>ตัวเลขเส้นโค้งอ้างอิงจากผลทดสอบผู้ผลิต · ควรยืนยันด้วยโปรแกรมเลือกปั๊ม</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
