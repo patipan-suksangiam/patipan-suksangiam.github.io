@@ -1873,7 +1873,7 @@ order: 44
 date_published: 2026-12-14
 date_modified: 2026-12-14
 author: ปฏิภาณ สุขเสงี่ยม
-role: Sales Engineer — EPS, Siamraj Public Company Limited
+role: Product Manager — EPS, Siamraj Public Company Limited
 ---
 การควบคุมสภาพแวดล้อมของซีลเชิงกล (Seal Environmental Controls) มีหน้าที่หลัก 3 ข้อ คือ **ปกป้องหน้าซีลจากการกัดกร่อนและการขัดสี**, **ควบคุมภาระทางไฮดรอลิก (Hydraulic Loading)** และ **ปรับปรุงฟิล์มหล่อลื่นระหว่างหน้าซีล** พร้อมจัดการการรั่วซึมและมลพิษที่ปล่อยออกสู่อากาศ ระบบท่อมาตรฐานที่ใช้ทำหน้าที่นี้คือ API Plan 11, 13, 32, 52, 53, 54 และ 62 ซึ่งเลือกตามชนิดซีลและสภาวะของเหลว
 
