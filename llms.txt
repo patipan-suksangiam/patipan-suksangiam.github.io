@@ -18,7 +18,7 @@
 - [TDH & NPSHa Calculator](md/tdh.md)
 - [Factory & Production Facility](md/factory.md)
 - [Pump Calculators](md/guru/calculators.md)
-- [Pump Guru — ซีลเชิงกลรั่วเพราะอะไร: API Plan 11/13/32/52/53/62 และการ์ตูนอธิบาย 12 หน้า](md/guru/mechanical-seal-api-plans.md)
+- [Pump Guru — ซีลเชิงกลรั่วเพราะอะไร: API Plan 11/13/32/52/53/62 และภาพอธิบาย 12 หน้า](md/guru/mechanical-seal-api-plans.md)
 - [Pump Guru](md/guru/index.md)
 
 ## หน้าต้นฉบับ (HTML)
@@ -35,14 +35,14 @@
 - [TDH & NPSHa Calculator](tdh.html)
 - [Factory & Production Facility](factory.html)
 - [Pump Calculators](guru/calculators.html)
-- [Pump Guru — ซีลเชิงกลรั่วเพราะอะไร: API Plan 11/13/32/52/53/62 และการ์ตูนอธิบาย 12 หน้า](guru/mechanical-seal-api-plans.html)
+- [Pump Guru — ซีลเชิงกลรั่วเพราะอะไร: API Plan 11/13/32/52/53/62 และภาพอธิบาย 12 หน้า](guru/mechanical-seal-api-plans.html)
 - [Pump Guru](guru/index.html)
 
 ## Pump Guru — บทความเทคนิค (ภาษาไทย)
 
 > บทความเจาะลึกเรื่องปั๊มหอยโข่งสำหรับวิศวกรไทย (เนื้อหาภาษาไทย ตัวเลขเส้นโค้งจริงของ FlowCore)
 
-- [ซีลเชิงกลรั่วเพราะอะไร: API Plan 11/13/32/52/53/62 และการ์ตูนอธิบาย 12 หน้า](md/guru/mechanical-seal-api-plans.md) · [mechanical-seal-api-plans.html](guru/mechanical-seal-api-plans.html) — มาตรฐาน วัสดุ & ซีล, เผยแพร่ 2026-12-14
+- [ซีลเชิงกลรั่วเพราะอะไร: API Plan 11/13/32/52/53/62 และภาพอธิบาย 12 หน้า](md/guru/mechanical-seal-api-plans.md) · [mechanical-seal-api-plans.html](guru/mechanical-seal-api-plans.html) — มาตรฐาน วัสดุ & ซีล, เผยแพร่ 2026-12-14
 
 ## ข้อมูลเครื่องอ่านได้ (JSON)
 - [data/catalog-summary.json](data/catalog-summary.json) — สรุปทุกกลุ่มปั๊ม: จำนวนขนาด, ช่วง Q/H ที่ BEP, วัสดุ, ซีล, หน้าแปลน
