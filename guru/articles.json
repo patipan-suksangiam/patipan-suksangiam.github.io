@@ -18,6 +18,23 @@
    "role": "Product Manager — EPS, Siamraj Public Company Limited",
    "read_min": 23,
    "file": "guru/mechanical-seal-api-plans.html"
+  },
+  {
+   "slug": "npsh-cavitation-prevention",
+   "title": "คาวิเทชันในปั๊มหอยโข่ง: อ่าน NPSHA ให้ถูกก่อนฟองไอจะกัดใบพัด",
+   "description": "ฟองไอเกิดที่จุดความดันต่ำสุดก่อนเข้าใบพัด (จุด D) แล้วยุบตัวที่จุด E กัดโลหะจนเป็นหลุม เพิ่มรอบ 2 เท่าดันพลังงานความเร็วที่ทางเข้าเป็น 4 เท่า บทความนี้รวมสมการ NPSHA ตัวเลขที่ต้องจำ ตารางชนิดคาวิเทชัน และภาพอธิบาย 12 หน้า",
+   "cluster": "npsh",
+   "cluster_label": "NPSH & Cavitation",
+   "primary_query": "ป้องกันคาวิเทชันในปั๊มหอยโข่งอย่างไร",
+   "cover": "img/npsh-cavitation-prevention.jpg",
+   "tags": "NPSHa, NPSHr, cavitation, suction piping, submergence, specific speed",
+   "order": "45",
+   "date_published": "2026-12-14",
+   "date_modified": "2026-12-14",
+   "author": "ปฏิภาณ สุขเสงี่ยม",
+   "role": "Product Manager — EPS, Siamraj Public Company Limited",
+   "read_min": 13,
+   "file": "guru/npsh-cavitation-prevention.html"
   }
  ]
 }
