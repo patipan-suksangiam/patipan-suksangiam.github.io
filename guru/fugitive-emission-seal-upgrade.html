@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fugitive Emission จากซีลปั๊ม: อัปเกรดปั๊มเก่าให้ผ่านเกณฑ์ 500 ppm | Pump Guru — FlowCore</title>
+<meta name="description" content="ซีลรั่วไม่ได้แก้ได้ด้วยการเปลี่ยนซีลทีละตัว โรงกลั่น Avon เสียค่าซ่อมมากกว่า 1 ล้านดอลลาร์ใน 3 ปี ก่อนเปลี่ยนเป็นโครงการอัปเกรดเชิงรุก บทความนี้รวมตารางเกณฑ์ BAAQMD 10,000 ถึง 500 ppm พิกัดความแม่นยำ T.I.R. และผลลัพธ์ที่วัดได้หลังอัปเกรด 102 เครื่อง">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+<style>
+.art-hero{padding:44px 0 8px;background:linear-gradient(180deg,#F4F7F9 0%,#fff 100%);border-bottom:1px solid var(--line)}
+.art-hero .eyebrow{display:inline-block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--aqua);font-weight:600;margin-bottom:12px}
+.art-hero h1{font-size:clamp(26px,3.4vw,40px);line-height:1.28;max-width:900px;color:var(--navy)}
+.art-meta{display:flex;flex-wrap:wrap;gap:18px;margin-top:18px;font-size:13px;color:var(--muted)}
+.art-meta .pill{background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-weight:600;color:var(--navy)}
+.crumb{font-size:13px;color:var(--muted);padding:16px 0 0}
+.crumb a{color:var(--blue)}
+.art-wrap{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:48px;padding:36px 0 64px;align-items:start}
+@media(max-width:900px){.art-wrap{grid-template-columns:1fr;gap:24px} aside.toc{display:none}}
+article.prose{min-width:0;max-width:760px;font-size:16.5px}
+article.prose h2{margin:38px 0 14px;font-size:clamp(20px,2.2vw,26px);line-height:1.35;color:var(--navy);scroll-margin-top:90px}
+article.prose h3{margin:26px 0 10px;font-size:18px;color:var(--navy)}
+article.prose p{margin:0 0 16px}
+article.prose>p:first-of-type{font-size:17.5px;background:#F4F7F9;border-left:3px solid var(--aqua);padding:16px 20px;border-radius:0 4px 4px 0}
+article.prose ul,article.prose ol{margin:0 0 18px 22px}
+article.prose li{margin-bottom:8px}
+article.prose blockquote{margin:0 0 18px;padding:12px 18px;border-left:3px solid var(--blue-brand);background:#F4F7F9;color:#33475a}
+article.prose code{font-family:"IBM Plex Mono",monospace;font-size:.92em;background:#EEF3F7;padding:1px 6px;border-radius:3px}
+article.prose pre{background:#0F2233;color:#E8F0F6;padding:16px;border-radius:5px;overflow-x:auto;margin:0 0 18px}
+article.prose pre code{background:none;color:inherit;padding:0}
+.tblwrap{overflow-x:auto;max-width:100%;margin:0 0 22px;border:1px solid var(--line);border-radius:5px}
+article.prose table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:420px}
+article.prose th{background:var(--navy);color:#fff;text-align:left;padding:10px 14px;font-weight:600}
+article.prose td{padding:9px 14px;border-top:1px solid var(--line)}
+article.prose tbody tr:nth-child(even){background:#FAFCFD}
+aside.toc{position:sticky;top:96px;font-size:13.5px;border-left:1px solid var(--line);padding-left:18px}
+aside.toc b{display:block;margin-bottom:10px;color:var(--navy);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+aside.toc a{display:block;padding:5px 0;color:var(--muted);line-height:1.45;border-left:2px solid transparent;padding-left:10px;margin-left:-12px}
+aside.toc a:hover{color:var(--blue);border-left-color:var(--aqua)}
+.authorbox{margin:40px 0 0;padding:20px;border:1px solid var(--line);border-radius:6px;background:#fff;display:flex;gap:16px;align-items:flex-start}
+.authorbox .av{flex:0 0 52px;height:52px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:18px}
+.authorbox h4{font-size:15px;color:var(--navy);margin-bottom:4px}
+.authorbox p{font-size:13.5px;color:var(--muted);margin:0}
+.cta-art{margin:36px 0 0;padding:26px;border-radius:6px;background:var(--navy);color:#fff}
+.cta-art h3{color:#fff;margin:0 0 8px;font-size:20px}
+.cta-art p{color:#C9D6E2;font-size:14.5px;margin:0 0 16px}
+.cta-art .btn-art{display:inline-flex;align-items:center;height:42px;padding:0 20px;border-radius:4px;background:var(--aqua);color:#fff;font-weight:600;font-size:14.5px;margin-right:10px}
+.cta-art a.alt{color:#fff;text-decoration:underline;font-size:14.5px}
+.tags{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-size:12.5px;background:#EEF3F7;color:#33475a;border-radius:999px;padding:4px 12px}
+.art-band{background:#EEF3F7;border-bottom:1px solid var(--line);overflow:hidden}
+.art-band img{display:block;width:100%;height:clamp(190px,26vw,360px);object-fit:cover;object-position:center 18%}
+.poster{margin:40px 0 0;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fff}
+.poster img{display:block;width:100%;height:auto}
+.poster figcaption{font-size:13px;color:var(--muted);padding:10px 14px;border-top:1px solid var(--line);background:#FAFCFD}
+.fig{margin:0 0 22px}
+.fig img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:5px}
+.fig figcaption{font-size:13px;color:var(--muted);padding-top:8px}
+.peers{margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+.peers b{display:block;margin-bottom:8px;color:var(--navy);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.peers a{display:block;padding:4px 0;color:var(--muted);font-size:13px;line-height:1.45}
+.peers a:hover{color:var(--blue)}
+.related{padding:26px 0 10px;border-top:1px solid var(--line)}
+.related h2{font-size:clamp(19px,2.2vw,24px);color:var(--navy);margin:28px 0 16px}
+.rel-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.relcard{display:block;border:1px solid var(--line);border-radius:6px;background:#fff;padding:16px 18px;transition:border-color .18s,box-shadow .18s}
+.relcard span{display:block;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--aqua);font-weight:600;margin-bottom:6px}
+.relcard b{display:block;font-size:15px;line-height:1.45;color:var(--navy);font-weight:600}
+.relcard:hover{border-color:var(--blue-brand);box-shadow:0 6px 20px rgba(16,28,46,.08)}
+@media(max-width:640px){.rel-grid{grid-template-columns:1fr}}
+</style>
+<!-- calc-assets -->
+<!-- ai-layer:start (generated by scripts/build_ai_layer.py) -->
+<!-- AI/LLM layer: llms.txt · llms-full.txt · md/ · JSON-LD -->
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta name="author" content="Siamraj Public Company Limited">
+<link rel="alternate" type="text/markdown" href="../md/guru/fugitive-emission-seal-upgrade.md">
+<link rel="canonical" href="https://www.flowcore-waterpump.com/guru/fugitive-emission-seal-upgrade.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="FlowCore — Siamraj PLC">
+<meta property="og:title" content="Fugitive Emission จากซีลปั๊ม: อัปเกรดปั๊มเก่าให้ผ่านเกณฑ์ 500 ppm | Pump Guru — FlowCore">
+<meta property="og:description" content="ซีลรั่วไม่ได้แก้ได้ด้วยการเปลี่ยนซีลทีละตัว โรงกลั่น Avon เสียค่าซ่อมมากกว่า 1 ล้านดอลลาร์ใน 3 ปี ก่อนเปลี่ยนเป็นโครงการอัปเกรดเชิงรุก บทความนี้รวมตารางเกณฑ์ BAAQMD 10,000 ถึง 500 ppm พิกัดความแม่นยำ T.I.R. และผลลัพธ์ที่วัดได้หลังอัปเกรด 102 เครื่อง">
+<meta property="og:url" content="https://www.flowcore-waterpump.com/guru/fugitive-emission-seal-upgrade.html">
+<meta property="og:image" content="https://www.flowcore-waterpump.com/guru/img/fugitive-emission-seal-upgrade.jpg">
+<meta name="twitter:image" content="https://www.flowcore-waterpump.com/guru/img/fugitive-emission-seal-upgrade.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Fugitive Emission จากซีลปั๊ม: อัปเกรดปั๊มเก่าให้ผ่านเกณฑ์ 500 ppm | Pump Guru — FlowCore">
+<meta name="twitter:description" content="ซีลรั่วไม่ได้แก้ได้ด้วยการเปลี่ยนซีลทีละตัว โรงกลั่น Avon เสียค่าซ่อมมากกว่า 1 ล้านดอลลาร์ใน 3 ปี ก่อนเปลี่ยนเป็นโครงการอัปเกรดเชิงรุก บทความนี้รวมตารางเกณฑ์ BAAQMD 10,000 ถึง 500 ppm พิกัดความแม่นยำ T.I.R. และผลลัพธ์ที่วัดได้หลังอัปเกรด 102 เครื่อง">
+<link rel="alternate" type="application/rss+xml" title="Pump Guru — FlowCore" href="https://www.flowcore-waterpump.com/feed.xml">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://www.flowcore-waterpump.com/#organization",
+   "name": "Siamraj Public Company Limited",
+   "alternateName": "FlowCore",
+   "email": "pump@siamrajplc.com",
+   "telephone": "02 743 5010",
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "289/9 Moo 10, Old Rain Way Road, Samrong, Phrapradaeng, Samutprakarn 10130",
+    "addressLocality": "Samut Prakan",
+    "addressCountry": "TH"
+   },
+   "contactPoint": {
+    "@type": "ContactPoint",
+    "telephone": "+66 2743 5010",
+    "contactType": "customer service",
+    "areaServed": "TH",
+    "availableLanguage": [
+     "th",
+     "en"
+    ]
+   },
+   "sameAs": [
+    "https://www.siamrajpump.com/",
+    "https://www.siamrajplc.com/",
+    "https://line.me/R/ti/p/@922hjfkh"
+   ],
+   "url": "https://www.flowcore-waterpump.com/"
+  },
+  {
+   "@type": "BlogPosting",
+   "headline": "Fugitive Emission จากซีลปั๊ม: อัปเกรดปั๊มเก่าให้ผ่านเกณฑ์ 500 ppm",
+   "description": "ซีลรั่วไม่ได้แก้ได้ด้วยการเปลี่ยนซีลทีละตัว โรงกลั่น Avon เสียค่าซ่อมมากกว่า 1 ล้านดอลลาร์ใน 3 ปี ก่อนเปลี่ยนเป็นโครงการอัปเกรดเชิงรุก บทความนี้รวมตารางเกณฑ์ BAAQMD 10,000 ถึง 500 ppm พิกัดความแม่นยำ T.I.R. และผลลัพธ์ที่วัดได้หลังอัปเกรด 102 เครื่อง",
+   "inLanguage": "th-TH",
+   "datePublished": "2026-12-29",
+   "dateModified": "2026-12-29",
+   "author": {
+    "@type": "Person",
+    "name": "ปฏิภาณ สุขเสงี่ยม",
+    "jobTitle": "Sales Engineer — EPS, Siamraj Public Company Limited",
+    "worksFor": {
+     "@id": "https://www.flowcore-waterpump.com/#organization"
+    }
+   },
+   "publisher": {
+    "@id": "https://www.flowcore-waterpump.com/#organization"
+   },
+   "articleSection": "มาตรฐาน วัสดุ & ซีล",
+   "keywords": "Fugitive Emission จากซีลปั๊มแก้อย่างไร",
+   "isPartOf": {
+    "@id": "https://www.flowcore-waterpump.com/guru/#blog"
+   },
+   "audience": {
+    "@type": "Audience",
+    "audienceType": "Thai engineers and maintenance technicians",
+    "geographicArea": {
+     "@type": "Country",
+     "name": "Thailand"
+    }
+   },
+   "about": [
+    {
+     "@type": "Thing",
+     "name": "Centrifugal pump"
+    },
+    {
+     "@type": "Thing",
+     "name": "Net positive suction head"
+    }
+   ],
+   "image": [
+    "https://www.flowcore-waterpump.com/guru/img/fugitive-emission-seal-upgrade.jpg"
+   ],
+   "@id": "https://www.flowcore-waterpump.com/guru/fugitive-emission-seal-upgrade.html#article",
+   "url": "https://www.flowcore-waterpump.com/guru/fugitive-emission-seal-upgrade.html",
+   "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://www.flowcore-waterpump.com/guru/fugitive-emission-seal-upgrade.html"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "inLanguage": "th-TH",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "ต้องใช้ซีลคู่ (Dual Seal) เพื่อให้ผ่าน 500 ppm ไหม",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "ไม่จำเป็นทุกงาน การทดสอบ BACT ยืนยันว่าซีลกลแบบเดี่ยวชนิดตลับที่ติดตั้งตามพิกัด 0.001 นิ้ว T.I.R. ควบคุมการปล่อยได้ต่ำกว่า 500 ppm ซีลคู่จึงเก็บไว้สำหรับงานที่อันตรายกว่าหรือข้อกำหนดเฉพาะ"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "ซื้อซีลใหม่แล้วยังรั่วซ้ำเพราะอะไร",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "เพราะสาเหตุอยู่ที่เพลาแอ่น ห้องซีลแคบ แรงเค้นจากท่อ และฐานปั๊มเป็นโพรง ไม่ได้อยู่ที่หน้าซีล ถ้าไม่แก้ปั๊มทั้งระบบ ซีลใหม่จะอยู่ได้เพียง 3–6 เดือนเหมือนเดิม"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Thermal Oxidizer คุ้มกับงานที่ไม่มีระบบ Vapor Recovery ไหม",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "ถ้าเป็นพื้นที่ห่างไกลที่ไม่มีระบบดึงไอ ยูนิตเดียวทำลาย VOC ได้ 99.999% รับไอจากปั๊มได้ 10 ตัว (ขยายถึง 20 ตัว) และช่วยลดเหตุการณ์ซ่อมปั๊มจากปัญหามลพิษได้ 15 ครั้งต่อปี"
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://www.flowcore-waterpump.com/index.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Pump Guru — Fugitive Emission จากซีลปั๊ม: อัปเกรดปั๊มเก่าให้ผ่านเกณฑ์ 500 ppm",
+     "item": "https://www.flowcore-waterpump.com/guru/fugitive-emission-seal-upgrade.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<!-- ai-layer:end -->
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="../index.html"><img src="../flowcore-logo.png" alt="FlowCore"></a>
+    <nav class="nav-links">
+      <a href="../index.html#products">ผลิตภัณฑ์</a>
+      <a href="../selector.html">โปรแกรมเลือกปั๊ม</a>
+      <a href="../tdh.html">คำนวณ TDH</a>
+      <a href="index.html">Pump Guru</a>
+      <a href="calculators.html">เครื่องมือคำนวณ</a>
+      <a href="../index.html#contact">ติดต่อ</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-ghost" href="../index.html#contact">ขอใบเสนอราคา</a>
+      <a class="btn btn-primary" href="../selector.html">เลือกปั๊ม</a>
+    </div>
+  </div>
+</header>
+
+<div class="art-hero"><div class="wrap">
+<div class="crumb"><a href="../index.html">หน้าแรก</a> › <a href="index.html">Pump Guru</a> › <a href="index.html#c-standard">มาตรฐาน วัสดุ &amp; ซีล</a></div>
+<span class="eyebrow" style="margin-top:18px">มาตรฐาน วัสดุ &amp; ซีล</span>
+<h1>Fugitive Emission จากซีลปั๊ม: อัปเกรดปั๊มเก่าให้ผ่านเกณฑ์ 500 ppm</h1>
+<div class="art-meta">
+<span class="pill">มาตรฐาน วัสดุ &amp; ซีล</span>
+<span>อ่านประมาณ 10 นาที</span>
+<span>โดย ปฏิภาณ สุขเสงี่ยม</span>
+<span>ปรับปรุง 2026-12-29</span>
+</div>
+</div></div>
+
+<div class="wrap art-wrap">
+<article class="prose">
+<h2 id="h-fugitive-emission-คืออะไร-และทำไมซีลปั๊มเก่าจึงไม่ผ่านเกณฑ์">Fugitive Emission คืออะไร และทำไมซีลปั๊มเก่าจึงไม่ผ่านเกณฑ์</h2>
+<p>Fugitive Emission (การปล่อยมลพิษแบบฟุ้งกระจาย) คือสารไฮโดรคาร์บอนหรือ VOC ที่รั่วออกจากหน้าซีล ตัวเรือน หรือข้อต่อท่อโดยไม่ผ่านช่องระบายปกติ ซีลรั่วไม่ได้แก้ได้ด้วยการเปลี่ยนซีลเดิมเท่าเดิม เพราะสาเหตุส่วนใหญ่อยู่นอกหน้าซีล คือเพลาบาง ห้องซีลแคบ แรงเค้นจากท่อ และฐานปั๊มเป็นโพรง ที่โรงกลั่น Avon ซึ่งเครื่องจักรมีอายุเฉลี่ย <strong>~20 ปี</strong> นั้น ปั๊มหลายตัวถูกแปลงจากปะเก็นเชือก (Mechanical Packing) มาเป็นซีลกลแบบง่ายโดยไม่ตรวจความแข็งของเพลา ผลคือค่าซ่อมแบบตั้งรับมากกว่า <strong>1,000,000 ดอลลาร์</strong> ในช่วงปี 1992–1994 (รั่ว <strong>92 ครั้ง</strong> ในปี 1992, <strong>64 ครั้ง</strong> ในปี 1993 และ <strong>40 ครั้ง</strong> ในปี 1994)</p>
+<h2 id="h-เกณฑ์-baaqmd-จาก-10-000-ppm-ลงมาที่-500-ppm">เกณฑ์ BAAQMD: จาก 10,000 ppm ลงมาที่ 500 ppm</h2>
+<div class="tblwrap"><table><thead><tr><th>ปีที่บังคับใช้</th><th>ขีดจำกัด (ppm as Methane)</th><th>เงื่อนไขซ่อมและ TIA</th></tr></thead><tbody><tr><td>1992 และก่อน</td><td>10,000 ppm</td><td>ซ่อมเสร็จใน 15 วัน · ไม่จำกัดจำนวนปั๊มในรายการรอซ่อมใหญ่ (TIA)</td></tr><tr><td>1 ม.ค. 1993</td><td>1,000 ppm</td><td>ลดการรั่วเบื้องต้นใน 24 ชั่วโมง · ซ่อมเสร็จใน 7 วัน · ปั๊มใน TIA ห้ามเกิน 10% (ตัวสำรองใน TIA ห้ามเดิน)</td></tr><tr><td>1 ก.ค. 1993</td><td>1,000 ppm</td><td>ขยายขอบเขตถึงก๊าซธรรมชาติ</td></tr><tr><td>1 ม.ค. 1995</td><td>1,000 ppm</td><td>ขยายการตรวจวัดถึงก๊าซมีเทน</td></tr><tr><td>1 ม.ค. 1997</td><td>500 ppm</td><td>ครอบคลุมไฮโดรคาร์บอน ก๊าซธรรมชาติ และก๊าซระเหยเบา</td></tr></tbody></table></div>
+<p>เมื่อเพดานลดถึง <strong>500 ppm</strong> การซ่อมแบบเดิม (In-kind repair) หยุดผ่านเกณฑ์ทันที ต้องแก้ที่สาเหตุรากทั้งเชิงกลและเชิงไฮดรอลิก</p>
+<h2 id="h-สาเหตุการรั่วที่อยู่เหนือหน้าซีล">สาเหตุการรั่วที่อยู่เหนือหน้าซีล</h2>
+<p><strong>ปัจจัยเชิงกล</strong></p>
+<ul><li><strong>เพลาเรียวบางและช่วงเบียริ่งยาว (Slender Shaft):</strong> อัตราส่วน L/D สูงทำให้เพลาแอ่น หน้าซีลแยกจากกันและรั่ว</li><li><strong>ห้องซีลเล็ก (Small Seal Chamber):</strong> ปั๊มรุ่นก่อนไม่ได้ออกแบบสำหรับซีลแบบตลับ ของเหลวเลี้ยงหน้าซีลไหลเวียนไม่พอ จนของเหลวกลายเป็นไอที่หน้าซีล</li><li><strong>แรงเค้นจากท่อ (Pipe Strain):</strong> แรงดึงและแรงบิดของท่อบิดตัวเรือนและห้องซีล ต้องบันทึกด้วยแบบฟอร์ม <strong>"As Found" Pipe Strain Record</strong> และวัดด้วยเลเซอร์ทั้งตอนถอดและตอนขันหน้าแปลนกลับ</li><li><strong>ฐานปั๊มเป็นโพรง (Baseplate Voids):</strong> โพรงใต้ปูนเกราท์และการมอนติ้งแพดไม่เรียบ ทำให้สั่นและซีลสึกไม่สม่ำเสมอ ต้องทำ <strong>Baseplate Condition Mapping</strong> ระบุจุด V (Void) / C (Corrosion) / P (Pits)</li></ul>
+<p><strong>ปัจจัยเชิงไฮดรอลิก</strong></p>
+<p>การเดินปั๊มไกลจาก BEP ทำให้เกิดแรงไฮดรอลิกด้านข้าง (Radial Thrust) เพลาแกว่ง มี Recirculation สั่น และอาจคาวิเทตหรือเดินแห้ง จนหน้าซีลเสียหายทันที ต้องจัดทำ <strong>Pump Evaluation Summary</strong> ตรวจ NPSHa เทียบ NPSHr, Vapor Pressure, อุณหภูมิ และระยะห่างระหว่างอัตราการไหลจริงกับ BEP</p>
+<h2 id="h-ซีลกลแบบเดี่ยวก็ผ่าน-500-ppm-ได้-ถ้าคุมพิกัดแม่นยำ">ซีลกลแบบเดี่ยวก็ผ่าน 500 ppm ได้ — ถ้าคุมพิกัดแม่นยำ</h2>
+<p>การทดสอบ <strong>BACT (Best Available Control Technology)</strong> กับของเหลวเบาใกล้จุดเดือด (โพรเพน บิวเทน) พิสูจน์ว่าซีลเดี่ยวแบบตลับ (Cartridge Mounted Seal) ที่ออกแบบและติดตั้งได้พิกัด ควบคุมการปล่อยได้ต่ำกว่า <strong>500 ppm</strong> โดยไม่ต้องใช้ซีลคู่ที่ซับซ้อนและแพงกว่า</p>
+<div class="tblwrap"><table><thead><tr><th>ตำแหน่งชิ้นส่วน</th><th>ค่าความคลาดเคลื่อนที่ยอมรับ</th><th>ผลต่อการรั่ว</th></tr></thead><tbody><tr><td>รอยต่อห้องซีลกับเพลา (Seal Chamber Register)</td><td>เบี่ยงแนวรัศมีไม่เกิน <strong>0.001 นิ้ว T.I.R.</strong></td><td>ห้องซีลอยู่ศูนย์กลางเดียวกับเพลา ลดการสั่นและการขยับข้างของหน้าซีล</td></tr><tr><td>ความตั้งฉากหน้าห้องซีล (Face Squareness)</td><td>จากเดิม 0.002 เหลือไม่เกิน <strong>0.001 นิ้ว T.I.R.</strong></td><td>หน้าเรือนซีลไม่เอียง หน้าสัมผัสไม่แยกขณะหมุน</td></tr><tr><td>ใบพัดกับเพลา (Impeller to Shaft Fit)</td><td>0.000 นิ้ว (แน่นพอดี) ถึง 0.001 นิ้ว (หลวม)</td><td>ลดการแกว่งของใบพัด เพิ่มเสถียรภาพศูนย์เพลา</td></tr><tr><td>ระยะรันแกนของตลับลูกปืน (Axial Float)</td><td>สูงสุดไม่เกิน <strong>0.004 นิ้ว</strong></td><td>เพลาไม่ขยับตามแนวแกนจนหน้าซีลเผยอ</td></tr><tr><td>รูปลอกรองเพลา (Shaft Sleeve Bore)</td><td><strong>+0.0010 / -0.0000 นิ้ว</strong> ปาดเว้ากลาง หนาขั้นต่ำ 0.090 นิ้ว</td><td>ปลอกไม่บิดขณะขันยึด ส่งแรงตามแนวแกนราบรื่น</td></tr></tbody></table></div>
+<p><strong>T.I.R. (Total Indicator Reading)</strong> คือค่าความคลาดเคลื่อนรวมจากการหมุนครบ 360 องศา วัดด้วยไดอัลเกจที่เส้นผ่านศูนย์กลางหรือหน้าแปลน</p>
+<p>ชิ้นส่วนอื่นที่ต้องอัปเกรดพร้อมกัน: เพลาเปลี่ยนเป็นสแตนเลส <strong>17-4PH</strong>, ปิดช่องว่างปลายห้องซีลด้วย <strong>Close-Clearance Carbon Throat Bushing</strong>, เปลี่ยนเป็น <strong>Flexible Multiple-Disk Spacer Coupling</strong> ที่ถ่วงสมดุลไดนามิกพร้อม Register Fits และซ่อมฐานด้วย <strong>Pressure Injection Grouting</strong> + <strong>Field Machining of Mounting Pads</strong></p>
+<h2 id="h-ระบบท่อช่วยซีลและการกักเก็บไอ">ระบบท่อช่วยซีลและการกักเก็บไอ</h2>
+<ul><li>ยกเลิกข้อต่อเกลียวบนเรือนปั๊มและท่อกระบวนการ เปลี่ยนเป็นท่อ <strong>Schedule 160 ขนาดไม่เกิน 4 นิ้ว</strong> เชื่อมปิดเกลียว หน้าแปลน และติดครีบเสริม 2 ระนาบ (Gusseted in two planes)</li><li>ท่อช่วยซีลใช้สแตนเลส 316 ขนาด <strong>1/2 นิ้ว ผนัง 0.065 นิ้ว</strong> และท่อ <strong>3/4 นิ้ว</strong> ดัดโค้งสำหรับ Thermosyphon Cooling</li><li>ท่อช่วงสุดท้ายที่ต่อเข้าซีลยาวไม่เกิน <strong>18 นิ้ว</strong> เพื่อลดแรงบิดที่หน้าแปลนซีล</li><li>ติดระบบไล่อากาศที่ห้องซีลและเรือนปั๊ม พร้อมป้ายขั้นตอน (Venting Procedure Tag)</li><li>พื้นที่ที่ไม่มีระบบดึงไอ (Vapor Recovery) ใช้ <strong>Flameless Thermal Oxidizer</strong> ซึ่งทำลาย VOC ได้ <strong>99.999%</strong> หนึ่งยูนิตดูดไอจากปั๊มได้ <strong>10 ตัว และขยายถึง 20 ตัว</strong></li></ul>
+<h2 id="h-เช็กลิสต์ก่อนเดินเครื่อง-จุดที่ทำให้ซีลพังซ้ำ">เช็กลิสต์ก่อนเดินเครื่อง (จุดที่ทำให้ซีลพังซ้ำ)</h2>
+<p>สาเหตุซีลเสียก่อนกำหนดมี 3 กลุ่ม คือ ผิดพลาดตอนติดตั้ง, ของเหลวเปลี่ยนส่วนผสมทางเคมี และปัญหาไฮดรอลิก/การปฏิบัติการ</p>
+<ol><li>ล้าง อบไอน้ำ และฟลัชตัวเรือนปั๊มให้สะอาด</li><li>ไล่อากาศและไอออกจากห้องซีลจนของเหลวเต็ม</li><li>หมุนเพลาด้วยมือให้ฟรี และปลดแผ่นตั้งระยะซีล (Seal Setting Plates) ออกจากคอลลาร์</li><li>ขันเซ็ตสกรูปลอกซีลตามแรงบิดที่กำหนด</li><li>ถอนโบลท์ดันปรับระดับฐาน (Jacking Bolts) ทั้งหมด</li><li>ตรวจว่าท่อเล็กมีขาค้ำยันครบ</li><li>ปั๊มที่อุณหภูมิเกิน <strong>300 °F</strong> หรือขับด้วยกังหันไอน้ำ ต้องเช็กการตั้งศูนย์ขณะร้อน</li><li>ตรวจระบบ Flush/Purge, น้ำหล่อเย็น และติดเกจวัดแรงดัน</li><li>ขันโบลท์ยึดฐานและใส่การ์ดครอบยอยให้แน่น</li></ol>
+<blockquote>หน้าซีลซิลิคอนคาร์ไบด์แข็งแต่เปราะ ถ้าปล่อยให้ปั๊มหมุนโดยไม่มีของเหลวหล่อลื่นเพียง <strong>2 วินาที</strong> ความร้อนจากการเสียดสีจะทำให้ผิวแตก (Thermal Cracking) และพังทลายทันที</blockquote>
+<h2 id="h-ผลลัพธ์เมื่อเปลี่ยนจากซ่อมตั้งรับเป็นอัปเกรดเชิงรุก">ผลลัพธ์เมื่อเปลี่ยนจากซ่อมตั้งรับเป็นอัปเกรดเชิงรุก</h2>
+<div class="tblwrap"><table><thead><tr><th>มิติ</th><th>แนวทางเชิงรับ (Reactive)</th><th>แนวทางเชิงรุก (Proactive)</th></tr></thead><tbody><tr><td>ลักษณะงาน</td><td>เปลี่ยนชิ้นส่วนเดิมเมื่อพบรั่ว ไม่แก้ความเค้นท่อหรือฐาน</td><td>อัปเกรดเพลาเป็น 17-4PH, ฐาน, ท่อ, ซีลพิกัดสูงทั้งระบบ</td></tr><tr><td>MTBR</td><td>3–6 เดือน (เดิมเฉลี่ย 8 เดือน)</td><td>เพิ่มขึ้น 2–3 เท่า (เฉลี่ย 16 เดือนขึ้นไป)</td></tr><tr><td>การผ่านเกณฑ์</td><td>มักไม่ผ่าน 500 ppm</td><td>ผ่าน <strong>100%</strong> จากปั๊มที่ทดสอบ <strong>102 เครื่อง</strong> พร้อมรับประกันซีล 3 ปี</td></tr><tr><td>ค่าใช้จ่ายปี 1995–1997</td><td>125,000 + 125,000 + 200,000 = <strong>450,000 ดอลลาร์</strong> (ซ่อม 90 ครั้ง)</td><td>140,000 + 60,000 + 75,000 = <strong>275,000 ดอลลาร์</strong> (ประหยัด <strong>175,000</strong>)</td></tr></tbody></table></div>
+<h2 id="h-คำถามที่พบบ่อย">คำถามที่พบบ่อย</h2>
+<h3>ต้องใช้ซีลคู่ (Dual Seal) เพื่อให้ผ่าน 500 ppm ไหม</h3>
+<p>ไม่จำเป็นทุกงาน การทดสอบ BACT ยืนยันว่าซีลกลแบบเดี่ยวชนิดตลับที่ติดตั้งตามพิกัด 0.001 นิ้ว T.I.R. ควบคุมการปล่อยได้ต่ำกว่า 500 ppm ซีลคู่จึงเก็บไว้สำหรับงานที่อันตรายกว่าหรือข้อกำหนดเฉพาะ</p>
+<h3>ซื้อซีลใหม่แล้วยังรั่วซ้ำเพราะอะไร</h3>
+<p>เพราะสาเหตุอยู่ที่เพลาแอ่น ห้องซีลแคบ แรงเค้นจากท่อ และฐานปั๊มเป็นโพรง ไม่ได้อยู่ที่หน้าซีล ถ้าไม่แก้ปั๊มทั้งระบบ ซีลใหม่จะอยู่ได้เพียง 3–6 เดือนเหมือนเดิม</p>
+<h3>Thermal Oxidizer คุ้มกับงานที่ไม่มีระบบ Vapor Recovery ไหม</h3>
+<p>ถ้าเป็นพื้นที่ห่างไกลที่ไม่มีระบบดึงไอ ยูนิตเดียวทำลาย VOC ได้ 99.999% รับไอจากปั๊มได้ 10 ตัว (ขยายถึง 20 ตัว) และช่วยลดเหตุการณ์ซ่อมปั๊มจากปัญหามลพิษได้ 15 ครั้งต่อปี</p>
+<h2 id="h-แหล่งอ้างอิง">แหล่งอ้างอิง</h2>
+<ul><li>Bay Area Air Quality Management District (BAAQMD) — Regulation 8, Rule 28: Pump Regulation (limits 10,000 → 1,000 → 500 ppm as methane)</li><li>API 610 / ISO 13709 และ API 682 — ข้อกำหนดปั๊มและระบบซีลสำหรับอุตสาหกรรมปิโตรเลียม</li><li>โครงการ Mechanical Seal Upgrade ที่โรงกลั่น Avon (1992–1997) — ข้อมูล MTBR และค่าใช้จ่ายการซ่อม</li></ul>
+<figure class="poster"><a href="img/fugitive-emission-seal-upgrade.jpg" target="_blank" rel="noopener"><img src="img/fugitive-emission-seal-upgrade.jpg" alt="โปสเตอร์สรุป: Fugitive Emission จากซีลปั๊ม: อัปเกรดปั๊มเก่าให้ผ่านเกณฑ์ 500 ppm" loading="lazy"></a><figcaption>โปสเตอร์สรุปบทความ — คลิกเพื่อเปิดรูปเต็ม</figcaption></figure>
+<!-- /prose -->
+<div class="authorbox">
+<div class="av">ป</div>
+<div>
+<h4>ปฏิภาณ สุขเสงี่ยม</h4>
+<p>Sales Engineer — EPS, Siamraj Public Company Limited — เขียนจากงานเลือกปั๊มและแก้ปัญหาหน้างานจริง</p>
+</div></div>
+<div class="cta-art">
+<h3>ให้ทีมวิศวกรช่วยตรวจระบบคุณไหม</h3>
+<p>ส่งข้อมูลท่อดูด ระดับน้ำ และอัตราการไหลมาให้ทีมวิศวกร FlowCore ตรวจ NPSH กับจุดทำงานให้ — ตอบกลับภายในวันทำการ</p>
+<a class="btn-art" href="../index.html#contact">ขอใบเสนอราคา</a>
+<a class="alt" href="../selector.html">ลองเลือกปั๊มเอง</a>
+</div>
+<div class="tags"><span>fugitive emission</span><span>BAAQMD</span><span>mechanical seal</span><span>VOC</span><span>T.I.R</span><span>API 682</span><span>มาตรฐาน วัสดุ &amp; ซีล</span></div>
+</article>
+<aside class="toc"><b>ในบทความนี้</b><a href="#h-fugitive-emission-คืออะไร-และทำไมซีลปั๊มเก่าจึงไม่ผ่านเกณฑ์">Fugitive Emission คืออะไร และทำไมซีลปั๊มเก่าจึงไม่ผ่านเกณฑ์</a><a href="#h-เกณฑ์-baaqmd-จาก-10-000-ppm-ลงมาที่-500-ppm">เกณฑ์ BAAQMD: จาก 10,000 ppm ลงมาที่ 500 ppm</a><a href="#h-สาเหตุการรั่วที่อยู่เหนือหน้าซีล">สาเหตุการรั่วที่อยู่เหนือหน้าซีล</a><a href="#h-ซีลกลแบบเดี่ยวก็ผ่าน-500-ppm-ได้-ถ้าคุมพิกัดแม่นยำ">ซีลกลแบบเดี่ยวก็ผ่าน 500 ppm ได้ — ถ้าคุมพิกัดแม่นยำ</a><a href="#h-ระบบท่อช่วยซีลและการกักเก็บไอ">ระบบท่อช่วยซีลและการกักเก็บไอ</a><a href="#h-เช็กลิสต์ก่อนเดินเครื่อง-จุดที่ทำให้ซีลพังซ้ำ">เช็กลิสต์ก่อนเดินเครื่อง (จุดที่ทำให้ซีลพังซ้ำ)</a><a href="#h-ผลลัพธ์เมื่อเปลี่ยนจากซ่อมตั้งรับเป็นอัปเกรดเชิงรุก">ผลลัพธ์เมื่อเปลี่ยนจากซ่อมตั้งรับเป็นอัปเกรดเชิงรุก</a><a href="#h-คำถามที่พบบ่อย">คำถามที่พบบ่อย</a><a href="#h-แหล่งอ้างอิง">แหล่งอ้างอิง</a><div class="peers"><b>บทความในหมวดเดียวกัน</b><a href="rotor-balancing-criteria.html">เกณฑ์ถ่วงสมดุลโรเตอร์: เลือก UFM / SEM / SCVM ให้ตรงงาน</a><a href="pump-testing.html">ทดสอบปั๊มก่อนรับมอบ: ทำอะไรบ้าง อ่านผลอย่างไร และจุดไหนที่ผู้ซื้อควรถาม</a><a href="chemical-vs-slurry-materials.html">ของไหลกำหนดอายุปั๊ม: 3 กลไกสึกหรอ และการเลือกวัสดุ chemical vs slurry</a><a href="casing-split-pressure.html">แรงดันและตัวเรือนปั๊ม: Radially Split vs Axially Split และเกณฑ์ API 610</a></div></aside>
+</div>
+<section class="related"><div class="wrap"><h2>บทความที่เกี่ยวข้อง</h2><div class="rel-grid"><a class="relcard" href="pump-material-selection.html"><span>มาตรฐาน วัสดุ &amp; ซีล</span><b>วัสดุปั๊ม: โลหะ เทอร์โมเซต หรือเทอร์โมพลาสติก เลือกจากตารางอุณหภูมิและสารเคมี</b></a><a class="relcard" href="rotor-balancing-criteria.html"><span>มาตรฐาน วัสดุ &amp; ซีล</span><b>เกณฑ์ถ่วงสมดุลโรเตอร์: เลือก UFM / SEM / SCVM ให้ตรงงาน</b></a><a class="relcard" href="ansi-pump-basics.html"><span>มาตรฐาน วัสดุ &amp; ซีล</span><b>ปั๊มหอยโข่งมาตรฐาน ANSI B73.1: โครงสร้างที่ต้องรู้ก่อนซื้อหรือซ่อม</b></a></div></div></section>
+
+<footer>
+  <div class="wrap">
+    <div class="fbottom" style="border-top:1px solid var(--line);margin-top:40px;padding:22px 0;font-size:13px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px">
+      <span>© 2026 Siamraj Public Company Limited · FlowCore</span>
+      <span>ตัวเลขเส้นโค้งอ้างอิงจากผลทดสอบผู้ผลิต · ควรยืนยันด้วยโปรแกรมเลือกปั๊ม</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
