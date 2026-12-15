@@ -22,6 +22,7 @@
 - [Pump Guru — Mechanical Seal รั่วเพราะอะไร: API Plan 11/13/32/52/53/62 และภาพอธิบาย 12 หน้า](md/guru/mechanical-seal-api-plans.md)
 - [Pump Guru — เลือก Mechanical Seal ให้ Centrifugal Pump: ชนิด Seal วัสดุ Seal Face และ API Plan 23/32/52](md/guru/mechanical-seal-selection-application.md)
 - [Pump Guru — Cavitation ใน Centrifugal Pump: อ่าน NPSHA ให้ถูกก่อนฟองไอจะกัด Impeller](md/guru/npsh-cavitation-prevention.md)
+- [Pump Guru — RCFA วิเคราะห์ปั๊มเสียซ้ำซาก: 7% ของปั๊ม กินงบซ่อม 60%](md/guru/pump-failure-analysis-rcfa.md)
 - [Pump Guru](md/guru/index.md)
 
 ## หน้าต้นฉบับ (HTML)
@@ -42,6 +43,7 @@
 - [Pump Guru — Mechanical Seal รั่วเพราะอะไร: API Plan 11/13/32/52/53/62 และภาพอธิบาย 12 หน้า](guru/mechanical-seal-api-plans.html)
 - [Pump Guru — เลือก Mechanical Seal ให้ Centrifugal Pump: ชนิด Seal วัสดุ Seal Face และ API Plan 23/32/52](guru/mechanical-seal-selection-application.html)
 - [Pump Guru — Cavitation ใน Centrifugal Pump: อ่าน NPSHA ให้ถูกก่อนฟองไอจะกัด Impeller](guru/npsh-cavitation-prevention.html)
+- [Pump Guru — RCFA วิเคราะห์ปั๊มเสียซ้ำซาก: 7% ของปั๊ม กินงบซ่อม 60%](guru/pump-failure-analysis-rcfa.html)
 - [Pump Guru](guru/index.html)
 
 ## Pump Guru — บทความเทคนิค (ภาษาไทย)
@@ -50,6 +52,7 @@
 
 - [เลือก Bearing ให้ Centrifugal Pump: ชนิด Cage Fits และข้อจำกัดที่ตัดสินอายุ](md/guru/bearing-selection-application.md) · [bearing-selection-application.html](guru/bearing-selection-application.html) — อาการเสีย & ซ่อมบำรุง, เผยแพร่ 2026-12-15
 - [เลือก Mechanical Seal ให้ Centrifugal Pump: ชนิด Seal วัสดุ Seal Face และ API Plan 23/32/52](md/guru/mechanical-seal-selection-application.md) · [mechanical-seal-selection-application.html](guru/mechanical-seal-selection-application.html) — มาตรฐาน วัสดุ & ซีล, เผยแพร่ 2026-12-15
+- [RCFA วิเคราะห์ปั๊มเสียซ้ำซาก: 7% ของปั๊ม กินงบซ่อม 60%](md/guru/pump-failure-analysis-rcfa.md) · [pump-failure-analysis-rcfa.html](guru/pump-failure-analysis-rcfa.html) — อาการเสีย & ซ่อมบำรุง, เผยแพร่ 2026-12-15
 - [Mechanical Seal รั่วเพราะอะไร: API Plan 11/13/32/52/53/62 และภาพอธิบาย 12 หน้า](md/guru/mechanical-seal-api-plans.md) · [mechanical-seal-api-plans.html](guru/mechanical-seal-api-plans.html) — มาตรฐาน วัสดุ & ซีล, เผยแพร่ 2026-12-14
 - [Cavitation ใน Centrifugal Pump: อ่าน NPSHA ให้ถูกก่อนฟองไอจะกัด Impeller](md/guru/npsh-cavitation-prevention.md) · [npsh-cavitation-prevention.html](guru/npsh-cavitation-prevention.html) — NPSH & Cavitation, เผยแพร่ 2026-12-14
 

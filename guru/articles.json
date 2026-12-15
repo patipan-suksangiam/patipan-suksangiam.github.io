@@ -69,6 +69,23 @@
    "role": "Product Manager — EPS, Siamraj Public Company Limited",
    "read_min": 14,
    "file": "guru/npsh-cavitation-prevention.html"
+  },
+  {
+   "slug": "pump-failure-analysis-rcfa",
+   "title": "RCFA วิเคราะห์ปั๊มเสียซ้ำซาก: 7% ของปั๊ม กินงบซ่อม 60%",
+   "description": "ปั๊มกลุ่ม Bad Actor เพียง 7% ของโรงงานกินงบซ่อมถึง 60% และ 70% ของการเสียเริ่มที่ Mechanical Seal บทความนี้รวมขั้นตอน RCFA 5 ขั้น พิกัด Shop Standard ตั้งแต่ช่องว่าง Wear Ring ถึง Vane Tip 4%/6% ตารางวินิจฉัยรอยบน Seal Face และตัวเลขค่าไฟที่เสียเปล่าจาก Wear Ring 167 kW",
+   "cluster": "troubleshoot",
+   "cluster_label": "อาการเสีย & ซ่อมบำรุง",
+   "primary_query": "วิเคราะห์ความเสียหายปั๊มซ้ำซากด้วย RCFA อย่างไร",
+   "cover": "img/pump-failure-analysis-rcfa.jpg",
+   "tags": "RCFA, Bad Actor, Root Cause, Mechanical Seal, Wear Ring, Vibration, MTBF",
+   "order": "48",
+   "date_published": "2026-12-15",
+   "date_modified": "2026-12-15",
+   "author": "ปฏิภาณ สุขเสงี่ยม",
+   "role": "Product Manager — EPS, Siamraj Public Company Limited",
+   "read_min": 14,
+   "file": "guru/pump-failure-analysis-rcfa.html"
   }
  ]
 }
