@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ชนิดปั๊มและวัสดุตามงานเฉพาะทาง: API 610 vs ANSI B73.1 และ LCC ที่ CapEx ไม่ใช่ตัวตัดสิน | Pump Guru — FlowCore</title>
+<meta name="description" content="CapEx เป็นแค่ 10–15% ของ LCC แต่ OpEx กิน 40–50% และค่าซ่อมกับ Downtime กินอีก 30–40% บทความนี้เทียบ API 610 กับ ANSI B73.1 ใน 7 ประเด็น ตารางปั๊มเฉพาะทาง Mag Drive Canned Slurry VTP พร้อมค่า Critical Speed 15–25% และภาพอธิบาย 12 หน้า">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+<style>
+.art-hero{padding:44px 0 8px;background:linear-gradient(180deg,#F4F7F9 0%,#fff 100%);border-bottom:1px solid var(--line)}
+.art-hero .eyebrow{display:inline-block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--aqua);font-weight:600;margin-bottom:12px}
+.art-hero h1{font-size:clamp(26px,3.4vw,40px);line-height:1.28;max-width:900px;color:var(--navy)}
+.art-meta{display:flex;flex-wrap:wrap;gap:18px;margin-top:18px;font-size:13px;color:var(--muted)}
+.art-meta .pill{background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-weight:600;color:var(--navy)}
+.crumb{font-size:13px;color:var(--muted);padding:16px 0 0}
+.crumb a{color:var(--blue)}
+.art-wrap{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:48px;padding:36px 0 64px;align-items:start}
+@media(max-width:900px){.art-wrap{grid-template-columns:1fr;gap:24px} aside.toc{display:none}}
+article.prose{min-width:0;max-width:760px;font-size:16.5px}
+article.prose h2{margin:38px 0 14px;font-size:clamp(20px,2.2vw,26px);line-height:1.35;color:var(--navy);scroll-margin-top:90px}
+article.prose h3{margin:26px 0 10px;font-size:18px;color:var(--navy)}
+article.prose p{margin:0 0 16px}
+article.prose>p:first-of-type{font-size:17.5px;background:#F4F7F9;border-left:3px solid var(--aqua);padding:16px 20px;border-radius:0 4px 4px 0}
+article.prose ul,article.prose ol{margin:0 0 18px 22px}
+article.prose li{margin-bottom:8px}
+article.prose blockquote{margin:0 0 18px;padding:12px 18px;border-left:3px solid var(--blue-brand);background:#F4F7F9;color:#33475a}
+article.prose code{font-family:"IBM Plex Mono",monospace;font-size:.92em;background:#EEF3F7;padding:1px 6px;border-radius:3px}
+article.prose pre{background:#0F2233;color:#E8F0F6;padding:16px;border-radius:5px;overflow-x:auto;margin:0 0 18px}
+article.prose pre code{background:none;color:inherit;padding:0}
+.tblwrap{overflow-x:auto;max-width:100%;margin:0 0 22px;border:1px solid var(--line);border-radius:5px}
+article.prose table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:420px}
+article.prose th{background:var(--navy);color:#fff;text-align:left;padding:10px 14px;font-weight:600}
+article.prose td{padding:9px 14px;border-top:1px solid var(--line)}
+article.prose tbody tr:nth-child(even){background:#FAFCFD}
+aside.toc{position:sticky;top:96px;font-size:13.5px;border-left:1px solid var(--line);padding-left:18px}
+aside.toc b{display:block;margin-bottom:10px;color:var(--navy);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+aside.toc a{display:block;padding:5px 0;color:var(--muted);line-height:1.45;border-left:2px solid transparent;padding-left:10px;margin-left:-12px}
+aside.toc a:hover{color:var(--blue);border-left-color:var(--aqua)}
+.authorbox{margin:40px 0 0;padding:20px;border:1px solid var(--line);border-radius:6px;background:#fff;display:flex;gap:16px;align-items:flex-start}
+.authorbox .av{flex:0 0 52px;height:52px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:18px}
+.authorbox h4{font-size:15px;color:var(--navy);margin-bottom:4px}
+.authorbox p{font-size:13.5px;color:var(--muted);margin:0}
+.cta-art{margin:36px 0 0;padding:26px;border-radius:6px;background:var(--navy);color:#fff}
+.cta-art h3{color:#fff;margin:0 0 8px;font-size:20px}
+.cta-art p{color:#C9D6E2;font-size:14.5px;margin:0 0 16px}
+.cta-art .btn-art{display:inline-flex;align-items:center;height:42px;padding:0 20px;border-radius:4px;background:var(--aqua);color:#fff;font-weight:600;font-size:14.5px;margin-right:10px}
+.cta-art a.alt{color:#fff;text-decoration:underline;font-size:14.5px}
+.tags{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-size:12.5px;background:#EEF3F7;color:#33475a;border-radius:999px;padding:4px 12px}
+.art-band{background:#EEF3F7;border-bottom:1px solid var(--line);overflow:hidden}
+.art-band img{display:block;width:100%;height:clamp(190px,26vw,360px);object-fit:cover;object-position:center 18%}
+.poster{margin:40px 0 0;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fff}
+.poster img{display:block;width:100%;height:auto}
+.poster figcaption{font-size:13px;color:var(--muted);padding:10px 14px;border-top:1px solid var(--line);background:#FAFCFD}
+.fig{margin:0 0 22px}
+.fig img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:5px}
+.fig figcaption{font-size:13px;color:var(--muted);padding-top:8px}
+.peers{margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+.peers b{display:block;margin-bottom:8px;color:var(--navy);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.peers a{display:block;padding:4px 0;color:var(--muted);font-size:13px;line-height:1.45}
+.peers a:hover{color:var(--blue)}
+.related{padding:26px 0 10px;border-top:1px solid var(--line)}
+.related h2{font-size:clamp(19px,2.2vw,24px);color:var(--navy);margin:28px 0 16px}
+.rel-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.relcard{display:block;border:1px solid var(--line);border-radius:6px;background:#fff;padding:16px 18px;transition:border-color .18s,box-shadow .18s}
+.relcard span{display:block;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--aqua);font-weight:600;margin-bottom:6px}
+.relcard b{display:block;font-size:15px;line-height:1.45;color:var(--navy);font-weight:600}
+.relcard:hover{border-color:var(--blue-brand);box-shadow:0 6px 20px rgba(16,28,46,.08)}
+@media(max-width:640px){.rel-grid{grid-template-columns:1fr}}
+</style>
+<!-- calc-assets -->
+<!-- ai-layer:start (generated by scripts/build_ai_layer.py) -->
+<!-- AI/LLM layer: llms.txt · llms-full.txt · md/ · JSON-LD -->
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta name="author" content="Siamraj Public Company Limited">
+<link rel="alternate" type="text/markdown" href="../md/guru/pump-types-materials-reliability.md">
+<link rel="canonical" href="https://www.flowcore-waterpump.com/guru/pump-types-materials-reliability.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="FlowCore — Siamraj PLC">
+<meta property="og:title" content="ชนิดปั๊มและวัสดุตามงานเฉพาะทาง: API 610 vs ANSI B73.1 และ LCC ที่ CapEx ไม่ใช่ตัวตัดสิน | Pump Guru — FlowCore">
+<meta property="og:description" content="CapEx เป็นแค่ 10–15% ของ LCC แต่ OpEx กิน 40–50% และค่าซ่อมกับ Downtime กินอีก 30–40% บทความนี้เทียบ API 610 กับ ANSI B73.1 ใน 7 ประเด็น ตารางปั๊มเฉพาะทาง Mag Drive Canned Slurry VTP พร้อมค่า Critical Speed 15–25% และภาพอธิบาย 12 หน้า">
+<meta property="og:url" content="https://www.flowcore-waterpump.com/guru/pump-types-materials-reliability.html">
+<meta property="og:image" content="https://www.flowcore-waterpump.com/guru/img/pump-types-materials-reliability.jpg">
+<meta name="twitter:image" content="https://www.flowcore-waterpump.com/guru/img/pump-types-materials-reliability.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ชนิดปั๊มและวัสดุตามงานเฉพาะทาง: API 610 vs ANSI B73.1 และ LCC ที่ CapEx ไม่ใช่ตัวตัดสิน | Pump Guru — FlowCore">
+<meta name="twitter:description" content="CapEx เป็นแค่ 10–15% ของ LCC แต่ OpEx กิน 40–50% และค่าซ่อมกับ Downtime กินอีก 30–40% บทความนี้เทียบ API 610 กับ ANSI B73.1 ใน 7 ประเด็น ตารางปั๊มเฉพาะทาง Mag Drive Canned Slurry VTP พร้อมค่า Critical Speed 15–25% และภาพอธิบาย 12 หน้า">
+<link rel="alternate" type="application/rss+xml" title="Pump Guru — FlowCore" href="https://www.flowcore-waterpump.com/feed.xml">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://www.flowcore-waterpump.com/#organization",
+   "name": "Siamraj Public Company Limited",
+   "alternateName": "FlowCore",
+   "email": "pump@siamrajplc.com",
+   "telephone": "02 743 5010",
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "289/9 Moo 10, Old Rain Way Road, Samrong, Phrapradaeng, Samutprakarn 10130",
+    "addressLocality": "Samut Prakan",
+    "addressCountry": "TH"
+   },
+   "contactPoint": {
+    "@type": "ContactPoint",
+    "telephone": "+66 2743 5010",
+    "contactType": "customer service",
+    "areaServed": "TH",
+    "availableLanguage": [
+     "th",
+     "en"
+    ]
+   },
+   "sameAs": [
+    "https://www.siamrajpump.com/",
+    "https://www.siamrajplc.com/",
+    "https://line.me/R/ti/p/@922hjfkh"
+   ],
+   "url": "https://www.flowcore-waterpump.com/"
+  },
+  {
+   "@type": "BlogPosting",
+   "headline": "ชนิดปั๊มและวัสดุตามงานเฉพาะทาง: API 610 vs ANSI B73.1 และ LCC ที่ CapEx ไม่ใช่ตัวตัดสิน",
+   "description": "CapEx เป็นแค่ 10–15% ของ LCC แต่ OpEx กิน 40–50% และค่าซ่อมกับ Downtime กินอีก 30–40% บทความนี้เทียบ API 610 กับ ANSI B73.1 ใน 7 ประเด็น ตารางปั๊มเฉพาะทาง Mag Drive Canned Slurry VTP พร้อมค่า Critical Speed 15–25% และภาพอธิบาย 12 หน้า",
+   "inLanguage": "th-TH",
+   "datePublished": "2026-12-15",
+   "dateModified": "2026-12-15",
+   "author": {
+    "@type": "Person",
+    "name": "ปฏิภาณ สุขเสงี่ยม",
+    "jobTitle": "Product Manager — EPS, Siamraj Public Company Limited",
+    "worksFor": {
+     "@id": "https://www.flowcore-waterpump.com/#organization"
+    }
+   },
+   "publisher": {
+    "@id": "https://www.flowcore-waterpump.com/#organization"
+   },
+   "articleSection": "มาตรฐาน วัสดุ & ซีล",
+   "keywords": "ปั๊ม API 610 กับ ANSI B73.1 ต่างกันอย่างไร",
+   "isPartOf": {
+    "@id": "https://www.flowcore-waterpump.com/guru/#blog"
+   },
+   "audience": {
+    "@type": "Audience",
+    "audienceType": "Thai engineers and maintenance technicians",
+    "geographicArea": {
+     "@type": "Country",
+     "name": "Thailand"
+    }
+   },
+   "about": [
+    {
+     "@type": "Thing",
+     "name": "Centrifugal pump"
+    },
+    {
+     "@type": "Thing",
+     "name": "Net positive suction head"
+    }
+   ],
+   "image": [
+    "https://www.flowcore-waterpump.com/guru/img/pump-types-materials-reliability.jpg"
+   ],
+   "@id": "https://www.flowcore-waterpump.com/guru/pump-types-materials-reliability.html#article",
+   "url": "https://www.flowcore-waterpump.com/guru/pump-types-materials-reliability.html",
+   "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://www.flowcore-waterpump.com/guru/pump-types-materials-reliability.html"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "inLanguage": "th-TH",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "ปั๊ม ANSI ใช้แทน API 610 ได้ไหม",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "ได้ในงานภาระเบาถึงกลาง แต่จะเสียเปรียบเรื่อง Corrosion Allowance, Nozzle Load, ห้อง Seal และ Wear Ring ถ้าต้องการความน่าเชื่อถือใกล้เคียง ให้เลือกแบบ ANSI Plus ที่มี Magnetic Shaft Seal, Expansion Chamber, Magnetic Oil Plug และ Sight Window"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "ทำไม Centerline Mount จึงเหมาะกับปั๊มอุณหภูมิสูง",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "เพราะขายึดอยู่บนแนวศูนย์เพลา ความร้อนจึงขยายขึ้น-ลงสมดุลรอบศูนย์เพลา ไม่ดันให้เพลาเอียงแบบ Foot Mount ที่ฐานด้านล่างขยายตัวทางเดียว"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Critical Speed ของ Vertical Turbine Pump ต้องเผื่อเท่าไร",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "กำหนด Speed Separation Margin 15–25% จาก Critical Speed และให้รอบทำงานต่ำกว่า 1st Free-Free Critical Speed อย่างน้อย 15% พร้อมหลีกเลี่ยงการค้างระหว่าง 1st และ 2nd Critical Speed"
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://www.flowcore-waterpump.com/index.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Pump Guru — ชนิดปั๊มและวัสดุตามงานเฉพาะทาง: API 610 vs ANSI B73.1 และ LCC ที่ CapEx ไม่ใช่ตัวตัดสิน",
+     "item": "https://www.flowcore-waterpump.com/guru/pump-types-materials-reliability.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<!-- ai-layer:end -->
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="../index.html"><img src="../flowcore-logo.png" alt="FlowCore"></a>
+    <nav class="nav-links">
+      <a href="../index.html#products">ผลิตภัณฑ์</a>
+      <a href="../selector.html">โปรแกรมเลือกปั๊ม</a>
+      <a href="../tdh.html">คำนวณ TDH</a>
+      <a href="index.html">Pump Guru</a>
+      <a href="calculators.html">เครื่องมือคำนวณ</a>
+      <a href="../index.html#contact">ติดต่อ</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-ghost" href="../index.html#contact">ขอใบเสนอราคา</a>
+      <a class="btn btn-primary" href="../selector.html">เลือกปั๊ม</a>
+    </div>
+  </div>
+</header>
+
+<div class="art-hero"><div class="wrap">
+<div class="crumb"><a href="../index.html">หน้าแรก</a> › <a href="index.html">Pump Guru</a> › <a href="index.html#c-standard">มาตรฐาน วัสดุ &amp; ซีล</a></div>
+<span class="eyebrow" style="margin-top:18px">มาตรฐาน วัสดุ &amp; ซีล</span>
+<h1>ชนิดปั๊มและวัสดุตามงานเฉพาะทาง: API 610 vs ANSI B73.1 และ LCC ที่ CapEx ไม่ใช่ตัวตัดสิน</h1>
+<div class="art-meta">
+<span class="pill">มาตรฐาน วัสดุ &amp; ซีล</span>
+<span>อ่านประมาณ 13 นาที</span>
+<span>โดย ปฏิภาณ สุขเสงี่ยม</span>
+<span>ปรับปรุง 2026-12-15</span>
+</div>
+</div></div>
+
+<div class="wrap art-wrap">
+<article class="prose">
+<p>เลือกชนิดปั๊มจากราคาซื้อเป็นกับดักทางเศรษฐศาสตร์ เพราะ CapEx คิดเป็นเพียง <strong>10–15%</strong> ของ LCC ขณะที่ค่าไฟ (OpEx) กิน <strong>40–50%</strong> และค่าซ่อมกับ Downtime กินอีก <strong>30–40%</strong> การเทียบมาตรฐาน API 610 กับ ANSI B73.1 ใน 7 ประเด็นจึงเป็นจุดเริ่มของการเลือกปั๊มให้ MTBF ไปถึง 8.6 ปี</p>
+<h2 id="h-lcc-และต้นทุนที่มองไม่เห็น">LCC และต้นทุนที่มองไม่เห็น</h2>
+<div class="tblwrap"><table><thead><tr><th>องค์ประกอบ LCC</th><th>สัดส่วน</th></tr></thead><tbody><tr><td>CapEx (จัดซื้อ + ติดตั้ง)</td><td>10–15%</td></tr><tr><td>OpEx (พลังงาน)</td><td>40–50%</td></tr><tr><td>Maintenance + Unplanned Downtime</td><td>30–40%</td></tr></tbody></table></div>
+<ul><li>Mechanical Seal เป็นต้นเหตุ <strong>70%</strong> ของเหตุการณ์ปั๊มเสีย และกินงบซ่อมเครื่องจักรหมุน <strong>50 เซนต์ของทุก 1 ดอลลาร์</strong> · ค่าซ่อมต่อครั้ง <strong>$5,600</strong> (ปั๊ม 29 hp / 400 เครื่อง) ถึง <strong>$10,287</strong> (ปั๊ม 73 hp / 2,754 เครื่อง)</li><li>สาเหตุอันดับสองคือ Bearing Distress จากน้ำใน Lubricant</li><li>ยืด MTBF 12 → 18 เดือน ให้ผลประหยัด <strong>$2,500/ปี/เครื่อง</strong> ซึ่งมากกว่าส่วนต่างราคาที่ต้องจ่ายเพื่ออัปเกรดจากปั๊ม ANSI ธรรมดาเป็น Medium-Duty (ANSI Plus)</li></ul>
+<h2 id="h-api-610-vs-ansi-b73-1-7-ประเด็น">API 610 vs ANSI B73.1: 7 ประเด็น</h2>
+<div class="tblwrap"><table><thead><tr><th>หัวข้อ</th><th>API 610 (Refinery / Heavy Duty)</th><th>ANSI B73.1 (Chemical Process)</th></tr></thead><tbody><tr><td>Corrosion Allowance</td><td>หนาเปลือกขั้นต่ำ <strong>3 mm (0.12")</strong></td><td>ค่าเผื่อมาตรฐานต่ำกว่า</td></tr><tr><td>Permissible Nozzle Loads</td><td>สูงกว่า ANSI หลายเท่า</td><td>ต่ำกว่า เสี่ยง Casing Distortion / Misalignment</td></tr><tr><td>Stuffing Box</td><td>Big Bore รองรับ Cartridge Seal ตาม API 682 และ Flush ประสิทธิภาพสูง</td><td>ห้องแคบ จำกัดชนิดและขนาด Seal</td></tr><tr><td>Wear Rings</td><td>มี Replaceable Wear Rings ทั้งฝั่ง Impeller และ Casing</td><td>มักไม่มีเป็นมาตรฐาน (ต้องเปลี่ยน Impeller/Casing เมื่อสึก)</td></tr><tr><td>Mounting</td><td><strong>Centerline Mount</strong></td><td><strong>Foot Mount</strong></td></tr><tr><td>Bearing Housing Seal</td><td>Non-contacting Labyrinth หรือ Magnetic Seal</td><td>Elastomeric Lip Seal</td></tr><tr><td>Bearing Style</td><td>Heavy-duty Duplex Angular Contact 40° · L10h &gt; <strong>25,000 ชั่วโมง</strong></td><td>Medium/Light-duty ค่า L10h ต่ำกว่า</td></tr></tbody></table></div>
+<p><strong>ทำไม Centerline Mount สำคัญกับงานร้อน:</strong> ขายึดอยู่บนแนวศูนย์เพลา การขยายตัวทางความร้อนจึงขึ้น-ลงสมดุลรอบแนวเพลา ไม่ทำให้ศูนย์เพลาเอียง ส่วน Foot Mount ขยายตัวจากฐานด้านล่างดันเพลาขึ้นทางเดียว เกิด Angular + Parallel Misalignment จน Bearing และ Seal รับ Bending Moment เกิน</p>
+<h2 id="h-ansi-plus-อัปเกรดปั๊ม-ansi-ให้ใกล้เคียง-api">ANSI Plus: อัปเกรดปั๊ม ANSI ให้ใกล้เคียง API</h2>
+<ol><li><strong>Magnetic Shaft Seal แทน Lip Seal</strong> — Lip Seal มีอายุเฉลี่ยเพียง <strong>645–1,844 ชั่วโมง</strong> และขีดข่วนเพลา</li><li><strong>Expansion Chamber แทน Breather</strong> — กันอากาศชื้นถูกดูดเข้า Bearing Housing ขณะ Thermal Cycling</li><li><strong>Magnetic Oil Plug</strong> — ดักเศษโลหะแม่เหล็กก่อนไปทำร้าย Raceway</li><li><strong>Sight Window แทน Constant Level Lubricator</strong> — เห็นระดับและความสะอาดของน้ำมันจริง</li></ol>
+<p>เหตุผลที่ต้องปิด Bearing Housing ให้แน่น: น้ำในน้ำมันเพียง <strong>20 ppm (0.002%)</strong> ลด Fatigue Life <strong>48%</strong> · 140 ppm → <strong>54%</strong> · 3.0% → <strong>78%</strong> · 6.0% → <strong>83%</strong></p>
+<h2 id="h-ปั๊มเฉพาะทาง-จุดที่ต้องระวังในแต่ละชนิด">ปั๊มเฉพาะทาง: จุดที่ต้องระวังในแต่ละชนิด</h2>
+<div class="tblwrap"><table><thead><tr><th>ชนิด / มาตรฐาน</th><th>จุดเด่น</th><th>จุดที่ต้องระวัง</th></tr></thead><tbody><tr><td><strong>Axially Split (BB1/BB2)</strong> Double Suction</td><td>Net Axial Thrust ~0 · NPSHr ต่ำ · ถอดฝาบนตรวจ Rotor ได้โดยไม่ถอดท่อ</td><td>ต้องวางแนวท่อให้รับ Nozzle Load ได้ตามที่ออกแบบ</td></tr><tr><td><strong>Radially Split (OH2, BB8)</strong></td><td>งานอุณหภูมิและความดันสูง · ใช้ Confined Gasket ที่รอยต่อ</td><td>Gland/Seal ต้องออกแบบให้รองรับ Thermal Growth</td></tr><tr><td><strong>Barrel / Double Case (BB5, VS6)</strong></td><td>API 610 ข้อ 2.2.4: Suction Casing ต้องรับแรงดันได้เท่า Discharge Casing</td><td>ตรวจ Bore/Barrel clearance ตอน overhaul</td></tr><tr><td><strong>Mag Drive / Canned Motor</strong></td><td>ไม่มี Seal รั่ว · เหมาะสารพิษ/ระเหยง่าย</td><td><strong>ไม่ทน Pipe Strain เลย</strong> — Outer Magnet Carrier ขาด Concentricity แล้วขูด Containment Shell · Sleeve Bearing ใช้ SiC + ต้องมี Thermocouple, Dry-run Switch, Vibration, Axial Displacement Sensor · งานร้อนใช้ Jacket</td></tr><tr><td><strong>Slurry / Solids</strong></td><td>Elastomer-lined หรือ High-Chromium Iron · ช่องทางไหลใหญ่</td><td>มี Efficiency Penalty · Vibration Limit ยอมได้ <strong>2 เท่า</strong> ของปั๊มน้ำสะอาด Horizontal</td></tr><tr><td><strong>Vertical Turbine (VTP)</strong></td><td>ใช้พื้นที่น้อย · VS1/VS2/VS6</td><td>Column &amp; Bowl ต้องเป็น <strong>Bolted Design</strong> (API 610 ข้อ 2.2.14 ห้าม Screwed Bowl) · Speed Separation Margin <strong>15–25%</strong> จาก Critical Speed · ระวัง Net Down-thrust · ต้องมี <strong>Degassing Hole</strong> ที่จุดสูงสุดของ Seal Housing</td></tr></tbody></table></div>
+<h2 id="h-critical-speed-ของเพลายาวใน-vertical-pump">Critical Speed ของเพลายาวใน Vertical Pump</h2>
+<p><code>Nc = (n²π / 2L²) · √(E·I·g / w) · √(1 + T·L² / (n²π²·E·I))</code></p>
+<ul><li><code>n</code> = ลำดับโหมด (n=1 คือ 1st Critical Speed) · <code>L</code> = Bearing Span (นิ้ว) · <code>g</code> = 386 in/s² · <code>E</code> = 30×10⁶ lb/in² สำหรับเหล็กกล้า · <code>I</code> = โมเมนต์ความเฉื่อย (in⁴) · <code>T</code> = แรงดึงตามแนวแกน (lb) · <code>w</code> = น้ำหนักต่อหน่วยความยาว (lb/in)</li><li>ออกแบบให้รอบทำงานต่ำกว่า <strong>1st Free-Free Critical Speed อย่างน้อย 15%</strong> และไม่ทำงานค้างระหว่าง 1st กับ 2nd Critical Speed</li></ul>
+<h2 id="h-วัสดุ-vespel-cr-6100-และ-lomakin-effect">วัสดุ: Vespel CR-6100 และ Lomakin Effect</h2>
+<p><strong>DuPont Vespel CR-6100</strong> (PFA เสริมใยคาร์บอนแบบถักทิศทางเดียว) ใช้ทำ Wear Ring, Throat Bushing, Inter-stage Bushing, Line Shaft Bearing — สัมประสิทธิ์ความเสียดทานต่ำ ขจัด Pump Seizure ได้ และ <strong>ลด Internal Running Clearance ลงได้ 50% หรือมากกว่า</strong> จากค่ามาตรฐาน API-610</p>
+<p>ผลทางฟิสิกส์คือ <strong>Lomakin Effect</strong>: ช่องว่างที่แคบลงทำให้แรงดันต่างสร้าง hydrodynamic stiffness (Kx) และ damping (Cx) ในแนวรัศมี Wear Ring กลายเป็น Liquid Bearing ช่วยประคองเพลา ลดการแกว่งและ Vibration ทั้งปั๊ม Horizontal และแนวตั้ง</p>
+<p><strong>Wear Ring โลหะ:</strong> ต่างชนิดกันและต่างความแข็ง <strong>≥ 150 BHN</strong> · ทำร่อง Spiral ขวา กว้าง <strong>3/32" (2.2 mm)</strong> ลึก <strong>1/32" (0.7 mm)</strong> ระยะ <strong>3 ร่อง/นิ้ว</strong> (pitch 8 mm) บนตัวที่อ่อนกว่า · <strong>Vane Tip Clearance ≥ 4%</strong> (Diffuser) / <strong>≥ 6%</strong> (Volute) ของรัศมี Impeller สำหรับ High Energy Pump (Head &gt; 900 ft, Ns &lt; 1,300)</p>
+<h2 id="h-lubrication-seal-และการติดตั้ง">Lubrication, Seal และการติดตั้ง</h2>
+<ul><li><strong>Lubricant:</strong> Rolling Element ใช้ <strong>ISO VG 68 Mineral</strong> (ห้าม ISO VG 32 เพราะฟิล์มบางเกิน) · Sleeve Bearing ใช้ <strong>ISO VG 32</strong> · Housing ที่มีทั้งสองแบบใช้ <strong>PAO/Diester ISO VG 32 หรือ 46</strong></li><li><strong>Oil Mist (Dry-Sump / Closed-Loop ตาม API 610):</strong> ลดอัตรา Bearing เสียได้ถึง <strong>75%</strong></li><li><strong>Cage Polyamide (P-suffix):</strong> ห้ามใช้ (อ่างน้ำมัน <strong>≤ 100 °C / 212 °F</strong> และ Vibration Analyzer จับไม่ได้) → ใช้ <strong>Machined Brass (M)</strong> หรือ <strong>Stamped Steel (J)</strong></li><li><strong>ห้ามฉีดน้ำเย็นรด Bearing Housing ที่ร้อน</strong> — Outer Ring หดเร็ว Inner Ring ยังขยาย → Excessive Internal Preload → Catastrophic Failure</li><li><strong>Seal Face material:</strong> Carbon 1,280 N/mm² (Hardness) / 310 Compressive / 14 W/mK / 4.5×10⁻⁶ · SiC 25,000 / 3,500 / 84 / 4.3 · WC 15,000 / 5,000 / 70–82 / 5.2 · SiC-C 3,100 / 800 / 70 / 4.5</li><li><strong>O-ring</strong> แบบไดนามิกต้องบีบแนวรัศมี <strong>10–15%</strong> · อุณหภูมิเกินขีด Elastomer เปลี่ยนเป็น <strong>PTFE Wedge / V-ring</strong></li><li><strong>Plan 23 vs Plan 32:</strong> Plan 23 ใช้ Pumping Ring/Screw หมุนของเหลวใน Seal Chamber ผ่าน Heat Exchanger (ประหยัดพลังงานมาก) · Plan 32 ฉีดของเหลวสะอาดภายนอก แรงดันต้องสูงกว่า Seal Chamber <strong>5–15 psi</strong></li><li><strong>ท่อ:</strong> Field-fit <strong>10–15 ฟุตสุดท้าย</strong> หลัง Grout · Parallelism ≤ <strong>0.010" (0.25 mm)</strong> · โบลต์สอดด้วยมือ · <strong>Shaft Deflection ≤ 0.002" (0.05 mm) TIR</strong> ขณะขัน · Temporary Cone Strainer + Spool piece</li><li><strong>Alignment:</strong> Laser-Optic ยอมคลาดเคลื่อน <strong>0.04 mils (0.001 mm)</strong> · Permalign ตรวจ On-stream Alignment ชดเชย Thermal Growth</li><li><strong>Epoxy Grout:</strong> Sandblast ถึง White Metal · ขอบ Baseplate ลบมุมลด Stress Concentration · Grout Zero Voids ลดต้นทุนติดตั้งหน้างาน <strong>40–50%</strong></li></ul>
+<h2 id="h-ภาพอธิบาย-12-หน้า">ภาพอธิบาย 12 หน้า</h2>
+<figure class="fig"><img src="img/pump-types-materials-reliability/p01.jpg" alt="ภาพอธิบายหน้า 1: การเลือกชนิดปั๊มตามสภาวะงานและความน่าเชื่อถือ" loading="lazy"><figcaption>ภาพอธิบายหน้า 1: การเลือกชนิดปั๊มตามสภาวะงานและความน่าเชื่อถือ</figcaption></figure>
+<figure class="fig"><img src="img/pump-types-materials-reliability/p02.jpg" alt="ภาพอธิบายหน้า 2: องค์ประกอบ LCC ที่ CapEx เป็นเพียงส่วนน้อย" loading="lazy"><figcaption>ภาพอธิบายหน้า 2: องค์ประกอบ LCC ที่ CapEx เป็นเพียงส่วนน้อย</figcaption></figure>
+<figure class="fig"><img src="img/pump-types-materials-reliability/p03.jpg" alt="ภาพอธิบายหน้า 3: ความแตกต่างระหว่าง API 610 กับ ANSI B73.1" loading="lazy"><figcaption>ภาพอธิบายหน้า 3: ความแตกต่างระหว่าง API 610 กับ ANSI B73.1</figcaption></figure>
+<figure class="fig"><img src="img/pump-types-materials-reliability/p04.jpg" alt="ภาพอธิบายหน้า 4: Centerline Mount กับการขยายตัวทางความร้อนของปั๊มร้อน" loading="lazy"><figcaption>ภาพอธิบายหน้า 4: Centerline Mount กับการขยายตัวทางความร้อนของปั๊มร้อน</figcaption></figure>
+<figure class="fig"><img src="img/pump-types-materials-reliability/p05.jpg" alt="ภาพอธิบายหน้า 5: การอัปเกรด ANSI Plus Power End" loading="lazy"><figcaption>ภาพอธิบายหน้า 5: การอัปเกรด ANSI Plus Power End</figcaption></figure>
+<figure class="fig"><img src="img/pump-types-materials-reliability/p06.jpg" alt="ภาพอธิบายหน้า 6: ปั๊ม Axially Split และ Radially Split ในงานโรงกลั่น" loading="lazy"><figcaption>ภาพอธิบายหน้า 6: ปั๊ม Axially Split และ Radially Split ในงานโรงกลั่น</figcaption></figure>
+<figure class="fig"><img src="img/pump-types-materials-reliability/p07.jpg" alt="ภาพอธิบายหน้า 7: Magnetic Drive และ Canned Motor Pump กับข้อจำกัด Pipe Strain" loading="lazy"><figcaption>ภาพอธิบายหน้า 7: Magnetic Drive และ Canned Motor Pump กับข้อจำกัด Pipe Strain</figcaption></figure>
+<figure class="fig"><img src="img/pump-types-materials-reliability/p08.jpg" alt="ภาพอธิบายหน้า 8: Slurry Pump และวัสดุทนการขัดสี" loading="lazy"><figcaption>ภาพอธิบายหน้า 8: Slurry Pump และวัสดุทนการขัดสี</figcaption></figure>
+<figure class="fig"><img src="img/pump-types-materials-reliability/p09.jpg" alt="ภาพอธิบายหน้า 9: Vertical Turbine Pump กับ Critical Speed และ Down-thrust" loading="lazy"><figcaption>ภาพอธิบายหน้า 9: Vertical Turbine Pump กับ Critical Speed และ Down-thrust</figcaption></figure>
+<figure class="fig"><img src="img/pump-types-materials-reliability/p10.jpg" alt="ภาพอธิบายหน้า 10: Wear Ring แบบ Vespel CR-6100 กับ Lomakin Effect" loading="lazy"><figcaption>ภาพอธิบายหน้า 10: Wear Ring แบบ Vespel CR-6100 กับ Lomakin Effect</figcaption></figure>
+<figure class="fig"><img src="img/pump-types-materials-reliability/p11.jpg" alt="ภาพอธิบายหน้า 11: ระบบหล่อลื่น Bearing และ Seal Flush Plan" loading="lazy"><figcaption>ภาพอธิบายหน้า 11: ระบบหล่อลื่น Bearing และ Seal Flush Plan</figcaption></figure>
+<figure class="fig"><img src="img/pump-types-materials-reliability/p12.jpg" alt="ภาพอธิบายหน้า 12: การติดตั้ง ตั้งศูนย์ และ Epoxy Grout ให้ปั๊มอยู่ตัว" loading="lazy"><figcaption>ภาพอธิบายหน้า 12: การติดตั้ง ตั้งศูนย์ และ Epoxy Grout ให้ปั๊มอยู่ตัว</figcaption></figure>
+<h2 id="h-คำถามที่พบบ่อย">คำถามที่พบบ่อย</h2>
+<h3>ปั๊ม ANSI ใช้แทน API 610 ได้ไหม</h3>
+<p>ได้ในงานภาระเบาถึงกลาง แต่จะเสียเปรียบเรื่อง Corrosion Allowance, Nozzle Load, ห้อง Seal และ Wear Ring ถ้าต้องการความน่าเชื่อถือใกล้เคียง ให้เลือกแบบ ANSI Plus ที่มี Magnetic Shaft Seal, Expansion Chamber, Magnetic Oil Plug และ Sight Window</p>
+<h3>ทำไม Centerline Mount จึงเหมาะกับปั๊มอุณหภูมิสูง</h3>
+<p>เพราะขายึดอยู่บนแนวศูนย์เพลา ความร้อนจึงขยายขึ้น-ลงสมดุลรอบศูนย์เพลา ไม่ดันให้เพลาเอียงแบบ Foot Mount ที่ฐานด้านล่างขยายตัวทางเดียว</p>
+<h3>Critical Speed ของ Vertical Turbine Pump ต้องเผื่อเท่าไร</h3>
+<p>กำหนด Speed Separation Margin <strong>15–25%</strong> จาก Critical Speed และให้รอบทำงานต่ำกว่า 1st Free-Free Critical Speed อย่างน้อย 15% พร้อมหลีกเลี่ยงการค้างระหว่าง 1st และ 2nd Critical Speed</p>
+<h2 id="h-แหล่งอ้างอิง">แหล่งอ้างอิง</h2>
+<ul><li>API 610 / ISO 13709 — ข้อ 2.2.4 Double Case, ข้อ 2.2.14 Column &amp; Bowl, Bearing และ Lubrication</li><li>ANSI/ASME B73.1 — Chemical Process Pumps</li><li>คู่มือเชิงลึก: ชนิดของปั๊ม วัสดุโครงสร้าง และการประเมินความน่าเชื่อถือ (ชุดเดียวกับภาพอธิบาย 12 หน้าในบทความนี้)</li></ul>
+<figure class="poster"><a href="img/pump-types-materials-reliability.jpg" target="_blank" rel="noopener"><img src="img/pump-types-materials-reliability.jpg" alt="โปสเตอร์สรุป: ชนิดปั๊มและวัสดุตามงานเฉพาะทาง: API 610 vs ANSI B73.1 และ LCC ที่ CapEx ไม่ใช่ตัวตัดสิน" loading="lazy"></a><figcaption>โปสเตอร์สรุปบทความ — คลิกเพื่อเปิดรูปเต็ม</figcaption></figure>
+<!-- /prose -->
+<div class="authorbox">
+<div class="av">ป</div>
+<div>
+<h4>ปฏิภาณ สุขเสงี่ยม</h4>
+<p>Product Manager — EPS, Siamraj Public Company Limited — เขียนจากงานเลือกปั๊มและแก้ปัญหาหน้างานจริง</p>
+</div></div>
+<div class="cta-art">
+<h3>ให้ทีมวิศวกรช่วยตรวจระบบคุณไหม</h3>
+<p>ส่งข้อมูลท่อดูด ระดับน้ำ และอัตราการไหลมาให้ทีมวิศวกร FlowCore ตรวจ NPSH กับจุดทำงานให้ — ตอบกลับภายในวันทำการ</p>
+<a class="btn-art" href="../index.html#contact">ขอใบเสนอราคา</a>
+<a class="alt" href="../selector.html">ลองเลือกปั๊มเอง</a>
+</div>
+<div class="tags"><span>API 610</span><span>ANSI B73.1</span><span>ANSI Plus</span><span>Pump Types</span><span>Vespel CR-6100</span><span>Vertical Turbine</span><span>Slurry</span><span>มาตรฐาน วัสดุ &amp; ซีล</span></div>
+</article>
+<aside class="toc"><b>ในบทความนี้</b><a href="#h-lcc-และต้นทุนที่มองไม่เห็น">LCC และต้นทุนที่มองไม่เห็น</a><a href="#h-api-610-vs-ansi-b73-1-7-ประเด็น">API 610 vs ANSI B73.1: 7 ประเด็น</a><a href="#h-ansi-plus-อัปเกรดปั๊ม-ansi-ให้ใกล้เคียง-api">ANSI Plus: อัปเกรดปั๊ม ANSI ให้ใกล้เคียง API</a><a href="#h-ปั๊มเฉพาะทาง-จุดที่ต้องระวังในแต่ละชนิด">ปั๊มเฉพาะทาง: จุดที่ต้องระวังในแต่ละชนิด</a><a href="#h-critical-speed-ของเพลายาวใน-vertical-pump">Critical Speed ของเพลายาวใน Vertical Pump</a><a href="#h-วัสดุ-vespel-cr-6100-และ-lomakin-effect">วัสดุ: Vespel CR-6100 และ Lomakin Effect</a><a href="#h-lubrication-seal-และการติดตั้ง">Lubrication, Seal และการติดตั้ง</a><a href="#h-ภาพอธิบาย-12-หน้า">ภาพอธิบาย 12 หน้า</a><a href="#h-คำถามที่พบบ่อย">คำถามที่พบบ่อย</a><a href="#h-แหล่งอ้างอิง">แหล่งอ้างอิง</a><div class="peers"><b>บทความในหมวดเดียวกัน</b><a href="mechanical-seal-api-plans.html">Mechanical Seal รั่วเพราะอะไร: API Plan 11/13/32/52/53/62 และภาพอธิบาย 12 หน้า</a><a href="mechanical-seal-selection-application.html">เลือก Mechanical Seal ให้ Centrifugal Pump: ชนิด Seal วัสดุ Seal Face และ API Plan 23/32/52</a></div></aside>
+</div>
+<section class="related"><div class="wrap"><h2>บทความที่เกี่ยวข้อง</h2><div class="rel-grid"><a class="relcard" href="mechanical-seal-api-plans.html"><span>มาตรฐาน วัสดุ &amp; ซีล</span><b>Mechanical Seal รั่วเพราะอะไร: API Plan 11/13/32/52/53/62 และภาพอธิบาย 12 หน้า</b></a><a class="relcard" href="mechanical-seal-selection-application.html"><span>มาตรฐาน วัสดุ &amp; ซีล</span><b>เลือก Mechanical Seal ให้ Centrifugal Pump: ชนิด Seal วัสดุ Seal Face และ API Plan 23/32/52</b></a><a class="relcard" href="pump-failure-analysis-rcfa.html"><span>อาการเสีย &amp; ซ่อมบำรุง</span><b>RCFA วิเคราะห์ปั๊มเสียซ้ำซาก: 7% ของปั๊ม กินงบซ่อม 60%</b></a></div></div></section>
+
+<footer>
+  <div class="wrap">
+    <div class="fbottom" style="border-top:1px solid var(--line);margin-top:40px;padding:22px 0;font-size:13px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px">
+      <span>© 2026 Siamraj Public Company Limited · FlowCore</span>
+      <span>ตัวเลขเส้นโค้งอ้างอิงจากผลทดสอบผู้ผลิต · ควรยืนยันด้วยโปรแกรมเลือกปั๊ม</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

@@ -86,6 +86,23 @@
    "role": "Product Manager — EPS, Siamraj Public Company Limited",
    "read_min": 14,
    "file": "guru/pump-failure-analysis-rcfa.html"
+  },
+  {
+   "slug": "pump-types-materials-reliability",
+   "title": "ชนิดปั๊มและวัสดุตามงานเฉพาะทาง: API 610 vs ANSI B73.1 และ LCC ที่ CapEx ไม่ใช่ตัวตัดสิน",
+   "description": "CapEx เป็นแค่ 10–15% ของ LCC แต่ OpEx กิน 40–50% และค่าซ่อมกับ Downtime กินอีก 30–40% บทความนี้เทียบ API 610 กับ ANSI B73.1 ใน 7 ประเด็น ตารางปั๊มเฉพาะทาง Mag Drive Canned Slurry VTP พร้อมค่า Critical Speed 15–25% และภาพอธิบาย 12 หน้า",
+   "cluster": "standard",
+   "cluster_label": "มาตรฐาน วัสดุ & ซีล",
+   "primary_query": "ปั๊ม API 610 กับ ANSI B73.1 ต่างกันอย่างไร",
+   "cover": "img/pump-types-materials-reliability.jpg",
+   "tags": "API 610, ANSI B73.1, ANSI Plus, Pump Types, Vespel CR-6100, Vertical Turbine, Slurry",
+   "order": "49",
+   "date_published": "2026-12-15",
+   "date_modified": "2026-12-15",
+   "author": "ปฏิภาณ สุขเสงี่ยม",
+   "role": "Product Manager — EPS, Siamraj Public Company Limited",
+   "read_min": 13,
+   "file": "guru/pump-types-materials-reliability.html"
   }
  ]
 }
