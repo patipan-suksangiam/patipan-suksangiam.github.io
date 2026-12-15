@@ -37,6 +37,23 @@
    "file": "guru/mechanical-seal-api-plans.html"
   },
   {
+   "slug": "mechanical-seal-selection-application",
+   "title": "เลือก Mechanical Seal ให้ Centrifugal Pump: ชนิด Seal วัสดุ Seal Face และ API Plan 23/32/52",
+   "description": "ความผิดปกติของ Mechanical Seal เป็นต้นเหตุราว 70% ของปั๊มที่เสีย และกินงบซ่อมถึง 50 เซนต์ของทุก 1 ดอลลาร์ บทความนี้รวมตารางเทียบ Seal 5 แบบ วัสดุ Seal Face 5 ชนิดพร้อมค่าความร้อนและกำลังอัด เงื่อนไข Plan 23/32/52 และภาพอธิบาย 12 หน้า",
+   "cluster": "standard",
+   "cluster_label": "มาตรฐาน วัสดุ & ซีล",
+   "primary_query": "เลือก Mechanical Seal ให้ Centrifugal Pump อย่างไร",
+   "cover": "img/mechanical-seal-selection-application.jpg",
+   "tags": "Mechanical Seal, Seal Face, Carbon, Silicon Carbide, API Plan 23, Plan 32, Plan 52, MTBF",
+   "order": "47",
+   "date_published": "2026-12-15",
+   "date_modified": "2026-12-15",
+   "author": "ปฏิภาณ สุขเสงี่ยม",
+   "role": "Product Manager — EPS, Siamraj Public Company Limited",
+   "read_min": 13,
+   "file": "guru/mechanical-seal-selection-application.html"
+  },
+  {
    "slug": "npsh-cavitation-prevention",
    "title": "Cavitation ใน Centrifugal Pump: อ่าน NPSHA ให้ถูกก่อนฟองไอจะกัด Impeller",
    "description": "ฟองไอเกิดที่จุดความดันต่ำสุดก่อนเข้า Impeller (จุด D) แล้วยุบตัวที่จุด E กัดโลหะจนเป็นหลุม เพิ่มรอบ 2 เท่าดันพลังงานความเร็วที่ทางเข้าเป็น 4 เท่า บทความนี้รวมสมการ NPSHA ตัวเลขที่ต้องจำ ตารางชนิด Cavitation และภาพอธิบาย 12 หน้า",
