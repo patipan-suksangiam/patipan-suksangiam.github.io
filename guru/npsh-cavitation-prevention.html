@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>คาวิเทชันในปั๊มหอยโข่ง: อ่าน NPSHA ให้ถูกก่อนฟองไอจะกัดใบพัด | Pump Guru — FlowCore</title>
-<meta name="description" content="ฟองไอเกิดที่จุดความดันต่ำสุดก่อนเข้าใบพัด (จุด D) แล้วยุบตัวที่จุด E กัดโลหะจนเป็นหลุม เพิ่มรอบ 2 เท่าดันพลังงานความเร็วที่ทางเข้าเป็น 4 เท่า บทความนี้รวมสมการ NPSHA ตัวเลขที่ต้องจำ ตารางชนิดคาวิเทชัน และภาพอธิบาย 12 หน้า">
+<title>Cavitation ใน Centrifugal Pump: อ่าน NPSHA ให้ถูกก่อนฟองไอจะกัด Impeller | Pump Guru — FlowCore</title>
+<meta name="description" content="ฟองไอเกิดที่จุดความดันต่ำสุดก่อนเข้า Impeller (จุด D) แล้วยุบตัวที่จุด E กัดโลหะจนเป็นหลุม เพิ่มรอบ 2 เท่าดันพลังงานความเร็วที่ทางเข้าเป็น 4 เท่า บทความนี้รวมสมการ NPSHA ตัวเลขที่ต้องจำ ตารางชนิด Cavitation และภาพอธิบาย 12 หน้า">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
@@ -80,14 +80,14 @@ aside.toc a:hover{color:var(--blue);border-left-color:var(--aqua)}
 <link rel="canonical" href="https://www.flowcore-waterpump.com/guru/npsh-cavitation-prevention.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="FlowCore — Siamraj PLC">
-<meta property="og:title" content="คาวิเทชันในปั๊มหอยโข่ง: อ่าน NPSHA ให้ถูกก่อนฟองไอจะกัดใบพัด | Pump Guru — FlowCore">
-<meta property="og:description" content="ฟองไอเกิดที่จุดความดันต่ำสุดก่อนเข้าใบพัด (จุด D) แล้วยุบตัวที่จุด E กัดโลหะจนเป็นหลุม เพิ่มรอบ 2 เท่าดันพลังงานความเร็วที่ทางเข้าเป็น 4 เท่า บทความนี้รวมสมการ NPSHA ตัวเลขที่ต้องจำ ตารางชนิดคาวิเทชัน และภาพอธิบาย 12 หน้า">
+<meta property="og:title" content="Cavitation ใน Centrifugal Pump: อ่าน NPSHA ให้ถูกก่อนฟองไอจะกัด Impeller | Pump Guru — FlowCore">
+<meta property="og:description" content="ฟองไอเกิดที่จุดความดันต่ำสุดก่อนเข้า Impeller (จุด D) แล้วยุบตัวที่จุด E กัดโลหะจนเป็นหลุม เพิ่มรอบ 2 เท่าดันพลังงานความเร็วที่ทางเข้าเป็น 4 เท่า บทความนี้รวมสมการ NPSHA ตัวเลขที่ต้องจำ ตารางชนิด Cavitation และภาพอธิบาย 12 หน้า">
 <meta property="og:url" content="https://www.flowcore-waterpump.com/guru/npsh-cavitation-prevention.html">
 <meta property="og:image" content="https://www.flowcore-waterpump.com/guru/img/npsh-cavitation-prevention.jpg">
 <meta name="twitter:image" content="https://www.flowcore-waterpump.com/guru/img/npsh-cavitation-prevention.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="คาวิเทชันในปั๊มหอยโข่ง: อ่าน NPSHA ให้ถูกก่อนฟองไอจะกัดใบพัด | Pump Guru — FlowCore">
-<meta name="twitter:description" content="ฟองไอเกิดที่จุดความดันต่ำสุดก่อนเข้าใบพัด (จุด D) แล้วยุบตัวที่จุด E กัดโลหะจนเป็นหลุม เพิ่มรอบ 2 เท่าดันพลังงานความเร็วที่ทางเข้าเป็น 4 เท่า บทความนี้รวมสมการ NPSHA ตัวเลขที่ต้องจำ ตารางชนิดคาวิเทชัน และภาพอธิบาย 12 หน้า">
+<meta name="twitter:title" content="Cavitation ใน Centrifugal Pump: อ่าน NPSHA ให้ถูกก่อนฟองไอจะกัด Impeller | Pump Guru — FlowCore">
+<meta name="twitter:description" content="ฟองไอเกิดที่จุดความดันต่ำสุดก่อนเข้า Impeller (จุด D) แล้วยุบตัวที่จุด E กัดโลหะจนเป็นหลุม เพิ่มรอบ 2 เท่าดันพลังงานความเร็วที่ทางเข้าเป็น 4 เท่า บทความนี้รวมสมการ NPSHA ตัวเลขที่ต้องจำ ตารางชนิด Cavitation และภาพอธิบาย 12 หน้า">
 <link rel="alternate" type="application/rss+xml" title="Pump Guru — FlowCore" href="https://www.flowcore-waterpump.com/feed.xml">
 <script type="application/ld+json">
 {
@@ -125,8 +125,8 @@ aside.toc a:hover{color:var(--blue);border-left-color:var(--aqua)}
   },
   {
    "@type": "BlogPosting",
-   "headline": "คาวิเทชันในปั๊มหอยโข่ง: อ่าน NPSHA ให้ถูกก่อนฟองไอจะกัดใบพัด",
-   "description": "ฟองไอเกิดที่จุดความดันต่ำสุดก่อนเข้าใบพัด (จุด D) แล้วยุบตัวที่จุด E กัดโลหะจนเป็นหลุม เพิ่มรอบ 2 เท่าดันพลังงานความเร็วที่ทางเข้าเป็น 4 เท่า บทความนี้รวมสมการ NPSHA ตัวเลขที่ต้องจำ ตารางชนิดคาวิเทชัน และภาพอธิบาย 12 หน้า",
+   "headline": "Cavitation ใน Centrifugal Pump: อ่าน NPSHA ให้ถูกก่อนฟองไอจะกัด Impeller",
+   "description": "ฟองไอเกิดที่จุดความดันต่ำสุดก่อนเข้า Impeller (จุด D) แล้วยุบตัวที่จุด E กัดโลหะจนเป็นหลุม เพิ่มรอบ 2 เท่าดันพลังงานความเร็วที่ทางเข้าเป็น 4 เท่า บทความนี้รวมสมการ NPSHA ตัวเลขที่ต้องจำ ตารางชนิด Cavitation และภาพอธิบาย 12 หน้า",
    "inLanguage": "th-TH",
    "datePublished": "2026-12-14",
    "dateModified": "2026-12-14",
@@ -191,12 +191,12 @@ aside.toc a:hover{color:var(--blue);border-left-color:var(--aqua)}
      "name": "ทำไมปั๊มรอบสูงจึงกิน NPSH มากกว่าปั๊มรอบต่ำ",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "เพราะความเร็วขอบแปรผันตรงกับรอบ และพลังงานความเร็วแปรผันกับกำลังสองของมัน เมื่อเพิ่มรอบ 2 เท่า พลังงานความเร็วที่ตาใบพัดเป็น 4 เท่า ความดันที่จุด D จึงตกลึกขึ้น"
+      "text": "เพราะ Peripheral Velocity แปรผันตรงกับรอบ และพลังงานความเร็วแปรผันกับกำลังสองของมัน เมื่อเพิ่มรอบ 2 เท่า พลังงานความเร็วที่ Impeller Eye เป็น 4 เท่า ความดันที่จุด D จึงตกลึกขึ้น"
      }
     },
     {
      "@type": "Question",
-     "name": "เสียงดังแบบไหนถึงบอกว่าคาวิเทชัน",
+     "name": "เสียงดังแบบไหนถึงบอกว่า Cavitation",
      "acceptedAnswer": {
       "@type": "Answer",
       "text": "เสียงเคาะเป็นจังหวะคล้ายกรวดวิ่งในปั๊ม พร้อมการไหลที่ท่อส่งผันผวนและเฮดตก แต่ต้องแยกจาก Recirculation ที่เกิดตอนไหลต่ำ ถ้าต้องการยืนยันให้ดูความสั่นสะเทือนความถี่สูงด้วย Accelerometer ไม่ใช่เครื่องวัดแบบ Velocity"
@@ -216,7 +216,7 @@ aside.toc a:hover{color:var(--blue);border-left-color:var(--aqua)}
     {
      "@type": "ListItem",
      "position": 2,
-     "name": "Pump Guru — คาวิเทชันในปั๊มหอยโข่ง: อ่าน NPSHA ให้ถูกก่อนฟองไอจะกัดใบพัด",
+     "name": "Pump Guru — Cavitation ใน Centrifugal Pump: อ่าน NPSHA ให้ถูกก่อนฟองไอจะกัด Impeller",
      "item": "https://www.flowcore-waterpump.com/guru/npsh-cavitation-prevention.html"
     }
    ]
@@ -249,10 +249,10 @@ aside.toc a:hover{color:var(--blue);border-left-color:var(--aqua)}
 <div class="art-hero"><div class="wrap">
 <div class="crumb"><a href="../index.html">หน้าแรก</a> › <a href="index.html">Pump Guru</a> › <a href="index.html#c-npsh">NPSH &amp; Cavitation</a></div>
 <span class="eyebrow" style="margin-top:18px">NPSH &amp; Cavitation</span>
-<h1>คาวิเทชันในปั๊มหอยโข่ง: อ่าน NPSHA ให้ถูกก่อนฟองไอจะกัดใบพัด</h1>
+<h1>Cavitation ใน Centrifugal Pump: อ่าน NPSHA ให้ถูกก่อนฟองไอจะกัด Impeller</h1>
 <div class="art-meta">
 <span class="pill">NPSH &amp; Cavitation</span>
-<span>อ่านประมาณ 13 นาที</span>
+<span>อ่านประมาณ 14 นาที</span>
 <span>โดย ปฏิภาณ สุขเสงี่ยม</span>
 <span>ปรับปรุง 2026-12-14</span>
 </div>
@@ -260,58 +260,58 @@ aside.toc a:hover{color:var(--blue);border-left-color:var(--aqua)}
 
 <div class="wrap art-wrap">
 <article class="prose">
-<p>คาวิเทชันเกิดเมื่อความดันที่ <strong>จุดต่ำสุดก่อนเข้าใบพัด (จุด D)</strong> ลดลงถึงหรือต่ำกว่าความดันไอของของเหลว ฟองไอที่เกิดขึ้นจะถูกพัดไปยุบตัวที่ <strong>จุด E</strong> ซึ่งความดันสูงกว่า การยุบตัวสร้างไมโครเจ็ตและคลื่นกระแทกกัดเนื้อโลหะจนเป็นหลุม การป้องกันจึงเริ่มจากการคำนวณ <strong>NPSHA ให้มากกว่า NPSHR</strong> ด้วยค่าจริงของระบบ ไม่ใช่ค่าประมาณเผื่อ</p>
+<p>Cavitation (คาวิเทชัน) เกิดเมื่อความดันที่ <strong>จุดต่ำสุดก่อนเข้า Impeller (จุด D)</strong> ลดลงถึงหรือต่ำกว่าความดันไอของของเหลว ฟองไอที่เกิดขึ้นจะถูกพัดไปยุบตัวที่ <strong>จุด E</strong> ซึ่งความดันสูงกว่า การยุบตัวสร้างไมโครเจ็ตและคลื่นกระแทกกัดเนื้อโลหะจนเป็นหลุม การป้องกันจึงเริ่มจากการคำนวณ <strong>NPSHA ให้มากกว่า NPSHR</strong> ด้วยค่าจริงของระบบ ไม่ใช่ค่าประมาณเผื่อ</p>
 <h2 id="h-npsha-กับ-npshr-ต่างกันตรงไหน">NPSHA กับ NPSHR ต่างกันตรงไหน</h2>
-<ul><li><strong>NPSHA (Available)</strong> คือพลังงานความดันสุทธิที่ระบบมีให้ที่ปากทางเข้าปั๊ม คำนวณจากความดันบรรยากาศหรือความดันในถัง บวกความดันสถิตของระดับของเหลว หักความสูญเสียแรงเสียดทานในท่อและวาล์ว และหักความดันไอ ณ อุณหภูมิใช้งาน</li><li><strong>NPSHR (Required)</strong> คือค่าขั้นต่ำที่ตัวปั๊มต้องได้เพื่อไม่ให้เฮดตกและไม่เกิดคาวิเทชัน เป็นคุณสมบัติของปั๊มที่ได้จากการทดสอบของผู้ผลิต</li></ul>
+<ul><li><strong>NPSHA (Available)</strong> คือพลังงานความดันสุทธิที่ระบบมีให้ที่ปากทางเข้าปั๊ม คำนวณจากความดันบรรยากาศหรือความดันในถัง บวกความดันสถิตของระดับของเหลว หักความสูญเสียแรงเสียดทานในท่อและ Valve และหักความดันไอ ณ อุณหภูมิใช้งาน</li><li><strong>NPSHR (Required)</strong> คือค่าขั้นต่ำที่ตัวปั๊มต้องได้เพื่อไม่ให้เฮดตกและไม่เกิด Cavitation เป็นคุณสมบัติของปั๊มที่ได้จากการทดสอบของผู้ผลิต</li></ul>
 <p>เงื่อนไขความปลอดภัยคือ <code>NPSHA &gt; NPSHR</code> ส่วนต่างที่เหลือคือ NPSH Margin ถ้าใช้ NPSHR จากกราฟที่ทดสอบด้วยน้ำจืดเย็นไปเลือกปั๊มสำหรับของเหลวร้อนหรือของเหลวระเหยง่าย ส่วนต่างนี้จะหายไปทันทีเมื่อเดินจริง</p>
 <h2 id="h-ตัวเลขที่ต้องจำ">ตัวเลขที่ต้องจำ</h2>
-<div class="tblwrap"><table><thead><tr><th>รายการ</th><th>ค่า</th><th>ใช้ทำอะไร</th></tr></thead><tbody><tr><td>ความเร็วขอบใบพัด</td><td><code>v = rpm × D / 229</code> (ft/s, D เป็นนิ้ว)</td><td>ใช้หาพลังงานความเร็วที่ตาใบพัด</td></tr><tr><td>เฮดจากพลังงานความเร็ว</td><td><code>H = v² / (2g)</code> โดย g = 32.2 ft/s²</td><td>แปลงความเร็วขอบเป็นเฮด</td></tr><tr><td>เพิ่มรอบ 2 เท่า</td><td>พลังงานความเร็วที่ทางเข้า = <strong>4 เท่า</strong></td><td>อธิบายว่าทำไมปั๊มรอบสูงจึงกิน NPSH มาก</td></tr><tr><td>มุมใบพัดทางเข้า</td><td><strong>10° / 17° / 27°</strong></td><td>10° = NPSHR ต่ำ, 27° = ประสิทธิภาพสูงสุด, 17° = สมดุล</td></tr><tr><td>ความร้อนจำเพาะ Cp</td><td>น้ำ <strong>1.0</strong> · ไฮโดรคาร์บอนเบา <strong>0.5</strong></td><td>Cp ครึ่งเดียวทำให้ ΔT สูงขึ้น <strong>2 เท่า</strong> ที่ภาระเดียวกัน</td></tr><tr><td>HF Acid ที่ 100 °F</td><td>ต้องการ NPSH <strong>≥ 27 psi</strong></td><td>ต่ำกว่านี้เกิด Flashing หรือ Dry Running</td></tr><tr><td>Specific Speed สำหรับ HF</td><td><strong>Ns &gt; 200</strong></td><td>ให้ปั๊มเสถียรในสภาวะ Low Flow / High Head</td></tr><tr><td>ระดับจุ่มของ Inlet Bell</td><td><strong>1.25D</strong> (งานชั่วคราว) · <strong>1.75D</strong> (งานต่อเนื่อง)</td><td>กันวอร์เท็กซ์ดูดอากาศ</td></tr><tr><td>ทางเลือกความเร็วรอบ</td><td>1800 rpm แทน 3600 rpm</td><td>ลดความเร็วขอบ จึงลด NPSHR</td></tr></tbody></table></div>
+<div class="tblwrap"><table><thead><tr><th>รายการ</th><th>ค่า</th><th>ใช้ทำอะไร</th></tr></thead><tbody><tr><td>Peripheral Velocity Impeller</td><td><code>v = rpm × D / 229</code> (ft/s, D เป็นนิ้ว)</td><td>ใช้หาพลังงานความเร็วที่ Impeller Eye</td></tr><tr><td>เฮดจากพลังงานความเร็ว</td><td><code>H = v² / (2g)</code> โดย g = 32.2 ft/s²</td><td>แปลง Peripheral Velocity เป็นเฮด</td></tr><tr><td>เพิ่มรอบ 2 เท่า</td><td>พลังงานความเร็วที่ทางเข้า = <strong>4 เท่า</strong></td><td>อธิบายว่าทำไมปั๊มรอบสูงจึงกิน NPSH มาก</td></tr><tr><td>Inlet Vane Angle</td><td><strong>10° / 17° / 27°</strong></td><td>10° = NPSHR ต่ำ, 27° = ประสิทธิภาพสูงสุด, 17° = สมดุล</td></tr><tr><td>ความร้อนจำเพาะ Cp</td><td>น้ำ <strong>1.0</strong> · ไฮโดรคาร์บอนเบา <strong>0.5</strong></td><td>Cp ครึ่งเดียวทำให้ ΔT สูงขึ้น <strong>2 เท่า</strong> ที่ภาระเดียวกัน</td></tr><tr><td>HF Acid ที่ 100 °F</td><td>ต้องการ NPSH <strong>≥ 27 psi</strong></td><td>ต่ำกว่านี้เกิด Flashing หรือ Dry Running</td></tr><tr><td>Specific Speed สำหรับ HF</td><td><strong>Ns &gt; 200</strong></td><td>ให้ปั๊มเสถียรในสภาวะ Low Flow / High Head</td></tr><tr><td>ระดับจุ่มของ Inlet Bell</td><td><strong>1.25D</strong> (งานชั่วคราว) · <strong>1.75D</strong> (งานต่อเนื่อง)</td><td>กันวอร์เท็กซ์ดูดอากาศ</td></tr><tr><td>ทางเลือกความเร็วรอบ</td><td>1800 rpm แทน 3600 rpm</td><td>ลด Peripheral Velocity จึงลด NPSHR</td></tr></tbody></table></div>
 <h2 id="h-ภาพอธิบาย-12-หน้า">ภาพอธิบาย 12 หน้า</h2>
-<p>อ่านตัวเลขด้านบนแล้ว ต่อด้วยภาพชุดนี้เพื่อเห็นว่าอาการที่เจอจริงหน้าตาเป็นอย่างไร ตั้งแต่ปั๊มเคาะและใบพัดเป็นหลุม ไปจนถึงการไล่อากาศก่อนสตาร์ต — รูปเป็น JPG 900 px โหลดแบบเลื่อนถึง (lazy)</p>
-<figure class="fig"><img src="img/npsh-cavitation-prevention/p01.jpg" alt="ภาพ 1: ปั๊มส่งเสียงเคาะดังแกร็ก ๆ และใบพัดพบหลุมสึกจากการกัดของฟองไอ" loading="lazy"><figcaption>ภาพ 1: ปั๊มส่งเสียงเคาะดังแกร็ก ๆ และใบพัดพบหลุมสึกจากการกัดของฟองไอ</figcaption></figure>
+<p>อ่านตัวเลขด้านบนแล้ว ต่อด้วยภาพชุดนี้เพื่อเห็นว่าอาการที่เจอจริงหน้าตาเป็นอย่างไร ตั้งแต่ปั๊มเคาะและ Impeller เป็นหลุม ไปจนถึงการไล่อากาศก่อนสตาร์ต — รูปเป็น JPG 900 px โหลดแบบเลื่อนถึง (lazy)</p>
+<figure class="fig"><img src="img/npsh-cavitation-prevention/p01.jpg" alt="ภาพ 1: ปั๊มส่งเสียงเคาะดังแกร็ก ๆ และ Impeller พบหลุมสึกจากการกัดของฟองไอ" loading="lazy"><figcaption>ภาพ 1: ปั๊มส่งเสียงเคาะดังแกร็ก ๆ และ Impeller พบหลุมสึกจากการกัดของฟองไอ</figcaption></figure>
 <figure class="fig"><img src="img/npsh-cavitation-prevention/p02.jpg" alt="ภาพ 2: ช่างกับวิศวกรไล่หาสาเหตุเสียงผิดปกติในระบบปั๊ม" loading="lazy"><figcaption>ภาพ 2: ช่างกับวิศวกรไล่หาสาเหตุเสียงผิดปกติในระบบปั๊ม</figcaption></figure>
 <figure class="fig"><img src="img/npsh-cavitation-prevention/p03.jpg" alt="ภาพ 3: ความดันบรรยากาศกับระดับความสูงของปั๊มเหนือผิวน้ำคือจุดตั้งต้นของการคำนวณ NPSHA" loading="lazy"><figcaption>ภาพ 3: ความดันบรรยากาศกับระดับความสูงของปั๊มเหนือผิวน้ำคือจุดตั้งต้นของการคำนวณ NPSHA</figcaption></figure>
 <figure class="fig"><img src="img/npsh-cavitation-prevention/p04.jpg" alt="ภาพ 4: โปรไฟล์ความดันตั้งแต่ท่อดูด (B, C) ลงไปถึงจุด D ที่ความดันต่ำสุดเกิดฟองไอ แล้วฟื้นที่จุด E จนฟองยุบกัดเนื้อโลหะ" loading="lazy"><figcaption>ภาพ 4: โปรไฟล์ความดันตั้งแต่ท่อดูด (B, C) ลงไปถึงจุด D ที่ความดันต่ำสุดเกิดฟองไอ แล้วฟื้นที่จุด E จนฟองยุบกัดเนื้อโลหะ</figcaption></figure>
-<figure class="fig"><img src="img/npsh-cavitation-prevention/p05.jpg" alt="ภาพ 5: ผลของความเร็วรอบและรูปทรงใบพัดต่อพลังงานความเร็วที่ตาใบพัด" loading="lazy"><figcaption>ภาพ 5: ผลของความเร็วรอบและรูปทรงใบพัดต่อพลังงานความเร็วที่ตาใบพัด</figcaption></figure>
+<figure class="fig"><img src="img/npsh-cavitation-prevention/p05.jpg" alt="ภาพ 5: ผลของความเร็วรอบและรูปทรง Impeller ต่อพลังงานความเร็วที่ Impeller Eye" loading="lazy"><figcaption>ภาพ 5: ผลของความเร็วรอบและรูปทรง Impeller ต่อพลังงานความเร็วที่ Impeller Eye</figcaption></figure>
 <figure class="fig"><img src="img/npsh-cavitation-prevention/p06.jpg" alt="ภาพ 6: ตัวอย่างคำนวณ NPSHA = ความดันบรรยากาศ 33.9 ฟุต − ระยะดูดขึ้น − ความดันไอ 1.1 ฟุต − แรงเสียดทานในท่อ แล้วเทียบกับ NPSHR" loading="lazy"><figcaption>ภาพ 6: ตัวอย่างคำนวณ NPSHA = ความดันบรรยากาศ 33.9 ฟุต − ระยะดูดขึ้น − ความดันไอ 1.1 ฟุต − แรงเสียดทานในท่อ แล้วเทียบกับ NPSHR</figcaption></figure>
-<figure class="fig"><img src="img/npsh-cavitation-prevention/p07.jpg" alt="ภาพ 7: ชนิดของคาวิเทชันและการไหลย้อนกลับที่เกิดขึ้นบนใบพัด" loading="lazy"><figcaption>ภาพ 7: ชนิดของคาวิเทชันและการไหลย้อนกลับที่เกิดขึ้นบนใบพัด</figcaption></figure>
+<figure class="fig"><img src="img/npsh-cavitation-prevention/p07.jpg" alt="ภาพ 7: ชนิดของ Cavitation และ Recirculation (การไหลย้อนกลับ) ที่เกิดขึ้นบน Impeller" loading="lazy"><figcaption>ภาพ 7: ชนิดของ Cavitation และ Recirculation (การไหลย้อนกลับ) ที่เกิดขึ้นบน Impeller</figcaption></figure>
 <figure class="fig"><img src="img/npsh-cavitation-prevention/p08.jpg" alt="ภาพ 8: ความร้อนสะสมที่อัตราการไหลต่ำทำให้ของเหลวเดือดเป็นไอที่หน้าทางเข้า" loading="lazy"><figcaption>ภาพ 8: ความร้อนสะสมที่อัตราการไหลต่ำทำให้ของเหลวเดือดเป็นไอที่หน้าทางเข้า</figcaption></figure>
-<figure class="fig"><img src="img/npsh-cavitation-prevention/p09.jpg" alt="ภาพ 9: อาการสั่นสะเทือนและเสียงที่แยกได้ระหว่างคาวิเทชันกับ Recirculation" loading="lazy"><figcaption>ภาพ 9: อาการสั่นสะเทือนและเสียงที่แยกได้ระหว่างคาวิเทชันกับ Recirculation</figcaption></figure>
+<figure class="fig"><img src="img/npsh-cavitation-prevention/p09.jpg" alt="ภาพ 9: อาการสั่นสะเทือนและเสียงที่แยกได้ระหว่าง Cavitation กับ Recirculation" loading="lazy"><figcaption>ภาพ 9: อาการสั่นสะเทือนและเสียงที่แยกได้ระหว่าง Cavitation กับ Recirculation</figcaption></figure>
 <figure class="fig"><img src="img/npsh-cavitation-prevention/p10.jpg" alt="ภาพ 10: ถังสูงจ่ายน้ำเข้าปั๊มแบบ flooded suction เดินได้เรียบ และเช็กลิสต์ที่เซ็นรับก่อนสตาร์ต" loading="lazy"><figcaption>ภาพ 10: ถังสูงจ่ายน้ำเข้าปั๊มแบบ flooded suction เดินได้เรียบ และเช็กลิสต์ที่เซ็นรับก่อนสตาร์ต</figcaption></figure>
 <figure class="fig"><img src="img/npsh-cavitation-prevention/p11.jpg" alt="ภาพ 11: ข้อผิดพลาดในท่อดูดที่ทำให้ NPSHA หายไป เช่น จุดสูงดักอากาศและหน้าแปลนไม่ขนาน" loading="lazy"><figcaption>ภาพ 11: ข้อผิดพลาดในท่อดูดที่ทำให้ NPSHA หายไป เช่น จุดสูงดักอากาศและหน้าแปลนไม่ขนาน</figcaption></figure>
 <figure class="fig"><img src="img/npsh-cavitation-prevention/p12.jpg" alt="ภาพ 12: สรุปวิธีป้องกัน — ไล่อากาศ ควบคุมอัตราการไหลต่ำสุด และเฝ้าระวังด้วยเซนเซอร์" loading="lazy"><figcaption>ภาพ 12: สรุปวิธีป้องกัน — ไล่อากาศ ควบคุมอัตราการไหลต่ำสุด และเฝ้าระวังด้วยเซนเซอร์</figcaption></figure>
 <h2 id="h-โปรไฟล์ความดัน-ฟองไอไม่ได้เกิดตรงไหนก็ได้">โปรไฟล์ความดัน: ฟองไอไม่ได้เกิดตรงไหนก็ได้</h2>
-<div class="tblwrap"><table><thead><tr><th>จุด</th><th>ตำแหน่ง</th><th>ความดันเกิดอะไร</th></tr></thead><tbody><tr><td>A</td><td>ท่อทางเข้า</td><td>ความดันเริ่มต้นของของเหลวก่อนถึงปั๊ม</td></tr><tr><td>B</td><td>ปากทางเข้าเคส (Entrance Loss)</td><td>ลดลงจากการสูญเสียพลังงานจลน์และการบีบตัวของลำไหล</td></tr><tr><td>C</td><td>ผนังทางไหลในเรือนปั๊ม</td><td>ลดต่อเนื่องด้วยแรงเสียดทาน</td></tr><tr><td>C → D</td><td>ปลายใบพัดทางเข้า (Vane Tips)</td><td>ดิ่งเร็วเพราะความปั่นป่วน การเปลี่ยนทิศทาง และแรงเสียดทาน</td></tr><tr><td>D</td><td>ตาใบพัด (Impeller Eye)</td><td><strong>ต่ำสุด</strong> — จุดที่ฟองไอเริ่มเกิด</td></tr><tr><td>E</td><td>ทางไหลระหว่างใบพัด</td><td>ความดันฟื้นและฟองยุบตัว เกิดไมโครเจ็ตกระแทกโลหะ</td></tr></tbody></table></div>
+<div class="tblwrap"><table><thead><tr><th>จุด</th><th>ตำแหน่ง</th><th>ความดันเกิดอะไร</th></tr></thead><tbody><tr><td>A</td><td>ท่อทางเข้า</td><td>ความดันเริ่มต้นของของเหลวก่อนถึงปั๊ม</td></tr><tr><td>B</td><td>ปากทางเข้าเคส (Entrance Loss)</td><td>ลดลงจากการสูญเสียพลังงานจลน์และการบีบตัวของลำไหล</td></tr><tr><td>C</td><td>ผนังทางไหลในเรือนปั๊ม</td><td>ลดต่อเนื่องด้วยแรงเสียดทาน</td></tr><tr><td>C → D</td><td>ปลาย Impeller ทางเข้า (Vane Tips)</td><td>ดิ่งเร็วเพราะความปั่นป่วน การเปลี่ยนทิศทาง และแรงเสียดทาน</td></tr><tr><td>D</td><td>Impeller Eye (Impeller Eye)</td><td><strong>ต่ำสุด</strong> — จุดที่ฟองไอเริ่มเกิด</td></tr><tr><td>E</td><td>ทางไหลระหว่าง Impeller</td><td>ความดันฟื้นและฟองยุบตัว เกิดไมโครเจ็ตกระแทกโลหะ</td></tr></tbody></table></div>
 <p>เข้าใจลำดับนี้แล้วจะรู้ว่าการเพิ่ม NPSHA ที่ถังหรือลดการสูญเสียในท่อดูดมีผลถึงจุด D โดยตรง ขณะที่การไปแก้ที่ท่อส่งไม่ช่วยเลย</p>
 <h2 id="h-ทำไมเพิ่มรอบแล้ว-npshr-พุ่ง">ทำไมเพิ่มรอบแล้ว NPSHR พุ่ง</h2>
-<p><code>v = rpm × D / 229</code> แปลว่าความเร็วขอบแปรผันตรงกับรอบ และ <code>H = v² / (2g)</code> แปลว่าพลังงานความเร็วแปรผันกับกำลังสองของความเร็วขอบ เมื่อเพิ่มรอบเป็น 2 เท่า ความเร็วขอบเป็น 2 เท่า แต่พลังงานความเร็วที่ตาใบพัดกลายเป็น <strong>4 เท่า</strong> พลังงานที่สูงขึ้นนี้ดึงความดันสถิตที่จุด D ลงแรงขึ้น ปั๊มจึงต้องการ NPSHR สูงขึ้นมาก</p>
-<p>ทางเลือกที่ใช้จริงจึงมีสองทาง: เลือกปั๊มที่รอบต่ำลง (เช่น 1800 rpm แทน 3600 rpm) หรือใช้ปั๊มสองสเตจเพื่อแบ่งเฮดต่อสเตจ ลดความเร็วขอบลง</p>
-<h2 id="h-มุมใบพัดทางเข้าเลือกได้ด้วย-npsh">มุมใบพัดทางเข้าเลือกได้ด้วย NPSH</h2>
-<div class="tblwrap"><table><thead><tr><th>มุมทางเข้า</th><th>ผลต่อ NPSHR</th><th>ผลต่อประสิทธิภาพ</th><th>ใช้เมื่อ</th></tr></thead><tbody><tr><td>ใกล้ 10°</td><td>ต่ำสุด</td><td>ลดลงจากจุดสูงสุด</td><td>ระบบที่มี NPSHA จำกัด</td></tr><tr><td>17°</td><td>ปานกลาง (ค่าสมดุล)</td><td>สูงและสมดุล</td><td>ปั๊มมาตรฐานอุตสาหกรรมทั่วไป</td></tr><tr><td>ใกล้ 27°</td><td>สูงสุด</td><td>สูงสุด (BEP)</td><td>ระบบที่มี NPSHA เหลือเฟือ เน้นประหยัดไฟ</td></tr></tbody></table></div>
-<h2 id="h-ชนิดของคาวิเทชันและการไหลย้อนกลับ">ชนิดของคาวิเทชันและการไหลย้อนกลับ</h2>
+<p><code>v = rpm × D / 229</code> แปลว่า Peripheral Velocity แปรผันตรงกับรอบ และ <code>H = v² / (2g)</code> แปลว่าพลังงานความเร็วแปรผันกับกำลังสองของ Peripheral Velocity เมื่อเพิ่มรอบเป็น 2 เท่า Peripheral Velocity เป็น 2 เท่า แต่พลังงานความเร็วที่ Impeller Eye กลายเป็น <strong>4 เท่า</strong> พลังงานที่สูงขึ้นนี้ดึงความดันสถิตที่จุด D ลงแรงขึ้น ปั๊มจึงต้องการ NPSHR สูงขึ้นมาก</p>
+<p>ทางเลือกที่ใช้จริงจึงมีสองทาง: เลือกปั๊มที่รอบต่ำลง (เช่น 1800 rpm แทน 3600 rpm) หรือใช้ปั๊มสองสเตจเพื่อแบ่งเฮดต่อสเตจ ลด Peripheral Velocity ลง</p>
+<h2 id="h-inlet-vane-angle-เลือกได้ด้วย-npsh">Inlet Vane Angle เลือกได้ด้วย NPSH</h2>
+<div class="tblwrap"><table><thead><tr><th>Inlet Vane Angle</th><th>ผลต่อ NPSHR</th><th>ผลต่อประสิทธิภาพ</th><th>ใช้เมื่อ</th></tr></thead><tbody><tr><td>ใกล้ 10°</td><td>ต่ำสุด</td><td>ลดลงจากจุดสูงสุด</td><td>ระบบที่มี NPSHA จำกัด</td></tr><tr><td>17°</td><td>ปานกลาง (ค่าสมดุล)</td><td>สูงและสมดุล</td><td>ปั๊มมาตรฐานอุตสาหกรรมทั่วไป</td></tr><tr><td>ใกล้ 27°</td><td>สูงสุด</td><td>สูงสุด (BEP)</td><td>ระบบที่มี NPSHA เหลือเฟือ เน้นประหยัดไฟ</td></tr></tbody></table></div>
+<h2 id="h-ชนิดของ-cavitation-และ-recirculation">ชนิดของ Cavitation และ Recirculation</h2>
 <p>แยกให้ออกก่อนตัดสินใจแก้ระบบ เพราะแต่ละแบบแก้คนละจุด</p>
-<div class="tblwrap"><table><thead><tr><th>รูปแบบ</th><th>เกิดที่ไหน</th><th>สาเหตุราก</th><th>ทางแก้</th></tr></thead><tbody><tr><td>Sheet Cavitation</td><td>เป็นแผ่นฟองบางบนด้าน Suction ของใบพัด ใกล้ Hub หรือ Shroud</td><td>เดินต่ำกว่าจุดออกแบบ (Q &lt; Qa) ทำให้มุมตกกระทบ (Incidence Angle) คลาดจากมุมใบพัด หรือมุมใบพัดทางออกใหญ่เกิน</td><td>เพิ่ม Pre-rotation หรือลดมุมทางเข้าในการออกแบบ</td></tr><tr><td>Vortex Cavitation</td><td>เกลียววอร์เท็กซ์หมุนรอบแกนที่ทางเข้าใบพัด</td><td>อัตราการไหลต่ำและมุมตกกระทบสูงเกินขีด</td><td>ลดขนาดตาใบพัด หรือเพิ่ม NPSHA ในระบบ</td></tr><tr><td>Suction Recirculation</td><td>ไหลย้อนกลับที่ช่องทางเข้า เกิดวอร์เท็กซ์ติดด้าน Pressure Side</td><td>ช่องทางไหลในใบพัดใหญ่เกินไป ของเหลวมีพลังงานไม่พอผ่านออก</td><td>ลดความเร็วขอบ (เลือกรอบต่ำลง) หรือแก้เรขาคณิตช่องทางไหล</td></tr></tbody></table></div>
-<p>recirculation มีสองระดับที่ต้องแยก: <strong>Onset of Recirculation</strong> เกิดได้ในปั๊มเกือบทุกตัวเมื่อ Q ต่ำกว่า Q ที่ BEP แต่ยังไม่ทำลายโครงสร้าง และ <strong>Onset of Damaging Recirculation</strong> ซึ่งพลังงานวอร์เท็กซ์สูงพอจะกัดโลหะและสั่นรุนแรง งานที่ต้องเดินต่ำกว่าจุดนี้จะต้องมีมาตรการเชิงวิศวกรรม ไม่ใช่แค่ปรับวาล์ว</p>
-<p>อาการบ่งชี้ 3 ข้อที่เห็นได้ก่อนปั๊มพัง: <strong>สั่นสะเทือน</strong> จากการยุบตัวของฟองกระทบใบพัด ตลับลูกปืนและซีลรับแรงกระชากสะสม, <strong>ประสิทธิภาพตกฮวบ</strong> เพราะฟองไอขวางทางไหล และ <strong>การไหลผันผวน</strong> ที่ท่อส่ง</p>
+<div class="tblwrap"><table><thead><tr><th>รูปแบบ</th><th>เกิดที่ไหน</th><th>สาเหตุราก</th><th>ทางแก้</th></tr></thead><tbody><tr><td>Sheet Cavitation</td><td>เป็นแผ่นฟองบางบนด้าน Suction ของ Impeller ใกล้ Hub หรือ Shroud</td><td>เดินต่ำกว่าจุดออกแบบ (Q &lt; Qa) ทำให้มุมตกกระทบ (Incidence Angle) คลาดจากมุม Impeller หรือมุม Impeller ทางออกใหญ่เกิน</td><td>เพิ่ม Pre-rotation หรือลด Inlet Vane Angle ในการออกแบบ</td></tr><tr><td>Vortex Cavitation</td><td>เกลียววอร์เท็กซ์หมุนรอบแกนที่ทางเข้า Impeller</td><td>อัตราการไหลต่ำและมุมตกกระทบสูงเกินขีด</td><td>ลดขนาด Impeller Eye หรือเพิ่ม NPSHA ในระบบ</td></tr><tr><td>Suction Recirculation</td><td>ไหลย้อนกลับที่ช่องทางเข้า เกิดวอร์เท็กซ์ติดด้าน Pressure Side</td><td>ช่องทางไหลใน Impeller ใหญ่เกินไป ของเหลวมีพลังงานไม่พอผ่านออก</td><td>ลด Peripheral Velocity (เลือกรอบต่ำลง) หรือแก้เรขาคณิตช่องทางไหล</td></tr></tbody></table></div>
+<p>recirculation มีสองระดับที่ต้องแยก: <strong>Onset of Recirculation</strong> เกิดได้ในปั๊มเกือบทุกตัวเมื่อ Q ต่ำกว่า Q ที่ BEP แต่ยังไม่ทำลายโครงสร้าง และ <strong>Onset of Damaging Recirculation</strong> ซึ่งพลังงานวอร์เท็กซ์สูงพอจะกัดโลหะและสั่นรุนแรง งานที่ต้องเดินต่ำกว่าจุดนี้จะต้องมีมาตรการเชิงวิศวกรรม ไม่ใช่แค่ปรับ Valve</p>
+<p>อาการบ่งชี้ 3 ข้อที่เห็นได้ก่อนปั๊มพัง: <strong>สั่นสะเทือน</strong> จากการยุบตัวของฟองกระทบ Impeller Bearing (ตลับลูกปืน) และ Seal รับแรงกระชากสะสม, <strong>ประสิทธิภาพตกฮวบ</strong> เพราะฟองไอขวางทางไหล และ <strong>การไหลผันผวน</strong> ที่ท่อส่ง</p>
 <h2 id="h-ความร้อนและของเหลวระเหยง่าย">ความร้อนและของเหลวระเหยง่าย</h2>
 <p>พลังงานที่สูญเสียในปั๊มกลายเป็นความร้อนลงสู่ของเหลว ค่าความร้อนจำเพาะ Cp เป็นตัวกำหนดว่าอุณหภูมิจะขึ้นเท่าไร น้ำมี Cp = <strong>1.0</strong> แต่ไฮโดรคาร์บอนเบามี Cp ต่ำได้ถึง <strong>0.5</strong> แปลว่าที่ภาระเดียวกัน อุณหภูมิขึ้น <strong>2 เท่า</strong> และเมื่ออุณหภูมิขึ้น ความดันไอก็ขึ้นตาม จน NPSHA ที่เคยพอไม่พออีกต่อไป</p>
 <p>กรณีที่ต้องระวังเป็นพิเศษ:</p>
-<ul><li><strong>HF Acid ที่ 100 °F</strong> ต้องรักษา NPSH ในระบบให้ <strong>≥ 27 psi</strong> ต่ำกว่านั้นเกิด Flashing หรือปั๊มรันแห้ง และควรเลือกปั๊มที่ <strong>Ns &gt; 200</strong> เพื่อให้เสถียรในงาน Low Flow / High Head</li><li><strong>ปั๊มแนวตั้งหลายขั้น</strong> ความร้อนจาก Discharge Riser ที่ร้อนกว่าสามารถถ่ายกลับมาที่ทางเข้าสเตจแรก ทำให้ของเหลวที่ทางเข้าเดือด ต้องมี <strong>Thermal Barrier</strong> กั้นระหว่าง Riser กับท่อทางเข้า</li><li><strong>การเดินต่ำกว่า Acceptable Minimum Flow</strong> ทำให้เกิด Axial Shuttling รุนแรง ในปั๊มไร้ซีลแรงแกนที่ผันผวนนี้กระแทก Thrust Surface จนแตกได้</li></ul>
+<ul><li><strong>HF Acid ที่ 100 °F</strong> ต้องรักษา NPSH ในระบบให้ <strong>≥ 27 psi</strong> ต่ำกว่านั้นเกิด Flashing หรือปั๊มรันแห้ง และควรเลือกปั๊มที่ <strong>Ns &gt; 200</strong> เพื่อให้เสถียรในงาน Low Flow / High Head</li><li><strong>ปั๊มแนวตั้งหลายขั้น</strong> ความร้อนจาก Discharge Riser ที่ร้อนกว่าสามารถถ่ายกลับมาที่ทางเข้าสเตจแรก ทำให้ของเหลวที่ทางเข้าเดือด ต้องมี <strong>Thermal Barrier</strong> กั้นระหว่าง Riser กับท่อทางเข้า</li><li><strong>การเดินต่ำกว่า Acceptable Minimum Flow</strong> ทำให้เกิด Axial Shuttling รุนแรง ในปั๊มไร้ Seal Thrust Load (แรงแกน) ที่ผันผวนนี้กระแทก Thrust Surface จนแตกได้</li></ul>
 <h2 id="h-ท่อดูด-ทำและห้ามทำ">ท่อดูด: ทำและห้ามทำ</h2>
-<div class="tblwrap"><table><thead><tr><th>ควรทำ</th><th>ห้ามทำ</th></tr></thead><tbody><tr><td>เดินท่อดูดลาดขึ้นเข้าปากปั๊มอย่างต่อเนื่อง</td><td>ปล่อยให้มีจุดสูง (High Points) ที่ดักถุงอากาศ</td></tr><tr><td>เติมของเหลวให้เต็มเคสและเปิดวาล์ว Vent ไล่อากาศก่อนสตาร์ต</td><td>ขันสลักเกลียวบังคับหน้าแปลนที่ไม่ขนานกัน (Non-parallel Flange)</td></tr><tr><td>รักษาระดับจุ่มของ Inlet Bell ที่ <strong>1.25D</strong> งานชั่วคราว และ <strong>1.75D</strong> งานต่อเนื่อง</td><td>เดินต่ำกว่า Acceptable Minimum Flow จนเกิด Axial Shuttling</td></tr><tr><td>ติด PT100 และ Accelerometer เพื่อเฝ้าระวัง</td><td>มองข้ามค่า Cp ต่ำของสารเคมีที่ทำให้อุณหภูมิและความดันไอพุ่งเป็น 2 เท่า</td></tr></tbody></table></div>
-<p>เคสที่เจอบ่อยคือหน้าแปลนไม่ขนานแล้วช่างฝืนขันโบลต์เข้าหาปั๊ม แรงดึงในท่อบิดเรือนปั๊มจนเพลาหมุนด้วยมือไม่ได้ — อาการดูเหมือนปั๊มเสีย แต่ต้นเหตุอยู่ที่การประกอบท่อ</p>
-<h2 id="h-อุปกรณ์วัดที่จับคาวิเทชันได้จริง">อุปกรณ์วัดที่จับคาวิเทชันได้จริง</h2>
-<ul><li><strong>PT100 บน Containment Shell</strong> ของปั๊มไร้ซีลหรือ Mag Drive — จับคาวิเทชันระดับปานกลาง แก๊สปน รันแห้ง และการเดินไหลต่ำได้ก่อนความร้อนทำลายตลับลูกปืน</li><li><strong>Accelerometer หรือ Shock Pulse Meter</strong> — เครื่องวัดความสั่นสะเทือนแบบ Velocity Transducer ทั่วไป <strong>จับไม่ได้</strong> เพราะสัญญาณคาวิเทชันมีแอมพลิจูดต่ำแต่ความถี่สูง ต้องใช้เซนเซอร์ที่ไวช่วงความถี่สูง</li><li><strong>เกจแรงดันที่ท่อดูดและท่อส่ง</strong> — ใช้ยืนยันว่าปัญหาอยู่ฝั่งดูดจริง ไม่ใช่ฝั่งส่ง</li></ul>
+<div class="tblwrap"><table><thead><tr><th>ควรทำ</th><th>ห้ามทำ</th></tr></thead><tbody><tr><td>เดินท่อดูดลาดขึ้นเข้าปากปั๊มอย่างต่อเนื่อง</td><td>ปล่อยให้มีจุดสูง (High Points) ที่ดักถุงอากาศ</td></tr><tr><td>เติมของเหลวให้เต็มเคสและเปิด Valve Vent ไล่อากาศก่อนสตาร์ต</td><td>ขันสลักเกลียวบังคับหน้าแปลนที่ไม่ขนานกัน (Non-parallel Flange)</td></tr><tr><td>รักษาระดับจุ่มของ Inlet Bell ที่ <strong>1.25D</strong> งานชั่วคราว และ <strong>1.75D</strong> งานต่อเนื่อง</td><td>เดินต่ำกว่า Acceptable Minimum Flow จนเกิด Axial Shuttling</td></tr><tr><td>ติด PT100 และ Accelerometer เพื่อเฝ้าระวัง</td><td>มองข้ามค่า Cp ต่ำของสารเคมีที่ทำให้อุณหภูมิและความดันไอพุ่งเป็น 2 เท่า</td></tr></tbody></table></div>
+<p>เคสที่เจอบ่อยคือหน้าแปลนไม่ขนานแล้วช่างฝืนขันโบลต์เข้าหาปั๊ม แรงดึงในท่อบิดเรือนปั๊มจน Shaft (เพลา) หมุนด้วยมือไม่ได้ — อาการดูเหมือนปั๊มเสีย แต่ต้นเหตุอยู่ที่การประกอบท่อ</p>
+<h2 id="h-อุปกรณ์วัดที่จับ-cavitation-ได้จริง">อุปกรณ์วัดที่จับ Cavitation ได้จริง</h2>
+<ul><li><strong>PT100 บน Containment Shell</strong> ของปั๊มไร้ Seal หรือ Mag Drive — จับ Cavitation ระดับปานกลาง แก๊สปน รันแห้ง และการเดินไหลต่ำได้ก่อนความร้อนทำลาย Bearing</li><li><strong>Accelerometer หรือ Shock Pulse Meter</strong> — เครื่องวัดความสั่นสะเทือนแบบ Velocity Transducer ทั่วไป <strong>จับไม่ได้</strong> เพราะสัญญาณ Cavitation มีแอมพลิจูดต่ำแต่ความถี่สูง ต้องใช้เซนเซอร์ที่ไวช่วงความถี่สูง</li><li><strong>เกจแรงดันที่ท่อดูดและท่อส่ง</strong> — ใช้ยืนยันว่าปัญหาอยู่ฝั่งดูดจริง ไม่ใช่ฝั่งส่ง</li></ul>
 <h2 id="h-คำถามที่พบบ่อย">คำถามที่พบบ่อย</h2>
 <h3>NPSHA เท่าไรจึงปลอดภัย</h3>
 <p>ต้องมากกว่า NPSHR ของปั๊มที่จุดทำงานจริง และต้องคำนวณด้วยค่าจริงของระบบ ไม่ใช่ค่าประมาณ ตัวอย่างในบทความใช้ความดันบรรยากาศ 33.9 ฟุต หักระยะดูดขึ้น ความดันไอ 1.1 ฟุต และแรงเสียดทานในท่อ</p>
 <h3>ทำไมปั๊มรอบสูงจึงกิน NPSH มากกว่าปั๊มรอบต่ำ</h3>
-<p>เพราะความเร็วขอบแปรผันตรงกับรอบ และพลังงานความเร็วแปรผันกับกำลังสองของมัน เมื่อเพิ่มรอบ 2 เท่า พลังงานความเร็วที่ตาใบพัดเป็น 4 เท่า ความดันที่จุด D จึงตกลึกขึ้น</p>
-<h3>เสียงดังแบบไหนถึงบอกว่าคาวิเทชัน</h3>
+<p>เพราะ Peripheral Velocity แปรผันตรงกับรอบ และพลังงานความเร็วแปรผันกับกำลังสองของมัน เมื่อเพิ่มรอบ 2 เท่า พลังงานความเร็วที่ Impeller Eye เป็น 4 เท่า ความดันที่จุด D จึงตกลึกขึ้น</p>
+<h3>เสียงดังแบบไหนถึงบอกว่า Cavitation</h3>
 <p>เสียงเคาะเป็นจังหวะคล้ายกรวดวิ่งในปั๊ม พร้อมการไหลที่ท่อส่งผันผวนและเฮดตก แต่ต้องแยกจาก Recirculation ที่เกิดตอนไหลต่ำ ถ้าต้องการยืนยันให้ดูความสั่นสะเทือนความถี่สูงด้วย Accelerometer ไม่ใช่เครื่องวัดแบบ Velocity</p>
 <h2 id="h-แหล่งอ้างอิง">แหล่งอ้างอิง</h2>
-<ul><li>Hydraulic Institute — NPSH Margin และมาตรฐานการทดสอบ NPSHr</li><li>API 610 / ISO 13709 — ข้อกำหนด NPSHA/NPSHR และอัตราการไหลต่ำสุดสำหรับปั๊มหอยโข่ง</li><li>คู่มือเชิงวิศวกรรม: การวิเคราะห์และป้องกันคาวิเทชันและการบริหาร NPSH (ชุดเดียวกับภาพอธิบาย 12 หน้าในบทความนี้)</li></ul>
-<figure class="poster"><a href="img/npsh-cavitation-prevention.jpg" target="_blank" rel="noopener"><img src="img/npsh-cavitation-prevention.jpg" alt="โปสเตอร์สรุป: คาวิเทชันในปั๊มหอยโข่ง: อ่าน NPSHA ให้ถูกก่อนฟองไอจะกัดใบพัด" loading="lazy"></a><figcaption>โปสเตอร์สรุปบทความ — คลิกเพื่อเปิดรูปเต็ม</figcaption></figure>
+<ul><li>Hydraulic Institute — NPSH Margin และมาตรฐานการทดสอบ NPSHr</li><li>API 610 / ISO 13709 — ข้อกำหนด NPSHA/NPSHR และอัตราการไหลต่ำสุดสำหรับ Centrifugal Pump (ปั๊มหอยโข่ง)</li><li>คู่มือเชิงวิศวกรรม: การวิเคราะห์และป้องกัน Cavitation และการบริหาร NPSH (ชุดเดียวกับภาพอธิบาย 12 หน้าในบทความนี้)</li></ul>
+<figure class="poster"><a href="img/npsh-cavitation-prevention.jpg" target="_blank" rel="noopener"><img src="img/npsh-cavitation-prevention.jpg" alt="โปสเตอร์สรุป: Cavitation ใน Centrifugal Pump: อ่าน NPSHA ให้ถูกก่อนฟองไอจะกัด Impeller" loading="lazy"></a><figcaption>โปสเตอร์สรุปบทความ — คลิกเพื่อเปิดรูปเต็ม</figcaption></figure>
 <!-- /prose -->
 <div class="authorbox">
 <div class="av">ป</div>
@@ -327,9 +327,9 @@ aside.toc a:hover{color:var(--blue);border-left-color:var(--aqua)}
 </div>
 <div class="tags"><span>NPSHa</span><span>NPSHr</span><span>cavitation</span><span>suction piping</span><span>submergence</span><span>specific speed</span><span>NPSH &amp; Cavitation</span></div>
 </article>
-<aside class="toc"><b>ในบทความนี้</b><a href="#h-npsha-กับ-npshr-ต่างกันตรงไหน">NPSHA กับ NPSHR ต่างกันตรงไหน</a><a href="#h-ตัวเลขที่ต้องจำ">ตัวเลขที่ต้องจำ</a><a href="#h-ภาพอธิบาย-12-หน้า">ภาพอธิบาย 12 หน้า</a><a href="#h-โปรไฟล์ความดัน-ฟองไอไม่ได้เกิดตรงไหนก็ได้">โปรไฟล์ความดัน: ฟองไอไม่ได้เกิดตรงไหนก็ได้</a><a href="#h-ทำไมเพิ่มรอบแล้ว-npshr-พุ่ง">ทำไมเพิ่มรอบแล้ว NPSHR พุ่ง</a><a href="#h-มุมใบพัดทางเข้าเลือกได้ด้วย-npsh">มุมใบพัดทางเข้าเลือกได้ด้วย NPSH</a><a href="#h-ชนิดของคาวิเทชันและการไหลย้อนกลับ">ชนิดของคาวิเทชันและการไหลย้อนกลับ</a><a href="#h-ความร้อนและของเหลวระเหยง่าย">ความร้อนและของเหลวระเหยง่าย</a><a href="#h-ท่อดูด-ทำและห้ามทำ">ท่อดูด: ทำและห้ามทำ</a><a href="#h-อุปกรณ์วัดที่จับคาวิเทชันได้จริง">อุปกรณ์วัดที่จับคาวิเทชันได้จริง</a><a href="#h-คำถามที่พบบ่อย">คำถามที่พบบ่อย</a><a href="#h-แหล่งอ้างอิง">แหล่งอ้างอิง</a></aside>
+<aside class="toc"><b>ในบทความนี้</b><a href="#h-npsha-กับ-npshr-ต่างกันตรงไหน">NPSHA กับ NPSHR ต่างกันตรงไหน</a><a href="#h-ตัวเลขที่ต้องจำ">ตัวเลขที่ต้องจำ</a><a href="#h-ภาพอธิบาย-12-หน้า">ภาพอธิบาย 12 หน้า</a><a href="#h-โปรไฟล์ความดัน-ฟองไอไม่ได้เกิดตรงไหนก็ได้">โปรไฟล์ความดัน: ฟองไอไม่ได้เกิดตรงไหนก็ได้</a><a href="#h-ทำไมเพิ่มรอบแล้ว-npshr-พุ่ง">ทำไมเพิ่มรอบแล้ว NPSHR พุ่ง</a><a href="#h-inlet-vane-angle-เลือกได้ด้วย-npsh">Inlet Vane Angle เลือกได้ด้วย NPSH</a><a href="#h-ชนิดของ-cavitation-และ-recirculation">ชนิดของ Cavitation และ Recirculation</a><a href="#h-ความร้อนและของเหลวระเหยง่าย">ความร้อนและของเหลวระเหยง่าย</a><a href="#h-ท่อดูด-ทำและห้ามทำ">ท่อดูด: ทำและห้ามทำ</a><a href="#h-อุปกรณ์วัดที่จับ-cavitation-ได้จริง">อุปกรณ์วัดที่จับ Cavitation ได้จริง</a><a href="#h-คำถามที่พบบ่อย">คำถามที่พบบ่อย</a><a href="#h-แหล่งอ้างอิง">แหล่งอ้างอิง</a></aside>
 </div>
-<section class="related"><div class="wrap"><h2>บทความที่เกี่ยวข้อง</h2><div class="rel-grid"><a class="relcard" href="mechanical-seal-api-plans.html"><span>มาตรฐาน วัสดุ &amp; ซีล</span><b>ซีลเชิงกลรั่วเพราะอะไร: API Plan 11/13/32/52/53/62 และภาพอธิบาย 12 หน้า</b></a></div></div></section>
+<section class="related"><div class="wrap"><h2>บทความที่เกี่ยวข้อง</h2><div class="rel-grid"><a class="relcard" href="mechanical-seal-api-plans.html"><span>มาตรฐาน วัสดุ &amp; ซีล</span><b>Mechanical Seal รั่วเพราะอะไร: API Plan 11/13/32/52/53/62 และภาพอธิบาย 12 หน้า</b></a></div></div></section>
 
 <footer>
   <div class="wrap">
