@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>เลือกคุณสมบัติทางชลศาสตร์เพื่อยืดอายุปั๊ม: BEP, NPSH และสภาวะวิกฤต | Pump Guru — FlowCore</title>
+<meta name="description" content="ปั๊มที่ได้ MTBF 8.6 ปี กับปั๊มที่ได้เพียง 1.1–3.9 ปี ต่างกันที่ใบข้อมูล: NPSHa/NPSHr ต้องเกิน 1.3, Suction Specific Speed ไม่ควรเกิน 11,000–12,000 และ Minimum Flow ต้องเป็นเกณฑ์ทางกล บทความนี้รวมตารางเกณฑ์ตัวเลขและภาพอธิบาย 12 หน้า">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+<style>
+.art-hero{padding:44px 0 8px;background:linear-gradient(180deg,#F4F7F9 0%,#fff 100%);border-bottom:1px solid var(--line)}
+.art-hero .eyebrow{display:inline-block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--aqua);font-weight:600;margin-bottom:12px}
+.art-hero h1{font-size:clamp(26px,3.4vw,40px);line-height:1.28;max-width:900px;color:var(--navy)}
+.art-meta{display:flex;flex-wrap:wrap;gap:18px;margin-top:18px;font-size:13px;color:var(--muted)}
+.art-meta .pill{background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-weight:600;color:var(--navy)}
+.crumb{font-size:13px;color:var(--muted);padding:16px 0 0}
+.crumb a{color:var(--blue)}
+.art-wrap{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:48px;padding:36px 0 64px;align-items:start}
+@media(max-width:900px){.art-wrap{grid-template-columns:1fr;gap:24px} aside.toc{display:none}}
+article.prose{min-width:0;max-width:760px;font-size:16.5px}
+article.prose h2{margin:38px 0 14px;font-size:clamp(20px,2.2vw,26px);line-height:1.35;color:var(--navy);scroll-margin-top:90px}
+article.prose h3{margin:26px 0 10px;font-size:18px;color:var(--navy)}
+article.prose p{margin:0 0 16px}
+article.prose>p:first-of-type{font-size:17.5px;background:#F4F7F9;border-left:3px solid var(--aqua);padding:16px 20px;border-radius:0 4px 4px 0}
+article.prose ul,article.prose ol{margin:0 0 18px 22px}
+article.prose li{margin-bottom:8px}
+article.prose blockquote{margin:0 0 18px;padding:12px 18px;border-left:3px solid var(--blue-brand);background:#F4F7F9;color:#33475a}
+article.prose code{font-family:"IBM Plex Mono",monospace;font-size:.92em;background:#EEF3F7;padding:1px 6px;border-radius:3px}
+article.prose pre{background:#0F2233;color:#E8F0F6;padding:16px;border-radius:5px;overflow-x:auto;margin:0 0 18px}
+article.prose pre code{background:none;color:inherit;padding:0}
+.tblwrap{overflow-x:auto;max-width:100%;margin:0 0 22px;border:1px solid var(--line);border-radius:5px}
+article.prose table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:420px}
+article.prose th{background:var(--navy);color:#fff;text-align:left;padding:10px 14px;font-weight:600}
+article.prose td{padding:9px 14px;border-top:1px solid var(--line)}
+article.prose tbody tr:nth-child(even){background:#FAFCFD}
+aside.toc{position:sticky;top:96px;font-size:13.5px;border-left:1px solid var(--line);padding-left:18px}
+aside.toc b{display:block;margin-bottom:10px;color:var(--navy);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+aside.toc a{display:block;padding:5px 0;color:var(--muted);line-height:1.45;border-left:2px solid transparent;padding-left:10px;margin-left:-12px}
+aside.toc a:hover{color:var(--blue);border-left-color:var(--aqua)}
+.authorbox{margin:40px 0 0;padding:20px;border:1px solid var(--line);border-radius:6px;background:#fff;display:flex;gap:16px;align-items:flex-start}
+.authorbox .av{flex:0 0 52px;height:52px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:18px}
+.authorbox h4{font-size:15px;color:var(--navy);margin-bottom:4px}
+.authorbox p{font-size:13.5px;color:var(--muted);margin:0}
+.cta-art{margin:36px 0 0;padding:26px;border-radius:6px;background:var(--navy);color:#fff}
+.cta-art h3{color:#fff;margin:0 0 8px;font-size:20px}
+.cta-art p{color:#C9D6E2;font-size:14.5px;margin:0 0 16px}
+.cta-art .btn-art{display:inline-flex;align-items:center;height:42px;padding:0 20px;border-radius:4px;background:var(--aqua);color:#fff;font-weight:600;font-size:14.5px;margin-right:10px}
+.cta-art a.alt{color:#fff;text-decoration:underline;font-size:14.5px}
+.tags{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-size:12.5px;background:#EEF3F7;color:#33475a;border-radius:999px;padding:4px 12px}
+.art-band{background:#EEF3F7;border-bottom:1px solid var(--line);overflow:hidden}
+.art-band img{display:block;width:100%;height:clamp(190px,26vw,360px);object-fit:cover;object-position:center 18%}
+.poster{margin:40px 0 0;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fff}
+.poster img{display:block;width:100%;height:auto}
+.poster figcaption{font-size:13px;color:var(--muted);padding:10px 14px;border-top:1px solid var(--line);background:#FAFCFD}
+.fig{margin:0 0 22px}
+.fig img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:5px}
+.fig figcaption{font-size:13px;color:var(--muted);padding-top:8px}
+.peers{margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+.peers b{display:block;margin-bottom:8px;color:var(--navy);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.peers a{display:block;padding:4px 0;color:var(--muted);font-size:13px;line-height:1.45}
+.peers a:hover{color:var(--blue)}
+.related{padding:26px 0 10px;border-top:1px solid var(--line)}
+.related h2{font-size:clamp(19px,2.2vw,24px);color:var(--navy);margin:28px 0 16px}
+.rel-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.relcard{display:block;border:1px solid var(--line);border-radius:6px;background:#fff;padding:16px 18px;transition:border-color .18s,box-shadow .18s}
+.relcard span{display:block;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--aqua);font-weight:600;margin-bottom:6px}
+.relcard b{display:block;font-size:15px;line-height:1.45;color:var(--navy);font-weight:600}
+.relcard:hover{border-color:var(--blue-brand);box-shadow:0 6px 20px rgba(16,28,46,.08)}
+@media(max-width:640px){.rel-grid{grid-template-columns:1fr}}
+</style>
+<!-- calc-assets -->
+<!-- ai-layer:start (generated by scripts/build_ai_layer.py) -->
+<!-- AI/LLM layer: llms.txt · llms-full.txt · md/ · JSON-LD -->
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta name="author" content="Siamraj Public Company Limited">
+<link rel="alternate" type="text/markdown" href="../md/guru/hydraulic-selection-reliability.md">
+<link rel="canonical" href="https://www.flowcore-waterpump.com/guru/hydraulic-selection-reliability.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="FlowCore — Siamraj PLC">
+<meta property="og:title" content="เลือกคุณสมบัติทางชลศาสตร์เพื่อยืดอายุปั๊ม: BEP, NPSH และสภาวะวิกฤต | Pump Guru — FlowCore">
+<meta property="og:description" content="ปั๊มที่ได้ MTBF 8.6 ปี กับปั๊มที่ได้เพียง 1.1–3.9 ปี ต่างกันที่ใบข้อมูล: NPSHa/NPSHr ต้องเกิน 1.3, Suction Specific Speed ไม่ควรเกิน 11,000–12,000 และ Minimum Flow ต้องเป็นเกณฑ์ทางกล บทความนี้รวมตารางเกณฑ์ตัวเลขและภาพอธิบาย 12 หน้า">
+<meta property="og:url" content="https://www.flowcore-waterpump.com/guru/hydraulic-selection-reliability.html">
+<meta property="og:image" content="https://www.flowcore-waterpump.com/guru/img/hydraulic-selection-reliability.jpg">
+<meta name="twitter:image" content="https://www.flowcore-waterpump.com/guru/img/hydraulic-selection-reliability.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="เลือกคุณสมบัติทางชลศาสตร์เพื่อยืดอายุปั๊ม: BEP, NPSH และสภาวะวิกฤต | Pump Guru — FlowCore">
+<meta name="twitter:description" content="ปั๊มที่ได้ MTBF 8.6 ปี กับปั๊มที่ได้เพียง 1.1–3.9 ปี ต่างกันที่ใบข้อมูล: NPSHa/NPSHr ต้องเกิน 1.3, Suction Specific Speed ไม่ควรเกิน 11,000–12,000 และ Minimum Flow ต้องเป็นเกณฑ์ทางกล บทความนี้รวมตารางเกณฑ์ตัวเลขและภาพอธิบาย 12 หน้า">
+<link rel="alternate" type="application/rss+xml" title="Pump Guru — FlowCore" href="https://www.flowcore-waterpump.com/feed.xml">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://www.flowcore-waterpump.com/#organization",
+   "name": "Siamraj Public Company Limited",
+   "alternateName": "FlowCore",
+   "email": "pump@siamrajplc.com",
+   "telephone": "02 743 5010",
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "289/9 Moo 10, Old Rain Way Road, Samrong, Phrapradaeng, Samutprakarn 10130",
+    "addressLocality": "Samut Prakan",
+    "addressCountry": "TH"
+   },
+   "contactPoint": {
+    "@type": "ContactPoint",
+    "telephone": "+66 2743 5010",
+    "contactType": "customer service",
+    "areaServed": "TH",
+    "availableLanguage": [
+     "th",
+     "en"
+    ]
+   },
+   "sameAs": [
+    "https://www.siamrajpump.com/",
+    "https://www.siamrajplc.com/",
+    "https://line.me/R/ti/p/@922hjfkh"
+   ],
+   "url": "https://www.flowcore-waterpump.com/"
+  },
+  {
+   "@type": "BlogPosting",
+   "headline": "เลือกคุณสมบัติทางชลศาสตร์เพื่อยืดอายุปั๊ม: BEP, NPSH และสภาวะวิกฤต",
+   "description": "ปั๊มที่ได้ MTBF 8.6 ปี กับปั๊มที่ได้เพียง 1.1–3.9 ปี ต่างกันที่ใบข้อมูล: NPSHa/NPSHr ต้องเกิน 1.3, Suction Specific Speed ไม่ควรเกิน 11,000–12,000 และ Minimum Flow ต้องเป็นเกณฑ์ทางกล บทความนี้รวมตารางเกณฑ์ตัวเลขและภาพอธิบาย 12 หน้า",
+   "inLanguage": "th-TH",
+   "datePublished": "2026-12-15",
+   "dateModified": "2026-12-15",
+   "author": {
+    "@type": "Person",
+    "name": "ปฏิภาณ สุขเสงี่ยม",
+    "jobTitle": "Product Manager — EPS, Siamraj Public Company Limited",
+    "worksFor": {
+     "@id": "https://www.flowcore-waterpump.com/#organization"
+    }
+   },
+   "publisher": {
+    "@id": "https://www.flowcore-waterpump.com/#organization"
+   },
+   "articleSection": "เลือกปั๊ม & Hydraulics",
+   "keywords": "เลือกคุณสมบัติทางชลศาสตร์ของปั๊มอย่างไรให้ทน",
+   "isPartOf": {
+    "@id": "https://www.flowcore-waterpump.com/guru/#blog"
+   },
+   "audience": {
+    "@type": "Audience",
+    "audienceType": "Thai engineers and maintenance technicians",
+    "geographicArea": {
+     "@type": "Country",
+     "name": "Thailand"
+    }
+   },
+   "about": [
+    {
+     "@type": "Thing",
+     "name": "Centrifugal pump"
+    },
+    {
+     "@type": "Thing",
+     "name": "Net positive suction head"
+    }
+   ],
+   "image": [
+    "https://www.flowcore-waterpump.com/guru/img/hydraulic-selection-reliability.jpg"
+   ],
+   "@id": "https://www.flowcore-waterpump.com/guru/hydraulic-selection-reliability.html#article",
+   "url": "https://www.flowcore-waterpump.com/guru/hydraulic-selection-reliability.html",
+   "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://www.flowcore-waterpump.com/guru/hydraulic-selection-reliability.html"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "inLanguage": "th-TH",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "NPSH Margin เท่าไหร่จึงเรียกว่าพอ",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "ต้องมี NPSHa มากกว่า NPSHr เสมอ และสำหรับปั๊ม High Suction Energy ต้องมี NPSHa / NPSHr มากกว่า 1.3 ตาม API 610 พร้อม Proof of Compliance เมื่อกำลังเกิน 500 แรงม้า (373 kW), ของเหลวต่ำกว่า -50 °F (-45 °C) หรือ Suction Energy Ratio สูงกว่า 1.3"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Minimum Flow ที่ผู้ขายระบุมาเชื่อถือได้แค่ไหน",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "ต้องให้ผู้ขายระบุว่าเป็นค่า Thermal หรือ Recirculation-induced Mechanical เพราะค่าทางกลสูงกว่าทางอุณหภูมิอย่างมาก และต้องมีค่าสำหรับการเดินต่อเนื่องเกิน 1,000 ชั่วโมงต่อปี ถ้าปั๊มมี N_ss เกิน 11,000–12,000 ควรขอ Recirculation Test Curves ก่อนอนุมัติ"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "ทำไมใบพัดทางเข้าใหญ่ที่ลด NPSHr ถึงทำให้ปั๊มเสียงดัง",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "เพราะการขยาย Impeller Eye ดันค่า N_ss เกิน 11,000–12,000 ของเหลวจึงแยกตัวที่ขอบทางเข้าเมื่ออัตราการไหลต่ำกว่า BEP เกิด Suction Recirculation เป็นพัลส์แรงดันและแรงสั่นสะเทือนย่านความถี่ต่ำที่ทำลายใบพัด แหวนกันสึก และ Mechanical Seal"
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://www.flowcore-waterpump.com/index.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Pump Guru — เลือกคุณสมบัติทางชลศาสตร์เพื่อยืดอายุปั๊ม: BEP, NPSH และสภาวะวิกฤต",
+     "item": "https://www.flowcore-waterpump.com/guru/hydraulic-selection-reliability.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<!-- ai-layer:end -->
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="../index.html"><img src="../flowcore-logo.png" alt="FlowCore"></a>
+    <nav class="nav-links">
+      <a href="../index.html#products">ผลิตภัณฑ์</a>
+      <a href="../selector.html">โปรแกรมเลือกปั๊ม</a>
+      <a href="../tdh.html">คำนวณ TDH</a>
+      <a href="index.html">Pump Guru</a>
+      <a href="calculators.html">เครื่องมือคำนวณ</a>
+      <a href="../index.html#contact">ติดต่อ</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-ghost" href="../index.html#contact">ขอใบเสนอราคา</a>
+      <a class="btn btn-primary" href="../selector.html">เลือกปั๊ม</a>
+    </div>
+  </div>
+</header>
+
+<div class="art-hero"><div class="wrap">
+<div class="crumb"><a href="../index.html">หน้าแรก</a> › <a href="index.html">Pump Guru</a> › <a href="index.html#c-sizing">เลือกปั๊ม &amp; Hydraulics</a></div>
+<span class="eyebrow" style="margin-top:18px">เลือกปั๊ม &amp; Hydraulics</span>
+<h1>เลือกคุณสมบัติทางชลศาสตร์เพื่อยืดอายุปั๊ม: BEP, NPSH และสภาวะวิกฤต</h1>
+<div class="art-meta">
+<span class="pill">เลือกปั๊ม &amp; Hydraulics</span>
+<span>อ่านประมาณ 24 นาที</span>
+<span>โดย ปฏิภาณ สุขเสงี่ยม</span>
+<span>ปรับปรุง 2026-12-15</span>
+</div>
+</div></div>
+
+<div class="wrap art-wrap">
+<article class="prose">
+<p>ปั๊มที่ได้ MTBF 8.6 ปี กับปั๊มที่ได้เพียง 1.1–3.9 ปี มีจุดต่างตั้งแต่ใบข้อมูล ไม่ใช่ตอนซ่อม: จุดใช้งานต้องใกล้ BEP, NPSHa/NPSHr ต้องเกิน 1.3, Suction Specific Speed ไม่ควรเกิน 11,000–12,000 และ Minimum Flow ต้องเป็นเกณฑ์ทางกล</p>
+<h2 id="h-จุดใช้งานคือจุดตัดของสองเส้นโค้ง-ไม่ใช่ค่าในใบข้อมูล">จุดใช้งานคือจุดตัดของสองเส้นโค้ง ไม่ใช่ค่าในใบข้อมูล</h2>
+<p>ปั๊มหอยโข่งไม่ได้เดินที่อัตราการไหลกับ Head ตามที่เขียนไว้ในใบเสนอราคา แต่เดินที่จุดตัดระหว่างเส้นโค้งสมรรถนะของปั๊ม (Head-Capacity Curve หรือ H-Q Curve) กับเส้นโค้งความต้านทานของระบบ (System-Head Curve) เสถียรภาพทางกลจะดีที่สุดเมื่อจุดตัดนี้อยู่ใกล้จุดประสิทธิภาพสูงสุด (Best Efficiency Point: BEP) ถ้าคำนวณความต้านทานระบบคลาดเคลื่อน หรือเผื่อ Margin มากเกินไป จุดใช้งานจะเบี่ยงออกจาก BEP ทันที และแรงดันกับทิศทางการไหลภายในเรือนปั๊มจะกลายเป็นแรงรัศมี (Radial Thrust) กับแรงแกน (Axial Thrust) ที่ไม่สมดุล ถ่ายเทความเค้น (Stress) ลงสู่เพลา ตลับลูกปืน และ Mechanical Seal</p>
+<p>ดังนั้นงานเลือกคุณสมบัติทางชลศาสตร์ (Hydraulic Selection) จึงไม่ใช่แค่ทำให้ Capacity และ Head ผ่าน แต่คือการกำหนดรายละเอียดตั้งแต่ขั้นระบุข้อกำหนด (Specification) เพื่อขจัดแรงกระทำพลศาสตร์ (Dynamic Hydraulic Forces) ที่จะทำลายชิ้นส่วนหลัก โรงงานจำนวนมากมี MTBF เพียง 1.1, 2.7 หรือ 3.9 ปี เพราะปล่อยรายละเอียดเหล่านี้เป็นค่า Default ของผู้ขาย</p>
+<div class="tblwrap"><table><thead><tr><th>พารามิเตอร์ที่เลือกตอนระบุข้อกำหนด</th><th>ผลที่ได้</th><th>ผลข้างเคียงต่อความน่าเชื่อถือ</th></tr></thead><tbody><tr><td>ออกแบบให้ NPSHr ต่ำด้วยการขยาย Impeller Eye (ทางเข้าใบพัด)</td><td>NPSHr ลดลง</td><td>ประสิทธิภาพรวมลด, ดันค่า Suction Specific Speed สูงเกิน 11,000–12,000, เสี่ยง Suction Recirculation ที่อัตราไหลต่ำ</td></tr><tr><td>เล็มเส้นผ่านศูนย์กลางใบพัด (Impeller Diameter Trim)</td><td>ปรับ Head ลงได้ง่าย</td><td>ปั๊มที่ Specific Speed สูงจะประสิทธิภาพตกมาก, เส้นโค้ง H-Q แบนลง, จุดใช้งานไม่เสถียร, แรงรัศมีตกค้าง</td></tr><tr><td>เดินเครื่องนอกจุด BEP หรือหรี่วาล์วด้านส่ง (Discharge Throttling)</td><td>ปรับอัตราการไหลได้ทันที</td><td>เกิด Fluid Turbulence และ Flow Separation, แรงรัศมีและแรงแกนผันผวน, เพลาโก่งตัว (Shaft Deflection), หน้าซีลเผยอ</td></tr><tr><td>ปล่อยระยะห่างแหวนกันสึก (Wear Ring Clearance) กว้างขึ้นตามการสึก</td><td>ไม่ต้องลงทุนทันที</td><td>เกิด Internal Recirculation จากด้านส่งกลับด้านดูด, สูญเสียเฮด; เคสปั๊มกระบวนการ 230 kW สูญเสียพลังงานเพิ่มขึ้นถึง 150 kW</td></tr><tr><td>ระยะห่างปลายใบพัดกับ Cutwater แคบเกินไป</td><td>เรือนปั๊มกะทัดรัดขึ้น</td><td>พัลส์แรงดันที่ความถี่ Vane-pass Frequency และคลื่นกระแทกทางเสียง, เรือนสั่นสะเทือน, Fatigue สะสมในตลับลูกปืน</td></tr></tbody></table></div>
+<h2 id="h-specific-speed-และ-suction-specific-speed-ตัวเลขที่บอกว่าใบพ">Specific Speed และ Suction Specific Speed: ตัวเลขที่บอกว่าใบพัดจะสร้างปัญหาไหม</h2>
+<p>ค่าความเร็วรอบจำเพาะทางดูด (Suction Specific Speed: <code>N_ss</code>) เป็นตัวชี้วัดว่าทางเข้าใบพัดถูกออกแบบมาอย่างไร และเป็นตัวที่ทำให้ปั๊มเงียบหรือดังเมื่อลดอัตราการไหล การคำนวณใช้ค่าที่จุด BEP ของใบพัดขนาดสูงสุด</p>
+<p><code>N_ss = n × √Q ÷ (NPSHr)^0.75</code></p>
+<p>โดย <code>n</code> คือความเร็วรอบหน่วย RPM, <code>Q</code> คืออัตราการไหลหน่วย GPM และ <code>NPSHr</code> คือเฮดสุทธิทางดูดที่ปั๊มต้องการหน่วยฟุต เมื่อใบพัดถูกออกแบบให้ <code>N_ss</code> สูงกว่า 11,000–12,000 (US Units) ขนาดทางเข้าใบพัดจะต้องขยายใหญ่เป็นพิเศษ ทางเข้าที่กว้างเกินไปทำให้ของเหลวบริเวณขอบใบพัดแยกตัวได้ง่ายเมื่ออัตราการไหลลดลงต่ำกว่าจุด BEP ผลคือย่านการเดินเครื่องที่ปราศจากการไหลวนกลับ (Recirculation-Free Operating Window) แคบลงอย่างมาก</p>
+<div class="tblwrap"><table><thead><tr><th>ดัชนี</th><th>เกณฑ์</th><th>ผลเมื่อเกินเกณฑ์</th></tr></thead><tbody><tr><td>Suction Specific Speed (<code>N_ss</code>)</td><td>ไม่เกิน 11,000–12,000 US Units</td><td>ทางเข้าใบพัดใหญ่เกิน, เกิด Suction Recirculation ที่อัตราไหลต่ำ, NPSHr พุ่งสูง</td></tr><tr><td>Specific Speed (<code>N_s</code>) ของปั๊มพลังงานสูง</td><td>ต่ำกว่า 1,300 (Head เกิน 900 ฟุต หรือ 274 เมตร ต่อสเตจ)</td><td>เข้าข่ายบังคับใช้กฎระยะห่าง Cutwater แบบเข้มงวด</td></tr><tr><td>Suction Energy Ratio</td><td>ไม่เกิน 1.3</td><td>ต้องมีหลักฐานการทดสอบการปฏิบัติตามมาตรฐาน (Proof of Compliance)</td></tr><tr><td>กำลังปั๊ม</td><td>ไม่เกิน 500 แรงม้า (373 kW)</td><td>ต้องมี Proof of Compliance เรื่อง NPSH Margin</td></tr><tr><td>อุณหภูมิของเหลว</td><td>ไม่ต่ำกว่า -50 °F (-45 °C)</td><td>ต้องมี Proof of Compliance เรื่อง NPSH Margin</td></tr></tbody></table></div>
+<p>ทั้ง <code>N_ss</code> และ <code>N_s</code> ต้องถูกตรวจคู่กัน เพราะปั๊ม Head สูงเกิน 900 ฟุตต่อสเตจที่มี <code>N_s</code> ต่ำกว่า 1,300 จะถูกบังคับเรื่องระยะห่างปลายใบพัดกับ Cutwater เป็นพิเศษ</p>
+<h2 id="h-npsh-margin-เท่าไหร่จึงเรียกว่าพอ">NPSH Margin เท่าไหร่จึงเรียกว่าพอ</h2>
+<p>ระยะเผื่อเฮดสุทธิทางดูด (NPSH Margin) คือผลต่างระหว่าง NPSHa ที่ระบบท่อหาให้ กับ NPSHr ที่ปั๊มต้องการ</p>
+<p><code>NPSH Margin = NPSHa − NPSHr</code></p>
+<p>สำหรับงานทั่วไป NPSHa ต้องมากกว่า NPSHr เสมอ แต่สำหรับปั๊มที่มีพลังงานทางดูดสูง (High Suction Energy) อัตราส่วน <code>NPSHa / NPSHr</code> ที่มากกว่า 1.3 ถือเป็นข้อบังคับตาม API 610 ซึ่งกำหนดให้ผู้ขายต้องส่ง Proof of Compliance เมื่อปั๊มมีกำลังเกิน 500 แรงม้า (373 kW), ทำงานกับของเหลวเย็นจัดต่ำกว่า -50 °F (-45 °C) หรือมี Suction Energy Ratio สูงกว่า 1.3</p>
+<p>เมื่อ NPSH Margin ไม่พอ ฟองไอน้ำจะก่อตัวและยุบตัวรุนแรงจนเป็นคาวิเทชัน (Cavitation) ตารางต่อไปนี้คือแนวทางแก้ที่แยกตามอาการ ไม่ใช่แก้ที่ปลายเหตุ</p>
+<div class="tblwrap"><table><thead><tr><th>อาการที่พบ</th><th>สาเหตุรากทางชลศาสตร์</th><th>การแก้ไขทางวิศวกรรม</th></tr></thead><tbody><tr><td>เสียงดังคล้ายกรวดวิ่ง, สั่นสะเทือนสูง, Head ตก</td><td>NPSH Margin ไม่พอ (NPSHa &lt; NPSHr) ทำให้ฟองไอน้ำก่อตัวและยุบตัว</td><td>ยกอุณหภูมิหรือระดับของเหลวในถังดูด, ลดแรงเสียดทานในท่อดูดด้วยการขยายขนาดท่อ, เล็มใบพัดหรือเปลี่ยนปั๊มให้เหมาะ</td></tr><tr><td>มีฟองอากาศหรือก๊าซปนเข้าในระบบดูด</td><td>ก๊าซรั่วทางปะเก็นหรือซีล, ระบบท่อดูดรั่ว, ท่อจมน้ำสั้นเกินไป</td><td>ติดตั้ง Gas Separation Chamber ในถังทางดูด, ตรวจซีลและปะเก็น, ต่อความยาวท่อดูดลงในถัง</td></tr><tr><td>Mechanical Seal อายุสั้นมาก</td><td>ปั๊มเกิด Cavitation, Suction Recirculation หรือ Discharge Recirculation ทำให้เพลาผันผวนและโก่งตัว</td><td>เพิ่มความต้านทานระบบ (Orifice หรือ Throttle Valve), ลดความเร็วรอบ, ปรับการไหลทางดูดให้เรียบ</td></tr><tr><td>ตลับลูกปืนและแหวนกันสึกสึกเร็ว</td><td>ระยะห่างแหวนกันสึกกว้างเกิน หรือแรงสั่นสะเทือนที่ Vane-pass Frequency</td><td>อัปเกรดเป็น DuPont Vespel® CR-6100 พร้อมลด Clearance 50% และปรับ Radial Gap ปลายใบพัด</td></tr></tbody></table></div>
+<h2 id="h-suction-recirculation-กับ-minimum-flow-สองเกณฑ์ที่ผู้ขายต้อง">Suction Recirculation กับ Minimum Flow: สองเกณฑ์ที่ผู้ขายต้องแยกให้ชัด</h2>
+<p>Suction Recirculation คือสภาวะที่ของเหลวที่ทางเข้าใบพัด (Impeller Inlet) แยกตัวและหมุนวนย้อนออกจากปากทางดูด ผลคือแรงดันผันผวน เสียงคล้ายกรวดวิ่ง และแรงสั่นสะเทือนย่านความถี่ต่ำ (Low Frequency Vibration) ที่ทำลายตลับลูกปืน แหวนกันสึก และหน้าซีลพร้อมกัน สาเหตุรากมาจากใบพัดที่มีค่า <code>N_ss</code> สูงเกินเกณฑ์ความปลอดภัย</p>
+<p>ในใบข้อมูล (Data Sheet) มีค่าอัตราการไหลต่ำสุดสองค่าที่หน้าตาเหมือนกันแต่ความหมายต่างกัน</p>
+<ul><li><strong>อัตราการไหลต่ำสุดที่อนุญาตเนื่องจากอุณหภูมิ (Thermal Minimum Allowable Flow):</strong> คำนวณเพื่อกันไม่ให้พลังงานที่สูญเสียกลายเป็นความร้อนสะสมจนของเหลวในเรือนปั๊มถึงจุดเดือด (Vaporization) เป็นเกณฑ์ทางกายภาพขั้นต่ำที่สุด</li><li><strong>อัตราการไหลต่ำสุดที่อนุญาตเนื่องจากแรงกลและการหมุนวน (Mechanical / Recirculation-Induced Minimum Allowable Flow):</strong> สูงกว่าเกณฑ์ทางอุณหภูมิอย่างมาก กำหนดเพื่อหลีกเลี่ยงแรงสั่นสะเทือน พัลส์แรงดัน และแรงรัศมีจาก Suction Recirculation และ Discharge Recirculation</li></ul>
+<p>เวลาเทียบใบเสนอราคาหรือ Bid Tabulation ให้ตรวจสี่ข้อนี้ทุกครั้ง: 1) บังคับให้ผู้ขายระบุว่า Minimum Allowable Flow ที่เสนอมาจากเกณฑ์ Thermal หรือ Recirculation-induced Mechanical; 2) บันทึกอัตราการไหลต่ำสุดสำหรับการเดินต่อเนื่องที่เกิน 1,000 ชั่วโมงต่อปี; 3) ปฏิเสธข้อเสนอที่ <code>N_ss</code> เกิน 11,000–12,000 เว้นแต่มี Recirculation Test Curves ยืนยัน; 4) ดูว่าผู้ขายระบุ NPSHr ที่พุ่งสูงขึ้นเมื่อเกิด Suction Recirculation ที่อัตราไหลต่ำหรือไม่</p>
+<p>ถ้ากระบวนการต้องเดินที่อัตราไหลต่ำมากเป็นเวลานาน ปั๊มหอยโข่งมาตรฐานจะตกอยู่ในสภาวะ Recirculation อย่างเลี่ยงไม่ได้ ทางออกคือเปลี่ยนเทคโนโลยีปั๊ม เช่นปั๊มเกียร์ความเร็วสูง (High-Speed Geared Pump) อย่าง Sundyne ซึ่งใช้ Open 3D Impeller หมุนด้วยความเร็วสูงจนสร้าง Head สูงได้ที่อัตราการไหลต่ำ หรือปั๊มพิโทต์ทิวบ์ (Pitot Tube Pump) อย่าง Roto-Jet® ที่แปลงพลังงานความเร็วเป็นแรงดันผ่านท่อนิ่ง Pickup Tube และขจัดแรงรัศมีกับการหมุนวนของเหลวได้</p>
+<h2 id="h-นอก-bep-เบี่ยงซ้าย-เบี่ยงขวา-และราคาของมัน">นอก BEP: เบี่ยงซ้าย เบี่ยงขวา และราคาของมัน</h2>
+<p>การเบี่ยงจุดใช้งานออกจาก BEP ไม่ว่าจะเดินทางซ้าย (Low Flow) หรือทางขวา (High Flow) ของเส้นโค้งสมรรถนะ ล้วนสร้างแรงพลศาสตร์ทางชลศาสตร์ที่ทำลายหน้าซีลและลด Fatigue Life ของตลับลูกปืน ปลายทางของทั้งสองทางคือ เพลาโก่งตัว (Shaft Deflection) → หน้าสัมผัส Mechanical Seal เผยอและรั่ว → ตลับลูกปืนรับภาระเกินกำหนด สถิติจากโรงงานปิโตรเคมีระบุว่าปัญหาจาก Mechanical Seal คิดเป็น 70% ของสาเหตุการเสียของปั๊มทั้งหมด และคิดเป็นค่าใช้จ่าย 50 เซนต์ในทุก ๆ 1 ดอลลาร์ของการซ่อมบำรุงเครื่องจักรหมุน</p>
+<div class="tblwrap"><table><thead><tr><th>ด้านที่เบี่ยงออกจาก BEP</th><th>กลไกทางชลศาสตร์</th><th>ผลที่ตามมา</th></tr></thead><tbody><tr><td>ทางซ้าย (Low Flow)</td><td>Suction/Discharge Recirculation, พัลส์แรงดัน, Fluid Turbulence</td><td>แรงรัศมี (Radial Thrust) พุ่งสูง, เพลาโก่งตัวเข้าหาเรือนปั๊ม, ซีลเผยอ</td></tr><tr><td>ทางขวา (High Flow)</td><td>Cavitation เพราะ NPSHa &lt; NPSHr, แรงดันตก, การกัดกร่อนรุนแรง</td><td>อัตราการไหลเกินขีดจำกัดทางโครงสร้าง, เรือนปั๊มและใบพัดสึกกร่อน</td></tr></tbody></table></div>
+<p>การปรับอัตราการไหลมีสองวิธีหลักที่ผลต่างกันคนละขั้ว</p>
+<div class="tblwrap"><table><thead><tr><th>วิธีปรับอัตราการไหล</th><th>กลไก</th><th>ผลข้างเคียงที่ต้องยอมรับ</th></tr></thead><tbody><tr><td>หรี่วาล์วด้านส่ง (Discharge Valve Throttling)</td><td>เพิ่มความต้านทานของระบบจนเส้นโค้ง System-Head สูงขึ้น บังคับปั๊มถอยซ้ายจาก BEP</td><td>สูญเสียพลังงานไฟฟ้าเปล่าประโยชน์, แรงรัศมีมหาศาลกระทำต่อใบพัดและผลักเพลาให้โก่ง</td></tr><tr><td>ชุดควบคุมความเร็วรอบมอเตอร์ (Variable Frequency Drive: VFD)</td><td>เปลี่ยนเส้นโค้ง H-Q โดยตรงตามกฎ Affinity Laws เป็นวิธีประหยัดพลังงานสูงสุด</td><td>ขดลวดมอเตอร์ร้อนขึ้นถึง 40% ต้อง De-rate มอเตอร์ลง 10–15%, เกิด Stray Current ในเพลาและตลับลูกปืน</td></tr></tbody></table></div>
+<p>ข้อแลกเปลี่ยนของ VFD ไม่ได้อยู่แค่มอเตอร์ ถ้าระยะสายไฟระหว่าง VFD กับมอเตอร์ยาวเกิน 35–65 ฟุต (10–20 เมตร) แรงดันสะท้อนจะทำลายฉนวนขดลวด และ Input Filter แม้ช่วยลดฮาร์มอนิกแต่ทำให้แรงดันตก 5–10% มอเตอร์จึงทำงานที่ 90–95% ของแรงดันปกติ ส่วน Common Mode Voltage ยังเหนี่ยวนำกระแสผ่านฟิล์มน้ำมันในตลับลูกปืน เกิด Micro-electric Discharge กัด Raceway จนเป็นด่าง (Fluting) ต้องแก้ด้วย Rotor Grounding Brush หรือ Insulated Coating ที่ Outer Ring</p>
+<h2 id="h-ความเร็วรอบ-หล่อลื่น-และ-alignment-เกณฑ์ที่เปลี่ยนเมื่อเกิน-">ความเร็วรอบ หล่อลื่น และ Alignment: เกณฑ์ที่เปลี่ยนเมื่อเกิน 4,000 RPM</h2>
+<p>ปั๊มที่ 1,800 หรือ 3,600 RPM อาจใช้เกณฑ์ทั่วไปได้ แต่เมื่อความเร็วรอบเกิน 4,000 RPM ต้องใช้เกณฑ์พึ่งพาความเร็วรอบเต็มรูปแบบ ค่า Alignment Tolerance ต้องคำนวณจาก TIR ขณะรันเครื่องตามความเร็วรอบและ Coupling Span (<code>L</code>) และบังคับใช้ Laser-Optic Alignment ส่วนระยะห่างจาก Critical Speed ต้องมี Margin of Safety 15–25% เพราะเมื่อเข้าใกล้เรโซแนนซ์ อัตราการขยายการสั่นสะเทือน (Vibration Amplification) จะพุ่งเกิน 2.5 เท่า</p>
+<div class="tblwrap"><table><thead><tr><th>เกณฑ์</th><th>ค่าที่กำหนด</th><th>สิ่งที่ต้องทำ</th></tr></thead><tbody><tr><td><code>dn</code> (Bore mm × RPM)</td><td>เกิน 80,000</td><td>ห้ามใช้ Sealed Bearing แบบ Lubed-for-life ในปั๊มกระบวนการที่เดินต่อเนื่อง</td></tr><tr><td><code>dn</code></td><td>เกิน 300,000</td><td>เลิกใช้ Grease Lubrication แล้วเปลี่ยนเป็น Oil Lubrication</td></tr><tr><td><code>ndm</code> หรือรับ Axial Load สูง</td><td>เกิน 300,000</td><td>ติดตั้ง Directed Oil Mist Lubrication</td></tr><tr><td>Viscosity Ratio (<code>κ = ν / ν₁</code>)</td><td>ขั้นต่ำ &gt; 1.0, เป้าหมาย &gt; 1.5</td><td>สร้างฟิล์ม Elastohydrodynamic ที่สมบูรณ์ กัน Skidding</td></tr></tbody></table></div>
+<h2 id="h-cutwater-wear-ring-และ-spiral-grooving-รายละเอียด-milimetroท">Cutwater, Wear Ring และ Spiral Grooving: รายละเอียด milimetroที่กำหนดอายุ</h2>
+<p>ระยะห่างรัศมี (Radial Clearance) ระหว่างปลายใบพัดกับลิ้นกั้นเป็นตัวกำหนดขนาดของพัลส์แรงดันที่ความถี่ Vane-pass Frequency และเป็นตัวที่ทำให้เรือนปั๊มสั่นสะเทือนจนตลับลูกปืนเกิด Fatigue สะสม กฎนี้บังคับใช้กับปั๊มพลังงานสูงที่มี Head เกิน 900 ฟุต (274 เมตร) ต่อสเตจ และมี <code>N_s</code> ต่ำกว่า 1,300</p>
+<div class="tblwrap"><table><thead><tr><th>รายการ</th><th>ค่าที่กำหนด</th><th>เหตุผล</th></tr></thead><tbody><tr><td>ระยะปลายใบพัดกับ Diffuser Vane Tip</td><td>ไม่น้อยกว่า 4% ของรัศมีใบพัด</td><td>ลดพัลส์แรงดันในปั๊มแบบดิฟฟิวเซอร์</td></tr><tr><td>ระยะปลายใบพัดกับ Cutwater Tip</td><td>ไม่น้อยกว่า 6% ของรัศมีใบพัด</td><td>ลดพัลส์แรงดันในปั๊มแบบโวลูต</td></tr><tr><td>ขยายระยะเพิ่มได้</td><td>สูงสุด 16% ของรัศมีใบพัด</td><td>ไม่ทำให้ประสิทธิภาพทางชลศาสตร์ลดลง</td></tr><tr><td>ความหนาปลาย Cutwater</td><td>ไม่น้อยกว่า 3/8 นิ้ว (11 มม.)</td><td>กันปลายลิ้นสึกหรือแตก</td></tr><tr><td>Cutwater ของ Double Volute</td><td>วางตรงข้ามกัน 180°</td><td>หักล้าง Radial Load สองด้าน</td></tr><tr><td>ความต่างความแข็งแหวนกันสึกโลหะ</td><td>อย่างน้อย 150 BHN</td><td>กันการจับติดแน่น (Galling)</td></tr><tr><td>Spiral Grooving ที่แหวนตัวที่อ่อนกว่า</td><td>ร่องขวา กว้าง 3/32 นิ้ว (2.2 มม.) ลึก 1/32 นิ้ว (0.7 มม.) พิตช์ 8 มม. (3 ร่องต่อนิ้ว)</td><td>ผลักของเหลวและเศษออกจาก Clearance</td></tr><tr><td>DuPont Vespel® CR-6100</td><td>ลด Clearance ได้ 50% หรือมากกว่าจากเกณฑ์ API 610</td><td>ไม่เสี่ยง Seizure, ลดการรั่วไหลวนกลับภายใน</td></tr></tbody></table></div>
+<p>กรณีปั๊มกระบวนการ 230 kW ที่ระยะห่างแหวนกันสึกกว้างขึ้นตามการสึก พลังงานที่สูญเสียเพิ่มขึ้นถึง 150 kW ตัวเลขนี้เกิดจาก Internal Recirculation ที่ไหลจากด้านส่งกลับไปด้านดูดโดยตรง การเปลี่ยนไปใช้แหวนกันสึกคอมโพสิต PFA เสริมเส้นใยคาร์บอนแบบ Vespel® CR-6100 จึงให้ผลสองทางทั้งลด Clearance และลดการรั่วไหลวนกลับ</p>
+<h2 id="h-ansi-b73-หรือ-api-610-เรือนปั๊มกับ-nozzle-load-คือตัวตัดสิน">ANSI B73 หรือ API 610: เรือนปั๊มกับ Nozzle Load คือตัวตัดสิน</h2>
+<p>ปั๊ม ANSI B73 เป็นปั๊มกระบวนการเคมีทั่วไปที่ยึดแบบยึดฐาน (Foot Mount) เรือนปั๊มหนาต่ำ รับแรงจากท่อ (Nozzle Loads) ได้จำกัด เมื่อร้อนหรือมีแรงเค้นจากท่อเรือนจะบิดตัวจนเพลาเสียศูนย์ (Misalignment) และตลับลูกปืนชำรุด ขณะที่ API 610 ทั้ง end-suction OH2 และ between-bearing BB2 ใช้เรือนหนา ยึดแบบแนวศูนย์กลาง (Centerline Mount) และปลดปล่อยการขยายตัวทางความร้อนได้สมดุล</p>
+<div class="tblwrap"><table><thead><tr><th>หัวข้อ</th><th>ANSI B73</th><th>API 610 (OH2 / BB2)</th></tr></thead><tbody><tr><td>การยึด</td><td>Foot Mount</td><td>Centerline Mount</td></tr><tr><td>ความหนาของเรือนปั๊ม</td><td>ต่ำ</td><td>หนาและทน Nozzle Load</td></tr><tr><td>พฤติกรรมเมื่อร้อนหรือมีแรงเค้นจากท่อ</td><td>เรือนปั๊มบิดตัว เพลาเสียศูนย์</td><td>ปลดปล่อยการขยายตัวทางความร้อนได้สมดุล</td></tr><tr><td>งานที่เหมาะ</td><td>กระบวนการเคมีทั่วไป</td><td>สภาวะวิกฤต ปิโตรเคมี พลังงานสูง</td></tr></tbody></table></div>
+<p>ข้อกำหนดทางกายภาพที่ต้องระบุตอนจัดซื้อตาม API 610: หน้าแปลนด้านดูดและด้านส่งต้องมี Flange Rating เท่ากัน และหน้าแปลนด้านดูดต้องทนแรงดันไฮโดรสแตติกไม่ต่ำกว่าการทดสอบแรงดันของเรือนปั๊ม, ท่อข้อต่อนิปเปิลทุกตัวต้องเป็น Schedule 160 เป็นอย่างน้อย, รูเปิดที่ไม่ได้ใช้งานต้องเชื่อมซีล (Seal Weld), ส่วน Vent และ Drain ที่มีวาล์วต้องเชื่อมแบบ Socket-welded หรือ Butt-welded โดยบังคับ Butt-weld เมื่อแรงดันออกแบบเกิน 1,000 psi (6,900 kPa) ใช้วาล์ว Class 800 ขึ้นไป และ Socket weld ต้องทำ Bridge Weld ให้สมบูรณ์</p>
+<p>ถ้าโรงงานมีปั๊ม ANSI เดิมและไม่อยากเปลี่ยนทั้งชุดเป็น API 610 การอัปเกรดเป็น Upgraded Medium Duty (ANSI Plus®) เป็นทางออกที่คุ้มค่า เพราะเปลี่ยนมาใช้ Magnetic Shaft Seal ปิดผนึกห้องตลับลูกปืน ติดตั้ง Expansion Chamber, Magnetic Oil Plug และ Sight Window ระดับน้ำมัน ซึ่งยืด MTBF จากเฉลี่ย 1.1–3.9 ปี ไปสู่เป้าหมาย 8.6 ปีได้</p>
+<h2 id="h-ท่อดูดและ-alignment-งานติดตั้งที่ตัดสินว่า-npsh-margin-มีจริ">ท่อดูดและ Alignment: งานติดตั้งที่ตัดสินว่า NPSH Margin มีจริง</h2>
+<p>ค่า NPSH Margin จะไม่มีความหมายถ้าท่อดูดส่งของเหลวเข้า Impeller Eye แบบปั่นป่วน รายการตรวจรับงานท่อต่อไปนี้จึงผูกกับตัวเลขทุกข้อ</p>
+<div class="tblwrap"><table><thead><tr><th>รายการ</th><th>เกณฑ์</th><th>วิธีตรวจ</th></tr></thead><tbody><tr><td>Piping Away</td><td>10–15 ฟุต (3–5 เมตร) สุดท้าย</td><td>ประกอบและเชื่อมไฟกับหน้าแปลนหลังปั๊ม Grouted และตั้งศูนย์เบื้องต้นแล้ว</td></tr><tr><td>ระดับหน้าแปลนด้านส่ง</td><td>คลาดเคลื่อนไม่เกิน 0.001 นิ้ว/ฟุต (~0.1 มม./เมตร)</td><td>วัดสองแนวตั้งฉาก 90°</td></tr><tr><td>ความขนานของหน้าแปลน</td><td>ไม่เกิน 0.010 นิ้ว (0.25 มม.) ที่ผิวปะเก็น</td><td>ตรวจระหว่างหน้าแปลนท่อกับหน้าแปลนปั๊ม</td></tr><tr><td>ความร่วมศูนย์ (Concentricity)</td><td>สลักเกลียวหน้าแปลนสอดด้วยมือได้โดยไม่ต้องงัด</td><td>ตรวจด้วยมือ</td></tr><tr><td>การรองรับท่อ</td><td>ท่อมีตัวรับน้ำหนักเอง ไม่ถ่าย Pipe Stress เข้าเรือนปั๊ม</td><td>ตรวจ Pipe Support</td></tr><tr><td>การขันโบลท์</td><td>ขันตามรูปแบบกากบาท (Crisscross) ด้วยแรงบิดที่ถูกต้อง และทา Anti-seize</td><td>ใช้ Torque Wrench</td></tr><tr><td>การโก่งตัวของเพลาขณะขันโบลท์</td><td>ไม่เกิน 0.002 นิ้ว (0.05 มม.) TIR</td><td>Dial Indicator แบบ Face and Rim</td></tr><tr><td>Drop-out Spool และ Temporary Strainer</td><td>มี Spool ถอดได้ที่ท่อดูด และต้องถอด Cone Strainer ออกเมื่อระบบสะอาด</td><td>ตรวจก่อนปิดงาน</td></tr><tr><td>ระยะจมของท่อดูด (ปั๊มแนวตั้ง)</td><td>ตามเกณฑ์ Submergence ของ Suction Bell</td><td>วัดระดับน้ำจม</td></tr></tbody></table></div>
+<h2 id="h-ภาพอธิบาย-12-หน้า">ภาพอธิบาย 12 หน้า</h2>
+<figure class="fig"><img src="img/hydraulic-selection-reliability/p01.jpg" alt="ภาพอธิบายหน้า 1: จุดตัด H-Q Curve กับ System-Head Curve" loading="lazy"><figcaption>ภาพอธิบายหน้า 1: จุดตัด H-Q Curve กับ System-Head Curve</figcaption></figure>
+<figure class="fig"><img src="img/hydraulic-selection-reliability/p02.jpg" alt="ภาพอธิบายหน้า 2: จุดใช้งานเบี่ยงซ้ายและขวาจาก BEP" loading="lazy"><figcaption>ภาพอธิบายหน้า 2: จุดใช้งานเบี่ยงซ้ายและขวาจาก BEP</figcaption></figure>
+<figure class="fig"><img src="img/hydraulic-selection-reliability/p03.jpg" alt="ภาพอธิบายหน้า 3: พารามิเตอร์ทางชลศาสตร์กับอายุตลับลูกปืนและซีล" loading="lazy"><figcaption>ภาพอธิบายหน้า 3: พารามิเตอร์ทางชลศาสตร์กับอายุตลับลูกปืนและซีล</figcaption></figure>
+<figure class="fig"><img src="img/hydraulic-selection-reliability/p04.jpg" alt="ภาพอธิบายหน้า 4: สูตร Suction Specific Speed กับ Impeller Eye" loading="lazy"><figcaption>ภาพอธิบายหน้า 4: สูตร Suction Specific Speed กับ Impeller Eye</figcaption></figure>
+<figure class="fig"><img src="img/hydraulic-selection-reliability/p05.jpg" alt="ภาพอธิบายหน้า 5: Suction Recirculation ที่อัตราไหลต่ำ" loading="lazy"><figcaption>ภาพอธิบายหน้า 5: Suction Recirculation ที่อัตราไหลต่ำ</figcaption></figure>
+<figure class="fig"><img src="img/hydraulic-selection-reliability/p06.jpg" alt="ภาพอธิบายหน้า 6: NPSH Margin กับ Proof of Compliance" loading="lazy"><figcaption>ภาพอธิบายหน้า 6: NPSH Margin กับ Proof of Compliance</figcaption></figure>
+<figure class="fig"><img src="img/hydraulic-selection-reliability/p07.jpg" alt="ภาพอธิบายหน้า 7: Minimum Flow เกณฑ์ Thermal กับ Mechanical" loading="lazy"><figcaption>ภาพอธิบายหน้า 7: Minimum Flow เกณฑ์ Thermal กับ Mechanical</figcaption></figure>
+<figure class="fig"><img src="img/hydraulic-selection-reliability/p08.jpg" alt="ภาพอธิบายหน้า 8: VFD กับความร้อนมอเตอร์และกระแสในตลับลูกปืน" loading="lazy"><figcaption>ภาพอธิบายหน้า 8: VFD กับความร้อนมอเตอร์และกระแสในตลับลูกปืน</figcaption></figure>
+<figure class="fig"><img src="img/hydraulic-selection-reliability/p09.jpg" alt="ภาพอธิบายหน้า 9: Cutwater Clearance กับ Vane-pass Frequency" loading="lazy"><figcaption>ภาพอธิบายหน้า 9: Cutwater Clearance กับ Vane-pass Frequency</figcaption></figure>
+<figure class="fig"><img src="img/hydraulic-selection-reliability/p10.jpg" alt="ภาพอธิบายหน้า 10: Wear Ring Clearance กับ Spiral Grooving" loading="lazy"><figcaption>ภาพอธิบายหน้า 10: Wear Ring Clearance กับ Spiral Grooving</figcaption></figure>
+<figure class="fig"><img src="img/hydraulic-selection-reliability/p11.jpg" alt="ภาพอธิบายหน้า 11: ANSI B73 Foot Mount เทียบ API 610 Centerline Mount" loading="lazy"><figcaption>ภาพอธิบายหน้า 11: ANSI B73 Foot Mount เทียบ API 610 Centerline Mount</figcaption></figure>
+<figure class="fig"><img src="img/hydraulic-selection-reliability/p12.jpg" alt="ภาพอธิบายหน้า 12: การตรวจท่อดูดและ Alignment ก่อนเดินเครื่อง" loading="lazy"><figcaption>ภาพอธิบายหน้า 12: การตรวจท่อดูดและ Alignment ก่อนเดินเครื่อง</figcaption></figure>
+<h2 id="h-คำถามที่พบบ่อย">คำถามที่พบบ่อย</h2>
+<h3>NPSH Margin เท่าไหร่จึงเรียกว่าพอ</h3>
+<p>ต้องมี NPSHa มากกว่า NPSHr เสมอ และสำหรับปั๊ม High Suction Energy ต้องมี <code>NPSHa / NPSHr</code> มากกว่า 1.3 ตาม API 610 พร้อม Proof of Compliance เมื่อกำลังเกิน 500 แรงม้า (373 kW), ของเหลวต่ำกว่า -50 °F (-45 °C) หรือ Suction Energy Ratio สูงกว่า 1.3</p>
+<h3>Minimum Flow ที่ผู้ขายระบุมาเชื่อถือได้แค่ไหน</h3>
+<p>ต้องให้ผู้ขายระบุว่าเป็นค่า Thermal หรือ Recirculation-induced Mechanical เพราะค่าทางกลสูงกว่าทางอุณหภูมิอย่างมาก และต้องมีค่าสำหรับการเดินต่อเนื่องเกิน 1,000 ชั่วโมงต่อปี ถ้าปั๊มมี <code>N_ss</code> เกิน 11,000–12,000 ควรขอ Recirculation Test Curves ก่อนอนุมัติ</p>
+<h3>ทำไมใบพัดทางเข้าใหญ่ที่ลด NPSHr ถึงทำให้ปั๊มเสียงดัง</h3>
+<p>เพราะการขยาย Impeller Eye ดันค่า <code>N_ss</code> เกิน 11,000–12,000 ของเหลวจึงแยกตัวที่ขอบทางเข้าเมื่ออัตราการไหลต่ำกว่า BEP เกิด Suction Recirculation เป็นพัลส์แรงดันและแรงสั่นสะเทือนย่านความถี่ต่ำที่ทำลายใบพัด แหวนกันสึก และ Mechanical Seal</p>
+<h2 id="h-แหล่งอ้างอิง">แหล่งอ้างอิง</h2>
+<ul><li>API 610 / ISO 13709 — ข้อกำหนด NPSH Margin, หน้าแปลน, Vent/Drain และ Nozzle Load สำหรับปั๊มกระบวนการ</li><li>DuPont Vespel® CR-6100 — ข้อมูลวัสดุแหวนกันสึกคอมโพสิต PFA เสริมเส้นใยคาร์บอน</li><li>Sundyne (High-Speed Geared Pump) และ Roto-Jet® (Pitot Tube Pump) — ทางเลือกสำหรับงาน Low Flow, High Head</li><li>คู่มือวิศวกรรมการเลือกคุณสมบัติทางชลศาสตร์เพื่อยืดอายุปั๊มและการบริหารจัดการสภาวะวิกฤต (ชุดเดียวกับภาพอธิบาย 12 หน้าในบทความนี้)</li></ul>
+<figure class="poster"><a href="img/hydraulic-selection-reliability.jpg" target="_blank" rel="noopener"><img src="img/hydraulic-selection-reliability.jpg" alt="โปสเตอร์สรุป: เลือกคุณสมบัติทางชลศาสตร์เพื่อยืดอายุปั๊ม: BEP, NPSH และสภาวะวิกฤต" loading="lazy"></a><figcaption>โปสเตอร์สรุปบทความ — คลิกเพื่อเปิดรูปเต็ม</figcaption></figure>
+<!-- /prose -->
+<div class="authorbox">
+<div class="av">ป</div>
+<div>
+<h4>ปฏิภาณ สุขเสงี่ยม</h4>
+<p>Product Manager — EPS, Siamraj Public Company Limited — เขียนจากงานเลือกปั๊มและแก้ปัญหาหน้างานจริง</p>
+</div></div>
+<div class="cta-art">
+<h3>ให้ทีมวิศวกรช่วยตรวจระบบคุณไหม</h3>
+<p>ส่งข้อมูลท่อดูด ระดับน้ำ และอัตราการไหลมาให้ทีมวิศวกร FlowCore ตรวจ NPSH กับจุดทำงานให้ — ตอบกลับภายในวันทำการ</p>
+<a class="btn-art" href="../index.html#contact">ขอใบเสนอราคา</a>
+<a class="alt" href="../selector.html">ลองเลือกปั๊มเอง</a>
+</div>
+<div class="tags"><span>Hydraulic Selection</span><span>BEP</span><span>NPSH</span><span>Specific Speed</span><span>Reliability</span><span>เลือกปั๊ม &amp; Hydraulics</span></div>
+</article>
+<aside class="toc"><b>ในบทความนี้</b><a href="#h-จุดใช้งานคือจุดตัดของสองเส้นโค้ง-ไม่ใช่ค่าในใบข้อมูล">จุดใช้งานคือจุดตัดของสองเส้นโค้ง ไม่ใช่ค่าในใบข้อมูล</a><a href="#h-specific-speed-และ-suction-specific-speed-ตัวเลขที่บอกว่าใบพ">Specific Speed และ Suction Specific Speed: ตัวเลขที่บอกว่าใบพัดจะสร้างปัญหาไหม</a><a href="#h-npsh-margin-เท่าไหร่จึงเรียกว่าพอ">NPSH Margin เท่าไหร่จึงเรียกว่าพอ</a><a href="#h-suction-recirculation-กับ-minimum-flow-สองเกณฑ์ที่ผู้ขายต้อง">Suction Recirculation กับ Minimum Flow: สองเกณฑ์ที่ผู้ขายต้องแยกให้ชัด</a><a href="#h-นอก-bep-เบี่ยงซ้าย-เบี่ยงขวา-และราคาของมัน">นอก BEP: เบี่ยงซ้าย เบี่ยงขวา และราคาของมัน</a><a href="#h-ความเร็วรอบ-หล่อลื่น-และ-alignment-เกณฑ์ที่เปลี่ยนเมื่อเกิน-">ความเร็วรอบ หล่อลื่น และ Alignment: เกณฑ์ที่เปลี่ยนเมื่อเกิน 4,000 RPM</a><a href="#h-cutwater-wear-ring-และ-spiral-grooving-รายละเอียด-milimetroท">Cutwater, Wear Ring และ Spiral Grooving: รายละเอียด milimetroที่กำหนดอายุ</a><a href="#h-ansi-b73-หรือ-api-610-เรือนปั๊มกับ-nozzle-load-คือตัวตัดสิน">ANSI B73 หรือ API 610: เรือนปั๊มกับ Nozzle Load คือตัวตัดสิน</a><a href="#h-ท่อดูดและ-alignment-งานติดตั้งที่ตัดสินว่า-npsh-margin-มีจริ">ท่อดูดและ Alignment: งานติดตั้งที่ตัดสินว่า NPSH Margin มีจริง</a><a href="#h-ภาพอธิบาย-12-หน้า">ภาพอธิบาย 12 หน้า</a><a href="#h-คำถามที่พบบ่อย">คำถามที่พบบ่อย</a><a href="#h-แหล่งอ้างอิง">แหล่งอ้างอิง</a><div class="peers"><b>บทความในหมวดเดียวกัน</b><a href="pump-operating-efficiency.html">เพิ่มประสิทธิภาพปั๊มทั้งระบบ: จุดที่เสียไฟจริงและวิธีดึงกลับ</a><a href="pump-system-lcc.html">LCC ของระบบปั๊ม: ทำไมปั๊มราคาถูกถึงแพงที่สุดเมื่อคิดทั้งอายุ</a></div></aside>
+</div>
+<section class="related"><div class="wrap"><h2>บทความที่เกี่ยวข้อง</h2><div class="rel-grid"><a class="relcard" href="pump-operating-efficiency.html"><span>เลือกปั๊ม &amp; Hydraulics</span><b>เพิ่มประสิทธิภาพปั๊มทั้งระบบ: จุดที่เสียไฟจริงและวิธีดึงกลับ</b></a><a class="relcard" href="pump-system-lcc.html"><span>เลือกปั๊ม &amp; Hydraulics</span><b>LCC ของระบบปั๊ม: ทำไมปั๊มราคาถูกถึงแพงที่สุดเมื่อคิดทั้งอายุ</b></a><a class="relcard" href="npsh-cavitation-prevention.html"><span>NPSH &amp; Cavitation</span><b>Cavitation ใน Centrifugal Pump: อ่าน NPSHA ให้ถูกก่อนฟองไอจะกัด Impeller</b></a></div></div></section>
+
+<footer>
+  <div class="wrap">
+    <div class="fbottom" style="border-top:1px solid var(--line);margin-top:40px;padding:22px 0;font-size:13px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px">
+      <span>© 2026 Siamraj Public Company Limited · FlowCore</span>
+      <span>ตัวเลขเส้นโค้งอ้างอิงจากผลทดสอบผู้ผลิต · ควรยืนยันด้วยโปรแกรมเลือกปั๊ม</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

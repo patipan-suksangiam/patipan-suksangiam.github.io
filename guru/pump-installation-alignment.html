@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ติดตั้ง Centrifugal Pump ให้อยู่ตัว: ฐานรองรับ ท่อ และการตั้งศูนย์เพลา | Pump Guru — FlowCore</title>
+<meta name="description" content="โรงงานทั่วไปมี MTBF เพียง 1.1 ถึง 3.9 ปี ขณะที่โรงงาน Best-in-Class ทำได้ 8.6 ปี ต่างกันที่วินัยการติดตั้งสามชั้น: Pipe Strain, Epoxy Grout แบบ Zero-void และ Shaft Alignment ด้วย Laser-optic ที่ละเอียด 0.04 mils (0.001 mm) บทความนี้รวมตารางเกณฑ์ตัวเลขและภาพอธิบาย 12 หน้า">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+<style>
+.art-hero{padding:44px 0 8px;background:linear-gradient(180deg,#F4F7F9 0%,#fff 100%);border-bottom:1px solid var(--line)}
+.art-hero .eyebrow{display:inline-block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--aqua);font-weight:600;margin-bottom:12px}
+.art-hero h1{font-size:clamp(26px,3.4vw,40px);line-height:1.28;max-width:900px;color:var(--navy)}
+.art-meta{display:flex;flex-wrap:wrap;gap:18px;margin-top:18px;font-size:13px;color:var(--muted)}
+.art-meta .pill{background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-weight:600;color:var(--navy)}
+.crumb{font-size:13px;color:var(--muted);padding:16px 0 0}
+.crumb a{color:var(--blue)}
+.art-wrap{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:48px;padding:36px 0 64px;align-items:start}
+@media(max-width:900px){.art-wrap{grid-template-columns:1fr;gap:24px} aside.toc{display:none}}
+article.prose{min-width:0;max-width:760px;font-size:16.5px}
+article.prose h2{margin:38px 0 14px;font-size:clamp(20px,2.2vw,26px);line-height:1.35;color:var(--navy);scroll-margin-top:90px}
+article.prose h3{margin:26px 0 10px;font-size:18px;color:var(--navy)}
+article.prose p{margin:0 0 16px}
+article.prose>p:first-of-type{font-size:17.5px;background:#F4F7F9;border-left:3px solid var(--aqua);padding:16px 20px;border-radius:0 4px 4px 0}
+article.prose ul,article.prose ol{margin:0 0 18px 22px}
+article.prose li{margin-bottom:8px}
+article.prose blockquote{margin:0 0 18px;padding:12px 18px;border-left:3px solid var(--blue-brand);background:#F4F7F9;color:#33475a}
+article.prose code{font-family:"IBM Plex Mono",monospace;font-size:.92em;background:#EEF3F7;padding:1px 6px;border-radius:3px}
+article.prose pre{background:#0F2233;color:#E8F0F6;padding:16px;border-radius:5px;overflow-x:auto;margin:0 0 18px}
+article.prose pre code{background:none;color:inherit;padding:0}
+.tblwrap{overflow-x:auto;max-width:100%;margin:0 0 22px;border:1px solid var(--line);border-radius:5px}
+article.prose table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:420px}
+article.prose th{background:var(--navy);color:#fff;text-align:left;padding:10px 14px;font-weight:600}
+article.prose td{padding:9px 14px;border-top:1px solid var(--line)}
+article.prose tbody tr:nth-child(even){background:#FAFCFD}
+aside.toc{position:sticky;top:96px;font-size:13.5px;border-left:1px solid var(--line);padding-left:18px}
+aside.toc b{display:block;margin-bottom:10px;color:var(--navy);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+aside.toc a{display:block;padding:5px 0;color:var(--muted);line-height:1.45;border-left:2px solid transparent;padding-left:10px;margin-left:-12px}
+aside.toc a:hover{color:var(--blue);border-left-color:var(--aqua)}
+.authorbox{margin:40px 0 0;padding:20px;border:1px solid var(--line);border-radius:6px;background:#fff;display:flex;gap:16px;align-items:flex-start}
+.authorbox .av{flex:0 0 52px;height:52px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:18px}
+.authorbox h4{font-size:15px;color:var(--navy);margin-bottom:4px}
+.authorbox p{font-size:13.5px;color:var(--muted);margin:0}
+.cta-art{margin:36px 0 0;padding:26px;border-radius:6px;background:var(--navy);color:#fff}
+.cta-art h3{color:#fff;margin:0 0 8px;font-size:20px}
+.cta-art p{color:#C9D6E2;font-size:14.5px;margin:0 0 16px}
+.cta-art .btn-art{display:inline-flex;align-items:center;height:42px;padding:0 20px;border-radius:4px;background:var(--aqua);color:#fff;font-weight:600;font-size:14.5px;margin-right:10px}
+.cta-art a.alt{color:#fff;text-decoration:underline;font-size:14.5px}
+.tags{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-size:12.5px;background:#EEF3F7;color:#33475a;border-radius:999px;padding:4px 12px}
+.art-band{background:#EEF3F7;border-bottom:1px solid var(--line);overflow:hidden}
+.art-band img{display:block;width:100%;height:clamp(190px,26vw,360px);object-fit:cover;object-position:center 18%}
+.poster{margin:40px 0 0;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fff}
+.poster img{display:block;width:100%;height:auto}
+.poster figcaption{font-size:13px;color:var(--muted);padding:10px 14px;border-top:1px solid var(--line);background:#FAFCFD}
+.fig{margin:0 0 22px}
+.fig img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:5px}
+.fig figcaption{font-size:13px;color:var(--muted);padding-top:8px}
+.peers{margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+.peers b{display:block;margin-bottom:8px;color:var(--navy);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.peers a{display:block;padding:4px 0;color:var(--muted);font-size:13px;line-height:1.45}
+.peers a:hover{color:var(--blue)}
+.related{padding:26px 0 10px;border-top:1px solid var(--line)}
+.related h2{font-size:clamp(19px,2.2vw,24px);color:var(--navy);margin:28px 0 16px}
+.rel-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.relcard{display:block;border:1px solid var(--line);border-radius:6px;background:#fff;padding:16px 18px;transition:border-color .18s,box-shadow .18s}
+.relcard span{display:block;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--aqua);font-weight:600;margin-bottom:6px}
+.relcard b{display:block;font-size:15px;line-height:1.45;color:var(--navy);font-weight:600}
+.relcard:hover{border-color:var(--blue-brand);box-shadow:0 6px 20px rgba(16,28,46,.08)}
+@media(max-width:640px){.rel-grid{grid-template-columns:1fr}}
+</style>
+<!-- calc-assets -->
+<!-- ai-layer:start (generated by scripts/build_ai_layer.py) -->
+<!-- AI/LLM layer: llms.txt · llms-full.txt · md/ · JSON-LD -->
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta name="author" content="Siamraj Public Company Limited">
+<link rel="alternate" type="text/markdown" href="../md/guru/pump-installation-alignment.md">
+<link rel="canonical" href="https://www.flowcore-waterpump.com/guru/pump-installation-alignment.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="FlowCore — Siamraj PLC">
+<meta property="og:title" content="ติดตั้ง Centrifugal Pump ให้อยู่ตัว: ฐานรองรับ ท่อ และการตั้งศูนย์เพลา | Pump Guru — FlowCore">
+<meta property="og:description" content="โรงงานทั่วไปมี MTBF เพียง 1.1 ถึง 3.9 ปี ขณะที่โรงงาน Best-in-Class ทำได้ 8.6 ปี ต่างกันที่วินัยการติดตั้งสามชั้น: Pipe Strain, Epoxy Grout แบบ Zero-void และ Shaft Alignment ด้วย Laser-optic ที่ละเอียด 0.04 mils (0.001 mm) บทความนี้รวมตารางเกณฑ์ตัวเลขและภาพอธิบาย 12 หน้า">
+<meta property="og:url" content="https://www.flowcore-waterpump.com/guru/pump-installation-alignment.html">
+<meta property="og:image" content="https://www.flowcore-waterpump.com/guru/img/pump-installation-alignment.jpg">
+<meta name="twitter:image" content="https://www.flowcore-waterpump.com/guru/img/pump-installation-alignment.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ติดตั้ง Centrifugal Pump ให้อยู่ตัว: ฐานรองรับ ท่อ และการตั้งศูนย์เพลา | Pump Guru — FlowCore">
+<meta name="twitter:description" content="โรงงานทั่วไปมี MTBF เพียง 1.1 ถึง 3.9 ปี ขณะที่โรงงาน Best-in-Class ทำได้ 8.6 ปี ต่างกันที่วินัยการติดตั้งสามชั้น: Pipe Strain, Epoxy Grout แบบ Zero-void และ Shaft Alignment ด้วย Laser-optic ที่ละเอียด 0.04 mils (0.001 mm) บทความนี้รวมตารางเกณฑ์ตัวเลขและภาพอธิบาย 12 หน้า">
+<link rel="alternate" type="application/rss+xml" title="Pump Guru — FlowCore" href="https://www.flowcore-waterpump.com/feed.xml">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://www.flowcore-waterpump.com/#organization",
+   "name": "Siamraj Public Company Limited",
+   "alternateName": "FlowCore",
+   "email": "pump@siamrajplc.com",
+   "telephone": "02 743 5010",
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "289/9 Moo 10, Old Rain Way Road, Samrong, Phrapradaeng, Samutprakarn 10130",
+    "addressLocality": "Samut Prakan",
+    "addressCountry": "TH"
+   },
+   "contactPoint": {
+    "@type": "ContactPoint",
+    "telephone": "+66 2743 5010",
+    "contactType": "customer service",
+    "areaServed": "TH",
+    "availableLanguage": [
+     "th",
+     "en"
+    ]
+   },
+   "sameAs": [
+    "https://www.siamrajpump.com/",
+    "https://www.siamrajplc.com/",
+    "https://line.me/R/ti/p/@922hjfkh"
+   ],
+   "url": "https://www.flowcore-waterpump.com/"
+  },
+  {
+   "@type": "BlogPosting",
+   "headline": "ติดตั้ง Centrifugal Pump ให้อยู่ตัว: ฐานรองรับ ท่อ และการตั้งศูนย์เพลา",
+   "description": "โรงงานทั่วไปมี MTBF เพียง 1.1 ถึง 3.9 ปี ขณะที่โรงงาน Best-in-Class ทำได้ 8.6 ปี ต่างกันที่วินัยการติดตั้งสามชั้น: Pipe Strain, Epoxy Grout แบบ Zero-void และ Shaft Alignment ด้วย Laser-optic ที่ละเอียด 0.04 mils (0.001 mm) บทความนี้รวมตารางเกณฑ์ตัวเลขและภาพอธิบาย 12 หน้า",
+   "inLanguage": "th-TH",
+   "datePublished": "2026-12-15",
+   "dateModified": "2026-12-15",
+   "author": {
+    "@type": "Person",
+    "name": "ปฏิภาณ สุขเสงี่ยม",
+    "jobTitle": "Product Manager — EPS, Siamraj Public Company Limited",
+    "worksFor": {
+     "@id": "https://www.flowcore-waterpump.com/#organization"
+    }
+   },
+   "publisher": {
+    "@id": "https://www.flowcore-waterpump.com/#organization"
+   },
+   "articleSection": "การติดตั้ง & ระบบท่อ",
+   "keywords": "ติดตั้ง Centrifugal Pump และตั้งศูนย์เพลาอย่างไร",
+   "isPartOf": {
+    "@id": "https://www.flowcore-waterpump.com/guru/#blog"
+   },
+   "audience": {
+    "@type": "Audience",
+    "audienceType": "Thai engineers and maintenance technicians",
+    "geographicArea": {
+     "@type": "Country",
+     "name": "Thailand"
+    }
+   },
+   "about": [
+    {
+     "@type": "Thing",
+     "name": "Centrifugal pump"
+    },
+    {
+     "@type": "Thing",
+     "name": "Net positive suction head"
+    }
+   ],
+   "image": [
+    "https://www.flowcore-waterpump.com/guru/img/pump-installation-alignment.jpg"
+   ],
+   "@id": "https://www.flowcore-waterpump.com/guru/pump-installation-alignment.html#article",
+   "url": "https://www.flowcore-waterpump.com/guru/pump-installation-alignment.html",
+   "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://www.flowcore-waterpump.com/guru/pump-installation-alignment.html"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "inLanguage": "th-TH",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "ต้องใช้เกณฑ์อะไรตัดสินว่า Pipe Strain หมดไปแล้ว",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "ผ่านทั้งสามข้อ: หน้าแปลน Discharge ได้ระดับไม่เกิน 0.001 นิ้วต่อฟุต (ประมาณ 0.1 mm/m), ความไม่ขนานไม่เกิน 0.010 นิ้ว (0.25 mm), และขณะขันสลักเกลียวหน้าแปลนเพลาปั๊มโก่งไม่เกิน 0.002 นิ้ว (0.05 mm) TIR"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "ทำไมตั้งศูนย์ด้วย Laser แล้วยังต้องชดเชย Thermal Growth",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "เพราะการวัดทำที่สภาวะ Cold ทั้งที่เรือนปั๊มและมอเตอร์ขยายตัวไม่เท่ากันเมื่อร้อน วิธี Rules of thumb จากอัตราส่วนความสูงให้ผลคลาดเคลื่อนสูงจากอิทธิพลของท่อ ลมแวดล้อม และฐานราก จึงต้องวัดเวกเตอร์ 3 มิติขณะเดินเครื่องเพื่อตั้ง Cold offset"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "ปั๊มรอบสูงควรใช้ Tolerance ของ Alignment เท่าใด",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "ไม่มีค่าคงที่ ขึ้นกับชนิด Coupling, ความเร็วรอบ และระยะห่างระหว่างจุดยืดหยุ่น L · สำหรับปั๊มเกิน 4,000 RPM ให้ใช้ Running TIR ตามฟังก์ชันของ L, P และ RPM แทนการอ้างค่า TIR คงที่"
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://www.flowcore-waterpump.com/index.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Pump Guru — ติดตั้ง Centrifugal Pump ให้อยู่ตัว: ฐานรองรับ ท่อ และการตั้งศูนย์เพลา",
+     "item": "https://www.flowcore-waterpump.com/guru/pump-installation-alignment.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<!-- ai-layer:end -->
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="../index.html"><img src="../flowcore-logo.png" alt="FlowCore"></a>
+    <nav class="nav-links">
+      <a href="../index.html#products">ผลิตภัณฑ์</a>
+      <a href="../selector.html">โปรแกรมเลือกปั๊ม</a>
+      <a href="../tdh.html">คำนวณ TDH</a>
+      <a href="index.html">Pump Guru</a>
+      <a href="calculators.html">เครื่องมือคำนวณ</a>
+      <a href="../index.html#contact">ติดต่อ</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-ghost" href="../index.html#contact">ขอใบเสนอราคา</a>
+      <a class="btn btn-primary" href="../selector.html">เลือกปั๊ม</a>
+    </div>
+  </div>
+</header>
+
+<div class="art-hero"><div class="wrap">
+<div class="crumb"><a href="../index.html">หน้าแรก</a> › <a href="index.html">Pump Guru</a> › <a href="index.html#c-install">การติดตั้ง &amp; ระบบท่อ</a></div>
+<span class="eyebrow" style="margin-top:18px">การติดตั้ง &amp; ระบบท่อ</span>
+<h1>ติดตั้ง Centrifugal Pump ให้อยู่ตัว: ฐานรองรับ ท่อ และการตั้งศูนย์เพลา</h1>
+<div class="art-meta">
+<span class="pill">การติดตั้ง &amp; ระบบท่อ</span>
+<span>อ่านประมาณ 20 นาที</span>
+<span>โดย ปฏิภาณ สุขเสงี่ยม</span>
+<span>ปรับปรุง 2026-12-15</span>
+</div>
+</div></div>
+
+<div class="wrap art-wrap">
+<article class="prose">
+<p>ติดตั้ง Centrifugal Pump ให้อยู่ตัวต้องทำสามชั้นตามลำดับ: ขจัด Pipe Strain ด้วย Piping Checklist 10 ข้อ, หล่องวด Baseplate ด้วย Epoxy Grout แบบ Zero-void, และตั้งศูนย์เพลาด้วย Laser-optic ละเอียด 0.04 mils (0.001 mm) พร้อมชดเชย Thermal Growth ชั้นเหล่านี้แยกโรงงานที่ MTBF 1.1 ถึง 3.9 ปี ออกจากโรงงานที่ทำได้ 8.6 ปี</p>
+<h2 id="h-ทำไมการติดตั้งจึงตัดสิน-mtbf-มากกว่าการเลือกปั๊ม">ทำไมการติดตั้งจึงตัดสิน MTBF มากกว่าการเลือกปั๊ม</h2>
+<p>ค่า MTBF (Mean Time Between Failures — ค่าเฉลี่ยระยะเวลาการทำงานก่อนเสียหายแต่ละครั้ง) ของปั๊มในโรงงานไม่ได้ขึ้นกับยี่ห้อปั๊มเป็นหลัก แต่ขึ้นกับว่าระบบท่อ ฐานรองรับ และแนวเพลาถูกจัดการอย่างไร ข้อมูลอุตสาหกรรมแยกโรงงานออกเป็นสองกลุ่มชัดเจน</p>
+<div class="tblwrap"><table><thead><tr><th>กลุ่มโรงงาน</th><th>MTBF</th><th>ลักษณะการทำงาน</th></tr></thead><tbody><tr><td>โรงงานทั่วไป (Traditional / Repair-focused)</td><td><strong>1.1 ถึง 3.9 ปี</strong></td><td>ซ่อมตามอาการเมื่อพัง · มอง Pipe Strain เป็นเรื่องรอง · ตั้งศูนย์ด้วย Straightedge</td></tr><tr><td>โรงงาน Best-in-Class (Reliability-focused)</td><td><strong>8.6 ปี</strong> (สูงกว่า 8 ปี)</td><td>ขจัด Pipe Strain ตั้งแต่ติดตั้ง · Epoxy Grout แบบ Zero-void · Laser-optic Alignment + ชดเชย Thermal Growth</td></tr></tbody></table></div>
+<p>Chain of failure ที่เกิดขึ้นจริงในโรงงานคือ: Pipe Strain จากระบบท่อ → Casing warpage (เรือนปั๊มบิดรูป) → แยกเป็นสองทาง ทางหนึ่งคือ Bearing alignment offset → Edge loading → ฟิล์มน้ำมัน EHD ฉีกขาด → Spalling อีกทางคือ Seal face flutter → สูญเสีย Fluid barrier film → Dry run → หน้าซีลครูด ทั้งสองทางรวมกันเป็น "เครื่องจักรล้มเหลวก่อนเวลาอันควร" ซึ่งเป็นต้นเหตุที่แท้จริงของ MTBF ต่ำ</p>
+<h2 id="h-pipe-strain-ทำลาย-bearing-และ-mechanical-seal-อย่างไร">Pipe Strain ทำลาย Bearing และ Mechanical Seal อย่างไร</h2>
+<p>ทั้ง Pump casing และ Baseplate ไม่ได้ถูกออกแบบมาให้รองรับแรงดึงรั้งจากท่อแบบ Zero deflection เมื่อท่อถูกดึง การปรับระยะท่อผิด การขยายตัวทางความร้อนของท่อ หรือ Pipe support ที่ไม่เหมาะสม แรงและโมเมนต์จะถ่ายเข้าสู่ nozzle และบีบให้เรือนปั๊มบิดรูป</p>
+<div class="tblwrap"><table><thead><tr><th>ชิ้นส่วนที่รับผล</th><th>กลไกที่เกิด</th><th>ผลลัพธ์ปลายทาง</th></tr></thead><tbody><tr><td>Rolling Element Bearing</td><td>แนวแกนของ Inner ring กับ Outer ring เอียงตัดกัน (Angular tilt) เกิด <strong>Edge loading</strong> ที่ขอบเม็ดลูกปืน</td><td>ฟิล์มหล่อลื่น EHD ขาด · ความร้อนสะสม · Spalling · ล้มเหลวจากความล้า</td></tr><tr><td>Mechanical Seal</td><td>หน้าสัมผัสขยับตามแนวแกนและกระพือเอียงขณะหมุน (<strong>Seal face flutter</strong>)</td><td>Fluid barrier film ไม่เสถียร · สัมผัสแห้ง (Dry running) · Face scoring · รั่วรุนแรง</td></tr></tbody></table></div>
+<p>จุดที่ต้องจำคือ แม้จะเลือก Bearing และ Mechanical Seal เกรดพรีเมียมเพียงใด ถ้า Pipe Strain ยังไม่ถูกแก้ อุปกรณ์เหล่านี้ก็ล้มเหลวก่อนกำหนดเสมอ การลงทุนในชิ้นส่วนระดับสูงจึงไม่คุ้มถ้าขั้นตอนติดตั้งท่อปล่อยผ่าน</p>
+<h2 id="h-centrifugal-pump-piping-checklist-10-ข้อ">Centrifugal Pump Piping Checklist 10 ข้อ</h2>
+<p>รายการนี้คือเกณฑ์ที่ทีมติดตั้งต้องทำให้ได้ทุกข้อ ก่อนถือว่าระบบท่อเสร็จ</p>
+<div class="tblwrap"><table><thead><tr><th>#</th><th>รายการตรวจ</th><th>เกณฑ์ตัวเลขและวิธีทำ</th></tr></thead><tbody><tr><td>1</td><td>Piping away (เดินท่อช่วงสุดท้าย)</td><td>ระยะ <strong>10 ถึง 15 ฟุต (3 ถึง 5 เมตร)</strong> สุดท้าย ทำหลัง Grout และ Alignment ขั้นต้นแล้ว · ยึดหน้าแปลน suction และ discharge ด้วยสลักเกลียว 4 ตัวเข้ากับหน้าแปลนปั๊ม แล้วจึงตัดประกอบและเชื่อมท่อจริงในสนาม</td></tr><tr><td>2</td><td>ระดับหน้าแปลน Discharge</td><td>Out-of-level ไม่เกิน <strong>0.001 นิ้วต่อฟุต (ประมาณ 0.1 mm/m)</strong> · วัดในแนวระนาบสองทิศทางที่ทำมุม 90° ต่อกัน</td></tr><tr><td>3</td><td>ความขนานของหน้าแปลน (Parallelism)</td><td>Out-of-parallelism ไม่เกิน <strong>0.010 นิ้ว (0.25 mm)</strong> ที่บริเวณหน้าสัมผัสปะเก็น</td></tr><tr><td>4</td><td>Concentricity</td><td>สลักเกลียวหน้าแปลนต้องสอดผ่านรูได้ด้วยมือเปล่า ห้ามใช้แรงบีบ งัด หรือบังคับ</td></tr><tr><td>5</td><td>Pipe support</td><td>ต้องรับน้ำหนักท่อและน้ำหนักของไหลทั้งหมดเอง ไม่ปล่อยให้ท่อกดลงบน nozzle</td></tr><tr><td>6</td><td>Straight pipe ฝั่ง Suction</td><td>ยาวอย่างน้อย <strong>5 ถึง 10 เท่าของเส้นผ่านศูนย์กลางท่อ (5–10D)</strong> เพื่อลด Turbulence ก่อนถึง Impeller</td></tr><tr><td>7</td><td>การขันสลักเกลียว</td><td>ขันแบบไขว้สลับ (Crisscross pattern) ตาม Torque ที่กำหนด · ทา Anti-seize compound ที่เกลียวทุกครั้ง</td></tr><tr><td>8</td><td>Shaft deflection ขณะขัน</td><td>วัดด้วย Dial indicator แบบ Face and rim · TIR สูงสุดไม่เกิน <strong>0.002 นิ้ว (0.05 mm)</strong></td></tr><tr><td>9</td><td>Drop-out spool piece</td><td>เตรียมชิ้นท่อถอดแยกได้ที่หน้าแปลน suction เพื่อใส่และถอด Strainer ชั่วคราวแบบทรงกรวย</td></tr><tr><td>10</td><td>Temporary mechanical strainer</td><td>ตรวจยืนยันช่วง Start-up และต้องถอดออกหลังล้างท่อเสร็จ · ห้ามทิ้งไว้ถาวร</td></tr></tbody></table></div>
+<p>ข้อ 1 กับข้อ 8 เชื่อมกัน: การขนานและระดับหน้าแปลนผ่านแล้ว แต่ถ้าการขันสลักเกลียวยึดท่อทำให้เพลาปั๊มโก่งเกิน 0.002 นิ้ว (0.05 mm) แสดงว่าท่อยังบังคับปั๊มอยู่ ต้องคลายและแก้ที่ท่อ ไม่ใช่ฝืนขันต่อ</p>
+<h2 id="h-baseplate-void-และ-resonant-vibration">Baseplate, Void และ Resonant Vibration</h2>
+<p>เมื่อท่อผ่านเกณฑ์แล้ว ปัจจัยวิกฤตถัดมาคือความแข็งเกร็ง (Stiffness) ของ Baseplate และฐานรากคอนกรีต ฐานรองรับที่แข็งแรงและหล่องวดเต็มพื้นที่ทำหน้าที่สามอย่าง: แบกรับภาระทางกล, ป้องกันการเคลื่อนตัว และดูดซับพลังงานความสั่นสะเทือนลงสู่ฐานราก</p>
+<p>ปัญหาที่พบบ่อยคือโพรงอากาศ (Void areas) ใต้ baseplate หลังการหล่องวด ทำให้โครงสร้างสูญเสียความแข็งเกร็งเฉพาะจุด เมื่อความถี่จากการหมุน (Running speed frequency) หรือความถี่ใบพัด (Vane pass frequency) เข้าใกล้ความถี่ธรรมชาติ (Natural frequency) ของ baseplate หรือฐานราก จะเกิด Resonant vibration ที่ขยายแอมพลิจูดเกินกว่า <strong>2.5 เท่า</strong></p>
+<p>แรงสั่นสะเทือนที่ถูกขยายนี้จะส่ง Fatigue stress ต่อไปยังท่อขนาดเล็กที่ต่อกับตัวปั๊ม เช่น ท่อ Vent, ท่อ Drain และ Seal flush piping ทำให้ข้อต่อท่อแตกร้าวและล้มเหลวรุนแรง จุดนี้คือเหตุผลว่าทำไมปั๊มบางตัว "พังที่ท่อเล็ก" ทั้งที่ปั๊มยังดูปกติ</p>
+<h2 id="h-cementitious-grout-หรือ-epoxy-grout">Cementitious Grout หรือ Epoxy Grout</h2>
+<p>วัสดุหล่องวด (Grout) มีผลตรงต่อการซับสั่นสะเทือนและการขจัด Void การเปรียบเทียบเชิงวิศวกรรมระหว่าง Cementitious grout แบบดั้งเดิมกับ Epoxy grout สรุปได้ดังตาราง</p>
+<div class="tblwrap"><table><thead><tr><th>มิติการประเมิน</th><th>Cementitious Grout</th><th>Epoxy Grout</th></tr></thead><tbody><tr><td>Adhesion &amp; Strength</td><td>แรงยึดเกาะกับเนื้อเหล็กปานกลาง · ทนแรงกดและแรงดึงได้จำกัด</td><td>แรงยึดเกาะกับเหล็กและคอนกรีตสูงมาก · ทนแรงกดและแรงดึงสูง</td></tr><tr><td>Void Formation</td><td>มีโอกาสเกิด Void สูงจากการหดตัวเมื่อแห้ง (Drying shrinkage)</td><td>อัตราการหดตัวต่ำมาก · เติมเต็มสมบูรณ์ · บรรลุ <strong>Zero-void installation</strong></td></tr><tr><td>Vibration Damping</td><td>ดูดซับแรงสั่นสะเทือนได้ต่ำ</td><td>Damping capacity สูงกว่าปูนงวดดั้งเดิมหลายเท่า</td></tr><tr><td>Total Life Cycle Cost</td><td>ค่าวัสดุแรกเริ่มต่ำกว่า แต่เสี่ยงค่าซ่อมบำรุงและค่าเสียโอกาสสูง</td><td>ค่าวัสดุสูงกว่า แต่ลดต้นทุนการติดตั้งในสนามลง <strong>40% ถึง 50%</strong> และขจัดงาน Field machining</td></tr></tbody></table></div>
+<p><strong>การเตรียม Baseplate แบบ Pre-grouted 5 ขั้น</strong> เพื่อกัน Void ตั้งแต่โรงงานและเลี่ยงการเจียระไนหน้าสัมผัสในสนาม:</p>
+<ol><li><strong>Sandblast</strong> พื้นผิวด้านล่างของ baseplate ที่จะสัมผัส epoxy grout ให้เป็น White metal กำจัดสี ไพรเมอร์ สนิม และสเกลออกทั้งหมด</li><li><strong>อุดรูกลียว (Tapped holes)</strong> ที่ทะลุผ่านด้านบน เช่น รูยึดฝาครอบคัปปลิ้ง ด้วยสลักเกลียวขนาดที่เหมาะสมและชโลม Never-seize กัน epoxy ไหลเข้าไปอุดรู</li><li><strong>ลบมุมหรือขัดมนขอบแนวตั้ง (Radiussed / Chamfered edges)</strong> ของ baseplate ส่วนที่สัมผัส epoxy เพื่อลด Stress concentration ที่อาจทำให้ epoxy แตกร้าว</li><li><strong>ล้าง Solvent และขัด Break the glaze</strong> พื้นผิวที่หล่อ epoxy ไว้แล้ว ก่อนวางลงบนฐานราก เพื่อเพิ่มแรงยึดเกาะกับชั้นงวดรอบสอง (Secondary pour)</li><li><strong>ปรับระดับด้วย Vertical jackscrews</strong> ที่ตำแหน่ง Anchor bolt ทุกจุด ให้ได้ระนาบแม่นยำก่อนขันยึดและหล่องวดขั้นสุดท้าย</li></ol>
+<h2 id="h-shaft-alignment-ทำไม-straightedge-และ-dial-indicator-ไม่พอ">Shaft Alignment: ทำไม Straightedge และ Dial Indicator ไม่พอ</h2>
+<p>Shaft alignment (การตั้งศูนย์เพลา) เป็นตัวกำหนดอายุ Coupling, Bearing และ Mechanical Seal โดยตรง วิธีดั้งเดิมมีข้อจำกัดเชิงกลศาสตร์ 7 ประการ</p>
+<ol><li><strong>Indicator Bracket Sag</strong> — คานยึด dial indicator โก่งตัวตามน้ำหนักเมื่อระยะ span ของ Coupling กว้าง ทำให้ค่าที่อ่านคลาดเคลื่อน</li><li><strong>Reading errors</strong> — Parallax error และการอ่านสเกลหน้าปัดผิด</li><li><strong>Math errors</strong> — แปลงค่า TIR และคำนวณความหนา Shims ด้วยสูตรเรขาคณิตด้วยมือ</li><li><strong>เวลาติดตั้งและความยุ่งยาก</strong> — ต้องยึดฐานและเซ็ต Dial indicator หลายชุด ใช้เวลานาน</li><li><strong>Straightedge resolution ต่ำ</strong> — ละเอียดสูงสุดเพียงประมาณ <strong>4 mils (0.1 mm)</strong> ไม่พอสำหรับเครื่องหมุนเร็วสูง</li><li><strong>Dial indicator จำกัดที่ 0.4 mils (0.01 mm)</strong> — ขณะที่ Laser-optic ทำได้ <strong>0.04 mils (0.001 mm)</strong> แม่นกว่า 10 เท่า</li><li><strong>ติดตามการเคลื่อนที่ dynamic ไม่ได้</strong> — วัดได้เฉพาะสภาวะ Static/Cold ไม่เห็นการขยายตัวทางความร้อนขณะรันจริง</li></ol>
+<div class="tblwrap"><table><thead><tr><th>วิธีตั้งศูนย์</th><th>ความละเอียด</th><th>จุดอ่อนหลัก</th></tr></thead><tbody><tr><td>Straightedge / Feeler gauge</td><td>ประมาณ <strong>4.0 mils (0.100 mm)</strong></td><td>อาศัยสายตา · หยาบที่สุด</td></tr><tr><td>Dial Indicator Method</td><td>ประมาณ <strong>0.4 mils (0.010 mm)</strong></td><td>ต้องชดเชย Bracket Sag และคำนวณ Shims ด้วยมือ</td></tr><tr><td>Laser-optic Alignment</td><td><strong>0.04 mils (0.001 mm)</strong></td><td>ต้องมีความรู้เรื่อง Thermal growth และ Tolerance ของ Coupling</td></tr></tbody></table></div>
+<h2 id="h-alignment-tolerances-และ-running-tir-ที่เกิน-4-000-rpm">Alignment Tolerances และ Running TIR ที่เกิน 4,000 RPM</h2>
+<p>เกณฑ์ความคลาดเคลื่อนในการตั้งศูนย์ (Alignment tolerances) ไม่มีค่าเดียวที่ใช้ได้ทุกเครื่อง แต่แปรผันตามปัจจัยสามข้อ</p>
+<ul><li><strong>ชนิด Coupling</strong> — Gear, Disc, Elastomeric รองรับ Misalignment ได้ต่างกัน</li><li><strong>ความเร็วรอบเพลา (RPM)</strong> — ยิ่งรอบสูง เกณฑ์ยิ่งต้องเข้มงวด</li><li><strong>ระยะห่างระหว่างจุดยืดหยุ่น (Distance between flexing planes)</strong> ของ Coupling แบบ spacer</li></ul>
+<p>สำหรับปั๊มที่หมุนเกิน <strong>4,000 RPM</strong> เกณฑ์ Misalignment ต้องคิดจากสเกลตามความเร็วรอบ โดยอ้างอิงค่า Total Reverse Indicator Readings (TIR) ขณะเครื่องทำงาน (Running misalignment) ตามมาตรฐานอุตสาหกรรมปิโตรเคมี:</p>
+<p><strong>Maximum Allowed Running TIR = f(L, P, RPM)</strong></p>
+<p>โดย <strong>L</strong> คือระยะห่างระหว่างผืนระนาบยืดหยุ่น (Flexing planes) หรือระยะระหว่างศูนย์กลางฟันเฟือง (Tooth centers) บน Coupling · <strong>P</strong> คือระยะจากผืนระนาบยืดหยุ่นถึงจุดวัดค่า Indicator · <strong>RPM</strong> คือความเร็วรอบทำงานของเพลา การใช้ L และ P ร่วมกับ RPM ทำให้กำหนดพิกัดยอมรับของ Running TIR ได้ถูกต้อง และกันแรงกระทำ dynamic ส่วนเกินที่อาจลงบนเพลาปั๊ม</p>
+<h2 id="h-thermal-growth-และการตรวจยืนยันขณะเดินเครื่อง">Thermal Growth และการตรวจยืนยันขณะเดินเครื่อง</h2>
+<p>การตั้งศูนย์ที่สภาวะหยุดทำงาน (Cold/Offline condition) แม้วัดด้วยเลเซอร์แม่นยำแล้วก็ยังไม่พอ เพราะปั๊มและชุดขับเคลื่อนจะขยายตัวทางความร้อน (Thermal growth) ไม่เท่ากันเมื่อเข้าสู่สภาวะทำงาน การคำนวณและชดเชย Thermal growth จึงต้องทำเพื่อตั้งค่า Cold offset ให้เพลาปั๊มและเพลามอเตอร์อยู่ศูนย์ร่วมกันที่อุณหภูมิใช้งานจริง</p>
+<p><strong>Rules of thumb ใช้ไม่ได้ผลในสนาม</strong> — สำหรับปั๊มแบบ Foot-mounted ANSI และ ISO การประมาณจากอัตราส่วนความสูงตามอุณหภูมิที่เพิ่มขึ้นให้ผลคลาดเคลื่อนสูง เพราะแรงดึงรั้งจากระบบท่อ กระแสลมแวดล้อม การระบายความร้อนของโครงสร้าง และความร้อนที่ถ่ายลงฐานราก ล้วนบิดทิศทางการขยายตัวทางความร้อน และการคาดเดาด้วยสูตรอย่างง่ายมักล้มเหลว</p>
+<p>ทางออกของโรงงาน Reliability-focused คือ Laser-optic ชนิดรันไทม์ เช่นระบบ <strong>Permalign</strong> ที่ติดเลเซอร์ทรานส์ดิวเซอร์ไว้ที่แท่นรับเรือนปั๊มและเรือนมอเตอร์ แล้วบันทึกเวกเตอร์การเคลื่อนที่ในพิกัด 3 มิติ (X, Y, Z) ต่อเนื่องจากวินาทีแรกที่สตาร์ท (Cold start-up) จนถึงสมดุลความร้อน (Thermal equilibrium) ข้อมูลนี้ใช้ตั้งค่า Cold offset ได้แม่นยำ 100% และผลที่ได้คือ Inner ring กับ Outer ring ไม่เอียงตัดกัน (ไม่มี Edge loading) และ Seal face flutter หายไป ฟิล์มของเหลวระหว่างหน้าซีลจึงเสถียร</p>
+<h2 id="h-ภาพอธิบาย-12-หน้า">ภาพอธิบาย 12 หน้า</h2>
+<figure class="fig"><img src="img/pump-installation-alignment/p01.jpg" alt="ภาพอธิบายหน้า 1: แรงดึงรั้งจากระบบท่อที่ส่งผ่าน nozzle เข้าสู่เรือนปั๊ม" loading="lazy"><figcaption>ภาพอธิบายหน้า 1: แรงดึงรั้งจากระบบท่อที่ส่งผ่าน nozzle เข้าสู่เรือนปั๊ม</figcaption></figure>
+<figure class="fig"><img src="img/pump-installation-alignment/p02.jpg" alt="ภาพอธิบายหน้า 2: Casing warpage บิดเรือนปั๊มและทำให้แนวแกนลูกปืนเอียงตัดกัน" loading="lazy"><figcaption>ภาพอธิบายหน้า 2: Casing warpage บิดเรือนปั๊มและทำให้แนวแกนลูกปืนเอียงตัดกัน</figcaption></figure>
+<figure class="fig"><img src="img/pump-installation-alignment/p03.jpg" alt="ภาพอธิบายหน้า 3: Edge loading ที่ขอบเม็ดลูกปืนและฟิล์มน้ำมัน EHD ฉีกขาดจนเกิด Spalling" loading="lazy"><figcaption>ภาพอธิบายหน้า 3: Edge loading ที่ขอบเม็ดลูกปืนและฟิล์มน้ำมัน EHD ฉีกขาดจนเกิด Spalling</figcaption></figure>
+<figure class="fig"><img src="img/pump-installation-alignment/p04.jpg" alt="ภาพอธิบายหน้า 4: Seal face flutter ทำให้หน้าซีลสัมผัสแห้งและเกิดรอยครูด" loading="lazy"><figcaption>ภาพอธิบายหน้า 4: Seal face flutter ทำให้หน้าซีลสัมผัสแห้งและเกิดรอยครูด</figcaption></figure>
+<figure class="fig"><img src="img/pump-installation-alignment/p05.jpg" alt="ภาพอธิบายหน้า 5: Piping away ช่วง 10 ถึง 15 ฟุตสุดท้ายหลัง Grout และ Alignment ขั้นต้น" loading="lazy"><figcaption>ภาพอธิบายหน้า 5: Piping away ช่วง 10 ถึง 15 ฟุตสุดท้ายหลัง Grout และ Alignment ขั้นต้น</figcaption></figure>
+<figure class="fig"><img src="img/pump-installation-alignment/p06.jpg" alt="ภาพอธิบายหน้า 6: วัดระดับหน้าแปลน Discharge ด้วยเกณฑ์ 0.001 นิ้วต่อฟุตในสองทิศทางตั้งฉาก" loading="lazy"><figcaption>ภาพอธิบายหน้า 6: วัดระดับหน้าแปลน Discharge ด้วยเกณฑ์ 0.001 นิ้วต่อฟุตในสองทิศทางตั้งฉาก</figcaption></figure>
+<figure class="fig"><img src="img/pump-installation-alignment/p07.jpg" alt="ภาพอธิบายหน้า 7: ตรวจความขนานหน้าแปลน 0.010 นิ้ว และสลักเกลียวสอดผ่านได้ด้วยมือ" loading="lazy"><figcaption>ภาพอธิบายหน้า 7: ตรวจความขนานหน้าแปลน 0.010 นิ้ว และสลักเกลียวสอดผ่านได้ด้วยมือ</figcaption></figure>
+<figure class="fig"><img src="img/pump-installation-alignment/p08.jpg" alt="ภาพอธิบายหน้า 8: วัด Shaft deflection ด้วย Dial indicator ขณะขันสลักเกลียวหน้าแปลน" loading="lazy"><figcaption>ภาพอธิบายหน้า 8: วัด Shaft deflection ด้วย Dial indicator ขณะขันสลักเกลียวหน้าแปลน</figcaption></figure>
+<figure class="fig"><img src="img/pump-installation-alignment/p09.jpg" alt="ภาพอธิบายหน้า 9: โพรงอากาศใต้ Baseplate ทำให้เกิด Resonant vibration ขยายเกิน 2.5 เท่า" loading="lazy"><figcaption>ภาพอธิบายหน้า 9: โพรงอากาศใต้ Baseplate ทำให้เกิด Resonant vibration ขยายเกิน 2.5 เท่า</figcaption></figure>
+<figure class="fig"><img src="img/pump-installation-alignment/p10.jpg" alt="ภาพอธิบายหน้า 10: เปรียบเทียบ Cementitious Grout กับ Epoxy Grout เรื่อง Void และ Damping" loading="lazy"><figcaption>ภาพอธิบายหน้า 10: เปรียบเทียบ Cementitious Grout กับ Epoxy Grout เรื่อง Void และ Damping</figcaption></figure>
+<figure class="fig"><img src="img/pump-installation-alignment/p11.jpg" alt="ภาพอธิบายหน้า 11: ห้าขั้นตอนเตรียม Baseplate แบบ Pre-grouted รวมถึง Vertical jackscrews" loading="lazy"><figcaption>ภาพอธิบายหน้า 11: ห้าขั้นตอนเตรียม Baseplate แบบ Pre-grouted รวมถึง Vertical jackscrews</figcaption></figure>
+<figure class="fig"><img src="img/pump-installation-alignment/p12.jpg" alt="ภาพอธิบายหน้า 12: Laser-optic Alignment ละเอียด 0.04 mils และการชดเชย Thermal Growth แบบ Real-time" loading="lazy"><figcaption>ภาพอธิบายหน้า 12: Laser-optic Alignment ละเอียด 0.04 mils และการชดเชย Thermal Growth แบบ Real-time</figcaption></figure>
+<h2 id="h-field-checklist-ก่อนส่งมอบงานติดตั้ง">Field Checklist ก่อนส่งมอบงานติดตั้ง</h2>
+<ol><li>หน้าแปลน Discharge ได้ระดับไม่เกิน <strong>0.001 นิ้วต่อฟุต (ประมาณ 0.1 mm/m)</strong> ในสองทิศทางที่ทำมุม 90°</li><li>ความไม่ขนานของหน้าแปลน suction และ discharge ไม่เกิน <strong>0.010 นิ้ว (0.25 mm)</strong> ที่หน้าสัมผัสปะเก็น</li><li>สลักเกลียวหน้าแปลนสอดผ่านรูได้ด้วยมือทุกตัว · ขันแบบ Crisscross ตาม Torque และทา Anti-seize ทุกเกลียว</li><li>Shaft deflection ขณะขันสลักเกลียวมีค่า TIR ไม่เกิน <strong>0.002 นิ้ว (0.05 mm)</strong></li><li>มีท่อตรงก่อนหน้าแปลน suction อย่างน้อย <strong>5–10D</strong> และมี Pipe support รับน้ำหนักท่อเอง</li><li>Baseplate หล่องวดแบบ Zero-void · ตรวจไม่มี Void ใต้ขา และไม่มี Resonant vibration ที่ขยายเกิน <strong>2.5 เท่า</strong></li><li>ตั้งศูนย์ด้วย Laser-optic ที่ความละเอียด <strong>0.04 mils (0.001 mm)</strong> · สำหรับปั๊มเกิน <strong>4,000 RPM</strong> ยืนยัน Running TIR ตาม f(L, P, RPM)</li><li>ตั้งค่า Cold offset จากการชดเชย Thermal growth แล้วบันทึกค่าไว้เป็น Baseline ของเครื่อง</li><li>Temporary mechanical strainer ถูกถอดออกหลังล้างท่อ และ Drop-out spool piece ติดตั้งเรียบร้อย</li></ol>
+<h2 id="h-คำถามที่พบบ่อย">คำถามที่พบบ่อย</h2>
+<h3>ต้องใช้เกณฑ์อะไรตัดสินว่า Pipe Strain หมดไปแล้ว</h3>
+<p>ผ่านทั้งสามข้อ: หน้าแปลน Discharge ได้ระดับไม่เกิน 0.001 นิ้วต่อฟุต (ประมาณ 0.1 mm/m), ความไม่ขนานไม่เกิน 0.010 นิ้ว (0.25 mm), และขณะขันสลักเกลียวหน้าแปลนเพลาปั๊มโก่งไม่เกิน 0.002 นิ้ว (0.05 mm) TIR</p>
+<h3>ทำไมตั้งศูนย์ด้วย Laser แล้วยังต้องชดเชย Thermal Growth</h3>
+<p>เพราะการวัดทำที่สภาวะ Cold ทั้งที่เรือนปั๊มและมอเตอร์ขยายตัวไม่เท่ากันเมื่อร้อน วิธี Rules of thumb จากอัตราส่วนความสูงให้ผลคลาดเคลื่อนสูงจากอิทธิพลของท่อ ลมแวดล้อม และฐานราก จึงต้องวัดเวกเตอร์ 3 มิติขณะเดินเครื่องเพื่อตั้ง Cold offset</p>
+<h3>ปั๊มรอบสูงควรใช้ Tolerance ของ Alignment เท่าใด</h3>
+<p>ไม่มีค่าคงที่ ขึ้นกับชนิด Coupling, ความเร็วรอบ และระยะห่างระหว่างจุดยืดหยุ่น L · สำหรับปั๊มเกิน 4,000 RPM ให้ใช้ Running TIR ตามฟังก์ชันของ L, P และ RPM แทนการอ้างค่า TIR คงที่</p>
+<h2 id="h-แหล่งอ้างอิง">แหล่งอ้างอิง</h2>
+<ul><li>คู่มือแนวทางปฏิบัติทางวิศวกรรม: การติดตั้ง Centrifugal Pump ระบบท่อ ฐานรองรับ และการตั้งศูนย์เพลาเพื่อยืดอายุการใช้งานและเพิ่มค่า MTBF (ชุดเดียวกับภาพอธิบาย 12 หน้าในบทความนี้)</li><li>ANSI/API 610 / ISO 13709 — ข้อกำหนด Nozzle Load, Baseplate และ Alignment สำหรับ Centrifugal Pump</li><li>ตารางเทียบ Cementitious Grout กับ Epoxy Grout และขั้นตอน Pre-grouted Baseplate (Stay-Tru)</li><li>ข้อมูลสถิติ MTBF โรงงานทั่วไป 1.1 ถึง 3.9 ปี เทียบ Best-in-Class 8.6 ปี</li></ul>
+<figure class="poster"><a href="img/pump-installation-alignment.jpg" target="_blank" rel="noopener"><img src="img/pump-installation-alignment.jpg" alt="โปสเตอร์สรุป: ติดตั้ง Centrifugal Pump ให้อยู่ตัว: ฐานรองรับ ท่อ และการตั้งศูนย์เพลา" loading="lazy"></a><figcaption>โปสเตอร์สรุปบทความ — คลิกเพื่อเปิดรูปเต็ม</figcaption></figure>
+<!-- /prose -->
+<div class="authorbox">
+<div class="av">ป</div>
+<div>
+<h4>ปฏิภาณ สุขเสงี่ยม</h4>
+<p>Product Manager — EPS, Siamraj Public Company Limited — เขียนจากงานเลือกปั๊มและแก้ปัญหาหน้างานจริง</p>
+</div></div>
+<div class="cta-art">
+<h3>ให้ทีมวิศวกรช่วยตรวจระบบคุณไหม</h3>
+<p>ส่งข้อมูลท่อดูด ระดับน้ำ และอัตราการไหลมาให้ทีมวิศวกร FlowCore ตรวจ NPSH กับจุดทำงานให้ — ตอบกลับภายในวันทำการ</p>
+<a class="btn-art" href="../index.html#contact">ขอใบเสนอราคา</a>
+<a class="alt" href="../selector.html">ลองเลือกปั๊มเอง</a>
+</div>
+<div class="tags"><span>Installation</span><span>Baseplate</span><span>Grouting</span><span>Pipe Strain</span><span>Shaft Alignment</span><span>MTBF</span><span>การติดตั้ง &amp; ระบบท่อ</span></div>
+</article>
+<aside class="toc"><b>ในบทความนี้</b><a href="#h-ทำไมการติดตั้งจึงตัดสิน-mtbf-มากกว่าการเลือกปั๊ม">ทำไมการติดตั้งจึงตัดสิน MTBF มากกว่าการเลือกปั๊ม</a><a href="#h-pipe-strain-ทำลาย-bearing-และ-mechanical-seal-อย่างไร">Pipe Strain ทำลาย Bearing และ Mechanical Seal อย่างไร</a><a href="#h-centrifugal-pump-piping-checklist-10-ข้อ">Centrifugal Pump Piping Checklist 10 ข้อ</a><a href="#h-baseplate-void-และ-resonant-vibration">Baseplate, Void และ Resonant Vibration</a><a href="#h-cementitious-grout-หรือ-epoxy-grout">Cementitious Grout หรือ Epoxy Grout</a><a href="#h-shaft-alignment-ทำไม-straightedge-และ-dial-indicator-ไม่พอ">Shaft Alignment: ทำไม Straightedge และ Dial Indicator ไม่พอ</a><a href="#h-alignment-tolerances-และ-running-tir-ที่เกิน-4-000-rpm">Alignment Tolerances และ Running TIR ที่เกิน 4,000 RPM</a><a href="#h-thermal-growth-และการตรวจยืนยันขณะเดินเครื่อง">Thermal Growth และการตรวจยืนยันขณะเดินเครื่อง</a><a href="#h-ภาพอธิบาย-12-หน้า">ภาพอธิบาย 12 หน้า</a><a href="#h-field-checklist-ก่อนส่งมอบงานติดตั้ง">Field Checklist ก่อนส่งมอบงานติดตั้ง</a><a href="#h-คำถามที่พบบ่อย">คำถามที่พบบ่อย</a><a href="#h-แหล่งอ้างอิง">แหล่งอ้างอิง</a><div class="peers"><b>บทความในหมวดเดียวกัน</b><a href="coupling-shaft-fit-balancing.html">Coupling, Shaft Fit และ Dynamic Balancing: จุดที่ทำให้ปั๊มสั่นและพังซ้ำ</a></div></aside>
+</div>
+<section class="related"><div class="wrap"><h2>บทความที่เกี่ยวข้อง</h2><div class="rel-grid"><a class="relcard" href="coupling-shaft-fit-balancing.html"><span>การติดตั้ง &amp; ระบบท่อ</span><b>Coupling, Shaft Fit และ Dynamic Balancing: จุดที่ทำให้ปั๊มสั่นและพังซ้ำ</b></a><a class="relcard" href="pump-parts-upgrade.html"><span>อาการเสีย &amp; ซ่อมบำรุง</span><b>อัปเกรดชิ้นส่วนกล Centrifugal Pump: ลงทุนตรงไหนคืนทุนเร็วที่สุด</b></a><a class="relcard" href="npsh-cavitation-prevention.html"><span>NPSH &amp; Cavitation</span><b>Cavitation ใน Centrifugal Pump: อ่าน NPSHA ให้ถูกก่อนฟองไอจะกัด Impeller</b></a></div></div></section>
+
+<footer>
+  <div class="wrap">
+    <div class="fbottom" style="border-top:1px solid var(--line);margin-top:40px;padding:22px 0;font-size:13px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px">
+      <span>© 2026 Siamraj Public Company Limited · FlowCore</span>
+      <span>ตัวเลขเส้นโค้งอ้างอิงจากผลทดสอบผู้ผลิต · ควรยืนยันด้วยโปรแกรมเลือกปั๊ม</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

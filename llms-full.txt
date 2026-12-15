@@ -1986,6 +1986,602 @@ Angular Contact Ball Bearing และ Deep Groove Radial Ball Bearing ใช้
 - คู่มือวิศวกรรม: การเลือกและการใช้งาน Bearing ใน Centrifugal Pump (ชุดเดียวกับภาพอธิบาย 12 หน้าในบทความนี้)
 
 ==============================================================================
+SOURCE: guru/coupling-shaft-fit-balancing.html  ·  MARKDOWN: md/guru/coupling-shaft-fit-balancing.md
+==============================================================================
+---
+slug: coupling-shaft-fit-balancing
+title: Coupling, Shaft Fit และ Dynamic Balancing: จุดที่ทำให้ปั๊มสั่นและพังซ้ำ
+description: ปั๊มกลุ่ม Bad actors เพียง 7% กินงบซ่อมถึง 60% และค่าซ่อมต่อครั้งสูงถึง $5,600–$10,287 บทความนี้รวมตารางเลือก Coupling, พิกัด Shaft Fit ISO k5/j6 คู่ C3 Clearance, เกณฑ์ Laser Alignment 0.04 mils และ Pipe Strain ไม่เกิน 0.002 นิ้ว พร้อมภาพอธิบาย 12 หน้า
+cluster: install
+cluster_label: การติดตั้ง & ระบบท่อ
+primary_query: เลือก Coupling และตั้ง Shaft Fit อย่างไรให้ปั๊มไม่สั่น
+cover: img/coupling-shaft-fit-balancing.jpg
+tags: Coupling, Shaft Fit, Dynamic Balancing, Runout, Vibration
+order: 59
+date_published: 2026-12-15
+date_modified: 2026-12-15
+author: ปฏิภาณ สุขเสงี่ยม
+role: Product Manager — EPS, Siamraj Public Company Limited
+---
+Coupling (ข้อต่อเพลา) ทำหน้าที่ยิ่งกว่าการส่ง Torque — มันกำหนดว่า Misalignment, Unbalance และแรงแกนจะไปลงที่ Bearing กับ Mechanical Seal มากแค่ไหน บทความนี้สรุปการเลือก Disc Pack หรือ Diaphragm แทน Gear, การคุม Shaft Fit ตาม ISO k5/j6 คู่กับ C3 Clearance, และการตั้ง Laser Alignment ที่ 0.04 mils พร้อมค่า Pipe Strain ไม่เกิน 0.002 นิ้ว
+
+## ตารางตัดสินใจ: Coupling, Shaft Fit และ Alignment
+
+ตารางแรกเทียบ Rigid กับ Flexible ตามเกณฑ์ที่หน้างานใช้ตัดสินจริง ตารางที่สองแยกข้อเสียของ Flexible แต่ละชนิด และตารางที่สามจับคู่ชนิดปั๊มกับสิ่งที่ต้องกำหนดในแบบ
+
+| เกณฑ์ | Rigid Coupling | Flexible Coupling |
+|---|---|---|
+| ชดเชย Misalignment (การเยื้องศูนย์) | ไม่ได้เลย ต้องตั้งศูนย์ให้ตรง 100% ถ้าเยื้องจะเกิด Bending Stress มหาศาล | ชดเชยได้ทั้ง Angular (แนวมุม) · Parallel (แนวขนาน) · Axial (แนวแกน) |
+| แรงแนวแกน | ส่งแรงแกนและ Bending Load ทั้งหมดเข้าเพลาและ Bearing โดยตรง ทำให้ Thrust Bearing รับภาระหนัก | ยอมให้เคลื่อนตัวแนวแกนหรือดูดซับแรงดัน ไม่ส่งต่อไปถึง Thrust Bearing |
+| Lubrication | ไม่ต้องใช้จารบี | ขึ้นกับชนิด: Mechanically flexible ต้องอัดจารบี · Material-flexible ไม่ต้อง |
+| งานบำรุงรักษา | ตัว Coupling ดูแลน้อย แต่ Bearing และ Mechanical Seal พังบ่อยถ้าตั้งศูนย์ไม่ได้ตามมาตรฐาน | ชนิด Non-lubricated บำรุงรักษาต่ำที่สุด · ชนิด Lubricated ต้องหยอดจารบีตามรอบ |
+| งานที่เหมาะ | ปั๊มแนวตั้งเฉพาะทาง เช่น Vertical Turbine Pump หรือ Vertical Hollow-Shaft Motor ที่ใช้ Self-releasing Coupling | ปั๊มกระบวนการแนวนอนทั้ง ANSI และ API 610 |
+
+| ชนิด Flexible Coupling | กลุ่ม | ต้องหล่อลื่น | จุดเสี่ยงที่ทำให้อายุปั๊มสั้น |
+|---|---|---|---|
+| Gear Coupling | Mechanically flexible (ฟันสไลด์ผ่าน Clearance) | ต้องอัดจารบีสม่ำเสมอ | Gear Tooth Frictional Lockup ส่งแรงแกนลง Thrust Bearing · จารบีแยกชั้นจากแรงเหวี่ยง |
+| Elastomeric | Material-flexible (ยางใน Compression หรือ Shear) | ไม่ต้อง | Rubber Aging ตามอุณหภูมิและสารเคมี · รับ Torque และรอบสูงไม่ไหว · Permanent Deformation |
+| Disc Pack | Material-flexible (แผ่นโลหะซ้อนบาง) | ไม่ต้องตลอดอายุ | ไม่มีชิ้นส่วนสึกภายใน · ส่งแรงแกนต่ำ · รอยร้าวเห็นได้จาก Vibration Monitoring |
+| Diaphragm | Material-flexible (ไดอะแฟรมโลหะ) | ไม่ต้องตลอดอายุ | เลือกใช้กับปั๊ม High-Speed / High-Duty ที่มากกว่า 4,000 RPM |
+
+| ชนิดปั๊ม | สภาวะใช้งาน | Coupling ที่แนะนำ | Shaft Fit และ Clearance | Alignment และ Balancing |
+|---|---|---|---|---|
+| Horizontal End-Suction (ANSI / API 610) | อุณหภูมิและความดันปานกลางถึงสูง เดินเครื่องต่อเนื่อง 24/7 | Disc Pack Coupling (Non-lubricated) | เพลา ISO k5 / j6 · ตลับลูกปืน C3 | Laser-optic 0.04 mils · Pipe Strain ≤ 0.002 นิ้ว TIR |
+| High-Speed / High-Duty (> 4,000 RPM) | รอบสูงมาก แรงบิดสูง ต้องการความน่าเชื่อถือสูงสุด | Diaphragm หรือ Metallic Disc Pack | เพลา ISO k5 · ตลับลูกปืน C3 · Hub ฟิตแน่นตามแบบ | Laser-optic ชดเชย Thermal Growth · TIR ตาม f(L, P, RPM) |
+| Vertical Turbine / Hollow-Shaft Motor | ปั๊มแนวตั้ง บ่อน้ำ ถังเก็บสารเคมีใต้ดิน | Rigid / Self-releasing Coupling สำหรับ Hollow-shaft | เพลา ISO j6 สำหรับ Thrust Bearing ชุดบน | ตั้งศูนย์แนวตั้ง รักษาความขนานของหน้าแปลนมอเตอร์กับปั๊ม |
+| Heavy-Duty Double Suction / Axially Split | อัตราการไหลสูง มีแรงรัศมีและแรงแกนผสม | Disc Pack ขนาดใหญ่ (Power-dense) | เพลา ISO k5 / K5 · ตรวจความเรียวและความเบี้ยวเพลา | Dynamic Balancing ใบพัด (ปลายใบพัดต่างกัน ≤ 2 mm) · Laser-optic |
+
+## ภาพอธิบาย 12 หน้า
+
+![ภาพอธิบายหน้า 1: ช่างและวิศวกรตรวจ Coupling ที่สึกหรอพร้อมรอย Fretting บนเพลา](img/coupling-shaft-fit-balancing/p01.jpg)
+
+![ภาพอธิบายหน้า 2: ตำแหน่ง Coupling ในชุดขับ ตั้งแต่ Motor ถึง Bearing และ Mechanical Seal](img/coupling-shaft-fit-balancing/p02.jpg)
+
+![ภาพอธิบายหน้า 3: Rigid Coupling ส่ง Bending Moment เข้าตลับลูกปืนเมื่อเพลาเยื้องศูนย์](img/coupling-shaft-fit-balancing/p03.jpg)
+
+![ภาพอธิบายหน้า 4: Flexible Coupling ชดเชย Angular, Parallel และ Axial Misalignment](img/coupling-shaft-fit-balancing/p04.jpg)
+
+![ภาพอธิบายหน้า 5: Gear Coupling และกลไก Gear Tooth Frictional Lockup ที่ดัน Thrust Bearing](img/coupling-shaft-fit-balancing/p05.jpg)
+
+![ภาพอธิบายหน้า 6: Elastomeric Coupling เสื่อมสภาพแบบ Rubber Aging และ Permanent Deformation](img/coupling-shaft-fit-balancing/p06.jpg)
+
+![ภาพอธิบายหน้า 7: Disc Pack กับ Diaphragm ใช้การงอของแผ่นโลหะและคืนตัวแนวแกน](img/coupling-shaft-fit-balancing/p07.jpg)
+
+![ภาพอธิบายหน้า 8: Shaft Fit หลวมเกินไป เกิด Slippage และ Fretting Corrosion บนผิวเพลา](img/coupling-shaft-fit-balancing/p08.jpg)
+
+![ภาพอธิบายหน้า 9: Shaft Fit แน่นเกินไป Inner Ring ขยายตัวบดบัง Internal Clearance จน Seizure](img/coupling-shaft-fit-balancing/p09.jpg)
+
+![ภาพอธิบายหน้า 10: วัดเพลาด้วย Outside Micrometer สองแนว 90 องศา สามตำแหน่งตลอดความยาว](img/coupling-shaft-fit-balancing/p10.jpg)
+
+![ภาพอธิบายหน้า 11: Dynamic Balancing Rotor และตรวจความกว้างปลายใบพัดให้ต่างกันไม่เกิน 2 มิลลิเมตร](img/coupling-shaft-fit-balancing/p11.jpg)
+
+![ภาพอธิบายหน้า 12: Laser-optic Alignment พร้อมตรวจ Soft Foot และ Pipe Strain ที่หน้าแปลน](img/coupling-shaft-fit-balancing/p12.jpg)
+
+## ทำไม Coupling ถึงกำหนด MTBF ไม่ใช่แค่อุปกรณ์ส่ง Torque
+
+Coupling (ข้อต่อเพลา) ถูกมองข้ามเพราะอยู่ระหว่างเครื่องสองตัวที่ดูเหมือนทำงานแยกกัน แต่ภาระที่มันรับคือ Misalignment จาก Thermal Growth ของเพลา แรงดึงจากท่อ (Pipe Strain) และความคลาดเคลื่อนจากการติดตั้ง ทั้งสามอย่างนี้ไม่หายไปไหน — ถ้า Coupling ดูดซับไม่ได้ มันจะส่งกลายเป็น Bending Moment เข้าไปที่ Bearing Inner Ring กับ Outer Ring จนสูญเสียความร่วมศูนย์ เกิด Edge Loading ที่ขอบเม็ดลูกปืน และไปทำลาย Mechanical Seal ตามมา
+
+ตัวเลขจากงานวิเคราะห์ความล้มเหลวในอุตสาหกรรมปิโตรเคมีวางน้ำหนักเรื่องนี้ไว้ชัด:
+
+- กว่า **70%** ของเหตุการณ์ Unscheduled Downtime (ปั๊มหยุดโดยไม่ได้วางแผน) มาจากความเสียหายของ Mechanical Seal
+- ทุก **1 ดอลลาร์** ของงบซ่อมบำรุงเครื่องจักรหมุน มีถึง **50 เซนต์** ที่หมดไปกับปัญหาซีลรั่ว
+- ค่าใช้จ่ายซ่อมปั๊มต่อเหตุการณ์ (Repair Cost per Failure Event) อยู่ที่ **$5,600** ในโรงงานที่ปั๊มเฉลี่ย 29 HP (ประชากรประมาณ 400 เครื่อง) และ **$10,287** ในโรงงานที่ปั๊มเฉลี่ย 73 HP (ประมาณ 2,754 เครื่อง)
+- ปั๊มกลุ่ม Bad Actors ที่พังเกิน **3 ครั้งต่อปี** มีเพียง **7%** ของจำนวนปั๊มทั้งหมด แต่กินงบซ่อมปั๊มถึง **60%**
+- โรงงานแบบเดิมมี MTBF ราว **0.5–1 ปี** (ค่าเฉลี่ยที่พบคือ 1.1 · 2.7 · 3.9 ปี) ขณะที่โรงงาน Best-of-Class ซึ่งเลือก Coupling ถูกต้อง จัดการ Shaft Fit และตั้งศูนย์ด้วยเลเซอร์ ทำได้ **3–4 ปี** และสูงสุด **8.6 ปี**
+
+แปลว่าการลงทุนเรื่อง Coupling, พิกัดเพลา และ Alignment ไม่ใช่ค่าใช้จ่ายเพื่อความเรียบร้อย แต่เป็นการซื้อ MTBF ตรง ๆ และควรเริ่มที่ปั๊ม 7% ที่พังซ้ำก่อน
+
+## Rigid กับ Flexible: ใครส่งอะไรเข้า Bearing
+
+Rigid Coupling ยึดเพลาทั้งสองเป็นชิ้นเดียวอย่างสมบูรณ์ มันจึงไม่ชดเชย Angular, Parallel หรือ Axial Misalignment ได้เลยแม้แต่นิดเดียว เมื่อเกิดการเยื้องจากการติดตั้ง การขยายตัวทางความร้อน หรือ Pipe Strain Coupling จะส่ง Bending Load และแรงปฏิกิริยาก้อนใหญ่เข้าไปที่ Bearing Inner Ring และ Outer Ring จนความร่วมศูนย์หาย และเกิด Edge Loading ที่ขอบเม็ดลูกปืน ตามมาด้วย Mechanical Seal รั่ว
+
+Flexible Coupling ถูกออกแบบให้มีความยืดหยุ่นในตัวเองเพื่อรับความคลาดเคลื่อนทั้งสามแบบ และลดการถ่ายโอนภาระภายนอกไปยังชุด Bearing แต่ไม่ได้แปลว่าซื้อแล้วจบ — ยังต้องตั้งศูนย์ให้อยู่ในเกณฑ์ที่ความเร็วรอบกำหนดอยู่ดี เพราะ Coupling ทำหน้าที่ "ดูดซับ" ไม่ใช่ "แก้" การเยื้องศูนย์ที่เกินพิกัดของมัน
+
+หลักการเลือกที่ตรงไปตรงมา:
+
+- ปั๊มกระบวนการแนวนอน (Horizontal End-Suction หรือ Axially Split Case) ต้องใช้ Flexible Coupling เป็นข้อกำหนดมาตรฐาน ไม่ใช่ทางเลือก
+- Rigid Coupling เหมาะกับโครงสร้างปั๊มแนวตั้งเฉพาะทาง เช่น Vertical Turbine Pump หรือ Hollow-Shaft Vertical Motor ซึ่งออกแบบให้ Thrust Bearing อยู่ที่มอเตอร์ด้านบน ใช้ Self-releasing Anti-reverse Rotation Coupling เชื่อมเพลาปั๊ม
+- ห้ามใช้ Rigid Coupling กับปั๊มแนวนอนโดยหวังว่าจะประหยัด เพราะค่า Bearing และ Seal ที่จะพังตามมาแพงกว่า Coupling หลายเท่า
+
+## Gear, Elastomeric, Disc Pack, Diaphragm: ข้อเสียที่ต้องรู้ก่อนเลือก
+
+Flexible Coupling แบ่งเป็นสองกลุ่มตามกลไกการชดเชย คือ Mechanically Flexible ที่อาศัยระยะห่างเชิงกล และ Material-Flexible ที่อาศัยการยืดหยุ่นของเนื้อวัสดุ โรงงานที่เน้น Reliability ได้ทยอยเปลี่ยนจาก Gear และ Elastomeric ไปเป็น Disc Pack กับ Diaphragm ด้วยเหตุผลข้อเสียเป็นตัวกำหนด
+
+**Gear Coupling** จุดเด่นคือ Power-Dense ส่ง Torque ได้สูงมากในขนาดกะทัดรัด แต่ต้องอาศัยฟันเฟืองสไลด์ถูผ่าน Clearance จึงต้องอัดจารบีเป็นรอบ ข้อเสียที่กัดอายุปั๊มมีสามข้อ:
+
+1. **Gear Tooth Frictional Lockup** — เมื่อ Torque สูง แรงเสียดทานที่ฟันเฟืองเพิ่มจน Coupling ล็อกตัวเชิงแกน ไม่ยอมยืดหดตาม Thermal Expansion ของเพลา แรงดันแนวแกนทั้งหมดจึงไหลตรงไปที่ Thrust Bearing จนร้อนและพังฉับพลัน
+2. **จารบีแยกชั้น (Oil Separation / Bleed)** — แรงเหวี่ยงที่รอบสูงแยกน้ำมันพื้นฐานออกจากสารเพิ่มความหนา ฟันเฟืองขาดฟิล์ม เกิดการสึกหรอและกัดกร่อนเร็ว
+3. **ขัดกับเป้าหมายการเดินเครื่องต่อเนื่อง** — ต้องหยุดเครื่องเพื่ออัดจารบี ขณะที่โรงงานยุคใหม่ต้องการเดิน 3–5 ปีโดยไม่หยุดพัก
+
+**Elastomeric Coupling** ไม่ต้องหล่อลื่น แต่ยางเสื่อมตามอุณหภูมิ ไอสารเคมี และน้ำมัน (Rubber Aging) ทำให้แข็งและแตกร้าว รับ Torque สูงหรือรอบสูงไม่ได้เพราะยางฉีกหรือเสียรูปถาวร (Permanent Deformation) ซึ่งกลายเป็น Unbalance ชุดใหม่ในระบบ
+
+**Disc Pack และ Diaphragm Coupling** ใช้การงอของแผ่นโลหะบางซ้อนกัน (Flexing of Metal Elements) โดยไม่มีชิ้นส่วนที่สไลด์ถูซ้ำ ๆ จึงไม่ต้องหล่อลื่นเลยตลอดอายุ ส่งแรงกระแทกแนวแกนไปที่ Thrust Bearing น้อยมาก และถ้ามีความเค้นสะสมจะเห็นเป็นรอยร้าวบนแผ่นโลหะก่อนพัง ซึ่งจับได้ด้วย Vibration Monitoring — จุดนี้คือความต่างระหว่าง "พังโดยมีสัญญาณ" กับ "พังโดยไม่ทันตั้งตัว"
+
+## Shaft Fit: หลวมก็พัง แน่นก็พัง
+
+Shaft Fit (พิกัดความเผื่อการสวมเพลา) คือปัจจัยพื้นฐานที่กำหนดความร่วมศูนย์ของชุดหมุน ถ้าผิดพลาดแม้ไมครอนเดียว Coupling ที่ดีที่สุดก็ช่วยไม่ได้
+
+**หลวมเกินไป (Loose Fit / Under-sized Shaft):** Bearing Inner Ring หรือ Coupling Hub ไม่ยึดแน่นกับเพลา เกิด Slippage ระดับไมครอนซ้ำ ๆ ทุกครั้งที่สตาร์ต กลายเป็น Fretting Corrosion (รอยกัดกร่อนสีแดงหรือดำตามผิวเพลา) ผิวเพลาสึกจนเสียทรง เกิด Unbalance ใหม่และ Mechanical Seal รั่วตามมา
+
+**แน่นเกินไป (Over-Interference / Over-sized Shaft):** การสวมอัดด้วยความแน่นเกินกำหนดทำให้ Inner Ring ขยายตัวทางรัศมี (Radial Expansion) และไปกิน Radial Internal Clearance ของตลับลูกปืน ถ้าผู้ใช้เลือกตลับลูกปืน Normal Clearance (CN) แทนที่จะเป็น C3 เมื่อปั๊มเดินและเพลาขยายตามความร้อน ระยะวิ่งจะเหลือศูนย์ (Zero Running Clearance) เม็ดลูกปืนขัดถู เกิด Micro-Spalling ความร้อนพุ่ง และตามด้วย Catastrophic Bearing Seizure
+
+| รายการ | ค่า/เกณฑ์ | ใช้ตรวจอะไร |
+|---|---|---|
+| Shaft Fit — Radial Ball Bearing | ISO k5 หรือ j6 | เพลาตรงจุดติดตั้งตลับลูกปืน |
+| Shaft Fit — Angular Contact Thrust Bearing | ISO k5 หรือ j6 | คู่กับ C3 Clearance เสมอ |
+| Shaft Fit — ตลับลูกปืนรับแรงผสมในปั๊มเฉพาะทาง | ISO K5 | ให้ Interference พอดี ไม่หลวมจน Fretting และไม่แน่นจน Clearance หมด |
+| Shaft Fit — Thrust Bearing ปั๊มแนวตั้ง (ชุดบน) | ISO j6 | สมดุลระหว่างการรับแรงแกนกับการขยายตัว |
+| พิกัดที่ต้องเทียบรายจุด | g6 · h6 · h5 · j5 · j6 · k5 | ตรวจกับตาราง ISO และแบบวิศวกรรมก่อนประกอบทุกครั้ง |
+| Internal Clearance | C3 จับคู่กับเพลาแบบแน่น (k5) | กัน Zero Running Clearance จาก Radial Expansion |
+| การวัดเพลา | Outside Micrometer ที่สอบเทียบ · 2 แนวตัดกัน 90° · 3 ตำแหน่ง | ตรวจ Taper และ Out-of-Roundness |
+| อุณหภูมิอบ/ต้มประกอบ | ไม่เกิน 110–120 °C · ห้ามใช้เปลวไฟลนโดยตรง | กัน Bearing เสียรูป |
+| Bearing Cage Polyamide (P-suffix) | ห้ามเกิน 100 °C (212 °F) เด็ดขาด | กันรังหมอนเสื่อมสภาพและเสียทรง |
+| Chamfer / Undercut | ตรวจ OD/ID Chamfer และ Undercut ก่อนสวม | กันขอบคมบาด O-ring ของ Mechanical Seal และกัน Hub หรือ Sleeve ดันเพลาจนโก่ง |
+
+## Dynamic Balancing: ลบ Unbalance ที่ต้นกำเนิด
+
+Rotor Unbalance และ Shaft Misalignment คือสาเหตุอันดับหนึ่งและอันดับสองของแรงสั่นสะเทือนที่ทำลายล้าง Centrifugal Pump ความไม่สมดุลของใบพัด (Impeller Unbalance) มาจากการสึกหรอ (Wear) และจากขั้นตอนการหล่อหรือการขึ้นรูป (Casting Core Shift) ซึ่งต้องแก้ที่ชุด Rotor ก่อนประกอบกลับ
+
+เกณฑ์เชิงมิติที่ตรวจได้ง่ายที่สุดคือความกว้างของปลายใบพัด (Vane Dimensions at Impeller Outlet) ทุกช่องต้องเท่ากัน โดยต่างกันไม่เกิน **0.08 นิ้ว (2 มิลลิเมตร)** ถ้ามากกว่านั้นจะเกิด Hydraulic Unbalance กดให้แรงสั่นสะเทือนสูงตลอดทั้งช่วงเดินเครื่อง และ Dynamic Balancing แก้ไม่ได้เพราะต้นเหตุไม่ใช่การกระจายมวล
+
+ชุด Rotor Assembly ต้องผ่าน Dynamic Balancing ที่โรงซ่อมตามมาตรฐาน ISO 1940-1 ก่อนประกอบทุกครั้ง โดยทั่วไปปั๊มกระบวนการกำหนด Balance Quality Grade ที่ G6.3 และปั๊มรอบสูงหรือใบพัดเบาจะเข้มที่ G2.5 ค่าความไม่สมดุลที่ยอมรับได้ต่อมวล Rotor คำนวณจากรอบทำงาน:
+
+| Balance Quality Grade (ISO 1940-1) | Permissible e_per ที่ 1,500 rpm | Permissible e_per ที่ 3,600 rpm | ลักษณะงานที่มักกำหนด |
+|---|---|---|---|
+| G2.5 | 15.9 g·mm/kg | 6.6 g·mm/kg | ปั๊มความเร็วสูง ใบพัดเบา Turbine |
+| G6.3 | 40.1 g·mm/kg | 16.7 g·mm/kg | ปั๊มกระบวนการทั่วไปและ Impeller ปั๊มน้ำ ANSI / API 610 |
+| G16 | 101.9 g·mm/kg | 42.4 g·mm/kg | งานทั่วไปไม่กังวลแรงสั่นสะเทือน |
+| G40 | 254.6 g·mm/kg | 106.1 g·mm/kg | งานหยาบ ชิ้นส่วนประกอบไม่ละเอียด |
+
+ค่า e_per คิดจาก e_per = 9549 × G ÷ n (g·mm/kg โดย n เป็น rpm) ดังนั้นปั๊มยิ่งรอบสูง ระดับ G เดียวกันจะยอมให้ความไม่สมดุลต่อมวลน้อยลงตามรอบ
+
+## Shaft Alignment: 0.04 mils คือเกณฑ์ของโรงงาน Reliability
+
+โรงงานที่มุ่ง Reliability ได้ยกเลิกการทาบสายตาและการใช้ Dial Indicator แบบดั้งเดิม แล้วใช้ Laser-optic Shaft Alignment 100% เพราะผลต่างความแม่นยำไม่ใช่แค่ปรับปรุงเล็กน้อย
+
+| วิธีตั้งศูนย์ | ความคลาดเคลื่อนสูงสุด | ข้อจำกัด |
+|---|---|---|
+| Straightedge / สายตา | 4 mils | เห็นได้แค่ Parallel Misalignment คร่าว ๆ |
+| Dial Indicator (Rim & Face) | 0.4 mils | มีปัญหา Bar Sag ของขาจับ และอ่านค่าตีความต่างกัน |
+| Laser-optic Alignment | 0.04 mils | ตัด Human Error และ Bar Sag ออก |
+
+สำหรับปั๊มที่รอบสูงกว่า **4,000 RPM** เกณฑ์ Alignment ต้องคำนวณจากความเร็วรอบ ไม่ใช่ใช้ค่าเดียวทั้งโรงงาน โดยใช้วิธีอ้างอิงแนวทางปิโตรเคมี: TIR_max = f(L, P, RPM) เมื่อ L คือระยะระหว่างระนาบยืดหยุ่นของ Coupling (หรือระยะระหว่างศูนย์กลางฟันเฟือง Coupling) และ P คือระยะจากขาด้านหน้าของ Driver ถึงระนาบยืดหยุ่นของ Coupling ยิ่ง RPM สูง ค่า TIR_max ที่ยอมรับได้ยิ่งลดลงสู่ระดับ sub-mil
+
+อีกสองเรื่องที่ทำปั๊มพังสม่ำเสมอและมักถูกข้าม:
+
+- **Soft Foot** — ขามอเตอร์ลอยไม่แนบแท่น เมื่อขัน Hold-down Bolt แรงขันจะดึงขาลงและบิด Bearing Housing ไปด้วย รูเสื้อ Bearing ออกจากทรงกลม (Out-of-Round Bore) แล้วบังคับให้ Inner และ Outer Ring เอียงในร่องแทร็ก เกิด Internal Raceway Angular Misalignment และ Edge Loading วิธีแก้คือคลายทีละขา ตรวจด้วยเลเซอร์ แล้วชิมด้วยสแตนเลส ห้ามซ้อนเกิน **4–5 แผ่นต่อขา**
+- **Pipe Strain** — ก่อนตั้งศูนย์ขั้นสุดท้าย ต้องต่อท่อดูดและท่อส่งเข้ากับหน้าแปลนปั๊มด้วยสลักเกลียว จับ Dial Indicator ที่คอเพลาปั๊ม แล้วขันสลักหน้าแปลนตามลำดับไขว้ (Crisscross) ด้วยประแจปอนด์ ค่าเบี่ยงเบนของเพลาต้องไม่เกิน **0.002 นิ้ว (0.05 mm) TIR** ถ้าเกิน ตัดแต่งดัดท่อใหม่ ห้ามใช้ปั๊มเป็นตัวดึงท่อ
+
+ปั๊มอุณหภูมิสูงยังต้องคำนวณการชดเชย Thermal Growth หรือใช้ระบบตรวจติดตามขณะเดินเครื่อง เช่น Permalign เพื่อยืนยันว่าเพลาตรงกันจริงที่อุณหภูมิทำงาน ไม่ใช่ตอนที่ปั๊มยังเย็นอยู่
+
+## Field Checklist ก่อนประกอบกลับ
+
+1. ระบุชนิดปั๊มแล้วเลือก Coupling ตามตาราง: ปั๊มแนวนอนใช้ Disc Pack หรือ Diaphragm · ปั๊มแนวตั้งใช้ Rigid / Self-releasing ตามแบบ
+2. ตรวจว่า Coupling ที่ได้ไม่ใช่ Gear Coupling ที่ต้องอัดจารบี และไม่มีชิ้นส่วน Mechanically Flexible ในปั๊มเดินต่อเนื่อง 24/7
+3. วัดขนาดเพลาด้วย Outside Micrometer 2 แนว 90° และ 3 ตำแหน่ง เปรียบกับตาราง ISO g6 / h6 / h5 / j5 / j6 / k5 ให้ได้ Interference ตามแบบ
+4. Deep Groove Radial Ball Bearing ต้องเป็น C3 เมื่อจับคู่กับเพลา k5 · ห้ามใช้ Normal Clearance (CN)
+5. ประกอบด้วยความร้อนไม่เกิน 110–120 °C · Bearing รัง Polyamide (P-suffix) ห้ามเกิน 100 °C (212 °F) · ห้ามเปลวไฟลน
+6. ตรวจความกว้างปลายใบพัดทุกช่องต่างกันไม่เกิน 0.08 นิ้ว (2 mm) และผ่าน Dynamic Balancing ตาม ISO 1940-1 ที่ระดับ Grade ของงานนั้น
+7. ตั้งศูนย์ด้วย Laser-optic ที่ 0.04 mils · ตรวจ Soft Foot (ชิมไม่เกิน 4–5 แผ่นต่อขา) · ค่า Pipe Strain ≤ 0.002 นิ้ว (0.05 mm) TIR · ปั๊มเกิน 4,000 RPM ให้ใช้เกณฑ์ TIR_max = f(L, P, RPM)
+
+## คำถามที่พบบ่อย
+
+### ปั๊มแนวนอนใช้ Rigid Coupling ได้ไหม
+
+ไม่ได้ Rigid Coupling ไม่ชดเชย Misalignment ได้เลย การเยื้องที่เกิดจาก Thermal Growth หรือ Pipe Strain จะกลายเป็น Bending Load เข้า Bearing โดยตรง ปั๊มแนวนอน ANSI และ API 610 จึงต้องใช้ Flexible Coupling โดยเลือก Disc Pack หรือ Diaphragm สำหรับงานเดินต่อเนื่อง
+
+### Shaft Fit k5 ต้องคู่กับ C3 เสมอหรือเปล่า
+
+ใช่ เพราะการสวมเพลาแบบแน่นทำให้ Inner Ring ขยายตัวทางรัศมีและกิน Radial Internal Clearance ไปแล้ว ถ้าใช้ตลับลูกปืน Normal Clearance (CN) เมื่อเพลาร้อนจะเหลือ Zero Running Clearance เม็ดลูกปืนขัดถู เกิด Micro-Spalling แล้วล็อก ตัวเลขที่ต้องจำคือการวัด 2 แนว 90° และ 3 ตำแหน่ง ก่อนเทียบตาราง ISO
+
+### ตั้งศูนย์ด้วยเลเซอร์แม่นยำแค่ไหนถึงเรียกว่าผ่าน
+
+Laser-optic ให้ความแม่นยำถึง 0.04 mils เทียบกับ Dial Indicator ที่ราว 0.4 mils และการทาบสายตาที่คลาดได้ถึง 4 mils แต่เกณฑ์ยอมรับจริงต้องดูที่ RPM ถ้าเกิน 4,000 RPM ให้คำนวณ TIR_max = f(L, P, RPM) และต้องผ่านเงื่อนไข Pipe Strain ≤ 0.002 นิ้ว (0.05 mm) TIR ก่อนปิดงาน
+
+## แหล่งอ้างอิง
+
+- API 610 / ISO 13709 — ข้อกำหนด Coupling, Shaft Fit และ Alignment สำหรับปั๊มกระบวนการ
+- ISO 1940-1 — Balance Quality Requirements for Rotors in a Constant (Rigid) State
+- Bloch, H.P. — Pump Handbook: กฎ Pipe Strain 0.002 นิ้ว TIR และแนวทาง Alignment หน้างาน
+- คู่มือวิศวกรรม: การเลือก Coupling, Shaft Fit และ Dynamic Balancing (ชุดเดียวกับภาพอธิบาย 12 หน้าในบทความนี้)
+
+==============================================================================
+SOURCE: guru/hydraulic-selection-reliability.html  ·  MARKDOWN: md/guru/hydraulic-selection-reliability.md
+==============================================================================
+---
+slug: hydraulic-selection-reliability
+title: เลือกคุณสมบัติทางชลศาสตร์เพื่อยืดอายุปั๊ม: BEP, NPSH และสภาวะวิกฤต
+description: ปั๊มที่ได้ MTBF 8.6 ปี กับปั๊มที่ได้เพียง 1.1–3.9 ปี ต่างกันที่ใบข้อมูล: NPSHa/NPSHr ต้องเกิน 1.3, Suction Specific Speed ไม่ควรเกิน 11,000–12,000 และ Minimum Flow ต้องเป็นเกณฑ์ทางกล บทความนี้รวมตารางเกณฑ์ตัวเลขและภาพอธิบาย 12 หน้า
+cluster: sizing
+cluster_label: เลือกปั๊ม & Hydraulics
+primary_query: เลือกคุณสมบัติทางชลศาสตร์ของปั๊มอย่างไรให้ทน
+cover: img/hydraulic-selection-reliability.jpg
+tags: Hydraulic Selection, BEP, NPSH, Specific Speed, Reliability
+order: 54
+date_published: 2026-12-15
+date_modified: 2026-12-15
+author: ปฏิภาณ สุขเสงี่ยม
+role: Product Manager — EPS, Siamraj Public Company Limited
+---
+ปั๊มที่ได้ MTBF 8.6 ปี กับปั๊มที่ได้เพียง 1.1–3.9 ปี มีจุดต่างตั้งแต่ใบข้อมูล ไม่ใช่ตอนซ่อม: จุดใช้งานต้องใกล้ BEP, NPSHa/NPSHr ต้องเกิน 1.3, Suction Specific Speed ไม่ควรเกิน 11,000–12,000 และ Minimum Flow ต้องเป็นเกณฑ์ทางกล
+
+## จุดใช้งานคือจุดตัดของสองเส้นโค้ง ไม่ใช่ค่าในใบข้อมูล
+
+ปั๊มหอยโข่งไม่ได้เดินที่อัตราการไหลกับ Head ตามที่เขียนไว้ในใบเสนอราคา แต่เดินที่จุดตัดระหว่างเส้นโค้งสมรรถนะของปั๊ม (Head-Capacity Curve หรือ H-Q Curve) กับเส้นโค้งความต้านทานของระบบ (System-Head Curve) เสถียรภาพทางกลจะดีที่สุดเมื่อจุดตัดนี้อยู่ใกล้จุดประสิทธิภาพสูงสุด (Best Efficiency Point: BEP) ถ้าคำนวณความต้านทานระบบคลาดเคลื่อน หรือเผื่อ Margin มากเกินไป จุดใช้งานจะเบี่ยงออกจาก BEP ทันที และแรงดันกับทิศทางการไหลภายในเรือนปั๊มจะกลายเป็นแรงรัศมี (Radial Thrust) กับแรงแกน (Axial Thrust) ที่ไม่สมดุล ถ่ายเทความเค้น (Stress) ลงสู่เพลา ตลับลูกปืน และ Mechanical Seal
+
+ดังนั้นงานเลือกคุณสมบัติทางชลศาสตร์ (Hydraulic Selection) จึงไม่ใช่แค่ทำให้ Capacity และ Head ผ่าน แต่คือการกำหนดรายละเอียดตั้งแต่ขั้นระบุข้อกำหนด (Specification) เพื่อขจัดแรงกระทำพลศาสตร์ (Dynamic Hydraulic Forces) ที่จะทำลายชิ้นส่วนหลัก โรงงานจำนวนมากมี MTBF เพียง 1.1, 2.7 หรือ 3.9 ปี เพราะปล่อยรายละเอียดเหล่านี้เป็นค่า Default ของผู้ขาย
+
+| พารามิเตอร์ที่เลือกตอนระบุข้อกำหนด | ผลที่ได้ | ผลข้างเคียงต่อความน่าเชื่อถือ |
+|---|---|---|
+| ออกแบบให้ NPSHr ต่ำด้วยการขยาย Impeller Eye (ทางเข้าใบพัด) | NPSHr ลดลง | ประสิทธิภาพรวมลด, ดันค่า Suction Specific Speed สูงเกิน 11,000–12,000, เสี่ยง Suction Recirculation ที่อัตราไหลต่ำ |
+| เล็มเส้นผ่านศูนย์กลางใบพัด (Impeller Diameter Trim) | ปรับ Head ลงได้ง่าย | ปั๊มที่ Specific Speed สูงจะประสิทธิภาพตกมาก, เส้นโค้ง H-Q แบนลง, จุดใช้งานไม่เสถียร, แรงรัศมีตกค้าง |
+| เดินเครื่องนอกจุด BEP หรือหรี่วาล์วด้านส่ง (Discharge Throttling) | ปรับอัตราการไหลได้ทันที | เกิด Fluid Turbulence และ Flow Separation, แรงรัศมีและแรงแกนผันผวน, เพลาโก่งตัว (Shaft Deflection), หน้าซีลเผยอ |
+| ปล่อยระยะห่างแหวนกันสึก (Wear Ring Clearance) กว้างขึ้นตามการสึก | ไม่ต้องลงทุนทันที | เกิด Internal Recirculation จากด้านส่งกลับด้านดูด, สูญเสียเฮด; เคสปั๊มกระบวนการ 230 kW สูญเสียพลังงานเพิ่มขึ้นถึง 150 kW |
+| ระยะห่างปลายใบพัดกับ Cutwater แคบเกินไป | เรือนปั๊มกะทัดรัดขึ้น | พัลส์แรงดันที่ความถี่ Vane-pass Frequency และคลื่นกระแทกทางเสียง, เรือนสั่นสะเทือน, Fatigue สะสมในตลับลูกปืน |
+
+## Specific Speed และ Suction Specific Speed: ตัวเลขที่บอกว่าใบพัดจะสร้างปัญหาไหม
+
+ค่าความเร็วรอบจำเพาะทางดูด (Suction Specific Speed: `N_ss`) เป็นตัวชี้วัดว่าทางเข้าใบพัดถูกออกแบบมาอย่างไร และเป็นตัวที่ทำให้ปั๊มเงียบหรือดังเมื่อลดอัตราการไหล การคำนวณใช้ค่าที่จุด BEP ของใบพัดขนาดสูงสุด
+
+`N_ss = n × √Q ÷ (NPSHr)^0.75`
+
+โดย `n` คือความเร็วรอบหน่วย RPM, `Q` คืออัตราการไหลหน่วย GPM และ `NPSHr` คือเฮดสุทธิทางดูดที่ปั๊มต้องการหน่วยฟุต เมื่อใบพัดถูกออกแบบให้ `N_ss` สูงกว่า 11,000–12,000 (US Units) ขนาดทางเข้าใบพัดจะต้องขยายใหญ่เป็นพิเศษ ทางเข้าที่กว้างเกินไปทำให้ของเหลวบริเวณขอบใบพัดแยกตัวได้ง่ายเมื่ออัตราการไหลลดลงต่ำกว่าจุด BEP ผลคือย่านการเดินเครื่องที่ปราศจากการไหลวนกลับ (Recirculation-Free Operating Window) แคบลงอย่างมาก
+
+| ดัชนี | เกณฑ์ | ผลเมื่อเกินเกณฑ์ |
+|---|---|---|
+| Suction Specific Speed (`N_ss`) | ไม่เกิน 11,000–12,000 US Units | ทางเข้าใบพัดใหญ่เกิน, เกิด Suction Recirculation ที่อัตราไหลต่ำ, NPSHr พุ่งสูง |
+| Specific Speed (`N_s`) ของปั๊มพลังงานสูง | ต่ำกว่า 1,300 (Head เกิน 900 ฟุต หรือ 274 เมตร ต่อสเตจ) | เข้าข่ายบังคับใช้กฎระยะห่าง Cutwater แบบเข้มงวด |
+| Suction Energy Ratio | ไม่เกิน 1.3 | ต้องมีหลักฐานการทดสอบการปฏิบัติตามมาตรฐาน (Proof of Compliance) |
+| กำลังปั๊ม | ไม่เกิน 500 แรงม้า (373 kW) | ต้องมี Proof of Compliance เรื่อง NPSH Margin |
+| อุณหภูมิของเหลว | ไม่ต่ำกว่า -50 °F (-45 °C) | ต้องมี Proof of Compliance เรื่อง NPSH Margin |
+
+ทั้ง `N_ss` และ `N_s` ต้องถูกตรวจคู่กัน เพราะปั๊ม Head สูงเกิน 900 ฟุตต่อสเตจที่มี `N_s` ต่ำกว่า 1,300 จะถูกบังคับเรื่องระยะห่างปลายใบพัดกับ Cutwater เป็นพิเศษ
+
+## NPSH Margin เท่าไหร่จึงเรียกว่าพอ
+
+ระยะเผื่อเฮดสุทธิทางดูด (NPSH Margin) คือผลต่างระหว่าง NPSHa ที่ระบบท่อหาให้ กับ NPSHr ที่ปั๊มต้องการ
+
+`NPSH Margin = NPSHa − NPSHr`
+
+สำหรับงานทั่วไป NPSHa ต้องมากกว่า NPSHr เสมอ แต่สำหรับปั๊มที่มีพลังงานทางดูดสูง (High Suction Energy) อัตราส่วน `NPSHa / NPSHr` ที่มากกว่า 1.3 ถือเป็นข้อบังคับตาม API 610 ซึ่งกำหนดให้ผู้ขายต้องส่ง Proof of Compliance เมื่อปั๊มมีกำลังเกิน 500 แรงม้า (373 kW), ทำงานกับของเหลวเย็นจัดต่ำกว่า -50 °F (-45 °C) หรือมี Suction Energy Ratio สูงกว่า 1.3
+
+เมื่อ NPSH Margin ไม่พอ ฟองไอน้ำจะก่อตัวและยุบตัวรุนแรงจนเป็นคาวิเทชัน (Cavitation) ตารางต่อไปนี้คือแนวทางแก้ที่แยกตามอาการ ไม่ใช่แก้ที่ปลายเหตุ
+
+| อาการที่พบ | สาเหตุรากทางชลศาสตร์ | การแก้ไขทางวิศวกรรม |
+|---|---|---|
+| เสียงดังคล้ายกรวดวิ่ง, สั่นสะเทือนสูง, Head ตก | NPSH Margin ไม่พอ (NPSHa < NPSHr) ทำให้ฟองไอน้ำก่อตัวและยุบตัว | ยกอุณหภูมิหรือระดับของเหลวในถังดูด, ลดแรงเสียดทานในท่อดูดด้วยการขยายขนาดท่อ, เล็มใบพัดหรือเปลี่ยนปั๊มให้เหมาะ |
+| มีฟองอากาศหรือก๊าซปนเข้าในระบบดูด | ก๊าซรั่วทางปะเก็นหรือซีล, ระบบท่อดูดรั่ว, ท่อจมน้ำสั้นเกินไป | ติดตั้ง Gas Separation Chamber ในถังทางดูด, ตรวจซีลและปะเก็น, ต่อความยาวท่อดูดลงในถัง |
+| Mechanical Seal อายุสั้นมาก | ปั๊มเกิด Cavitation, Suction Recirculation หรือ Discharge Recirculation ทำให้เพลาผันผวนและโก่งตัว | เพิ่มความต้านทานระบบ (Orifice หรือ Throttle Valve), ลดความเร็วรอบ, ปรับการไหลทางดูดให้เรียบ |
+| ตลับลูกปืนและแหวนกันสึกสึกเร็ว | ระยะห่างแหวนกันสึกกว้างเกิน หรือแรงสั่นสะเทือนที่ Vane-pass Frequency | อัปเกรดเป็น DuPont Vespel® CR-6100 พร้อมลด Clearance 50% และปรับ Radial Gap ปลายใบพัด |
+
+## Suction Recirculation กับ Minimum Flow: สองเกณฑ์ที่ผู้ขายต้องแยกให้ชัด
+
+Suction Recirculation คือสภาวะที่ของเหลวที่ทางเข้าใบพัด (Impeller Inlet) แยกตัวและหมุนวนย้อนออกจากปากทางดูด ผลคือแรงดันผันผวน เสียงคล้ายกรวดวิ่ง และแรงสั่นสะเทือนย่านความถี่ต่ำ (Low Frequency Vibration) ที่ทำลายตลับลูกปืน แหวนกันสึก และหน้าซีลพร้อมกัน สาเหตุรากมาจากใบพัดที่มีค่า `N_ss` สูงเกินเกณฑ์ความปลอดภัย
+
+ในใบข้อมูล (Data Sheet) มีค่าอัตราการไหลต่ำสุดสองค่าที่หน้าตาเหมือนกันแต่ความหมายต่างกัน
+
+- **อัตราการไหลต่ำสุดที่อนุญาตเนื่องจากอุณหภูมิ (Thermal Minimum Allowable Flow):** คำนวณเพื่อกันไม่ให้พลังงานที่สูญเสียกลายเป็นความร้อนสะสมจนของเหลวในเรือนปั๊มถึงจุดเดือด (Vaporization) เป็นเกณฑ์ทางกายภาพขั้นต่ำที่สุด
+- **อัตราการไหลต่ำสุดที่อนุญาตเนื่องจากแรงกลและการหมุนวน (Mechanical / Recirculation-Induced Minimum Allowable Flow):** สูงกว่าเกณฑ์ทางอุณหภูมิอย่างมาก กำหนดเพื่อหลีกเลี่ยงแรงสั่นสะเทือน พัลส์แรงดัน และแรงรัศมีจาก Suction Recirculation และ Discharge Recirculation
+
+เวลาเทียบใบเสนอราคาหรือ Bid Tabulation ให้ตรวจสี่ข้อนี้ทุกครั้ง: 1) บังคับให้ผู้ขายระบุว่า Minimum Allowable Flow ที่เสนอมาจากเกณฑ์ Thermal หรือ Recirculation-induced Mechanical; 2) บันทึกอัตราการไหลต่ำสุดสำหรับการเดินต่อเนื่องที่เกิน 1,000 ชั่วโมงต่อปี; 3) ปฏิเสธข้อเสนอที่ `N_ss` เกิน 11,000–12,000 เว้นแต่มี Recirculation Test Curves ยืนยัน; 4) ดูว่าผู้ขายระบุ NPSHr ที่พุ่งสูงขึ้นเมื่อเกิด Suction Recirculation ที่อัตราไหลต่ำหรือไม่
+
+ถ้ากระบวนการต้องเดินที่อัตราไหลต่ำมากเป็นเวลานาน ปั๊มหอยโข่งมาตรฐานจะตกอยู่ในสภาวะ Recirculation อย่างเลี่ยงไม่ได้ ทางออกคือเปลี่ยนเทคโนโลยีปั๊ม เช่นปั๊มเกียร์ความเร็วสูง (High-Speed Geared Pump) อย่าง Sundyne ซึ่งใช้ Open 3D Impeller หมุนด้วยความเร็วสูงจนสร้าง Head สูงได้ที่อัตราการไหลต่ำ หรือปั๊มพิโทต์ทิวบ์ (Pitot Tube Pump) อย่าง Roto-Jet® ที่แปลงพลังงานความเร็วเป็นแรงดันผ่านท่อนิ่ง Pickup Tube และขจัดแรงรัศมีกับการหมุนวนของเหลวได้
+
+## นอก BEP: เบี่ยงซ้าย เบี่ยงขวา และราคาของมัน
+
+การเบี่ยงจุดใช้งานออกจาก BEP ไม่ว่าจะเดินทางซ้าย (Low Flow) หรือทางขวา (High Flow) ของเส้นโค้งสมรรถนะ ล้วนสร้างแรงพลศาสตร์ทางชลศาสตร์ที่ทำลายหน้าซีลและลด Fatigue Life ของตลับลูกปืน ปลายทางของทั้งสองทางคือ เพลาโก่งตัว (Shaft Deflection) → หน้าสัมผัส Mechanical Seal เผยอและรั่ว → ตลับลูกปืนรับภาระเกินกำหนด สถิติจากโรงงานปิโตรเคมีระบุว่าปัญหาจาก Mechanical Seal คิดเป็น 70% ของสาเหตุการเสียของปั๊มทั้งหมด และคิดเป็นค่าใช้จ่าย 50 เซนต์ในทุก ๆ 1 ดอลลาร์ของการซ่อมบำรุงเครื่องจักรหมุน
+
+| ด้านที่เบี่ยงออกจาก BEP | กลไกทางชลศาสตร์ | ผลที่ตามมา |
+|---|---|---|
+| ทางซ้าย (Low Flow) | Suction/Discharge Recirculation, พัลส์แรงดัน, Fluid Turbulence | แรงรัศมี (Radial Thrust) พุ่งสูง, เพลาโก่งตัวเข้าหาเรือนปั๊ม, ซีลเผยอ |
+| ทางขวา (High Flow) | Cavitation เพราะ NPSHa < NPSHr, แรงดันตก, การกัดกร่อนรุนแรง | อัตราการไหลเกินขีดจำกัดทางโครงสร้าง, เรือนปั๊มและใบพัดสึกกร่อน |
+
+การปรับอัตราการไหลมีสองวิธีหลักที่ผลต่างกันคนละขั้ว
+
+| วิธีปรับอัตราการไหล | กลไก | ผลข้างเคียงที่ต้องยอมรับ |
+|---|---|---|
+| หรี่วาล์วด้านส่ง (Discharge Valve Throttling) | เพิ่มความต้านทานของระบบจนเส้นโค้ง System-Head สูงขึ้น บังคับปั๊มถอยซ้ายจาก BEP | สูญเสียพลังงานไฟฟ้าเปล่าประโยชน์, แรงรัศมีมหาศาลกระทำต่อใบพัดและผลักเพลาให้โก่ง |
+| ชุดควบคุมความเร็วรอบมอเตอร์ (Variable Frequency Drive: VFD) | เปลี่ยนเส้นโค้ง H-Q โดยตรงตามกฎ Affinity Laws เป็นวิธีประหยัดพลังงานสูงสุด | ขดลวดมอเตอร์ร้อนขึ้นถึง 40% ต้อง De-rate มอเตอร์ลง 10–15%, เกิด Stray Current ในเพลาและตลับลูกปืน |
+
+ข้อแลกเปลี่ยนของ VFD ไม่ได้อยู่แค่มอเตอร์ ถ้าระยะสายไฟระหว่าง VFD กับมอเตอร์ยาวเกิน 35–65 ฟุต (10–20 เมตร) แรงดันสะท้อนจะทำลายฉนวนขดลวด และ Input Filter แม้ช่วยลดฮาร์มอนิกแต่ทำให้แรงดันตก 5–10% มอเตอร์จึงทำงานที่ 90–95% ของแรงดันปกติ ส่วน Common Mode Voltage ยังเหนี่ยวนำกระแสผ่านฟิล์มน้ำมันในตลับลูกปืน เกิด Micro-electric Discharge กัด Raceway จนเป็นด่าง (Fluting) ต้องแก้ด้วย Rotor Grounding Brush หรือ Insulated Coating ที่ Outer Ring
+
+## ความเร็วรอบ หล่อลื่น และ Alignment: เกณฑ์ที่เปลี่ยนเมื่อเกิน 4,000 RPM
+
+ปั๊มที่ 1,800 หรือ 3,600 RPM อาจใช้เกณฑ์ทั่วไปได้ แต่เมื่อความเร็วรอบเกิน 4,000 RPM ต้องใช้เกณฑ์พึ่งพาความเร็วรอบเต็มรูปแบบ ค่า Alignment Tolerance ต้องคำนวณจาก TIR ขณะรันเครื่องตามความเร็วรอบและ Coupling Span (`L`) และบังคับใช้ Laser-Optic Alignment ส่วนระยะห่างจาก Critical Speed ต้องมี Margin of Safety 15–25% เพราะเมื่อเข้าใกล้เรโซแนนซ์ อัตราการขยายการสั่นสะเทือน (Vibration Amplification) จะพุ่งเกิน 2.5 เท่า
+
+| เกณฑ์ | ค่าที่กำหนด | สิ่งที่ต้องทำ |
+|---|---|---|
+| `dn` (Bore mm × RPM) | เกิน 80,000 | ห้ามใช้ Sealed Bearing แบบ Lubed-for-life ในปั๊มกระบวนการที่เดินต่อเนื่อง |
+| `dn` | เกิน 300,000 | เลิกใช้ Grease Lubrication แล้วเปลี่ยนเป็น Oil Lubrication |
+| `ndm` หรือรับ Axial Load สูง | เกิน 300,000 | ติดตั้ง Directed Oil Mist Lubrication |
+| Viscosity Ratio (`κ = ν / ν₁`) | ขั้นต่ำ > 1.0, เป้าหมาย > 1.5 | สร้างฟิล์ม Elastohydrodynamic ที่สมบูรณ์ กัน Skidding |
+
+## Cutwater, Wear Ring และ Spiral Grooving: รายละเอียด milimetroที่กำหนดอายุ
+
+ระยะห่างรัศมี (Radial Clearance) ระหว่างปลายใบพัดกับลิ้นกั้นเป็นตัวกำหนดขนาดของพัลส์แรงดันที่ความถี่ Vane-pass Frequency และเป็นตัวที่ทำให้เรือนปั๊มสั่นสะเทือนจนตลับลูกปืนเกิด Fatigue สะสม กฎนี้บังคับใช้กับปั๊มพลังงานสูงที่มี Head เกิน 900 ฟุต (274 เมตร) ต่อสเตจ และมี `N_s` ต่ำกว่า 1,300
+
+| รายการ | ค่าที่กำหนด | เหตุผล |
+|---|---|---|
+| ระยะปลายใบพัดกับ Diffuser Vane Tip | ไม่น้อยกว่า 4% ของรัศมีใบพัด | ลดพัลส์แรงดันในปั๊มแบบดิฟฟิวเซอร์ |
+| ระยะปลายใบพัดกับ Cutwater Tip | ไม่น้อยกว่า 6% ของรัศมีใบพัด | ลดพัลส์แรงดันในปั๊มแบบโวลูต |
+| ขยายระยะเพิ่มได้ | สูงสุด 16% ของรัศมีใบพัด | ไม่ทำให้ประสิทธิภาพทางชลศาสตร์ลดลง |
+| ความหนาปลาย Cutwater | ไม่น้อยกว่า 3/8 นิ้ว (11 มม.) | กันปลายลิ้นสึกหรือแตก |
+| Cutwater ของ Double Volute | วางตรงข้ามกัน 180° | หักล้าง Radial Load สองด้าน |
+| ความต่างความแข็งแหวนกันสึกโลหะ | อย่างน้อย 150 BHN | กันการจับติดแน่น (Galling) |
+| Spiral Grooving ที่แหวนตัวที่อ่อนกว่า | ร่องขวา กว้าง 3/32 นิ้ว (2.2 มม.) ลึก 1/32 นิ้ว (0.7 มม.) พิตช์ 8 มม. (3 ร่องต่อนิ้ว) | ผลักของเหลวและเศษออกจาก Clearance |
+| DuPont Vespel® CR-6100 | ลด Clearance ได้ 50% หรือมากกว่าจากเกณฑ์ API 610 | ไม่เสี่ยง Seizure, ลดการรั่วไหลวนกลับภายใน |
+
+กรณีปั๊มกระบวนการ 230 kW ที่ระยะห่างแหวนกันสึกกว้างขึ้นตามการสึก พลังงานที่สูญเสียเพิ่มขึ้นถึง 150 kW ตัวเลขนี้เกิดจาก Internal Recirculation ที่ไหลจากด้านส่งกลับไปด้านดูดโดยตรง การเปลี่ยนไปใช้แหวนกันสึกคอมโพสิต PFA เสริมเส้นใยคาร์บอนแบบ Vespel® CR-6100 จึงให้ผลสองทางทั้งลด Clearance และลดการรั่วไหลวนกลับ
+
+## ANSI B73 หรือ API 610: เรือนปั๊มกับ Nozzle Load คือตัวตัดสิน
+
+ปั๊ม ANSI B73 เป็นปั๊มกระบวนการเคมีทั่วไปที่ยึดแบบยึดฐาน (Foot Mount) เรือนปั๊มหนาต่ำ รับแรงจากท่อ (Nozzle Loads) ได้จำกัด เมื่อร้อนหรือมีแรงเค้นจากท่อเรือนจะบิดตัวจนเพลาเสียศูนย์ (Misalignment) และตลับลูกปืนชำรุด ขณะที่ API 610 ทั้ง end-suction OH2 และ between-bearing BB2 ใช้เรือนหนา ยึดแบบแนวศูนย์กลาง (Centerline Mount) และปลดปล่อยการขยายตัวทางความร้อนได้สมดุล
+
+| หัวข้อ | ANSI B73 | API 610 (OH2 / BB2) |
+|---|---|---|
+| การยึด | Foot Mount | Centerline Mount |
+| ความหนาของเรือนปั๊ม | ต่ำ | หนาและทน Nozzle Load |
+| พฤติกรรมเมื่อร้อนหรือมีแรงเค้นจากท่อ | เรือนปั๊มบิดตัว เพลาเสียศูนย์ | ปลดปล่อยการขยายตัวทางความร้อนได้สมดุล |
+| งานที่เหมาะ | กระบวนการเคมีทั่วไป | สภาวะวิกฤต ปิโตรเคมี พลังงานสูง |
+
+ข้อกำหนดทางกายภาพที่ต้องระบุตอนจัดซื้อตาม API 610: หน้าแปลนด้านดูดและด้านส่งต้องมี Flange Rating เท่ากัน และหน้าแปลนด้านดูดต้องทนแรงดันไฮโดรสแตติกไม่ต่ำกว่าการทดสอบแรงดันของเรือนปั๊ม, ท่อข้อต่อนิปเปิลทุกตัวต้องเป็น Schedule 160 เป็นอย่างน้อย, รูเปิดที่ไม่ได้ใช้งานต้องเชื่อมซีล (Seal Weld), ส่วน Vent และ Drain ที่มีวาล์วต้องเชื่อมแบบ Socket-welded หรือ Butt-welded โดยบังคับ Butt-weld เมื่อแรงดันออกแบบเกิน 1,000 psi (6,900 kPa) ใช้วาล์ว Class 800 ขึ้นไป และ Socket weld ต้องทำ Bridge Weld ให้สมบูรณ์
+
+ถ้าโรงงานมีปั๊ม ANSI เดิมและไม่อยากเปลี่ยนทั้งชุดเป็น API 610 การอัปเกรดเป็น Upgraded Medium Duty (ANSI Plus®) เป็นทางออกที่คุ้มค่า เพราะเปลี่ยนมาใช้ Magnetic Shaft Seal ปิดผนึกห้องตลับลูกปืน ติดตั้ง Expansion Chamber, Magnetic Oil Plug และ Sight Window ระดับน้ำมัน ซึ่งยืด MTBF จากเฉลี่ย 1.1–3.9 ปี ไปสู่เป้าหมาย 8.6 ปีได้
+
+## ท่อดูดและ Alignment: งานติดตั้งที่ตัดสินว่า NPSH Margin มีจริง
+
+ค่า NPSH Margin จะไม่มีความหมายถ้าท่อดูดส่งของเหลวเข้า Impeller Eye แบบปั่นป่วน รายการตรวจรับงานท่อต่อไปนี้จึงผูกกับตัวเลขทุกข้อ
+
+| รายการ | เกณฑ์ | วิธีตรวจ |
+|---|---|---|
+| Piping Away | 10–15 ฟุต (3–5 เมตร) สุดท้าย | ประกอบและเชื่อมไฟกับหน้าแปลนหลังปั๊ม Grouted และตั้งศูนย์เบื้องต้นแล้ว |
+| ระดับหน้าแปลนด้านส่ง | คลาดเคลื่อนไม่เกิน 0.001 นิ้ว/ฟุต (~0.1 มม./เมตร) | วัดสองแนวตั้งฉาก 90° |
+| ความขนานของหน้าแปลน | ไม่เกิน 0.010 นิ้ว (0.25 มม.) ที่ผิวปะเก็น | ตรวจระหว่างหน้าแปลนท่อกับหน้าแปลนปั๊ม |
+| ความร่วมศูนย์ (Concentricity) | สลักเกลียวหน้าแปลนสอดด้วยมือได้โดยไม่ต้องงัด | ตรวจด้วยมือ |
+| การรองรับท่อ | ท่อมีตัวรับน้ำหนักเอง ไม่ถ่าย Pipe Stress เข้าเรือนปั๊ม | ตรวจ Pipe Support |
+| การขันโบลท์ | ขันตามรูปแบบกากบาท (Crisscross) ด้วยแรงบิดที่ถูกต้อง และทา Anti-seize | ใช้ Torque Wrench |
+| การโก่งตัวของเพลาขณะขันโบลท์ | ไม่เกิน 0.002 นิ้ว (0.05 มม.) TIR | Dial Indicator แบบ Face and Rim |
+| Drop-out Spool และ Temporary Strainer | มี Spool ถอดได้ที่ท่อดูด และต้องถอด Cone Strainer ออกเมื่อระบบสะอาด | ตรวจก่อนปิดงาน |
+| ระยะจมของท่อดูด (ปั๊มแนวตั้ง) | ตามเกณฑ์ Submergence ของ Suction Bell | วัดระดับน้ำจม |
+
+## ภาพอธิบาย 12 หน้า
+
+![ภาพอธิบายหน้า 1: จุดตัด H-Q Curve กับ System-Head Curve](img/hydraulic-selection-reliability/p01.jpg)
+
+![ภาพอธิบายหน้า 2: จุดใช้งานเบี่ยงซ้ายและขวาจาก BEP](img/hydraulic-selection-reliability/p02.jpg)
+
+![ภาพอธิบายหน้า 3: พารามิเตอร์ทางชลศาสตร์กับอายุตลับลูกปืนและซีล](img/hydraulic-selection-reliability/p03.jpg)
+
+![ภาพอธิบายหน้า 4: สูตร Suction Specific Speed กับ Impeller Eye](img/hydraulic-selection-reliability/p04.jpg)
+
+![ภาพอธิบายหน้า 5: Suction Recirculation ที่อัตราไหลต่ำ](img/hydraulic-selection-reliability/p05.jpg)
+
+![ภาพอธิบายหน้า 6: NPSH Margin กับ Proof of Compliance](img/hydraulic-selection-reliability/p06.jpg)
+
+![ภาพอธิบายหน้า 7: Minimum Flow เกณฑ์ Thermal กับ Mechanical](img/hydraulic-selection-reliability/p07.jpg)
+
+![ภาพอธิบายหน้า 8: VFD กับความร้อนมอเตอร์และกระแสในตลับลูกปืน](img/hydraulic-selection-reliability/p08.jpg)
+
+![ภาพอธิบายหน้า 9: Cutwater Clearance กับ Vane-pass Frequency](img/hydraulic-selection-reliability/p09.jpg)
+
+![ภาพอธิบายหน้า 10: Wear Ring Clearance กับ Spiral Grooving](img/hydraulic-selection-reliability/p10.jpg)
+
+![ภาพอธิบายหน้า 11: ANSI B73 Foot Mount เทียบ API 610 Centerline Mount](img/hydraulic-selection-reliability/p11.jpg)
+
+![ภาพอธิบายหน้า 12: การตรวจท่อดูดและ Alignment ก่อนเดินเครื่อง](img/hydraulic-selection-reliability/p12.jpg)
+
+## คำถามที่พบบ่อย
+
+### NPSH Margin เท่าไหร่จึงเรียกว่าพอ
+
+ต้องมี NPSHa มากกว่า NPSHr เสมอ และสำหรับปั๊ม High Suction Energy ต้องมี `NPSHa / NPSHr` มากกว่า 1.3 ตาม API 610 พร้อม Proof of Compliance เมื่อกำลังเกิน 500 แรงม้า (373 kW), ของเหลวต่ำกว่า -50 °F (-45 °C) หรือ Suction Energy Ratio สูงกว่า 1.3
+
+### Minimum Flow ที่ผู้ขายระบุมาเชื่อถือได้แค่ไหน
+
+ต้องให้ผู้ขายระบุว่าเป็นค่า Thermal หรือ Recirculation-induced Mechanical เพราะค่าทางกลสูงกว่าทางอุณหภูมิอย่างมาก และต้องมีค่าสำหรับการเดินต่อเนื่องเกิน 1,000 ชั่วโมงต่อปี ถ้าปั๊มมี `N_ss` เกิน 11,000–12,000 ควรขอ Recirculation Test Curves ก่อนอนุมัติ
+
+### ทำไมใบพัดทางเข้าใหญ่ที่ลด NPSHr ถึงทำให้ปั๊มเสียงดัง
+
+เพราะการขยาย Impeller Eye ดันค่า `N_ss` เกิน 11,000–12,000 ของเหลวจึงแยกตัวที่ขอบทางเข้าเมื่ออัตราการไหลต่ำกว่า BEP เกิด Suction Recirculation เป็นพัลส์แรงดันและแรงสั่นสะเทือนย่านความถี่ต่ำที่ทำลายใบพัด แหวนกันสึก และ Mechanical Seal
+
+## แหล่งอ้างอิง
+
+- API 610 / ISO 13709 — ข้อกำหนด NPSH Margin, หน้าแปลน, Vent/Drain และ Nozzle Load สำหรับปั๊มกระบวนการ
+- DuPont Vespel® CR-6100 — ข้อมูลวัสดุแหวนกันสึกคอมโพสิต PFA เสริมเส้นใยคาร์บอน
+- Sundyne (High-Speed Geared Pump) และ Roto-Jet® (Pitot Tube Pump) — ทางเลือกสำหรับงาน Low Flow, High Head
+- คู่มือวิศวกรรมการเลือกคุณสมบัติทางชลศาสตร์เพื่อยืดอายุปั๊มและการบริหารจัดการสภาวะวิกฤต (ชุดเดียวกับภาพอธิบาย 12 หน้าในบทความนี้)
+
+==============================================================================
+SOURCE: guru/lubricant-selection-application.html  ·  MARKDOWN: md/guru/lubricant-selection-application.md
+==============================================================================
+---
+slug: lubricant-selection-application
+title: เลือกสารหล่อลื่นและวิธีจ่าย: ISO VG, ความหนืด และเทคนิคจ่ายขั้นสูง
+description: เกรด ISO VG 68 ที่ยังคงความหนืดขณะทำงานไม่ต่ำกว่า 13 cSt และจารบีที่ใช้ได้ถึง dn 300,000 คือเกณฑ์พื้นฐานของ Rolling Element Bearing ในบทความนี้มีตารางเปรียบเทียบระบบจ่ายน้ำมัน ค่า Kappa และข้อห้ามหน้างานที่ทำให้ตลับลูกปืนเสียก่อนกำหนด
+cluster: troubleshoot
+cluster_label: อาการเสีย & ซ่อมบำรุง
+primary_query: เลือกสารหล่อลื่นให้ปั๊มอย่างไร
+cover: img/lubricant-selection-application.jpg
+tags: Lubricant, ISO VG, Viscosity, Grease, Oil Mist, Bearing
+order: 53
+date_published: 2026-12-15
+date_modified: 2026-12-15
+author: ปฏิภาณ สุขเสงี่ยม
+role: Product Manager — EPS, Siamraj Public Company Limited
+---
+คำตอบสั้น: ใช้ mineral oil ISO VG 68 ที่ความหนืดขณะทำงานไม่ต่ำกว่า 13 cSt และมี Kappa > 1.5 · ใช้จารบีได้เมื่อ dn ไม่เกิน 300,000 เท่านั้น · คุมน้ำในน้ำมันให้ต่ำกว่า 0.014% (140 ppm) เพราะที่ระดับนั้น Fatigue Life ลดลง 48% แล้ว
+
+## ตารางเลือกสารหล่อลื่นแบบเร็ว
+
+| สารหล่อลื่น | เกรด | เกณฑ์ใช้งาน | ข้อควรระวัง |
+|---|---|---|---|
+| น้ำมัน mineral | ISO VG 68 | Rolling Element Bearing ในปั๊มเหวี่ยง ภูมิอากาศปานกลาง | ต้องคงความหนืดขณะทำงานไม่ต่ำกว่า 13 cSt |
+| น้ำมัน mineral | ISO VG 32 | Sleeve Bearing (Babbitt Bearing) | ห้ามใช้กับ Rolling Element Bearing เว้นแต่มีวิศวกรยืนยัน |
+| น้ำมันสังเคราะห์ PAO / Dibasic Ester | ISO VG 32 หรือ 46 | เรือนเดียวกันมีทั้ง Rolling Element Bearing และ Sleeve Bearing | VI สูง ทน Oxidation ดีกว่า ลดอุณหภูมิสะสม |
+| จารบี | ตามข้อกำหนดผู้ผลิต | dn ≤ 300,000 | ห้าม dn > 300,000 และห้ามผสม Thickener ต่างชนิด |
+| ตลับลูกปืนปิดผนึกสำเร็จรูป | Sealed / Lifetime Lubricated | dn ≤ 80,000 | ห้ามใช้เมื่อ dn > 80,000 |
+
+| เกณฑ์ | ค่าที่กำหนด | ผลเมื่อฝ่าฝืน |
+|---|---|---|
+| Kappa ขั้นต่ำ | > 1.0 | ฟิล์มไม่สมบูรณ์ เกิด Abrasive Wear |
+| Kappa เป้าหมาย Reliability | > 1.5 | เสี่ยง Premature Fatigue Failure |
+| ความหนืดขณะทำงาน | ≥ 13 cSt (70 SUS) | ฟิล์มบางลง ความร้อนสะสมในเรือนลูกปืน |
+| dn สูงสุดของการใช้จารบี | 300,000 | ต้องอัดจารบีถี่จนควบคุมคุณภาพไม่ได้ |
+| dn สูงสุดของ Sealed Bearing | 80,000 | จารบี Oxidation เร็ว ซีลสึกแล้วกันความชื้นไม่ได้ |
+| ndm ที่ต้องใช้ Directed Oil Mist | > 300,000 หรือ Thrust Load สูง | ขาดน้ำมันที่ตำแหน่งวิกฤตของตลับลูกปืน |
+
+## ภาพอธิบาย 12 หน้า
+
+![ภาพอธิบายหน้า 1: ฟิล์ม EHL ระหว่างเม็ดกลมกับรางวิ่ง](img/lubricant-selection-application/p01.jpg)
+
+![ภาพอธิบายหน้า 2: เปรียบเทียบข้อดีข้อจำกัดของน้ำมันกับจารบี](img/lubricant-selection-application/p02.jpg)
+
+![ภาพอธิบายหน้า 3: วิธีคำนวณ dn และ ndm จากขนาดตลับลูกปืนกับความเร็วรอบ](img/lubricant-selection-application/p03.jpg)
+
+![ภาพอธิบายหน้า 4: เกรด ISO VG และความหมายของ Kappa = v / v1](img/lubricant-selection-application/p04.jpg)
+
+![ภาพอธิบายหน้า 5: Kappa > 1.5 กับความหนาของฟิล์มหล่อลื่นที่จุดสัมผัส](img/lubricant-selection-application/p05.jpg)
+
+![ภาพอธิบายหน้า 6: ระดับน้ำมันในระบบ Oil Bath ที่ศูนย์กลางเม็ดกลมล่างสุด](img/lubricant-selection-application/p06.jpg)
+
+![ภาพอธิบายหน้า 7: Oil Ring เทียบกับ Flinger Disc และผลต่อการกระจายน้ำมัน](img/lubricant-selection-application/p07.jpg)
+
+![ภาพอธิบายหน้า 8: ระบบ Directed Oil Mist และอัตราส่วนอากาศต่อน้ำมัน 200,000 : 1](img/lubricant-selection-application/p08.jpg)
+
+![ภาพอธิบายหน้า 9: น้ำปนเปื้อน 0.014% ถึง 6.0% กับ Fatigue Life ที่หายไป](img/lubricant-selection-application/p09.jpg)
+
+![ภาพอธิบายหน้า 10: Sealed Power End ทั้ง 4 องค์ประกอบและการปิดผนึกสนิท](img/lubricant-selection-application/p10.jpg)
+
+![ภาพอธิบายหน้า 11: ห้ามฉีดน้ำเย็นรดเรือนลูกปืนร้อน เพราะ Outer Ring หดตัวก่อน](img/lubricant-selection-application/p11.jpg)
+
+![ภาพอธิบายหน้า 12: Over-greasing และการผสมจารบีคนละ Thickener](img/lubricant-selection-application/p12.jpg)
+
+## กลไกฟิล์ม Elastohydrodynamic และหน้าที่ของสารหล่อลื่น
+
+โรงงานทั่วไปมี MTBF ของปั๊มเฉลี่ยเพียง **1.1 · 2.7 · 3.9 ปี** ขณะที่โรงงานระดับ Best-of-Class รักษาได้ถึง **8.6 ปี** และเมื่อไล่สาเหตุ Unscheduled Downtime พบว่า Bearing (ตลับลูกปืน) กับ Mechanical Seal (ซีลทางกล) คิดเป็น **70%** ของอุบัติการณ์เสียทั้งหมด การเปลี่ยนมุมมองจาก Repair-Focus เป็น Reliability-Focus จึงต้องเริ่มที่สารหล่อลื่นก่อนเป็นอันดับแรก
+
+ตลับลูกปืนแบบกลิ้ง (Rolling Element Bearing) ทำงานใต้สภาวะ Elastohydrodynamic Lubrication (EHL) ซึ่งสร้างฟิล์มน้ำมันระดับไมโครเมตรที่จุดสัมผัสระหว่างเม็ดกลมกับรางวิ่ง (Raceways) หน้าที่สำคัญของ Lubricant (สารหล่อลื่น) คือทำให้ฟิล์มหนาและรับภาระได้พอ เพื่อแยกผิวโลหะสองด้านออกจากกัน ไม่ให้เกิด Direct Metal-to-Metal Contact
+
+ความหนาของฟิล์มขึ้นกับ Viscosity (ความหนืด) ณ อุณหภูมิทำงานเป็นหลัก ถ้าหนืดต่ำเกินไปฟิล์มจะไม่คงตัว เกิด Abrasive Wear และความร้อนสะสม ถ้าหนืดสูงเกินไปจะเกิด Fluid Friction หรือ Fluid Drag ภายในน้ำมันเอง เพิ่มความร้อนและเสียพลังงานโดยไม่จำเป็น
+
+## น้ำมันหรือจารบี: เกณฑ์ dn และข้อห้าม
+
+ในทาง Tribology น้ำมันคือสารหล่อลื่นที่สมบูรณ์ที่สุดสำหรับ Rolling Element Bearing เพราะหมุนเวียนถ่ายเทความร้อน ชะล้างสิ่งปนเปื้อน และสร้างฟิล์มใหม่ได้ต่อเนื่อง ส่วน Grease (จารบี) คือ Base Oil (น้ำมันพื้นฐาน) ที่ถูกอุ้มไว้ด้วย Thickener (สารอุ้มน้ำมัน) ซึ่งทำหน้าที่เพียงโครงสร้างฟองน้ำ ไม่ได้หล่อลื่นโดยตรง
+
+| ประเด็น | น้ำมันหล่อลื่น | จารบี |
+|---|---|---|
+| โครงสร้างเรือนลูกปืน | ต้องการซีล ช่องวัดระดับ และระบบปรับแรงดัน | เรียบง่าย ต้นทุนการผลิตต่ำ |
+| การควบคุมการรั่วซึม | ควบคุมยาก ต้องใช้ซีลคุณภาพสูง | รั่วซึมยาก และช่วยเป็นกั้นฝุ่นให้ด้วย |
+| ความเร็วและอุณหภูมิ | ระบายความร้อนด้วยการหมุนเวียนได้ดี | จำกัดจากความร้อนที่เกิดจาก Churning |
+| ภาระบำรุงรักษา | ตรวจระดับและคุณภาพน้ำมันสม่ำเสมอ | อัดจารบีซ้ำให้ถูกปริมาณและถูกชนิด |
+
+วิศวกรต้องแยกดรรชนีความเร็วสองตัวนี้ให้ออก: `dn = d x n` เมื่อ d = เส้นผ่านศูนย์กลางรูใน (mm) และ n = ความเร็วรอบเพลา (rpm) · `ndm = n x dm` เมื่อ `dm = (d + D) / 2` (d = รูใน, D = เส้นผ่านศูนย์กลางนอก) แล้วจึงเทียบกับเกณฑ์เฉพาะของแต่ละงาน
+
+- **จารบี:** ใช้ได้เมื่อ **dn ≤ 300,000** ถ้าเกินกว่านั้นระยะเวลาอัดจารบีซ้ำจะถี่เกินกว่าจะควบคุมคุณภาพในหน้างาน และน้ำมันจะให้ทั้งความน่าเชื่อถือและความคุ้มค่าทางเศรษฐศาสตร์มากกว่า
+- **Sealed / Lifetime Lubricated Bearing:** เมื่อ **dn > 80,000 ห้ามใช้เด็ดขาด** เพราะความร้อนจากซีลสัมผัสเร่งการ Oxidation ของจารบี และเมื่อหน้าซีลสึก ความชื้นกับอากาศก็เข้าโพรงได้อีก
+- **Polyamide Cage (P-suffix):** วงแหวนนอกต้องไม่เกิน **100 °C (212 °F)** และคุณสมบัติ Damping สูงมากจนเครื่องวัดความสั่นสะเทือนแบบพกพามองไม่เห็นความบกพร่อง เพราะไม่มี Metal-to-Metal Impact ที่จะสร้าง High-Frequency Impact Spikes · ใบสั่งซื้อต้องระบุ **J** (เหล็กปั๊ม), **Y** (ทองเหลืองปั๊ม) หรือ **M** (ทองเหลืองกลึง) เท่านั้น
+
+## เกรดความหนืด ISO VG กับค่า Kappa
+
+`Kappa = v / v1` โดยที่ v คือ Kinematic Viscosity ของน้ำมันที่เลือก ณ อุณหภูมิทำงาน (cSt หรือ mm²/s) และ v1 คือความหนืดขั้นต่ำที่ต้องการ ณ อุณหภูมิเดียวกัน ซึ่งอ่านจากกราฟความสัมพันธ์ระหว่างความเร็วรอบกับขนาดตลับลูกปืน (dm-N)
+
+เกณฑ์ตัดสิน: ต้องมี **Kappa > 1.0** ให้ฟิล์ม Elastohydrodynamic ครบชั้น และเป้าหมายสูงสุดอยู่ที่ **Kappa > 1.5** แต่ไม่ควรสั่งหนืดสูงเกินไปจนเกิดแรงเสียดทานภายในและความร้อนสะสม
+
+- **ความหนืดขณะทำงานไม่ต่ำกว่า 13 cSt (70 SUS)** เป็นเกณฑ์ Rule-of-Thumb สำหรับ Rolling Element Bearing ในปั๊มเหวี่ยง
+- **ISO VG 68 (Mineral Oil)** เป็นเกรดมาตรฐานที่เหมาะสมที่สุดในภูมิอากาศปานกลาง เพราะรักษาระดับความหนืดขณะทำงานให้เกิน 13 cSt ได้มั่นคง
+- **ISO VG 32 (Mineral Oil)** บางเกินไปสำหรับ Rolling Element Bearing ในปั๊มกระบวนการ ห้ามใช้เว้นแต่มีวิศวกรด้านตลับลูกปืนยืนยันและประเมินแล้ว · เกรดนี้เหมาะสมกับ Sleeve Bearing (Babbitt Bearing)
+- **PAO / Dibasic Ester เกรด ISO VG 32 หรือ 46** เป็นทางแก้เมื่อเรือนลูกปืนเรือนเดียวมีทั้ง Rolling Element Bearing (ต้องการ VG 68) และ Sleeve Bearing (ต้องการ VG 32) เพราะน้ำมันสังเคราะห์มี Viscosity Index (VI) สูง ทน Oxidation ดีกว่า และลดอุณหภูมิสะสมได้ดี
+
+## ระบบจ่ายน้ำมัน 5 รูปแบบและข้อจำกัด
+
+วิธีนำน้ำมันเข้าสู่จุดสัมผัสส่งผลตรงต่อเสถียรภาพทางอุณหภูมิและการสึกหรอ วิธีที่ผิดอาจทำให้เกิด Overheating, Temperature Stratification ในอ่างน้ำมัน หรือเกิดการขาดน้ำมันที่ตำแหน่งวิกฤต
+
+| ระบบจ่าย | กลไกการทำงาน | ข้อจำกัดหลัก | สภาวะที่เหมาะสม |
+|---|---|---|---|
+| Oil Bath | ตลับลูกปืนจุ่มในอ่าง ถึงศูนย์กลางเม็ดกลมล่างสุด | ระดับสูงเกินทำให้เกิด Top Layer Overheating | ความเร็วต่ำถึงปานกลาง ปั๊มขนาดเล็ก |
+| Oil Ring | วงแหวนแขวนบนเพลาตักน้ำมันขึ้นมา | ไม่ใช่ State-of-the-Art ไวต่อ Alignment และระดับน้ำมัน | ปั๊มความเร็วคงที่ เพลาไม่เอียง |
+| Flinger Disc | จานยึดติดเพลาสเปรย์น้ำมันเป็นละออง | ต้องถอดเพลาที่จะติดตั้ง | ปั๊ม Reliability สูง ความเร็วปานกลางถึงสูง |
+| Oil Mist | อากาศผสมน้ำมัน **200,000 : 1** แล้วฉีดเข้าเรือนลูกปืน | ระบบเปิดมีมลพิษ ต้องใช้ Closed System | `ndm > 300,000` หรือ Thrust Load สูง |
+| Constant Level / Sealed Frame | ปรับแรงดันสมดุล หรือใช้ Sealed Frame กับ Sight Window | กระปุกแบบเปิดเป็นทางเข้าความชื้น | ปั๊มกระบวนการทั่วไป |
+
+- **Oil Bath:** ถ้าเติมสูงเกิน ชิ้นส่วนหมุนจะตีน้ำมันจนเกิดฟองและความร้อนสะสมหนัก ของเหลวชั้นบนร้อนกว่าชั้นล่างมาก เรียกว่า Top Layer Overheating ซึ่งเร่งการเสื่อมสภาพของน้ำมัน
+- **Oil Ring / Slinger Ring:** เพลามีความเอียงเล็กน้อยก็ทำให้วงแหวนสบัดติดขัดหรือหยุดหมุน ส่งผลให้การจ่ายขาดช่วง และยังไวต่อการเปลี่ยนความหนืดกับระดับน้ำมัน
+- **Flinger Disc:** พัฒนามาแทน Oil Ring เพื่อขจัดการแยกชั้นของอุณหภูมิและป้อนน้ำมันเข้าตลับลูกปืนได้สม่ำเสมอ
+- **Constant Level Lubricator:** รักษาระดับด้วยแรงดันสมดุล แต่กระปุกแก้วและ Breather แบบเปิดเป็นช่องทางหลักที่ให้ความชื้นเข้ามา
+
+## Oil Mist: เกณฑ์ ndm และผลลัพธ์จากโรงงานจริง
+
+Oil Mist (ละอองน้ำมัน) ผสมน้ำมันเข้ากับอากาศอัดที่แห้งและสะอาดในอัตราส่วน **อากาศ 200,000 ส่วน ต่อ น้ำมัน 1 ส่วนโดยปริมาตร** การจ่ายแบบ Directed Oil Mist (พุ่งตรงเข้าจุดที่ต้องการ) จำเป็นเมื่อ `ndm > 300,000` หรือเมื่อตลับลูกปืนรับ Thrust Load สูง
+
+- โรงงานปิโตรเคมีใน US Gulf Coast: หลังเปลี่ยนระบบหล่อลื่นปั๊มมาใช้ Oil Mist ความล้มเหลวของตลับลูกปืนปั๊มลดจาก **100 ครั้ง/ปี เหลือ 25 ครั้ง/ปี**
+- หน่วยผลิต Phenol Unit 2: ตลับลูกปืนมอเตอร์ไฟฟ้า 35 ตัว ลดจาก **10 ครั้ง/ปี (ใช้จารบี) เหลือ 1 ครั้ง/ปี (Dry Sump Oil Mist)**
+- **Closed Oil Mist System:** ใช้ Magnetic Shaft Seals ร่วมกับ Mist Collectors เพื่อกันการเล็ดลอดของไอออกสู่อากาศ
+- **เครื่องจักรสำรอง (Mothballed):** เดิน Dry Sump / Pure Mist ต่อเนื่องเพื่อไล่อากาศและความชื้น กันสนิมและการเกาะติดของตลับลูกปืน ลด Infant Mortality ตอน Start-up
+
+## น้ำปนเปื้อนกับ Fatigue Life ของ Bearing
+
+ที่จุดสัมผัส Hertzian Contact Stress สูงถึง **8.6 GPa (1.25 x 10^6 psi)** แรงดันระดับนี้บังคับให้น้ำและโมเลกุลไฮโดรเจนแทรกเข้าไปในรอยแตกระดับจุลภาค เกิด Micro-pitting และ Hydrogen Embrittlement จนโครงสร้างโลหะใต้ผิวแตกร่อน และ Fatigue Life ลดลงอย่างรวดเร็ว
+
+| Base Oil | น้ำในน้ำมัน | Fatigue Life | เงื่อนไขทดสอบ |
+|---|---|---|---|
+| Mineral oil ผ่าน Sodium drying | 0.002% | จุดอ้างอิง (0%) | Rolling Four-Ball, 8.6 GPa |
+| Mineral oil | 0.014% (140 ppm) | ลดลง 48% | Rolling Four-Ball, 8.6 GPa |
+| Mineral oil | 3.0% (30,000 ppm) | ลดลง 78% | Rolling Four-Ball, 8.6 GPa |
+| Mineral oil | 6.0% (60,000 ppm) | ลดลง 83% | Rolling Four-Ball, 8.6 GPa |
+| Squalene | 0.01% | ลดลง 32–43% | Rolling Four-Ball, 6.34–8.95 GPa |
+
+ตัวเลข 0.002% ในแถวแรกคือจุดอ้างอิงจากน้ำมัน base ที่ผ่าน Sodium drying ไม่ใช่ระดับที่ปลอดภัย เมื่อน้ำเพิ่มเป็นเพียง **0.014% (140 ppm)** อายุการใช้งานหายไปเกือบครึ่ง และที่ **3.0%** เสียไปถึง **78%** · งานวิจัยของ Schatzberg & Felsen ยังยืนยันแนวโน้มเดียวกันที่ 0.01% ใน Squalene (ลด 32–43%) · ดังนั้นการกันความชื้นจึงสำคัญไม่แพ้การเลือกเกรดความหนืด
+
+## Sealed Power End และอุปกรณ์ป้องกันความชื้น
+
+แนวคิดพัฒนา ANSI/ISO ไปสู่ Reliability-Focused เช่น ANSI Plus ของ ITT/Goulds ยกเลิกกระปุก Constant Level แบบขวดแก้วและขจัด Breather แบบเปิดออก แล้วรวม 4 องค์ประกอบเป็นเรือนลูกปืนปิดสนิท (Sealed Bearing Frame / Sealed Power End)
+
+1. **Magnetic Shaft Seals:** ใช้แทน Lip Seals ปิดทางเข้าเพลาได้ 100% แม้ขณะหยุดเครื่อง · Lip Seal แบบเดิมสึกง่ายและขูดเพลา
+2. **Expansion Chamber:** ใช้แทน Breather แบบเปิด รองรับการขยายและหดตัวของอากาศในเรือนตามอุณหภูมิโดยไม่ดึงอากาศภายนอกเข้ามา
+3. **Magnetic Oil Plug:** ใช้แทนปลั๊กถ่ายน้ำมันธรรมดา ดักเศษโลหะจากการสึกไม่ให้วนกลับไปทำลายผิว
+4. **Sight Window / Sight Glass:** ใช้แทน Constant Level Lubricator อ่านระดับน้ำมันได้ตรงจากภายนอก
+
+ผลลัพธ์คือ Hermetically Sealed Housing ที่ปิดกั้นทั้งน้ำ ความชื้น และฝุ่นได้สนิท เพราะต้นเหตุหลักของความชื้นอย่างกระปุกแก้วและ Breather แบบเปิดถูกขจัดออกไปแล้ว
+
+## ความเชื่อผิด ๆ ข้อห้ามในหน้างาน และ Field Checklist
+
+**เชื่อว่าฉีดน้ำเย็นรดเรือนลูกปืนที่ร้อนแล้วจะเย็นเร็ว** — ข้อเท็จจริงคือเรือนลูกปืนจะพังแบบ Catastrophic Failure ทันที เพราะ Outer Ring ที่ถูกน้ำเย็นหดตัวอย่างรวดเร็ว ในขณะที่ Inner Ring กับเม็ดกลมยังขยายตัวจากความร้อน · Internal Clearance หายทั้งหมด เกิด Excessive Internal Preload แล้วตลับลูกปืนติดและไหม้
+
+**เชื่อว่าอัดจารบีมาก ๆ บ่อย ๆ ปลอดภัยกว่า** — ข้อเท็จจริงคือ Over-greasing เป็นสาเหตุหลักที่ทำให้ตลับลูกปืนมอเตอร์ไฟฟ้าเสีย มากกว่าการขาดจารบี เพราะเม็ดกลมต้องกวนจารบีตลอดเวลา เกิดความร้อนจาก Churning จารบีแยกชั้นและ Oxidation เร็ว
+
+**เชื่อว่าผสมจารบีคนละยี่ห้อได้ถ้าสีคล้ายกัน** — จารบีที่ใช้ Thickener คนละชนิด เช่น Lithium Complex ผสมกับ Polyurea จะทำปฏิกิริยาเคมี ทำให้จารบีอ่อนตัวเป็นน้ำหรือแข็งจนไม่จ่ายน้ำมัน และทำลายการหล่อลื่นภายในเวลาไม่ถึง 1 ปี
+
+### Field Checklist ก่อนปรับระบบหล่อลื่น
+
+1. ระบุเกรดในใบสั่งซื้อเป็น **ISO VG 68 (Mineral Oil)** และยืนยันว่าความหนืดขณะทำงาน **≥ 13 cSt** กับ **Kappa > 1.5**
+2. เรือนเดียวกันมีทั้ง Rolling และ Sleeve Bearing ให้ใช้ **PAO หรือ Dibasic Ester ISO VG 32 / 46**
+3. จารบีใช้เมื่อ **dn ≤ 300,000** เท่านั้น · Sealed / Lifetime Lubricated ใช้เมื่อ **dn ≤ 80,000**
+4. `ndm > 300,000` หรือ Thrust Load สูง ให้เปลี่ยนเป็น **Directed Oil Mist** ที่อัตราส่วน 200,000 : 1
+5. ระบุ Cage เป็น **J / Y / M** และห้ามรับ **P-suffix** สำหรับงานเดินต่อเนื่องหรืออุณหภูมิเกิน 100 °C
+6. คุมน้ำให้ต่ำกว่า **0.014% (140 ppm)** · ติด Magnetic Shaft Seals กับ Expansion Chamber · ห้ามฉีดน้ำเย็นรดเรือนลูกปืนที่ร้อน
+
+## คำถามที่พบบ่อย
+
+### ปั๊มเหวี่ยงต้องใช้ความหนืดเท่าไรจึงพอดี
+
+ISO VG 68 (Mineral Oil) เป็นค่ามาตรฐาน ต้องคงความหนืดขณะทำงานไม่ต่ำกว่า **13 cSt** และมี **Kappa > 1.5** · ISO VG 32 บางเกินไปสำหรับ Rolling Element Bearing ยกเว้นเป็น PAO หรือ Dibasic Ester ในเรือนที่มี Sleeve Bearing ร่วมอยู่
+
+### รู้ได้อย่างไรว่าต้องเลิกใช้จารบี
+
+คำนวณ `dn = d x n` ถ้าเกิน **300,000** ให้เปลี่ยนเป็นน้ำมันหล่อลื่น เพราะระยะเวลาอัดจารบีซ้ำจะถี่จนควบคุมไม่ได้ · ถ้าเป็นตลับลูกปืนปิดผนึกสำเร็จรูป เกณฑ์คือ **dn > 80,000 ห้ามใช้** · และถ้า `ndm > 300,000` ต้องใช้ Directed Oil Mist
+
+### น้ำในน้ำมันแค่ไหนจึงถือว่ายอมรับได้
+
+ที่ **0.014% (140 ppm)** Fatigue Life ลดไปแล้ว **48%** · ที่ 3.0% ลด **78%** · ที่ 6.0% ลด **83%** · ตัวเลข 0.002% เป็นเพียงจุดอ้างอิงของน้ำมัน base ที่ผ่าน Sodium drying ดังนั้นเป้าคือคุมให้ต่ำกว่านั้นตลอดเวลา
+
+## แหล่งอ้างอิง
+
+- Grunberg & Scott (1960) — น้ำปนเปื้อนในน้ำมันหล่อลื่นกับ Fatigue Life จาก Rolling Four-Ball ที่ Hertzian Stress 8.6 GPa
+- Schatzberg & Felsen — Squalene ที่มีน้ำ 0.01% ลดอายุการใช้งาน 32–43%
+- ISO 3448 — การแบ่งเกรดความหนืด ISO VG และ NLGI สำหรับจารบี
+- คู่มือวิศวกรรม: การเลือกสารหล่อลื่นและเทคนิคการจ่ายขั้นสูงใน Centrifugal Pump (ชุดเดียวกับภาพอธิบาย 12 หน้าในบทความนี้)
+
+==============================================================================
 SOURCE: guru/mechanical-seal-api-plans.html  ·  MARKDOWN: md/guru/mechanical-seal-api-plans.md
 ==============================================================================
 ---
@@ -2522,6 +3118,356 @@ recirculation มีสองระดับที่ต้องแยก: **On
 - คู่มือเชิงวิศวกรรม: การวิเคราะห์และป้องกัน Cavitation และการบริหาร NPSH (ชุดเดียวกับภาพอธิบาย 12 หน้าในบทความนี้)
 
 ==============================================================================
+SOURCE: guru/oil-mist-lubrication.html  ·  MARKDOWN: md/guru/oil-mist-lubrication.md
+==============================================================================
+---
+slug: oil-mist-lubrication
+title: ระบบ Oil Mist Lubrication: อากาศ 200,000 ส่วนต่อน้ำมัน 1 ส่วน กับการเก็บรักษาปั๊ม
+description: Oil Mist ผสมน้ำมัน 1 ส่วนกับอากาศสะอาด 200,000 ส่วน ละออง 1–3 ไมครอน ความดัน 20–30 นิ้วน้ำ ทำให้ปั๊มในโรง Petrochemical ลดอัตราตลับลูกปืนเสียจาก 100 เหลือ 25 ครั้ง/ปี และลดอุณหภูมิ Bearing ลง 6–12 °C พร้อม SOP เก็บรักษาปั๊มก่อน Restart
+cluster: troubleshoot
+cluster_label: อาการเสีย & ซ่อมบำรุง
+primary_query: ระบบ Oil Mist Lubrication ทำงานอย่างไร
+cover: img/oil-mist-lubrication.jpg
+tags: Oil Mist, Lubrication, Bearing, Storage Preservation, Bearing Isolator
+order: 52
+date_published: 2026-12-15
+date_modified: 2026-12-15
+author: ปฏิภาณ สุขเสงี่ยม
+role: Product Manager — EPS, Siamraj Public Company Limited
+---
+Oil Mist (ละอองน้ำมัน) คือน้ำมัน 1 ส่วนผสมกับอากาศสะอาด 200,000 ส่วนโดยปริมาตร ละอองขนาด 1–3 ไมครอนส่งด้วยความดันต่ำ 20–30 นิ้วน้ำ ผ่าน Reclassifier เข้าเรือนตลับลูกปืนแบบไหลผ่านต่อเนื่อง ไม่มีน้ำมันขังจึงไม่มีการกวนน้ำมัน Bearing (ตลับลูกปืน) เย็นลง 6–12 °C และความชื้นเข้าไม่ได้เพราะมีแรงดันบวกตลอดเวลา
+
+## Oil Mist คืออะไร: อัตราส่วน 200,000 : 1 และขนาดละออง 1–3 ไมครอน
+
+ในโรงกลั่นและ Petrochemical ปั๊มหอยโข่ง (Centrifugal Pump) เป็น Critical Rotating Equipment ที่กำหนดว่าโรงงานจะได้ MTBF (Mean Time Between Failures) ระดับไหน โรงงานที่ยังบำรุงรักษาแบบซ่อมเมื่อพังมักได้ MTBF เพียง **1.1 · 2.7 · 3.9 ปี** ขณะที่ Best-of-Class อยู่ที่ **8.6 ปี** ช่องว่างนี้ส่วนใหญ่มาจากสาเหตุเดียว คือ น้ำและความชื้นในน้ำมันหล่อลื่น
+
+น้ำปนเปื้อนเพียง 0.002% (20 ppm) แทรกเข้าไปในฟิล์มหล่อลื่นที่หนาเพียงไม่กี่ไมครอน ทำให้เกิด Hydrogen Embrittlement (ไฮโดรเจนเปราะ) ตามด้วย Micro-cracking (รอยแตกร้าวจุลภาค) และ Spalling (ผิวโลหะหลุดเป็นแผ่นเนื่องจากความล้า) ข้อมูลทดสอบ Rolling Four-Ball ที่ Hertzian Stress 8.6 GPa (1.25 × 10⁶ psi) ยืนยันตัวเลขนี้:
+
+| น้ำมันฐาน | ปริมาณน้ำปนเปื้อน | Fatigue Life (อายุความล้า) ลดลง |
+|---|---|---|
+| Base Mineral Oil | 0.002% (20 ppm) | 48% |
+| Base Mineral Oil | 0.014% (140 ppm) | 54% |
+| Base Mineral Oil | 3.0% | 78% |
+| Base Mineral Oil | 6.0% | 83% |
+| Squalene (+0.001% water) | 0.01% | 32%–43% |
+
+ดังนั้นเป้าหมายของ Oil Mist Lubrication ไม่ใช่แค่ "ส่งน้ำมันให้ถึง" แต่คือการ **ตัดการเข้าถึงของน้ำและความชื้นทิ้งทั้งกระบวนการ** ด้วยการจ่ายละอองน้ำมันสดเข้า Housing ตลอดเวลาและระบายอากาศชื้นทิ้งผ่านแรงดันบวก
+
+พารามิเตอร์พื้นฐานของระบบมี 4 ตัว:
+
+- **อัตราส่วนผสม:** น้ำมัน 1 ส่วน ต่ออากาศ 200,000 ส่วนโดยปริมาตร
+- **ขนาดละออง:** 1–3 ไมครอน ลอยตัวได้โดยไม่ตกตะกอนก่อนถึงจุดใช้งาน
+- **ความดันในท่อ:** ประมาณ 20–30 นิ้วน้ำ (Inches of Water) เป็นความดันต่ำ ไม่ใช่ความดันลมเครื่องมือทั่วไป
+- **คุณภาพอากาศ:** ต้องเป็น Clean and Dry Instrument Air เท่านั้น ความชื้นในลมจะกลายเป็น Condensate (น้ำมันควบแน่น) ในท่อ
+
+## Pure Oil Mist (Dry Sump) กับ Purge Oil Mist (Wet Sump) ต่างกันอย่างไร
+
+สองแบบนี้ใช้ Generator ตัวเดียวกัน แต่บทบาทในเรือนตลับลูกปืนคนละเรื่อง การเลือกให้ผิดเป็นต้นเหตุที่พบบ่อยของปัญหา "ติดตั้งแล้วยังร้อน"
+
+| ประเด็น | Pure Oil Mist (Dry Sump) | Purge Oil Mist (Wet Sump) |
+|---|---|---|
+| Bearing ที่รองรับ | Rolling Element Bearing (Ball & Roller) | Sleeve / Journal Bearing หรือ Rolling ที่ต้องมีน้ำมันขัง |
+| ระดับน้ำมันใน Housing | ไม่มีระดับน้ำมันขัง (Drain Valve เปิด) | รักษาระดับน้ำมันตามปกติ |
+| เกณฑ์ `dn` | เหมาะกับ `dn ≤ 300,000` และถ้า `ndm > 300,000` ต้องใช้ Directed Mist | ไม่จำกัด `dn` เพราะอาศัยมวลน้ำมันขังระบายความร้อนเป็นหลัก |
+| เบอร์น้ำมัน | ISO VG 68 Mineral หรือ ISO VG 32/46 Synthetic (PAO/Ester) | ISO VG 32 (Sleeve) หรือ ISO VG 32/46 Synthetic |
+| การระบายความร้อน | ไม่มี Oil Churning ความร้อนสะสมลด 6–12 °C | อาศัยมวลน้ำมันขัง + Purge ช่วยพาความร้อนออก |
+| หน้าที่หลักของ Mist | หล่อลื่นโดยตรงแบบ Through-flow และสร้างแรงดันบวก | เป็น Purge Gas กันความชื้นและเติม Fresh Oil Make-up |
+| ข้อจำกัด | ใช้กับ Sleeve Bearing ไม่ได้ | ยังเสี่ยง Thermal Stratification ถ้าไม่มี Flinger Disc |
+
+จุดที่ต้องเข้าใจให้ชัดคือ **Dry Sump ไม่ใช่ "น้ำมันน้อย"** แต่เป็นการออกแบบให้ทุกโมเลกุลที่ไหลผ่านถูกใช้ครั้งเดียวแล้วระบายทิ้ง ตามแนวทาง API-610 8th/9th Edition ข้อดีคือ Bearing หมุนโดยไม่มีแรงต้าน hydrodynamic ในเรือน จึงทั้งเย็นและได้น้ำมันใหม่ตลอดเวลา ไม่มี Oxidation หรือโคลน (Old Sludge) สะสม ในทางกลับกัน **Purge Oil Mist ไม่ได้ทำหน้าที่หล่อลื่น** แต่ทำหน้าที่เป็น Purge Gas เหนือผิวน้ำมันใน Vapor Space กันไม่ให้อากาศชื้นจากภายนอกเข้ามาควบแน่นเป็นหยดน้ำในอ่าง แล้วยังควบแน่นเป็นน้ำมันใหม่เติมอ่างตามธรรมชาติ
+
+การนำไปใช้กับมอเตอร์ทำได้เช่นกัน: มอเตอร์ TEFC (Totally Enclosed, Fan-Cooled) ใช้ Pure Oil Mist หล่อลื่น Bearing แบบ Through-the-bearings ได้โดยตรง ไม่ต้องมีซีลภายในพิเศษ แม้น้ำมันจะกลั่นตัวสะสมใน Casing ก็ไม่กระทบฉนวนขดลวด แต่เมื่อใช้ Closed Oil Mist System ต้องติดตั้ง Hermetic Magnetic Shaft Face Seal (Bearing Isolator แบบแม่เหล็ก) ร่วมกับ Oil Mist Collector เพื่อดัก Stray Emissions ไม่ให้ละอองออกสู่บรรยากาศ
+
+## เกณฑ์ ndm / dn และการเลือกเบอร์ความหนืดน้ำมัน
+
+ก่อนออกแบบท่อต้องตรวจพารามิเตอร์ Bearing ก่อนเสมอ เมื่อ `d` คือ bore diameter (มม.) และ `n` คือความเร็วรอบ (rpm):
+
+| เกณฑ์ | ข้อกำหนด | เหตุผล |
+|---|---|---|
+| `ndm > 300,000` | ต้องใช้ Directed Oil Mist ฉีดเข้าที่ Raceway และ Cage | ละอองทั่วไปไปไม่ถึงโซนรับแรง |
+| Bearing รับ High Axial Load | ต้องใช้ Directed Oil Mist | โหลด Axial สูงทำให้ฟิล์มบางลงที่ด้านหนึ่ง |
+| `dn > 300,000` | ห้ามใช้ Grease | Re-greasing Interval สั้นจนไม่คุ้มเชิงปฏิบัติการ |
+| `dn > 80,000` | ห้ามใช้ Sealed / Lifetime Lubricated Bearing ในปั๊มเดินต่อเนื่อง | ความร้อนสะสมทำลายซีลยางและสารหล่อลื่น |
+
+**การเลือกเบอร์ความหนืด (ISO Viscosity Grade):**
+
+- **Rolling Element Bearing:** เดิมนิยม Naphthenic ISO VG 100 แต่โรงงานที่เน้น Reliability เปลี่ยนมาใช้ **ISO VG 68 Mineral Oil** หรือน้ำมันสังเคราะห์ **PAO / Dibasic Ester ISO VG 32 หรือ 46** ซึ่งอุณหภูมิทำงานต่ำกว่าและประหยัดพลังงานได้ดีกว่า
+- **Sleeve Bearing:** ต้องเป็น **ISO VG 32**
+- **Combined Bearing Housing** (มีทั้ง Rolling และ Sleeve ในเรือนเดียว): มาตรฐานบังคับให้ใช้ **PAO หรือ Diester Synthetic ISO VG 32 หรือ 46** เพื่อให้ฟิล์มน้ำมันหนาพอสำหรับทั้งสองชนิด
+
+## หลักการออกแบบท่อส่งจ่าย: Laminar Flow, Slope 1:40 และ Up/Over/Down
+
+ท่อส่งจ่าย (Distribution Piping) คือส่วนที่ทำให้ระบบล้มเหลวได้มากที่สุด ทั้งที่ Generator ทำงานปกติดี ปัญหาคือละอองน้ำมันต้องคงสภาพ Mist ไว้ตลอดทาง ถ้าเกิด Premature Coalescence ก่อนถึง Housing จะกลายเป็นของเหลวไหลไปกองที่จุดต่ำและ Bearing ขาดน้ำมัน
+
+| รายการออกแบบ | เกณฑ์ | สาเหตุ |
+|---|---|---|
+| ความเร็วใน Header | Laminar Flow `v < 20 ft/sec` (6 m/s) | เกินนี้เป็น Turbulent Flow ละอองชนผนังท่อแล้วรวมตัว |
+| ความลาดเอียงท่อ | ≥ `1 : 40` (ประมาณ 0.25 นิ้ว ต่อ 10 ฟุต) | เอียงกลับ Generator หรือไป Low-point Drain Trap |
+| รูปแบบท่อแยก | `Up / Over / Down` เท่านั้น | กันฟิล์มของเหลวที่เกาะผนัง Header ไหลย้อยลง Branch |
+| วัสดุท่อ | Galvanized หรือ Stainless Steel Schedule 40/80 | ต้องไม่มีเสี้ยน สนิม หรือคราบภายใน |
+| Condensate Drain | ติดตั้งทุกจุดต่ำสุดของ Header | ระบายน้ำมันควบแน่นไม่ให้ท่อตัน |
+
+เหตุผลของ `Up / Over / Down` ง่ายมาก: น้ำมันที่ควบแน่นเป็นฟิล์มบางๆ จะเกาะอยู่ด้านล่างของ Header ถ้าต่อ Branch ออกจาก Header ในแนวราบหรือดัดลงตรงๆ ฟิล์มนั้นจะไหลย้อยเข้าท่อแยกไปอุด Reclassifier ที่ปลายทาง การยกท่อขึ้นก่อนข้ามแล้วจึงดัดลง จึงเป็นการบังคับให้ฟิล์มไหลย้อนกลับไปตามความลาดเอียงไปยัง Drain Trap เท่านั้น
+
+## Reclassifier และ Bearing Isolator แบบแม่เหล็ก
+
+**Reclassifier (Application Fitting)** เป็นอุปกรณ์ที่ติดตั้งตรงทางเข้าเรือนตลับลูกปืน ทำหน้าที่เปลี่ยนขนาดละอองให้เหมาะกับความเร็วรอบ:
+
+- **Mist Reclassifier:** เปลี่ยนละออง Mist เล็กให้เป็น Coalesced Droplets ขนาดใหญ่ขึ้น สำหรับ Bearing ความเร็วรอบปานกลางถึงสูง
+- **Spray Reclassifier:** เปลี่ยนละอองเป็นสเปรย์ทิศทางแน่นอนสำหรับ Bearing ความเร็วรอบต่ำ หรือ Bearing ที่รับ Axial Load สูง
+
+ส่วน **Bearing Isolator** แบบ Hermetic Magnetic Shaft Face Seal ใช้แม่เหล็กแท่งเล็ก (Small Bar Magnets) ปรับ Face Contacting Pressure ระหว่างแผ่นหมุนกับแผ่นอยู่กับที่ ให้ผลสองด้านพร้อมกัน: กันละอองน้ำมันไหลออก (Stray Emissions) ได้ 100% และกันความชื้น ฝุ่น ทราย จากภายนอกเข้า Housing ได้เช่นเดียวกัน โดยมี Residual Torque (แรงบิดต้าน) น้อยมากเมื่อเทียบกับแรงบิดที่ Bearing ต้องใช้อยู่แล้ว
+
+## ผลลัพธ์หน้างาน: Failure Reduction 75% และ 90%
+
+ตัวเลขจากการใช้งานจริงในโรง Petrochemical แถบ US Gulf Coast หลังติดตั้ง Oil Mist:
+
+| กลุ่มเครื่องจักร | ก่อนติดตั้ง | หลังติดตั้ง Oil Mist | อัตราลดลง |
+|---|---|---|---|
+| Pump Bearing (ทั้ง Wet และ Dry Sump) | 100 ครั้ง/ปี | 25 ครั้ง/ปี | 75% |
+| Motor Bearing ใน Phenol Unit 2 (มอเตอร์ 35 ตัว) | 10 ครั้ง/ปี (Grease) | 1 ครั้ง/ปี (Pure Oil Mist Dry Sump) | 90% |
+| ผลตอบแทนการลงทุน (80 เครื่อง, DCF) | — | 19% | — |
+| อุณหภูมิทำงาน Bearing | — | ลดลง 6–12 °C | — |
+
+การลดอุณหภูมิ 6–12 °C ไม่ได้มาจากการหาวัสดุมาบัง Housing แต่มาจากการ **ขจัด Oil Churning Friction (แรงเสียดทานจากการกวนน้ำมัน)** ทั้งหมด เพราะไม่มีอ่างน้ำมันให้ชิ้นส่วนหมุนตีวนน้ำมัน มอเตอร์ก็ได้ประโยชน์จากข้อนี้โดยตรงเพราะ Loss กำลังที่เกิดจากความร้อนในเรือน Bearing ลดลง
+
+## Storage Preservation: ปั๊มสำรองเป็นกลุ่มที่เสี่ยงที่สุด
+
+ปั๊มสำรอง (Standby Pump) ปั๊มที่รอติดตั้ง (Pre-erection Storage) และปั๊มที่ปิดยาว (Mothballing) ไม่ได้พังเพราะใช้งานหนัก แต่พังเพราะ **จอดนิ่งจนความชื้นกัดกร่อนชิ้นส่วนโดยไม่มีน้ำมันปกป้อง** ทำให้เกิด Infant Mortality คือเสียทันทีที่เปิดเครื่องครั้งแรก งาน Preservation มีข้อกำหนดพื้นฐาน 2 ข้อ: การกีดกันน้ำและความชื้น (Exclusion of Water) และการกีดกันสารขัดถู (Exclusion of Abrasives)
+
+กลไกความเสียหายที่เกิดกับ Mechanical Seal ระหว่างเก็บ:
+
+- **Lapped Faces Damage:** หน้าสัมผัส Carbon, Silicon Carbide, Tungsten Carbide ถูกเจียระไนจนราบเรียบระดับแสง เมื่อปั๊มหยุดนิ่ง ความชื้นควบแน่นเป็นหยดน้ำบนหน้าเหล่านี้ เกิดสนิมและ Pitting (การกัดกร่อนแบบรูเข็ม) เมื่อมีฝุ่นทรายแทรกเพิ่มขึ้น หน้าสัมผัสจะเกิดรอยขีดข่วน และ Seal รั่วทันทีเมื่อ Restart
+- **Compression Set ของ O-ring:** Secondary Seal ถูกอัดในแนวรัศมี (Radial Compression) 10%–15% ตลอดเวลาเมื่อจอดนิ่งเป็นเวลานานโดยไม่มีการเคลื่อนตัว ยางจะเสียความยืดหยุ่นแบบถาวร และไม่คืนตัวเพื่อปิดผนึกเมื่อเพลาหมุน
+
+ข้อได้เปรียบของ Oil Mist ในงาน Preservation คือจ่าย Mist ความดันต่ำเข้า Housing และ Seal Chamber ของเครื่องที่หยุดเดินอย่างต่อเนื่อง สร้างบรรยากาศเฉื่อยที่แรงดันบวก ปกคลุมผิวโลหะด้วยฟิล์มน้ำมันบางๆ กันความชื้น กันสารขัดถู และกัน Compression Set ของ O-ring โดยไม่ต้องใส่น้ำมันขังเต็มอ่าง
+
+## SOP 4 ขั้นตอนและ Pre-Restart Commissioning
+
+ขั้นตอนด้านล่างนี้ใช้เฉพาะ **Pumps where no fluid has been introduced** (ปั๊มใหม่หรือปั๊มสำรองที่ยังไม่เคยใส่น้ำประมวลผลเข้า Casing) เท่านั้น
+
+1. **ถอดระบบควบคุมสิ่งแวดล้อมของซีล:** ถอด Seal Flush Piping และท่อ API Plan 11, 23, 32, 52 ออกทั้งหมด
+2. **อุดพอร์ตซีลทั้งหมด:** ใช้เกลียว NPT Plug อุดช่องเข้า-ออกทุกช่องของ Mechanical Seal Gland Plate ให้แน่น
+3. **ปิดผนึกช่องว่างเพลา/ปลอกซีลกับ Gland:** ใช้ Heavy-duty Masking Tape ปิดช่องว่างวงแหวนกันฝุ่น ทราย และสารขัดถู
+4. **ติดป้าย Tag:** ระบุวันที่ทำ Preservation ชนิดสารรักษาสภาพ และชื่อวิศวกรผู้รับผิดชอบ
+
+ลำดับตอนปลดการรักษาสภาพก่อน Restart (System Flushing & Venting SOP):
+
+| ลำดับ | ขั้นตอน | เกณฑ์ตรวจสอบ |
+|---|---|---|
+| 1 | Valve Out the Pump | ปิด Suction/Discharge, ถอด Plug ซีล |
+| 2 | Flush Seal Chamber with Solvent | ฉีดสารละลายที่เข้ากันได้กับซีล และ **ใช้มือหมุนเพลาช้าๆ หลายรอบ** ระหว่างล้าง |
+| 3 | Drain Fluid from Casing | ระบายสารละลายและคราบตกค้างออกให้หมด |
+| 4 | Reconnect Environmental Controls | ต่อ API Flush Plan กลับตามแบบ หรืออุดพอร์ตตามวิศวกรรม |
+| 5 | Open Suction / Crack Open Discharge | Suction เปิดเต็ม, Discharge แย้มเล็กน้อย |
+| 6 | Vent the Seal Chamber | ไล่อากาศจนของเหลวท่วมเต็มห้องซีล (Seal Chamber Submerged) กัน Dry Running |
+
+และก่อนเริ่มทุกครั้งต้องตรวจ **Seal Shelf Life** ของ Secondary Seal (Nitrile, FKM, FFKM O-rings) กับผู้ผลิตซีล โดยทั่วไปไม่ควรเกิน **2–5 ปี** ขึ้นกับวัสดุ ถ้าครบกำหนดต้องเปลี่ยน ไม่ใช่แค่ตรวจด้วยตา
+
+## Checklist 6 ข้อก่อนเดินเครื่อง
+
+| รายการตรวจสอบ | เกณฑ์ผ่าน |
+|---|---|
+| 1. Suction Strainer | มี Temporary Cone Strainer และทำความสะอาดคราบเศษเชื่อมแล้ว |
+| 2. Lube System & Oil Mist Setup | ระดับน้ำมันได้ Center Glass (Wet Sump) หรือ Oil Mist จ่ายเข้า Housing และตรวจแรงดันกับ Reclassifier แล้ว |
+| 3. Motor Rotation Direction | ทิศทางหมุนตรงกับลูกศรบน Casing ก่อนต่อ Coupling Spacer |
+| 4. Vent & Drain Valves | Vent ห้องซีลปิดสนิทหลังไล่อากาศ, Drain Casing/Housing ปิดล็อกสมบูรณ์ |
+| 5. Shaft Free Rotation | หมุนด้วยมือราบเรียบ ไม่มีเสียงครูดหรือติดขัด |
+| 6. Laser Shaft Alignment | ค่า TIR อยู่ในเกณฑ์ตามความเร็วรอบ |
+
+## ภาพอธิบาย 12 หน้า
+
+![ภาพอธิบายหน้า 1: การเปลี่ยนแนวคิดจาก Repair-Focus สู่ Reliability-Focus และเป้าหมาย MTBF 8.6 ปี](img/oil-mist-lubrication/p01.jpg)
+
+![ภาพอธิบายหน้า 2: น้ำปนเปื้อน 0.002% ลด Fatigue Life ของ Bearing ลง 48%](img/oil-mist-lubrication/p02.jpg)
+
+![ภาพอธิบายหน้า 3: อัตราการล้มเหลวของปั๊มลดจาก 100 เหลือ 25 ครั้งต่อปี และผลตอบแทน DCF 19%](img/oil-mist-lubrication/p03.jpg)
+
+![ภาพอธิบายหน้า 4: หลักการทำงานของ Oil Mist Generator ที่อัตราส่วนอากาศ 200,000 ต่อน้ำมัน 1](img/oil-mist-lubrication/p04.jpg)
+
+![ภาพอธิบายหน้า 5: Pure Oil Mist แบบ Dry Sump ไม่มีระดับน้ำมันขัง ไหลผ่าน Bearing ต่อเนื่อง](img/oil-mist-lubrication/p05.jpg)
+
+![ภาพอธิบายหน้า 6: Purge Oil Mist แบบ Wet Sump ทำหน้าที่เป็น Purge Gas เหนือผิวน้ำมัน](img/oil-mist-lubrication/p06.jpg)
+
+![ภาพอธิบายหน้า 7: ท่อ Header เอียง 1:40 และควบคุมความเร็วให้อยู่ใน Laminar Flow](img/oil-mist-lubrication/p07.jpg)
+
+![ภาพอธิบายหน้า 8: รูปแบบท่อแยก Up/Over/Down กันน้ำมันควบแน่นไหลลง Branch Drop](img/oil-mist-lubrication/p08.jpg)
+
+![ภาพอธิบายหน้า 9: Reclassifier แบบ Mist และ Spray กับ Bearing Isolator แบบแม่เหล็ก](img/oil-mist-lubrication/p09.jpg)
+
+![ภาพอธิบายหน้า 10: ความเสียหายของ Lapped Faces และ Compression Set ของ O-ring ระหว่างเก็บรักษา](img/oil-mist-lubrication/p10.jpg)
+
+![ภาพอธิบายหน้า 11: SOP 4 ขั้นตอนการทำ Storage Preservation สำหรับปั๊มที่ยังไม่ใส่น้ำประมวลผล](img/oil-mist-lubrication/p11.jpg)
+
+![ภาพอธิบายหน้า 12: Checklist ก่อน Restart ตั้งแต่ Valve Out จนถึง Vent Seal Chamber](img/oil-mist-lubrication/p12.jpg)
+
+## คำถามที่พบบ่อย
+
+### ทำไม Oil Mist ถึงกันความชื้นได้ดีกว่าการใส่น้ำมันขังในอ่าง
+
+เพราะระบบจ่ายละอองน้ำมันเข้า Housing อย่างต่อเนื่องพร้อมระบายอากาศชื้นออกตลอดเวลา ทำให้ภายในเรือนมีแรงดันบวกอยู่เสมอ อากาศภายนอกที่มีความชื้นจึงถูกดันไม่ให้เล็ดลอดเข้า ขณะเดียวกันไม่มีอ่างน้ำมันให้ความชื้นไปควบแน่นสะสมเหมือนระบบ Wet Sump
+
+### Pure Oil Mist ใช้กับ Sleeve Bearing ได้ไหม
+
+ไม่ได้ — Sleeve Bearing ต้องการปริมาณน้ำมันและความสามารถระบายความร้อนสูง จึงต้องใช้ Purge Oil Mist ที่ Mist ทำหน้าที่เป็น Purge Gas เหนือผิวน้ำมันในอ่าง และต้องใช้ ISO VG 32 สำหรับ Sleeve Bearing
+
+### ท่อ Header ต้องเอียงเท่าไรและเร็วแค่ไหน
+
+ต้องเอียงอย่างน้อย `1 : 40` (ประมาณ 0.25 นิ้วต่อ 10 ฟุต) เอียงกลับ Generator หรือไป Low-point Drain Trap และต้องคุมความเร็วให้อยู่ใน Laminar Flow ไม่เกิน `20 ft/sec` (6 m/s) ถ้าเป็น Turbulent Flow ละอองจะชนผนังท่อและรวมตัวเป็นหยดก่อนถึง Bearing
+
+## แหล่งอ้างอิง
+
+- API-610 8th/9th Edition — ข้อกำหนดระบบหล่อลื่นและ Through-flow Oil Mist สำหรับปั๊มหอยโข่ง
+- ตารางทดสอบ Rolling Four-Ball ที่ Hertzian Stress 8.6 GPa — ผลของน้ำปนเปื้อนต่อ Fatigue Life ของ Bearing
+- สถิติการใช้งาน Oil Mist ในโรง Petrochemical แถบ US Gulf Coast — Failure Reduction และ DCF
+- คู่มือวิศวกรรม: ระบบ Oil Mist Lubrication และแนวทางการเก็บรักษาปั๊มอุตสาหกรรม (ชุดเดียวกับภาพอธิบาย 12 หน้าในบทความนี้)
+
+==============================================================================
+SOURCE: guru/pump-condition-monitoring.html  ·  MARKDOWN: md/guru/pump-condition-monitoring.md
+==============================================================================
+---
+slug: pump-condition-monitoring
+title: ตรวจวัดสภาพปั๊ม (Condition Monitoring): เก็บข้อมูลแบบไหนให้ทำนายก่อนพัง
+description: ราคาจัดซื้อปั๊มเป็นเพียง 10–15% ของ Life Cycle Cost ส่วนค่าพลังงานกับซ่อมบำรุงกินเกิน 85% น้ำใน Lubricant แค่ 0.002% (20 ppm) ลด Fatigue Life 48% และปั๊มกลุ่ม Bad Actor 7% ของโรงงานกินงบซ่อมถึง 60% บทความนี้รวมเกณฑ์ Vibration, ตารางวิเคราะห์น้ำมัน และ Checklist ตั้งแต่รายวันถึงรายปี
+cluster: troubleshoot
+cluster_label: อาการเสีย & ซ่อมบำรุง
+primary_query: ตรวจวัดสภาพปั๊มเชิงคาดการณ์ทำอย่างไร
+cover: img/pump-condition-monitoring.jpg
+tags: Condition Monitoring, Vibration, Tribology, Predictive Maintenance, MTBF
+order: 50
+date_published: 2026-12-15
+date_modified: 2026-12-15
+author: ปฏิภาณ สุขเสงี่ยม
+role: Product Manager — EPS, Siamraj Public Company Limited
+---
+Condition Monitoring (การตรวจวัดสภาพ) คือการเก็บค่า Vibration (ความสั่นสะเทือน), อุณหภูมิ Bearing Housing (เรือนรองรับตลับลูกปืน) และผลวิเคราะห์ Lubricant (น้ำมันหล่อลื่น) ตามรอบเวลาที่กำหนด แล้วเทียบกับ Baseline (ค่าฐานอ้างอิง) เพื่อสั่งซ่อมก่อนพัง โรงงานที่ทำจริงขยาย MTBF จาก 1.1–3.9 ปี ไปถึง 8.6 ปี เพราะต้นทุนกว่า 85% อยู่ที่พลังงานกับซ่อมบำรุง ไม่ใช่ราคาซื้อที่เพียง 10–15%
+
+## ต้นทุน LCC: ตัวเลขที่บอกว่าทำไมต้องวัดสภาพ
+
+| รายการ | สัดส่วนของ Life Cycle Cost (LCC) | ผลต่อการตัดสินใจ |
+|---|---|---|
+| ราคาจัดซื้อเครื่องจักร (Initial Procurement Cost) | 10–15% | จ่ายครั้งเดียว และไม่ใช่ก้อนใหญ่ที่สุดของบัญชี |
+| ค่าพลังงานไฟฟ้า (Energy Consumption) + ค่าซ่อมบำรุง (Maintenance Costs) | มากกว่า 85% | เพิ่มขึ้นทุกชั่วโมงที่ปั๊มเสื่อมสภาพ |
+
+ค่าเฉลี่ยระยะเวลาการใช้งานระหว่างการเสียแต่ละครั้ง (Mean Time Between Failures — MTBF) ของ Centrifugal Pump ในโรงงานทั่วไปกระจุกตัวที่ 1.1 ปี, 2.7 ปี และ 3.9 ปี ขณะที่โรงงานกลุ่ม Best-of-Class ซึ่งยึดแนวทาง Reliability-focus ทำได้ 8.6 ปี ความต่างไม่ได้อยู่ที่ราคาปั๊ม แต่อยู่ที่เป้าหมายการทำงาน: กลุ่มหนึ่งเร่งซ่อมให้เดินเครื่องได้เร็วที่สุดเมื่อพัง (Repair-focus) อีกกลุ่มขจัดสาเหตุรากเหง้าเพื่อไม่ให้พังซ้ำ
+
+ในมุมนี้ Predictive Maintenance (การบำรุงรักษาเชิงคาดการณ์) จึงเป็นเครื่องมือทางธุรกิจ ไม่ใช่กิจกรรมของช่างซ่อม เพราะทุกชั่วโมงที่ปั๊มเดินด้วย Wear Ring ที่สึกคือค่าไฟที่จ่ายเพิ่มโดยไม่ได้ผลตอบแทนกลับมา และค่าไฟก้อนนั้นคือส่วนที่ใหญ่ที่สุดใน LCC
+
+## หกสาเหตุของ Vibration ที่ต้องแยกให้ออก
+
+สัญญาณ Vibration ไม่เคยบอกชื่อชิ้นส่วนที่เสีย แต่มันบอกกลไกที่สร้างแรง วิศวกรจึงต้องแยกให้ออกก่อนว่าแรงนั้นมาจาก Rotor, Hydraulic หรือโครงสร้าง ทั้งหกสาเหตุหลักประกอบด้วย:
+
+1. **Rotor Unbalance** — มวล residual unbalance ของ Impeller (ใบพัด) จากโรงงานผลิต หรือการสูญเสียมวลโลหะไม่เท่ากันจากการสึกหรอและการกัดกร่อนระหว่างใช้งาน
+2. **Shaft / Coupling Misalignment** — เพลาปั๊มกับเพลามอเตอร์ไม่อยู่ในแนวศูนย์เดียวกัน สร้างแรงพลศาสตร์กดลงบน Bearing และ Mechanical Seal (ซีลเชิงกล) ตลอดเวลา
+3. **Liquid Turbulence** — ปั๊มเดินเบี่ยงออกจาก Best Efficiency Point (BEP) ทำให้เกิด Hydraulic Radial Unbalance ภายใน Casing
+4. **Cavitation (การเกิดโพรงก๊าซ)** — NPSHa ต่ำกว่าค่า NPSHr ที่ปั๊มต้องการ ฟองอากาศยุบตัวรุนแรงและกัดเนื้อโลหะใบพัด
+5. **Pressure Pulsations** — แรงดันสะเทือนจากการปะทะระหว่าง Impeller Vane กับ Cutwater ของ Casing ในปั๊ม High Discharge Energy
+6. **Resonance** — ความเร็วรอบเข้าใกล้ Natural Frequency ของ Baseplate ฐานราก หรือระบบท่อ แอมพลิจูดจะถูกขยายเกิน 2.5 เท่า จึงต้องเว้น Engineering Safety Margin ไว้ 15–25% ของความเร็วรอบใช้งาน
+
+ข้อ 4 และ 5 เป็นกรณีที่วัด Vibration แล้วต้องย้อนไปดูเส้นโค้งปั๊มและเงื่อนไขการเดินเครื่องประกอบ เพราะไม่มีชิ้นส่วนใดชำรุด แต่ปั๊มกำลังทำงานผิดจุด ตรงข้ามกับข้อ 1, 2 และ 6 ซึ่งเป็นปัญหาทางกลที่แก้ได้ด้วยการถอด Rotor ออกมาชั่ง ปรับแนวศูนย์ หรือแก้ฐานรองรับ
+
+## Acceleration Enveloping, SPM และกับดัก Polyamide Cage
+
+การวัด Overall Vibration อย่างเดียวไม่พอสำหรับ Rolling Element Bearing เพราะการกระแทกเล็กๆ ที่รอยแตกบน Raceway ถูกกลืนด้วยความสั่นสะเทือนความถี่ต่ำของโครงสร้าง เรือนปั๊ม และท่อ เครื่องมือระดับสูงจึงเพิ่มสองเทคนิคเข้าไป:
+
+- **Acceleration Enveloping** — กรองสัญญาณความถี่ต่ำจากโครงสร้างออก แล้วนำสัญญาณความถี่สูงจากการกระแทกของรอยแตกบน Raceway หรือเม็ดลูกปืนเข้าสู่กระบวนการ Demodulation เพื่อดึง Defect Fundamental Fault Frequency ออกมา เห็นความเสื่อมก่อนที่มีการสึกหรอจริง
+- **Shock Pulse Monitoring (SPM)** — วัด Particle Acceleration ณ จุดปะทะระดับโมเลกุล (Molecular Contact Impact) ของเนื้อวัสดุ จึงจับการกระแทกได้ตั้งแต่ก่อนที่เนื้อโลหะจะหลุดล่อน (Actual Material Degradation) และใช้คาดการณ์อายุการใช้งานที่เหลืออยู่ได้แม่นยำกว่า
+
+แม้มีสองเทคนิคนี้ ก็ยังมีกับดักจาก Cage (รังหมอน) ที่ทำจาก Polyamide 6.6 เสริมใยแก้ว หรือรหัสท้าย **P-suffix** แม้จะเงียบและราคาต่ำ แต่เมื่อเสื่อมสภาพจากความร้อนหรือสารเคมี สัญญาณการแตกหักจะไม่แสดงบน Vibration Data Collector หรือ Spectrum Analyzer ทั่วไปเลย กลายเป็น Catastrophic Failure ที่ไม่มีสัญญาณเตือน โรงงาน Best-of-Class จึงกำหนดห้ามใช้ Bearing รหัสท้าย P ในปั๊มกระบวนการผลิตที่สำคัญ และบังคับใช้รังหมอนโลหะ ได้แก่ Machined Brass (**M-suffix**), Stamped Steel (**J-suffix**) หรือ Stamped Brass (**Y-suffix**) พร้อมคุมอุณหภูมิใช้งาน Bearing Housing ไม่ให้เกิน 100 °C (212 °F)
+
+## เกณฑ์ตัดสินใจเมื่อ Vibration เกิน Baseline
+
+| เกณฑ์ | ค่าที่ใช้ตัดสิน | การดำเนินการ |
+|---|---|---|
+| Field Acceptance Limit | ค่าที่บันทึกหลังติดตั้งเป็น Baseline | ใช้เป็นจุดเทียบทุกครั้งที่เก็บข้อมูล |
+| Overall Vibration | เกิน 0.15 in/sec unfiltered ตาม API | บังคับทำ FFT Spectrum Analysis เจาะลึก |
+| ระดับเทียบ Baseline | เพิ่มขึ้นเกิน 2 เท่า (มากกว่า 2x) | เข้าสู่กระบวนการเฝ้าระวังพิเศษทันที |
+| อุณหภูมิ Bearing Housing | เกิน 100 °C (212 °F) | ตรวจฟิล์มน้ำมันและความเค้นที่เกิดกับ Bearing |
+| Resonance | แอมพลิจูดขยายเกิน 2.5 เท่า | เว้นระยะความเร็วรอบห่าง Natural Frequency 15–25% |
+
+เมื่อ Overall Vibration แตะ 2 เท่าของ Field Acceptance Limit ลำดับการทำงานจะเป็นดังนี้: เริ่มจากยืนยันค่า Baseline ที่บันทึกไว้หลังติดตั้ง แล้วทำ FFT Spectrum Follow-up อย่างเร่งด่วน จากนั้นแยกย่านความถี่ว่าเป็น 1X, 2X, Vane Pass หรือ Bearing Frequency เพื่อระบุชิ้นส่วนและกลไก ก่อนจะออก Scheduled Corrective Action Plan ที่กำหนดเวลาและมาตรการซ่อมล่วงหน้า ไม่ใช่รอให้ปั๊มหยุดเอง
+
+## Lube Oil Analysis: น้ำในน้ำมันคือศัตรูตัวหลัก
+
+ฟิล์ม Elastohydrodynamic (EHD Film) ระหว่างเม็ดลูกปืนกับรางวิ่งคือสิ่งที่กันการสัมผัสเนื้อโลหะต่อเนื้อโลหะ (Metal-to-Metal Contact) สิ่งปนเปื้อนที่ทำลายฟิล์มนี้รุนแรงที่สุดคือน้า การปนเปื้อนระดับส่วนในล้านส่วน (Parts per million — ppm) ก็เพิ่มความเค้นและความเหนื่อยล้าของผิวโลหะได้ชัด:
+
+| ปริมาณน้ำใน Lubricant | การลดลงของ Fatigue Life |
+|---|---|
+| 0.002% (20 ppm) | ลดลง 48% |
+| 0.014% (140 ppm) | ลดลง 54% |
+| 3.0% (30,000 ppm) | ลดลง 78% |
+| 6.0% (60,000 ppm) | ลดลง 83% |
+
+เกณฑ์ที่ใช้ควบคุมความหนืดคือ Viscosity Ratio `kappa = nu / nu1` โดย nu คือความหนืดจริงที่อุณหภูมิทำงาน และ nu1 คือความหนืดต่ำสุดที่ยังสร้างฟิล์มได้ ต้องได้ `kappa > 1.5` จึงจะพอสำหรับ Centrifugal Pump ในทางปฏิบัติ: Rolling Element Bearing ใช้ ISO VG 68 · Sleeve Bearing (Hydrodynamic Bearing) ใช้ ISO VG 32 เพื่อลด Fluid Shear Stress · เรือนที่มีทั้งสองแบบใช้ของสังเคราะห์กลุ่ม Synthetic Hydrocarbon เช่น Polyalphaolefin (PAO) หรือ Dibasic Ester เกรด ISO VG 32 หรือ ISO VG 46 ซึ่งมี Viscosity Index สูง
+
+ข้อจำกัดของจาระบีคำนวณจาก Speed Parameter `dn = d (มม.) × RPM`: ถ้า `dn > 300,000` จาระบีจะไม่ยั่งยืนและร้อนเกินไป ต้องเปลี่ยนเป็น Oil Mist หรือ Circulating Oil · ส่วน Sealed/Lubed-for-life Bearing ที่ `dn > 80,000` ไม่แนะนำในปั๊มเดินต่อเนื่อง เพราะจาระบีเสื่อมเร็วจากความร้อนสะสม และจำไว้ว่า Over-greasing ทำให้ Bearing เสียมากกว่า Grease Starvation เพราะจาระบีส่วนเกินขัดการระบายความร้อนจนอุณหภูมิทะลุเกณฑ์และฉนวนมอเตอร์เสื่อม
+
+## Oil Mist และ Bearing Housing ที่พร้อมวัด
+
+ระบบ Oil Mist Lubrication (ทั้ง Open และ Closed) พ่นละอองน้ำมันผสมอากาศผ่าน Bearing อย่างต่อเนื่อง ช่วยลดอุณหภูมิทำงานและกันสิ่งปนเปื้อนย้อนเข้า Housing ผลที่วัดได้คืออัตราการเสียของ Bearing ในปั๊มลดจาก 100 ครั้ง/ปี เหลือ 25 ครั้ง/ปี และการเสียของมอเตอร์ไฟฟ้าลดจาก 10 ครั้ง/ปี เหลือ 1 ครั้ง/ปี
+
+ก่อนจะติดเซ็นเซอร์ ต้องทำให้ Housing ตรวจวัดได้ก่อน การอัปเกรดตาม ANSI Plus หรือ API 610 ประกอบด้วย:
+
+- **Sight Window / Glass** ขนาดใหญ่ — ดูระดับน้ำมันและความขุ่นมัวได้ชัด
+- **Magnetic Oil Plug** — ดักเศษตะไบโลหะเฟอร์โรแมกเนติกในห้องน้ำมัน
+- **Expansion Chamber & Magnetic Shaft Seals** — แทน Breather และ Lip Seal เดิม กันความชื้นกับฝุ่นเข้าห้องน้ำมัน
+- **Condition Monitoring Sites** — จุดเจาะระบุตำแหน่งติดเซ็นเซอร์อุณหภูมิและ Vibration ที่ Housing ตาม ANSI Plus หรือ API 610
+
+ถ้าไม่มีสี่ข้อนี้ ข้อมูลที่เก็บได้จะมี Noise ปนจนแยกความผิดปกติเล็กๆ ไม่ออก และมักกลายเป็นว่าไปเจอปัญหาตอนถอดฝาออกดูด้วยตาแล้ว
+
+## Head-Flow Curve: คำนวณจุด Overhaul ที่คุ้มทุน
+
+ความเสื่อมทางไฮดรอลิกเกิดจากการสึกของ Impeller และ Wear Ring (แหวนกันสึก) เมื่อ Clearance กว้างขึ้น ของเหลวจึงไหลวนกลับภายใน (Internal Recirculation) ค่า Head กับ Flow Rate ตก มอเตอร์ต้องกินไฟเพิ่มเพื่อรักษาความดันในระบบ และนั่นคือต้นทุนก้อนใหญ่ที่สุดใน LCC
+
+กรณีศึกษา ปั๊มระดับ 230 kW ในระบบ High-Energy Pump System ที่ Duty Flow 825 m³/h เมื่อ Wear Ring สึก เส้นโค้ง Head-Flow ทรุดลง จน Shaft Power เพิ่มจาก 2,150 kW เป็น 2,300 kW ผลต่าง 150 kW เมื่อคิด Motor Efficiency 90%:
+
+`Extra Electric Power = (2,300 - 2,150) / 0.90 = 167 kW`
+
+พลังงาน 167 kW ที่เสียเปล่าต่อเนื่องคือเงินที่เผาทิ้งทุกเดือนก่อนถึงวันซ่อม ก่อนนำตัวเลขไปคำนวณ ต้องสอบเทียบ Pressure Gauge ทั้งฝั่ง Suction และ Discharge ด้วย Dual-Point Recalibration กับ Deadweight Tester เสมอ ห้ามสมมติว่าเกจใหม่ที่เพิ่งแกะกล่องแม่นยำ จุดที่ควรหยุดเครื่องทำ Overhaul คือจุดที่มูลค่าพลังงานไฟฟ้าที่เสียสะสม (Accumulated Energy Waste Cost) เท่ากับหรือมากกว่าค่าใช้จ่ายรวมในการ Overhaul ทั้งค่า Wear Ring, Impeller และค่าแรง ซึ่งทำให้งานซ่อมถูกชดเชยด้วยค่าไฟที่ประหยัดคืนมา
+
+อีกทางที่ลดต้นทุนคือเปลี่ยน Wear Ring โลหะเป็นวัสดุคอมโพสิตคาร์บอนไฟเบอร์ DuPont Vespel CR-6100 ซึ่งลดระยะ Clearance ภายในได้มากกว่า 50% เทียบกับค่ามาตรฐาน API 610 โดยไม่เสี่ยง Galling หรือ Seizure ช่วยดึงประสิทธิภาพทางไฮดรอลิกกลับมาใกล้เครื่องใหม่ และลดแรงที่ Mechanical Seal ต้องรับ
+
+## Checklist การเฝ้าระวัง รายวันถึงรายปี
+
+| ความถี่ | พารามิเตอร์ | เครื่องมือ | เกณฑ์และการดำเนินการ |
+|---|---|---|---|
+| รายวัน | ระดับและสภาพน้ำมัน · อุณหภูมิ Housing · แรงดัน Suction & Discharge | Sight Glass · Infrared Thermometer หรือ RTD · Pressure Gauge ที่สอบเทียบแล้ว | น้ำมันขุ่นหรือระดับผิดปกติให้หาการรั่วและสิ่งปนเปื้อน · Housing เกิน 100 °C (212 °F) ให้ตรวจฟิล์มน้ำมัน |
+| รายเดือน | Overall Vibration Velocity · สัญญาณกระแทกของ Bearing | Vibration Data Collector · Acceleration Enveloping หรือ SPM | เกิน 0.15 in/sec unfiltered หรือเกิน 2 เท่าของ Baseline ให้ทำ FFT เจาะลึก |
+| รายไตรมาส | คุณสมบัติน้ำมัน · ปริมาณน้ำ · เศษตะไบเฟอร์โรแมกเนติก | Lube Oil Sampling & Lab Analysis · Magnetic Oil Plug | น้ำเกิน 0.002% (20 ppm) ให้กรองแยกน้ำหรือเปลี่ยนถ่ายทันที · พบเศษโลหะให้วางแผนเปลี่ยน Bearing |
+| รายปี | ประสิทธิภาพ Head-Flow · กำลังไฟสูญเสียสะสม · แนวศูนย์เพลา | Hydraulic Performance Testing · Laser-Optic Alignment | มูลค่าพลังงานเสียสะสมเท่ากับหรือเกินค่าซ่อม Overhaul ให้หยุดเครื่องเพื่อเปลี่ยน Wear Ring · Re-align ให้ได้ระดับ 0.04 mils (0.001 mm) |
+
+## ห้าคำสั่งวิศวกรรมสู่ MTBF 8.6 ปี
+
+1. **จัดการปั๊มกลุ่ม Bad Actor ก่อน** — ปั๊มกลุ่มนี้มีเพียง 7% ของปั๊มทั้งหมด แต่กินงบประมาณบำรุงรักษาถึง 60% ใช้กฎ 80/20 ทำ Root Cause Failure Analysis แล้วอัปเกรดกลุ่มนี้ก่อน
+2. **เข้มงวดเรื่อง Lubricant** — คุม `kappa > 1.5`, ใช้ ISO VG 68 กับ Rolling Element Bearing, คุมน้ำให้ต่ำกว่า 0.002% (20 ppm), คุม `dn` ไม่เกิน 300,000 สำหรับจาระบี และเลี่ยง Over-greasing ที่มอเตอร์
+3. **ใช้ Advanced Condition Monitoring และปฏิเสธ Polyamide Cage** — ผสาน Acceleration Enveloping, SPM และการวิเคราะห์น้ำมันเข้ากับข้อกำหนดห้าม Bearing รหัส P ในปั๊มวิกฤต
+4. **เฝ้าระวัง Hydraulic Degradation** — สอบเทียบเกจก่อนทดสอบ คำนวณ Extra Power Consumption หาจุด Overhaul ที่คุ้มทุน และพิจารณา Wear Ring วัสดุ CR-6100 เพื่อลด Clearance ลง 50%
+5. **วางแนวศูนย์ด้วย Laser-Optic Alignment** — ระบบเลเซอร์ให้ความแม่นยำถึง 0.04 mils (0.001 mm) และขจัดข้อจำกัด 7 ประการของ Dial Indicator เช่น อาการขาจับ Sag, Axial Float และความผิดพลาดจากการอ่านค่า
+
+ทั้งห้าข้อนี้ไม่ต้องทำพร้อมกันในไตรมาสเดียว เริ่มจาก Baseline ของปั๊มกลุ่ม Bad Actor แล้วค่อยขยายรอบการเก็บข้อมูลให้ครบตาม Checklist ข้างต้น ค่า MTBF ที่ขยับจาก 1.1–3.9 ปี ไปทาง 8.6 ปี จะมาจากความสม่ำเสมอของการเก็บข้อมูล ไม่ใช่จากเครื่องมือราคาแพงที่สุด
+
+## คำถามที่พบบ่อย
+
+### ทำไมวัด Overall Vibration อย่างเดียวจับ Bearing ที่เริ่มเสียไม่ทัน
+
+เพราะการกระแทกเล็กๆ ที่รอยแตกบน Raceway ถูกกลืนด้วยความสั่นสะเทือนความถี่ต่ำของโครงสร้าง ต้องใช้ Acceleration Enveloping เพื่อ Demodulation หา Defect Fundamental Fault Frequency หรือใช้ Shock Pulse Monitoring วัด Particle Acceleration ระดับโมเลกุล และถ้า Bearing ใช้รังหมอน Polyamide (P-suffix) สัญญาณจะไม่โผล่บน Spectrum Analyzer เลยจนกว่าจะแตกหัก
+
+### น้ำใน Lubricant แค่ไหนจึงต้องลงมือแก้
+
+ที่ 0.002% (20 ppm) Fatigue Life ลดไปแล้ว 48% และเกณฑ์ใน Checklist รายไตรมาสให้กรองแยกน้ำหรือเปลี่ยนถ่ายน้ำมันทันทีเมื่อน้ำเกินระดับนี้ ส่วน 3.0% (30,000 ppm) ลดลง 78% และ 6.0% (60,000 ppm) ลดลง 83%
+
+### รู้ได้อย่างไรว่าปั๊มถึงเวลาทำ Overhaul
+
+เมื่อมูลค่าพลังงานไฟฟ้าที่เสียสะสมเท่ากับหรือเกินค่าซ่อมทั้งค่า Wear Ring, Impeller และค่าแรง ในกรณีศึกษา Duty Flow 825 m³/h ที่ Shaft Power เพิ่มจาก 2,150 kW เป็น 2,300 kW คิดเป็น 150 kW และเมื่อหารด้วย Motor Efficiency 90% เท่ากับ 167 kW ที่จ่ายทิ้งอยู่ทุกวัน
+
+## แหล่งอ้างอิง
+
+- คู่มือการตรวจวัดสภาพและการบำรุงรักษาเชิงคาดการณ์สำหรับ Centrifugal Pump เพื่อการยืดอายุการใช้งานและลดต้นทุน Life Cycle Cost (เอกสารต้นฉบับของบทความนี้)
+- API 610 / ISO 13709 — เกณฑ์ Overall Vibration 0.15 in/sec unfiltered และข้อกำหนด Bearing Housing
+- ANSI Plus — มาตรฐานอุปกรณ์เสริม Bearing Housing สำหรับ Condition Monitoring
+- DuPont Vespel CR-6100 — ข้อมูลวัสดุ Wear Ring คอมโพสิตสำหรับปั๊มกระบวนการ
+
+==============================================================================
 SOURCE: guru/pump-failure-analysis-rcfa.html  ·  MARKDOWN: md/guru/pump-failure-analysis-rcfa.md
 ==============================================================================
 ---
@@ -2688,6 +3634,969 @@ O-ring: **Dynamic O-ring ต้องถูกบีบในแนวรัศ�
 - คู่มือการวิเคราะห์ความเสียหายและการแก้ไขปัญหาปั๊มหอยโข่ง (ชุดเดียวกับภาพอธิบาย 12 หน้าในบทความนี้)
 
 ==============================================================================
+SOURCE: guru/pump-installation-alignment.html  ·  MARKDOWN: md/guru/pump-installation-alignment.md
+==============================================================================
+---
+slug: pump-installation-alignment
+title: ติดตั้ง Centrifugal Pump ให้อยู่ตัว: ฐานรองรับ ท่อ และการตั้งศูนย์เพลา
+description: โรงงานทั่วไปมี MTBF เพียง 1.1 ถึง 3.9 ปี ขณะที่โรงงาน Best-in-Class ทำได้ 8.6 ปี ต่างกันที่วินัยการติดตั้งสามชั้น: Pipe Strain, Epoxy Grout แบบ Zero-void และ Shaft Alignment ด้วย Laser-optic ที่ละเอียด 0.04 mils (0.001 mm) บทความนี้รวมตารางเกณฑ์ตัวเลขและภาพอธิบาย 12 หน้า
+cluster: install
+cluster_label: การติดตั้ง & ระบบท่อ
+primary_query: ติดตั้ง Centrifugal Pump และตั้งศูนย์เพลาอย่างไร
+cover: img/pump-installation-alignment.jpg
+tags: Installation, Baseplate, Grouting, Pipe Strain, Shaft Alignment, MTBF
+order: 55
+date_published: 2026-12-15
+date_modified: 2026-12-15
+author: ปฏิภาณ สุขเสงี่ยม
+role: Product Manager — EPS, Siamraj Public Company Limited
+---
+ติดตั้ง Centrifugal Pump ให้อยู่ตัวต้องทำสามชั้นตามลำดับ: ขจัด Pipe Strain ด้วย Piping Checklist 10 ข้อ, หล่องวด Baseplate ด้วย Epoxy Grout แบบ Zero-void, และตั้งศูนย์เพลาด้วย Laser-optic ละเอียด 0.04 mils (0.001 mm) พร้อมชดเชย Thermal Growth ชั้นเหล่านี้แยกโรงงานที่ MTBF 1.1 ถึง 3.9 ปี ออกจากโรงงานที่ทำได้ 8.6 ปี
+
+## ทำไมการติดตั้งจึงตัดสิน MTBF มากกว่าการเลือกปั๊ม
+
+ค่า MTBF (Mean Time Between Failures — ค่าเฉลี่ยระยะเวลาการทำงานก่อนเสียหายแต่ละครั้ง) ของปั๊มในโรงงานไม่ได้ขึ้นกับยี่ห้อปั๊มเป็นหลัก แต่ขึ้นกับว่าระบบท่อ ฐานรองรับ และแนวเพลาถูกจัดการอย่างไร ข้อมูลอุตสาหกรรมแยกโรงงานออกเป็นสองกลุ่มชัดเจน
+
+| กลุ่มโรงงาน | MTBF | ลักษณะการทำงาน |
+|---|---|---|
+| โรงงานทั่วไป (Traditional / Repair-focused) | **1.1 ถึง 3.9 ปี** | ซ่อมตามอาการเมื่อพัง · มอง Pipe Strain เป็นเรื่องรอง · ตั้งศูนย์ด้วย Straightedge |
+| โรงงาน Best-in-Class (Reliability-focused) | **8.6 ปี** (สูงกว่า 8 ปี) | ขจัด Pipe Strain ตั้งแต่ติดตั้ง · Epoxy Grout แบบ Zero-void · Laser-optic Alignment + ชดเชย Thermal Growth |
+
+Chain of failure ที่เกิดขึ้นจริงในโรงงานคือ: Pipe Strain จากระบบท่อ → Casing warpage (เรือนปั๊มบิดรูป) → แยกเป็นสองทาง ทางหนึ่งคือ Bearing alignment offset → Edge loading → ฟิล์มน้ำมัน EHD ฉีกขาด → Spalling อีกทางคือ Seal face flutter → สูญเสีย Fluid barrier film → Dry run → หน้าซีลครูด ทั้งสองทางรวมกันเป็น "เครื่องจักรล้มเหลวก่อนเวลาอันควร" ซึ่งเป็นต้นเหตุที่แท้จริงของ MTBF ต่ำ
+
+## Pipe Strain ทำลาย Bearing และ Mechanical Seal อย่างไร
+
+ทั้ง Pump casing และ Baseplate ไม่ได้ถูกออกแบบมาให้รองรับแรงดึงรั้งจากท่อแบบ Zero deflection เมื่อท่อถูกดึง การปรับระยะท่อผิด การขยายตัวทางความร้อนของท่อ หรือ Pipe support ที่ไม่เหมาะสม แรงและโมเมนต์จะถ่ายเข้าสู่ nozzle และบีบให้เรือนปั๊มบิดรูป
+
+| ชิ้นส่วนที่รับผล | กลไกที่เกิด | ผลลัพธ์ปลายทาง |
+|---|---|---|
+| Rolling Element Bearing | แนวแกนของ Inner ring กับ Outer ring เอียงตัดกัน (Angular tilt) เกิด **Edge loading** ที่ขอบเม็ดลูกปืน | ฟิล์มหล่อลื่น EHD ขาด · ความร้อนสะสม · Spalling · ล้มเหลวจากความล้า |
+| Mechanical Seal | หน้าสัมผัสขยับตามแนวแกนและกระพือเอียงขณะหมุน (**Seal face flutter**) | Fluid barrier film ไม่เสถียร · สัมผัสแห้ง (Dry running) · Face scoring · รั่วรุนแรง |
+
+จุดที่ต้องจำคือ แม้จะเลือก Bearing และ Mechanical Seal เกรดพรีเมียมเพียงใด ถ้า Pipe Strain ยังไม่ถูกแก้ อุปกรณ์เหล่านี้ก็ล้มเหลวก่อนกำหนดเสมอ การลงทุนในชิ้นส่วนระดับสูงจึงไม่คุ้มถ้าขั้นตอนติดตั้งท่อปล่อยผ่าน
+
+## Centrifugal Pump Piping Checklist 10 ข้อ
+
+รายการนี้คือเกณฑ์ที่ทีมติดตั้งต้องทำให้ได้ทุกข้อ ก่อนถือว่าระบบท่อเสร็จ
+
+| # | รายการตรวจ | เกณฑ์ตัวเลขและวิธีทำ |
+|---|---|---|
+| 1 | Piping away (เดินท่อช่วงสุดท้าย) | ระยะ **10 ถึง 15 ฟุต (3 ถึง 5 เมตร)** สุดท้าย ทำหลัง Grout และ Alignment ขั้นต้นแล้ว · ยึดหน้าแปลน suction และ discharge ด้วยสลักเกลียว 4 ตัวเข้ากับหน้าแปลนปั๊ม แล้วจึงตัดประกอบและเชื่อมท่อจริงในสนาม |
+| 2 | ระดับหน้าแปลน Discharge | Out-of-level ไม่เกิน **0.001 นิ้วต่อฟุต (ประมาณ 0.1 mm/m)** · วัดในแนวระนาบสองทิศทางที่ทำมุม 90° ต่อกัน |
+| 3 | ความขนานของหน้าแปลน (Parallelism) | Out-of-parallelism ไม่เกิน **0.010 นิ้ว (0.25 mm)** ที่บริเวณหน้าสัมผัสปะเก็น |
+| 4 | Concentricity | สลักเกลียวหน้าแปลนต้องสอดผ่านรูได้ด้วยมือเปล่า ห้ามใช้แรงบีบ งัด หรือบังคับ |
+| 5 | Pipe support | ต้องรับน้ำหนักท่อและน้ำหนักของไหลทั้งหมดเอง ไม่ปล่อยให้ท่อกดลงบน nozzle |
+| 6 | Straight pipe ฝั่ง Suction | ยาวอย่างน้อย **5 ถึง 10 เท่าของเส้นผ่านศูนย์กลางท่อ (5–10D)** เพื่อลด Turbulence ก่อนถึง Impeller |
+| 7 | การขันสลักเกลียว | ขันแบบไขว้สลับ (Crisscross pattern) ตาม Torque ที่กำหนด · ทา Anti-seize compound ที่เกลียวทุกครั้ง |
+| 8 | Shaft deflection ขณะขัน | วัดด้วย Dial indicator แบบ Face and rim · TIR สูงสุดไม่เกิน **0.002 นิ้ว (0.05 mm)** |
+| 9 | Drop-out spool piece | เตรียมชิ้นท่อถอดแยกได้ที่หน้าแปลน suction เพื่อใส่และถอด Strainer ชั่วคราวแบบทรงกรวย |
+| 10 | Temporary mechanical strainer | ตรวจยืนยันช่วง Start-up และต้องถอดออกหลังล้างท่อเสร็จ · ห้ามทิ้งไว้ถาวร |
+
+ข้อ 1 กับข้อ 8 เชื่อมกัน: การขนานและระดับหน้าแปลนผ่านแล้ว แต่ถ้าการขันสลักเกลียวยึดท่อทำให้เพลาปั๊มโก่งเกิน 0.002 นิ้ว (0.05 mm) แสดงว่าท่อยังบังคับปั๊มอยู่ ต้องคลายและแก้ที่ท่อ ไม่ใช่ฝืนขันต่อ
+
+## Baseplate, Void และ Resonant Vibration
+
+เมื่อท่อผ่านเกณฑ์แล้ว ปัจจัยวิกฤตถัดมาคือความแข็งเกร็ง (Stiffness) ของ Baseplate และฐานรากคอนกรีต ฐานรองรับที่แข็งแรงและหล่องวดเต็มพื้นที่ทำหน้าที่สามอย่าง: แบกรับภาระทางกล, ป้องกันการเคลื่อนตัว และดูดซับพลังงานความสั่นสะเทือนลงสู่ฐานราก
+
+ปัญหาที่พบบ่อยคือโพรงอากาศ (Void areas) ใต้ baseplate หลังการหล่องวด ทำให้โครงสร้างสูญเสียความแข็งเกร็งเฉพาะจุด เมื่อความถี่จากการหมุน (Running speed frequency) หรือความถี่ใบพัด (Vane pass frequency) เข้าใกล้ความถี่ธรรมชาติ (Natural frequency) ของ baseplate หรือฐานราก จะเกิด Resonant vibration ที่ขยายแอมพลิจูดเกินกว่า **2.5 เท่า**
+
+แรงสั่นสะเทือนที่ถูกขยายนี้จะส่ง Fatigue stress ต่อไปยังท่อขนาดเล็กที่ต่อกับตัวปั๊ม เช่น ท่อ Vent, ท่อ Drain และ Seal flush piping ทำให้ข้อต่อท่อแตกร้าวและล้มเหลวรุนแรง จุดนี้คือเหตุผลว่าทำไมปั๊มบางตัว "พังที่ท่อเล็ก" ทั้งที่ปั๊มยังดูปกติ
+
+## Cementitious Grout หรือ Epoxy Grout
+
+วัสดุหล่องวด (Grout) มีผลตรงต่อการซับสั่นสะเทือนและการขจัด Void การเปรียบเทียบเชิงวิศวกรรมระหว่าง Cementitious grout แบบดั้งเดิมกับ Epoxy grout สรุปได้ดังตาราง
+
+| มิติการประเมิน | Cementitious Grout | Epoxy Grout |
+|---|---|---|
+| Adhesion & Strength | แรงยึดเกาะกับเนื้อเหล็กปานกลาง · ทนแรงกดและแรงดึงได้จำกัด | แรงยึดเกาะกับเหล็กและคอนกรีตสูงมาก · ทนแรงกดและแรงดึงสูง |
+| Void Formation | มีโอกาสเกิด Void สูงจากการหดตัวเมื่อแห้ง (Drying shrinkage) | อัตราการหดตัวต่ำมาก · เติมเต็มสมบูรณ์ · บรรลุ **Zero-void installation** |
+| Vibration Damping | ดูดซับแรงสั่นสะเทือนได้ต่ำ | Damping capacity สูงกว่าปูนงวดดั้งเดิมหลายเท่า |
+| Total Life Cycle Cost | ค่าวัสดุแรกเริ่มต่ำกว่า แต่เสี่ยงค่าซ่อมบำรุงและค่าเสียโอกาสสูง | ค่าวัสดุสูงกว่า แต่ลดต้นทุนการติดตั้งในสนามลง **40% ถึง 50%** และขจัดงาน Field machining |
+
+**การเตรียม Baseplate แบบ Pre-grouted 5 ขั้น** เพื่อกัน Void ตั้งแต่โรงงานและเลี่ยงการเจียระไนหน้าสัมผัสในสนาม:
+
+1. **Sandblast** พื้นผิวด้านล่างของ baseplate ที่จะสัมผัส epoxy grout ให้เป็น White metal กำจัดสี ไพรเมอร์ สนิม และสเกลออกทั้งหมด
+2. **อุดรูกลียว (Tapped holes)** ที่ทะลุผ่านด้านบน เช่น รูยึดฝาครอบคัปปลิ้ง ด้วยสลักเกลียวขนาดที่เหมาะสมและชโลม Never-seize กัน epoxy ไหลเข้าไปอุดรู
+3. **ลบมุมหรือขัดมนขอบแนวตั้ง (Radiussed / Chamfered edges)** ของ baseplate ส่วนที่สัมผัส epoxy เพื่อลด Stress concentration ที่อาจทำให้ epoxy แตกร้าว
+4. **ล้าง Solvent และขัด Break the glaze** พื้นผิวที่หล่อ epoxy ไว้แล้ว ก่อนวางลงบนฐานราก เพื่อเพิ่มแรงยึดเกาะกับชั้นงวดรอบสอง (Secondary pour)
+5. **ปรับระดับด้วย Vertical jackscrews** ที่ตำแหน่ง Anchor bolt ทุกจุด ให้ได้ระนาบแม่นยำก่อนขันยึดและหล่องวดขั้นสุดท้าย
+
+## Shaft Alignment: ทำไม Straightedge และ Dial Indicator ไม่พอ
+
+Shaft alignment (การตั้งศูนย์เพลา) เป็นตัวกำหนดอายุ Coupling, Bearing และ Mechanical Seal โดยตรง วิธีดั้งเดิมมีข้อจำกัดเชิงกลศาสตร์ 7 ประการ
+
+1. **Indicator Bracket Sag** — คานยึด dial indicator โก่งตัวตามน้ำหนักเมื่อระยะ span ของ Coupling กว้าง ทำให้ค่าที่อ่านคลาดเคลื่อน
+2. **Reading errors** — Parallax error และการอ่านสเกลหน้าปัดผิด
+3. **Math errors** — แปลงค่า TIR และคำนวณความหนา Shims ด้วยสูตรเรขาคณิตด้วยมือ
+4. **เวลาติดตั้งและความยุ่งยาก** — ต้องยึดฐานและเซ็ต Dial indicator หลายชุด ใช้เวลานาน
+5. **Straightedge resolution ต่ำ** — ละเอียดสูงสุดเพียงประมาณ **4 mils (0.1 mm)** ไม่พอสำหรับเครื่องหมุนเร็วสูง
+6. **Dial indicator จำกัดที่ 0.4 mils (0.01 mm)** — ขณะที่ Laser-optic ทำได้ **0.04 mils (0.001 mm)** แม่นกว่า 10 เท่า
+7. **ติดตามการเคลื่อนที่ dynamic ไม่ได้** — วัดได้เฉพาะสภาวะ Static/Cold ไม่เห็นการขยายตัวทางความร้อนขณะรันจริง
+
+| วิธีตั้งศูนย์ | ความละเอียด | จุดอ่อนหลัก |
+|---|---|---|
+| Straightedge / Feeler gauge | ประมาณ **4.0 mils (0.100 mm)** | อาศัยสายตา · หยาบที่สุด |
+| Dial Indicator Method | ประมาณ **0.4 mils (0.010 mm)** | ต้องชดเชย Bracket Sag และคำนวณ Shims ด้วยมือ |
+| Laser-optic Alignment | **0.04 mils (0.001 mm)** | ต้องมีความรู้เรื่อง Thermal growth และ Tolerance ของ Coupling |
+
+## Alignment Tolerances และ Running TIR ที่เกิน 4,000 RPM
+
+เกณฑ์ความคลาดเคลื่อนในการตั้งศูนย์ (Alignment tolerances) ไม่มีค่าเดียวที่ใช้ได้ทุกเครื่อง แต่แปรผันตามปัจจัยสามข้อ
+
+- **ชนิด Coupling** — Gear, Disc, Elastomeric รองรับ Misalignment ได้ต่างกัน
+- **ความเร็วรอบเพลา (RPM)** — ยิ่งรอบสูง เกณฑ์ยิ่งต้องเข้มงวด
+- **ระยะห่างระหว่างจุดยืดหยุ่น (Distance between flexing planes)** ของ Coupling แบบ spacer
+
+สำหรับปั๊มที่หมุนเกิน **4,000 RPM** เกณฑ์ Misalignment ต้องคิดจากสเกลตามความเร็วรอบ โดยอ้างอิงค่า Total Reverse Indicator Readings (TIR) ขณะเครื่องทำงาน (Running misalignment) ตามมาตรฐานอุตสาหกรรมปิโตรเคมี:
+
+**Maximum Allowed Running TIR = f(L, P, RPM)**
+
+โดย **L** คือระยะห่างระหว่างผืนระนาบยืดหยุ่น (Flexing planes) หรือระยะระหว่างศูนย์กลางฟันเฟือง (Tooth centers) บน Coupling · **P** คือระยะจากผืนระนาบยืดหยุ่นถึงจุดวัดค่า Indicator · **RPM** คือความเร็วรอบทำงานของเพลา การใช้ L และ P ร่วมกับ RPM ทำให้กำหนดพิกัดยอมรับของ Running TIR ได้ถูกต้อง และกันแรงกระทำ dynamic ส่วนเกินที่อาจลงบนเพลาปั๊ม
+
+## Thermal Growth และการตรวจยืนยันขณะเดินเครื่อง
+
+การตั้งศูนย์ที่สภาวะหยุดทำงาน (Cold/Offline condition) แม้วัดด้วยเลเซอร์แม่นยำแล้วก็ยังไม่พอ เพราะปั๊มและชุดขับเคลื่อนจะขยายตัวทางความร้อน (Thermal growth) ไม่เท่ากันเมื่อเข้าสู่สภาวะทำงาน การคำนวณและชดเชย Thermal growth จึงต้องทำเพื่อตั้งค่า Cold offset ให้เพลาปั๊มและเพลามอเตอร์อยู่ศูนย์ร่วมกันที่อุณหภูมิใช้งานจริง
+
+**Rules of thumb ใช้ไม่ได้ผลในสนาม** — สำหรับปั๊มแบบ Foot-mounted ANSI และ ISO การประมาณจากอัตราส่วนความสูงตามอุณหภูมิที่เพิ่มขึ้นให้ผลคลาดเคลื่อนสูง เพราะแรงดึงรั้งจากระบบท่อ กระแสลมแวดล้อม การระบายความร้อนของโครงสร้าง และความร้อนที่ถ่ายลงฐานราก ล้วนบิดทิศทางการขยายตัวทางความร้อน และการคาดเดาด้วยสูตรอย่างง่ายมักล้มเหลว
+
+ทางออกของโรงงาน Reliability-focused คือ Laser-optic ชนิดรันไทม์ เช่นระบบ **Permalign** ที่ติดเลเซอร์ทรานส์ดิวเซอร์ไว้ที่แท่นรับเรือนปั๊มและเรือนมอเตอร์ แล้วบันทึกเวกเตอร์การเคลื่อนที่ในพิกัด 3 มิติ (X, Y, Z) ต่อเนื่องจากวินาทีแรกที่สตาร์ท (Cold start-up) จนถึงสมดุลความร้อน (Thermal equilibrium) ข้อมูลนี้ใช้ตั้งค่า Cold offset ได้แม่นยำ 100% และผลที่ได้คือ Inner ring กับ Outer ring ไม่เอียงตัดกัน (ไม่มี Edge loading) และ Seal face flutter หายไป ฟิล์มของเหลวระหว่างหน้าซีลจึงเสถียร
+
+## ภาพอธิบาย 12 หน้า
+
+![ภาพอธิบายหน้า 1: แรงดึงรั้งจากระบบท่อที่ส่งผ่าน nozzle เข้าสู่เรือนปั๊ม](img/pump-installation-alignment/p01.jpg)
+
+![ภาพอธิบายหน้า 2: Casing warpage บิดเรือนปั๊มและทำให้แนวแกนลูกปืนเอียงตัดกัน](img/pump-installation-alignment/p02.jpg)
+
+![ภาพอธิบายหน้า 3: Edge loading ที่ขอบเม็ดลูกปืนและฟิล์มน้ำมัน EHD ฉีกขาดจนเกิด Spalling](img/pump-installation-alignment/p03.jpg)
+
+![ภาพอธิบายหน้า 4: Seal face flutter ทำให้หน้าซีลสัมผัสแห้งและเกิดรอยครูด](img/pump-installation-alignment/p04.jpg)
+
+![ภาพอธิบายหน้า 5: Piping away ช่วง 10 ถึง 15 ฟุตสุดท้ายหลัง Grout และ Alignment ขั้นต้น](img/pump-installation-alignment/p05.jpg)
+
+![ภาพอธิบายหน้า 6: วัดระดับหน้าแปลน Discharge ด้วยเกณฑ์ 0.001 นิ้วต่อฟุตในสองทิศทางตั้งฉาก](img/pump-installation-alignment/p06.jpg)
+
+![ภาพอธิบายหน้า 7: ตรวจความขนานหน้าแปลน 0.010 นิ้ว และสลักเกลียวสอดผ่านได้ด้วยมือ](img/pump-installation-alignment/p07.jpg)
+
+![ภาพอธิบายหน้า 8: วัด Shaft deflection ด้วย Dial indicator ขณะขันสลักเกลียวหน้าแปลน](img/pump-installation-alignment/p08.jpg)
+
+![ภาพอธิบายหน้า 9: โพรงอากาศใต้ Baseplate ทำให้เกิด Resonant vibration ขยายเกิน 2.5 เท่า](img/pump-installation-alignment/p09.jpg)
+
+![ภาพอธิบายหน้า 10: เปรียบเทียบ Cementitious Grout กับ Epoxy Grout เรื่อง Void และ Damping](img/pump-installation-alignment/p10.jpg)
+
+![ภาพอธิบายหน้า 11: ห้าขั้นตอนเตรียม Baseplate แบบ Pre-grouted รวมถึง Vertical jackscrews](img/pump-installation-alignment/p11.jpg)
+
+![ภาพอธิบายหน้า 12: Laser-optic Alignment ละเอียด 0.04 mils และการชดเชย Thermal Growth แบบ Real-time](img/pump-installation-alignment/p12.jpg)
+
+## Field Checklist ก่อนส่งมอบงานติดตั้ง
+
+1. หน้าแปลน Discharge ได้ระดับไม่เกิน **0.001 นิ้วต่อฟุต (ประมาณ 0.1 mm/m)** ในสองทิศทางที่ทำมุม 90°
+2. ความไม่ขนานของหน้าแปลน suction และ discharge ไม่เกิน **0.010 นิ้ว (0.25 mm)** ที่หน้าสัมผัสปะเก็น
+3. สลักเกลียวหน้าแปลนสอดผ่านรูได้ด้วยมือทุกตัว · ขันแบบ Crisscross ตาม Torque และทา Anti-seize ทุกเกลียว
+4. Shaft deflection ขณะขันสลักเกลียวมีค่า TIR ไม่เกิน **0.002 นิ้ว (0.05 mm)**
+5. มีท่อตรงก่อนหน้าแปลน suction อย่างน้อย **5–10D** และมี Pipe support รับน้ำหนักท่อเอง
+6. Baseplate หล่องวดแบบ Zero-void · ตรวจไม่มี Void ใต้ขา และไม่มี Resonant vibration ที่ขยายเกิน **2.5 เท่า**
+7. ตั้งศูนย์ด้วย Laser-optic ที่ความละเอียด **0.04 mils (0.001 mm)** · สำหรับปั๊มเกิน **4,000 RPM** ยืนยัน Running TIR ตาม f(L, P, RPM)
+8. ตั้งค่า Cold offset จากการชดเชย Thermal growth แล้วบันทึกค่าไว้เป็น Baseline ของเครื่อง
+9. Temporary mechanical strainer ถูกถอดออกหลังล้างท่อ และ Drop-out spool piece ติดตั้งเรียบร้อย
+
+## คำถามที่พบบ่อย
+
+### ต้องใช้เกณฑ์อะไรตัดสินว่า Pipe Strain หมดไปแล้ว
+
+ผ่านทั้งสามข้อ: หน้าแปลน Discharge ได้ระดับไม่เกิน 0.001 นิ้วต่อฟุต (ประมาณ 0.1 mm/m), ความไม่ขนานไม่เกิน 0.010 นิ้ว (0.25 mm), และขณะขันสลักเกลียวหน้าแปลนเพลาปั๊มโก่งไม่เกิน 0.002 นิ้ว (0.05 mm) TIR
+
+### ทำไมตั้งศูนย์ด้วย Laser แล้วยังต้องชดเชย Thermal Growth
+
+เพราะการวัดทำที่สภาวะ Cold ทั้งที่เรือนปั๊มและมอเตอร์ขยายตัวไม่เท่ากันเมื่อร้อน วิธี Rules of thumb จากอัตราส่วนความสูงให้ผลคลาดเคลื่อนสูงจากอิทธิพลของท่อ ลมแวดล้อม และฐานราก จึงต้องวัดเวกเตอร์ 3 มิติขณะเดินเครื่องเพื่อตั้ง Cold offset
+
+### ปั๊มรอบสูงควรใช้ Tolerance ของ Alignment เท่าใด
+
+ไม่มีค่าคงที่ ขึ้นกับชนิด Coupling, ความเร็วรอบ และระยะห่างระหว่างจุดยืดหยุ่น L · สำหรับปั๊มเกิน 4,000 RPM ให้ใช้ Running TIR ตามฟังก์ชันของ L, P และ RPM แทนการอ้างค่า TIR คงที่
+
+## แหล่งอ้างอิง
+
+- คู่มือแนวทางปฏิบัติทางวิศวกรรม: การติดตั้ง Centrifugal Pump ระบบท่อ ฐานรองรับ และการตั้งศูนย์เพลาเพื่อยืดอายุการใช้งานและเพิ่มค่า MTBF (ชุดเดียวกับภาพอธิบาย 12 หน้าในบทความนี้)
+- ANSI/API 610 / ISO 13709 — ข้อกำหนด Nozzle Load, Baseplate และ Alignment สำหรับ Centrifugal Pump
+- ตารางเทียบ Cementitious Grout กับ Epoxy Grout และขั้นตอน Pre-grouted Baseplate (Stay-Tru)
+- ข้อมูลสถิติ MTBF โรงงานทั่วไป 1.1 ถึง 3.9 ปี เทียบ Best-in-Class 8.6 ปี
+
+==============================================================================
+SOURCE: guru/pump-operating-efficiency.html  ·  MARKDOWN: md/guru/pump-operating-efficiency.md
+==============================================================================
+---
+slug: pump-operating-efficiency
+title: เพิ่มประสิทธิภาพปั๊มทั้งระบบ: จุดที่เสียไฟจริงและวิธีดึงกลับ
+description: ปั๊มกลุ่มวิกฤตเพียง 7% ของปั๊มทั้งโรงงาน กินงบซ่อมบำรุงถึง 60% และการจัดการจุดทำงานให้ตรง BEP ดันค่า MTBF ขึ้นไปได้ถึง 8.6 ปี บทความนี้ชี้จุดที่เสียไฟจริงและวิธีดึงประสิทธิภาพกลับทั้งระบบ
+cluster: sizing
+cluster_label: เลือกปั๊ม & Hydraulics
+primary_query: เพิ่มประสิทธิภาพการทำงานของปั๊มในโรงงานอย่างไร
+cover: img/pump-operating-efficiency.jpg
+tags: Pump Efficiency, Energy, BEP, Oversizing, VFD
+order: 51
+date_published: 2026-12-15
+date_modified: 2026-12-15
+author: ปฏิภาณ สุขเสงี่ยม
+role: Product Manager — EPS, Siamraj Public Company Limited
+---
+ปั๊มกินไฟเกินเพราะจุดทำงาน (Operating Point) อยู่ไกลจาก BEP (จุดประสิทธิภาพสูงสุด) และถูกเลือกใหญ่เกิน (Oversizing) จึงต้องหรี่วาล์วทิ้ง วิธีดึงกลับคือกลึงตัด Impeller (ใบพัด) ใช้ VFD (อุปกรณ์ปรับความถี่) หรือปิดช่องว่าง Wear Ring (แหวนกันสึก) ให้จุดทำงานกลับเข้าใกล้ BEP ก่อนซื้อปั๊มใหม่
+
+## BEP กับ Off-BEP: ตัวเลขที่บอกว่าไฟหายไปไหน
+
+ปั๊มหอยโข่ง (Centrifugal Pump) ทำงานอยู่ที่จุดตัดระหว่างเส้นกราฟสมรรถนะปั๊ม (Pump Curve) กับเส้นกราฟความต้านทานของระบบ (System Curve) จุดตัดนั้นคือจุดทำงาน และจุดที่ปั๊มแปลงพลังงานกลเป็นพลังงานชลศาสตร์ได้สูงสุดคือ BEP โรงงานส่วนใหญ่ไม่ได้ขาดปั๊ม แต่ปล่อยให้จุดทำงานไหลออกไปไกลจาก BEP เพราะแรงดันส่วนเกินถูกกินทิ้งด้วยวาล์ว ผลที่ตามมาคือแรงรัศมีกระทำต่อเพลาเพิ่มขึ้น เพลาแอ่น ซีลรั่ว และอายุตลับลูกปืนสั้นลง ทั้งหมดไปโผล่ที่ค่าใช้จ่ายตลอดอายุการใช้งาน (Life Cycle Cost — LCC) และค่า MTBF (ระยะเวลาเฉลี่ยก่อนเสียหาย)
+
+เส้น System Curve ประกอบด้วย Static Head (หัวสถิต) กับ Friction Head (หัวเสียดทาน) โดย Static Head กำหนดจากระดับหรือความดันปลายทาง ส่วน Friction Head แปรตามกำลังสองของอัตราการไหล การหรี่วาล์วไปเพิ่ม Friction Head ให้จุดทำงานเลื่อน แต่ไม่ได้ทำให้ Static Head ลดลงเลย พลังงานที่จ่ายเพิ่มจึงกลายเป็นความร้อนที่วาล์วแทนที่จะเป็นงานขนส่งของเหลว นี่คือเหตุผลว่าทำไมปั๊มที่ยังหมุนได้และยังส่งน้ำได้ ยังไม่ได้หมายความว่ากำลังทำงานอยู่ที่จุดที่ถูกที่สุด
+
+| พารามิเตอร์ | เดินที่จุด BEP | เดินไกลจากจุด BEP |
+|---|---|---|
+| ประสิทธิภาพทางชลศาสตร์ | สูงสุด (Maximum Hydraulic Efficiency) | ต่ำ เกิด Hydraulic Losses สูงใน Casing และ Impeller |
+| แรงรัศมีกระทำต่อเพลา | ต่ำที่สุด (Minimised Radial Thrust) | สูงมาก เพลาแอ่นตัว (Shaft Deflection) |
+| ระดับการสั่นสะเทือน | ต่ำ อยู่ในเกณฑ์มาตรฐาน ต่ำกว่า 0.15 in/sec | สูง จาก Turbulence, Recirculation หรือ Cavitation |
+| อายุ Mechanical Seal | ยาวนาน หน้าสัมผัสแนบสนิท ไม่เกิด Seal Distress | สั้นลงมาก เกิดการรั่วซึมเนื่องจากเพลาแกว่งตัว |
+| อายุตลับลูกปืน | ยาวนาน รับภาระตามออกแบบ | สั้นลง เกิดความร้อนสะสมและ Bearing Fatigue สูง |
+| ค่าใช้จ่ายตลอดอายุการใช้งาน | ค่าพลังงานและค่าซ่อมบำรุงต่ำที่สุด | ค่าพลังงานสิ้นเปลืองสูง และค่าซ่อมบำรุงเพิ่มขึ้น |
+
+ตัวเลข 0.15 in/sec ในตารางคือเส้นแบ่งหยาบ ๆ ระหว่างปั๊มที่ยังอยู่ในเกณฑ์กับปั๊มที่เริ่มมีปัญหาเชิงพลศาสตร์ ถ้าวัดได้ใกล้เส้นนี้ ให้ตรวจจุดทำงานก่อนไปโทษตลับลูกปืนหรือซีล
+
+## Throttling หรือ VFD: ทางเลือกที่ให้ผลต่างกันคนละเรื่อง
+
+เมื่อต้องลดปริมาณการไหล มีสองวิธีที่หน้าตาคล้ายกันแต่ผลต่างกันคนละเรื่อง วิธีแรกคือ Throttling (การหรี่วาล์วด้านจ่าย) ที่ไปเพิ่มความต้านทานของระบบให้เส้น System Curve ชันขึ้น จุดทำงานเลื่อนไปทางซ้ายบน Pump Curve และพลังงานจำนวนมากหายไปกับแรงดันตกข้ามวาล์ว วิธีที่สองคือ VFD ที่ลดความเร็วรอบมอเตอร์และเลื่อนเส้น Pump Curve ลงมาทั้งเส้น โดยยึด Affinity Laws (กฎความคล้ายคลึง) เป็นตัวคำนวณ
+
+| วิธีควบคุมการไหล | กลไกที่เปลี่ยน | ผลต่อพลังงาน | ข้อจำกัดที่ต้องยอมรับ |
+|---|---|---|---|
+| Discharge Throttling | System Curve ชันขึ้น หัวสูงขึ้น ไหลลดลง | เสียพลังงานกับ Pressure Drop ข้ามวาล์วโดยเปล่าประโยชน์ | ปั๊มถูกบังคับให้เดิน Off-BEP ตลอดเวลา |
+| VFD ปรับความเร็วรอบมอเตอร์ | Pump Curve ลดระดับลงตามความเร็วรอบ | กำลังไฟลดตาม `P2/P1 = (N2/N1)^3` | ต้องจัดการ Bearing EDM ความร้อนขดลวด และ De-rating |
+
+สูตรที่ใช้เทียบสองวิธีคือ `Q2/Q1 = N2/N1`, `H2/H1 = (N2/N1)^2` และ `P2/P1 = (N2/N1)^3` จะเห็นว่ากำลังไฟแปรตามความเร็วรอบยกกำลังสาม ขณะที่ Throttling ไม่ได้ลดกำลังไฟลงเลย
+
+## ภาพอธิบาย 12 หน้า
+
+![ภาพอธิบายหน้า 1: จุดทำงานอยู่ไกล BEP ทำให้ปั๊มกินไฟโดยไม่จำเป็น](img/pump-operating-efficiency/p01.jpg)
+
+![ภาพอธิบายหน้า 2: System Curve ตัดกับ Pump Curve เกิดเป็น Operating Point](img/pump-operating-efficiency/p02.jpg)
+
+![ภาพอธิบายหน้า 3: เปรียบเทียบการเดินปั๊มที่ BEP กับ Off-BEP](img/pump-operating-efficiency/p03.jpg)
+
+![ภาพอธิบายหน้า 4: การหรี่วาล์วด้านจ่ายสิ้นเปลืองพลังงานกับ Pressure Drop](img/pump-operating-efficiency/p04.jpg)
+
+![ภาพอธิบายหน้า 5: VFD ปรับความเร็วรอบตาม Affinity Laws](img/pump-operating-efficiency/p05.jpg)
+
+![ภาพอธิบายหน้า 6: การกลึงตัด Impeller ให้เล็กลงตามความต้องการจริง](img/pump-operating-efficiency/p06.jpg)
+
+![ภาพอธิบายหน้า 7: Specific Speed สูงได้รับผลกระทบจากการ Trim มากกว่า](img/pump-operating-efficiency/p07.jpg)
+
+![ภาพอธิบายหน้า 8: Inducer ช่วยเพิ่มแรงดันขาเข้าและลด NPSHr](img/pump-operating-efficiency/p08.jpg)
+
+![ภาพอธิบายหน้า 9: ช่องว่าง Wear Ring และการลด Clearance ด้วยวัสดุคอมโพสิต](img/pump-operating-efficiency/p09.jpg)
+
+![ภาพอธิบายหน้า 10: ผลข้างเคียงของ VFD ต่อฉนวนมอเตอร์และตลับลูกปืน](img/pump-operating-efficiency/p10.jpg)
+
+![ภาพอธิบายหน้า 11: ปั๊ม Bad Actor 7% ที่กินงบซ่อมบำรุง 60%](img/pump-operating-efficiency/p11.jpg)
+
+![ภาพอธิบายหน้า 12: ลำดับตรวจสอบหน้างานก่อนตัดสินใจเปลี่ยนปั๊ม](img/pump-operating-efficiency/p12.jpg)
+
+## ปรับใบพัดก่อนเปลี่ยนปั๊ม
+
+ปั๊มที่ใหญ่เกินความต้องการเป็นสาเหตุหลักของการสิ้นเปลืองพลังงาน แต่การเปลี่ยนปั๊มใหม่ไม่ใช่คำตอบแรกที่ถูกที่สุด วิธีที่ถูกกว่าคือ Impeller Trim (การกลึงตัดใบพัด) ให้เส้นผ่านศูนย์กลางเล็กลงตามสัดส่วนที่ระบบต้องการ โดยใช้ความสัมพันธ์ `Q1/Q2 = D1/D2`, `H1/H2 = (D1/D2)^2` และ `P1/P2 = (D1/D2)^3` มีทางเลือกเสริมคือ Angle-Trim ที่ปรับมุมปลายใบพัดเพื่อจัดรูปเส้น Head-Capacity ให้เข้ากับ System Curve มากขึ้น
+
+ข้อควรระวังคือ Specific Speed (ความเร็วจำเพาะ) ปั๊มที่ออกแบบด้วยค่า Specific Speed สูงจะเสียประสิทธิภาพจากการ Trim มากกว่าปั๊มค่า Specific Speed ต่ำ และถ้าตัดมากเกินไปจน Volute Cutwater Clearance (ระยะห่างปลายใบพัดกับลิ้นเรือนปั๊ม) กว้างขึ้น จะเกิดการไหลวนกลับและประสิทธิภาพตกลงอีก
+
+ทางฝั่งทางดูด ใช้ Inducer (ใบพัดนำ) ซึ่งเป็นใบพัดเสริมลักษณะคล้ายสกรูติดตั้งก่อนใบพัดหลัก ช่วยอัดแรงดันขาเข้าและลดค่า NPSHr (Net Positive Suction Head Required — แรงดูดที่ปั๊มต้องการ) โดยไม่ต้องขยาย Impeller Eye (ทางเข้าใบพัด) จนเกิด Suction Recirculation (การไหลวนกลับด้านทางดูด) ที่อัตราการไหลต่ำ
+
+## รับก๊าซปนได้แค่ไหน
+
+ของเหลวที่มีอากาศหรือก๊าซปนอยู่ทำให้ปั๊มเสียแรงดันและเกิด Lock Up ทางชลศาสตร์ ชนิดใบพัดรับมือได้ต่างกัน ช่องว่างระหว่างใบพัดกับเรือนปั๊มยิ่งเปิดมากก็ยิ่งระบายก๊าซได้ดี แต่แลกมาด้วยประสิทธิภาพที่ลดลง
+
+| ชนิด Impeller | ปริมาณก๊าซหรืออากาศปนที่รับได้ | หมายเหตุ |
+|---|---|---|
+| Closed Impeller | ต่ำกว่า 2% | เหมาะกับของเหลวสะอาด ปนก๊าซน้อยมาก |
+| Open / Semi-open Impeller | สูงสุด 10% | ขึ้นกับระยะ Front Clearance หน้าใบพัด |
+| Inducer ร่วมกับ Main Impeller | สูงสุด 15% | เพิ่มแรงดันขาเข้าและช่วยกัน Cavitation (การเกิดโพรงอากาศ) |
+
+## ช่องว่างภายในที่กินประสิทธิภาพ
+
+การรั่วไหลจากฝั่งแรงดันสูงกลับมาฝั่งแรงดันต่ำผ่านช่องว่าง Wear Ring คือ Volumetric Losses (การสูญเสียปริมาตร) ที่มองไม่เห็นจากภายนอก ปั๊ม Specific Speed ต่ำจะเสียมากกว่าปั๊ม Specific Speed สูง การเปลี่ยนวัสดุ Wear Ring, Throat Bushing และ Inter-stage Bushing จากโลหะเป็นคอมโพสิตคาร์บอนไฟเบอร์เกรดสูงอย่าง Vespel CR-6100 ช่วยลด Clearance ลงได้ 50% หรือมากกว่า
+
+ผลที่ได้มีสามข้อ: ลดการติดขัดแบบ Non-galling แม้ปั๊มเดินแห้งชั่วขณะหรือเพลาแอ่นจาก Off-BEP, ลดการรั่วไหลภายในจนได้ Flow และ Head เพิ่มขึ้นโดยใช้พลังงานเท่าเดิม, และเพิ่ม Lomakin Effect ที่ช่วยพยุงเสถียรภาพของเพลาให้สั่นน้อยลง
+
+## ของเหลวหนืด: กราฟที่ทดสอบด้วยน้ำใช้ไม่ได้
+
+เส้นกราฟมาตรฐานจากผู้ผลิตทดสอบด้วยน้ำสะอาด ดังนั้นของเหลวหนืด (Viscous Fluid) ต้องผ่าน Viscosity Correction (การแก้ไขค่าความหนืด) ก่อนนำไปเลือกปั๊ม เมื่อ Viscosity (ความหนืด) เพิ่มขึ้น Head, Flow และ Efficiency ลดลง แต่ Brake Horsepower (กำลังเพลาที่ปั๊มต้องใช้) และ Torque ที่เพลาและ Coupling ต้องรับเพิ่มขึ้น ต้องตรวจความแข็งแรงของเพลารวมถึงเลือกมอเตอร์ให้พอต่อ High Starting Torque
+
+ฝั่งซีลต้องระวังของเหลวหนืดไม่ไหลเข้าหน้าสัมผัสซีล ท่อล้างซีลจึงต้องออกแบบให้ใหญ่พอและมี Heat Tracing กรณีของเหลวร้อนและหนืดให้ใช้ API Plan 23 ที่เลือก Pumping Screw แทน Pumping Ring เพราะสร้างแรงดันหมุนเวียนได้ดีกว่า ส่วน API Plan 32 ต้องคุมแรงดันของเหลวล้างให้สูงกว่า Maximum Seal Chamber Pressure อยู่ที่ 5 ถึง 15 psi เพื่อกันของหนืดและของแข็งเล็ดลอดเข้าห้องซีล
+
+## VFD ไม่ได้จบที่การประหยัด
+
+รูปคลื่นแรงดันจาก VFD ไม่ใช่ไซน์สมบูรณ์ จึงมีผลข้างเคียงที่ต้องออกแบบเผื่อไว้
+
+- **Stray Motor Currents (กระแสไฟฟ้าแฝงในโรเตอร์):** กระแสแฝงกระโดดข้ามฟิล์มน้ำมันในตลับลูกปืนเกิด Electrical Discharge ทำรอย Fluting/Pitting บน Raceway แก้ด้วย Rotor Grounding หรือตลับลูกปืนที่เคลือบฉนวนที่ Outer Ring
+- **ความร้อนและการ De-rating:** รูปคลื่น PWM ทำให้ขดลวดร้อนกว่าปกติถึง 40% และเมื่อลดความเร็วรอบ พัดลมบนเพลามอเตอร์ก็หมุนช้าลง ต้อง De-rating (การลดพิกัดกำลัง) มอเตอร์ขนาดใหญ่ลง 10% ถึง 15%
+- **ฉนวนและ Harmonics:** ต้องใช้มอเตอร์ชนิด Inverter-resistant และ VFD ยังส่ง Harmonics (ความถี่กวน) กลับเข้าระบบจ่ายไฟ
+- **Voltage Reflection (การสะท้อนของแรงดัน):** สายเคเบิลระหว่าง VFD กับมอเตอร์ควรอยู่ในช่วง 35 ถึง 65 ฟุต (10 ถึง 20 เมตร) เพราะ Impedance Mismatch ทำให้เกิด Standing Wave และ Voltage Spike ที่ขั้วมอเตอร์ ถ้ามี Input Filter แรงดันที่มอเตอร์จะลดลงอีก 5% ถึง 10% (ทำงานที่ 90-95% ของพิกัด)
+
+## ปั๊ม 7% ที่กินงบ 60%
+
+กฎ Pareto ใช้ได้กับงานปั๊มเช่นกัน ปั๊มกลุ่มวิกฤต (Bad Actor Pump) เพียงประมาณ 7% ของปั๊มทั้งหมด กินงบประมาณซ่อมบำรุงสูงถึง 60% เกณฑ์คัดเข้าคือพังชำรุดมากกว่า 3 ครั้งในรอบ 12 เดือน หรือมีค่าซ่อมสูงสุด หลังคัดแล้วให้ทำ Root Cause Analysis (RCA — การวิเคราะห์สาเหตุราก) ทั้งด้านชลศาสตร์และเครื่องกล แล้วจึงแก้และป้องกันการเกิดซ้ำ
+
+การยกระดับจากรูปแบบมุ่งซ่อมไปสู่การบริหารความน่าเชื่อถือเชิงรุก สามารถดัน MTBF ของปั๊มในโรงงานจากระดับทั่วไป 1.1 ถึง 3.9 ปี ขึ้นไปถึง 8.6 ปี ซึ่งเป็นระดับ Best-in-Class และผลสำรวจในโรงงานขนาดใหญ่ระบุว่าการปรับแต่งระบบชลศาสตร์และทำโปรแกรมเพิ่มประสิทธิภาพอย่างเป็นระบบคืนกลับเป็นเงินได้หลายแสนดอลลาร์ต่อปี
+
+รายการตรวจหน้างานตามอาการที่พบบ่อยมีสามกลุ่ม:
+
+- **แรงดันจ่ายตกหรือไหลไม่ถึงออกแบบ:** ตรวจความเร็วรอบมอเตอร์ให้ตรงพิกัด ตรวจทิศทางหมุนและเส้นผ่านศูนย์กลางใบพัดจริง ตรวจ Wear Ring Clearance ว่าสึกเกินมาตรฐานหรือไม่ และตรวจอากาศหรือก๊าซปนกับรอยรั่วที่ท่อทางดูด
+- **อายุ Mechanical Seal สั้นหรือรั่วบ่อย:** ตรวจว่าปั๊มเดินในสภาวะ Cavitation, Suction Recirculation หรือ Discharge Recirculation ตรวจว่า Oversizing ทำให้เพลาแอ่นจาก Off-BEP หรือไม่ ตรวจ Pipe Stress ที่กระทำต่อเรือนปั๊มด้วย Alignment ขณะขัน Bolt และตรวจว่าท่อ Seal Flush Plan อุดตันหรือขาดการไหล
+- **สั่นสะเทือนผิดปกติ:** ตรวจ Rotor Unbalance จากการสึกหรอหรือเศษวัสดุติดใบพัด ตรวจ Shaft Misalignment ระหว่างปั๊มกับมอเตอร์ และตรวจ Hydraulic Resonance โดยความถี่ธรรมชาติของโครงสร้างและ Rotor ต้องห่างจากความเร็วรอบใช้งานอย่างน้อย 15% ถึง 25%
+
+## ตัวเลขที่ใช้ตัดสินหน้างาน
+
+| รายการ | เกณฑ์ | ใช้ตัดสินอะไร |
+|---|---|---|
+| น้ำมันหล่อลื่นตลับลูกปืน | ISO VG 68 (ค่าความหนืด Ratio k > 1.5) ที่อุณหภูมิใช้งาน | ใช้กับ Rolling Element Bearing ห้ามใช้ ISO VG 32 Mineral Oil |
+| ค่า dn ของตลับลูกปืน | เกิน 80,000 ไม่ควรใช้ Sealed Bearing · เพดานจารบี dn = 300,000 | หลีกเลี่ยง Lubed-for-life ในปั๊มเดินต่อเนื่อง |
+| ความถี่ธรรมชาติของโครงสร้างและ Rotor | ห่างจากความเร็วรอบใช้งาน 15% ถึง 25% | กัน Hydraulic Resonance |
+| ระยะ Piping Away สุดท้าย | 10 ถึง 15 ฟุต (3 ถึง 5 เมตร) | ลด Pipe Stress ที่ส่งเข้าเรือนปั๊ม |
+| ระดับหน้า Flange จ่าย | เอียงไม่เกิน 0.001 นิ้ว/ฟุต (0.1 มม./เมตร) | ทำมุม 90 องศาต่อกันทั้งสองทิศทาง |
+| ความขนานหน้า Flange | คลาดเคลื่อนไม่เกิน 0.010 นิ้ว (0.25 มม.) | วัดที่ผิวปะเก็น |
+| การแอ่นตัวของเพลาขณะขัน Bolt | ไม่เกิน 0.002 นิ้ว (0.05 มม.) TIR | วัดด้วย Dial Indicator แบบ Rim-and-Face |
+| Bearing Housing ร้อนจัด | ห้ามฉีดน้ำเย็นรด | Outer Ring หดตัวก่อน Inner Ring เกิด Severe Preload |
+
+## คำถามที่พบบ่อย
+
+### ทำไมปั๊มที่ใหญ่กว่าความต้องการจึงกินไฟมากกว่า
+
+เพราะปั๊มต้องถูกหรี่วาล์วให้เดินที่อัตราการไหลต่ำกว่า BEP เกิด Suction และ Discharge Recirculation ภายในเรือนปั๊ม แรงรัศมีสูงขึ้นจนเพลาแอ่น ทั้งประสิทธิภาพการแปลงพลังงานและอายุ Mechanical Seal กับตลับลูกปืนลดลงพร้อมกัน
+
+### ถ้าจะประหยัดไฟต้องเปลี่ยนเป็น VFD เลยไหม
+
+ยังไม่จำเป็น การ Trim Impeller และปิดช่องว่าง Wear Ring เป็นวิธีที่ลงทุนต่ำกว่าและได้ผลเมื่อภาระการไหลคงที่ ส่วน VFD คุ้มเมื่อปริมาณการไหลเปลี่ยนแปลงมาก แต่ต้องเผื่อ De-rating มอเตอร์ 10% ถึง 15% ระยะสายเคเบิล 10 ถึง 20 เมตร และป้องกันกระแสแฝงในตลับลูกปืน
+
+### เริ่มจากปั๊มตัวไหนก่อน
+
+เริ่มจากปั๊มกลุ่ม Bad Actor เพราะปั๊มเพียง 7% กินงบซ่อมถึง 60% คัดตัวที่พังมากกว่า 3 ครั้งใน 12 เดือน ทำ RCA แล้วจึงแก้ที่จุดทำงาน ไม่ใช่เปลี่ยนชิ้นส่วนซ้ำ
+
+## แหล่งอ้างอิง
+
+- คู่มือทางวิศวกรรม: การเพิ่มประสิทธิภาพการทำงานและยืดอายุการใช้งานของระบบปั๊มในอุตสาหกรรม (Industrial Pump Operating Efficiency Improvement & Reliability Guide) — แหล่งข้อมูลหลักของบทความนี้
+- API 610 — ข้อกำหนด Closed Oil Mist System และ Dry-sump Oil Mist สำหรับตลับลูกปืน
+- API Seal Flush Plan 23 และ Plan 32 — แนวทางล้างซีลสำหรับของเหลวร้อนและของเหลวหนืด
+- กฎ Pareto 80/20 — พื้นฐานการคัดเลือก Bad Actor Pump ในโปรแกรมเพิ่มความน่าเชื่อถือ
+
+==============================================================================
+SOURCE: guru/pump-parts-upgrade.html  ·  MARKDOWN: md/guru/pump-parts-upgrade.md
+==============================================================================
+---
+slug: pump-parts-upgrade
+title: อัปเกรดชิ้นส่วนกล Centrifugal Pump: ลงทุนตรงไหนคืนทุนเร็วที่สุด
+description: Mechanical Seal กับ Bearing กินงบซ่อมปั๊มถึง 70–80% และปั๊ม Bad Actor เพียง 7% ของโรงงานก็กินงบถึง 60% บทความนี้เทียบอัปเกรดตั้งแต่ Tapered Bore Seal Chamber ถึง Wear Ring Vespel CR-6100 พร้อมตารางคืนทุนจาก Cost Avoidance
+cluster: troubleshoot
+cluster_label: อาการเสีย & ซ่อมบำรุง
+primary_query: อัปเกรดชิ้นส่วนปั๊มจุดไหนคุ้มที่สุด
+cover: img/pump-parts-upgrade.jpg
+tags: Parts Upgrade, Mechanical Seal, Bearing, Impeller, Wear Ring, Retrofit
+order: 56
+date_published: 2026-12-15
+date_modified: 2026-12-15
+author: ปฏิภาณ สุขเสงี่ยม
+role: Product Manager — EPS, Siamraj Public Company Limited
+---
+จุดที่คืนทุนเร็วที่สุดอยู่ฝั่ง wetted end คือ Seal Chamber และ Wear Ring เพราะ Mechanical Seal (ซีลกล) กับ Bearing (ตลับลูกปืน) คิดเป็น 70–80% ของงบซ่อมปั๊ม และปั๊ม Bad Actor เพียง 7% ของโรงงานกินงบถึง 60% การขยาย MTBF จาก 12 เดือนเป็น 18 เดือนเลี่ยงค่าใช้จ่ายได้อย่างน้อย 2,500 ดอลลาร์ต่อปีต่อเครื่อง
+
+## จุดคานงัด: Mechanical Seal กับ Bearing กินงบ 70–80%
+
+การบริหารสินทรัพย์ (Asset Management) ของโรงงานกระบวนการผลิตเปลี่ยนจากยุคที่เน้น "ซ่อมเมื่อเสีย" (Repair-focused) มาสู่ยุคที่เน้น "ความน่าเชื่อถือของเครื่องจักร" (Reliability-focused) เพราะ Centrifugal Pump (ปั๊มหอยโข่ง) เป็นอุปกรณ์หมุน (Rotating Equipment) ที่มีจำนวนมากที่สุดในโรงงาน แต่กลับเป็นจุดที่กินงบซ่อมมากที่สุดเช่นกัน
+
+เมื่อแยกสาเหตุการหยุดทำงานนอกแผน (Unscheduled Downtime) พบว่า Mechanical Seal และ Rolling Element Bearing (ตลับลูกปืนแบบกลิ้ง) คือสองชิ้นส่วนที่เสียบ่อยที่สุด และเป็น **จุดคานงัด (Leverage Point)** เพราะทั้งสองตัวรวมกันกินสัดส่วนความเสียหายและค่าใช้จ่ายเกิน **70–80%** ของงบซ่อมปั๊มทั้งหมด ถ้าคุมสองตัวนี้ได้ ก็คุมงบอุปกรณ์หมุนทั้งโรงงานได้ทันที
+
+| ตัวชี้วัด | ตัวเลข | ความหมายต่องบประมาณ |
+|---|---|---|
+| เหตุการณ์ปั๊มล้มเหลวในโรงงานปิโตรเคมี | **70%** มาจาก Mechanical Seal | แก้ที่ซีลคือแก้ที่ต้นเหตุส่วนใหญ่ |
+| งบซ่อมอุปกรณ์หมุนในโรงกลั่นน้ำมัน | **50 เซนต์ของทุก 1 ดอลลาร์** หมดกับปัญหา Seal | ครึ่งหนึ่งของงบหายไปกับชิ้นส่วนเดียว |
+| ค่าซ่อมต่อครั้ง · ปั๊มเฉลี่ย **29 hp** (กลุ่มตัวอย่าง 400 เครื่อง) | **5,600 ดอลลาร์** | ค่าอะไหล่ + แรงงาน + งานบริหารจัดการ |
+| ค่าซ่อมต่อครั้ง · ปั๊มเฉลี่ย **73 hp** (กลุ่มตัวอย่าง 2,754 เครื่อง) | **10,287 ดอลลาร์** | ยิ่งปั๊มใหญ่ ค่าความเสียหายต่อครั้งยิ่งสูง |
+| สัดส่วนของ Seal + Bearing ในงบซ่อมปั๊ม | **70–80%** | สองชิ้นส่วนนี้คือเป้าหมายแรกของ Retrofit |
+
+Retrofit (ปรับปรุงของเดิม) ในความหมายของบทความนี้ไม่ใช่การซื้อปั๊มใหม่ แต่คือการเปลี่ยนชิ้นส่วนที่กำหนดอายุ (Life-limiting parts) บนเรือนเดิม สามเสาที่ให้ผลชัดที่สุดเรียงตามความคุ้มค่า คือ Seal Chamber (ห้องซีล) แล้วจึง Bearing Housing (เรือนตลับลูกปืน) และ Wear Ring (แหวนกันสึก)
+
+## ซ่อมแบบเดิมเทียบอัปเกรด: เป้าหมาย MTBF ต่างกันหลายเท่า
+
+| ประเด็น | แนวทางซ่อมแบบเดิม (Traditional) | แนวทางยกระดับ (Reliability Upgrade) |
+|---|---|---|
+| เป้าหมาย MTBF | 6 เดือน – 1 ปี (ค่าเฉลี่ยที่พบ 1.1 · 2.7 · 3.9 ปี) | **3–4 ปีขึ้นไป** ยืดได้ถึง **8.6 ปี** |
+| งบประมาณซ่อม | สูงและผันผวนจากการซ่อมซ้ำซ้อน (**5,600–10,287 ดอลลาร์/ครั้ง**) | ลดลงจาก Cost Avoidance ในระยะยาว |
+| ความเสี่ยง Downtime | สูง หยุดผลิตกะทันหันบ่อย | ต่ำ กระบวนการผลิตเสถียรและคาดการณ์ได้ |
+| ลักษณะงาน | เปลี่ยนอะไหล่รูปร่างเดิมเมื่อเสีย | ปรับปรุงชิ้นส่วนเชิงวิศวกรรม (Component Upgrading) |
+
+MTBF (Mean Time Between Failures) คือค่าที่บอกว่าปั๊มทำงานได้ยาวแค่ไหนก่อนพังครั้งถัดไป โรงงานที่ยังซ่อมแบบเดิมจะมีค่า MTBF อยู่ที่ระดับเดือน ไม่ใช่ระดับปี ดังนั้นงบซ่อมจึงผันผวนทุกไตรมาส การยกระดับชิ้นส่วนต้องเริ่มที่ฝั่ง wetted end ของปั๊มก่อน เพราะเป็นจุดที่กำหนดสภาพแวดล้อมการทำงานของ Mechanical Seal
+
+## อัปเกรดที่ 1: Seal Chamber แบบ Tapered Bore กับ Vortex Breaker
+
+ความทนทานของ Mechanical Seal ไม่ได้ขึ้นกับคุณภาพของ Seal Faces (หน้าซีล) อย่างเดียว แต่ถูกกำหนดโดยสภาพแวดล้อมเชิงอุทกวิทยาและความร้อนใน Seal Chamber (ห้องซีล) หรือ Stuffing Box (กล่องสำหรับบรรจุซีล) แบบดั้งเดิม ซึ่งถูกออกแบบในยุคที่ใช้ Packing (ซองกาบซีล) จึงมีช่องว่างแคบๆ
+
+ช่องว่างที่แคบขัดขวางการหมุนเวียนแบบพาความร้อน (Convective Circulation) ของของเหลว ทำให้ความร้อนจากแรงเสียดทานที่หน้าซีลสะสมตัว และยังดักจับของแข็งแขวนลอยไว้ ผลคืออุณหภูมิหน้าซีลสูงเกินขีดจำกัด ฟิล์มของเหลวระหว่างหน้าซีลกลายเป็นไอ (Vaporization) และสปริงซีลติดขัด นำไปสู่การล้มเหลวก่อนเวลา
+
+| รูปแบบห้องซีล | กลไก | ผลต่อ Mechanical Seal |
+|---|---|---|
+| Conventional Stuffing Box | มิติแคบ ปริมาตรของเหลวน้อย ขัดขวางการพาความร้อน | อุณหภูมิสะสมสูง เสี่ยง Vaporization และสปริงล็อก |
+| Large Bore Seal Chamber | ขยายเส้นผ่านศูนย์กลางภายใน เพิ่มปริมาตรของเหลวรอบตัวซีล | ถ่ายเทความร้อนดีขึ้น อุณหภูมิหน้าซีลลดลง |
+| **Tapered Bore + Vortex Breaker** | ปากห้องซีลขยายแบบเทเปอร์ไปทางด้านทางส่ง แรงเหวี่ยงจากเพลาสลัดของแข็งและฟองอากาศออกจากหน้าซีล พร้อม Vortex Breaker (ตัวสลายกระแสวน) ช่วยสลายกระแสวน | หน้าซีลสัมผัสของเหลวที่เย็นและสะอาดกว่าตลอดเวลา |
+
+**Telescoping Shaft Seal Sleeve (ชุดปลอกเพลาแบบปรับระยะได้)** แก้ปัญหาเรื่องความคลาดเคลื่อนตอนติดตั้ง โดยแยกเป็น Stub sleeve สั้นที่มีบ่า Hook ล็อกตำแหน่งใบพัด กับ Drive sleeve อีกท่อนที่ผนึกด้วย O-ring วิศวกรจึงปรับระยะกดของ Mechanical Seal ได้ละเอียดหลังประกอบตัวปั๊มเสร็จ แล้วล็อกด้วย Setscrew collar ใช้ได้กับทั้ง Cartridge seal, Single inside mechanical seal และปั๊มมาตรฐาน ANSI/ISO โดยไม่ต้องดัดแปลงโครงสร้างหลัก
+
+ผลที่ได้จากการเปลี่ยนมาใช้ห้องซีลแบบ Tapered หรือ Large Bore มีสี่ข้อ: ลดอุณหภูมิที่หน้าซีล ลดการขัดสีหน้าซีล (Face abrasive wear) และการอุดตันของสปริง ลดหรือยกเลิกสาย Flush ภายนอก (API Plan 11 หรือ Plan 32) ซึ่งช่วยลดความซับซ้อนและลดการเจือจางของผลิตภัณฑ์ และขยาย MTBF ของ Mechanical Seal โดยตรง
+
+## อัปเกรดที่ 2: ปิด Bearing Housing ด้วย Magnetic Shaft Seal
+
+Bearing ใน Bearing Housing ต้องรับทั้ง Axial load (แรงแนวแกน) และ Radial load (แรงแนวรัศมี) อายุการใช้งานตามความล้า (Fatigue Life) ขึ้นกับความสะอาดและคุณภาพของฟิล์มน้ำมันหล่อลื่นแบบ Elastohydrodynamic น้ำหรือความชื้นเพียงเล็กน้อยทำลายฟิล์มนี้และเร่งการเกิด Micro-spalling ที่ผิวรางลูกปืน
+
+จุดอ่อนที่สุดของปั๊มมาตรฐานคือ Lip Seal (ลิปซีลแบบสัมผัส) ยางอีลาสโตเมอร์จะครูดกับผิวเพลาโดยตรง เกิดรอยสึกที่เพลา (Shaft Scoring) พร้อมแรงฉุด (Drag force) และความร้อนสะสม ตำราอุตสาหกรรมรายงานอายุเฉลี่ยของลิปซีลไว้สั้นมาก: แบรนด์ **National เฉลี่ย 645 ชั่วโมง** และแบรนด์ **Chicago Rawhide เฉลี่ย 1,844 ชั่วโมง** หรือไม่ถึง 3 เดือนของการทำงานต่อเนื่อง หลังจากนั้นขอบซีลเสื่อม น้ำกับฝุ่นก็เล็ดลอดเข้าห้องตลับลูกปืนทันที
+
+| เทคโนโลยีป้องกัน Bearing Housing | หลักการ | ข้อดี / ข้อจำกัด |
+|---|---|---|
+| Traditional Lip Seal | ยางสัมผัสผิวเพลา | ราคาต่ำ แต่สึกเพลาและอายุ 645–1,844 ชั่วโมง |
+| Bearing Isolator (Labyrinth Seal) | วงแหวนเขาวงกตแบบไม่สัมผัสเพลา | ไม่มี Shaft Scoring ไม่มี Drag และไม่เกิดความร้อน |
+| **Magnetic Shaft Seal** | แรงแม่เหล็กดึงหน้า Seal ราบให้ปิดสนิทตลอดเวลา | Hermetic Seal กันน้ำและความชื้นได้เด็ดขาด |
+
+งานวิจัยของมหาวิทยาลัย Texas A&M (Urbiola & Kettleborough) ยืนยันว่า Magnetic Shaft Seal ไม่สร้างภาระเพิ่ม: แรงบิดสภาวะคงตัวอยู่ที่เพียง **0.13–0.83 เท่า** ของแรงบิดที่ใช้หมุนเม็ดตลับลูกปืนข้างเคียง และผลต่างอุณหภูมิระหว่างผิวซีลกับวงนอกของ Bearing เฉลี่ยเพียง **12 °C (22 °F)** โดยไม่ไวต่อแรงดันน้ำมันภายในห้องหล่อลื่น
+
+การยกระดับ Bearing Housing ไปเป็นระบบ sealed power end แบบ **ANSI Plus®** ทำสี่จุดพร้อมกัน:
+
+| จุดเดิม | เปลี่ยนเป็น | เหตุผล |
+|---|---|---|
+| Lip seals | **Magnetic shaft seals** | ปิดผนึกสมบูรณ์ กันน้ำเข้าทางหนึ่ง กันน้ำมันรั่วออกอีกทาง |
+| Breather (รูระบายอากาศเปิด) | **Expansion chamber** | รองรับการขยายตัวของอากาศในห้อง แล้วกันปรากฏการณ์ "หายใจ" ที่ดูดความชื้นตอนปั๊มหยุดและเย็นตัว |
+| Oil plug ธรรมดา | **Magnetic oil plug** | ดักเศษโลหะจากการสึก ไม่ให้เศษกลับไปขัดรางลูกปืน |
+| Constant level lubricator | **Sight window** | เห็นระดับน้ำมันตรงๆ ลดความผิดพลาดในการเติมและจุดปนเปื้อน |
+
+## น้ำใน Lubricant 20 ppm ลด Fatigue Life 48%
+
+น้ำปนเปื้อนใน Lubricant แม้เพียงระดับ ppm ก็ทำลายฟิล์ม Elastohydrodynamic และเร่งการสึกที่รางลูกปืน
+
+| น้ำปนเปื้อน | สัดส่วน Fatigue Life ที่ลดลง | อายุที่เหลือ |
+|---|---|---|
+| 0.002% (**20 ppm**) | **48%** | ราว 52% |
+| 0.014% (**140 ppm**) | **54%** | ราว 46% |
+| 3.0% | **78%** | ราว 22% |
+| 6.0% | **83%** | ราว 17% |
+
+ตัวเลขนี้อธิบายได้ว่าทำไมการเปลี่ยน Lip Seal เป็น Magnetic Shaft Seal จึงคืนทุนเร็ว: ไม่ใช่แค่ซื้อซีลใหม่ แต่คือการกันน้ำไม่ให้เข้าไปลดอายุตลับลูกปืนลงเกือบครึ่งตั้งแต่ระดับ 20 ppm และลดลงมากถึง 83% ที่ความชื้นสูง
+
+## อัปเกรดที่ 3: Wear Ring Polymer Vespel CR-6100 ลด Clearance 50%
+
+Wear Ring (แหวนกันสึก) ที่ปากทางเข้า Impeller (ใบพัด) ทำสองหน้าที่: ควบคุมการรั่วไหลวนกลับภายใน (Internal Recirculation) จากฝั่งทางส่งกลับไปฝั่งทางดูด และเป็นผิวสัมผัสสำรองที่ประคองโรเตอร์เมื่อเกิดแรงไฮดรอลิก
+
+วัสดุ Polymer สมรรถนะสูง **DuPont Vespel CR-6100** เป็นคอมโพสิต PFA เสริมคาร์บอนไฟเบอร์ ให้สิ่งที่โลหะทำไม่ได้สามข้อ: ไม่ติดล็อก (Non-galling) กับเพลาหรือใบพัดโลหะ จึงขจัดความเสี่ยง Seizure ได้แม้เกิด Dry Running ชั่วขณะ ลดระยะห่างวิ่ง (Running clearance) ได้ **50% หรือมากกว่า** จากพิกัดขั้นต่ำของ API-610/ANSI และเมื่อระยะห่างแคบลงก็เกิด **Lomakin Effect** ซึ่งเพิ่มความแข็งเกร็งทางไฮดรอลิก (Hydraulic Stiffness) ประคองโรเตอร์ ลดการแอ่นตัว (Shaft Deflection) และลดแรงสั่นสะเทือน
+
+| ประเด็น | Metallic Wear Ring | Vespel CR-6100 |
+|---|---|---|
+| Clearance ตามข้อกำหนด | ต้องกว้างตาม API-610/ANSI เพื่อกันติดล็อก | ลดลงได้ **50%+** จากพิกัดเดิม |
+| ความเสี่ยง Seizure | สูงเมื่อสัมผัสขณะหมุนหรือ Dry Running | ไม่มี (Zero Risk) จากคุณสมบัติ Non-galling |
+| Hydraulic Stiffness | ต่ำ สั่นสะเทือนสูงขึ้นตามการสึก | Lomakin Effect สูง ลดการสั่นของโรเตอร์ |
+| ผลต่อ MTBF | สั้นลงจากการรั่วไหลและแรงสั่นสะเทือน | ขยายขึ้นอย่างมีนัยสำคัญ |
+
+## ภาพอธิบาย 12 หน้า
+
+![ภาพอธิบายหน้า 1: ทำไม Mechanical Seal กับ Bearing คือจุดคานงัดของงบซ่อมปั๊ม](img/pump-parts-upgrade/p01.jpg)
+
+![ภาพอธิบายหน้า 2: ตัวเลขค่าซ่อมต่อครั้ง 5,600 ถึง 10,287 ดอลลาร์ และเป้าหมาย MTBF 8.6 ปี](img/pump-parts-upgrade/p02.jpg)
+
+![ภาพอธิบายหน้า 3: สามเสาของการอัปเกรด Seal Chamber, Bearing Housing และ Wear Ring](img/pump-parts-upgrade/p03.jpg)
+
+![ภาพอธิบายหน้า 4: Conventional Stuffing Box ที่แคบกับการสะสมความร้อนที่หน้าซีล](img/pump-parts-upgrade/p04.jpg)
+
+![ภาพอธิบายหน้า 5: Tapered Bore Seal Chamber กับ Vortex Breaker สลัดของแข็งและฟองอากาศ](img/pump-parts-upgrade/p05.jpg)
+
+![ภาพอธิบายหน้า 6: Telescoping Shaft Seal Sleeve สำหรับตั้งระยะกดของ Mechanical Seal](img/pump-parts-upgrade/p06.jpg)
+
+![ภาพอธิบายหน้า 7: Lip Seal ที่สึกเพลา เทียบกับ Bearing Isolator และ Magnetic Shaft Seal](img/pump-parts-upgrade/p07.jpg)
+
+![ภาพอธิบายหน้า 8: สี่จุดเปลี่ยนของระบบ ANSI Plus® ที่ปิด power end สมบูรณ์](img/pump-parts-upgrade/p08.jpg)
+
+![ภาพอธิบายหน้า 9: น้ำ 20 ppm ใน Lubricant กับ Fatigue Life ที่ลดลง 48%](img/pump-parts-upgrade/p09.jpg)
+
+![ภาพอธิบายหน้า 10: Wear Ring Vespel CR-6100 กับ Clearance ที่แคบลง 50% และ Lomakin Effect](img/pump-parts-upgrade/p10.jpg)
+
+![ภาพอธิบายหน้า 11: Bad Actor 7% ของปั๊มที่กินงบซ่อมถึง 60%](img/pump-parts-upgrade/p11.jpg)
+
+![ภาพอธิบายหน้า 12: ลำดับอัปเกรด 5 ขั้นตอนและพิกัดการตั้งศูนย์ที่ต้องคุม](img/pump-parts-upgrade/p12.jpg)
+
+## Bad Actor 7% กินงบซ่อม 60%: คัดเป้าก่อนลงเงิน
+
+ไม่ต้องทุ่มงบอัปเกรดปั๊มทุกตัวพร้อมกัน ให้คัดกลุ่มปั๊มตัวปัญหา (Bad Actor Pump) ตามเกณฑ์สามข้อ:
+
+- ล้มเหลวเกิน **3 ครั้งในรอบ 12 เดือน**
+- ทำให้กระบวนการผลิตหยุด (Forced Outage)
+- ค่าซ่อมสะสมต่อปีสูงเกินเกณฑ์ที่โรงงานกำหนด
+
+ผลสำรวจในอุตสาหกรรมปิโตรเคมีและโรงกลั่นพบว่า ปั๊มกลุ่มนี้มีเพียงราว **7%** ของปั๊มทั้งหมดในโรงงาน แต่เป็นตัวการของงบซ่อมปั๊มถึง **60%** ลงทุนกับ 7% นี้ก่อนด้วยชุด Seal Chamber, Bearing Protection และ Wear Ring เท่ากับตัดงบซ่อมรวมได้ทันทีเกือบ 60%
+
+## ลำดับอัปเกรด 5 ขั้นตอนและพิกัดติดตั้งที่ต้องคุม
+
+1. **คัด Bad Actor** — ดึงประวัติซ่อม 12 เดือน เลือกปั๊มที่เสียเกิน 3 ครั้ง/ปี แล้วทำ RCFA โดยเน้นที่ Mechanical Seal และ Bearing
+2. **อัปเกรดฝั่ง wetted end** — เปลี่ยน Stuffing Box เป็น Tapered Bore หรือ Large Bore Seal Chamber พร้อม Vortex Breaker และ Telescoping Shaft Seal Sleeve
+3. **อัปเกรดฝั่ง power end** — เปลี่ยน Lip Seal เป็น Magnetic Shaft Seal หรือ Bearing Isolator, Expansion Chamber, Magnetic Oil Plug และ Sight Window
+4. **อัปเกรดชิ้นส่วนระยะห่าง** — เปลี่ยน Wear Ring โลหะเป็น Vespel CR-6100 และลด Clearance ลง 50% จากพิกัด API-610
+5. **ติดตั้งและตั้งศูนย์** — ตรวจหน้าแปลนท่อ ตั้งศูนย์ด้วย Laser-Optic Alignment, ตรวจ Coupling (ข้อต่อเพลา), บันทึก Vibration Baseline แล้วติดตาม MTBF
+
+| พิกัดตอนติดตั้ง | ค่าที่ต้องคุม |
+|---|---|
+| Flange Parallelism (ความขนานหน้าแปลน) | **≤ 0.010 นิ้ว (0.25 มม.)** ที่ผิวปะเก็น |
+| Flange Levelness (ความได้ระดับ) | **≤ 0.001 นิ้ว/ฟุต (0.1 มม./ม.)** |
+| Shaft Deflection ขณะขันหน้าแปลน | **≤ 0.002 นิ้ว (0.05 มม.) TIR** |
+
+## คืนทุนเร็วแค่ไหน: ตัวเลข Cost Avoidance
+
+ผลตอบแทนของการอัปเกรดไม่ได้มาจากการขายปั๊มใหม่ แต่มาจาก **Cost Avoidance (ค่าใช้จ่ายที่หลีกเลี่ยงได้)**:
+
+| รายการตัวเลข | ค่า | ผลต่อการตัดสินใจ |
+|---|---|---|
+| MTBF ยืดจาก 12 เดือนเป็น 18 เดือน | อย่างน้อย **2,500 ดอลลาร์/ปี/เครื่อง** | เริ่มมีกระแสเงินสดคืนทันทีในปีแรก |
+| ซ่อมใหญ่ที่เลี่ยงได้ต่อครั้ง | **5,600–10,287 ดอลลาร์** | ถ้าค่าอัปเกรดต่อเครื่องต่ำกว่าค่าซ่อมครั้งเดียว การคืนทุนเกิดตั้งแต่การเลี่ยงความเสียหายครั้งแรก |
+| Downtime ที่เลี่ยงได้ | มูลค่าสูงกว่าค่าอุปกรณ์อัปเกรดหลายสิบเท่า | ต้นทุนการหยุดผลิตคือตัวเลขที่ใหญ่ที่สุดในสมการ |
+| Clearance แคบลง 50% | ประสิทธิภาพเชิงปริมาตร (Volumetric Efficiency) ดีขึ้น | ใช้ไฟเท่าเดิมส่งการไหลเท่าเดิม ประหยัดสะสมระดับหลายแสนดอลลาร์ต่อปีในโรงงานใหญ่ |
+
+## คำถามที่พบบ่อย
+
+### งบจำกัดควรอัปเกรดจุดไหนก่อน
+
+เริ่มฝั่ง wetted end คือ Seal Chamber ก่อน เพราะ Mechanical Seal เป็นต้นเหตุของเหตุการณ์ปั๊มเสียถึง 70% และ Seal กับ Bearing รวมกันกินงบ 70–80% จากนั้นจึงปิด Bearing Housing และเปลี่ยน Wear Ring และให้คัดเฉพาะปั๊ม 7% ที่เป็น Bad Actor
+
+### Lip Seal อายุ 645–1,844 ชั่วโมงคุ้มไหมที่จะเปลี่ยนเป็น Magnetic Shaft Seal
+
+คุ้ม เพราะลิปซีลเสื่อมก่อน 3 เดือนต่อเนื่อง แล้วน้ำเข้าห้องลูกปืนซึ่งลด Fatigue Life ลง 48% ตั้งแต่ 20 ppm ขณะที่ Magnetic Shaft Seal ปิดผนึกแบบ hermetic โดยใช้แรงบิดเพียง 0.13–0.83 เท่าของตลับลูกปืน และต่างอุณหภูมิเฉลี่ยแค่ 12 °C (22 °F)
+
+### ลด Clearance Wear Ring ลง 50% แล้วจะติดล็อกหรือไม่
+
+ไม่ เพราะ Vespel CR-6100 เป็นคอมโพสิต PFA-carbon fiber ที่ Non-galling และ Anti-seizure จึงไม่ติดกับเพลาหรือใบพัดโลหะ แม้เกิด Dry Running ชั่วขณะ และยังได้ Lomakin Effect ที่ช่วยประคองโรเตอร์ให้สั่นน้อยลง
+
+## แหล่งอ้างอิง
+
+- ยุทธศาสตร์การปรับปรุงชิ้นส่วนกลของ Centrifugal Pump เพื่อลดค่าใช้จ่ายในการซ่อมบำรุงและเพิ่มความน่าเชื่อถือในอุตสาหกรรม (เอกสารต้นฉบับ)
+- DuPont Vespel CR-6100 — PFA-carbon fiber composite สำหรับ Wear Ring, Throat Bushing และ Line Shaft Bearing
+- Urbiola & Kettleborough (Texas A&M) — Magnetic Shaft Seal: แรงบิด 0.13–0.83 เท่า และ Differential Temperature 12 °C (22 °F)
+- API 610 / ISO 13709 — พิกัด Clearance และข้อกำหนด Seal Chamber ของปั๊มหอยโข่ง
+
+==============================================================================
+SOURCE: guru/pump-specification-procurement.html  ·  MARKDOWN: md/guru/pump-specification-procurement.md
+==============================================================================
+---
+slug: pump-specification-procurement
+title: จัดทำสเปกและจัดซื้อ Centrifugal Pump: เอกสารที่ต้องคุมและเกณฑ์ตรวจรับ
+description: สเปกที่เขียนไม่ครบทำให้ MTBF อยู่ที่ 1.1 ถึง 3.9 ปี ไม่ใช่ 8.6 ปี บทความนี้ยกโครงสร้าง Specification Package ค่าที่ต้องระบุใน API 610 Data Sheet เช่น เสียงไม่เกิน 85 dBA และการสั่นสะเทือนไม่เกิน 0.15 in/sec รวมถึงเกณฑ์ตรวจหน้าแปลน .001 นิ้วต่อฟุต ก่อนออก PO
+cluster: standard
+cluster_label: มาตรฐาน วัสดุ & ซีล
+primary_query: เขียนสเปกจัดซื้อ Centrifugal Pump อย่างไร
+cover: img/pump-specification-procurement.jpg
+tags: Specification, Procurement, Data Sheet, API 610, Bid Evaluation, Vendor
+order: 57
+date_published: 2026-12-15
+date_modified: 2026-12-15
+author: ปฏิภาณ สุขเสงี่ยม
+role: Product Manager — EPS, Siamraj Public Company Limited
+---
+สเปกที่ตัดสิน MTBF ไม่ใช่ราคาซื้อ เริ่มจาก Specification Package ครบเจ็ดหัวข้อ กำหนด ANSI B73.1 หรือ API 610 ตามระดับความเสี่ยง เขียน Supplementary Specification ปิดช่องว่างที่ API 610 เป็นเพียงข้อกำหนดขั้นต่ำ เช่น เสียงไม่เกิน 85 dBA สั่นสะเทือนไม่เกิน 0.15 in/sec แล้วตรวจจุดอ่อนในแบบแปลนตัดข้างและเกณฑ์หน้าแปลนก่อนออก PO
+
+## สเปกตัดสิน MTBF: 1.1 ปี ถึง 8.6 ปี
+
+ในโรงกลั่นและปิโตรเคมี ต้นทุนตลอดอายุการใช้งาน (Life Cycle Cost: LCC) ของปั๊มหอยโข่ง (Centrifugal Pump) ถูกตัดสินจากค่าแรงงานซ่อมและเวลาหยุดเดินนอกแผน (Unscheduled Downtime) ซึ่งเกือบทั้งหมดมาจาก Mechanical Seal และตลับลูกปืน (Rolling Element Bearings) ไม่ใช่ราคาซื้อครั้งแรก
+
+| ประเด็น | Repair-Focused Mindset (เน้นซ่อมเมื่อพัง) | Reliability-Focused Mindset (เน้นความน่าเชื่อถือ) |
+|---|---|---|
+| เกณฑ์ตัดสินราคา | ราคาซื้อแรกต่ำสุด | LCC ต่ำสุด |
+| ระดับ MTBF ที่ได้ | 1.1 · 2.7 · 3.9 ปี | เป้าหมาย 8.6 ปี |
+| ค่าซ่อมและอะไหล่ | สูงและซ้ำซาก | ลดลง กำจัด Unscheduled Downtime |
+| รายละเอียดชิ้นส่วนภายในสเปก | ละเลย | กำหนดรัดกุมทุกจุด |
+
+ค่า MTBF (Mean Time Between Failures) ระดับ 1.1 ถึง 3.9 ปี ไม่ได้เกิดจากตัวปั๊มเอง แต่เกิดจากสเปกที่ปล่อยให้ผู้ขายเลือกชิ้นส่วนภายในเอง การวิเคราะห์ตอนจัดทำสเปกต้องครอบคลุม 4 ปัจจัย: Hydraulic Selection (เลือกสภาวะให้ใกล้ Best Efficiency Point: BEP), Materials of Construction (วัสดุทนการกัดกร่อนและการสึกหรอ), Components Chosen (ชิ้นส่วนที่ออกแบบตรงภาระงานจริง) และ Ease of Access (เข้าถึงชิ้นส่วนเพื่อถอด เซอร์วิส และบำรุงรักษาหน้างาน)
+
+## โครงสร้าง Specification Package: Scope ถึง Design Requirements
+
+ข้อกำหนดการจัดซื้อ (Specification Package) ที่สมบูรณ์ประกอบด้วยสามหัวข้อหลัก และส่วนที่กำหนดค่าพิกัดตายตัวคือ 3.0 Design Requirements
+
+| หัวข้อ | เนื้อหา | จุดที่ต้องระบุ |
+|---|---|---|
+| 1.0 Scope of Supply (ขอบเขตส่งมอบ) | ออกแบบ ผลิต ตรวจสอบ และทดสอบชุดปั๊มพร้อมมอเตอร์ไฟฟ้า | ขอบเขตขั้นต่ำที่รวมตัวปั๊ม มอเตอร์ ฐานรอง และอุปกรณ์ประกอบ |
+| 2.0 General & Applicable Standards (มาตรฐานอ้างอิง) | อ้าง Engineering Standards (ES) และ Specific Requirements Sheets (SRS) สำหรับ Heavy Duty Centrifugal Pumps และ A-C Motors | ระบุรุ่นแผ่นข้อกำหนดและฉบับที่ใช้ |
+| 3.0 Design Requirements (ข้อกำหนดด้านออกแบบ) | Flexible Couplings, Mechanical Seals, Bearings, Motor Driver | ค่าพิกัดที่ยอมรับได้มีค่าเดียวเท่านั้น |
+
+รายละเอียดใน 3.0 ที่ทำให้ตรวจรับได้จริง:
+
+| องค์ประกอบ | ข้อกำหนดที่ต้องเขียน | เหตุผลทางวิศวกรรม |
+|---|---|---|
+| Flexible Coupling | ชนิด Elastomeric แบบ Non-lubricated | ไม่ต้องจารบี ไม่คราบน้ำมันใต้ปั๊ม |
+| Mechanical Seals | Tandem mechanical seal ระบบ Flush ที่สองเป็น API Plan 52 พร้อมอุปกรณ์ของเหลวจัดหาโดยผู้ขายปั๊ม (Mechanical Seal Specification Sheet Type H) | กันไอระเหยออกสู่บรรยากาศ |
+| Angular Contact Bearing | FAG Series 7...B.TVP.UO หรือ TRW Pumppac PP8000 series พร้อม K5 Shaft Fit | K5 เป็น Interference Fit กัน Inner Ring หมุนลื่น (Fretting/Creeping) บนเพลา |
+| Radial Ball Bearing | C3 Loose Internal Clearance พร้อม K5 Shaft Fit | รองรับการขยายตัวทางความร้อนตามแนวรัศมี กัน Mechanical Binding และ Thermal Preload |
+| Motor Driver | ประสิทธิภาพสูงชนิด Mill and Chemical Type หล่อลื่นแบบ Dry Sump Oil Mist (Through-the-Bearings) Service Factor 1.15 | ลูกปืนได้น้ำมันตลอดเวลาเมื่อปั๊มเดิน |
+
+## ANSI B73.1 หรือ API 610: ตัดสินด้วยความเสี่ยงไม่ใช่กฎหมาย
+
+การเลือกระหว่างปั๊ม ANSI B73.1 กับ API 610 (ISO 13709) เป็นการตัดสินใจบริหารความเสี่ยงของผู้ใช้งานเอง ไม่มีข้อบังคับทางกฎหมาย เกณฑ์คือ LCC Modeling, Process Criticality, อุณหภูมิ ความดัน และความเป็นอันตรายของสารที่ปั๊มส่งจ่าย
+
+| หัวข้อเปรียบเทียบ | ANSI Pump (ANSI B73.1) | API 610 Pump (Heavy-Duty Process) |
+|---|---|---|
+| Corrosion Allowance (เผื่อหน้ากัดกร่อน) | ตามมาตรฐานทั่วไปขั้นต่ำ | สูงกว่า |
+| Permissible Nozzle Loads (แรงและโมเมนต์ที่ขาท่อ) | ต่ำ | สูงกว่ามาก |
+| Stuffing Box Dimensions (ขนาดซองซีล) | เล็ก พื้นที่จำกัด | ใหญ่ รองรับ Mechanical Seal แบบซับซ้อน |
+| Wear Rings (วงแหวนกันสึก) | ส่วนใหญ่ไม่มี หรือมีเฉพาะด้านใบพัด | เปลี่ยนได้ทั้งด้าน Impeller และ Casing |
+| Mounting Type (วิธีติดตั้ง) | Foot Mount | Centerline Mount |
+| Bearing Housing Seals | Lip Seal เป็นมาตรฐาน | Bearing Isolator หรือ Magnetic Seal |
+| Bearing Style & Rating | เกรดมาตรฐาน ค่า L10 Life ต่ำกว่า | Heavy-duty ควบคุม Clearance, Preload, L10 Life สูง |
+
+ผลของ Thermal Growth คือเหตุผลที่ต้องใช้ Centerline Mount: ปั๊ม Foot Mount ขยายตัวขึ้นด้านบนทางเดียวจากฐานยึดล่าง ทำให้แนวเพลาปั๊มเบี่ยงจากมอเตอร์ (Shaft Misalignment) ขณะที่ Centerline Mount ยึดเรือนปั๊มที่แนวศูนย์กลางเพลา การขยายตัวจึงกระจายสมมาตรทุกทิศทางและรักษาแนวศูนย์กลางได้
+
+งานที่ไม่ต้องการงบเท่า API 610 ใช้ทางอัปเกรด Power End เป็น Upgraded Medium-Duty Power Ends หรือ ANSI Plus (เช่น เรือนตลับลูกปืนปิดซีลของ ITT/Goulds) ซึ่งเพิ่ม MTBF จาก 12 เดือนเป็น 18 เดือน และประหยัด Cost Avoidance ได้ USD 2,500 ต่อปีต่อเครื่อง การอัปเกรดมีสี่รายการ: Magnetic Shaft Seal แทน Lip Seal · Expansion Chamber แทน Breather แบบเปิด · Magnetic Oil Plug แทน Oil Plug ธรรมดา · Sight Window หรือ Oil Sight Glass ขนาดใหญ่แทน Constant Level Lubricator
+
+ข้อห้ามที่ต้องระบุในสเปกทุกรุ่นที่อัปเกรด: ห้ามใช้ตลับลูกปืนรังบอลโพลีเอไมด์ (Polyamide/Nylon Cage, P Suffix) เด็ดขาด เพราะเสื่อมเร็วเมื่ออุณหภูมิเกิน 100 °C (212 °F) และไม่ส่งสัญญาณความสั่นสะเทือนให้ Handheld Vibration Analyzer เห็นก่อนชำรุด ให้ใช้ Machined Brass Cage (M Suffix) หรือ Stamped Steel Cage (J Suffix) เท่านั้น
+
+## Supplementary Specification: ค่าที่ต้องเติมเหนือ API 610
+
+API 610 เป็นเพียงข้อกำหนดขั้นต่ำ (Minimum Requirements) ผู้ใช้งานต้องออก Supplementary Specification หรือ User Addenda คู่กับ Data Sheet เพื่อปิดช่องว่างทางวิศวกรรม
+
+| หัวข้อ | ค่าที่ต้องกำหนด | เหตุผล |
+|---|---|---|
+| Noise (เสียง) | ปั๊มและมอเตอร์รวมกันไม่เกิน 85 dBA ที่ระยะ 3 ฟุต ขณะทำงานที่ Design Conditions | ควบคุมความเสี่ยงจากเสียงในพื้นที่ทำงาน |
+| Vibration (การสั่นสะเทือน) | ไม่เกิน 0.15 in/sec (Unfiltered) วัดที่ Bearing Housing ทั้งที่ Design Flow และ Minimum Flow | จับปัญหาที่เกิดทั้งปลายขวาและปลายซ้ายของโค้ง |
+| Motor Nameplate Horsepower | ครอบคลุมถึง End of Pump Curve ห้ามคิดน้ำหนักจาก Overload Capability หรือ Service Factor 1.15 | SF 1.15 เป็น Margin ขั้นสุดท้าย ไม่ใช่กำลังที่ใช้ได้ถาวร |
+| VFD | ลดกำลังพิกัดมอเตอร์ลง 10–15% (Power De-rating) พร้อม Shaft Grounding Brush หรือ Insulated Outer Ring Bearing | คลื่น non-sinusoidal ทำให้อุณหภูมิมอเตอร์สูงขึ้นได้ถึง 40% และเกิด Stray Rotor Shaft Currents ที่ทำให้รางรอกเป็นร่อง (Fluting) |
+| Seal Pot | พิกัดความดันไม่น้อยกว่า 500 psig และไม่น้อยกว่าความดันยอมรับได้สูงสุดของเรือนปั๊ม, ทดสอบ Hydrostatic ที่ 1.5 เท่าของพิกัด, รอยเชื่อมตาม ASME Code Section IX | กันการรั่วเมื่อปั๊มทำงานที่ความดันสูงสุด |
+| Threaded Fittings | พิกัดขั้นต่ำ 3,000 lbs | กันข้อต่อหลุดที่ค่าแรงดันสูง |
+| Pipe Nipples | Schedule 160 ทั้งหมด | ความหนาผนังรับความดันได้ |
+| Vent และ Drain Connection | Socket Welded หรือ Butt-welded, บังคับ Butt-weld เมื่อความดันออกแบบเกิน 1,000 psi (6,900 kPa) และ Socket Weld ที่ Extended Body Valve ต้องเป็น Complete Bridge Weld | ลดจุดรั่วเพิ่ม |
+
+การบังคับ Nameplate HP ให้ครอบคลุม End of Pump Curve ป้องกันมอเตอร์ไหม้เมื่อปั๊มถูกดันไปเดินที่อัตราการไหลสูงทางขวาของโค้ง ซึ่งมอเตอร์จะกินกระแสเกินพิกัดต่อเนื่องจนฉนวนเสื่อม
+
+## Vendor ต้องส่งอะไรมากับข้อเสนอ
+
+ใบเสนอราคา (Bid Package) ที่ตรวจรับได้ต้องแนบเอกสารครบเจ็ดรายการ ข้อใดขาดให้ถือว่าข้อเสนอไม่สมบูรณ์
+
+| เอกสารที่ Vendor ต้องส่ง | ข้อมูลที่ต้องมี | ใช้ตรวจอะไร |
+|---|---|---|
+| API Data Sheet | กรอกสมบูรณ์ทุกช่อง | เปรียบเทียบข้อเสนอแบบเทียบต่อเทียบ |
+| Performance Curves | โค้งทุกย่านการทำงาน | ตรวจขนาดปั๊มและจุด BEP |
+| Typical Cross-sectional Drawing | แบบแปลนตัดข้างพร้อมรายละเอียดสินค้า | ตรวจจุดอ่อนภายในโครงสร้าง |
+| Compliance Statement / Deviation List | ระบุข้อเบี่ยงเบนและเหตุผลชัดเจน | ยอมรับหรือปฏิเสธเป็นรายข้อ |
+| Warranty Statement และ Shipment Lead Time | คำรับรองการรับประกันและระยะจัดส่ง | คุมความเสี่ยงกำหนดส่งมอบ |
+| Vendor Recommended Spare Parts | ราคาและระยะจัดส่ง แยกช่วง Start-up กับ Long-term Operation | งบอะไหล่ปีแรก |
+| Minimum Allowable Flow และ NPSHr | ระบุ Minimum Allowable Flow สำหรับการเดินต่อเนื่องเกิน 1,000 ชั่วโมงต่อปี และเกณฑ์ว่าเป็น Thermal หรือ Recirculation-induced Mechanical | กัน Cavitation และ Recirculation |
+
+## Drawing Review: จุดอ่อนที่ซ่อนในแบบแปลนตัดข้าง
+
+Drawing Review ก่อนสั่งซื้อคือขั้นตอนที่ผลตอบแทนสูงสุด จุดอ่อนหลายข้อซ่อนอยู่ในรายละเอียดภายในและผู้ขายมักจะปัดความรับผิดชอบว่า "ผลิตตามสเปกพื้นฐานแล้ว" จึงต้องตรวจห้าหัวข้อนี้:
+
+1. **Casing & Hydraulic Force** — ปั๊ม Two-stage Overhung ต้องตรวจแรงแกน (Thrust Load) ที่จะทำลายตลับลูกปืนรับแรงแกน และตรวจความหนาเรือนปั๊มให้ทนการเดินชนวาล์วทางส่งที่ปิด (Closed Discharge Block Valve)
+2. **Bearing Housing & Lubrication** — ห้ามใช้ Oil Rings ในปั๊มกระบวนการวิกฤต เพราะไวต่อระดับเพลา ไม่เสถียรที่ความเร็วรอบสูง และจ่ายน้ำมันไม่น่าเชื่อถือเมื่อเพลาเอียง ให้ใช้ Dry Sump Oil Mist ตาม API 610
+3. **Mechanical Seal Cavity** — ใช้ Telescoping Shaft Seal Sleeve เพื่อปรับตั้งซีลหลังประกอบ และรองรับ Single Inside Mechanical Seal กับ Stuffing Box แบบ Big Bore หรือ Taper Bore เพื่อระบายความร้อน
+4. **Material Upgrade** — Wear Rings, Throat Bushings, Line Shaft Bearings และ Inter-stage Bushings เปลี่ยนเป็น DuPont Vespel CR-6100 (Carbon Fiber Composite – PFA) เพื่อกัน Seizure และลด Internal Running Clearance ได้ 50% หรือมากกว่า
+5. **Baseplate Stiffness** — ตรวจความแข็งเกร็งกัน Resonant Vibration และกำหนด Pre-grouted Baseplate: พ่นทรายถึง White Metal, ลบมุมขอบที่สัมผัสอีพ็อกซี่เกราต์, ติด Vertical Jackscrew ทุกตำแหน่ง Anchor Bolt
+
+น้ำมันที่ปนน้ำแม้เพียงน้อยย่อยสลาย Lubricant Film และเร่ง Fatigue ของตลับลูกปืน:
+
+| ปริมาณน้ำปนเปื้อน | Fatigue Life ลดลง | อ้างอิง |
+|---|---|---|
+| 0.002% ใน Mineral Base Oil | 48% | Grunberg & Scott (1960) |
+| 0.014% | 54% | Grunberg & Scott (1960) |
+| 3.0% | 78% | Grunberg & Scott (1960) |
+| 6.0% | 83% | Grunberg & Scott (1960) |
+| 0.01% ใน Squalene | 32–43% | Schatzberg & Felsen |
+
+ผู้ใช้งานต้องยืนยัน Right to Technical Documents ในสัญญา และไม่รับข้ออ้างว่าแบบแปลนตัดข้างเป็น Proprietary (สิทธิบัตรหรือความลับทางการค้า) เพราะหากไม่มีแบบแปลนที่ระบุระยะส่วมแม่นยำ งาน Failure Analysis และ Troubleshooting ภายหลังจะทำไม่ได้
+
+## Bid Tabulation: เกณฑ์ตรวจรับหน้าแปลนและท่อ
+
+ตัวเลขในตารางนี้เป็นเกณฑ์ติดตั้งที่ต้องผ่านก่อนยอมรับงาน ถ้า Pipe Strain สูง เรือนปั๊มจะบิดตัว วงแหวนในและนอกของตลับลูกปืนเสียแนวศูนย์กลาง แล้วซีลกับตลับลูกปืนพังเร็วไม่ว่า L10 Life จะสูงแค่ไหน
+
+| รายการตรวจ | เกณฑ์ที่ต้องผ่าน | ผลกระทบถ้าไม่ผ่าน |
+|---|---|---|
+| Discharge Flange Level | ไม่เกิน .001 นิ้วต่อฟุต (ประมาณ 0.1 mm/m) | โครงสร้างปั๊มบิดจากแรงเค้นท่อ |
+| Flange Parallelism | ไม่เกิน .010 นิ้ว (0.25 mm) เทียบหน้าแปลนปั๊ม | Casing Distortion |
+| Flange Concentricity | น็อตทุกตัวสวมเข้าช่องได้ด้วยมือเปล่า | แรงดึงถ่ายเข้าเรือนปั๊ม |
+| Shaft Deflection During Tightening | ไม่เกิน .002 นิ้ว TIR (Total Indicator Reading) | ตลับลูกปืนเสียศูนย์และซีลรั่ว |
+| Shaft Deflection Limits | อยู่ในเกณฑ์มาตรฐานต่ำสุด | อายุ Mechanical Seal และตลับลูกปืนสั้นลง |
+| Minimum Flow & NPSHr | ระบุ Minimum Allowable Flow และ NPSHr พร้อมเกณฑ์ | Cavitation และ Recirculation |
+| Suction Drop-out Spool Piece | มี Spool Piece ที่หน้าแปลนทางดูด | ติดตั้ง Temporary Cone Strainer ช่วงสตาร์ทไม่ได้ หรือถอดยาก |
+
+## ภาพอธิบาย 12 หน้า
+
+![ภาพอธิบายหน้า 1: Repair-Focused กับ Reliability-Focused และเป้าหมาย MTBF 8.6 ปี](img/pump-specification-procurement/p01.jpg)
+
+![ภาพอธิบายหน้า 2: โครงสร้าง Specification Package ตั้งแต่ Scope ถึง Design Requirements](img/pump-specification-procurement/p02.jpg)
+
+![ภาพอธิบายหน้า 3: พิกัด K5 Shaft Fit กับ C3 Loose Clearance ในเรือนตลับลูกปืน](img/pump-specification-procurement/p03.jpg)
+
+![ภาพอธิบายหน้า 4: ANSI Foot Mount กับ API 610 Centerline Mount และผลของ Thermal Growth](img/pump-specification-procurement/p04.jpg)
+
+![ภาพอธิบายหน้า 5: การยกระดับ Power End แบบ ANSI Plus สี่รายการ](img/pump-specification-procurement/p05.jpg)
+
+![ภาพอธิบายหน้า 6: Noise 85 dBA และ Vibration 0.15 in/sec ที่ต้องเขียนในสเปก](img/pump-specification-procurement/p06.jpg)
+
+![ภาพอธิบายหน้า 7: Motor Nameplate HP ต้องครอบคลุม End of Pump Curve](img/pump-specification-procurement/p07.jpg)
+
+![ภาพอธิบายหน้า 8: VFD De-rating 10–15% กับ Shaft Grounding Brush และ Fluting](img/pump-specification-procurement/p08.jpg)
+
+![ภาพอธิบายหน้า 9: Seal Pot 500 psig กับการทดสอบ Hydrostatic 1.5 เท่า](img/pump-specification-procurement/p09.jpg)
+
+![ภาพอธิบายหน้า 10: จุดอ่อนห้าข้อที่ตรวจพบได้ในแบบแปลนตัดข้าง](img/pump-specification-procurement/p10.jpg)
+
+![ภาพอธิบายหน้า 11: เกณฑ์หน้าแปลน .001 นิ้วต่อฟุต, .010 นิ้ว และ .002 นิ้ว TIR](img/pump-specification-procurement/p11.jpg)
+
+![ภาพอธิบายหน้า 12: Checklist ก่อนออก PO และรายการเอกสารที่ Vendor ต้องส่ง](img/pump-specification-procurement/p12.jpg)
+
+## Checklist ก่อนออก PO
+
+1. Specification Package ครบ 1.0 Scope, 2.0 General & Applicable Standards และ 3.0 Design Requirements โดยระบุ K5 Shaft Fit, C3 Loose Clearance, Elastomeric Coupling, Tandem Seal กับ API Plan 52 และ Dry Sump Oil Mist เรียบร้อย
+2. เลือกระหว่าง ANSI B73.1 กับ API 610 พร้อมเหตุผลด้าน LCC และ Process Criticality และมีแผนอัปเกรด ANSI Plus ถ้าเลือก ANSI
+3. ระบุห้ามใช้ Polyamide Cage (P Suffix) ที่เกิน 100 °C และกำหนด M หรือ J Suffix
+4. Supplementary Specification มีค่า 85 dBA ที่ 3 ฟุต, 0.15 in/sec ที่ Design และ Minimum Flow, Motor HP ถึง End of Curve โดยไม่พึ่ง 1.15 SF, VFD De-rating 10–15%, Seal Pot 500 psig กับ Hydrostatic 1.5 เท่า
+5. Bid Package มีครบทั้งเจ็ดรายการ รวม Minimum Allowable Flow สำหรับเดินเกิน 1,000 ชั่วโมงต่อปี และ NPSHr พร้อมเกณฑ์ Thermal หรือ Recirculation
+6. Drawing Review ผ่านทั้งห้าข้อ และได้ Cross-sectional Drawing มาในสิทธิ์ Right to Technical Documents โดยไม่มีการอ้าง Proprietary
+7. เกณฑ์ติดตั้งใน Bid Tabulation ถูกส่งต่อให้ผู้ติดตั้ง: .001 นิ้วต่อฟุต, .010 นิ้ว, .002 นิ้ว TIR และ Suction Drop-out Spool Piece
+
+## คำถามที่พบบ่อย
+
+### API 610 Data Sheet อย่างเดียวพอสำหรับสั่งซื้อหรือไม่
+
+ไม่พอ เพราะ API 610 กำหนดเพียงข้อกำหนดขั้นต่ำ ต้องมี Supplementary Specification หรือ User Addenda ปิดช่องว่าง เช่น เสียง 85 dBA ที่ 3 ฟุต, Vibration 0.15 in/sec, VFD De-rating 10–15% และ Seal Pot ที่ต้องทน Hydrostatic 1.5 เท่าของพิกัด
+
+### ทำไมต้องบังคับ Nameplate HP ถึง End of Pump Curve
+
+เพราะ Service Factor 1.15 เป็นเพียง Margin ขั้นสุดท้าย ถ้าขนาดมอเตอร์คิดจาก SF แล้วปั๊มเดินไปทางขวาของโค้ง มอเตอร์จะกินกระแสเกินพิกัดต่อเนื่องจนฉนวนเสื่อมและไหม้
+
+### เกณฑ์หน้าแปลนที่ต้องผ่านก่อนยอมรับงานมีค่าอะไรบ้าง
+
+Discharge Flange Level ไม่เกิน .001 นิ้วต่อฟุต (ประมาณ 0.1 mm/m) · Flange Parallelism ไม่เกิน .010 นิ้ว (0.25 mm) · Shaft Deflection ขณะขันน็อตไม่เกิน .002 นิ้ว TIR และน็อตทุกตัวต้องสวมเข้าช่องได้ด้วยมือเปล่า
+
+## แหล่งอ้างอิง
+
+- API 610 / ISO 13709 — ข้อกำหนดขั้นต่ำของปั๊มหอยโข่งงานหนัก และ API 610 Data Sheet
+- ANSI B73.1 — มาตรฐานปั๊ม Horizontal End Suction สำหรับงานทั่วไป
+- Grunberg & Scott (1960) — ผลของน้ำปนเปื้อนในน้ำมันหล่อลื่นต่อ Fatigue Life; Schatzberg & Felsen — ข้อมูล Squalene
+- คู่มือการจัดทำสเปก การคัดเลือก และการตรวจสอบเอกสารทางเทคนิคสำหรับ Centrifugal Pump ในงานอุตสาหกรรม (ชุดเดียวกับภาพอธิบาย 12 หน้าในบทความนี้)
+
+==============================================================================
+SOURCE: guru/pump-system-lcc.html  ·  MARKDOWN: md/guru/pump-system-lcc.md
+==============================================================================
+---
+slug: pump-system-lcc
+title: LCC ของระบบปั๊ม: ทำไมปั๊มราคาถูกถึงแพงที่สุดเมื่อคิดทั้งอายุ
+description: ปั๊มที่ MTBF เพียง 1.1–3.9 ปี กินค่าซ่อมนอกแผนและค่าพลังงานจนราคาซื้อกลายเป็นก้อนเล็กที่สุดของ LCC · Mechanical Seal เป็นสาเหตุ 70% ของเหตุปั๊มขัดข้อง และการยืด MTBF จาก 12 เป็น 18 เดือน ประหยัดค่าซ่อมได้ $2,500 ต่อปีต่อเครื่อง
+cluster: sizing
+cluster_label: เลือกปั๊ม & Hydraulics
+primary_query: Life Cycle Cost ของระบบปั๊มคิดอย่างไร
+cover: img/pump-system-lcc.jpg
+tags: LCC, Life Cycle Cost, Energy, MTBF, Total Cost of Ownership
+order: 58
+date_published: 2026-12-15
+date_modified: 2026-12-15
+author: ปฏิภาณ สุขเสงี่ยม
+role: Product Manager — EPS, Siamraj Public Company Limited
+---
+Life Cycle Cost (LCC) คือต้นทุนรวมตลอดอายุใช้งาน 15–20 ปี ของระบบปั๊ม ประกอบด้วยราคาซื้อ ค่าติดตั้ง ค่าพลังงาน ค่าบำรุงรักษาตามแผน และค่าซ่อมนอกแผน โดยราคาซื้อเป็นสัดส่วนเล็กที่สุด การตัดสินใจจึงต้องเทียบปั๊มที่ MTBF 1.1–3.9 ปี กับปั๊มที่ทำได้ 8.6 ปี เพราะส่วนต่างของค่าซ่อมและค่าพลังงานมากกว่าส่วนต่างราคาซื้อหลายเท่า
+
+## LCC คืออะไร และทำไมราคาซื้อจึงเป็นก้อนเล็กที่สุด
+
+Life Cycle Cost (LCC, ต้นทุนตลอดอายุการใช้งาน) ของระบบปั๊มหอยโข่ง (Centrifugal Pump) คือผลรวมของห้าองค์ประกอบ ได้แก่ Initial Purchase Price (ราคาซื้อเริ่มต้น), Installation & Commissioning Cost (ค่าติดตั้งและตั้งระบบ), Energy Cost (ค่าพลังงานไฟฟ้าตลอดอายุ), Planned Maintenance (บำรุงรักษาตามแผน) และ Unscheduled Maintenance Cost (ค่าซ่อมนอกแผน)
+
+ข้อผิดพลาดที่เกิดซ้ำในโรงงานคือฝ่ายจัดซื้อเทียบราคาเฉพาะ Initial Purchase Price ทั้งที่ปั๊มมีอายุใช้งาน 15–20 ปี ค่าพลังงานและค่าซ่อมนอกแผนที่สะสมในช่วงนั้นเป็นตัวกำหนด LCC จริง ปั๊มที่ประหยัดค่าซื้อได้ไม่กี่เปอร์เซ็นต์แต่เสียบ่อยกว่าหลายเท่าจึงกลายเป็นตัวเลือกที่แพงที่สุด
+
+| มิติ | โรงงานแบบ Repair-Focus | โรงงานแบบ Best-in-Class |
+|---|---|---|
+| MTBF เฉลี่ยของปั๊ม | 1.1 · 2.7 · 3.9 ปี | 8.6 ปี |
+| กลยุทธ์หลัก | Reactive Repair (ตั้งรับเมื่อเสีย) | Proactive & Root Cause Elimination (ขจัดรากเหง้าปัญหา) |
+| ความเสี่ยง Process Safety Incident | สูง (รั่วไหลกะทันหัน) | ต่ำมาก (มีระบบเฝ้าระวังและใช้มาตรฐานสูง) |
+| โครงสร้าง LCC | สูง (ค่าซ่อมสะสม + ค่าพลังงานที่เสียไป) | Optimized LCC |
+
+> ความเข้าใจผิดหน้างาน: "ปั๊มราคาถูก" กับ "ปั๊มที่ต้นทุนต่ำ" ไม่ใช่คำเดียวกัน ราคาซื้อต่างกันไม่กี่เปอร์เซ็นต์ แต่ MTBF ต่างกันได้หลายเท่าตัว และผลต่างนั้นไปโผล่ในงบซ่อมกับค่าไฟทุกปี
+
+## ค่าซ่อมนอกแผนกับ Mechanical Seal: ต้นทุนที่ 70% ของเหตุเสีย
+
+Mechanical Seal เป็นสาเหตุสูงสุดในกลุ่มปั๊มขัดข้อง คือ **70% ของเหตุการณ์ทั้งหมด** และคิดเป็น **50 เซนต์ในทุก 1 ดอลลาร์** ของงบซ่อมบำรุง Rotating Equipment (เครื่องจักรหมุน) ค่าเฉลี่ยของการยกซ่อมหนึ่งครั้งขึ้นกับขนาดปั๊มที่โรงงานใช้อยู่
+
+| ขนาดปั๊มเฉลี่ยในโรงงาน | ต้นทุนยกซ่อมเฉลี่ยต่อครั้ง (Seal Distress) |
+|---|---|
+| 29 hp | $5,600 |
+| 73 hp | $10,287 |
+
+ตัวเลขนี้รวมค่าแรง อะไหล่ ค่าบริการ และค่าภาระจัดตั้งแล้ว แต่ยังไม่รวมมูลค่าผลิตที่หายไประหว่างซ่อม เมื่อคูณกับจำนวนครั้งที่เกิดซ้ำในหนึ่งปี ค่าซ่อมจึงกลายเป็นก้อนที่ใหญ่กว่าราคาปั๊ม
+
+การขยาย MTBF ของปั๊มจาก 12 เดือนเป็น 18 เดือนลดจำนวนครั้งที่ต้องยกซ่อมจากปีละ 1 ครั้ง เหลือประมาณปีละ 0.67 ครั้ง ตามสมการ `N = 12 / MTBF` โดย N คือจำนวนครั้งต่อปี และ MTBF นับเป็นเดือน และหลีกเลี่ยงค่าซ่อมได้ **$2,500 ต่อปีต่อเครื่อง** ซึ่งสูงกว่าส่วนต่างราคา (Premium) ที่ต้องจ่ายเพื่ออัปเกรดไปเป็นปั๊ม Upgraded Medium-Duty หรือ ANSI Plus
+
+- **Rapid Payback (คืนทุนเร็ว):** เงินลงทุนปรับปรุงชิ้นส่วนวิศวกรรมภายใน เช่น เปลี่ยนระบบ Seal, อัปเกรด Bearing Housing และวัสดุคอมโพสิต คืนทุนได้ภายในเวลาไม่กี่เดือนจากงบซ่อมที่ลดลง
+- **Energy Savings Multiplier (ผลทวีคูณจากการลดพลังงานสูญเสีย):** การปรับปรุงเสถียรภาพทางกลลดความสั่นสะเทือนและการสึกหรอของ Wear Ring Clearance ทำให้สมรรถนะไฮดรอลิกไม่เสื่อมสภาพ จึงประหยัดค่าไฟเพิ่มได้อีกนับแสนดอลลาร์ต่อปีในโรงงานขนาดใหญ่
+
+## พลังงานเป็นก้อนใหญ่ที่สุด: Operating Point กับ BEP
+
+ปั๊มในระบบท่อทำงาน ณ Operating Point ซึ่งเป็นจุดตัดระหว่างเส้นโค้งสมรรถนะปั๊ม (Head-Capacity Curve หรือ H-Q Curve) กับเส้นโค้งแรงต้านของระบบ (System-Head Curve) จุดที่เหมาะที่สุดคือ BEP (Best Efficiency Point) เพราะเป็นจุดที่ Hydraulic Unbalance ต่ำสุด และ Bearing กับ Mechanical Seal มีอายุยาวที่สุด การเบี่ยงออกนอก BEP ทำให้เกิด Internal Recirculation (การไหลย้อนกลับภายในตัวปั๊ม) และเพิ่มแรงสั่นสะเทือนอย่างรวดเร็ว
+
+| วิธีควบคุมการไหล | ทำอะไรกับเส้นโค้ง | ผลต่อพลังงาน | ผลต่อเครื่องกลและ MTBF |
+|---|---|---|---|
+| Throttling Valve | เพิ่มความต้านทานใน System-Head Curve | พลังงานข่มดันส่วนเกินถูกทิ้งที่วาล์ว สูญเสียสูงที่สุด | ไหลต่ำกว่า BEP เกิด Radial Force ทำให้เพลาแอ่น (Shaft Deflection) แล้วทำลาย Bearing และ Seal |
+| Impeller Trim | ลด H-Q Curve ลงอย่างถาวร | ไม่มีพลังงานเสียที่วาล์ว ประหยัดได้ดี | ที่ Specific Speed (Ns) สูง ถ้าเจียรใบพัดมากเกิน Efficiency จะตกเร็ว |
+| VFD | เลื่อน H-Q Curve ตาม Affinity Laws | ประหยัดสูงสุดในสามวิธี | ขยับจุดทำงานให้เข้าใกล้ BEP ได้ในหลายช่วงอัตราการไหล ลด Vibration จาก Flow Recirculation |
+
+Affinity Laws ที่ใช้คำนวณผลของการเปลี่ยนรอบคือ `Q ∝ N`, `H ∝ N²` และ `P ∝ N³` เมื่อลดรอบลงหนึ่งขั้น กำลังไฟฟ้าจึงลดลงเร็วกว่าอัตราการไหลและเฮดมาก
+
+พลังงานที่ปั๊มกินเกินความจำเป็นยังมาจากข้อจำกัดที่เลี่ยงไม่ได้ในงานออกแบบ ได้แก่ Specific Speed, Surface Roughness ของผิวภายในเรือนปั๊มและใบพัด, Internal Clearances, รูปทรงใบพัด, การออกแบบที่เน้น NPSHr ต่ำจนเสี่ยงต่อ Inlet Recirculation, Disc Friction Loss และการสูญเสียทางกลที่ Mechanical Seal
+
+## Wear Ring Clearance: เคสปั๊ม 825 m³/h ที่เสียพลังงาน 167 kW
+
+ปัจจัยที่ทำให้ Efficiency ตกตามเวลาชัดที่สุดคือ Wear Ring Clearance (ระยะห่างวงแหวนกันสึก) ที่กว้างขึ้น ทำให้ของไหลรั่วย้อนจากด้านจ่ายกลับด้านดูด (Internal Recirculation Loss) ในระบบปั๊มขนาดใหญ่ที่มีอัตราการไหล ณ จุดใช้งาน 825 m³/h ผลทดสอบหลังใช้งาน 3 ปีให้ตัวเลขดังนี้
+
+| สภาพปั๊ม | กำลังไฟฟ้า | หมายเหตุ |
+|---|---|---|
+| ปั๊มใหม่ (New Condition Datum) | 2,150 kW | ค่าอ้างอิงก่อนสึก |
+| Wear Ring สึก (Worn Condition) | 2,300 kW | ใช้มากกว่าปั๊มใหม่ 150 kW |
+| Pump Net Power Loss | 150 kW | พลังงานที่หายไปที่ตัวปั๊ม |
+| พลังงานไฟฟ้าสูญเสียสุทธิ `150 kW / 0.90` | 167 kW | คิด Efficiency มอเตอร์ 90% |
+
+ตัวเลข 167 kW ไม่ใช่ค่าที่คิดเผื่อไว้ แต่คือกำลังที่จ่ายทิ้งไปทุกชั่วโมงที่ปั๊มเดินจนกว่าจะยกซ่อม ซึ่งคิดเป็นมูลค่าความเสียหายหลายแสนดอลลาร์ต่อปี
+
+ขั้นตอนการประเมินและการยกซ่อมทำได้สามข้อ:
+
+1. ติดตั้ง Calibrated Pressure Gauge ที่ผ่านการสอบเทียบทั้งด้านดูดและด้านจ่าย เพื่อประเมิน Head-Flow หรือตรวจจาก Shut-off Head
+2. คำนวณพลังงานที่เสียไปโดยเทียบจุดทำงานจริงกับ Factory Performance Curve
+3. ปรับ Wear Ring Clearance กลับสู่ค่ามาตรฐานตาม API 610 หรือคู่มือผู้ผลิต เพื่อดึง Efficiency กลับคืนและได้ 167 kW คืนมา
+
+## VFD ประหยัดพลังงานได้จริง แต่มีเงื่อนไขที่ต้องจ่าย
+
+VFD (Variable Frequency Drive, ตัวปรับความเร็วรอบ) เป็นทางเลือกหลักในการลดค่าพลังงาน แต่ในมุมมองของวิศวกรความน่าเชื่อถือ ต้องบันทึกความเสี่ยงอีกด้านลงใน LCC ตั้งแต่ขั้นเลือกมอเตอร์
+
+| ประเด็นความเสี่ยง | ผลต่อมอเตอร์และระบบ | ข้อกำหนดแก้ไข | ผลต่อ LCC |
+|---|---|---|---|
+| Non-sinusoidal Output Voltage (รูปคลื่นไม่เป็นซายน์) | ความร้อนสะสมในขดลวดมอเตอร์สูงขึ้นถึง 40% เมื่อเทียบกับแหล่งจ่ายไฟซายน์ | De-rating มอเตอร์ 10%–15% สำหรับมอเตอร์ขนาดใหญ่ | ต้องใช้ Frame Size ใหญ่ขึ้น ราคาซื้อเริ่มต้นสูงขึ้น |
+| Stray Motor Currents (กระแสไหลในเพลา) | Electric Discharge ผ่าน Rolling Elements ทำ Fluting บน Bearing | ฉนวนกันกระแสที่ Bearing Outer Ring และ Rotor Grounding | กัน Bearing เสียก่อนกำหนด ลด Unscheduled Maintenance |
+| Harmonics และ Voltage Reflection | Voltage Spike ในสายทำลายฉนวนขดลวด | จำกัดความยาวสาย VFD ถึงมอเตอร์ที่ 35–65 ฟุต (10–20 เมตร) | ลดโอกาสมอเตอร์ไหม้กะทันหัน |
+| Input Filter ตามข้อกำหนดระบบไฟ | แรงดันตก 5%–10% มอเตอร์เดินที่ 90%–95% ของพิกัด | เพิ่ม De-rating และวางแผนระบบระบายความร้อน | ต้องเผื่อขนาดมอเตอร์และ Cooling ตั้งแต่ต้น |
+
+ทางออกคือระบุ **Inverter-resistant Motor** ควบคู่กับการป้องกัน Bearing อย่างถูกวิธี การประหยัด kWh จึงไม่ถูกกลืนด้วยค่า Bearing และค่า Seal ที่เปลี่ยนบ่อยขึ้น
+
+## MTBF: ตัวเลขเดียวที่บอกว่า LCC จะลดได้แค่ไหน
+
+MTBF (Mean Time Between Failures, ระยะเวลาเฉลี่ยก่อนการเสียแต่ละครั้ง) เป็นดัชนีที่บอกเสถียรภาพของเครื่องจักรหมุนได้ชัดที่สุด โรงงานที่ยังเป็น Repair-Focus จะมี MTBF อยู่ที่ 1.1 · 2.7 · 3.9 ปี ขณะที่ Best-in-Class ทำได้ 8.6 ปี
+
+ถ้าคิดแบบง่ายด้วย `N = 1 / MTBF` โดย MTBF นับเป็นปี ปั๊มที่ MTBF 1.1 ปีจะเสียประมาณ 0.9 ครั้งต่อปี ส่วนปั๊มที่ 8.6 ปีจะเหลือประมาณ 0.12 ครั้งต่อปี ต่างกันเกือบ 8 เท่าตัวในจำนวนงานซ่อม และผลต่างนั้นคูณกับต้นทุนยกซ่อมต่อครั้งในหัวข้อก่อนหน้าโดยตรง นี่คือเหตุผลที่ MTBF เป็นตัวชี้ LCC ไม่ใช่ดัชนีลอย ๆ
+
+## มาตรฐานปั๊มและการติดตั้ง: จุดที่ MTBF ถูกกำหนด
+
+ปั๊มมาตรฐาน ANSI B73 ออกแบบสำหรับงานทั่วไปในอุตสาหกรรมเคมีโดยเน้นราคาจัดซื้อต่ำ ส่วน API 610 ออกแบบเพื่อโรงกลั่นและปิโตรเคมีที่ต้องการความน่าเชื่อถือสูง ความต่างไม่ใช่แค่ราคา แต่คือรายการต่อไปนี้
+
+| หัวข้อ | Standard ANSI B73 | Heavy-Duty API 610 |
+|---|---|---|
+| Corrosion Allowance | ต่ำ ตามสภาวะทั่วไป | เผื่อการกัดกร่อนขั้นต่ำ 1/8 นิ้ว (3 mm) |
+| Permissible Nozzle Loads | รับแรงเค้นและแรงบิดจากท่อได้ต่ำ | รับ Nozzle Load ได้สูงกว่ามาก |
+| Stuffing Box | เล็ก จำกัดการระบายความร้อนของ Seal | Big Bore ระบายความร้อน Seal ได้ดี |
+| Wear Rings | มักไม่มี หรือมีเฉพาะด้านหน้า | มีทั้งด้านหน้าและด้านหลัง แบบถอดเปลี่ยนได้ |
+| Mounting Type | Foot Mount | Centerline Mount ลด Thermal Misalignment |
+| Bearing Housing Seals | Lip Seal หรือวงแหวนกันฝุ่นพื้นฐาน | Labyrinth Seal หรือ Magnetic Seal |
+| Bearing Style & Rating | Single row, Light-Medium Duty | Duplex 40° Angular Contact, L10h Life มากกว่า 25,000 ชั่วโมง |
+
+สำหรับโรงงานที่ใช้ปั๊ม ANSI อยู่แล้ว การยกระดับเป็น Upgraded Medium Duty หรือ ANSI Plus เป็นทางเลือกที่คุ้มกว่าเปลี่ยนทั้งโรงงาน เพราะแก้ที่ Power End ให้เป็นระบบปิด (Sealed Power End) ด้วย Magnetic Shaft Seals แทน Lip Seals, Expansion Chamber แทน Breather, Magnetic Oil Plug ดักเศษโลหะในอ่างน้ำมัน และ Sight Window แทน Oiler
+
+การติดตั้งกำหนด MTBF พอ ๆ กับตัวปั๊ม ข้อมูลจากหน้างานพบว่า MTBF ที่สั้นลงส่วนใหญ่มาจากการติดตั้งและงานท่อ ไม่ใช่ข้อบกพร่องจากโรงงานผู้ผลิต
+
+| วิธีจัดศูนย์เพลา | ความแม่นยำ |
+|---|---|
+| Visual / Straightedge | 4.0 mils |
+| Dial Indicator | 0.4 mils |
+| Laser-Optic | 0.04 mils (0.001 mm) |
+
+- **Baseplate & Grouting:** ใช้ Epoxy Grout กับ Pre-grouted Baseplate ขจัดช่องอากาศ (Zero Voids) ใต้ฐานปั๊ม ลดต้นทุนการติดตั้งหน้างานลงได้ 40%–50% และกัน Vibration Resonance
+- **Flange Levelness:** ความเอียงของหน้าแปลนจ่ายสองแนวฉากไม่เกิน 0.001 นิ้ว/ฟุต (ประมาณ 0.1 mm/m)
+- **Parallelism:** ความไม่ขนานระหว่างหน้าแปลนท่อกับหน้าแปลนปั๊มไม่เกิน 0.010 นิ้ว (0.25 mm) ที่ผิวประเก็น
+- **Shaft Deflection:** ค่าเบี่ยงเบนของเพลาขณะขันน็อตหน้าแปลนไม่เกิน 0.002 นิ้ว (0.05 mm) TIR
+- **Field-fit ท่อ 10–15 ฟุต (3–5 เมตร) สุดท้าย** ให้ทำหลังเท Grout และจัดศูนย์ปั๊มเสร็จแล้ว พร้อม Drop-out Spool ที่ท่อดูดสำหรับใส่ Temporary Strainer และต้องถอดออกเมื่อผ่านช่วง Start-up
+- **Axially Split Case:** แรงเค้นจากท่อที่เกินมาตรฐานทำให้ Casing บิดตัว (Warping) จนรั่วที่ Horizontal Split Flange
+
+## Bearing, Seal และวัสดุ: ข้อกำหนดที่ซื้อความน่าเชื่อถือได้
+
+น้ำปนเปื้อนในน้ำมันหล่อลื่นเพียงเล็กน้อยทำลายฟิล์มน้ำมันและลด Fatigue Life ของ Bearing ทันที ข้อมูลจากงานวิจัย Rolling Four-Ball ที่ Hertzian Stress 8.6 GPa ให้ผลดังนี้
+
+| น้ำปนเปื้อนในน้ำมัน (%) | Fatigue Life ลดลง (%) |
+|---|---|
+| 0.002 | 48 |
+| 0.014 | 54 |
+| 3.0 | 78 |
+| 6.0 | 83 |
+
+Squalene ที่มีน้ำปนเปื้อน 0.01% ก็ลด Fatigue Life ลง 32%–43% แล้วที่แรงเค้น 6.34–8.95 GPa
+
+- **Cage:** ห้ามใช้ Polyamide Cage (Suffix P) ในงานเดินต่อเนื่องเพราะรับอุณหภูมิได้ไม่เกิน 100 °C และเมื่อเสื่อมจะไม่แสดงสัญญาณบน Vibration Analyzer ทำให้ Bearing พังกะทันหัน ใช้ Machined Brass (M) หรือ Stamped Steel (J) เท่านั้น
+- **ความหนืด:** คุม `kappa = nu / nu1 > 1.5` โดย nu คือความหนืดจริง ณ อุณหภูมิทำงาน Rolling Element Bearing ใช้ ISO VG 68 ส่วน Sleeve Bearing ใช้ ISO VG 32 ถ้าเรือนเดียวมีทั้งสองแบบ ให้ใช้น้ำมันสังเคราะห์ PAO หรือ Diester ISO VG 32 หรือ 46
+- **Dry-Sump Oil Mist:** ลดอุณหภูมิสะสมใน Bearing ได้ 10–15 °C และสร้างแรงดันบวกกันสิ่งปนเปื้อน มอเตอร์ TEFC ใช้แบบ Through-flow ได้โดยไม่ต้องดัดแปลงภายใน
+- **Seal Flush Plan:** Plan 23 ใช้ Pumping Screw หมุนเวียนของไหลในห้อง Seal ผ่าน Heat Exchanger ซึ่งเหนือกว่า Pumping Ring อย่างชัดเจน และประหยัดน้ำหล่อเย็น ส่วน Plan 32 เหมาะกับของไหลที่มีของแข็งเจือปนสูงแต่เพิ่มต้นทุนปรับสภาพของไหล
+- **Cassette Seal + Telescoping Shaft Sleeve:** ตั้งระยะกดหน้า Seal ได้แม่นยำ ลด Manual Setting Error
+- **DuPont Vespel CR-6100:** วัสดุคอมโพสิตคาร์บอนไฟเบอร์ใช้แทนโลหะใน Wear Rings, Throat Bushings และ Line Shaft Bearings ทำให้ลด Clearance ลงได้มากกว่า 50% โดยไม่เสี่ยง Seizure จึงลด Internal Recirculation และแรงสั่นสะเทือนทางไฮดรอลิก
+
+## Bad Actor Program และกฎ Fatal Flaw ในการเลือกอะไหล่
+
+ในโรงงานที่มีปั๊มหลายร้อยเครื่อง ไม่มีงบพอจะดูแลทุกตัวเท่ากัน หลัก Pareto (กฎ 80/20) ใช้ได้ผลคือ **ปั๊มเพียง 7% ของโรงงานเป็นต้นเหตุของงบประมาณซ่อมบำรุงถึง 60% ของงบปั๊มทั้งหมด** เกณฑ์ระบุ Bad Actor คือ ล้มเหลวมากกว่า 3 ครั้งในรอบ 12 เดือน, ขัดข้องแล้วทำให้กระบวนการผลิตหยุด (Plant Shutdown) หรือมีค่าซ่อมสะสมต่อปีสูงเกินเกณฑ์
+
+ขั้นตอนปรับปรุงกลุ่มนี้เริ่มจาก Repair Procedure ที่ระบุขั้นตอน พิกัด และค่าแรงบิดขันแน่น พร้อม Shop Checklist ซึ่งมีตัวเลขควบคุมที่ตรวจได้จริง
+
+- Vane Dimensions ณ ทางออกใบพัดต้องเท่ากันทุกใบภายใน 0.08 นิ้ว (2 mm) กัน Hydraulic Unbalance
+- ทางเดินของไหลในใบพัดกระจายตัวสมดุลรอบแกนเพลา และ Balance Holes ต้องไม่ถูกอุดตัน
+- Vane Tip Clearance ของ High Energy Pump ไม่ต่ำกว่า 4% สำหรับ Diffuser Pump และไม่ต่ำกว่า 6% สำหรับ Volute Pump โดยนิยาม High Energy Pump คือ Head เกิน 900 ฟุต (ประมาณ 275 เมตร) และ Specific Speed ต่ำกว่า 1,300
+- ปั๊มวิกฤตติดตั้ง Continuous Monitoring และ Automatic Shutdown for Loss of Flow
+
+การเลือกอะไหล่ Non-OEM ใช้ Audit Checklist 12 ข้อ แต่มีสองข้อที่เป็น **Fatal Flaw** คือข้อ 3 อะไหล่ผลิตจาก Original Engineering Drawings จริงหรือคัดลอกจากชิ้นส่วน OEM และข้อ 6 โลหะวิทยา (Metallurgy) เหมือนชิ้นส่วนเดิมหรือไม่ หากสอบตกข้อใดข้อหนึ่ง ห้ามจัดซื้อ เพราะพิกัดที่คลาดเคลื่อนเพียงเล็กน้อยจะทำลายชิ้นส่วนอื่นและดึง MTBF ลงทั้งระบบ
+
+สรุปกรอบการตัดสินใจเพื่อลด LCC:
+
+1. เปลี่ยนจาก Repair Focus เป็น Reliability Focus และใช้ LCC เป็นเกณฑ์ตัดสินใจจัดซื้อ
+2. เลือก API 610 สำหรับงานวิกฤต หรืออัปเกรดปั๊ม ANSI เป็น ANSI Plus เพื่อปิดจุดอ่อนที่ Bearing Housing
+3. ติดตั้งด้วย Epoxy Grout, Laser-Optic Alignment ที่ 0.04 mils และขจัด Pipe Stress
+4. ปกป้อง Bearing และ Seal ด้วยการคุมน้ำในน้ำมัน, ห้าม Cage Polyamide, คุม `kappa > 1.5`, ใช้ Pumping Screw ใน Plan 23 และอัปเกรดส่วนสึกหรอด้วย Vespel CR-6100
+5. ขับเคลื่อน Bad Actor Program กับปั๊ม 7% แรก และใช้กฎ Fatal Flaw คัดอะไหล่
+
+## ภาพอธิบาย 13 หน้า
+
+ตัวเลขในตารางข้างต้นจะเห็นภาพชัดขึ้นเมื่อดูเป็นลำดับ ตั้งแต่บิลค่าซ่อมที่ยาวกว่ามูลค่าปั๊ม ไปจนถึงพลังงานที่ซ่อนอยู่ใน Wear Ring Clearance
+
+![ภาพอธิบายหน้า 1: ปั๊มราคาถูกกับบิลค่าซ่อมที่ยาวกว่ามูลค่าปั๊ม](img/pump-system-lcc/p01.jpg)
+
+![ภาพอธิบายหน้า 2: ช่างกับวิศวกรเปลี่ยนกรอบคิดจาก Repair Focus เป็น Reliability Focus](img/pump-system-lcc/p02.jpg)
+
+![ภาพอธิบายหน้า 3: ห้าองค์ประกอบของ LCC ตั้งแต่ราคาซื้อจนถึงค่าซ่อมนอกแผนใน 15–20 ปี](img/pump-system-lcc/p03.jpg)
+
+![ภาพอธิบายหน้า 4: Mechanical Seal เป็น 70% ของเหตุปั๊มขัดข้อง กับต้นทุนยกซ่อม $5,600 ถึง $10,287 ต่อครั้ง](img/pump-system-lcc/p04.jpg)
+
+![ภาพอธิบายหน้า 5: MTBF 12 เดือนเทียบกับ 18 เดือน และส่วนต่างค่าใช้จ่าย $2,500 ต่อปีต่อเครื่อง](img/pump-system-lcc/p05.jpg)
+
+![ภาพอธิบายหน้า 6: Operating Point ที่จุดตัด H-Q Curve กับ System-Head Curve และตำแหน่ง BEP](img/pump-system-lcc/p06.jpg)
+
+![ภาพอธิบายหน้า 7: Throttling Valve ที่ทิ้งพลังงานไว้ที่วาล์ว เทียบกับ Impeller Trim และ VFD](img/pump-system-lcc/p07.jpg)
+
+![ภาพอธิบายหน้า 8: Wear Ring Clearance ที่กว้างขึ้นดันกำลังจาก 2,150 kW เป็น 2,300 kW](img/pump-system-lcc/p08.jpg)
+
+![ภาพอธิบายหน้า 9: VFD กับ Bearing Fluting จาก Stray Current และขีดจำกัดความยาวสาย 10–20 เมตร](img/pump-system-lcc/p09.jpg)
+
+![ภาพอธิบายหน้า 10: Centerline Mount ของ API 610 เทียบกับ Foot Mount ของ ANSI และ Thermal Misalignment](img/pump-system-lcc/p10.jpg)
+
+![ภาพอธิบายหน้า 11: Laser-Optic Alignment 0.04 mils เทียบกับ Dial Indicator 0.4 mils และ Straightedge 4.0 mils](img/pump-system-lcc/p11.jpg)
+
+![ภาพอธิบายหน้า 12: น้ำ 0.002% ในน้ำมันลด Fatigue Life 48% และ Cage Polyamide ที่ซ่อนอาการสั่นสะเทือน](img/pump-system-lcc/p12.jpg)
+
+![ภาพอธิบายหน้า 13: ปั๊ม 7% ของโรงงานที่ใช้งบซ่อม 60% และคำถาม Fatal Flaw 12 ข้อของอะไหล่ Non-OEM](img/pump-system-lcc/p13.jpg)
+
+## คำถามที่พบบ่อย
+
+### ปั๊มราคาถูกกว่าแต่ MTBF ต่ำกว่า คุ้มหรือไม่
+
+ไม่คุ้มเมื่อคิดทั้งอายุ ปั๊มที่ MTBF 1.1–3.9 ปี เสียปีละหลายครั้ง และต้นทุนยกซ่อมต่อครั้งอยู่ที่ $5,600 สำหรับปั๊มเฉลี่ย 29 hp ถึง $10,287 สำหรับ 73 hp การยืด MTBF จาก 12 เป็น 18 เดือนเพียงอย่างเดียวก็หลีกเลี่ยงค่าซ่อมได้ $2,500 ต่อปีต่อเครื่อง ซึ่งมากกว่าส่วนต่างราคาที่ต้องจ่ายตอนซื้อ
+
+### LCC ควรคิดช่วงอายุกี่ปี
+
+ใช้ 15–20 ปี ซึ่งเป็นช่วงอายุใช้งานจริงของปั๊มในงานกระบวนการ ตัวเลขราคาซื้อจะกลายเป็นสัดส่วนเล็กที่สุดเมื่อคิดถึงช่วงนี้ เพราะค่าพลังงานและค่าซ่อมนอกแผนสะสมทุกปี ปั๊มที่ Efficiency ตกเพราะ Wear Ring Clearance กว้างขึ้นอาจกินกำลังเพิ่มถึง 167 kW ตลอดเวลาที่เดิน
+
+### งบจำกัดควรเริ่มจากจุดไหนก่อน
+
+เริ่มจาก Bad Actor Program เพราะปั๊ม 7% กินงบซ่อมถึง 60% จากนั้นจึงไล่ที่ต้นเหตุอันดับหนึ่งคือ Mechanical Seal (70% ของเหตุขัดข้อง) และปิดช่องพลังงานด้วยการตรวจ Wear Ring Clearance เทียบกับ Factory Performance Curve การแก้สามจุดนี้ให้ผลตอบแทนเร็วที่สุดโดยไม่ต้องเปลี่ยนปั๊มทั้งโรงงาน
+
+## แหล่งอ้างอิง
+
+- API 610 / ISO 13709 — ข้อกำหนด Centerline Mount, Corrosion Allowance, Big Bore Stuffing Box และ L10h Life ของ Bearing
+- ANSI/ASME B73 — ข้อกำหนดปั๊มมาตรฐาน ANSI และแนวทาง Upgraded Medium Duty / ANSI Plus (Sealed Power End)
+- Grunberg & Scott — ผลของน้ำปนเปื้อนใน Lubricant ต่อ Fatigue Life ของ Bearing (Rolling Four-Ball, 8.6 GPa)
+- คู่มือเชิงวิศวกรรม: รายงานเชิงกลยุทธ์การลดต้นทุนตลอดอายุการใช้งานของระบบปั๊มและการยกระดับค่า MTBF (ชุดเดียวกับภาพอธิบาย 13 หน้าในบทความนี้)
+
+==============================================================================
 SOURCE: guru/pump-types-materials-reliability.html  ·  MARKDOWN: md/guru/pump-types-materials-reliability.md
 ==============================================================================
 ---
@@ -2846,13 +4755,29 @@ SOURCE: guru/index.html  ·  MARKDOWN: md/guru/index.md
 
 CapEx เป็นแค่ 10–15% ของ LCC แต่ OpEx กิน 40–50% และค่าซ่อมกับ Downtime กินอีก 30–40% บทความนี้เทียบ API 610 กับ ANSI B73.1 ใน 7 ประเด็น ตารางปั๊มเฉพาะทาง Mag Drive Canned Slurry VTP พร้อมค่า Critical Speed 15–25% และภาพอธิบาย 12 หน้า
 
-### RCFA วิเคราะห์ปั๊มเสียซ้ำซาก: 7% ของปั๊ม กินงบซ่อม 60%
+### LCC ของระบบปั๊ม: ทำไมปั๊มราคาถูกถึงแพงที่สุดเมื่อคิดทั้งอายุ
 
-ปั๊มกลุ่ม Bad Actor เพียง 7% ของโรงงานกินงบซ่อมถึง 60% และ 70% ของการเสียเริ่มที่ Mechanical Seal บทความนี้รวมขั้นตอน RCFA 5 ขั้น พิกัด Shop Standard ตั้งแต่ช่องว่าง Wear Ring ถึง Vane Tip 4%/6% ตารางวินิจฉัยรอยบน Seal Face และตัวเลขค่าไฟที่เสียเปล่าจาก Wear Ring 167 kW
+ปั๊มที่ MTBF เพียง 1.1–3.9 ปี กินค่าซ่อมนอกแผนและค่าพลังงานจนราคาซื้อกลายเป็นก้อนเล็กที่สุดของ LCC · Mechanical Seal เป็นสาเหตุ 70% ของเหตุปั๊มขัดข้อง และการยืด MTBF จาก 12 เป็น 18 เดือน ประหยัดค่าซ่อมได้ $2,500 ต่อปีต่อเครื่อง
 
-### เลือก Mechanical Seal ให้ Centrifugal Pump: ชนิด Seal วัสดุ Seal Face และ API Plan 23/32/52
+### จัดทำสเปกและจัดซื้อ Centrifugal Pump: เอกสารที่ต้องคุมและเกณฑ์ตรวจรับ
 
-ความผิดปกติของ Mechanical Seal เป็นต้นเหตุราว 70% ของปั๊มที่เสีย และกินงบซ่อมถึง 50 เซนต์ของทุก 1 ดอลลาร์ บทความนี้รวมตารางเทียบ Seal 5 แบบ วัสดุ Seal Face 5 ชนิดพร้อมค่าความร้อนและกำลังอัด เงื่อนไข Plan 23/32/52 และภาพอธิบาย 12 หน้า
+สเปกที่เขียนไม่ครบทำให้ MTBF อยู่ที่ 1.1 ถึง 3.9 ปี ไม่ใช่ 8.6 ปี บทความนี้ยกโครงสร้าง Specification Package ค่าที่ต้องระบุใน API 610 Data Sheet เช่น เสียงไม่เกิน 85 dBA และการสั่นสะเทือนไม่เกิน 0.15 in/sec รวมถึงเกณฑ์ตรวจหน้าแปลน .001 นิ้วต่อฟุต ก่อนออก PO
+
+## เลือกปั๊ม & Hydraulics 3 บทความ
+
+อ่านเส้นโค้ง หาจุดทำงาน และเลือกขนาดให้พอดี — ไม่เผื่อจนกินไฟ
+
+### เพิ่มประสิทธิภาพปั๊มทั้งระบบ: จุดที่เสียไฟจริงและวิธีดึงกลับ
+
+ปั๊มกลุ่มวิกฤตเพียง 7% ของปั๊มทั้งโรงงาน กินงบซ่อมบำรุงถึง 60% และการจัดการจุดทำงานให้ตรง BEP ดันค่า MTBF ขึ้นไปได้ถึง 8.6 ปี บทความนี้ชี้จุดที่เสียไฟจริงและวิธีดึงประสิทธิภาพกลับทั้งระบบ
+
+### เลือกคุณสมบัติทางชลศาสตร์เพื่อยืดอายุปั๊ม: BEP, NPSH และสภาวะวิกฤต
+
+ปั๊มที่ได้ MTBF 8.6 ปี กับปั๊มที่ได้เพียง 1.1–3.9 ปี ต่างกันที่ใบข้อมูล: NPSHa/NPSHr ต้องเกิน 1.3, Suction Specific Speed ไม่ควรเกิน 11,000–12,000 และ Minimum Flow ต้องเป็นเกณฑ์ทางกล บทความนี้รวมตารางเกณฑ์ตัวเลขและภาพอธิบาย 12 หน้า
+
+### LCC ของระบบปั๊ม: ทำไมปั๊มราคาถูกถึงแพงที่สุดเมื่อคิดทั้งอายุ
+
+ปั๊มที่ MTBF เพียง 1.1–3.9 ปี กินค่าซ่อมนอกแผนและค่าพลังงานจนราคาซื้อกลายเป็นก้อนเล็กที่สุดของ LCC · Mechanical Seal เป็นสาเหตุ 70% ของเหตุปั๊มขัดข้อง และการยืด MTBF จาก 12 เป็น 18 เดือน ประหยัดค่าซ่อมได้ $2,500 ต่อปีต่อเครื่อง
 
 ## NPSH & Cavitation 1 บทความ
 
@@ -2862,7 +4787,7 @@ CapEx เป็นแค่ 10–15% ของ LCC แต่ OpEx กิน 40�
 
 ฟองไอเกิดที่จุดความดันต่ำสุดก่อนเข้า Impeller (จุด D) แล้วยุบตัวที่จุด E กัดโลหะจนเป็นหลุม เพิ่มรอบ 2 เท่าดันพลังงานความเร็วที่ทางเข้าเป็น 4 เท่า บทความนี้รวมสมการ NPSHA ตัวเลขที่ต้องจำ ตารางชนิด Cavitation และภาพอธิบาย 12 หน้า
 
-## อาการเสีย & ซ่อมบำรุง 2 บทความ
+## อาการเสีย & ซ่อมบำรุง 6 บทความ
 
 สั่น ซีลรั่ว ลมค้าง ตลับลูกปืนพัง — หาสาเหตุก่อนรื้อ
 
@@ -2874,7 +4799,35 @@ CapEx เป็นแค่ 10–15% ของ LCC แต่ OpEx กิน 40�
 
 ปั๊มกลุ่ม Bad Actor เพียง 7% ของโรงงานกินงบซ่อมถึง 60% และ 70% ของการเสียเริ่มที่ Mechanical Seal บทความนี้รวมขั้นตอน RCFA 5 ขั้น พิกัด Shop Standard ตั้งแต่ช่องว่าง Wear Ring ถึง Vane Tip 4%/6% ตารางวินิจฉัยรอยบน Seal Face และตัวเลขค่าไฟที่เสียเปล่าจาก Wear Ring 167 kW
 
-## มาตรฐาน วัสดุ & ซีล 3 บทความ
+### ตรวจวัดสภาพปั๊ม (Condition Monitoring): เก็บข้อมูลแบบไหนให้ทำนายก่อนพัง
+
+ราคาจัดซื้อปั๊มเป็นเพียง 10–15% ของ Life Cycle Cost ส่วนค่าพลังงานกับซ่อมบำรุงกินเกิน 85% น้ำใน Lubricant แค่ 0.002% (20 ppm) ลด Fatigue Life 48% และปั๊มกลุ่ม Bad Actor 7% ของโรงงานกินงบซ่อมถึง 60% บทความนี้รวมเกณฑ์ Vibration, ตารางวิเคราะห์น้ำมัน และ Checklist ตั้งแต่รายวันถึงรายปี
+
+### ระบบ Oil Mist Lubrication: อากาศ 200,000 ส่วนต่อน้ำมัน 1 ส่วน กับการเก็บรักษาปั๊ม
+
+Oil Mist ผสมน้ำมัน 1 ส่วนกับอากาศสะอาด 200,000 ส่วน ละออง 1–3 ไมครอน ความดัน 20–30 นิ้วน้ำ ทำให้ปั๊มในโรง Petrochemical ลดอัตราตลับลูกปืนเสียจาก 100 เหลือ 25 ครั้ง/ปี และลดอุณหภูมิ Bearing ลง 6–12 °C พร้อม SOP เก็บรักษาปั๊มก่อน Restart
+
+### เลือกสารหล่อลื่นและวิธีจ่าย: ISO VG, ความหนืด และเทคนิคจ่ายขั้นสูง
+
+เกรด ISO VG 68 ที่ยังคงความหนืดขณะทำงานไม่ต่ำกว่า 13 cSt และจารบีที่ใช้ได้ถึง dn 300,000 คือเกณฑ์พื้นฐานของ Rolling Element Bearing ในบทความนี้มีตารางเปรียบเทียบระบบจ่ายน้ำมัน ค่า Kappa และข้อห้ามหน้างานที่ทำให้ตลับลูกปืนเสียก่อนกำหนด
+
+### อัปเกรดชิ้นส่วนกล Centrifugal Pump: ลงทุนตรงไหนคืนทุนเร็วที่สุด
+
+Mechanical Seal กับ Bearing กินงบซ่อมปั๊มถึง 70–80% และปั๊ม Bad Actor เพียง 7% ของโรงงานก็กินงบถึง 60% บทความนี้เทียบอัปเกรดตั้งแต่ Tapered Bore Seal Chamber ถึง Wear Ring Vespel CR-6100 พร้อมตารางคืนทุนจาก Cost Avoidance
+
+## การติดตั้ง & ระบบท่อ 2 บทความ
+
+ท่อดูด ท่อส่ง การวางแนว และการรับน้ำหนักท่อ
+
+### ติดตั้ง Centrifugal Pump ให้อยู่ตัว: ฐานรองรับ ท่อ และการตั้งศูนย์เพลา
+
+โรงงานทั่วไปมี MTBF เพียง 1.1 ถึง 3.9 ปี ขณะที่โรงงาน Best-in-Class ทำได้ 8.6 ปี ต่างกันที่วินัยการติดตั้งสามชั้น: Pipe Strain, Epoxy Grout แบบ Zero-void และ Shaft Alignment ด้วย Laser-optic ที่ละเอียด 0.04 mils (0.001 mm) บทความนี้รวมตารางเกณฑ์ตัวเลขและภาพอธิบาย 12 หน้า
+
+### Coupling, Shaft Fit และ Dynamic Balancing: จุดที่ทำให้ปั๊มสั่นและพังซ้ำ
+
+ปั๊มกลุ่ม Bad actors เพียง 7% กินงบซ่อมถึง 60% และค่าซ่อมต่อครั้งสูงถึง $5,600–$10,287 บทความนี้รวมตารางเลือก Coupling, พิกัด Shaft Fit ISO k5/j6 คู่ C3 Clearance, เกณฑ์ Laser Alignment 0.04 mils และ Pipe Strain ไม่เกิน 0.002 นิ้ว พร้อมภาพอธิบาย 12 หน้า
+
+## มาตรฐาน วัสดุ & ซีล 4 บทความ
 
 วัสดุ ซีล หน้าแปลน และเกณฑ์การถ่วงสมดุล
 
@@ -2889,4 +4842,8 @@ Mechanical Seal ไม่ได้รั่วเพราะ Seal อย่า�
 ### ชนิดปั๊มและวัสดุตามงานเฉพาะทาง: API 610 vs ANSI B73.1 และ LCC ที่ CapEx ไม่ใช่ตัวตัดสิน
 
 CapEx เป็นแค่ 10–15% ของ LCC แต่ OpEx กิน 40–50% และค่าซ่อมกับ Downtime กินอีก 30–40% บทความนี้เทียบ API 610 กับ ANSI B73.1 ใน 7 ประเด็น ตารางปั๊มเฉพาะทาง Mag Drive Canned Slurry VTP พร้อมค่า Critical Speed 15–25% และภาพอธิบาย 12 หน้า
+
+### จัดทำสเปกและจัดซื้อ Centrifugal Pump: เอกสารที่ต้องคุมและเกณฑ์ตรวจรับ
+
+สเปกที่เขียนไม่ครบทำให้ MTBF อยู่ที่ 1.1 ถึง 3.9 ปี ไม่ใช่ 8.6 ปี บทความนี้ยกโครงสร้าง Specification Package ค่าที่ต้องระบุใน API 610 Data Sheet เช่น เสียงไม่เกิน 85 dBA และการสั่นสะเทือนไม่เกิน 0.15 in/sec รวมถึงเกณฑ์ตรวจหน้าแปลน .001 นิ้วต่อฟุต ก่อนออก PO
 

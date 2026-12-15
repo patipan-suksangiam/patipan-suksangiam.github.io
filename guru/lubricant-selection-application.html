@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>เลือกสารหล่อลื่นและวิธีจ่าย: ISO VG, ความหนืด และเทคนิคจ่ายขั้นสูง | Pump Guru — FlowCore</title>
+<meta name="description" content="เกรด ISO VG 68 ที่ยังคงความหนืดขณะทำงานไม่ต่ำกว่า 13 cSt และจารบีที่ใช้ได้ถึง dn 300,000 คือเกณฑ์พื้นฐานของ Rolling Element Bearing ในบทความนี้มีตารางเปรียบเทียบระบบจ่ายน้ำมัน ค่า Kappa และข้อห้ามหน้างานที่ทำให้ตลับลูกปืนเสียก่อนกำหนด">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+<style>
+.art-hero{padding:44px 0 8px;background:linear-gradient(180deg,#F4F7F9 0%,#fff 100%);border-bottom:1px solid var(--line)}
+.art-hero .eyebrow{display:inline-block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--aqua);font-weight:600;margin-bottom:12px}
+.art-hero h1{font-size:clamp(26px,3.4vw,40px);line-height:1.28;max-width:900px;color:var(--navy)}
+.art-meta{display:flex;flex-wrap:wrap;gap:18px;margin-top:18px;font-size:13px;color:var(--muted)}
+.art-meta .pill{background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-weight:600;color:var(--navy)}
+.crumb{font-size:13px;color:var(--muted);padding:16px 0 0}
+.crumb a{color:var(--blue)}
+.art-wrap{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:48px;padding:36px 0 64px;align-items:start}
+@media(max-width:900px){.art-wrap{grid-template-columns:1fr;gap:24px} aside.toc{display:none}}
+article.prose{min-width:0;max-width:760px;font-size:16.5px}
+article.prose h2{margin:38px 0 14px;font-size:clamp(20px,2.2vw,26px);line-height:1.35;color:var(--navy);scroll-margin-top:90px}
+article.prose h3{margin:26px 0 10px;font-size:18px;color:var(--navy)}
+article.prose p{margin:0 0 16px}
+article.prose>p:first-of-type{font-size:17.5px;background:#F4F7F9;border-left:3px solid var(--aqua);padding:16px 20px;border-radius:0 4px 4px 0}
+article.prose ul,article.prose ol{margin:0 0 18px 22px}
+article.prose li{margin-bottom:8px}
+article.prose blockquote{margin:0 0 18px;padding:12px 18px;border-left:3px solid var(--blue-brand);background:#F4F7F9;color:#33475a}
+article.prose code{font-family:"IBM Plex Mono",monospace;font-size:.92em;background:#EEF3F7;padding:1px 6px;border-radius:3px}
+article.prose pre{background:#0F2233;color:#E8F0F6;padding:16px;border-radius:5px;overflow-x:auto;margin:0 0 18px}
+article.prose pre code{background:none;color:inherit;padding:0}
+.tblwrap{overflow-x:auto;max-width:100%;margin:0 0 22px;border:1px solid var(--line);border-radius:5px}
+article.prose table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:420px}
+article.prose th{background:var(--navy);color:#fff;text-align:left;padding:10px 14px;font-weight:600}
+article.prose td{padding:9px 14px;border-top:1px solid var(--line)}
+article.prose tbody tr:nth-child(even){background:#FAFCFD}
+aside.toc{position:sticky;top:96px;font-size:13.5px;border-left:1px solid var(--line);padding-left:18px}
+aside.toc b{display:block;margin-bottom:10px;color:var(--navy);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+aside.toc a{display:block;padding:5px 0;color:var(--muted);line-height:1.45;border-left:2px solid transparent;padding-left:10px;margin-left:-12px}
+aside.toc a:hover{color:var(--blue);border-left-color:var(--aqua)}
+.authorbox{margin:40px 0 0;padding:20px;border:1px solid var(--line);border-radius:6px;background:#fff;display:flex;gap:16px;align-items:flex-start}
+.authorbox .av{flex:0 0 52px;height:52px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:18px}
+.authorbox h4{font-size:15px;color:var(--navy);margin-bottom:4px}
+.authorbox p{font-size:13.5px;color:var(--muted);margin:0}
+.cta-art{margin:36px 0 0;padding:26px;border-radius:6px;background:var(--navy);color:#fff}
+.cta-art h3{color:#fff;margin:0 0 8px;font-size:20px}
+.cta-art p{color:#C9D6E2;font-size:14.5px;margin:0 0 16px}
+.cta-art .btn-art{display:inline-flex;align-items:center;height:42px;padding:0 20px;border-radius:4px;background:var(--aqua);color:#fff;font-weight:600;font-size:14.5px;margin-right:10px}
+.cta-art a.alt{color:#fff;text-decoration:underline;font-size:14.5px}
+.tags{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-size:12.5px;background:#EEF3F7;color:#33475a;border-radius:999px;padding:4px 12px}
+.art-band{background:#EEF3F7;border-bottom:1px solid var(--line);overflow:hidden}
+.art-band img{display:block;width:100%;height:clamp(190px,26vw,360px);object-fit:cover;object-position:center 18%}
+.poster{margin:40px 0 0;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fff}
+.poster img{display:block;width:100%;height:auto}
+.poster figcaption{font-size:13px;color:var(--muted);padding:10px 14px;border-top:1px solid var(--line);background:#FAFCFD}
+.fig{margin:0 0 22px}
+.fig img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:5px}
+.fig figcaption{font-size:13px;color:var(--muted);padding-top:8px}
+.peers{margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+.peers b{display:block;margin-bottom:8px;color:var(--navy);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.peers a{display:block;padding:4px 0;color:var(--muted);font-size:13px;line-height:1.45}
+.peers a:hover{color:var(--blue)}
+.related{padding:26px 0 10px;border-top:1px solid var(--line)}
+.related h2{font-size:clamp(19px,2.2vw,24px);color:var(--navy);margin:28px 0 16px}
+.rel-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.relcard{display:block;border:1px solid var(--line);border-radius:6px;background:#fff;padding:16px 18px;transition:border-color .18s,box-shadow .18s}
+.relcard span{display:block;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--aqua);font-weight:600;margin-bottom:6px}
+.relcard b{display:block;font-size:15px;line-height:1.45;color:var(--navy);font-weight:600}
+.relcard:hover{border-color:var(--blue-brand);box-shadow:0 6px 20px rgba(16,28,46,.08)}
+@media(max-width:640px){.rel-grid{grid-template-columns:1fr}}
+</style>
+<!-- calc-assets -->
+<!-- ai-layer:start (generated by scripts/build_ai_layer.py) -->
+<!-- AI/LLM layer: llms.txt · llms-full.txt · md/ · JSON-LD -->
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta name="author" content="Siamraj Public Company Limited">
+<link rel="alternate" type="text/markdown" href="../md/guru/lubricant-selection-application.md">
+<link rel="canonical" href="https://www.flowcore-waterpump.com/guru/lubricant-selection-application.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="FlowCore — Siamraj PLC">
+<meta property="og:title" content="เลือกสารหล่อลื่นและวิธีจ่าย: ISO VG, ความหนืด และเทคนิคจ่ายขั้นสูง | Pump Guru — FlowCore">
+<meta property="og:description" content="เกรด ISO VG 68 ที่ยังคงความหนืดขณะทำงานไม่ต่ำกว่า 13 cSt และจารบีที่ใช้ได้ถึง dn 300,000 คือเกณฑ์พื้นฐานของ Rolling Element Bearing ในบทความนี้มีตารางเปรียบเทียบระบบจ่ายน้ำมัน ค่า Kappa และข้อห้ามหน้างานที่ทำให้ตลับลูกปืนเสียก่อนกำหนด">
+<meta property="og:url" content="https://www.flowcore-waterpump.com/guru/lubricant-selection-application.html">
+<meta property="og:image" content="https://www.flowcore-waterpump.com/guru/img/lubricant-selection-application.jpg">
+<meta name="twitter:image" content="https://www.flowcore-waterpump.com/guru/img/lubricant-selection-application.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="เลือกสารหล่อลื่นและวิธีจ่าย: ISO VG, ความหนืด และเทคนิคจ่ายขั้นสูง | Pump Guru — FlowCore">
+<meta name="twitter:description" content="เกรด ISO VG 68 ที่ยังคงความหนืดขณะทำงานไม่ต่ำกว่า 13 cSt และจารบีที่ใช้ได้ถึง dn 300,000 คือเกณฑ์พื้นฐานของ Rolling Element Bearing ในบทความนี้มีตารางเปรียบเทียบระบบจ่ายน้ำมัน ค่า Kappa และข้อห้ามหน้างานที่ทำให้ตลับลูกปืนเสียก่อนกำหนด">
+<link rel="alternate" type="application/rss+xml" title="Pump Guru — FlowCore" href="https://www.flowcore-waterpump.com/feed.xml">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://www.flowcore-waterpump.com/#organization",
+   "name": "Siamraj Public Company Limited",
+   "alternateName": "FlowCore",
+   "email": "pump@siamrajplc.com",
+   "telephone": "02 743 5010",
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "289/9 Moo 10, Old Rain Way Road, Samrong, Phrapradaeng, Samutprakarn 10130",
+    "addressLocality": "Samut Prakan",
+    "addressCountry": "TH"
+   },
+   "contactPoint": {
+    "@type": "ContactPoint",
+    "telephone": "+66 2743 5010",
+    "contactType": "customer service",
+    "areaServed": "TH",
+    "availableLanguage": [
+     "th",
+     "en"
+    ]
+   },
+   "sameAs": [
+    "https://www.siamrajpump.com/",
+    "https://www.siamrajplc.com/",
+    "https://line.me/R/ti/p/@922hjfkh"
+   ],
+   "url": "https://www.flowcore-waterpump.com/"
+  },
+  {
+   "@type": "BlogPosting",
+   "headline": "เลือกสารหล่อลื่นและวิธีจ่าย: ISO VG, ความหนืด และเทคนิคจ่ายขั้นสูง",
+   "description": "เกรด ISO VG 68 ที่ยังคงความหนืดขณะทำงานไม่ต่ำกว่า 13 cSt และจารบีที่ใช้ได้ถึง dn 300,000 คือเกณฑ์พื้นฐานของ Rolling Element Bearing ในบทความนี้มีตารางเปรียบเทียบระบบจ่ายน้ำมัน ค่า Kappa และข้อห้ามหน้างานที่ทำให้ตลับลูกปืนเสียก่อนกำหนด",
+   "inLanguage": "th-TH",
+   "datePublished": "2026-12-15",
+   "dateModified": "2026-12-15",
+   "author": {
+    "@type": "Person",
+    "name": "ปฏิภาณ สุขเสงี่ยม",
+    "jobTitle": "Product Manager — EPS, Siamraj Public Company Limited",
+    "worksFor": {
+     "@id": "https://www.flowcore-waterpump.com/#organization"
+    }
+   },
+   "publisher": {
+    "@id": "https://www.flowcore-waterpump.com/#organization"
+   },
+   "articleSection": "อาการเสีย & ซ่อมบำรุง",
+   "keywords": "เลือกสารหล่อลื่นให้ปั๊มอย่างไร",
+   "isPartOf": {
+    "@id": "https://www.flowcore-waterpump.com/guru/#blog"
+   },
+   "audience": {
+    "@type": "Audience",
+    "audienceType": "Thai engineers and maintenance technicians",
+    "geographicArea": {
+     "@type": "Country",
+     "name": "Thailand"
+    }
+   },
+   "about": [
+    {
+     "@type": "Thing",
+     "name": "Centrifugal pump"
+    },
+    {
+     "@type": "Thing",
+     "name": "Net positive suction head"
+    }
+   ],
+   "image": [
+    "https://www.flowcore-waterpump.com/guru/img/lubricant-selection-application.jpg"
+   ],
+   "@id": "https://www.flowcore-waterpump.com/guru/lubricant-selection-application.html#article",
+   "url": "https://www.flowcore-waterpump.com/guru/lubricant-selection-application.html",
+   "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://www.flowcore-waterpump.com/guru/lubricant-selection-application.html"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "inLanguage": "th-TH",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "ปั๊มเหวี่ยงต้องใช้ความหนืดเท่าไรจึงพอดี",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "ISO VG 68 (Mineral Oil) เป็นค่ามาตรฐาน ต้องคงความหนืดขณะทำงานไม่ต่ำกว่า 13 cSt และมี Kappa > 1.5 · ISO VG 32 บางเกินไปสำหรับ Rolling Element Bearing ยกเว้นเป็น PAO หรือ Dibasic Ester ในเรือนที่มี Sleeve Bearing ร่วมอยู่"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "รู้ได้อย่างไรว่าต้องเลิกใช้จารบี",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "คำนวณ dn = d x n ถ้าเกิน 300,000 ให้เปลี่ยนเป็นน้ำมันหล่อลื่น เพราะระยะเวลาอัดจารบีซ้ำจะถี่จนควบคุมไม่ได้ · ถ้าเป็นตลับลูกปืนปิดผนึกสำเร็จรูป เกณฑ์คือ dn > 80,000 ห้ามใช้ · และถ้า ndm > 300,000 ต้องใช้ Directed Oil Mist"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "น้ำในน้ำมันแค่ไหนจึงถือว่ายอมรับได้",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "ที่ 0.014% (140 ppm) Fatigue Life ลดไปแล้ว 48% · ที่ 3.0% ลด 78% · ที่ 6.0% ลด 83% · ตัวเลข 0.002% เป็นเพียงจุดอ้างอิงของน้ำมัน base ที่ผ่าน Sodium drying ดังนั้นเป้าคือคุมให้ต่ำกว่านั้นตลอดเวลา"
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://www.flowcore-waterpump.com/index.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Pump Guru — เลือกสารหล่อลื่นและวิธีจ่าย: ISO VG, ความหนืด และเทคนิคจ่ายขั้นสูง",
+     "item": "https://www.flowcore-waterpump.com/guru/lubricant-selection-application.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<!-- ai-layer:end -->
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="../index.html"><img src="../flowcore-logo.png" alt="FlowCore"></a>
+    <nav class="nav-links">
+      <a href="../index.html#products">ผลิตภัณฑ์</a>
+      <a href="../selector.html">โปรแกรมเลือกปั๊ม</a>
+      <a href="../tdh.html">คำนวณ TDH</a>
+      <a href="index.html">Pump Guru</a>
+      <a href="calculators.html">เครื่องมือคำนวณ</a>
+      <a href="../index.html#contact">ติดต่อ</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-ghost" href="../index.html#contact">ขอใบเสนอราคา</a>
+      <a class="btn btn-primary" href="../selector.html">เลือกปั๊ม</a>
+    </div>
+  </div>
+</header>
+
+<div class="art-hero"><div class="wrap">
+<div class="crumb"><a href="../index.html">หน้าแรก</a> › <a href="index.html">Pump Guru</a> › <a href="index.html#c-troubleshoot">อาการเสีย &amp; ซ่อมบำรุง</a></div>
+<span class="eyebrow" style="margin-top:18px">อาการเสีย &amp; ซ่อมบำรุง</span>
+<h1>เลือกสารหล่อลื่นและวิธีจ่าย: ISO VG, ความหนืด และเทคนิคจ่ายขั้นสูง</h1>
+<div class="art-meta">
+<span class="pill">อาการเสีย &amp; ซ่อมบำรุง</span>
+<span>อ่านประมาณ 20 นาที</span>
+<span>โดย ปฏิภาณ สุขเสงี่ยม</span>
+<span>ปรับปรุง 2026-12-15</span>
+</div>
+</div></div>
+
+<div class="wrap art-wrap">
+<article class="prose">
+<p>คำตอบสั้น: ใช้ mineral oil ISO VG 68 ที่ความหนืดขณะทำงานไม่ต่ำกว่า 13 cSt และมี Kappa &gt; 1.5 · ใช้จารบีได้เมื่อ dn ไม่เกิน 300,000 เท่านั้น · คุมน้ำในน้ำมันให้ต่ำกว่า 0.014% (140 ppm) เพราะที่ระดับนั้น Fatigue Life ลดลง 48% แล้ว</p>
+<h2 id="h-ตารางเลือกสารหล่อลื่นแบบเร็ว">ตารางเลือกสารหล่อลื่นแบบเร็ว</h2>
+<div class="tblwrap"><table><thead><tr><th>สารหล่อลื่น</th><th>เกรด</th><th>เกณฑ์ใช้งาน</th><th>ข้อควรระวัง</th></tr></thead><tbody><tr><td>น้ำมัน mineral</td><td>ISO VG 68</td><td>Rolling Element Bearing ในปั๊มเหวี่ยง ภูมิอากาศปานกลาง</td><td>ต้องคงความหนืดขณะทำงานไม่ต่ำกว่า 13 cSt</td></tr><tr><td>น้ำมัน mineral</td><td>ISO VG 32</td><td>Sleeve Bearing (Babbitt Bearing)</td><td>ห้ามใช้กับ Rolling Element Bearing เว้นแต่มีวิศวกรยืนยัน</td></tr><tr><td>น้ำมันสังเคราะห์ PAO / Dibasic Ester</td><td>ISO VG 32 หรือ 46</td><td>เรือนเดียวกันมีทั้ง Rolling Element Bearing และ Sleeve Bearing</td><td>VI สูง ทน Oxidation ดีกว่า ลดอุณหภูมิสะสม</td></tr><tr><td>จารบี</td><td>ตามข้อกำหนดผู้ผลิต</td><td>dn ≤ 300,000</td><td>ห้าม dn &gt; 300,000 และห้ามผสม Thickener ต่างชนิด</td></tr><tr><td>ตลับลูกปืนปิดผนึกสำเร็จรูป</td><td>Sealed / Lifetime Lubricated</td><td>dn ≤ 80,000</td><td>ห้ามใช้เมื่อ dn &gt; 80,000</td></tr></tbody></table></div>
+<div class="tblwrap"><table><thead><tr><th>เกณฑ์</th><th>ค่าที่กำหนด</th><th>ผลเมื่อฝ่าฝืน</th></tr></thead><tbody><tr><td>Kappa ขั้นต่ำ</td><td>&gt; 1.0</td><td>ฟิล์มไม่สมบูรณ์ เกิด Abrasive Wear</td></tr><tr><td>Kappa เป้าหมาย Reliability</td><td>&gt; 1.5</td><td>เสี่ยง Premature Fatigue Failure</td></tr><tr><td>ความหนืดขณะทำงาน</td><td>≥ 13 cSt (70 SUS)</td><td>ฟิล์มบางลง ความร้อนสะสมในเรือนลูกปืน</td></tr><tr><td>dn สูงสุดของการใช้จารบี</td><td>300,000</td><td>ต้องอัดจารบีถี่จนควบคุมคุณภาพไม่ได้</td></tr><tr><td>dn สูงสุดของ Sealed Bearing</td><td>80,000</td><td>จารบี Oxidation เร็ว ซีลสึกแล้วกันความชื้นไม่ได้</td></tr><tr><td>ndm ที่ต้องใช้ Directed Oil Mist</td><td>&gt; 300,000 หรือ Thrust Load สูง</td><td>ขาดน้ำมันที่ตำแหน่งวิกฤตของตลับลูกปืน</td></tr></tbody></table></div>
+<h2 id="h-ภาพอธิบาย-12-หน้า">ภาพอธิบาย 12 หน้า</h2>
+<figure class="fig"><img src="img/lubricant-selection-application/p01.jpg" alt="ภาพอธิบายหน้า 1: ฟิล์ม EHL ระหว่างเม็ดกลมกับรางวิ่ง" loading="lazy"><figcaption>ภาพอธิบายหน้า 1: ฟิล์ม EHL ระหว่างเม็ดกลมกับรางวิ่ง</figcaption></figure>
+<figure class="fig"><img src="img/lubricant-selection-application/p02.jpg" alt="ภาพอธิบายหน้า 2: เปรียบเทียบข้อดีข้อจำกัดของน้ำมันกับจารบี" loading="lazy"><figcaption>ภาพอธิบายหน้า 2: เปรียบเทียบข้อดีข้อจำกัดของน้ำมันกับจารบี</figcaption></figure>
+<figure class="fig"><img src="img/lubricant-selection-application/p03.jpg" alt="ภาพอธิบายหน้า 3: วิธีคำนวณ dn และ ndm จากขนาดตลับลูกปืนกับความเร็วรอบ" loading="lazy"><figcaption>ภาพอธิบายหน้า 3: วิธีคำนวณ dn และ ndm จากขนาดตลับลูกปืนกับความเร็วรอบ</figcaption></figure>
+<figure class="fig"><img src="img/lubricant-selection-application/p04.jpg" alt="ภาพอธิบายหน้า 4: เกรด ISO VG และความหมายของ Kappa = v / v1" loading="lazy"><figcaption>ภาพอธิบายหน้า 4: เกรด ISO VG และความหมายของ Kappa = v / v1</figcaption></figure>
+<figure class="fig"><img src="img/lubricant-selection-application/p05.jpg" alt="ภาพอธิบายหน้า 5: Kappa &gt; 1.5 กับความหนาของฟิล์มหล่อลื่นที่จุดสัมผัส" loading="lazy"><figcaption>ภาพอธิบายหน้า 5: Kappa &gt; 1.5 กับความหนาของฟิล์มหล่อลื่นที่จุดสัมผัส</figcaption></figure>
+<figure class="fig"><img src="img/lubricant-selection-application/p06.jpg" alt="ภาพอธิบายหน้า 6: ระดับน้ำมันในระบบ Oil Bath ที่ศูนย์กลางเม็ดกลมล่างสุด" loading="lazy"><figcaption>ภาพอธิบายหน้า 6: ระดับน้ำมันในระบบ Oil Bath ที่ศูนย์กลางเม็ดกลมล่างสุด</figcaption></figure>
+<figure class="fig"><img src="img/lubricant-selection-application/p07.jpg" alt="ภาพอธิบายหน้า 7: Oil Ring เทียบกับ Flinger Disc และผลต่อการกระจายน้ำมัน" loading="lazy"><figcaption>ภาพอธิบายหน้า 7: Oil Ring เทียบกับ Flinger Disc และผลต่อการกระจายน้ำมัน</figcaption></figure>
+<figure class="fig"><img src="img/lubricant-selection-application/p08.jpg" alt="ภาพอธิบายหน้า 8: ระบบ Directed Oil Mist และอัตราส่วนอากาศต่อน้ำมัน 200,000 : 1" loading="lazy"><figcaption>ภาพอธิบายหน้า 8: ระบบ Directed Oil Mist และอัตราส่วนอากาศต่อน้ำมัน 200,000 : 1</figcaption></figure>
+<figure class="fig"><img src="img/lubricant-selection-application/p09.jpg" alt="ภาพอธิบายหน้า 9: น้ำปนเปื้อน 0.014% ถึง 6.0% กับ Fatigue Life ที่หายไป" loading="lazy"><figcaption>ภาพอธิบายหน้า 9: น้ำปนเปื้อน 0.014% ถึง 6.0% กับ Fatigue Life ที่หายไป</figcaption></figure>
+<figure class="fig"><img src="img/lubricant-selection-application/p10.jpg" alt="ภาพอธิบายหน้า 10: Sealed Power End ทั้ง 4 องค์ประกอบและการปิดผนึกสนิท" loading="lazy"><figcaption>ภาพอธิบายหน้า 10: Sealed Power End ทั้ง 4 องค์ประกอบและการปิดผนึกสนิท</figcaption></figure>
+<figure class="fig"><img src="img/lubricant-selection-application/p11.jpg" alt="ภาพอธิบายหน้า 11: ห้ามฉีดน้ำเย็นรดเรือนลูกปืนร้อน เพราะ Outer Ring หดตัวก่อน" loading="lazy"><figcaption>ภาพอธิบายหน้า 11: ห้ามฉีดน้ำเย็นรดเรือนลูกปืนร้อน เพราะ Outer Ring หดตัวก่อน</figcaption></figure>
+<figure class="fig"><img src="img/lubricant-selection-application/p12.jpg" alt="ภาพอธิบายหน้า 12: Over-greasing และการผสมจารบีคนละ Thickener" loading="lazy"><figcaption>ภาพอธิบายหน้า 12: Over-greasing และการผสมจารบีคนละ Thickener</figcaption></figure>
+<h2 id="h-กลไกฟิล์ม-elastohydrodynamic-และหน้าที่ของสารหล่อลื่น">กลไกฟิล์ม Elastohydrodynamic และหน้าที่ของสารหล่อลื่น</h2>
+<p>โรงงานทั่วไปมี MTBF ของปั๊มเฉลี่ยเพียง <strong>1.1 · 2.7 · 3.9 ปี</strong> ขณะที่โรงงานระดับ Best-of-Class รักษาได้ถึง <strong>8.6 ปี</strong> และเมื่อไล่สาเหตุ Unscheduled Downtime พบว่า Bearing (ตลับลูกปืน) กับ Mechanical Seal (ซีลทางกล) คิดเป็น <strong>70%</strong> ของอุบัติการณ์เสียทั้งหมด การเปลี่ยนมุมมองจาก Repair-Focus เป็น Reliability-Focus จึงต้องเริ่มที่สารหล่อลื่นก่อนเป็นอันดับแรก</p>
+<p>ตลับลูกปืนแบบกลิ้ง (Rolling Element Bearing) ทำงานใต้สภาวะ Elastohydrodynamic Lubrication (EHL) ซึ่งสร้างฟิล์มน้ำมันระดับไมโครเมตรที่จุดสัมผัสระหว่างเม็ดกลมกับรางวิ่ง (Raceways) หน้าที่สำคัญของ Lubricant (สารหล่อลื่น) คือทำให้ฟิล์มหนาและรับภาระได้พอ เพื่อแยกผิวโลหะสองด้านออกจากกัน ไม่ให้เกิด Direct Metal-to-Metal Contact</p>
+<p>ความหนาของฟิล์มขึ้นกับ Viscosity (ความหนืด) ณ อุณหภูมิทำงานเป็นหลัก ถ้าหนืดต่ำเกินไปฟิล์มจะไม่คงตัว เกิด Abrasive Wear และความร้อนสะสม ถ้าหนืดสูงเกินไปจะเกิด Fluid Friction หรือ Fluid Drag ภายในน้ำมันเอง เพิ่มความร้อนและเสียพลังงานโดยไม่จำเป็น</p>
+<h2 id="h-น้ำมันหรือจารบี-เกณฑ์-dn-และข้อห้าม">น้ำมันหรือจารบี: เกณฑ์ dn และข้อห้าม</h2>
+<p>ในทาง Tribology น้ำมันคือสารหล่อลื่นที่สมบูรณ์ที่สุดสำหรับ Rolling Element Bearing เพราะหมุนเวียนถ่ายเทความร้อน ชะล้างสิ่งปนเปื้อน และสร้างฟิล์มใหม่ได้ต่อเนื่อง ส่วน Grease (จารบี) คือ Base Oil (น้ำมันพื้นฐาน) ที่ถูกอุ้มไว้ด้วย Thickener (สารอุ้มน้ำมัน) ซึ่งทำหน้าที่เพียงโครงสร้างฟองน้ำ ไม่ได้หล่อลื่นโดยตรง</p>
+<div class="tblwrap"><table><thead><tr><th>ประเด็น</th><th>น้ำมันหล่อลื่น</th><th>จารบี</th></tr></thead><tbody><tr><td>โครงสร้างเรือนลูกปืน</td><td>ต้องการซีล ช่องวัดระดับ และระบบปรับแรงดัน</td><td>เรียบง่าย ต้นทุนการผลิตต่ำ</td></tr><tr><td>การควบคุมการรั่วซึม</td><td>ควบคุมยาก ต้องใช้ซีลคุณภาพสูง</td><td>รั่วซึมยาก และช่วยเป็นกั้นฝุ่นให้ด้วย</td></tr><tr><td>ความเร็วและอุณหภูมิ</td><td>ระบายความร้อนด้วยการหมุนเวียนได้ดี</td><td>จำกัดจากความร้อนที่เกิดจาก Churning</td></tr><tr><td>ภาระบำรุงรักษา</td><td>ตรวจระดับและคุณภาพน้ำมันสม่ำเสมอ</td><td>อัดจารบีซ้ำให้ถูกปริมาณและถูกชนิด</td></tr></tbody></table></div>
+<p>วิศวกรต้องแยกดรรชนีความเร็วสองตัวนี้ให้ออก: <code>dn = d x n</code> เมื่อ d = เส้นผ่านศูนย์กลางรูใน (mm) และ n = ความเร็วรอบเพลา (rpm) · <code>ndm = n x dm</code> เมื่อ <code>dm = (d + D) / 2</code> (d = รูใน, D = เส้นผ่านศูนย์กลางนอก) แล้วจึงเทียบกับเกณฑ์เฉพาะของแต่ละงาน</p>
+<ul><li><strong>จารบี:</strong> ใช้ได้เมื่อ <strong>dn ≤ 300,000</strong> ถ้าเกินกว่านั้นระยะเวลาอัดจารบีซ้ำจะถี่เกินกว่าจะควบคุมคุณภาพในหน้างาน และน้ำมันจะให้ทั้งความน่าเชื่อถือและความคุ้มค่าทางเศรษฐศาสตร์มากกว่า</li><li><strong>Sealed / Lifetime Lubricated Bearing:</strong> เมื่อ <strong>dn &gt; 80,000 ห้ามใช้เด็ดขาด</strong> เพราะความร้อนจากซีลสัมผัสเร่งการ Oxidation ของจารบี และเมื่อหน้าซีลสึก ความชื้นกับอากาศก็เข้าโพรงได้อีก</li><li><strong>Polyamide Cage (P-suffix):</strong> วงแหวนนอกต้องไม่เกิน <strong>100 °C (212 °F)</strong> และคุณสมบัติ Damping สูงมากจนเครื่องวัดความสั่นสะเทือนแบบพกพามองไม่เห็นความบกพร่อง เพราะไม่มี Metal-to-Metal Impact ที่จะสร้าง High-Frequency Impact Spikes · ใบสั่งซื้อต้องระบุ <strong>J</strong> (เหล็กปั๊ม), <strong>Y</strong> (ทองเหลืองปั๊ม) หรือ <strong>M</strong> (ทองเหลืองกลึง) เท่านั้น</li></ul>
+<h2 id="h-เกรดความหนืด-iso-vg-กับค่า-kappa">เกรดความหนืด ISO VG กับค่า Kappa</h2>
+<p><code>Kappa = v / v1</code> โดยที่ v คือ Kinematic Viscosity ของน้ำมันที่เลือก ณ อุณหภูมิทำงาน (cSt หรือ mm²/s) และ v1 คือความหนืดขั้นต่ำที่ต้องการ ณ อุณหภูมิเดียวกัน ซึ่งอ่านจากกราฟความสัมพันธ์ระหว่างความเร็วรอบกับขนาดตลับลูกปืน (dm-N)</p>
+<p>เกณฑ์ตัดสิน: ต้องมี <strong>Kappa &gt; 1.0</strong> ให้ฟิล์ม Elastohydrodynamic ครบชั้น และเป้าหมายสูงสุดอยู่ที่ <strong>Kappa &gt; 1.5</strong> แต่ไม่ควรสั่งหนืดสูงเกินไปจนเกิดแรงเสียดทานภายในและความร้อนสะสม</p>
+<ul><li><strong>ความหนืดขณะทำงานไม่ต่ำกว่า 13 cSt (70 SUS)</strong> เป็นเกณฑ์ Rule-of-Thumb สำหรับ Rolling Element Bearing ในปั๊มเหวี่ยง</li><li><strong>ISO VG 68 (Mineral Oil)</strong> เป็นเกรดมาตรฐานที่เหมาะสมที่สุดในภูมิอากาศปานกลาง เพราะรักษาระดับความหนืดขณะทำงานให้เกิน 13 cSt ได้มั่นคง</li><li><strong>ISO VG 32 (Mineral Oil)</strong> บางเกินไปสำหรับ Rolling Element Bearing ในปั๊มกระบวนการ ห้ามใช้เว้นแต่มีวิศวกรด้านตลับลูกปืนยืนยันและประเมินแล้ว · เกรดนี้เหมาะสมกับ Sleeve Bearing (Babbitt Bearing)</li><li><strong>PAO / Dibasic Ester เกรด ISO VG 32 หรือ 46</strong> เป็นทางแก้เมื่อเรือนลูกปืนเรือนเดียวมีทั้ง Rolling Element Bearing (ต้องการ VG 68) และ Sleeve Bearing (ต้องการ VG 32) เพราะน้ำมันสังเคราะห์มี Viscosity Index (VI) สูง ทน Oxidation ดีกว่า และลดอุณหภูมิสะสมได้ดี</li></ul>
+<h2 id="h-ระบบจ่ายน้ำมัน-5-รูปแบบและข้อจำกัด">ระบบจ่ายน้ำมัน 5 รูปแบบและข้อจำกัด</h2>
+<p>วิธีนำน้ำมันเข้าสู่จุดสัมผัสส่งผลตรงต่อเสถียรภาพทางอุณหภูมิและการสึกหรอ วิธีที่ผิดอาจทำให้เกิด Overheating, Temperature Stratification ในอ่างน้ำมัน หรือเกิดการขาดน้ำมันที่ตำแหน่งวิกฤต</p>
+<div class="tblwrap"><table><thead><tr><th>ระบบจ่าย</th><th>กลไกการทำงาน</th><th>ข้อจำกัดหลัก</th><th>สภาวะที่เหมาะสม</th></tr></thead><tbody><tr><td>Oil Bath</td><td>ตลับลูกปืนจุ่มในอ่าง ถึงศูนย์กลางเม็ดกลมล่างสุด</td><td>ระดับสูงเกินทำให้เกิด Top Layer Overheating</td><td>ความเร็วต่ำถึงปานกลาง ปั๊มขนาดเล็ก</td></tr><tr><td>Oil Ring</td><td>วงแหวนแขวนบนเพลาตักน้ำมันขึ้นมา</td><td>ไม่ใช่ State-of-the-Art ไวต่อ Alignment และระดับน้ำมัน</td><td>ปั๊มความเร็วคงที่ เพลาไม่เอียง</td></tr><tr><td>Flinger Disc</td><td>จานยึดติดเพลาสเปรย์น้ำมันเป็นละออง</td><td>ต้องถอดเพลาที่จะติดตั้ง</td><td>ปั๊ม Reliability สูง ความเร็วปานกลางถึงสูง</td></tr><tr><td>Oil Mist</td><td>อากาศผสมน้ำมัน <strong>200,000 : 1</strong> แล้วฉีดเข้าเรือนลูกปืน</td><td>ระบบเปิดมีมลพิษ ต้องใช้ Closed System</td><td><code>ndm &gt; 300,000</code> หรือ Thrust Load สูง</td></tr><tr><td>Constant Level / Sealed Frame</td><td>ปรับแรงดันสมดุล หรือใช้ Sealed Frame กับ Sight Window</td><td>กระปุกแบบเปิดเป็นทางเข้าความชื้น</td><td>ปั๊มกระบวนการทั่วไป</td></tr></tbody></table></div>
+<ul><li><strong>Oil Bath:</strong> ถ้าเติมสูงเกิน ชิ้นส่วนหมุนจะตีน้ำมันจนเกิดฟองและความร้อนสะสมหนัก ของเหลวชั้นบนร้อนกว่าชั้นล่างมาก เรียกว่า Top Layer Overheating ซึ่งเร่งการเสื่อมสภาพของน้ำมัน</li><li><strong>Oil Ring / Slinger Ring:</strong> เพลามีความเอียงเล็กน้อยก็ทำให้วงแหวนสบัดติดขัดหรือหยุดหมุน ส่งผลให้การจ่ายขาดช่วง และยังไวต่อการเปลี่ยนความหนืดกับระดับน้ำมัน</li><li><strong>Flinger Disc:</strong> พัฒนามาแทน Oil Ring เพื่อขจัดการแยกชั้นของอุณหภูมิและป้อนน้ำมันเข้าตลับลูกปืนได้สม่ำเสมอ</li><li><strong>Constant Level Lubricator:</strong> รักษาระดับด้วยแรงดันสมดุล แต่กระปุกแก้วและ Breather แบบเปิดเป็นช่องทางหลักที่ให้ความชื้นเข้ามา</li></ul>
+<h2 id="h-oil-mist-เกณฑ์-ndm-และผลลัพธ์จากโรงงานจริง">Oil Mist: เกณฑ์ ndm และผลลัพธ์จากโรงงานจริง</h2>
+<p>Oil Mist (ละอองน้ำมัน) ผสมน้ำมันเข้ากับอากาศอัดที่แห้งและสะอาดในอัตราส่วน <strong>อากาศ 200,000 ส่วน ต่อ น้ำมัน 1 ส่วนโดยปริมาตร</strong> การจ่ายแบบ Directed Oil Mist (พุ่งตรงเข้าจุดที่ต้องการ) จำเป็นเมื่อ <code>ndm &gt; 300,000</code> หรือเมื่อตลับลูกปืนรับ Thrust Load สูง</p>
+<ul><li>โรงงานปิโตรเคมีใน US Gulf Coast: หลังเปลี่ยนระบบหล่อลื่นปั๊มมาใช้ Oil Mist ความล้มเหลวของตลับลูกปืนปั๊มลดจาก <strong>100 ครั้ง/ปี เหลือ 25 ครั้ง/ปี</strong></li><li>หน่วยผลิต Phenol Unit 2: ตลับลูกปืนมอเตอร์ไฟฟ้า 35 ตัว ลดจาก <strong>10 ครั้ง/ปี (ใช้จารบี) เหลือ 1 ครั้ง/ปี (Dry Sump Oil Mist)</strong></li><li><strong>Closed Oil Mist System:</strong> ใช้ Magnetic Shaft Seals ร่วมกับ Mist Collectors เพื่อกันการเล็ดลอดของไอออกสู่อากาศ</li><li><strong>เครื่องจักรสำรอง (Mothballed):</strong> เดิน Dry Sump / Pure Mist ต่อเนื่องเพื่อไล่อากาศและความชื้น กันสนิมและการเกาะติดของตลับลูกปืน ลด Infant Mortality ตอน Start-up</li></ul>
+<h2 id="h-น้ำปนเปื้อนกับ-fatigue-life-ของ-bearing">น้ำปนเปื้อนกับ Fatigue Life ของ Bearing</h2>
+<p>ที่จุดสัมผัส Hertzian Contact Stress สูงถึง <strong>8.6 GPa (1.25 x 10^6 psi)</strong> แรงดันระดับนี้บังคับให้น้ำและโมเลกุลไฮโดรเจนแทรกเข้าไปในรอยแตกระดับจุลภาค เกิด Micro-pitting และ Hydrogen Embrittlement จนโครงสร้างโลหะใต้ผิวแตกร่อน และ Fatigue Life ลดลงอย่างรวดเร็ว</p>
+<div class="tblwrap"><table><thead><tr><th>Base Oil</th><th>น้ำในน้ำมัน</th><th>Fatigue Life</th><th>เงื่อนไขทดสอบ</th></tr></thead><tbody><tr><td>Mineral oil ผ่าน Sodium drying</td><td>0.002%</td><td>จุดอ้างอิง (0%)</td><td>Rolling Four-Ball, 8.6 GPa</td></tr><tr><td>Mineral oil</td><td>0.014% (140 ppm)</td><td>ลดลง 48%</td><td>Rolling Four-Ball, 8.6 GPa</td></tr><tr><td>Mineral oil</td><td>3.0% (30,000 ppm)</td><td>ลดลง 78%</td><td>Rolling Four-Ball, 8.6 GPa</td></tr><tr><td>Mineral oil</td><td>6.0% (60,000 ppm)</td><td>ลดลง 83%</td><td>Rolling Four-Ball, 8.6 GPa</td></tr><tr><td>Squalene</td><td>0.01%</td><td>ลดลง 32–43%</td><td>Rolling Four-Ball, 6.34–8.95 GPa</td></tr></tbody></table></div>
+<p>ตัวเลข 0.002% ในแถวแรกคือจุดอ้างอิงจากน้ำมัน base ที่ผ่าน Sodium drying ไม่ใช่ระดับที่ปลอดภัย เมื่อน้ำเพิ่มเป็นเพียง <strong>0.014% (140 ppm)</strong> อายุการใช้งานหายไปเกือบครึ่ง และที่ <strong>3.0%</strong> เสียไปถึง <strong>78%</strong> · งานวิจัยของ Schatzberg &amp; Felsen ยังยืนยันแนวโน้มเดียวกันที่ 0.01% ใน Squalene (ลด 32–43%) · ดังนั้นการกันความชื้นจึงสำคัญไม่แพ้การเลือกเกรดความหนืด</p>
+<h2 id="h-sealed-power-end-และอุปกรณ์ป้องกันความชื้น">Sealed Power End และอุปกรณ์ป้องกันความชื้น</h2>
+<p>แนวคิดพัฒนา ANSI/ISO ไปสู่ Reliability-Focused เช่น ANSI Plus ของ ITT/Goulds ยกเลิกกระปุก Constant Level แบบขวดแก้วและขจัด Breather แบบเปิดออก แล้วรวม 4 องค์ประกอบเป็นเรือนลูกปืนปิดสนิท (Sealed Bearing Frame / Sealed Power End)</p>
+<ol><li><strong>Magnetic Shaft Seals:</strong> ใช้แทน Lip Seals ปิดทางเข้าเพลาได้ 100% แม้ขณะหยุดเครื่อง · Lip Seal แบบเดิมสึกง่ายและขูดเพลา</li><li><strong>Expansion Chamber:</strong> ใช้แทน Breather แบบเปิด รองรับการขยายและหดตัวของอากาศในเรือนตามอุณหภูมิโดยไม่ดึงอากาศภายนอกเข้ามา</li><li><strong>Magnetic Oil Plug:</strong> ใช้แทนปลั๊กถ่ายน้ำมันธรรมดา ดักเศษโลหะจากการสึกไม่ให้วนกลับไปทำลายผิว</li><li><strong>Sight Window / Sight Glass:</strong> ใช้แทน Constant Level Lubricator อ่านระดับน้ำมันได้ตรงจากภายนอก</li></ol>
+<p>ผลลัพธ์คือ Hermetically Sealed Housing ที่ปิดกั้นทั้งน้ำ ความชื้น และฝุ่นได้สนิท เพราะต้นเหตุหลักของความชื้นอย่างกระปุกแก้วและ Breather แบบเปิดถูกขจัดออกไปแล้ว</p>
+<h2 id="h-ความเชื่อผิด-ๆ-ข้อห้ามในหน้างาน-และ-field-checklist">ความเชื่อผิด ๆ ข้อห้ามในหน้างาน และ Field Checklist</h2>
+<p><strong>เชื่อว่าฉีดน้ำเย็นรดเรือนลูกปืนที่ร้อนแล้วจะเย็นเร็ว</strong> — ข้อเท็จจริงคือเรือนลูกปืนจะพังแบบ Catastrophic Failure ทันที เพราะ Outer Ring ที่ถูกน้ำเย็นหดตัวอย่างรวดเร็ว ในขณะที่ Inner Ring กับเม็ดกลมยังขยายตัวจากความร้อน · Internal Clearance หายทั้งหมด เกิด Excessive Internal Preload แล้วตลับลูกปืนติดและไหม้</p>
+<p><strong>เชื่อว่าอัดจารบีมาก ๆ บ่อย ๆ ปลอดภัยกว่า</strong> — ข้อเท็จจริงคือ Over-greasing เป็นสาเหตุหลักที่ทำให้ตลับลูกปืนมอเตอร์ไฟฟ้าเสีย มากกว่าการขาดจารบี เพราะเม็ดกลมต้องกวนจารบีตลอดเวลา เกิดความร้อนจาก Churning จารบีแยกชั้นและ Oxidation เร็ว</p>
+<p><strong>เชื่อว่าผสมจารบีคนละยี่ห้อได้ถ้าสีคล้ายกัน</strong> — จารบีที่ใช้ Thickener คนละชนิด เช่น Lithium Complex ผสมกับ Polyurea จะทำปฏิกิริยาเคมี ทำให้จารบีอ่อนตัวเป็นน้ำหรือแข็งจนไม่จ่ายน้ำมัน และทำลายการหล่อลื่นภายในเวลาไม่ถึง 1 ปี</p>
+<h3>Field Checklist ก่อนปรับระบบหล่อลื่น</h3>
+<ol><li>ระบุเกรดในใบสั่งซื้อเป็น <strong>ISO VG 68 (Mineral Oil)</strong> และยืนยันว่าความหนืดขณะทำงาน <strong>≥ 13 cSt</strong> กับ <strong>Kappa &gt; 1.5</strong></li><li>เรือนเดียวกันมีทั้ง Rolling และ Sleeve Bearing ให้ใช้ <strong>PAO หรือ Dibasic Ester ISO VG 32 / 46</strong></li><li>จารบีใช้เมื่อ <strong>dn ≤ 300,000</strong> เท่านั้น · Sealed / Lifetime Lubricated ใช้เมื่อ <strong>dn ≤ 80,000</strong></li><li><code>ndm &gt; 300,000</code> หรือ Thrust Load สูง ให้เปลี่ยนเป็น <strong>Directed Oil Mist</strong> ที่อัตราส่วน 200,000 : 1</li><li>ระบุ Cage เป็น <strong>J / Y / M</strong> และห้ามรับ <strong>P-suffix</strong> สำหรับงานเดินต่อเนื่องหรืออุณหภูมิเกิน 100 °C</li><li>คุมน้ำให้ต่ำกว่า <strong>0.014% (140 ppm)</strong> · ติด Magnetic Shaft Seals กับ Expansion Chamber · ห้ามฉีดน้ำเย็นรดเรือนลูกปืนที่ร้อน</li></ol>
+<h2 id="h-คำถามที่พบบ่อย">คำถามที่พบบ่อย</h2>
+<h3>ปั๊มเหวี่ยงต้องใช้ความหนืดเท่าไรจึงพอดี</h3>
+<p>ISO VG 68 (Mineral Oil) เป็นค่ามาตรฐาน ต้องคงความหนืดขณะทำงานไม่ต่ำกว่า <strong>13 cSt</strong> และมี <strong>Kappa &gt; 1.5</strong> · ISO VG 32 บางเกินไปสำหรับ Rolling Element Bearing ยกเว้นเป็น PAO หรือ Dibasic Ester ในเรือนที่มี Sleeve Bearing ร่วมอยู่</p>
+<h3>รู้ได้อย่างไรว่าต้องเลิกใช้จารบี</h3>
+<p>คำนวณ <code>dn = d x n</code> ถ้าเกิน <strong>300,000</strong> ให้เปลี่ยนเป็นน้ำมันหล่อลื่น เพราะระยะเวลาอัดจารบีซ้ำจะถี่จนควบคุมไม่ได้ · ถ้าเป็นตลับลูกปืนปิดผนึกสำเร็จรูป เกณฑ์คือ <strong>dn &gt; 80,000 ห้ามใช้</strong> · และถ้า <code>ndm &gt; 300,000</code> ต้องใช้ Directed Oil Mist</p>
+<h3>น้ำในน้ำมันแค่ไหนจึงถือว่ายอมรับได้</h3>
+<p>ที่ <strong>0.014% (140 ppm)</strong> Fatigue Life ลดไปแล้ว <strong>48%</strong> · ที่ 3.0% ลด <strong>78%</strong> · ที่ 6.0% ลด <strong>83%</strong> · ตัวเลข 0.002% เป็นเพียงจุดอ้างอิงของน้ำมัน base ที่ผ่าน Sodium drying ดังนั้นเป้าคือคุมให้ต่ำกว่านั้นตลอดเวลา</p>
+<h2 id="h-แหล่งอ้างอิง">แหล่งอ้างอิง</h2>
+<ul><li>Grunberg &amp; Scott (1960) — น้ำปนเปื้อนในน้ำมันหล่อลื่นกับ Fatigue Life จาก Rolling Four-Ball ที่ Hertzian Stress 8.6 GPa</li><li>Schatzberg &amp; Felsen — Squalene ที่มีน้ำ 0.01% ลดอายุการใช้งาน 32–43%</li><li>ISO 3448 — การแบ่งเกรดความหนืด ISO VG และ NLGI สำหรับจารบี</li><li>คู่มือวิศวกรรม: การเลือกสารหล่อลื่นและเทคนิคการจ่ายขั้นสูงใน Centrifugal Pump (ชุดเดียวกับภาพอธิบาย 12 หน้าในบทความนี้)</li></ul>
+<figure class="poster"><a href="img/lubricant-selection-application.jpg" target="_blank" rel="noopener"><img src="img/lubricant-selection-application.jpg" alt="โปสเตอร์สรุป: เลือกสารหล่อลื่นและวิธีจ่าย: ISO VG, ความหนืด และเทคนิคจ่ายขั้นสูง" loading="lazy"></a><figcaption>โปสเตอร์สรุปบทความ — คลิกเพื่อเปิดรูปเต็ม</figcaption></figure>
+<!-- /prose -->
+<div class="authorbox">
+<div class="av">ป</div>
+<div>
+<h4>ปฏิภาณ สุขเสงี่ยม</h4>
+<p>Product Manager — EPS, Siamraj Public Company Limited — เขียนจากงานเลือกปั๊มและแก้ปัญหาหน้างานจริง</p>
+</div></div>
+<div class="cta-art">
+<h3>ให้ทีมวิศวกรช่วยตรวจระบบคุณไหม</h3>
+<p>ส่งข้อมูลท่อดูด ระดับน้ำ และอัตราการไหลมาให้ทีมวิศวกร FlowCore ตรวจ NPSH กับจุดทำงานให้ — ตอบกลับภายในวันทำการ</p>
+<a class="btn-art" href="../index.html#contact">ขอใบเสนอราคา</a>
+<a class="alt" href="../selector.html">ลองเลือกปั๊มเอง</a>
+</div>
+<div class="tags"><span>Lubricant</span><span>ISO VG</span><span>Viscosity</span><span>Grease</span><span>Oil Mist</span><span>Bearing</span><span>อาการเสีย &amp; ซ่อมบำรุง</span></div>
+</article>
+<aside class="toc"><b>ในบทความนี้</b><a href="#h-ตารางเลือกสารหล่อลื่นแบบเร็ว">ตารางเลือกสารหล่อลื่นแบบเร็ว</a><a href="#h-ภาพอธิบาย-12-หน้า">ภาพอธิบาย 12 หน้า</a><a href="#h-กลไกฟิล์ม-elastohydrodynamic-และหน้าที่ของสารหล่อลื่น">กลไกฟิล์ม Elastohydrodynamic และหน้าที่ของสารหล่อลื่น</a><a href="#h-น้ำมันหรือจารบี-เกณฑ์-dn-และข้อห้าม">น้ำมันหรือจารบี: เกณฑ์ dn และข้อห้าม</a><a href="#h-เกรดความหนืด-iso-vg-กับค่า-kappa">เกรดความหนืด ISO VG กับค่า Kappa</a><a href="#h-ระบบจ่ายน้ำมัน-5-รูปแบบและข้อจำกัด">ระบบจ่ายน้ำมัน 5 รูปแบบและข้อจำกัด</a><a href="#h-oil-mist-เกณฑ์-ndm-และผลลัพธ์จากโรงงานจริง">Oil Mist: เกณฑ์ ndm และผลลัพธ์จากโรงงานจริง</a><a href="#h-น้ำปนเปื้อนกับ-fatigue-life-ของ-bearing">น้ำปนเปื้อนกับ Fatigue Life ของ Bearing</a><a href="#h-sealed-power-end-และอุปกรณ์ป้องกันความชื้น">Sealed Power End และอุปกรณ์ป้องกันความชื้น</a><a href="#h-ความเชื่อผิด-ๆ-ข้อห้ามในหน้างาน-และ-field-checklist">ความเชื่อผิด ๆ ข้อห้ามในหน้างาน และ Field Checklist</a><a href="#h-คำถามที่พบบ่อย">คำถามที่พบบ่อย</a><a href="#h-แหล่งอ้างอิง">แหล่งอ้างอิง</a><div class="peers"><b>บทความในหมวดเดียวกัน</b><a href="bearing-selection-application.html">เลือก Bearing ให้ Centrifugal Pump: ชนิด Cage Fits และข้อจำกัดที่ตัดสินอายุ</a><a href="pump-failure-analysis-rcfa.html">RCFA วิเคราะห์ปั๊มเสียซ้ำซาก: 7% ของปั๊ม กินงบซ่อม 60%</a><a href="pump-condition-monitoring.html">ตรวจวัดสภาพปั๊ม (Condition Monitoring): เก็บข้อมูลแบบไหนให้ทำนายก่อนพัง</a><a href="oil-mist-lubrication.html">ระบบ Oil Mist Lubrication: อากาศ 200,000 ส่วนต่อน้ำมัน 1 ส่วน กับการเก็บรักษาปั๊ม</a></div></aside>
+</div>
+<section class="related"><div class="wrap"><h2>บทความที่เกี่ยวข้อง</h2><div class="rel-grid"><a class="relcard" href="oil-mist-lubrication.html"><span>อาการเสีย &amp; ซ่อมบำรุง</span><b>ระบบ Oil Mist Lubrication: อากาศ 200,000 ส่วนต่อน้ำมัน 1 ส่วน กับการเก็บรักษาปั๊ม</b></a><a class="relcard" href="pump-parts-upgrade.html"><span>อาการเสีย &amp; ซ่อมบำรุง</span><b>อัปเกรดชิ้นส่วนกล Centrifugal Pump: ลงทุนตรงไหนคืนทุนเร็วที่สุด</b></a><a class="relcard" href="bearing-selection-application.html"><span>อาการเสีย &amp; ซ่อมบำรุง</span><b>เลือก Bearing ให้ Centrifugal Pump: ชนิด Cage Fits และข้อจำกัดที่ตัดสินอายุ</b></a></div></div></section>
+
+<footer>
+  <div class="wrap">
+    <div class="fbottom" style="border-top:1px solid var(--line);margin-top:40px;padding:22px 0;font-size:13px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px">
+      <span>© 2026 Siamraj Public Company Limited · FlowCore</span>
+      <span>ตัวเลขเส้นโค้งอ้างอิงจากผลทดสอบผู้ผลิต · ควรยืนยันด้วยโปรแกรมเลือกปั๊ม</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

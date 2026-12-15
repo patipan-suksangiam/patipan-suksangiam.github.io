@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ตรวจวัดสภาพปั๊ม (Condition Monitoring): เก็บข้อมูลแบบไหนให้ทำนายก่อนพัง | Pump Guru — FlowCore</title>
+<meta name="description" content="ราคาจัดซื้อปั๊มเป็นเพียง 10–15% ของ Life Cycle Cost ส่วนค่าพลังงานกับซ่อมบำรุงกินเกิน 85% น้ำใน Lubricant แค่ 0.002% (20 ppm) ลด Fatigue Life 48% และปั๊มกลุ่ม Bad Actor 7% ของโรงงานกินงบซ่อมถึง 60% บทความนี้รวมเกณฑ์ Vibration, ตารางวิเคราะห์น้ำมัน และ Checklist ตั้งแต่รายวันถึงรายปี">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+<style>
+.art-hero{padding:44px 0 8px;background:linear-gradient(180deg,#F4F7F9 0%,#fff 100%);border-bottom:1px solid var(--line)}
+.art-hero .eyebrow{display:inline-block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--aqua);font-weight:600;margin-bottom:12px}
+.art-hero h1{font-size:clamp(26px,3.4vw,40px);line-height:1.28;max-width:900px;color:var(--navy)}
+.art-meta{display:flex;flex-wrap:wrap;gap:18px;margin-top:18px;font-size:13px;color:var(--muted)}
+.art-meta .pill{background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-weight:600;color:var(--navy)}
+.crumb{font-size:13px;color:var(--muted);padding:16px 0 0}
+.crumb a{color:var(--blue)}
+.art-wrap{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:48px;padding:36px 0 64px;align-items:start}
+@media(max-width:900px){.art-wrap{grid-template-columns:1fr;gap:24px} aside.toc{display:none}}
+article.prose{min-width:0;max-width:760px;font-size:16.5px}
+article.prose h2{margin:38px 0 14px;font-size:clamp(20px,2.2vw,26px);line-height:1.35;color:var(--navy);scroll-margin-top:90px}
+article.prose h3{margin:26px 0 10px;font-size:18px;color:var(--navy)}
+article.prose p{margin:0 0 16px}
+article.prose>p:first-of-type{font-size:17.5px;background:#F4F7F9;border-left:3px solid var(--aqua);padding:16px 20px;border-radius:0 4px 4px 0}
+article.prose ul,article.prose ol{margin:0 0 18px 22px}
+article.prose li{margin-bottom:8px}
+article.prose blockquote{margin:0 0 18px;padding:12px 18px;border-left:3px solid var(--blue-brand);background:#F4F7F9;color:#33475a}
+article.prose code{font-family:"IBM Plex Mono",monospace;font-size:.92em;background:#EEF3F7;padding:1px 6px;border-radius:3px}
+article.prose pre{background:#0F2233;color:#E8F0F6;padding:16px;border-radius:5px;overflow-x:auto;margin:0 0 18px}
+article.prose pre code{background:none;color:inherit;padding:0}
+.tblwrap{overflow-x:auto;max-width:100%;margin:0 0 22px;border:1px solid var(--line);border-radius:5px}
+article.prose table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:420px}
+article.prose th{background:var(--navy);color:#fff;text-align:left;padding:10px 14px;font-weight:600}
+article.prose td{padding:9px 14px;border-top:1px solid var(--line)}
+article.prose tbody tr:nth-child(even){background:#FAFCFD}
+aside.toc{position:sticky;top:96px;font-size:13.5px;border-left:1px solid var(--line);padding-left:18px}
+aside.toc b{display:block;margin-bottom:10px;color:var(--navy);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+aside.toc a{display:block;padding:5px 0;color:var(--muted);line-height:1.45;border-left:2px solid transparent;padding-left:10px;margin-left:-12px}
+aside.toc a:hover{color:var(--blue);border-left-color:var(--aqua)}
+.authorbox{margin:40px 0 0;padding:20px;border:1px solid var(--line);border-radius:6px;background:#fff;display:flex;gap:16px;align-items:flex-start}
+.authorbox .av{flex:0 0 52px;height:52px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:18px}
+.authorbox h4{font-size:15px;color:var(--navy);margin-bottom:4px}
+.authorbox p{font-size:13.5px;color:var(--muted);margin:0}
+.cta-art{margin:36px 0 0;padding:26px;border-radius:6px;background:var(--navy);color:#fff}
+.cta-art h3{color:#fff;margin:0 0 8px;font-size:20px}
+.cta-art p{color:#C9D6E2;font-size:14.5px;margin:0 0 16px}
+.cta-art .btn-art{display:inline-flex;align-items:center;height:42px;padding:0 20px;border-radius:4px;background:var(--aqua);color:#fff;font-weight:600;font-size:14.5px;margin-right:10px}
+.cta-art a.alt{color:#fff;text-decoration:underline;font-size:14.5px}
+.tags{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-size:12.5px;background:#EEF3F7;color:#33475a;border-radius:999px;padding:4px 12px}
+.art-band{background:#EEF3F7;border-bottom:1px solid var(--line);overflow:hidden}
+.art-band img{display:block;width:100%;height:clamp(190px,26vw,360px);object-fit:cover;object-position:center 18%}
+.poster{margin:40px 0 0;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fff}
+.poster img{display:block;width:100%;height:auto}
+.poster figcaption{font-size:13px;color:var(--muted);padding:10px 14px;border-top:1px solid var(--line);background:#FAFCFD}
+.fig{margin:0 0 22px}
+.fig img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:5px}
+.fig figcaption{font-size:13px;color:var(--muted);padding-top:8px}
+.peers{margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+.peers b{display:block;margin-bottom:8px;color:var(--navy);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.peers a{display:block;padding:4px 0;color:var(--muted);font-size:13px;line-height:1.45}
+.peers a:hover{color:var(--blue)}
+.related{padding:26px 0 10px;border-top:1px solid var(--line)}
+.related h2{font-size:clamp(19px,2.2vw,24px);color:var(--navy);margin:28px 0 16px}
+.rel-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.relcard{display:block;border:1px solid var(--line);border-radius:6px;background:#fff;padding:16px 18px;transition:border-color .18s,box-shadow .18s}
+.relcard span{display:block;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--aqua);font-weight:600;margin-bottom:6px}
+.relcard b{display:block;font-size:15px;line-height:1.45;color:var(--navy);font-weight:600}
+.relcard:hover{border-color:var(--blue-brand);box-shadow:0 6px 20px rgba(16,28,46,.08)}
+@media(max-width:640px){.rel-grid{grid-template-columns:1fr}}
+</style>
+<!-- calc-assets -->
+<!-- ai-layer:start (generated by scripts/build_ai_layer.py) -->
+<!-- AI/LLM layer: llms.txt · llms-full.txt · md/ · JSON-LD -->
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta name="author" content="Siamraj Public Company Limited">
+<link rel="alternate" type="text/markdown" href="../md/guru/pump-condition-monitoring.md">
+<link rel="canonical" href="https://www.flowcore-waterpump.com/guru/pump-condition-monitoring.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="FlowCore — Siamraj PLC">
+<meta property="og:title" content="ตรวจวัดสภาพปั๊ม (Condition Monitoring): เก็บข้อมูลแบบไหนให้ทำนายก่อนพัง | Pump Guru — FlowCore">
+<meta property="og:description" content="ราคาจัดซื้อปั๊มเป็นเพียง 10–15% ของ Life Cycle Cost ส่วนค่าพลังงานกับซ่อมบำรุงกินเกิน 85% น้ำใน Lubricant แค่ 0.002% (20 ppm) ลด Fatigue Life 48% และปั๊มกลุ่ม Bad Actor 7% ของโรงงานกินงบซ่อมถึง 60% บทความนี้รวมเกณฑ์ Vibration, ตารางวิเคราะห์น้ำมัน และ Checklist ตั้งแต่รายวันถึงรายปี">
+<meta property="og:url" content="https://www.flowcore-waterpump.com/guru/pump-condition-monitoring.html">
+<meta property="og:image" content="https://www.flowcore-waterpump.com/guru/img/pump-condition-monitoring.jpg">
+<meta name="twitter:image" content="https://www.flowcore-waterpump.com/guru/img/pump-condition-monitoring.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ตรวจวัดสภาพปั๊ม (Condition Monitoring): เก็บข้อมูลแบบไหนให้ทำนายก่อนพัง | Pump Guru — FlowCore">
+<meta name="twitter:description" content="ราคาจัดซื้อปั๊มเป็นเพียง 10–15% ของ Life Cycle Cost ส่วนค่าพลังงานกับซ่อมบำรุงกินเกิน 85% น้ำใน Lubricant แค่ 0.002% (20 ppm) ลด Fatigue Life 48% และปั๊มกลุ่ม Bad Actor 7% ของโรงงานกินงบซ่อมถึง 60% บทความนี้รวมเกณฑ์ Vibration, ตารางวิเคราะห์น้ำมัน และ Checklist ตั้งแต่รายวันถึงรายปี">
+<link rel="alternate" type="application/rss+xml" title="Pump Guru — FlowCore" href="https://www.flowcore-waterpump.com/feed.xml">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://www.flowcore-waterpump.com/#organization",
+   "name": "Siamraj Public Company Limited",
+   "alternateName": "FlowCore",
+   "email": "pump@siamrajplc.com",
+   "telephone": "02 743 5010",
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "289/9 Moo 10, Old Rain Way Road, Samrong, Phrapradaeng, Samutprakarn 10130",
+    "addressLocality": "Samut Prakan",
+    "addressCountry": "TH"
+   },
+   "contactPoint": {
+    "@type": "ContactPoint",
+    "telephone": "+66 2743 5010",
+    "contactType": "customer service",
+    "areaServed": "TH",
+    "availableLanguage": [
+     "th",
+     "en"
+    ]
+   },
+   "sameAs": [
+    "https://www.siamrajpump.com/",
+    "https://www.siamrajplc.com/",
+    "https://line.me/R/ti/p/@922hjfkh"
+   ],
+   "url": "https://www.flowcore-waterpump.com/"
+  },
+  {
+   "@type": "BlogPosting",
+   "headline": "ตรวจวัดสภาพปั๊ม (Condition Monitoring): เก็บข้อมูลแบบไหนให้ทำนายก่อนพัง",
+   "description": "ราคาจัดซื้อปั๊มเป็นเพียง 10–15% ของ Life Cycle Cost ส่วนค่าพลังงานกับซ่อมบำรุงกินเกิน 85% น้ำใน Lubricant แค่ 0.002% (20 ppm) ลด Fatigue Life 48% และปั๊มกลุ่ม Bad Actor 7% ของโรงงานกินงบซ่อมถึง 60% บทความนี้รวมเกณฑ์ Vibration, ตารางวิเคราะห์น้ำมัน และ Checklist ตั้งแต่รายวันถึงรายปี",
+   "inLanguage": "th-TH",
+   "datePublished": "2026-12-15",
+   "dateModified": "2026-12-15",
+   "author": {
+    "@type": "Person",
+    "name": "ปฏิภาณ สุขเสงี่ยม",
+    "jobTitle": "Product Manager — EPS, Siamraj Public Company Limited",
+    "worksFor": {
+     "@id": "https://www.flowcore-waterpump.com/#organization"
+    }
+   },
+   "publisher": {
+    "@id": "https://www.flowcore-waterpump.com/#organization"
+   },
+   "articleSection": "อาการเสีย & ซ่อมบำรุง",
+   "keywords": "ตรวจวัดสภาพปั๊มเชิงคาดการณ์ทำอย่างไร",
+   "isPartOf": {
+    "@id": "https://www.flowcore-waterpump.com/guru/#blog"
+   },
+   "audience": {
+    "@type": "Audience",
+    "audienceType": "Thai engineers and maintenance technicians",
+    "geographicArea": {
+     "@type": "Country",
+     "name": "Thailand"
+    }
+   },
+   "about": [
+    {
+     "@type": "Thing",
+     "name": "Centrifugal pump"
+    },
+    {
+     "@type": "Thing",
+     "name": "Net positive suction head"
+    }
+   ],
+   "image": [
+    "https://www.flowcore-waterpump.com/guru/img/pump-condition-monitoring.jpg"
+   ],
+   "@id": "https://www.flowcore-waterpump.com/guru/pump-condition-monitoring.html#article",
+   "url": "https://www.flowcore-waterpump.com/guru/pump-condition-monitoring.html",
+   "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://www.flowcore-waterpump.com/guru/pump-condition-monitoring.html"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "inLanguage": "th-TH",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "ทำไมวัด Overall Vibration อย่างเดียวจับ Bearing ที่เริ่มเสียไม่ทัน",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "เพราะการกระแทกเล็กๆ ที่รอยแตกบน Raceway ถูกกลืนด้วยความสั่นสะเทือนความถี่ต่ำของโครงสร้าง ต้องใช้ Acceleration Enveloping เพื่อ Demodulation หา Defect Fundamental Fault Frequency หรือใช้ Shock Pulse Monitoring วัด Particle Acceleration ระดับโมเลกุล และถ้า Bearing ใช้รังหมอน Polyamide (P-suffix) สัญญาณจะไม่โผล่บน Spectrum Analyzer เลยจนกว่าจะแตกหัก"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "น้ำใน Lubricant แค่ไหนจึงต้องลงมือแก้",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "ที่ 0.002% (20 ppm) Fatigue Life ลดไปแล้ว 48% และเกณฑ์ใน Checklist รายไตรมาสให้กรองแยกน้ำหรือเปลี่ยนถ่ายน้ำมันทันทีเมื่อน้ำเกินระดับนี้ ส่วน 3.0% (30,000 ppm) ลดลง 78% และ 6.0% (60,000 ppm) ลดลง 83%"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "รู้ได้อย่างไรว่าปั๊มถึงเวลาทำ Overhaul",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "เมื่อมูลค่าพลังงานไฟฟ้าที่เสียสะสมเท่ากับหรือเกินค่าซ่อมทั้งค่า Wear Ring, Impeller และค่าแรง ในกรณีศึกษา Duty Flow 825 m³/h ที่ Shaft Power เพิ่มจาก 2,150 kW เป็น 2,300 kW คิดเป็น 150 kW และเมื่อหารด้วย Motor Efficiency 90% เท่ากับ 167 kW ที่จ่ายทิ้งอยู่ทุกวัน"
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://www.flowcore-waterpump.com/index.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Pump Guru — ตรวจวัดสภาพปั๊ม (Condition Monitoring): เก็บข้อมูลแบบไหนให้ทำนายก่อนพัง",
+     "item": "https://www.flowcore-waterpump.com/guru/pump-condition-monitoring.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<!-- ai-layer:end -->
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="../index.html"><img src="../flowcore-logo.png" alt="FlowCore"></a>
+    <nav class="nav-links">
+      <a href="../index.html#products">ผลิตภัณฑ์</a>
+      <a href="../selector.html">โปรแกรมเลือกปั๊ม</a>
+      <a href="../tdh.html">คำนวณ TDH</a>
+      <a href="index.html">Pump Guru</a>
+      <a href="calculators.html">เครื่องมือคำนวณ</a>
+      <a href="../index.html#contact">ติดต่อ</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-ghost" href="../index.html#contact">ขอใบเสนอราคา</a>
+      <a class="btn btn-primary" href="../selector.html">เลือกปั๊ม</a>
+    </div>
+  </div>
+</header>
+
+<div class="art-hero"><div class="wrap">
+<div class="crumb"><a href="../index.html">หน้าแรก</a> › <a href="index.html">Pump Guru</a> › <a href="index.html#c-troubleshoot">อาการเสีย &amp; ซ่อมบำรุง</a></div>
+<span class="eyebrow" style="margin-top:18px">อาการเสีย &amp; ซ่อมบำรุง</span>
+<h1>ตรวจวัดสภาพปั๊ม (Condition Monitoring): เก็บข้อมูลแบบไหนให้ทำนายก่อนพัง</h1>
+<div class="art-meta">
+<span class="pill">อาการเสีย &amp; ซ่อมบำรุง</span>
+<span>อ่านประมาณ 18 นาที</span>
+<span>โดย ปฏิภาณ สุขเสงี่ยม</span>
+<span>ปรับปรุง 2026-12-15</span>
+</div>
+</div></div>
+
+<div class="wrap art-wrap">
+<article class="prose">
+<p>Condition Monitoring (การตรวจวัดสภาพ) คือการเก็บค่า Vibration (ความสั่นสะเทือน), อุณหภูมิ Bearing Housing (เรือนรองรับตลับลูกปืน) และผลวิเคราะห์ Lubricant (น้ำมันหล่อลื่น) ตามรอบเวลาที่กำหนด แล้วเทียบกับ Baseline (ค่าฐานอ้างอิง) เพื่อสั่งซ่อมก่อนพัง โรงงานที่ทำจริงขยาย MTBF จาก 1.1–3.9 ปี ไปถึง 8.6 ปี เพราะต้นทุนกว่า 85% อยู่ที่พลังงานกับซ่อมบำรุง ไม่ใช่ราคาซื้อที่เพียง 10–15%</p>
+<h2 id="h-ต้นทุน-lcc-ตัวเลขที่บอกว่าทำไมต้องวัดสภาพ">ต้นทุน LCC: ตัวเลขที่บอกว่าทำไมต้องวัดสภาพ</h2>
+<div class="tblwrap"><table><thead><tr><th>รายการ</th><th>สัดส่วนของ Life Cycle Cost (LCC)</th><th>ผลต่อการตัดสินใจ</th></tr></thead><tbody><tr><td>ราคาจัดซื้อเครื่องจักร (Initial Procurement Cost)</td><td>10–15%</td><td>จ่ายครั้งเดียว และไม่ใช่ก้อนใหญ่ที่สุดของบัญชี</td></tr><tr><td>ค่าพลังงานไฟฟ้า (Energy Consumption) + ค่าซ่อมบำรุง (Maintenance Costs)</td><td>มากกว่า 85%</td><td>เพิ่มขึ้นทุกชั่วโมงที่ปั๊มเสื่อมสภาพ</td></tr></tbody></table></div>
+<p>ค่าเฉลี่ยระยะเวลาการใช้งานระหว่างการเสียแต่ละครั้ง (Mean Time Between Failures — MTBF) ของ Centrifugal Pump ในโรงงานทั่วไปกระจุกตัวที่ 1.1 ปี, 2.7 ปี และ 3.9 ปี ขณะที่โรงงานกลุ่ม Best-of-Class ซึ่งยึดแนวทาง Reliability-focus ทำได้ 8.6 ปี ความต่างไม่ได้อยู่ที่ราคาปั๊ม แต่อยู่ที่เป้าหมายการทำงาน: กลุ่มหนึ่งเร่งซ่อมให้เดินเครื่องได้เร็วที่สุดเมื่อพัง (Repair-focus) อีกกลุ่มขจัดสาเหตุรากเหง้าเพื่อไม่ให้พังซ้ำ</p>
+<p>ในมุมนี้ Predictive Maintenance (การบำรุงรักษาเชิงคาดการณ์) จึงเป็นเครื่องมือทางธุรกิจ ไม่ใช่กิจกรรมของช่างซ่อม เพราะทุกชั่วโมงที่ปั๊มเดินด้วย Wear Ring ที่สึกคือค่าไฟที่จ่ายเพิ่มโดยไม่ได้ผลตอบแทนกลับมา และค่าไฟก้อนนั้นคือส่วนที่ใหญ่ที่สุดใน LCC</p>
+<h2 id="h-หกสาเหตุของ-vibration-ที่ต้องแยกให้ออก">หกสาเหตุของ Vibration ที่ต้องแยกให้ออก</h2>
+<p>สัญญาณ Vibration ไม่เคยบอกชื่อชิ้นส่วนที่เสีย แต่มันบอกกลไกที่สร้างแรง วิศวกรจึงต้องแยกให้ออกก่อนว่าแรงนั้นมาจาก Rotor, Hydraulic หรือโครงสร้าง ทั้งหกสาเหตุหลักประกอบด้วย:</p>
+<ol><li><strong>Rotor Unbalance</strong> — มวล residual unbalance ของ Impeller (ใบพัด) จากโรงงานผลิต หรือการสูญเสียมวลโลหะไม่เท่ากันจากการสึกหรอและการกัดกร่อนระหว่างใช้งาน</li><li><strong>Shaft / Coupling Misalignment</strong> — เพลาปั๊มกับเพลามอเตอร์ไม่อยู่ในแนวศูนย์เดียวกัน สร้างแรงพลศาสตร์กดลงบน Bearing และ Mechanical Seal (ซีลเชิงกล) ตลอดเวลา</li><li><strong>Liquid Turbulence</strong> — ปั๊มเดินเบี่ยงออกจาก Best Efficiency Point (BEP) ทำให้เกิด Hydraulic Radial Unbalance ภายใน Casing</li><li><strong>Cavitation (การเกิดโพรงก๊าซ)</strong> — NPSHa ต่ำกว่าค่า NPSHr ที่ปั๊มต้องการ ฟองอากาศยุบตัวรุนแรงและกัดเนื้อโลหะใบพัด</li><li><strong>Pressure Pulsations</strong> — แรงดันสะเทือนจากการปะทะระหว่าง Impeller Vane กับ Cutwater ของ Casing ในปั๊ม High Discharge Energy</li><li><strong>Resonance</strong> — ความเร็วรอบเข้าใกล้ Natural Frequency ของ Baseplate ฐานราก หรือระบบท่อ แอมพลิจูดจะถูกขยายเกิน 2.5 เท่า จึงต้องเว้น Engineering Safety Margin ไว้ 15–25% ของความเร็วรอบใช้งาน</li></ol>
+<p>ข้อ 4 และ 5 เป็นกรณีที่วัด Vibration แล้วต้องย้อนไปดูเส้นโค้งปั๊มและเงื่อนไขการเดินเครื่องประกอบ เพราะไม่มีชิ้นส่วนใดชำรุด แต่ปั๊มกำลังทำงานผิดจุด ตรงข้ามกับข้อ 1, 2 และ 6 ซึ่งเป็นปัญหาทางกลที่แก้ได้ด้วยการถอด Rotor ออกมาชั่ง ปรับแนวศูนย์ หรือแก้ฐานรองรับ</p>
+<h2 id="h-acceleration-enveloping-spm-และกับดัก-polyamide-cage">Acceleration Enveloping, SPM และกับดัก Polyamide Cage</h2>
+<p>การวัด Overall Vibration อย่างเดียวไม่พอสำหรับ Rolling Element Bearing เพราะการกระแทกเล็กๆ ที่รอยแตกบน Raceway ถูกกลืนด้วยความสั่นสะเทือนความถี่ต่ำของโครงสร้าง เรือนปั๊ม และท่อ เครื่องมือระดับสูงจึงเพิ่มสองเทคนิคเข้าไป:</p>
+<ul><li><strong>Acceleration Enveloping</strong> — กรองสัญญาณความถี่ต่ำจากโครงสร้างออก แล้วนำสัญญาณความถี่สูงจากการกระแทกของรอยแตกบน Raceway หรือเม็ดลูกปืนเข้าสู่กระบวนการ Demodulation เพื่อดึง Defect Fundamental Fault Frequency ออกมา เห็นความเสื่อมก่อนที่มีการสึกหรอจริง</li><li><strong>Shock Pulse Monitoring (SPM)</strong> — วัด Particle Acceleration ณ จุดปะทะระดับโมเลกุล (Molecular Contact Impact) ของเนื้อวัสดุ จึงจับการกระแทกได้ตั้งแต่ก่อนที่เนื้อโลหะจะหลุดล่อน (Actual Material Degradation) และใช้คาดการณ์อายุการใช้งานที่เหลืออยู่ได้แม่นยำกว่า</li></ul>
+<p>แม้มีสองเทคนิคนี้ ก็ยังมีกับดักจาก Cage (รังหมอน) ที่ทำจาก Polyamide 6.6 เสริมใยแก้ว หรือรหัสท้าย <strong>P-suffix</strong> แม้จะเงียบและราคาต่ำ แต่เมื่อเสื่อมสภาพจากความร้อนหรือสารเคมี สัญญาณการแตกหักจะไม่แสดงบน Vibration Data Collector หรือ Spectrum Analyzer ทั่วไปเลย กลายเป็น Catastrophic Failure ที่ไม่มีสัญญาณเตือน โรงงาน Best-of-Class จึงกำหนดห้ามใช้ Bearing รหัสท้าย P ในปั๊มกระบวนการผลิตที่สำคัญ และบังคับใช้รังหมอนโลหะ ได้แก่ Machined Brass (<strong>M-suffix</strong>), Stamped Steel (<strong>J-suffix</strong>) หรือ Stamped Brass (<strong>Y-suffix</strong>) พร้อมคุมอุณหภูมิใช้งาน Bearing Housing ไม่ให้เกิน 100 °C (212 °F)</p>
+<h2 id="h-เกณฑ์ตัดสินใจเมื่อ-vibration-เกิน-baseline">เกณฑ์ตัดสินใจเมื่อ Vibration เกิน Baseline</h2>
+<div class="tblwrap"><table><thead><tr><th>เกณฑ์</th><th>ค่าที่ใช้ตัดสิน</th><th>การดำเนินการ</th></tr></thead><tbody><tr><td>Field Acceptance Limit</td><td>ค่าที่บันทึกหลังติดตั้งเป็น Baseline</td><td>ใช้เป็นจุดเทียบทุกครั้งที่เก็บข้อมูล</td></tr><tr><td>Overall Vibration</td><td>เกิน 0.15 in/sec unfiltered ตาม API</td><td>บังคับทำ FFT Spectrum Analysis เจาะลึก</td></tr><tr><td>ระดับเทียบ Baseline</td><td>เพิ่มขึ้นเกิน 2 เท่า (มากกว่า 2x)</td><td>เข้าสู่กระบวนการเฝ้าระวังพิเศษทันที</td></tr><tr><td>อุณหภูมิ Bearing Housing</td><td>เกิน 100 °C (212 °F)</td><td>ตรวจฟิล์มน้ำมันและความเค้นที่เกิดกับ Bearing</td></tr><tr><td>Resonance</td><td>แอมพลิจูดขยายเกิน 2.5 เท่า</td><td>เว้นระยะความเร็วรอบห่าง Natural Frequency 15–25%</td></tr></tbody></table></div>
+<p>เมื่อ Overall Vibration แตะ 2 เท่าของ Field Acceptance Limit ลำดับการทำงานจะเป็นดังนี้: เริ่มจากยืนยันค่า Baseline ที่บันทึกไว้หลังติดตั้ง แล้วทำ FFT Spectrum Follow-up อย่างเร่งด่วน จากนั้นแยกย่านความถี่ว่าเป็น 1X, 2X, Vane Pass หรือ Bearing Frequency เพื่อระบุชิ้นส่วนและกลไก ก่อนจะออก Scheduled Corrective Action Plan ที่กำหนดเวลาและมาตรการซ่อมล่วงหน้า ไม่ใช่รอให้ปั๊มหยุดเอง</p>
+<h2 id="h-lube-oil-analysis-น้ำในน้ำมันคือศัตรูตัวหลัก">Lube Oil Analysis: น้ำในน้ำมันคือศัตรูตัวหลัก</h2>
+<p>ฟิล์ม Elastohydrodynamic (EHD Film) ระหว่างเม็ดลูกปืนกับรางวิ่งคือสิ่งที่กันการสัมผัสเนื้อโลหะต่อเนื้อโลหะ (Metal-to-Metal Contact) สิ่งปนเปื้อนที่ทำลายฟิล์มนี้รุนแรงที่สุดคือน้า การปนเปื้อนระดับส่วนในล้านส่วน (Parts per million — ppm) ก็เพิ่มความเค้นและความเหนื่อยล้าของผิวโลหะได้ชัด:</p>
+<div class="tblwrap"><table><thead><tr><th>ปริมาณน้ำใน Lubricant</th><th>การลดลงของ Fatigue Life</th></tr></thead><tbody><tr><td>0.002% (20 ppm)</td><td>ลดลง 48%</td></tr><tr><td>0.014% (140 ppm)</td><td>ลดลง 54%</td></tr><tr><td>3.0% (30,000 ppm)</td><td>ลดลง 78%</td></tr><tr><td>6.0% (60,000 ppm)</td><td>ลดลง 83%</td></tr></tbody></table></div>
+<p>เกณฑ์ที่ใช้ควบคุมความหนืดคือ Viscosity Ratio <code>kappa = nu / nu1</code> โดย nu คือความหนืดจริงที่อุณหภูมิทำงาน และ nu1 คือความหนืดต่ำสุดที่ยังสร้างฟิล์มได้ ต้องได้ <code>kappa &gt; 1.5</code> จึงจะพอสำหรับ Centrifugal Pump ในทางปฏิบัติ: Rolling Element Bearing ใช้ ISO VG 68 · Sleeve Bearing (Hydrodynamic Bearing) ใช้ ISO VG 32 เพื่อลด Fluid Shear Stress · เรือนที่มีทั้งสองแบบใช้ของสังเคราะห์กลุ่ม Synthetic Hydrocarbon เช่น Polyalphaolefin (PAO) หรือ Dibasic Ester เกรด ISO VG 32 หรือ ISO VG 46 ซึ่งมี Viscosity Index สูง</p>
+<p>ข้อจำกัดของจาระบีคำนวณจาก Speed Parameter <code>dn = d (มม.) × RPM</code>: ถ้า <code>dn &gt; 300,000</code> จาระบีจะไม่ยั่งยืนและร้อนเกินไป ต้องเปลี่ยนเป็น Oil Mist หรือ Circulating Oil · ส่วน Sealed/Lubed-for-life Bearing ที่ <code>dn &gt; 80,000</code> ไม่แนะนำในปั๊มเดินต่อเนื่อง เพราะจาระบีเสื่อมเร็วจากความร้อนสะสม และจำไว้ว่า Over-greasing ทำให้ Bearing เสียมากกว่า Grease Starvation เพราะจาระบีส่วนเกินขัดการระบายความร้อนจนอุณหภูมิทะลุเกณฑ์และฉนวนมอเตอร์เสื่อม</p>
+<h2 id="h-oil-mist-และ-bearing-housing-ที่พร้อมวัด">Oil Mist และ Bearing Housing ที่พร้อมวัด</h2>
+<p>ระบบ Oil Mist Lubrication (ทั้ง Open และ Closed) พ่นละอองน้ำมันผสมอากาศผ่าน Bearing อย่างต่อเนื่อง ช่วยลดอุณหภูมิทำงานและกันสิ่งปนเปื้อนย้อนเข้า Housing ผลที่วัดได้คืออัตราการเสียของ Bearing ในปั๊มลดจาก 100 ครั้ง/ปี เหลือ 25 ครั้ง/ปี และการเสียของมอเตอร์ไฟฟ้าลดจาก 10 ครั้ง/ปี เหลือ 1 ครั้ง/ปี</p>
+<p>ก่อนจะติดเซ็นเซอร์ ต้องทำให้ Housing ตรวจวัดได้ก่อน การอัปเกรดตาม ANSI Plus หรือ API 610 ประกอบด้วย:</p>
+<ul><li><strong>Sight Window / Glass</strong> ขนาดใหญ่ — ดูระดับน้ำมันและความขุ่นมัวได้ชัด</li><li><strong>Magnetic Oil Plug</strong> — ดักเศษตะไบโลหะเฟอร์โรแมกเนติกในห้องน้ำมัน</li><li><strong>Expansion Chamber &amp; Magnetic Shaft Seals</strong> — แทน Breather และ Lip Seal เดิม กันความชื้นกับฝุ่นเข้าห้องน้ำมัน</li><li><strong>Condition Monitoring Sites</strong> — จุดเจาะระบุตำแหน่งติดเซ็นเซอร์อุณหภูมิและ Vibration ที่ Housing ตาม ANSI Plus หรือ API 610</li></ul>
+<p>ถ้าไม่มีสี่ข้อนี้ ข้อมูลที่เก็บได้จะมี Noise ปนจนแยกความผิดปกติเล็กๆ ไม่ออก และมักกลายเป็นว่าไปเจอปัญหาตอนถอดฝาออกดูด้วยตาแล้ว</p>
+<h2 id="h-head-flow-curve-คำนวณจุด-overhaul-ที่คุ้มทุน">Head-Flow Curve: คำนวณจุด Overhaul ที่คุ้มทุน</h2>
+<p>ความเสื่อมทางไฮดรอลิกเกิดจากการสึกของ Impeller และ Wear Ring (แหวนกันสึก) เมื่อ Clearance กว้างขึ้น ของเหลวจึงไหลวนกลับภายใน (Internal Recirculation) ค่า Head กับ Flow Rate ตก มอเตอร์ต้องกินไฟเพิ่มเพื่อรักษาความดันในระบบ และนั่นคือต้นทุนก้อนใหญ่ที่สุดใน LCC</p>
+<p>กรณีศึกษา ปั๊มระดับ 230 kW ในระบบ High-Energy Pump System ที่ Duty Flow 825 m³/h เมื่อ Wear Ring สึก เส้นโค้ง Head-Flow ทรุดลง จน Shaft Power เพิ่มจาก 2,150 kW เป็น 2,300 kW ผลต่าง 150 kW เมื่อคิด Motor Efficiency 90%:</p>
+<p><code>Extra Electric Power = (2,300 - 2,150) / 0.90 = 167 kW</code></p>
+<p>พลังงาน 167 kW ที่เสียเปล่าต่อเนื่องคือเงินที่เผาทิ้งทุกเดือนก่อนถึงวันซ่อม ก่อนนำตัวเลขไปคำนวณ ต้องสอบเทียบ Pressure Gauge ทั้งฝั่ง Suction และ Discharge ด้วย Dual-Point Recalibration กับ Deadweight Tester เสมอ ห้ามสมมติว่าเกจใหม่ที่เพิ่งแกะกล่องแม่นยำ จุดที่ควรหยุดเครื่องทำ Overhaul คือจุดที่มูลค่าพลังงานไฟฟ้าที่เสียสะสม (Accumulated Energy Waste Cost) เท่ากับหรือมากกว่าค่าใช้จ่ายรวมในการ Overhaul ทั้งค่า Wear Ring, Impeller และค่าแรง ซึ่งทำให้งานซ่อมถูกชดเชยด้วยค่าไฟที่ประหยัดคืนมา</p>
+<p>อีกทางที่ลดต้นทุนคือเปลี่ยน Wear Ring โลหะเป็นวัสดุคอมโพสิตคาร์บอนไฟเบอร์ DuPont Vespel CR-6100 ซึ่งลดระยะ Clearance ภายในได้มากกว่า 50% เทียบกับค่ามาตรฐาน API 610 โดยไม่เสี่ยง Galling หรือ Seizure ช่วยดึงประสิทธิภาพทางไฮดรอลิกกลับมาใกล้เครื่องใหม่ และลดแรงที่ Mechanical Seal ต้องรับ</p>
+<h2 id="h-checklist-การเฝ้าระวัง-รายวันถึงรายปี">Checklist การเฝ้าระวัง รายวันถึงรายปี</h2>
+<div class="tblwrap"><table><thead><tr><th>ความถี่</th><th>พารามิเตอร์</th><th>เครื่องมือ</th><th>เกณฑ์และการดำเนินการ</th></tr></thead><tbody><tr><td>รายวัน</td><td>ระดับและสภาพน้ำมัน · อุณหภูมิ Housing · แรงดัน Suction &amp; Discharge</td><td>Sight Glass · Infrared Thermometer หรือ RTD · Pressure Gauge ที่สอบเทียบแล้ว</td><td>น้ำมันขุ่นหรือระดับผิดปกติให้หาการรั่วและสิ่งปนเปื้อน · Housing เกิน 100 °C (212 °F) ให้ตรวจฟิล์มน้ำมัน</td></tr><tr><td>รายเดือน</td><td>Overall Vibration Velocity · สัญญาณกระแทกของ Bearing</td><td>Vibration Data Collector · Acceleration Enveloping หรือ SPM</td><td>เกิน 0.15 in/sec unfiltered หรือเกิน 2 เท่าของ Baseline ให้ทำ FFT เจาะลึก</td></tr><tr><td>รายไตรมาส</td><td>คุณสมบัติน้ำมัน · ปริมาณน้ำ · เศษตะไบเฟอร์โรแมกเนติก</td><td>Lube Oil Sampling &amp; Lab Analysis · Magnetic Oil Plug</td><td>น้ำเกิน 0.002% (20 ppm) ให้กรองแยกน้ำหรือเปลี่ยนถ่ายทันที · พบเศษโลหะให้วางแผนเปลี่ยน Bearing</td></tr><tr><td>รายปี</td><td>ประสิทธิภาพ Head-Flow · กำลังไฟสูญเสียสะสม · แนวศูนย์เพลา</td><td>Hydraulic Performance Testing · Laser-Optic Alignment</td><td>มูลค่าพลังงานเสียสะสมเท่ากับหรือเกินค่าซ่อม Overhaul ให้หยุดเครื่องเพื่อเปลี่ยน Wear Ring · Re-align ให้ได้ระดับ 0.04 mils (0.001 mm)</td></tr></tbody></table></div>
+<h2 id="h-ห้าคำสั่งวิศวกรรมสู่-mtbf-8-6-ปี">ห้าคำสั่งวิศวกรรมสู่ MTBF 8.6 ปี</h2>
+<ol><li><strong>จัดการปั๊มกลุ่ม Bad Actor ก่อน</strong> — ปั๊มกลุ่มนี้มีเพียง 7% ของปั๊มทั้งหมด แต่กินงบประมาณบำรุงรักษาถึง 60% ใช้กฎ 80/20 ทำ Root Cause Failure Analysis แล้วอัปเกรดกลุ่มนี้ก่อน</li><li><strong>เข้มงวดเรื่อง Lubricant</strong> — คุม <code>kappa &gt; 1.5</code>, ใช้ ISO VG 68 กับ Rolling Element Bearing, คุมน้ำให้ต่ำกว่า 0.002% (20 ppm), คุม <code>dn</code> ไม่เกิน 300,000 สำหรับจาระบี และเลี่ยง Over-greasing ที่มอเตอร์</li><li><strong>ใช้ Advanced Condition Monitoring และปฏิเสธ Polyamide Cage</strong> — ผสาน Acceleration Enveloping, SPM และการวิเคราะห์น้ำมันเข้ากับข้อกำหนดห้าม Bearing รหัส P ในปั๊มวิกฤต</li><li><strong>เฝ้าระวัง Hydraulic Degradation</strong> — สอบเทียบเกจก่อนทดสอบ คำนวณ Extra Power Consumption หาจุด Overhaul ที่คุ้มทุน และพิจารณา Wear Ring วัสดุ CR-6100 เพื่อลด Clearance ลง 50%</li><li><strong>วางแนวศูนย์ด้วย Laser-Optic Alignment</strong> — ระบบเลเซอร์ให้ความแม่นยำถึง 0.04 mils (0.001 mm) และขจัดข้อจำกัด 7 ประการของ Dial Indicator เช่น อาการขาจับ Sag, Axial Float และความผิดพลาดจากการอ่านค่า</li></ol>
+<p>ทั้งห้าข้อนี้ไม่ต้องทำพร้อมกันในไตรมาสเดียว เริ่มจาก Baseline ของปั๊มกลุ่ม Bad Actor แล้วค่อยขยายรอบการเก็บข้อมูลให้ครบตาม Checklist ข้างต้น ค่า MTBF ที่ขยับจาก 1.1–3.9 ปี ไปทาง 8.6 ปี จะมาจากความสม่ำเสมอของการเก็บข้อมูล ไม่ใช่จากเครื่องมือราคาแพงที่สุด</p>
+<h2 id="h-คำถามที่พบบ่อย">คำถามที่พบบ่อย</h2>
+<h3>ทำไมวัด Overall Vibration อย่างเดียวจับ Bearing ที่เริ่มเสียไม่ทัน</h3>
+<p>เพราะการกระแทกเล็กๆ ที่รอยแตกบน Raceway ถูกกลืนด้วยความสั่นสะเทือนความถี่ต่ำของโครงสร้าง ต้องใช้ Acceleration Enveloping เพื่อ Demodulation หา Defect Fundamental Fault Frequency หรือใช้ Shock Pulse Monitoring วัด Particle Acceleration ระดับโมเลกุล และถ้า Bearing ใช้รังหมอน Polyamide (P-suffix) สัญญาณจะไม่โผล่บน Spectrum Analyzer เลยจนกว่าจะแตกหัก</p>
+<h3>น้ำใน Lubricant แค่ไหนจึงต้องลงมือแก้</h3>
+<p>ที่ 0.002% (20 ppm) Fatigue Life ลดไปแล้ว 48% และเกณฑ์ใน Checklist รายไตรมาสให้กรองแยกน้ำหรือเปลี่ยนถ่ายน้ำมันทันทีเมื่อน้ำเกินระดับนี้ ส่วน 3.0% (30,000 ppm) ลดลง 78% และ 6.0% (60,000 ppm) ลดลง 83%</p>
+<h3>รู้ได้อย่างไรว่าปั๊มถึงเวลาทำ Overhaul</h3>
+<p>เมื่อมูลค่าพลังงานไฟฟ้าที่เสียสะสมเท่ากับหรือเกินค่าซ่อมทั้งค่า Wear Ring, Impeller และค่าแรง ในกรณีศึกษา Duty Flow 825 m³/h ที่ Shaft Power เพิ่มจาก 2,150 kW เป็น 2,300 kW คิดเป็น 150 kW และเมื่อหารด้วย Motor Efficiency 90% เท่ากับ 167 kW ที่จ่ายทิ้งอยู่ทุกวัน</p>
+<h2 id="h-แหล่งอ้างอิง">แหล่งอ้างอิง</h2>
+<ul><li>คู่มือการตรวจวัดสภาพและการบำรุงรักษาเชิงคาดการณ์สำหรับ Centrifugal Pump เพื่อการยืดอายุการใช้งานและลดต้นทุน Life Cycle Cost (เอกสารต้นฉบับของบทความนี้)</li><li>API 610 / ISO 13709 — เกณฑ์ Overall Vibration 0.15 in/sec unfiltered และข้อกำหนด Bearing Housing</li><li>ANSI Plus — มาตรฐานอุปกรณ์เสริม Bearing Housing สำหรับ Condition Monitoring</li><li>DuPont Vespel CR-6100 — ข้อมูลวัสดุ Wear Ring คอมโพสิตสำหรับปั๊มกระบวนการ</li></ul>
+<figure class="poster"><a href="img/pump-condition-monitoring.jpg" target="_blank" rel="noopener"><img src="img/pump-condition-monitoring.jpg" alt="โปสเตอร์สรุป: ตรวจวัดสภาพปั๊ม (Condition Monitoring): เก็บข้อมูลแบบไหนให้ทำนายก่อนพัง" loading="lazy"></a><figcaption>โปสเตอร์สรุปบทความ — คลิกเพื่อเปิดรูปเต็ม</figcaption></figure>
+<!-- /prose -->
+<div class="authorbox">
+<div class="av">ป</div>
+<div>
+<h4>ปฏิภาณ สุขเสงี่ยม</h4>
+<p>Product Manager — EPS, Siamraj Public Company Limited — เขียนจากงานเลือกปั๊มและแก้ปัญหาหน้างานจริง</p>
+</div></div>
+<div class="cta-art">
+<h3>ให้ทีมวิศวกรช่วยตรวจระบบคุณไหม</h3>
+<p>ส่งข้อมูลท่อดูด ระดับน้ำ และอัตราการไหลมาให้ทีมวิศวกร FlowCore ตรวจ NPSH กับจุดทำงานให้ — ตอบกลับภายในวันทำการ</p>
+<a class="btn-art" href="../index.html#contact">ขอใบเสนอราคา</a>
+<a class="alt" href="../selector.html">ลองเลือกปั๊มเอง</a>
+</div>
+<div class="tags"><span>Condition Monitoring</span><span>Vibration</span><span>Tribology</span><span>Predictive Maintenance</span><span>MTBF</span><span>อาการเสีย &amp; ซ่อมบำรุง</span></div>
+</article>
+<aside class="toc"><b>ในบทความนี้</b><a href="#h-ต้นทุน-lcc-ตัวเลขที่บอกว่าทำไมต้องวัดสภาพ">ต้นทุน LCC: ตัวเลขที่บอกว่าทำไมต้องวัดสภาพ</a><a href="#h-หกสาเหตุของ-vibration-ที่ต้องแยกให้ออก">หกสาเหตุของ Vibration ที่ต้องแยกให้ออก</a><a href="#h-acceleration-enveloping-spm-และกับดัก-polyamide-cage">Acceleration Enveloping, SPM และกับดัก Polyamide Cage</a><a href="#h-เกณฑ์ตัดสินใจเมื่อ-vibration-เกิน-baseline">เกณฑ์ตัดสินใจเมื่อ Vibration เกิน Baseline</a><a href="#h-lube-oil-analysis-น้ำในน้ำมันคือศัตรูตัวหลัก">Lube Oil Analysis: น้ำในน้ำมันคือศัตรูตัวหลัก</a><a href="#h-oil-mist-และ-bearing-housing-ที่พร้อมวัด">Oil Mist และ Bearing Housing ที่พร้อมวัด</a><a href="#h-head-flow-curve-คำนวณจุด-overhaul-ที่คุ้มทุน">Head-Flow Curve: คำนวณจุด Overhaul ที่คุ้มทุน</a><a href="#h-checklist-การเฝ้าระวัง-รายวันถึงรายปี">Checklist การเฝ้าระวัง รายวันถึงรายปี</a><a href="#h-ห้าคำสั่งวิศวกรรมสู่-mtbf-8-6-ปี">ห้าคำสั่งวิศวกรรมสู่ MTBF 8.6 ปี</a><a href="#h-คำถามที่พบบ่อย">คำถามที่พบบ่อย</a><a href="#h-แหล่งอ้างอิง">แหล่งอ้างอิง</a><div class="peers"><b>บทความในหมวดเดียวกัน</b><a href="bearing-selection-application.html">เลือก Bearing ให้ Centrifugal Pump: ชนิด Cage Fits และข้อจำกัดที่ตัดสินอายุ</a><a href="pump-failure-analysis-rcfa.html">RCFA วิเคราะห์ปั๊มเสียซ้ำซาก: 7% ของปั๊ม กินงบซ่อม 60%</a><a href="oil-mist-lubrication.html">ระบบ Oil Mist Lubrication: อากาศ 200,000 ส่วนต่อน้ำมัน 1 ส่วน กับการเก็บรักษาปั๊ม</a><a href="lubricant-selection-application.html">เลือกสารหล่อลื่นและวิธีจ่าย: ISO VG, ความหนืด และเทคนิคจ่ายขั้นสูง</a></div></aside>
+</div>
+<section class="related"><div class="wrap"><h2>บทความที่เกี่ยวข้อง</h2><div class="rel-grid"><a class="relcard" href="oil-mist-lubrication.html"><span>อาการเสีย &amp; ซ่อมบำรุง</span><b>ระบบ Oil Mist Lubrication: อากาศ 200,000 ส่วนต่อน้ำมัน 1 ส่วน กับการเก็บรักษาปั๊ม</b></a><a class="relcard" href="pump-failure-analysis-rcfa.html"><span>อาการเสีย &amp; ซ่อมบำรุง</span><b>RCFA วิเคราะห์ปั๊มเสียซ้ำซาก: 7% ของปั๊ม กินงบซ่อม 60%</b></a><a class="relcard" href="bearing-selection-application.html"><span>อาการเสีย &amp; ซ่อมบำรุง</span><b>เลือก Bearing ให้ Centrifugal Pump: ชนิด Cage Fits และข้อจำกัดที่ตัดสินอายุ</b></a></div></div></section>
+
+<footer>
+  <div class="wrap">
+    <div class="fbottom" style="border-top:1px solid var(--line);margin-top:40px;padding:22px 0;font-size:13px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px">
+      <span>© 2026 Siamraj Public Company Limited · FlowCore</span>
+      <span>ตัวเลขเส้นโค้งอ้างอิงจากผลทดสอบผู้ผลิต · ควรยืนยันด้วยโปรแกรมเลือกปั๊ม</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

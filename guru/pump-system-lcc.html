@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LCC ของระบบปั๊ม: ทำไมปั๊มราคาถูกถึงแพงที่สุดเมื่อคิดทั้งอายุ | Pump Guru — FlowCore</title>
+<meta name="description" content="ปั๊มที่ MTBF เพียง 1.1–3.9 ปี กินค่าซ่อมนอกแผนและค่าพลังงานจนราคาซื้อกลายเป็นก้อนเล็กที่สุดของ LCC · Mechanical Seal เป็นสาเหตุ 70% ของเหตุปั๊มขัดข้อง และการยืด MTBF จาก 12 เป็น 18 เดือน ประหยัดค่าซ่อมได้ $2,500 ต่อปีต่อเครื่อง">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+<style>
+.art-hero{padding:44px 0 8px;background:linear-gradient(180deg,#F4F7F9 0%,#fff 100%);border-bottom:1px solid var(--line)}
+.art-hero .eyebrow{display:inline-block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--aqua);font-weight:600;margin-bottom:12px}
+.art-hero h1{font-size:clamp(26px,3.4vw,40px);line-height:1.28;max-width:900px;color:var(--navy)}
+.art-meta{display:flex;flex-wrap:wrap;gap:18px;margin-top:18px;font-size:13px;color:var(--muted)}
+.art-meta .pill{background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-weight:600;color:var(--navy)}
+.crumb{font-size:13px;color:var(--muted);padding:16px 0 0}
+.crumb a{color:var(--blue)}
+.art-wrap{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:48px;padding:36px 0 64px;align-items:start}
+@media(max-width:900px){.art-wrap{grid-template-columns:1fr;gap:24px} aside.toc{display:none}}
+article.prose{min-width:0;max-width:760px;font-size:16.5px}
+article.prose h2{margin:38px 0 14px;font-size:clamp(20px,2.2vw,26px);line-height:1.35;color:var(--navy);scroll-margin-top:90px}
+article.prose h3{margin:26px 0 10px;font-size:18px;color:var(--navy)}
+article.prose p{margin:0 0 16px}
+article.prose>p:first-of-type{font-size:17.5px;background:#F4F7F9;border-left:3px solid var(--aqua);padding:16px 20px;border-radius:0 4px 4px 0}
+article.prose ul,article.prose ol{margin:0 0 18px 22px}
+article.prose li{margin-bottom:8px}
+article.prose blockquote{margin:0 0 18px;padding:12px 18px;border-left:3px solid var(--blue-brand);background:#F4F7F9;color:#33475a}
+article.prose code{font-family:"IBM Plex Mono",monospace;font-size:.92em;background:#EEF3F7;padding:1px 6px;border-radius:3px}
+article.prose pre{background:#0F2233;color:#E8F0F6;padding:16px;border-radius:5px;overflow-x:auto;margin:0 0 18px}
+article.prose pre code{background:none;color:inherit;padding:0}
+.tblwrap{overflow-x:auto;max-width:100%;margin:0 0 22px;border:1px solid var(--line);border-radius:5px}
+article.prose table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:420px}
+article.prose th{background:var(--navy);color:#fff;text-align:left;padding:10px 14px;font-weight:600}
+article.prose td{padding:9px 14px;border-top:1px solid var(--line)}
+article.prose tbody tr:nth-child(even){background:#FAFCFD}
+aside.toc{position:sticky;top:96px;font-size:13.5px;border-left:1px solid var(--line);padding-left:18px}
+aside.toc b{display:block;margin-bottom:10px;color:var(--navy);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+aside.toc a{display:block;padding:5px 0;color:var(--muted);line-height:1.45;border-left:2px solid transparent;padding-left:10px;margin-left:-12px}
+aside.toc a:hover{color:var(--blue);border-left-color:var(--aqua)}
+.authorbox{margin:40px 0 0;padding:20px;border:1px solid var(--line);border-radius:6px;background:#fff;display:flex;gap:16px;align-items:flex-start}
+.authorbox .av{flex:0 0 52px;height:52px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:18px}
+.authorbox h4{font-size:15px;color:var(--navy);margin-bottom:4px}
+.authorbox p{font-size:13.5px;color:var(--muted);margin:0}
+.cta-art{margin:36px 0 0;padding:26px;border-radius:6px;background:var(--navy);color:#fff}
+.cta-art h3{color:#fff;margin:0 0 8px;font-size:20px}
+.cta-art p{color:#C9D6E2;font-size:14.5px;margin:0 0 16px}
+.cta-art .btn-art{display:inline-flex;align-items:center;height:42px;padding:0 20px;border-radius:4px;background:var(--aqua);color:#fff;font-weight:600;font-size:14.5px;margin-right:10px}
+.cta-art a.alt{color:#fff;text-decoration:underline;font-size:14.5px}
+.tags{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-size:12.5px;background:#EEF3F7;color:#33475a;border-radius:999px;padding:4px 12px}
+.art-band{background:#EEF3F7;border-bottom:1px solid var(--line);overflow:hidden}
+.art-band img{display:block;width:100%;height:clamp(190px,26vw,360px);object-fit:cover;object-position:center 18%}
+.poster{margin:40px 0 0;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fff}
+.poster img{display:block;width:100%;height:auto}
+.poster figcaption{font-size:13px;color:var(--muted);padding:10px 14px;border-top:1px solid var(--line);background:#FAFCFD}
+.fig{margin:0 0 22px}
+.fig img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:5px}
+.fig figcaption{font-size:13px;color:var(--muted);padding-top:8px}
+.peers{margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+.peers b{display:block;margin-bottom:8px;color:var(--navy);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.peers a{display:block;padding:4px 0;color:var(--muted);font-size:13px;line-height:1.45}
+.peers a:hover{color:var(--blue)}
+.related{padding:26px 0 10px;border-top:1px solid var(--line)}
+.related h2{font-size:clamp(19px,2.2vw,24px);color:var(--navy);margin:28px 0 16px}
+.rel-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.relcard{display:block;border:1px solid var(--line);border-radius:6px;background:#fff;padding:16px 18px;transition:border-color .18s,box-shadow .18s}
+.relcard span{display:block;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--aqua);font-weight:600;margin-bottom:6px}
+.relcard b{display:block;font-size:15px;line-height:1.45;color:var(--navy);font-weight:600}
+.relcard:hover{border-color:var(--blue-brand);box-shadow:0 6px 20px rgba(16,28,46,.08)}
+@media(max-width:640px){.rel-grid{grid-template-columns:1fr}}
+</style>
+<!-- calc-assets -->
+<!-- ai-layer:start (generated by scripts/build_ai_layer.py) -->
+<!-- AI/LLM layer: llms.txt · llms-full.txt · md/ · JSON-LD -->
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta name="author" content="Siamraj Public Company Limited">
+<link rel="alternate" type="text/markdown" href="../md/guru/pump-system-lcc.md">
+<link rel="canonical" href="https://www.flowcore-waterpump.com/guru/pump-system-lcc.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="FlowCore — Siamraj PLC">
+<meta property="og:title" content="LCC ของระบบปั๊ม: ทำไมปั๊มราคาถูกถึงแพงที่สุดเมื่อคิดทั้งอายุ | Pump Guru — FlowCore">
+<meta property="og:description" content="ปั๊มที่ MTBF เพียง 1.1–3.9 ปี กินค่าซ่อมนอกแผนและค่าพลังงานจนราคาซื้อกลายเป็นก้อนเล็กที่สุดของ LCC · Mechanical Seal เป็นสาเหตุ 70% ของเหตุปั๊มขัดข้อง และการยืด MTBF จาก 12 เป็น 18 เดือน ประหยัดค่าซ่อมได้ $2,500 ต่อปีต่อเครื่อง">
+<meta property="og:url" content="https://www.flowcore-waterpump.com/guru/pump-system-lcc.html">
+<meta property="og:image" content="https://www.flowcore-waterpump.com/guru/img/pump-system-lcc.jpg">
+<meta name="twitter:image" content="https://www.flowcore-waterpump.com/guru/img/pump-system-lcc.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LCC ของระบบปั๊ม: ทำไมปั๊มราคาถูกถึงแพงที่สุดเมื่อคิดทั้งอายุ | Pump Guru — FlowCore">
+<meta name="twitter:description" content="ปั๊มที่ MTBF เพียง 1.1–3.9 ปี กินค่าซ่อมนอกแผนและค่าพลังงานจนราคาซื้อกลายเป็นก้อนเล็กที่สุดของ LCC · Mechanical Seal เป็นสาเหตุ 70% ของเหตุปั๊มขัดข้อง และการยืด MTBF จาก 12 เป็น 18 เดือน ประหยัดค่าซ่อมได้ $2,500 ต่อปีต่อเครื่อง">
+<link rel="alternate" type="application/rss+xml" title="Pump Guru — FlowCore" href="https://www.flowcore-waterpump.com/feed.xml">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://www.flowcore-waterpump.com/#organization",
+   "name": "Siamraj Public Company Limited",
+   "alternateName": "FlowCore",
+   "email": "pump@siamrajplc.com",
+   "telephone": "02 743 5010",
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "289/9 Moo 10, Old Rain Way Road, Samrong, Phrapradaeng, Samutprakarn 10130",
+    "addressLocality": "Samut Prakan",
+    "addressCountry": "TH"
+   },
+   "contactPoint": {
+    "@type": "ContactPoint",
+    "telephone": "+66 2743 5010",
+    "contactType": "customer service",
+    "areaServed": "TH",
+    "availableLanguage": [
+     "th",
+     "en"
+    ]
+   },
+   "sameAs": [
+    "https://www.siamrajpump.com/",
+    "https://www.siamrajplc.com/",
+    "https://line.me/R/ti/p/@922hjfkh"
+   ],
+   "url": "https://www.flowcore-waterpump.com/"
+  },
+  {
+   "@type": "BlogPosting",
+   "headline": "LCC ของระบบปั๊ม: ทำไมปั๊มราคาถูกถึงแพงที่สุดเมื่อคิดทั้งอายุ",
+   "description": "ปั๊มที่ MTBF เพียง 1.1–3.9 ปี กินค่าซ่อมนอกแผนและค่าพลังงานจนราคาซื้อกลายเป็นก้อนเล็กที่สุดของ LCC · Mechanical Seal เป็นสาเหตุ 70% ของเหตุปั๊มขัดข้อง และการยืด MTBF จาก 12 เป็น 18 เดือน ประหยัดค่าซ่อมได้ $2,500 ต่อปีต่อเครื่อง",
+   "inLanguage": "th-TH",
+   "datePublished": "2026-12-15",
+   "dateModified": "2026-12-15",
+   "author": {
+    "@type": "Person",
+    "name": "ปฏิภาณ สุขเสงี่ยม",
+    "jobTitle": "Product Manager — EPS, Siamraj Public Company Limited",
+    "worksFor": {
+     "@id": "https://www.flowcore-waterpump.com/#organization"
+    }
+   },
+   "publisher": {
+    "@id": "https://www.flowcore-waterpump.com/#organization"
+   },
+   "articleSection": "เลือกปั๊ม & Hydraulics",
+   "keywords": "Life Cycle Cost ของระบบปั๊มคิดอย่างไร",
+   "isPartOf": {
+    "@id": "https://www.flowcore-waterpump.com/guru/#blog"
+   },
+   "audience": {
+    "@type": "Audience",
+    "audienceType": "Thai engineers and maintenance technicians",
+    "geographicArea": {
+     "@type": "Country",
+     "name": "Thailand"
+    }
+   },
+   "about": [
+    {
+     "@type": "Thing",
+     "name": "Centrifugal pump"
+    },
+    {
+     "@type": "Thing",
+     "name": "Net positive suction head"
+    }
+   ],
+   "image": [
+    "https://www.flowcore-waterpump.com/guru/img/pump-system-lcc.jpg"
+   ],
+   "@id": "https://www.flowcore-waterpump.com/guru/pump-system-lcc.html#article",
+   "url": "https://www.flowcore-waterpump.com/guru/pump-system-lcc.html",
+   "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://www.flowcore-waterpump.com/guru/pump-system-lcc.html"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "inLanguage": "th-TH",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "ปั๊มราคาถูกกว่าแต่ MTBF ต่ำกว่า คุ้มหรือไม่",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "ไม่คุ้มเมื่อคิดทั้งอายุ ปั๊มที่ MTBF 1.1–3.9 ปี เสียปีละหลายครั้ง และต้นทุนยกซ่อมต่อครั้งอยู่ที่ $5,600 สำหรับปั๊มเฉลี่ย 29 hp ถึง $10,287 สำหรับ 73 hp การยืด MTBF จาก 12 เป็น 18 เดือนเพียงอย่างเดียวก็หลีกเลี่ยงค่าซ่อมได้ $2,500 ต่อปีต่อเครื่อง ซึ่งมากกว่าส่วนต่างราคาที่ต้องจ่ายตอนซื้อ"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "LCC ควรคิดช่วงอายุกี่ปี",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "ใช้ 15–20 ปี ซึ่งเป็นช่วงอายุใช้งานจริงของปั๊มในงานกระบวนการ ตัวเลขราคาซื้อจะกลายเป็นสัดส่วนเล็กที่สุดเมื่อคิดถึงช่วงนี้ เพราะค่าพลังงานและค่าซ่อมนอกแผนสะสมทุกปี ปั๊มที่ Efficiency ตกเพราะ Wear Ring Clearance กว้างขึ้นอาจกินกำลังเพิ่มถึง 167 kW ตลอดเวลาที่เดิน"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "งบจำกัดควรเริ่มจากจุดไหนก่อน",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "เริ่มจาก Bad Actor Program เพราะปั๊ม 7% กินงบซ่อมถึง 60% จากนั้นจึงไล่ที่ต้นเหตุอันดับหนึ่งคือ Mechanical Seal (70% ของเหตุขัดข้อง) และปิดช่องพลังงานด้วยการตรวจ Wear Ring Clearance เทียบกับ Factory Performance Curve การแก้สามจุดนี้ให้ผลตอบแทนเร็วที่สุดโดยไม่ต้องเปลี่ยนปั๊มทั้งโรงงาน"
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://www.flowcore-waterpump.com/index.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Pump Guru — LCC ของระบบปั๊ม: ทำไมปั๊มราคาถูกถึงแพงที่สุดเมื่อคิดทั้งอายุ",
+     "item": "https://www.flowcore-waterpump.com/guru/pump-system-lcc.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<!-- ai-layer:end -->
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="../index.html"><img src="../flowcore-logo.png" alt="FlowCore"></a>
+    <nav class="nav-links">
+      <a href="../index.html#products">ผลิตภัณฑ์</a>
+      <a href="../selector.html">โปรแกรมเลือกปั๊ม</a>
+      <a href="../tdh.html">คำนวณ TDH</a>
+      <a href="index.html">Pump Guru</a>
+      <a href="calculators.html">เครื่องมือคำนวณ</a>
+      <a href="../index.html#contact">ติดต่อ</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-ghost" href="../index.html#contact">ขอใบเสนอราคา</a>
+      <a class="btn btn-primary" href="../selector.html">เลือกปั๊ม</a>
+    </div>
+  </div>
+</header>
+
+<div class="art-hero"><div class="wrap">
+<div class="crumb"><a href="../index.html">หน้าแรก</a> › <a href="index.html">Pump Guru</a> › <a href="index.html#c-sizing">เลือกปั๊ม &amp; Hydraulics</a></div>
+<span class="eyebrow" style="margin-top:18px">เลือกปั๊ม &amp; Hydraulics</span>
+<h1>LCC ของระบบปั๊ม: ทำไมปั๊มราคาถูกถึงแพงที่สุดเมื่อคิดทั้งอายุ</h1>
+<div class="art-meta">
+<span class="pill">เลือกปั๊ม &amp; Hydraulics</span>
+<span>อ่านประมาณ 24 นาที</span>
+<span>โดย ปฏิภาณ สุขเสงี่ยม</span>
+<span>ปรับปรุง 2026-12-15</span>
+</div>
+</div></div>
+
+<div class="wrap art-wrap">
+<article class="prose">
+<p>Life Cycle Cost (LCC) คือต้นทุนรวมตลอดอายุใช้งาน 15–20 ปี ของระบบปั๊ม ประกอบด้วยราคาซื้อ ค่าติดตั้ง ค่าพลังงาน ค่าบำรุงรักษาตามแผน และค่าซ่อมนอกแผน โดยราคาซื้อเป็นสัดส่วนเล็กที่สุด การตัดสินใจจึงต้องเทียบปั๊มที่ MTBF 1.1–3.9 ปี กับปั๊มที่ทำได้ 8.6 ปี เพราะส่วนต่างของค่าซ่อมและค่าพลังงานมากกว่าส่วนต่างราคาซื้อหลายเท่า</p>
+<h2 id="h-lcc-คืออะไร-และทำไมราคาซื้อจึงเป็นก้อนเล็กที่สุด">LCC คืออะไร และทำไมราคาซื้อจึงเป็นก้อนเล็กที่สุด</h2>
+<p>Life Cycle Cost (LCC, ต้นทุนตลอดอายุการใช้งาน) ของระบบปั๊มหอยโข่ง (Centrifugal Pump) คือผลรวมของห้าองค์ประกอบ ได้แก่ Initial Purchase Price (ราคาซื้อเริ่มต้น), Installation &amp; Commissioning Cost (ค่าติดตั้งและตั้งระบบ), Energy Cost (ค่าพลังงานไฟฟ้าตลอดอายุ), Planned Maintenance (บำรุงรักษาตามแผน) และ Unscheduled Maintenance Cost (ค่าซ่อมนอกแผน)</p>
+<p>ข้อผิดพลาดที่เกิดซ้ำในโรงงานคือฝ่ายจัดซื้อเทียบราคาเฉพาะ Initial Purchase Price ทั้งที่ปั๊มมีอายุใช้งาน 15–20 ปี ค่าพลังงานและค่าซ่อมนอกแผนที่สะสมในช่วงนั้นเป็นตัวกำหนด LCC จริง ปั๊มที่ประหยัดค่าซื้อได้ไม่กี่เปอร์เซ็นต์แต่เสียบ่อยกว่าหลายเท่าจึงกลายเป็นตัวเลือกที่แพงที่สุด</p>
+<div class="tblwrap"><table><thead><tr><th>มิติ</th><th>โรงงานแบบ Repair-Focus</th><th>โรงงานแบบ Best-in-Class</th></tr></thead><tbody><tr><td>MTBF เฉลี่ยของปั๊ม</td><td>1.1 · 2.7 · 3.9 ปี</td><td>8.6 ปี</td></tr><tr><td>กลยุทธ์หลัก</td><td>Reactive Repair (ตั้งรับเมื่อเสีย)</td><td>Proactive &amp; Root Cause Elimination (ขจัดรากเหง้าปัญหา)</td></tr><tr><td>ความเสี่ยง Process Safety Incident</td><td>สูง (รั่วไหลกะทันหัน)</td><td>ต่ำมาก (มีระบบเฝ้าระวังและใช้มาตรฐานสูง)</td></tr><tr><td>โครงสร้าง LCC</td><td>สูง (ค่าซ่อมสะสม + ค่าพลังงานที่เสียไป)</td><td>Optimized LCC</td></tr></tbody></table></div>
+<blockquote>ความเข้าใจผิดหน้างาน: "ปั๊มราคาถูก" กับ "ปั๊มที่ต้นทุนต่ำ" ไม่ใช่คำเดียวกัน ราคาซื้อต่างกันไม่กี่เปอร์เซ็นต์ แต่ MTBF ต่างกันได้หลายเท่าตัว และผลต่างนั้นไปโผล่ในงบซ่อมกับค่าไฟทุกปี</blockquote>
+<h2 id="h-ค่าซ่อมนอกแผนกับ-mechanical-seal-ต้นทุนที่-70-ของเหตุเสีย">ค่าซ่อมนอกแผนกับ Mechanical Seal: ต้นทุนที่ 70% ของเหตุเสีย</h2>
+<p>Mechanical Seal เป็นสาเหตุสูงสุดในกลุ่มปั๊มขัดข้อง คือ <strong>70% ของเหตุการณ์ทั้งหมด</strong> และคิดเป็น <strong>50 เซนต์ในทุก 1 ดอลลาร์</strong> ของงบซ่อมบำรุง Rotating Equipment (เครื่องจักรหมุน) ค่าเฉลี่ยของการยกซ่อมหนึ่งครั้งขึ้นกับขนาดปั๊มที่โรงงานใช้อยู่</p>
+<div class="tblwrap"><table><thead><tr><th>ขนาดปั๊มเฉลี่ยในโรงงาน</th><th>ต้นทุนยกซ่อมเฉลี่ยต่อครั้ง (Seal Distress)</th></tr></thead><tbody><tr><td>29 hp</td><td>$5,600</td></tr><tr><td>73 hp</td><td>$10,287</td></tr></tbody></table></div>
+<p>ตัวเลขนี้รวมค่าแรง อะไหล่ ค่าบริการ และค่าภาระจัดตั้งแล้ว แต่ยังไม่รวมมูลค่าผลิตที่หายไประหว่างซ่อม เมื่อคูณกับจำนวนครั้งที่เกิดซ้ำในหนึ่งปี ค่าซ่อมจึงกลายเป็นก้อนที่ใหญ่กว่าราคาปั๊ม</p>
+<p>การขยาย MTBF ของปั๊มจาก 12 เดือนเป็น 18 เดือนลดจำนวนครั้งที่ต้องยกซ่อมจากปีละ 1 ครั้ง เหลือประมาณปีละ 0.67 ครั้ง ตามสมการ <code>N = 12 / MTBF</code> โดย N คือจำนวนครั้งต่อปี และ MTBF นับเป็นเดือน และหลีกเลี่ยงค่าซ่อมได้ <strong>$2,500 ต่อปีต่อเครื่อง</strong> ซึ่งสูงกว่าส่วนต่างราคา (Premium) ที่ต้องจ่ายเพื่ออัปเกรดไปเป็นปั๊ม Upgraded Medium-Duty หรือ ANSI Plus</p>
+<ul><li><strong>Rapid Payback (คืนทุนเร็ว):</strong> เงินลงทุนปรับปรุงชิ้นส่วนวิศวกรรมภายใน เช่น เปลี่ยนระบบ Seal, อัปเกรด Bearing Housing และวัสดุคอมโพสิต คืนทุนได้ภายในเวลาไม่กี่เดือนจากงบซ่อมที่ลดลง</li><li><strong>Energy Savings Multiplier (ผลทวีคูณจากการลดพลังงานสูญเสีย):</strong> การปรับปรุงเสถียรภาพทางกลลดความสั่นสะเทือนและการสึกหรอของ Wear Ring Clearance ทำให้สมรรถนะไฮดรอลิกไม่เสื่อมสภาพ จึงประหยัดค่าไฟเพิ่มได้อีกนับแสนดอลลาร์ต่อปีในโรงงานขนาดใหญ่</li></ul>
+<h2 id="h-พลังงานเป็นก้อนใหญ่ที่สุด-operating-point-กับ-bep">พลังงานเป็นก้อนใหญ่ที่สุด: Operating Point กับ BEP</h2>
+<p>ปั๊มในระบบท่อทำงาน ณ Operating Point ซึ่งเป็นจุดตัดระหว่างเส้นโค้งสมรรถนะปั๊ม (Head-Capacity Curve หรือ H-Q Curve) กับเส้นโค้งแรงต้านของระบบ (System-Head Curve) จุดที่เหมาะที่สุดคือ BEP (Best Efficiency Point) เพราะเป็นจุดที่ Hydraulic Unbalance ต่ำสุด และ Bearing กับ Mechanical Seal มีอายุยาวที่สุด การเบี่ยงออกนอก BEP ทำให้เกิด Internal Recirculation (การไหลย้อนกลับภายในตัวปั๊ม) และเพิ่มแรงสั่นสะเทือนอย่างรวดเร็ว</p>
+<div class="tblwrap"><table><thead><tr><th>วิธีควบคุมการไหล</th><th>ทำอะไรกับเส้นโค้ง</th><th>ผลต่อพลังงาน</th><th>ผลต่อเครื่องกลและ MTBF</th></tr></thead><tbody><tr><td>Throttling Valve</td><td>เพิ่มความต้านทานใน System-Head Curve</td><td>พลังงานข่มดันส่วนเกินถูกทิ้งที่วาล์ว สูญเสียสูงที่สุด</td><td>ไหลต่ำกว่า BEP เกิด Radial Force ทำให้เพลาแอ่น (Shaft Deflection) แล้วทำลาย Bearing และ Seal</td></tr><tr><td>Impeller Trim</td><td>ลด H-Q Curve ลงอย่างถาวร</td><td>ไม่มีพลังงานเสียที่วาล์ว ประหยัดได้ดี</td><td>ที่ Specific Speed (Ns) สูง ถ้าเจียรใบพัดมากเกิน Efficiency จะตกเร็ว</td></tr><tr><td>VFD</td><td>เลื่อน H-Q Curve ตาม Affinity Laws</td><td>ประหยัดสูงสุดในสามวิธี</td><td>ขยับจุดทำงานให้เข้าใกล้ BEP ได้ในหลายช่วงอัตราการไหล ลด Vibration จาก Flow Recirculation</td></tr></tbody></table></div>
+<p>Affinity Laws ที่ใช้คำนวณผลของการเปลี่ยนรอบคือ <code>Q ∝ N</code>, <code>H ∝ N²</code> และ <code>P ∝ N³</code> เมื่อลดรอบลงหนึ่งขั้น กำลังไฟฟ้าจึงลดลงเร็วกว่าอัตราการไหลและเฮดมาก</p>
+<p>พลังงานที่ปั๊มกินเกินความจำเป็นยังมาจากข้อจำกัดที่เลี่ยงไม่ได้ในงานออกแบบ ได้แก่ Specific Speed, Surface Roughness ของผิวภายในเรือนปั๊มและใบพัด, Internal Clearances, รูปทรงใบพัด, การออกแบบที่เน้น NPSHr ต่ำจนเสี่ยงต่อ Inlet Recirculation, Disc Friction Loss และการสูญเสียทางกลที่ Mechanical Seal</p>
+<h2 id="h-wear-ring-clearance-เคสปั๊ม-825-m-h-ที่เสียพลังงาน-167-kw">Wear Ring Clearance: เคสปั๊ม 825 m³/h ที่เสียพลังงาน 167 kW</h2>
+<p>ปัจจัยที่ทำให้ Efficiency ตกตามเวลาชัดที่สุดคือ Wear Ring Clearance (ระยะห่างวงแหวนกันสึก) ที่กว้างขึ้น ทำให้ของไหลรั่วย้อนจากด้านจ่ายกลับด้านดูด (Internal Recirculation Loss) ในระบบปั๊มขนาดใหญ่ที่มีอัตราการไหล ณ จุดใช้งาน 825 m³/h ผลทดสอบหลังใช้งาน 3 ปีให้ตัวเลขดังนี้</p>
+<div class="tblwrap"><table><thead><tr><th>สภาพปั๊ม</th><th>กำลังไฟฟ้า</th><th>หมายเหตุ</th></tr></thead><tbody><tr><td>ปั๊มใหม่ (New Condition Datum)</td><td>2,150 kW</td><td>ค่าอ้างอิงก่อนสึก</td></tr><tr><td>Wear Ring สึก (Worn Condition)</td><td>2,300 kW</td><td>ใช้มากกว่าปั๊มใหม่ 150 kW</td></tr><tr><td>Pump Net Power Loss</td><td>150 kW</td><td>พลังงานที่หายไปที่ตัวปั๊ม</td></tr><tr><td>พลังงานไฟฟ้าสูญเสียสุทธิ <code>150 kW / 0.90</code></td><td>167 kW</td><td>คิด Efficiency มอเตอร์ 90%</td></tr></tbody></table></div>
+<p>ตัวเลข 167 kW ไม่ใช่ค่าที่คิดเผื่อไว้ แต่คือกำลังที่จ่ายทิ้งไปทุกชั่วโมงที่ปั๊มเดินจนกว่าจะยกซ่อม ซึ่งคิดเป็นมูลค่าความเสียหายหลายแสนดอลลาร์ต่อปี</p>
+<p>ขั้นตอนการประเมินและการยกซ่อมทำได้สามข้อ:</p>
+<ol><li>ติดตั้ง Calibrated Pressure Gauge ที่ผ่านการสอบเทียบทั้งด้านดูดและด้านจ่าย เพื่อประเมิน Head-Flow หรือตรวจจาก Shut-off Head</li><li>คำนวณพลังงานที่เสียไปโดยเทียบจุดทำงานจริงกับ Factory Performance Curve</li><li>ปรับ Wear Ring Clearance กลับสู่ค่ามาตรฐานตาม API 610 หรือคู่มือผู้ผลิต เพื่อดึง Efficiency กลับคืนและได้ 167 kW คืนมา</li></ol>
+<h2 id="h-vfd-ประหยัดพลังงานได้จริง-แต่มีเงื่อนไขที่ต้องจ่าย">VFD ประหยัดพลังงานได้จริง แต่มีเงื่อนไขที่ต้องจ่าย</h2>
+<p>VFD (Variable Frequency Drive, ตัวปรับความเร็วรอบ) เป็นทางเลือกหลักในการลดค่าพลังงาน แต่ในมุมมองของวิศวกรความน่าเชื่อถือ ต้องบันทึกความเสี่ยงอีกด้านลงใน LCC ตั้งแต่ขั้นเลือกมอเตอร์</p>
+<div class="tblwrap"><table><thead><tr><th>ประเด็นความเสี่ยง</th><th>ผลต่อมอเตอร์และระบบ</th><th>ข้อกำหนดแก้ไข</th><th>ผลต่อ LCC</th></tr></thead><tbody><tr><td>Non-sinusoidal Output Voltage (รูปคลื่นไม่เป็นซายน์)</td><td>ความร้อนสะสมในขดลวดมอเตอร์สูงขึ้นถึง 40% เมื่อเทียบกับแหล่งจ่ายไฟซายน์</td><td>De-rating มอเตอร์ 10%–15% สำหรับมอเตอร์ขนาดใหญ่</td><td>ต้องใช้ Frame Size ใหญ่ขึ้น ราคาซื้อเริ่มต้นสูงขึ้น</td></tr><tr><td>Stray Motor Currents (กระแสไหลในเพลา)</td><td>Electric Discharge ผ่าน Rolling Elements ทำ Fluting บน Bearing</td><td>ฉนวนกันกระแสที่ Bearing Outer Ring และ Rotor Grounding</td><td>กัน Bearing เสียก่อนกำหนด ลด Unscheduled Maintenance</td></tr><tr><td>Harmonics และ Voltage Reflection</td><td>Voltage Spike ในสายทำลายฉนวนขดลวด</td><td>จำกัดความยาวสาย VFD ถึงมอเตอร์ที่ 35–65 ฟุต (10–20 เมตร)</td><td>ลดโอกาสมอเตอร์ไหม้กะทันหัน</td></tr><tr><td>Input Filter ตามข้อกำหนดระบบไฟ</td><td>แรงดันตก 5%–10% มอเตอร์เดินที่ 90%–95% ของพิกัด</td><td>เพิ่ม De-rating และวางแผนระบบระบายความร้อน</td><td>ต้องเผื่อขนาดมอเตอร์และ Cooling ตั้งแต่ต้น</td></tr></tbody></table></div>
+<p>ทางออกคือระบุ <strong>Inverter-resistant Motor</strong> ควบคู่กับการป้องกัน Bearing อย่างถูกวิธี การประหยัด kWh จึงไม่ถูกกลืนด้วยค่า Bearing และค่า Seal ที่เปลี่ยนบ่อยขึ้น</p>
+<h2 id="h-mtbf-ตัวเลขเดียวที่บอกว่า-lcc-จะลดได้แค่ไหน">MTBF: ตัวเลขเดียวที่บอกว่า LCC จะลดได้แค่ไหน</h2>
+<p>MTBF (Mean Time Between Failures, ระยะเวลาเฉลี่ยก่อนการเสียแต่ละครั้ง) เป็นดัชนีที่บอกเสถียรภาพของเครื่องจักรหมุนได้ชัดที่สุด โรงงานที่ยังเป็น Repair-Focus จะมี MTBF อยู่ที่ 1.1 · 2.7 · 3.9 ปี ขณะที่ Best-in-Class ทำได้ 8.6 ปี</p>
+<p>ถ้าคิดแบบง่ายด้วย <code>N = 1 / MTBF</code> โดย MTBF นับเป็นปี ปั๊มที่ MTBF 1.1 ปีจะเสียประมาณ 0.9 ครั้งต่อปี ส่วนปั๊มที่ 8.6 ปีจะเหลือประมาณ 0.12 ครั้งต่อปี ต่างกันเกือบ 8 เท่าตัวในจำนวนงานซ่อม และผลต่างนั้นคูณกับต้นทุนยกซ่อมต่อครั้งในหัวข้อก่อนหน้าโดยตรง นี่คือเหตุผลที่ MTBF เป็นตัวชี้ LCC ไม่ใช่ดัชนีลอย ๆ</p>
+<h2 id="h-มาตรฐานปั๊มและการติดตั้ง-จุดที่-mtbf-ถูกกำหนด">มาตรฐานปั๊มและการติดตั้ง: จุดที่ MTBF ถูกกำหนด</h2>
+<p>ปั๊มมาตรฐาน ANSI B73 ออกแบบสำหรับงานทั่วไปในอุตสาหกรรมเคมีโดยเน้นราคาจัดซื้อต่ำ ส่วน API 610 ออกแบบเพื่อโรงกลั่นและปิโตรเคมีที่ต้องการความน่าเชื่อถือสูง ความต่างไม่ใช่แค่ราคา แต่คือรายการต่อไปนี้</p>
+<div class="tblwrap"><table><thead><tr><th>หัวข้อ</th><th>Standard ANSI B73</th><th>Heavy-Duty API 610</th></tr></thead><tbody><tr><td>Corrosion Allowance</td><td>ต่ำ ตามสภาวะทั่วไป</td><td>เผื่อการกัดกร่อนขั้นต่ำ 1/8 นิ้ว (3 mm)</td></tr><tr><td>Permissible Nozzle Loads</td><td>รับแรงเค้นและแรงบิดจากท่อได้ต่ำ</td><td>รับ Nozzle Load ได้สูงกว่ามาก</td></tr><tr><td>Stuffing Box</td><td>เล็ก จำกัดการระบายความร้อนของ Seal</td><td>Big Bore ระบายความร้อน Seal ได้ดี</td></tr><tr><td>Wear Rings</td><td>มักไม่มี หรือมีเฉพาะด้านหน้า</td><td>มีทั้งด้านหน้าและด้านหลัง แบบถอดเปลี่ยนได้</td></tr><tr><td>Mounting Type</td><td>Foot Mount</td><td>Centerline Mount ลด Thermal Misalignment</td></tr><tr><td>Bearing Housing Seals</td><td>Lip Seal หรือวงแหวนกันฝุ่นพื้นฐาน</td><td>Labyrinth Seal หรือ Magnetic Seal</td></tr><tr><td>Bearing Style &amp; Rating</td><td>Single row, Light-Medium Duty</td><td>Duplex 40° Angular Contact, L10h Life มากกว่า 25,000 ชั่วโมง</td></tr></tbody></table></div>
+<p>สำหรับโรงงานที่ใช้ปั๊ม ANSI อยู่แล้ว การยกระดับเป็น Upgraded Medium Duty หรือ ANSI Plus เป็นทางเลือกที่คุ้มกว่าเปลี่ยนทั้งโรงงาน เพราะแก้ที่ Power End ให้เป็นระบบปิด (Sealed Power End) ด้วย Magnetic Shaft Seals แทน Lip Seals, Expansion Chamber แทน Breather, Magnetic Oil Plug ดักเศษโลหะในอ่างน้ำมัน และ Sight Window แทน Oiler</p>
+<p>การติดตั้งกำหนด MTBF พอ ๆ กับตัวปั๊ม ข้อมูลจากหน้างานพบว่า MTBF ที่สั้นลงส่วนใหญ่มาจากการติดตั้งและงานท่อ ไม่ใช่ข้อบกพร่องจากโรงงานผู้ผลิต</p>
+<div class="tblwrap"><table><thead><tr><th>วิธีจัดศูนย์เพลา</th><th>ความแม่นยำ</th></tr></thead><tbody><tr><td>Visual / Straightedge</td><td>4.0 mils</td></tr><tr><td>Dial Indicator</td><td>0.4 mils</td></tr><tr><td>Laser-Optic</td><td>0.04 mils (0.001 mm)</td></tr></tbody></table></div>
+<ul><li><strong>Baseplate &amp; Grouting:</strong> ใช้ Epoxy Grout กับ Pre-grouted Baseplate ขจัดช่องอากาศ (Zero Voids) ใต้ฐานปั๊ม ลดต้นทุนการติดตั้งหน้างานลงได้ 40%–50% และกัน Vibration Resonance</li><li><strong>Flange Levelness:</strong> ความเอียงของหน้าแปลนจ่ายสองแนวฉากไม่เกิน 0.001 นิ้ว/ฟุต (ประมาณ 0.1 mm/m)</li><li><strong>Parallelism:</strong> ความไม่ขนานระหว่างหน้าแปลนท่อกับหน้าแปลนปั๊มไม่เกิน 0.010 นิ้ว (0.25 mm) ที่ผิวประเก็น</li><li><strong>Shaft Deflection:</strong> ค่าเบี่ยงเบนของเพลาขณะขันน็อตหน้าแปลนไม่เกิน 0.002 นิ้ว (0.05 mm) TIR</li><li><strong>Field-fit ท่อ 10–15 ฟุต (3–5 เมตร) สุดท้าย</strong> ให้ทำหลังเท Grout และจัดศูนย์ปั๊มเสร็จแล้ว พร้อม Drop-out Spool ที่ท่อดูดสำหรับใส่ Temporary Strainer และต้องถอดออกเมื่อผ่านช่วง Start-up</li><li><strong>Axially Split Case:</strong> แรงเค้นจากท่อที่เกินมาตรฐานทำให้ Casing บิดตัว (Warping) จนรั่วที่ Horizontal Split Flange</li></ul>
+<h2 id="h-bearing-seal-และวัสดุ-ข้อกำหนดที่ซื้อความน่าเชื่อถือได้">Bearing, Seal และวัสดุ: ข้อกำหนดที่ซื้อความน่าเชื่อถือได้</h2>
+<p>น้ำปนเปื้อนในน้ำมันหล่อลื่นเพียงเล็กน้อยทำลายฟิล์มน้ำมันและลด Fatigue Life ของ Bearing ทันที ข้อมูลจากงานวิจัย Rolling Four-Ball ที่ Hertzian Stress 8.6 GPa ให้ผลดังนี้</p>
+<div class="tblwrap"><table><thead><tr><th>น้ำปนเปื้อนในน้ำมัน (%)</th><th>Fatigue Life ลดลง (%)</th></tr></thead><tbody><tr><td>0.002</td><td>48</td></tr><tr><td>0.014</td><td>54</td></tr><tr><td>3.0</td><td>78</td></tr><tr><td>6.0</td><td>83</td></tr></tbody></table></div>
+<p>Squalene ที่มีน้ำปนเปื้อน 0.01% ก็ลด Fatigue Life ลง 32%–43% แล้วที่แรงเค้น 6.34–8.95 GPa</p>
+<ul><li><strong>Cage:</strong> ห้ามใช้ Polyamide Cage (Suffix P) ในงานเดินต่อเนื่องเพราะรับอุณหภูมิได้ไม่เกิน 100 °C และเมื่อเสื่อมจะไม่แสดงสัญญาณบน Vibration Analyzer ทำให้ Bearing พังกะทันหัน ใช้ Machined Brass (M) หรือ Stamped Steel (J) เท่านั้น</li><li><strong>ความหนืด:</strong> คุม <code>kappa = nu / nu1 &gt; 1.5</code> โดย nu คือความหนืดจริง ณ อุณหภูมิทำงาน Rolling Element Bearing ใช้ ISO VG 68 ส่วน Sleeve Bearing ใช้ ISO VG 32 ถ้าเรือนเดียวมีทั้งสองแบบ ให้ใช้น้ำมันสังเคราะห์ PAO หรือ Diester ISO VG 32 หรือ 46</li><li><strong>Dry-Sump Oil Mist:</strong> ลดอุณหภูมิสะสมใน Bearing ได้ 10–15 °C และสร้างแรงดันบวกกันสิ่งปนเปื้อน มอเตอร์ TEFC ใช้แบบ Through-flow ได้โดยไม่ต้องดัดแปลงภายใน</li><li><strong>Seal Flush Plan:</strong> Plan 23 ใช้ Pumping Screw หมุนเวียนของไหลในห้อง Seal ผ่าน Heat Exchanger ซึ่งเหนือกว่า Pumping Ring อย่างชัดเจน และประหยัดน้ำหล่อเย็น ส่วน Plan 32 เหมาะกับของไหลที่มีของแข็งเจือปนสูงแต่เพิ่มต้นทุนปรับสภาพของไหล</li><li><strong>Cassette Seal + Telescoping Shaft Sleeve:</strong> ตั้งระยะกดหน้า Seal ได้แม่นยำ ลด Manual Setting Error</li><li><strong>DuPont Vespel CR-6100:</strong> วัสดุคอมโพสิตคาร์บอนไฟเบอร์ใช้แทนโลหะใน Wear Rings, Throat Bushings และ Line Shaft Bearings ทำให้ลด Clearance ลงได้มากกว่า 50% โดยไม่เสี่ยง Seizure จึงลด Internal Recirculation และแรงสั่นสะเทือนทางไฮดรอลิก</li></ul>
+<h2 id="h-bad-actor-program-และกฎ-fatal-flaw-ในการเลือกอะไหล่">Bad Actor Program และกฎ Fatal Flaw ในการเลือกอะไหล่</h2>
+<p>ในโรงงานที่มีปั๊มหลายร้อยเครื่อง ไม่มีงบพอจะดูแลทุกตัวเท่ากัน หลัก Pareto (กฎ 80/20) ใช้ได้ผลคือ <strong>ปั๊มเพียง 7% ของโรงงานเป็นต้นเหตุของงบประมาณซ่อมบำรุงถึง 60% ของงบปั๊มทั้งหมด</strong> เกณฑ์ระบุ Bad Actor คือ ล้มเหลวมากกว่า 3 ครั้งในรอบ 12 เดือน, ขัดข้องแล้วทำให้กระบวนการผลิตหยุด (Plant Shutdown) หรือมีค่าซ่อมสะสมต่อปีสูงเกินเกณฑ์</p>
+<p>ขั้นตอนปรับปรุงกลุ่มนี้เริ่มจาก Repair Procedure ที่ระบุขั้นตอน พิกัด และค่าแรงบิดขันแน่น พร้อม Shop Checklist ซึ่งมีตัวเลขควบคุมที่ตรวจได้จริง</p>
+<ul><li>Vane Dimensions ณ ทางออกใบพัดต้องเท่ากันทุกใบภายใน 0.08 นิ้ว (2 mm) กัน Hydraulic Unbalance</li><li>ทางเดินของไหลในใบพัดกระจายตัวสมดุลรอบแกนเพลา และ Balance Holes ต้องไม่ถูกอุดตัน</li><li>Vane Tip Clearance ของ High Energy Pump ไม่ต่ำกว่า 4% สำหรับ Diffuser Pump และไม่ต่ำกว่า 6% สำหรับ Volute Pump โดยนิยาม High Energy Pump คือ Head เกิน 900 ฟุต (ประมาณ 275 เมตร) และ Specific Speed ต่ำกว่า 1,300</li><li>ปั๊มวิกฤตติดตั้ง Continuous Monitoring และ Automatic Shutdown for Loss of Flow</li></ul>
+<p>การเลือกอะไหล่ Non-OEM ใช้ Audit Checklist 12 ข้อ แต่มีสองข้อที่เป็น <strong>Fatal Flaw</strong> คือข้อ 3 อะไหล่ผลิตจาก Original Engineering Drawings จริงหรือคัดลอกจากชิ้นส่วน OEM และข้อ 6 โลหะวิทยา (Metallurgy) เหมือนชิ้นส่วนเดิมหรือไม่ หากสอบตกข้อใดข้อหนึ่ง ห้ามจัดซื้อ เพราะพิกัดที่คลาดเคลื่อนเพียงเล็กน้อยจะทำลายชิ้นส่วนอื่นและดึง MTBF ลงทั้งระบบ</p>
+<p>สรุปกรอบการตัดสินใจเพื่อลด LCC:</p>
+<ol><li>เปลี่ยนจาก Repair Focus เป็น Reliability Focus และใช้ LCC เป็นเกณฑ์ตัดสินใจจัดซื้อ</li><li>เลือก API 610 สำหรับงานวิกฤต หรืออัปเกรดปั๊ม ANSI เป็น ANSI Plus เพื่อปิดจุดอ่อนที่ Bearing Housing</li><li>ติดตั้งด้วย Epoxy Grout, Laser-Optic Alignment ที่ 0.04 mils และขจัด Pipe Stress</li><li>ปกป้อง Bearing และ Seal ด้วยการคุมน้ำในน้ำมัน, ห้าม Cage Polyamide, คุม <code>kappa &gt; 1.5</code>, ใช้ Pumping Screw ใน Plan 23 และอัปเกรดส่วนสึกหรอด้วย Vespel CR-6100</li><li>ขับเคลื่อน Bad Actor Program กับปั๊ม 7% แรก และใช้กฎ Fatal Flaw คัดอะไหล่</li></ol>
+<h2 id="h-ภาพอธิบาย-13-หน้า">ภาพอธิบาย 13 หน้า</h2>
+<p>ตัวเลขในตารางข้างต้นจะเห็นภาพชัดขึ้นเมื่อดูเป็นลำดับ ตั้งแต่บิลค่าซ่อมที่ยาวกว่ามูลค่าปั๊ม ไปจนถึงพลังงานที่ซ่อนอยู่ใน Wear Ring Clearance</p>
+<figure class="fig"><img src="img/pump-system-lcc/p01.jpg" alt="ภาพอธิบายหน้า 1: ปั๊มราคาถูกกับบิลค่าซ่อมที่ยาวกว่ามูลค่าปั๊ม" loading="lazy"><figcaption>ภาพอธิบายหน้า 1: ปั๊มราคาถูกกับบิลค่าซ่อมที่ยาวกว่ามูลค่าปั๊ม</figcaption></figure>
+<figure class="fig"><img src="img/pump-system-lcc/p02.jpg" alt="ภาพอธิบายหน้า 2: ช่างกับวิศวกรเปลี่ยนกรอบคิดจาก Repair Focus เป็น Reliability Focus" loading="lazy"><figcaption>ภาพอธิบายหน้า 2: ช่างกับวิศวกรเปลี่ยนกรอบคิดจาก Repair Focus เป็น Reliability Focus</figcaption></figure>
+<figure class="fig"><img src="img/pump-system-lcc/p03.jpg" alt="ภาพอธิบายหน้า 3: ห้าองค์ประกอบของ LCC ตั้งแต่ราคาซื้อจนถึงค่าซ่อมนอกแผนใน 15–20 ปี" loading="lazy"><figcaption>ภาพอธิบายหน้า 3: ห้าองค์ประกอบของ LCC ตั้งแต่ราคาซื้อจนถึงค่าซ่อมนอกแผนใน 15–20 ปี</figcaption></figure>
+<figure class="fig"><img src="img/pump-system-lcc/p04.jpg" alt="ภาพอธิบายหน้า 4: Mechanical Seal เป็น 70% ของเหตุปั๊มขัดข้อง กับต้นทุนยกซ่อม $5,600 ถึง $10,287 ต่อครั้ง" loading="lazy"><figcaption>ภาพอธิบายหน้า 4: Mechanical Seal เป็น 70% ของเหตุปั๊มขัดข้อง กับต้นทุนยกซ่อม $5,600 ถึง $10,287 ต่อครั้ง</figcaption></figure>
+<figure class="fig"><img src="img/pump-system-lcc/p05.jpg" alt="ภาพอธิบายหน้า 5: MTBF 12 เดือนเทียบกับ 18 เดือน และส่วนต่างค่าใช้จ่าย $2,500 ต่อปีต่อเครื่อง" loading="lazy"><figcaption>ภาพอธิบายหน้า 5: MTBF 12 เดือนเทียบกับ 18 เดือน และส่วนต่างค่าใช้จ่าย $2,500 ต่อปีต่อเครื่อง</figcaption></figure>
+<figure class="fig"><img src="img/pump-system-lcc/p06.jpg" alt="ภาพอธิบายหน้า 6: Operating Point ที่จุดตัด H-Q Curve กับ System-Head Curve และตำแหน่ง BEP" loading="lazy"><figcaption>ภาพอธิบายหน้า 6: Operating Point ที่จุดตัด H-Q Curve กับ System-Head Curve และตำแหน่ง BEP</figcaption></figure>
+<figure class="fig"><img src="img/pump-system-lcc/p07.jpg" alt="ภาพอธิบายหน้า 7: Throttling Valve ที่ทิ้งพลังงานไว้ที่วาล์ว เทียบกับ Impeller Trim และ VFD" loading="lazy"><figcaption>ภาพอธิบายหน้า 7: Throttling Valve ที่ทิ้งพลังงานไว้ที่วาล์ว เทียบกับ Impeller Trim และ VFD</figcaption></figure>
+<figure class="fig"><img src="img/pump-system-lcc/p08.jpg" alt="ภาพอธิบายหน้า 8: Wear Ring Clearance ที่กว้างขึ้นดันกำลังจาก 2,150 kW เป็น 2,300 kW" loading="lazy"><figcaption>ภาพอธิบายหน้า 8: Wear Ring Clearance ที่กว้างขึ้นดันกำลังจาก 2,150 kW เป็น 2,300 kW</figcaption></figure>
+<figure class="fig"><img src="img/pump-system-lcc/p09.jpg" alt="ภาพอธิบายหน้า 9: VFD กับ Bearing Fluting จาก Stray Current และขีดจำกัดความยาวสาย 10–20 เมตร" loading="lazy"><figcaption>ภาพอธิบายหน้า 9: VFD กับ Bearing Fluting จาก Stray Current และขีดจำกัดความยาวสาย 10–20 เมตร</figcaption></figure>
+<figure class="fig"><img src="img/pump-system-lcc/p10.jpg" alt="ภาพอธิบายหน้า 10: Centerline Mount ของ API 610 เทียบกับ Foot Mount ของ ANSI และ Thermal Misalignment" loading="lazy"><figcaption>ภาพอธิบายหน้า 10: Centerline Mount ของ API 610 เทียบกับ Foot Mount ของ ANSI และ Thermal Misalignment</figcaption></figure>
+<figure class="fig"><img src="img/pump-system-lcc/p11.jpg" alt="ภาพอธิบายหน้า 11: Laser-Optic Alignment 0.04 mils เทียบกับ Dial Indicator 0.4 mils และ Straightedge 4.0 mils" loading="lazy"><figcaption>ภาพอธิบายหน้า 11: Laser-Optic Alignment 0.04 mils เทียบกับ Dial Indicator 0.4 mils และ Straightedge 4.0 mils</figcaption></figure>
+<figure class="fig"><img src="img/pump-system-lcc/p12.jpg" alt="ภาพอธิบายหน้า 12: น้ำ 0.002% ในน้ำมันลด Fatigue Life 48% และ Cage Polyamide ที่ซ่อนอาการสั่นสะเทือน" loading="lazy"><figcaption>ภาพอธิบายหน้า 12: น้ำ 0.002% ในน้ำมันลด Fatigue Life 48% และ Cage Polyamide ที่ซ่อนอาการสั่นสะเทือน</figcaption></figure>
+<figure class="fig"><img src="img/pump-system-lcc/p13.jpg" alt="ภาพอธิบายหน้า 13: ปั๊ม 7% ของโรงงานที่ใช้งบซ่อม 60% และคำถาม Fatal Flaw 12 ข้อของอะไหล่ Non-OEM" loading="lazy"><figcaption>ภาพอธิบายหน้า 13: ปั๊ม 7% ของโรงงานที่ใช้งบซ่อม 60% และคำถาม Fatal Flaw 12 ข้อของอะไหล่ Non-OEM</figcaption></figure>
+<h2 id="h-คำถามที่พบบ่อย">คำถามที่พบบ่อย</h2>
+<h3>ปั๊มราคาถูกกว่าแต่ MTBF ต่ำกว่า คุ้มหรือไม่</h3>
+<p>ไม่คุ้มเมื่อคิดทั้งอายุ ปั๊มที่ MTBF 1.1–3.9 ปี เสียปีละหลายครั้ง และต้นทุนยกซ่อมต่อครั้งอยู่ที่ $5,600 สำหรับปั๊มเฉลี่ย 29 hp ถึง $10,287 สำหรับ 73 hp การยืด MTBF จาก 12 เป็น 18 เดือนเพียงอย่างเดียวก็หลีกเลี่ยงค่าซ่อมได้ $2,500 ต่อปีต่อเครื่อง ซึ่งมากกว่าส่วนต่างราคาที่ต้องจ่ายตอนซื้อ</p>
+<h3>LCC ควรคิดช่วงอายุกี่ปี</h3>
+<p>ใช้ 15–20 ปี ซึ่งเป็นช่วงอายุใช้งานจริงของปั๊มในงานกระบวนการ ตัวเลขราคาซื้อจะกลายเป็นสัดส่วนเล็กที่สุดเมื่อคิดถึงช่วงนี้ เพราะค่าพลังงานและค่าซ่อมนอกแผนสะสมทุกปี ปั๊มที่ Efficiency ตกเพราะ Wear Ring Clearance กว้างขึ้นอาจกินกำลังเพิ่มถึง 167 kW ตลอดเวลาที่เดิน</p>
+<h3>งบจำกัดควรเริ่มจากจุดไหนก่อน</h3>
+<p>เริ่มจาก Bad Actor Program เพราะปั๊ม 7% กินงบซ่อมถึง 60% จากนั้นจึงไล่ที่ต้นเหตุอันดับหนึ่งคือ Mechanical Seal (70% ของเหตุขัดข้อง) และปิดช่องพลังงานด้วยการตรวจ Wear Ring Clearance เทียบกับ Factory Performance Curve การแก้สามจุดนี้ให้ผลตอบแทนเร็วที่สุดโดยไม่ต้องเปลี่ยนปั๊มทั้งโรงงาน</p>
+<h2 id="h-แหล่งอ้างอิง">แหล่งอ้างอิง</h2>
+<ul><li>API 610 / ISO 13709 — ข้อกำหนด Centerline Mount, Corrosion Allowance, Big Bore Stuffing Box และ L10h Life ของ Bearing</li><li>ANSI/ASME B73 — ข้อกำหนดปั๊มมาตรฐาน ANSI และแนวทาง Upgraded Medium Duty / ANSI Plus (Sealed Power End)</li><li>Grunberg &amp; Scott — ผลของน้ำปนเปื้อนใน Lubricant ต่อ Fatigue Life ของ Bearing (Rolling Four-Ball, 8.6 GPa)</li><li>คู่มือเชิงวิศวกรรม: รายงานเชิงกลยุทธ์การลดต้นทุนตลอดอายุการใช้งานของระบบปั๊มและการยกระดับค่า MTBF (ชุดเดียวกับภาพอธิบาย 13 หน้าในบทความนี้)</li></ul>
+<figure class="poster"><a href="img/pump-system-lcc.jpg" target="_blank" rel="noopener"><img src="img/pump-system-lcc.jpg" alt="โปสเตอร์สรุป: LCC ของระบบปั๊ม: ทำไมปั๊มราคาถูกถึงแพงที่สุดเมื่อคิดทั้งอายุ" loading="lazy"></a><figcaption>โปสเตอร์สรุปบทความ — คลิกเพื่อเปิดรูปเต็ม</figcaption></figure>
+<!-- /prose -->
+<div class="authorbox">
+<div class="av">ป</div>
+<div>
+<h4>ปฏิภาณ สุขเสงี่ยม</h4>
+<p>Product Manager — EPS, Siamraj Public Company Limited — เขียนจากงานเลือกปั๊มและแก้ปัญหาหน้างานจริง</p>
+</div></div>
+<div class="cta-art">
+<h3>ให้ทีมวิศวกรช่วยตรวจระบบคุณไหม</h3>
+<p>ส่งข้อมูลท่อดูด ระดับน้ำ และอัตราการไหลมาให้ทีมวิศวกร FlowCore ตรวจ NPSH กับจุดทำงานให้ — ตอบกลับภายในวันทำการ</p>
+<a class="btn-art" href="../index.html#contact">ขอใบเสนอราคา</a>
+<a class="alt" href="../selector.html">ลองเลือกปั๊มเอง</a>
+</div>
+<div class="tags"><span>LCC</span><span>Life Cycle Cost</span><span>Energy</span><span>MTBF</span><span>Total Cost of Ownership</span><span>เลือกปั๊ม &amp; Hydraulics</span></div>
+</article>
+<aside class="toc"><b>ในบทความนี้</b><a href="#h-lcc-คืออะไร-และทำไมราคาซื้อจึงเป็นก้อนเล็กที่สุด">LCC คืออะไร และทำไมราคาซื้อจึงเป็นก้อนเล็กที่สุด</a><a href="#h-ค่าซ่อมนอกแผนกับ-mechanical-seal-ต้นทุนที่-70-ของเหตุเสีย">ค่าซ่อมนอกแผนกับ Mechanical Seal: ต้นทุนที่ 70% ของเหตุเสีย</a><a href="#h-พลังงานเป็นก้อนใหญ่ที่สุด-operating-point-กับ-bep">พลังงานเป็นก้อนใหญ่ที่สุด: Operating Point กับ BEP</a><a href="#h-wear-ring-clearance-เคสปั๊ม-825-m-h-ที่เสียพลังงาน-167-kw">Wear Ring Clearance: เคสปั๊ม 825 m³/h ที่เสียพลังงาน 167 kW</a><a href="#h-vfd-ประหยัดพลังงานได้จริง-แต่มีเงื่อนไขที่ต้องจ่าย">VFD ประหยัดพลังงานได้จริง แต่มีเงื่อนไขที่ต้องจ่าย</a><a href="#h-mtbf-ตัวเลขเดียวที่บอกว่า-lcc-จะลดได้แค่ไหน">MTBF: ตัวเลขเดียวที่บอกว่า LCC จะลดได้แค่ไหน</a><a href="#h-มาตรฐานปั๊มและการติดตั้ง-จุดที่-mtbf-ถูกกำหนด">มาตรฐานปั๊มและการติดตั้ง: จุดที่ MTBF ถูกกำหนด</a><a href="#h-bearing-seal-และวัสดุ-ข้อกำหนดที่ซื้อความน่าเชื่อถือได้">Bearing, Seal และวัสดุ: ข้อกำหนดที่ซื้อความน่าเชื่อถือได้</a><a href="#h-bad-actor-program-และกฎ-fatal-flaw-ในการเลือกอะไหล่">Bad Actor Program และกฎ Fatal Flaw ในการเลือกอะไหล่</a><a href="#h-ภาพอธิบาย-13-หน้า">ภาพอธิบาย 13 หน้า</a><a href="#h-คำถามที่พบบ่อย">คำถามที่พบบ่อย</a><a href="#h-แหล่งอ้างอิง">แหล่งอ้างอิง</a><div class="peers"><b>บทความในหมวดเดียวกัน</b><a href="pump-operating-efficiency.html">เพิ่มประสิทธิภาพปั๊มทั้งระบบ: จุดที่เสียไฟจริงและวิธีดึงกลับ</a><a href="hydraulic-selection-reliability.html">เลือกคุณสมบัติทางชลศาสตร์เพื่อยืดอายุปั๊ม: BEP, NPSH และสภาวะวิกฤต</a></div></aside>
+</div>
+<section class="related"><div class="wrap"><h2>บทความที่เกี่ยวข้อง</h2><div class="rel-grid"><a class="relcard" href="hydraulic-selection-reliability.html"><span>เลือกปั๊ม &amp; Hydraulics</span><b>เลือกคุณสมบัติทางชลศาสตร์เพื่อยืดอายุปั๊ม: BEP, NPSH และสภาวะวิกฤต</b></a><a class="relcard" href="pump-operating-efficiency.html"><span>เลือกปั๊ม &amp; Hydraulics</span><b>เพิ่มประสิทธิภาพปั๊มทั้งระบบ: จุดที่เสียไฟจริงและวิธีดึงกลับ</b></a><a class="relcard" href="npsh-cavitation-prevention.html"><span>NPSH &amp; Cavitation</span><b>Cavitation ใน Centrifugal Pump: อ่าน NPSHA ให้ถูกก่อนฟองไอจะกัด Impeller</b></a></div></div></section>
+
+<footer>
+  <div class="wrap">
+    <div class="fbottom" style="border-top:1px solid var(--line);margin-top:40px;padding:22px 0;font-size:13px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px">
+      <span>© 2026 Siamraj Public Company Limited · FlowCore</span>
+      <span>ตัวเลขเส้นโค้งอ้างอิงจากผลทดสอบผู้ผลิต · ควรยืนยันด้วยโปรแกรมเลือกปั๊ม</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

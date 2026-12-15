@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>เพิ่มประสิทธิภาพปั๊มทั้งระบบ: จุดที่เสียไฟจริงและวิธีดึงกลับ | Pump Guru — FlowCore</title>
+<meta name="description" content="ปั๊มกลุ่มวิกฤตเพียง 7% ของปั๊มทั้งโรงงาน กินงบซ่อมบำรุงถึง 60% และการจัดการจุดทำงานให้ตรง BEP ดันค่า MTBF ขึ้นไปได้ถึง 8.6 ปี บทความนี้ชี้จุดที่เสียไฟจริงและวิธีดึงประสิทธิภาพกลับทั้งระบบ">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+<style>
+.art-hero{padding:44px 0 8px;background:linear-gradient(180deg,#F4F7F9 0%,#fff 100%);border-bottom:1px solid var(--line)}
+.art-hero .eyebrow{display:inline-block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--aqua);font-weight:600;margin-bottom:12px}
+.art-hero h1{font-size:clamp(26px,3.4vw,40px);line-height:1.28;max-width:900px;color:var(--navy)}
+.art-meta{display:flex;flex-wrap:wrap;gap:18px;margin-top:18px;font-size:13px;color:var(--muted)}
+.art-meta .pill{background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-weight:600;color:var(--navy)}
+.crumb{font-size:13px;color:var(--muted);padding:16px 0 0}
+.crumb a{color:var(--blue)}
+.art-wrap{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:48px;padding:36px 0 64px;align-items:start}
+@media(max-width:900px){.art-wrap{grid-template-columns:1fr;gap:24px} aside.toc{display:none}}
+article.prose{min-width:0;max-width:760px;font-size:16.5px}
+article.prose h2{margin:38px 0 14px;font-size:clamp(20px,2.2vw,26px);line-height:1.35;color:var(--navy);scroll-margin-top:90px}
+article.prose h3{margin:26px 0 10px;font-size:18px;color:var(--navy)}
+article.prose p{margin:0 0 16px}
+article.prose>p:first-of-type{font-size:17.5px;background:#F4F7F9;border-left:3px solid var(--aqua);padding:16px 20px;border-radius:0 4px 4px 0}
+article.prose ul,article.prose ol{margin:0 0 18px 22px}
+article.prose li{margin-bottom:8px}
+article.prose blockquote{margin:0 0 18px;padding:12px 18px;border-left:3px solid var(--blue-brand);background:#F4F7F9;color:#33475a}
+article.prose code{font-family:"IBM Plex Mono",monospace;font-size:.92em;background:#EEF3F7;padding:1px 6px;border-radius:3px}
+article.prose pre{background:#0F2233;color:#E8F0F6;padding:16px;border-radius:5px;overflow-x:auto;margin:0 0 18px}
+article.prose pre code{background:none;color:inherit;padding:0}
+.tblwrap{overflow-x:auto;max-width:100%;margin:0 0 22px;border:1px solid var(--line);border-radius:5px}
+article.prose table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:420px}
+article.prose th{background:var(--navy);color:#fff;text-align:left;padding:10px 14px;font-weight:600}
+article.prose td{padding:9px 14px;border-top:1px solid var(--line)}
+article.prose tbody tr:nth-child(even){background:#FAFCFD}
+aside.toc{position:sticky;top:96px;font-size:13.5px;border-left:1px solid var(--line);padding-left:18px}
+aside.toc b{display:block;margin-bottom:10px;color:var(--navy);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+aside.toc a{display:block;padding:5px 0;color:var(--muted);line-height:1.45;border-left:2px solid transparent;padding-left:10px;margin-left:-12px}
+aside.toc a:hover{color:var(--blue);border-left-color:var(--aqua)}
+.authorbox{margin:40px 0 0;padding:20px;border:1px solid var(--line);border-radius:6px;background:#fff;display:flex;gap:16px;align-items:flex-start}
+.authorbox .av{flex:0 0 52px;height:52px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:18px}
+.authorbox h4{font-size:15px;color:var(--navy);margin-bottom:4px}
+.authorbox p{font-size:13.5px;color:var(--muted);margin:0}
+.cta-art{margin:36px 0 0;padding:26px;border-radius:6px;background:var(--navy);color:#fff}
+.cta-art h3{color:#fff;margin:0 0 8px;font-size:20px}
+.cta-art p{color:#C9D6E2;font-size:14.5px;margin:0 0 16px}
+.cta-art .btn-art{display:inline-flex;align-items:center;height:42px;padding:0 20px;border-radius:4px;background:var(--aqua);color:#fff;font-weight:600;font-size:14.5px;margin-right:10px}
+.cta-art a.alt{color:#fff;text-decoration:underline;font-size:14.5px}
+.tags{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-size:12.5px;background:#EEF3F7;color:#33475a;border-radius:999px;padding:4px 12px}
+.art-band{background:#EEF3F7;border-bottom:1px solid var(--line);overflow:hidden}
+.art-band img{display:block;width:100%;height:clamp(190px,26vw,360px);object-fit:cover;object-position:center 18%}
+.poster{margin:40px 0 0;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fff}
+.poster img{display:block;width:100%;height:auto}
+.poster figcaption{font-size:13px;color:var(--muted);padding:10px 14px;border-top:1px solid var(--line);background:#FAFCFD}
+.fig{margin:0 0 22px}
+.fig img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:5px}
+.fig figcaption{font-size:13px;color:var(--muted);padding-top:8px}
+.peers{margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+.peers b{display:block;margin-bottom:8px;color:var(--navy);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.peers a{display:block;padding:4px 0;color:var(--muted);font-size:13px;line-height:1.45}
+.peers a:hover{color:var(--blue)}
+.related{padding:26px 0 10px;border-top:1px solid var(--line)}
+.related h2{font-size:clamp(19px,2.2vw,24px);color:var(--navy);margin:28px 0 16px}
+.rel-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.relcard{display:block;border:1px solid var(--line);border-radius:6px;background:#fff;padding:16px 18px;transition:border-color .18s,box-shadow .18s}
+.relcard span{display:block;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--aqua);font-weight:600;margin-bottom:6px}
+.relcard b{display:block;font-size:15px;line-height:1.45;color:var(--navy);font-weight:600}
+.relcard:hover{border-color:var(--blue-brand);box-shadow:0 6px 20px rgba(16,28,46,.08)}
+@media(max-width:640px){.rel-grid{grid-template-columns:1fr}}
+</style>
+<!-- calc-assets -->
+<!-- ai-layer:start (generated by scripts/build_ai_layer.py) -->
+<!-- AI/LLM layer: llms.txt · llms-full.txt · md/ · JSON-LD -->
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta name="author" content="Siamraj Public Company Limited">
+<link rel="alternate" type="text/markdown" href="../md/guru/pump-operating-efficiency.md">
+<link rel="canonical" href="https://www.flowcore-waterpump.com/guru/pump-operating-efficiency.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="FlowCore — Siamraj PLC">
+<meta property="og:title" content="เพิ่มประสิทธิภาพปั๊มทั้งระบบ: จุดที่เสียไฟจริงและวิธีดึงกลับ | Pump Guru — FlowCore">
+<meta property="og:description" content="ปั๊มกลุ่มวิกฤตเพียง 7% ของปั๊มทั้งโรงงาน กินงบซ่อมบำรุงถึง 60% และการจัดการจุดทำงานให้ตรง BEP ดันค่า MTBF ขึ้นไปได้ถึง 8.6 ปี บทความนี้ชี้จุดที่เสียไฟจริงและวิธีดึงประสิทธิภาพกลับทั้งระบบ">
+<meta property="og:url" content="https://www.flowcore-waterpump.com/guru/pump-operating-efficiency.html">
+<meta property="og:image" content="https://www.flowcore-waterpump.com/guru/img/pump-operating-efficiency.jpg">
+<meta name="twitter:image" content="https://www.flowcore-waterpump.com/guru/img/pump-operating-efficiency.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="เพิ่มประสิทธิภาพปั๊มทั้งระบบ: จุดที่เสียไฟจริงและวิธีดึงกลับ | Pump Guru — FlowCore">
+<meta name="twitter:description" content="ปั๊มกลุ่มวิกฤตเพียง 7% ของปั๊มทั้งโรงงาน กินงบซ่อมบำรุงถึง 60% และการจัดการจุดทำงานให้ตรง BEP ดันค่า MTBF ขึ้นไปได้ถึง 8.6 ปี บทความนี้ชี้จุดที่เสียไฟจริงและวิธีดึงประสิทธิภาพกลับทั้งระบบ">
+<link rel="alternate" type="application/rss+xml" title="Pump Guru — FlowCore" href="https://www.flowcore-waterpump.com/feed.xml">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://www.flowcore-waterpump.com/#organization",
+   "name": "Siamraj Public Company Limited",
+   "alternateName": "FlowCore",
+   "email": "pump@siamrajplc.com",
+   "telephone": "02 743 5010",
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "289/9 Moo 10, Old Rain Way Road, Samrong, Phrapradaeng, Samutprakarn 10130",
+    "addressLocality": "Samut Prakan",
+    "addressCountry": "TH"
+   },
+   "contactPoint": {
+    "@type": "ContactPoint",
+    "telephone": "+66 2743 5010",
+    "contactType": "customer service",
+    "areaServed": "TH",
+    "availableLanguage": [
+     "th",
+     "en"
+    ]
+   },
+   "sameAs": [
+    "https://www.siamrajpump.com/",
+    "https://www.siamrajplc.com/",
+    "https://line.me/R/ti/p/@922hjfkh"
+   ],
+   "url": "https://www.flowcore-waterpump.com/"
+  },
+  {
+   "@type": "BlogPosting",
+   "headline": "เพิ่มประสิทธิภาพปั๊มทั้งระบบ: จุดที่เสียไฟจริงและวิธีดึงกลับ",
+   "description": "ปั๊มกลุ่มวิกฤตเพียง 7% ของปั๊มทั้งโรงงาน กินงบซ่อมบำรุงถึง 60% และการจัดการจุดทำงานให้ตรง BEP ดันค่า MTBF ขึ้นไปได้ถึง 8.6 ปี บทความนี้ชี้จุดที่เสียไฟจริงและวิธีดึงประสิทธิภาพกลับทั้งระบบ",
+   "inLanguage": "th-TH",
+   "datePublished": "2026-12-15",
+   "dateModified": "2026-12-15",
+   "author": {
+    "@type": "Person",
+    "name": "ปฏิภาณ สุขเสงี่ยม",
+    "jobTitle": "Product Manager — EPS, Siamraj Public Company Limited",
+    "worksFor": {
+     "@id": "https://www.flowcore-waterpump.com/#organization"
+    }
+   },
+   "publisher": {
+    "@id": "https://www.flowcore-waterpump.com/#organization"
+   },
+   "articleSection": "เลือกปั๊ม & Hydraulics",
+   "keywords": "เพิ่มประสิทธิภาพการทำงานของปั๊มในโรงงานอย่างไร",
+   "isPartOf": {
+    "@id": "https://www.flowcore-waterpump.com/guru/#blog"
+   },
+   "audience": {
+    "@type": "Audience",
+    "audienceType": "Thai engineers and maintenance technicians",
+    "geographicArea": {
+     "@type": "Country",
+     "name": "Thailand"
+    }
+   },
+   "about": [
+    {
+     "@type": "Thing",
+     "name": "Centrifugal pump"
+    },
+    {
+     "@type": "Thing",
+     "name": "Net positive suction head"
+    }
+   ],
+   "image": [
+    "https://www.flowcore-waterpump.com/guru/img/pump-operating-efficiency.jpg"
+   ],
+   "@id": "https://www.flowcore-waterpump.com/guru/pump-operating-efficiency.html#article",
+   "url": "https://www.flowcore-waterpump.com/guru/pump-operating-efficiency.html",
+   "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://www.flowcore-waterpump.com/guru/pump-operating-efficiency.html"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "inLanguage": "th-TH",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "ทำไมปั๊มที่ใหญ่กว่าความต้องการจึงกินไฟมากกว่า",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "เพราะปั๊มต้องถูกหรี่วาล์วให้เดินที่อัตราการไหลต่ำกว่า BEP เกิด Suction และ Discharge Recirculation ภายในเรือนปั๊ม แรงรัศมีสูงขึ้นจนเพลาแอ่น ทั้งประสิทธิภาพการแปลงพลังงานและอายุ Mechanical Seal กับตลับลูกปืนลดลงพร้อมกัน"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "ถ้าจะประหยัดไฟต้องเปลี่ยนเป็น VFD เลยไหม",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "ยังไม่จำเป็น การ Trim Impeller และปิดช่องว่าง Wear Ring เป็นวิธีที่ลงทุนต่ำกว่าและได้ผลเมื่อภาระการไหลคงที่ ส่วน VFD คุ้มเมื่อปริมาณการไหลเปลี่ยนแปลงมาก แต่ต้องเผื่อ De-rating มอเตอร์ 10% ถึง 15% ระยะสายเคเบิล 10 ถึง 20 เมตร และป้องกันกระแสแฝงในตลับลูกปืน"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "เริ่มจากปั๊มตัวไหนก่อน",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "เริ่มจากปั๊มกลุ่ม Bad Actor เพราะปั๊มเพียง 7% กินงบซ่อมถึง 60% คัดตัวที่พังมากกว่า 3 ครั้งใน 12 เดือน ทำ RCA แล้วจึงแก้ที่จุดทำงาน ไม่ใช่เปลี่ยนชิ้นส่วนซ้ำ"
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://www.flowcore-waterpump.com/index.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Pump Guru — เพิ่มประสิทธิภาพปั๊มทั้งระบบ: จุดที่เสียไฟจริงและวิธีดึงกลับ",
+     "item": "https://www.flowcore-waterpump.com/guru/pump-operating-efficiency.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<!-- ai-layer:end -->
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="../index.html"><img src="../flowcore-logo.png" alt="FlowCore"></a>
+    <nav class="nav-links">
+      <a href="../index.html#products">ผลิตภัณฑ์</a>
+      <a href="../selector.html">โปรแกรมเลือกปั๊ม</a>
+      <a href="../tdh.html">คำนวณ TDH</a>
+      <a href="index.html">Pump Guru</a>
+      <a href="calculators.html">เครื่องมือคำนวณ</a>
+      <a href="../index.html#contact">ติดต่อ</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-ghost" href="../index.html#contact">ขอใบเสนอราคา</a>
+      <a class="btn btn-primary" href="../selector.html">เลือกปั๊ม</a>
+    </div>
+  </div>
+</header>
+
+<div class="art-hero"><div class="wrap">
+<div class="crumb"><a href="../index.html">หน้าแรก</a> › <a href="index.html">Pump Guru</a> › <a href="index.html#c-sizing">เลือกปั๊ม &amp; Hydraulics</a></div>
+<span class="eyebrow" style="margin-top:18px">เลือกปั๊ม &amp; Hydraulics</span>
+<h1>เพิ่มประสิทธิภาพปั๊มทั้งระบบ: จุดที่เสียไฟจริงและวิธีดึงกลับ</h1>
+<div class="art-meta">
+<span class="pill">เลือกปั๊ม &amp; Hydraulics</span>
+<span>อ่านประมาณ 17 นาที</span>
+<span>โดย ปฏิภาณ สุขเสงี่ยม</span>
+<span>ปรับปรุง 2026-12-15</span>
+</div>
+</div></div>
+
+<div class="wrap art-wrap">
+<article class="prose">
+<p>ปั๊มกินไฟเกินเพราะจุดทำงาน (Operating Point) อยู่ไกลจาก BEP (จุดประสิทธิภาพสูงสุด) และถูกเลือกใหญ่เกิน (Oversizing) จึงต้องหรี่วาล์วทิ้ง วิธีดึงกลับคือกลึงตัด Impeller (ใบพัด) ใช้ VFD (อุปกรณ์ปรับความถี่) หรือปิดช่องว่าง Wear Ring (แหวนกันสึก) ให้จุดทำงานกลับเข้าใกล้ BEP ก่อนซื้อปั๊มใหม่</p>
+<h2 id="h-bep-กับ-off-bep-ตัวเลขที่บอกว่าไฟหายไปไหน">BEP กับ Off-BEP: ตัวเลขที่บอกว่าไฟหายไปไหน</h2>
+<p>ปั๊มหอยโข่ง (Centrifugal Pump) ทำงานอยู่ที่จุดตัดระหว่างเส้นกราฟสมรรถนะปั๊ม (Pump Curve) กับเส้นกราฟความต้านทานของระบบ (System Curve) จุดตัดนั้นคือจุดทำงาน และจุดที่ปั๊มแปลงพลังงานกลเป็นพลังงานชลศาสตร์ได้สูงสุดคือ BEP โรงงานส่วนใหญ่ไม่ได้ขาดปั๊ม แต่ปล่อยให้จุดทำงานไหลออกไปไกลจาก BEP เพราะแรงดันส่วนเกินถูกกินทิ้งด้วยวาล์ว ผลที่ตามมาคือแรงรัศมีกระทำต่อเพลาเพิ่มขึ้น เพลาแอ่น ซีลรั่ว และอายุตลับลูกปืนสั้นลง ทั้งหมดไปโผล่ที่ค่าใช้จ่ายตลอดอายุการใช้งาน (Life Cycle Cost — LCC) และค่า MTBF (ระยะเวลาเฉลี่ยก่อนเสียหาย)</p>
+<p>เส้น System Curve ประกอบด้วย Static Head (หัวสถิต) กับ Friction Head (หัวเสียดทาน) โดย Static Head กำหนดจากระดับหรือความดันปลายทาง ส่วน Friction Head แปรตามกำลังสองของอัตราการไหล การหรี่วาล์วไปเพิ่ม Friction Head ให้จุดทำงานเลื่อน แต่ไม่ได้ทำให้ Static Head ลดลงเลย พลังงานที่จ่ายเพิ่มจึงกลายเป็นความร้อนที่วาล์วแทนที่จะเป็นงานขนส่งของเหลว นี่คือเหตุผลว่าทำไมปั๊มที่ยังหมุนได้และยังส่งน้ำได้ ยังไม่ได้หมายความว่ากำลังทำงานอยู่ที่จุดที่ถูกที่สุด</p>
+<div class="tblwrap"><table><thead><tr><th>พารามิเตอร์</th><th>เดินที่จุด BEP</th><th>เดินไกลจากจุด BEP</th></tr></thead><tbody><tr><td>ประสิทธิภาพทางชลศาสตร์</td><td>สูงสุด (Maximum Hydraulic Efficiency)</td><td>ต่ำ เกิด Hydraulic Losses สูงใน Casing และ Impeller</td></tr><tr><td>แรงรัศมีกระทำต่อเพลา</td><td>ต่ำที่สุด (Minimised Radial Thrust)</td><td>สูงมาก เพลาแอ่นตัว (Shaft Deflection)</td></tr><tr><td>ระดับการสั่นสะเทือน</td><td>ต่ำ อยู่ในเกณฑ์มาตรฐาน ต่ำกว่า 0.15 in/sec</td><td>สูง จาก Turbulence, Recirculation หรือ Cavitation</td></tr><tr><td>อายุ Mechanical Seal</td><td>ยาวนาน หน้าสัมผัสแนบสนิท ไม่เกิด Seal Distress</td><td>สั้นลงมาก เกิดการรั่วซึมเนื่องจากเพลาแกว่งตัว</td></tr><tr><td>อายุตลับลูกปืน</td><td>ยาวนาน รับภาระตามออกแบบ</td><td>สั้นลง เกิดความร้อนสะสมและ Bearing Fatigue สูง</td></tr><tr><td>ค่าใช้จ่ายตลอดอายุการใช้งาน</td><td>ค่าพลังงานและค่าซ่อมบำรุงต่ำที่สุด</td><td>ค่าพลังงานสิ้นเปลืองสูง และค่าซ่อมบำรุงเพิ่มขึ้น</td></tr></tbody></table></div>
+<p>ตัวเลข 0.15 in/sec ในตารางคือเส้นแบ่งหยาบ ๆ ระหว่างปั๊มที่ยังอยู่ในเกณฑ์กับปั๊มที่เริ่มมีปัญหาเชิงพลศาสตร์ ถ้าวัดได้ใกล้เส้นนี้ ให้ตรวจจุดทำงานก่อนไปโทษตลับลูกปืนหรือซีล</p>
+<h2 id="h-throttling-หรือ-vfd-ทางเลือกที่ให้ผลต่างกันคนละเรื่อง">Throttling หรือ VFD: ทางเลือกที่ให้ผลต่างกันคนละเรื่อง</h2>
+<p>เมื่อต้องลดปริมาณการไหล มีสองวิธีที่หน้าตาคล้ายกันแต่ผลต่างกันคนละเรื่อง วิธีแรกคือ Throttling (การหรี่วาล์วด้านจ่าย) ที่ไปเพิ่มความต้านทานของระบบให้เส้น System Curve ชันขึ้น จุดทำงานเลื่อนไปทางซ้ายบน Pump Curve และพลังงานจำนวนมากหายไปกับแรงดันตกข้ามวาล์ว วิธีที่สองคือ VFD ที่ลดความเร็วรอบมอเตอร์และเลื่อนเส้น Pump Curve ลงมาทั้งเส้น โดยยึด Affinity Laws (กฎความคล้ายคลึง) เป็นตัวคำนวณ</p>
+<div class="tblwrap"><table><thead><tr><th>วิธีควบคุมการไหล</th><th>กลไกที่เปลี่ยน</th><th>ผลต่อพลังงาน</th><th>ข้อจำกัดที่ต้องยอมรับ</th></tr></thead><tbody><tr><td>Discharge Throttling</td><td>System Curve ชันขึ้น หัวสูงขึ้น ไหลลดลง</td><td>เสียพลังงานกับ Pressure Drop ข้ามวาล์วโดยเปล่าประโยชน์</td><td>ปั๊มถูกบังคับให้เดิน Off-BEP ตลอดเวลา</td></tr><tr><td>VFD ปรับความเร็วรอบมอเตอร์</td><td>Pump Curve ลดระดับลงตามความเร็วรอบ</td><td>กำลังไฟลดตาม <code>P2/P1 = (N2/N1)^3</code></td><td>ต้องจัดการ Bearing EDM ความร้อนขดลวด และ De-rating</td></tr></tbody></table></div>
+<p>สูตรที่ใช้เทียบสองวิธีคือ <code>Q2/Q1 = N2/N1</code>, <code>H2/H1 = (N2/N1)^2</code> และ <code>P2/P1 = (N2/N1)^3</code> จะเห็นว่ากำลังไฟแปรตามความเร็วรอบยกกำลังสาม ขณะที่ Throttling ไม่ได้ลดกำลังไฟลงเลย</p>
+<h2 id="h-ภาพอธิบาย-12-หน้า">ภาพอธิบาย 12 หน้า</h2>
+<figure class="fig"><img src="img/pump-operating-efficiency/p01.jpg" alt="ภาพอธิบายหน้า 1: จุดทำงานอยู่ไกล BEP ทำให้ปั๊มกินไฟโดยไม่จำเป็น" loading="lazy"><figcaption>ภาพอธิบายหน้า 1: จุดทำงานอยู่ไกล BEP ทำให้ปั๊มกินไฟโดยไม่จำเป็น</figcaption></figure>
+<figure class="fig"><img src="img/pump-operating-efficiency/p02.jpg" alt="ภาพอธิบายหน้า 2: System Curve ตัดกับ Pump Curve เกิดเป็น Operating Point" loading="lazy"><figcaption>ภาพอธิบายหน้า 2: System Curve ตัดกับ Pump Curve เกิดเป็น Operating Point</figcaption></figure>
+<figure class="fig"><img src="img/pump-operating-efficiency/p03.jpg" alt="ภาพอธิบายหน้า 3: เปรียบเทียบการเดินปั๊มที่ BEP กับ Off-BEP" loading="lazy"><figcaption>ภาพอธิบายหน้า 3: เปรียบเทียบการเดินปั๊มที่ BEP กับ Off-BEP</figcaption></figure>
+<figure class="fig"><img src="img/pump-operating-efficiency/p04.jpg" alt="ภาพอธิบายหน้า 4: การหรี่วาล์วด้านจ่ายสิ้นเปลืองพลังงานกับ Pressure Drop" loading="lazy"><figcaption>ภาพอธิบายหน้า 4: การหรี่วาล์วด้านจ่ายสิ้นเปลืองพลังงานกับ Pressure Drop</figcaption></figure>
+<figure class="fig"><img src="img/pump-operating-efficiency/p05.jpg" alt="ภาพอธิบายหน้า 5: VFD ปรับความเร็วรอบตาม Affinity Laws" loading="lazy"><figcaption>ภาพอธิบายหน้า 5: VFD ปรับความเร็วรอบตาม Affinity Laws</figcaption></figure>
+<figure class="fig"><img src="img/pump-operating-efficiency/p06.jpg" alt="ภาพอธิบายหน้า 6: การกลึงตัด Impeller ให้เล็กลงตามความต้องการจริง" loading="lazy"><figcaption>ภาพอธิบายหน้า 6: การกลึงตัด Impeller ให้เล็กลงตามความต้องการจริง</figcaption></figure>
+<figure class="fig"><img src="img/pump-operating-efficiency/p07.jpg" alt="ภาพอธิบายหน้า 7: Specific Speed สูงได้รับผลกระทบจากการ Trim มากกว่า" loading="lazy"><figcaption>ภาพอธิบายหน้า 7: Specific Speed สูงได้รับผลกระทบจากการ Trim มากกว่า</figcaption></figure>
+<figure class="fig"><img src="img/pump-operating-efficiency/p08.jpg" alt="ภาพอธิบายหน้า 8: Inducer ช่วยเพิ่มแรงดันขาเข้าและลด NPSHr" loading="lazy"><figcaption>ภาพอธิบายหน้า 8: Inducer ช่วยเพิ่มแรงดันขาเข้าและลด NPSHr</figcaption></figure>
+<figure class="fig"><img src="img/pump-operating-efficiency/p09.jpg" alt="ภาพอธิบายหน้า 9: ช่องว่าง Wear Ring และการลด Clearance ด้วยวัสดุคอมโพสิต" loading="lazy"><figcaption>ภาพอธิบายหน้า 9: ช่องว่าง Wear Ring และการลด Clearance ด้วยวัสดุคอมโพสิต</figcaption></figure>
+<figure class="fig"><img src="img/pump-operating-efficiency/p10.jpg" alt="ภาพอธิบายหน้า 10: ผลข้างเคียงของ VFD ต่อฉนวนมอเตอร์และตลับลูกปืน" loading="lazy"><figcaption>ภาพอธิบายหน้า 10: ผลข้างเคียงของ VFD ต่อฉนวนมอเตอร์และตลับลูกปืน</figcaption></figure>
+<figure class="fig"><img src="img/pump-operating-efficiency/p11.jpg" alt="ภาพอธิบายหน้า 11: ปั๊ม Bad Actor 7% ที่กินงบซ่อมบำรุง 60%" loading="lazy"><figcaption>ภาพอธิบายหน้า 11: ปั๊ม Bad Actor 7% ที่กินงบซ่อมบำรุง 60%</figcaption></figure>
+<figure class="fig"><img src="img/pump-operating-efficiency/p12.jpg" alt="ภาพอธิบายหน้า 12: ลำดับตรวจสอบหน้างานก่อนตัดสินใจเปลี่ยนปั๊ม" loading="lazy"><figcaption>ภาพอธิบายหน้า 12: ลำดับตรวจสอบหน้างานก่อนตัดสินใจเปลี่ยนปั๊ม</figcaption></figure>
+<h2 id="h-ปรับใบพัดก่อนเปลี่ยนปั๊ม">ปรับใบพัดก่อนเปลี่ยนปั๊ม</h2>
+<p>ปั๊มที่ใหญ่เกินความต้องการเป็นสาเหตุหลักของการสิ้นเปลืองพลังงาน แต่การเปลี่ยนปั๊มใหม่ไม่ใช่คำตอบแรกที่ถูกที่สุด วิธีที่ถูกกว่าคือ Impeller Trim (การกลึงตัดใบพัด) ให้เส้นผ่านศูนย์กลางเล็กลงตามสัดส่วนที่ระบบต้องการ โดยใช้ความสัมพันธ์ <code>Q1/Q2 = D1/D2</code>, <code>H1/H2 = (D1/D2)^2</code> และ <code>P1/P2 = (D1/D2)^3</code> มีทางเลือกเสริมคือ Angle-Trim ที่ปรับมุมปลายใบพัดเพื่อจัดรูปเส้น Head-Capacity ให้เข้ากับ System Curve มากขึ้น</p>
+<p>ข้อควรระวังคือ Specific Speed (ความเร็วจำเพาะ) ปั๊มที่ออกแบบด้วยค่า Specific Speed สูงจะเสียประสิทธิภาพจากการ Trim มากกว่าปั๊มค่า Specific Speed ต่ำ และถ้าตัดมากเกินไปจน Volute Cutwater Clearance (ระยะห่างปลายใบพัดกับลิ้นเรือนปั๊ม) กว้างขึ้น จะเกิดการไหลวนกลับและประสิทธิภาพตกลงอีก</p>
+<p>ทางฝั่งทางดูด ใช้ Inducer (ใบพัดนำ) ซึ่งเป็นใบพัดเสริมลักษณะคล้ายสกรูติดตั้งก่อนใบพัดหลัก ช่วยอัดแรงดันขาเข้าและลดค่า NPSHr (Net Positive Suction Head Required — แรงดูดที่ปั๊มต้องการ) โดยไม่ต้องขยาย Impeller Eye (ทางเข้าใบพัด) จนเกิด Suction Recirculation (การไหลวนกลับด้านทางดูด) ที่อัตราการไหลต่ำ</p>
+<h2 id="h-รับก๊าซปนได้แค่ไหน">รับก๊าซปนได้แค่ไหน</h2>
+<p>ของเหลวที่มีอากาศหรือก๊าซปนอยู่ทำให้ปั๊มเสียแรงดันและเกิด Lock Up ทางชลศาสตร์ ชนิดใบพัดรับมือได้ต่างกัน ช่องว่างระหว่างใบพัดกับเรือนปั๊มยิ่งเปิดมากก็ยิ่งระบายก๊าซได้ดี แต่แลกมาด้วยประสิทธิภาพที่ลดลง</p>
+<div class="tblwrap"><table><thead><tr><th>ชนิด Impeller</th><th>ปริมาณก๊าซหรืออากาศปนที่รับได้</th><th>หมายเหตุ</th></tr></thead><tbody><tr><td>Closed Impeller</td><td>ต่ำกว่า 2%</td><td>เหมาะกับของเหลวสะอาด ปนก๊าซน้อยมาก</td></tr><tr><td>Open / Semi-open Impeller</td><td>สูงสุด 10%</td><td>ขึ้นกับระยะ Front Clearance หน้าใบพัด</td></tr><tr><td>Inducer ร่วมกับ Main Impeller</td><td>สูงสุด 15%</td><td>เพิ่มแรงดันขาเข้าและช่วยกัน Cavitation (การเกิดโพรงอากาศ)</td></tr></tbody></table></div>
+<h2 id="h-ช่องว่างภายในที่กินประสิทธิภาพ">ช่องว่างภายในที่กินประสิทธิภาพ</h2>
+<p>การรั่วไหลจากฝั่งแรงดันสูงกลับมาฝั่งแรงดันต่ำผ่านช่องว่าง Wear Ring คือ Volumetric Losses (การสูญเสียปริมาตร) ที่มองไม่เห็นจากภายนอก ปั๊ม Specific Speed ต่ำจะเสียมากกว่าปั๊ม Specific Speed สูง การเปลี่ยนวัสดุ Wear Ring, Throat Bushing และ Inter-stage Bushing จากโลหะเป็นคอมโพสิตคาร์บอนไฟเบอร์เกรดสูงอย่าง Vespel CR-6100 ช่วยลด Clearance ลงได้ 50% หรือมากกว่า</p>
+<p>ผลที่ได้มีสามข้อ: ลดการติดขัดแบบ Non-galling แม้ปั๊มเดินแห้งชั่วขณะหรือเพลาแอ่นจาก Off-BEP, ลดการรั่วไหลภายในจนได้ Flow และ Head เพิ่มขึ้นโดยใช้พลังงานเท่าเดิม, และเพิ่ม Lomakin Effect ที่ช่วยพยุงเสถียรภาพของเพลาให้สั่นน้อยลง</p>
+<h2 id="h-ของเหลวหนืด-กราฟที่ทดสอบด้วยน้ำใช้ไม่ได้">ของเหลวหนืด: กราฟที่ทดสอบด้วยน้ำใช้ไม่ได้</h2>
+<p>เส้นกราฟมาตรฐานจากผู้ผลิตทดสอบด้วยน้ำสะอาด ดังนั้นของเหลวหนืด (Viscous Fluid) ต้องผ่าน Viscosity Correction (การแก้ไขค่าความหนืด) ก่อนนำไปเลือกปั๊ม เมื่อ Viscosity (ความหนืด) เพิ่มขึ้น Head, Flow และ Efficiency ลดลง แต่ Brake Horsepower (กำลังเพลาที่ปั๊มต้องใช้) และ Torque ที่เพลาและ Coupling ต้องรับเพิ่มขึ้น ต้องตรวจความแข็งแรงของเพลารวมถึงเลือกมอเตอร์ให้พอต่อ High Starting Torque</p>
+<p>ฝั่งซีลต้องระวังของเหลวหนืดไม่ไหลเข้าหน้าสัมผัสซีล ท่อล้างซีลจึงต้องออกแบบให้ใหญ่พอและมี Heat Tracing กรณีของเหลวร้อนและหนืดให้ใช้ API Plan 23 ที่เลือก Pumping Screw แทน Pumping Ring เพราะสร้างแรงดันหมุนเวียนได้ดีกว่า ส่วน API Plan 32 ต้องคุมแรงดันของเหลวล้างให้สูงกว่า Maximum Seal Chamber Pressure อยู่ที่ 5 ถึง 15 psi เพื่อกันของหนืดและของแข็งเล็ดลอดเข้าห้องซีล</p>
+<h2 id="h-vfd-ไม่ได้จบที่การประหยัด">VFD ไม่ได้จบที่การประหยัด</h2>
+<p>รูปคลื่นแรงดันจาก VFD ไม่ใช่ไซน์สมบูรณ์ จึงมีผลข้างเคียงที่ต้องออกแบบเผื่อไว้</p>
+<ul><li><strong>Stray Motor Currents (กระแสไฟฟ้าแฝงในโรเตอร์):</strong> กระแสแฝงกระโดดข้ามฟิล์มน้ำมันในตลับลูกปืนเกิด Electrical Discharge ทำรอย Fluting/Pitting บน Raceway แก้ด้วย Rotor Grounding หรือตลับลูกปืนที่เคลือบฉนวนที่ Outer Ring</li><li><strong>ความร้อนและการ De-rating:</strong> รูปคลื่น PWM ทำให้ขดลวดร้อนกว่าปกติถึง 40% และเมื่อลดความเร็วรอบ พัดลมบนเพลามอเตอร์ก็หมุนช้าลง ต้อง De-rating (การลดพิกัดกำลัง) มอเตอร์ขนาดใหญ่ลง 10% ถึง 15%</li><li><strong>ฉนวนและ Harmonics:</strong> ต้องใช้มอเตอร์ชนิด Inverter-resistant และ VFD ยังส่ง Harmonics (ความถี่กวน) กลับเข้าระบบจ่ายไฟ</li><li><strong>Voltage Reflection (การสะท้อนของแรงดัน):</strong> สายเคเบิลระหว่าง VFD กับมอเตอร์ควรอยู่ในช่วง 35 ถึง 65 ฟุต (10 ถึง 20 เมตร) เพราะ Impedance Mismatch ทำให้เกิด Standing Wave และ Voltage Spike ที่ขั้วมอเตอร์ ถ้ามี Input Filter แรงดันที่มอเตอร์จะลดลงอีก 5% ถึง 10% (ทำงานที่ 90-95% ของพิกัด)</li></ul>
+<h2 id="h-ปั๊ม-7-ที่กินงบ-60">ปั๊ม 7% ที่กินงบ 60%</h2>
+<p>กฎ Pareto ใช้ได้กับงานปั๊มเช่นกัน ปั๊มกลุ่มวิกฤต (Bad Actor Pump) เพียงประมาณ 7% ของปั๊มทั้งหมด กินงบประมาณซ่อมบำรุงสูงถึง 60% เกณฑ์คัดเข้าคือพังชำรุดมากกว่า 3 ครั้งในรอบ 12 เดือน หรือมีค่าซ่อมสูงสุด หลังคัดแล้วให้ทำ Root Cause Analysis (RCA — การวิเคราะห์สาเหตุราก) ทั้งด้านชลศาสตร์และเครื่องกล แล้วจึงแก้และป้องกันการเกิดซ้ำ</p>
+<p>การยกระดับจากรูปแบบมุ่งซ่อมไปสู่การบริหารความน่าเชื่อถือเชิงรุก สามารถดัน MTBF ของปั๊มในโรงงานจากระดับทั่วไป 1.1 ถึง 3.9 ปี ขึ้นไปถึง 8.6 ปี ซึ่งเป็นระดับ Best-in-Class และผลสำรวจในโรงงานขนาดใหญ่ระบุว่าการปรับแต่งระบบชลศาสตร์และทำโปรแกรมเพิ่มประสิทธิภาพอย่างเป็นระบบคืนกลับเป็นเงินได้หลายแสนดอลลาร์ต่อปี</p>
+<p>รายการตรวจหน้างานตามอาการที่พบบ่อยมีสามกลุ่ม:</p>
+<ul><li><strong>แรงดันจ่ายตกหรือไหลไม่ถึงออกแบบ:</strong> ตรวจความเร็วรอบมอเตอร์ให้ตรงพิกัด ตรวจทิศทางหมุนและเส้นผ่านศูนย์กลางใบพัดจริง ตรวจ Wear Ring Clearance ว่าสึกเกินมาตรฐานหรือไม่ และตรวจอากาศหรือก๊าซปนกับรอยรั่วที่ท่อทางดูด</li><li><strong>อายุ Mechanical Seal สั้นหรือรั่วบ่อย:</strong> ตรวจว่าปั๊มเดินในสภาวะ Cavitation, Suction Recirculation หรือ Discharge Recirculation ตรวจว่า Oversizing ทำให้เพลาแอ่นจาก Off-BEP หรือไม่ ตรวจ Pipe Stress ที่กระทำต่อเรือนปั๊มด้วย Alignment ขณะขัน Bolt และตรวจว่าท่อ Seal Flush Plan อุดตันหรือขาดการไหล</li><li><strong>สั่นสะเทือนผิดปกติ:</strong> ตรวจ Rotor Unbalance จากการสึกหรอหรือเศษวัสดุติดใบพัด ตรวจ Shaft Misalignment ระหว่างปั๊มกับมอเตอร์ และตรวจ Hydraulic Resonance โดยความถี่ธรรมชาติของโครงสร้างและ Rotor ต้องห่างจากความเร็วรอบใช้งานอย่างน้อย 15% ถึง 25%</li></ul>
+<h2 id="h-ตัวเลขที่ใช้ตัดสินหน้างาน">ตัวเลขที่ใช้ตัดสินหน้างาน</h2>
+<div class="tblwrap"><table><thead><tr><th>รายการ</th><th>เกณฑ์</th><th>ใช้ตัดสินอะไร</th></tr></thead><tbody><tr><td>น้ำมันหล่อลื่นตลับลูกปืน</td><td>ISO VG 68 (ค่าความหนืด Ratio k &gt; 1.5) ที่อุณหภูมิใช้งาน</td><td>ใช้กับ Rolling Element Bearing ห้ามใช้ ISO VG 32 Mineral Oil</td></tr><tr><td>ค่า dn ของตลับลูกปืน</td><td>เกิน 80,000 ไม่ควรใช้ Sealed Bearing · เพดานจารบี dn = 300,000</td><td>หลีกเลี่ยง Lubed-for-life ในปั๊มเดินต่อเนื่อง</td></tr><tr><td>ความถี่ธรรมชาติของโครงสร้างและ Rotor</td><td>ห่างจากความเร็วรอบใช้งาน 15% ถึง 25%</td><td>กัน Hydraulic Resonance</td></tr><tr><td>ระยะ Piping Away สุดท้าย</td><td>10 ถึง 15 ฟุต (3 ถึง 5 เมตร)</td><td>ลด Pipe Stress ที่ส่งเข้าเรือนปั๊ม</td></tr><tr><td>ระดับหน้า Flange จ่าย</td><td>เอียงไม่เกิน 0.001 นิ้ว/ฟุต (0.1 มม./เมตร)</td><td>ทำมุม 90 องศาต่อกันทั้งสองทิศทาง</td></tr><tr><td>ความขนานหน้า Flange</td><td>คลาดเคลื่อนไม่เกิน 0.010 นิ้ว (0.25 มม.)</td><td>วัดที่ผิวปะเก็น</td></tr><tr><td>การแอ่นตัวของเพลาขณะขัน Bolt</td><td>ไม่เกิน 0.002 นิ้ว (0.05 มม.) TIR</td><td>วัดด้วย Dial Indicator แบบ Rim-and-Face</td></tr><tr><td>Bearing Housing ร้อนจัด</td><td>ห้ามฉีดน้ำเย็นรด</td><td>Outer Ring หดตัวก่อน Inner Ring เกิด Severe Preload</td></tr></tbody></table></div>
+<h2 id="h-คำถามที่พบบ่อย">คำถามที่พบบ่อย</h2>
+<h3>ทำไมปั๊มที่ใหญ่กว่าความต้องการจึงกินไฟมากกว่า</h3>
+<p>เพราะปั๊มต้องถูกหรี่วาล์วให้เดินที่อัตราการไหลต่ำกว่า BEP เกิด Suction และ Discharge Recirculation ภายในเรือนปั๊ม แรงรัศมีสูงขึ้นจนเพลาแอ่น ทั้งประสิทธิภาพการแปลงพลังงานและอายุ Mechanical Seal กับตลับลูกปืนลดลงพร้อมกัน</p>
+<h3>ถ้าจะประหยัดไฟต้องเปลี่ยนเป็น VFD เลยไหม</h3>
+<p>ยังไม่จำเป็น การ Trim Impeller และปิดช่องว่าง Wear Ring เป็นวิธีที่ลงทุนต่ำกว่าและได้ผลเมื่อภาระการไหลคงที่ ส่วน VFD คุ้มเมื่อปริมาณการไหลเปลี่ยนแปลงมาก แต่ต้องเผื่อ De-rating มอเตอร์ 10% ถึง 15% ระยะสายเคเบิล 10 ถึง 20 เมตร และป้องกันกระแสแฝงในตลับลูกปืน</p>
+<h3>เริ่มจากปั๊มตัวไหนก่อน</h3>
+<p>เริ่มจากปั๊มกลุ่ม Bad Actor เพราะปั๊มเพียง 7% กินงบซ่อมถึง 60% คัดตัวที่พังมากกว่า 3 ครั้งใน 12 เดือน ทำ RCA แล้วจึงแก้ที่จุดทำงาน ไม่ใช่เปลี่ยนชิ้นส่วนซ้ำ</p>
+<h2 id="h-แหล่งอ้างอิง">แหล่งอ้างอิง</h2>
+<ul><li>คู่มือทางวิศวกรรม: การเพิ่มประสิทธิภาพการทำงานและยืดอายุการใช้งานของระบบปั๊มในอุตสาหกรรม (Industrial Pump Operating Efficiency Improvement &amp; Reliability Guide) — แหล่งข้อมูลหลักของบทความนี้</li><li>API 610 — ข้อกำหนด Closed Oil Mist System และ Dry-sump Oil Mist สำหรับตลับลูกปืน</li><li>API Seal Flush Plan 23 และ Plan 32 — แนวทางล้างซีลสำหรับของเหลวร้อนและของเหลวหนืด</li><li>กฎ Pareto 80/20 — พื้นฐานการคัดเลือก Bad Actor Pump ในโปรแกรมเพิ่มความน่าเชื่อถือ</li></ul>
+<figure class="poster"><a href="img/pump-operating-efficiency.jpg" target="_blank" rel="noopener"><img src="img/pump-operating-efficiency.jpg" alt="โปสเตอร์สรุป: เพิ่มประสิทธิภาพปั๊มทั้งระบบ: จุดที่เสียไฟจริงและวิธีดึงกลับ" loading="lazy"></a><figcaption>โปสเตอร์สรุปบทความ — คลิกเพื่อเปิดรูปเต็ม</figcaption></figure>
+<!-- /prose -->
+<div class="authorbox">
+<div class="av">ป</div>
+<div>
+<h4>ปฏิภาณ สุขเสงี่ยม</h4>
+<p>Product Manager — EPS, Siamraj Public Company Limited — เขียนจากงานเลือกปั๊มและแก้ปัญหาหน้างานจริง</p>
+</div></div>
+<div class="cta-art">
+<h3>ให้ทีมวิศวกรช่วยตรวจระบบคุณไหม</h3>
+<p>ส่งข้อมูลท่อดูด ระดับน้ำ และอัตราการไหลมาให้ทีมวิศวกร FlowCore ตรวจ NPSH กับจุดทำงานให้ — ตอบกลับภายในวันทำการ</p>
+<a class="btn-art" href="../index.html#contact">ขอใบเสนอราคา</a>
+<a class="alt" href="../selector.html">ลองเลือกปั๊มเอง</a>
+</div>
+<div class="tags"><span>Pump Efficiency</span><span>Energy</span><span>BEP</span><span>Oversizing</span><span>VFD</span><span>เลือกปั๊ม &amp; Hydraulics</span></div>
+</article>
+<aside class="toc"><b>ในบทความนี้</b><a href="#h-bep-กับ-off-bep-ตัวเลขที่บอกว่าไฟหายไปไหน">BEP กับ Off-BEP: ตัวเลขที่บอกว่าไฟหายไปไหน</a><a href="#h-throttling-หรือ-vfd-ทางเลือกที่ให้ผลต่างกันคนละเรื่อง">Throttling หรือ VFD: ทางเลือกที่ให้ผลต่างกันคนละเรื่อง</a><a href="#h-ภาพอธิบาย-12-หน้า">ภาพอธิบาย 12 หน้า</a><a href="#h-ปรับใบพัดก่อนเปลี่ยนปั๊ม">ปรับใบพัดก่อนเปลี่ยนปั๊ม</a><a href="#h-รับก๊าซปนได้แค่ไหน">รับก๊าซปนได้แค่ไหน</a><a href="#h-ช่องว่างภายในที่กินประสิทธิภาพ">ช่องว่างภายในที่กินประสิทธิภาพ</a><a href="#h-ของเหลวหนืด-กราฟที่ทดสอบด้วยน้ำใช้ไม่ได้">ของเหลวหนืด: กราฟที่ทดสอบด้วยน้ำใช้ไม่ได้</a><a href="#h-vfd-ไม่ได้จบที่การประหยัด">VFD ไม่ได้จบที่การประหยัด</a><a href="#h-ปั๊ม-7-ที่กินงบ-60">ปั๊ม 7% ที่กินงบ 60%</a><a href="#h-ตัวเลขที่ใช้ตัดสินหน้างาน">ตัวเลขที่ใช้ตัดสินหน้างาน</a><a href="#h-คำถามที่พบบ่อย">คำถามที่พบบ่อย</a><a href="#h-แหล่งอ้างอิง">แหล่งอ้างอิง</a><div class="peers"><b>บทความในหมวดเดียวกัน</b><a href="hydraulic-selection-reliability.html">เลือกคุณสมบัติทางชลศาสตร์เพื่อยืดอายุปั๊ม: BEP, NPSH และสภาวะวิกฤต</a><a href="pump-system-lcc.html">LCC ของระบบปั๊ม: ทำไมปั๊มราคาถูกถึงแพงที่สุดเมื่อคิดทั้งอายุ</a></div></aside>
+</div>
+<section class="related"><div class="wrap"><h2>บทความที่เกี่ยวข้อง</h2><div class="rel-grid"><a class="relcard" href="hydraulic-selection-reliability.html"><span>เลือกปั๊ม &amp; Hydraulics</span><b>เลือกคุณสมบัติทางชลศาสตร์เพื่อยืดอายุปั๊ม: BEP, NPSH และสภาวะวิกฤต</b></a><a class="relcard" href="pump-system-lcc.html"><span>เลือกปั๊ม &amp; Hydraulics</span><b>LCC ของระบบปั๊ม: ทำไมปั๊มราคาถูกถึงแพงที่สุดเมื่อคิดทั้งอายุ</b></a><a class="relcard" href="npsh-cavitation-prevention.html"><span>NPSH &amp; Cavitation</span><b>Cavitation ใน Centrifugal Pump: อ่าน NPSHA ให้ถูกก่อนฟองไอจะกัด Impeller</b></a></div></div></section>
+
+<footer>
+  <div class="wrap">
+    <div class="fbottom" style="border-top:1px solid var(--line);margin-top:40px;padding:22px 0;font-size:13px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px">
+      <span>© 2026 Siamraj Public Company Limited · FlowCore</span>
+      <span>ตัวเลขเส้นโค้งอ้างอิงจากผลทดสอบผู้ผลิต · ควรยืนยันด้วยโปรแกรมเลือกปั๊ม</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

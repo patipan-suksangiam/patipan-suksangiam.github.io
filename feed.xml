@@ -16,6 +16,30 @@
       <pubDate>Tue, 15 Dec 2026 09:00:00 +0700</pubDate>
     </item>
     <item>
+      <title>Coupling, Shaft Fit และ Dynamic Balancing: จุดที่ทำให้ปั๊มสั่นและพังซ้ำ</title>
+      <link>https://www.flowcore-waterpump.com/guru/coupling-shaft-fit-balancing.html</link>
+      <guid isPermaLink="true">https://www.flowcore-waterpump.com/guru/coupling-shaft-fit-balancing.html</guid>
+      <description>ปั๊มกลุ่ม Bad actors เพียง 7% กินงบซ่อมถึง 60% และค่าซ่อมต่อครั้งสูงถึง $5,600–$10,287 บทความนี้รวมตารางเลือก Coupling, พิกัด Shaft Fit ISO k5/j6 คู่ C3 Clearance, เกณฑ์ Laser Alignment 0.04 mils และ Pipe Strain ไม่เกิน 0.002 นิ้ว พร้อมภาพอธิบาย 12 หน้า</description>
+      <category>การติดตั้ง &amp; ระบบท่อ</category>
+      <pubDate>Tue, 15 Dec 2026 09:00:00 +0700</pubDate>
+    </item>
+    <item>
+      <title>เลือกคุณสมบัติทางชลศาสตร์เพื่อยืดอายุปั๊ม: BEP, NPSH และสภาวะวิกฤต</title>
+      <link>https://www.flowcore-waterpump.com/guru/hydraulic-selection-reliability.html</link>
+      <guid isPermaLink="true">https://www.flowcore-waterpump.com/guru/hydraulic-selection-reliability.html</guid>
+      <description>ปั๊มที่ได้ MTBF 8.6 ปี กับปั๊มที่ได้เพียง 1.1–3.9 ปี ต่างกันที่ใบข้อมูล: NPSHa/NPSHr ต้องเกิน 1.3, Suction Specific Speed ไม่ควรเกิน 11,000–12,000 และ Minimum Flow ต้องเป็นเกณฑ์ทางกล บทความนี้รวมตารางเกณฑ์ตัวเลขและภาพอธิบาย 12 หน้า</description>
+      <category>เลือกปั๊ม &amp; Hydraulics</category>
+      <pubDate>Tue, 15 Dec 2026 09:00:00 +0700</pubDate>
+    </item>
+    <item>
+      <title>เลือกสารหล่อลื่นและวิธีจ่าย: ISO VG, ความหนืด และเทคนิคจ่ายขั้นสูง</title>
+      <link>https://www.flowcore-waterpump.com/guru/lubricant-selection-application.html</link>
+      <guid isPermaLink="true">https://www.flowcore-waterpump.com/guru/lubricant-selection-application.html</guid>
+      <description>เกรด ISO VG 68 ที่ยังคงความหนืดขณะทำงานไม่ต่ำกว่า 13 cSt และจารบีที่ใช้ได้ถึง dn 300,000 คือเกณฑ์พื้นฐานของ Rolling Element Bearing ในบทความนี้มีตารางเปรียบเทียบระบบจ่ายน้ำมัน ค่า Kappa และข้อห้ามหน้างานที่ทำให้ตลับลูกปืนเสียก่อนกำหนด</description>
+      <category>อาการเสีย &amp; ซ่อมบำรุง</category>
+      <pubDate>Tue, 15 Dec 2026 09:00:00 +0700</pubDate>
+    </item>
+    <item>
       <title>เลือก Mechanical Seal ให้ Centrifugal Pump: ชนิด Seal วัสดุ Seal Face และ API Plan 23/32/52</title>
       <link>https://www.flowcore-waterpump.com/guru/mechanical-seal-selection-application.html</link>
       <guid isPermaLink="true">https://www.flowcore-waterpump.com/guru/mechanical-seal-selection-application.html</guid>
@@ -24,11 +48,67 @@
       <pubDate>Tue, 15 Dec 2026 09:00:00 +0700</pubDate>
     </item>
     <item>
+      <title>ระบบ Oil Mist Lubrication: อากาศ 200,000 ส่วนต่อน้ำมัน 1 ส่วน กับการเก็บรักษาปั๊ม</title>
+      <link>https://www.flowcore-waterpump.com/guru/oil-mist-lubrication.html</link>
+      <guid isPermaLink="true">https://www.flowcore-waterpump.com/guru/oil-mist-lubrication.html</guid>
+      <description>Oil Mist ผสมน้ำมัน 1 ส่วนกับอากาศสะอาด 200,000 ส่วน ละออง 1–3 ไมครอน ความดัน 20–30 นิ้วน้ำ ทำให้ปั๊มในโรง Petrochemical ลดอัตราตลับลูกปืนเสียจาก 100 เหลือ 25 ครั้ง/ปี และลดอุณหภูมิ Bearing ลง 6–12 °C พร้อม SOP เก็บรักษาปั๊มก่อน Restart</description>
+      <category>อาการเสีย &amp; ซ่อมบำรุง</category>
+      <pubDate>Tue, 15 Dec 2026 09:00:00 +0700</pubDate>
+    </item>
+    <item>
+      <title>ตรวจวัดสภาพปั๊ม (Condition Monitoring): เก็บข้อมูลแบบไหนให้ทำนายก่อนพัง</title>
+      <link>https://www.flowcore-waterpump.com/guru/pump-condition-monitoring.html</link>
+      <guid isPermaLink="true">https://www.flowcore-waterpump.com/guru/pump-condition-monitoring.html</guid>
+      <description>ราคาจัดซื้อปั๊มเป็นเพียง 10–15% ของ Life Cycle Cost ส่วนค่าพลังงานกับซ่อมบำรุงกินเกิน 85% น้ำใน Lubricant แค่ 0.002% (20 ppm) ลด Fatigue Life 48% และปั๊มกลุ่ม Bad Actor 7% ของโรงงานกินงบซ่อมถึง 60% บทความนี้รวมเกณฑ์ Vibration, ตารางวิเคราะห์น้ำมัน และ Checklist ตั้งแต่รายวันถึงรายปี</description>
+      <category>อาการเสีย &amp; ซ่อมบำรุง</category>
+      <pubDate>Tue, 15 Dec 2026 09:00:00 +0700</pubDate>
+    </item>
+    <item>
       <title>RCFA วิเคราะห์ปั๊มเสียซ้ำซาก: 7% ของปั๊ม กินงบซ่อม 60%</title>
       <link>https://www.flowcore-waterpump.com/guru/pump-failure-analysis-rcfa.html</link>
       <guid isPermaLink="true">https://www.flowcore-waterpump.com/guru/pump-failure-analysis-rcfa.html</guid>
       <description>ปั๊มกลุ่ม Bad Actor เพียง 7% ของโรงงานกินงบซ่อมถึง 60% และ 70% ของการเสียเริ่มที่ Mechanical Seal บทความนี้รวมขั้นตอน RCFA 5 ขั้น พิกัด Shop Standard ตั้งแต่ช่องว่าง Wear Ring ถึง Vane Tip 4%/6% ตารางวินิจฉัยรอยบน Seal Face และตัวเลขค่าไฟที่เสียเปล่าจาก Wear Ring 167 kW</description>
       <category>อาการเสีย &amp; ซ่อมบำรุง</category>
+      <pubDate>Tue, 15 Dec 2026 09:00:00 +0700</pubDate>
+    </item>
+    <item>
+      <title>ติดตั้ง Centrifugal Pump ให้อยู่ตัว: ฐานรองรับ ท่อ และการตั้งศูนย์เพลา</title>
+      <link>https://www.flowcore-waterpump.com/guru/pump-installation-alignment.html</link>
+      <guid isPermaLink="true">https://www.flowcore-waterpump.com/guru/pump-installation-alignment.html</guid>
+      <description>โรงงานทั่วไปมี MTBF เพียง 1.1 ถึง 3.9 ปี ขณะที่โรงงาน Best-in-Class ทำได้ 8.6 ปี ต่างกันที่วินัยการติดตั้งสามชั้น: Pipe Strain, Epoxy Grout แบบ Zero-void และ Shaft Alignment ด้วย Laser-optic ที่ละเอียด 0.04 mils (0.001 mm) บทความนี้รวมตารางเกณฑ์ตัวเลขและภาพอธิบาย 12 หน้า</description>
+      <category>การติดตั้ง &amp; ระบบท่อ</category>
+      <pubDate>Tue, 15 Dec 2026 09:00:00 +0700</pubDate>
+    </item>
+    <item>
+      <title>เพิ่มประสิทธิภาพปั๊มทั้งระบบ: จุดที่เสียไฟจริงและวิธีดึงกลับ</title>
+      <link>https://www.flowcore-waterpump.com/guru/pump-operating-efficiency.html</link>
+      <guid isPermaLink="true">https://www.flowcore-waterpump.com/guru/pump-operating-efficiency.html</guid>
+      <description>ปั๊มกลุ่มวิกฤตเพียง 7% ของปั๊มทั้งโรงงาน กินงบซ่อมบำรุงถึง 60% และการจัดการจุดทำงานให้ตรง BEP ดันค่า MTBF ขึ้นไปได้ถึง 8.6 ปี บทความนี้ชี้จุดที่เสียไฟจริงและวิธีดึงประสิทธิภาพกลับทั้งระบบ</description>
+      <category>เลือกปั๊ม &amp; Hydraulics</category>
+      <pubDate>Tue, 15 Dec 2026 09:00:00 +0700</pubDate>
+    </item>
+    <item>
+      <title>อัปเกรดชิ้นส่วนกล Centrifugal Pump: ลงทุนตรงไหนคืนทุนเร็วที่สุด</title>
+      <link>https://www.flowcore-waterpump.com/guru/pump-parts-upgrade.html</link>
+      <guid isPermaLink="true">https://www.flowcore-waterpump.com/guru/pump-parts-upgrade.html</guid>
+      <description>Mechanical Seal กับ Bearing กินงบซ่อมปั๊มถึง 70–80% และปั๊ม Bad Actor เพียง 7% ของโรงงานก็กินงบถึง 60% บทความนี้เทียบอัปเกรดตั้งแต่ Tapered Bore Seal Chamber ถึง Wear Ring Vespel CR-6100 พร้อมตารางคืนทุนจาก Cost Avoidance</description>
+      <category>อาการเสีย &amp; ซ่อมบำรุง</category>
+      <pubDate>Tue, 15 Dec 2026 09:00:00 +0700</pubDate>
+    </item>
+    <item>
+      <title>จัดทำสเปกและจัดซื้อ Centrifugal Pump: เอกสารที่ต้องคุมและเกณฑ์ตรวจรับ</title>
+      <link>https://www.flowcore-waterpump.com/guru/pump-specification-procurement.html</link>
+      <guid isPermaLink="true">https://www.flowcore-waterpump.com/guru/pump-specification-procurement.html</guid>
+      <description>สเปกที่เขียนไม่ครบทำให้ MTBF อยู่ที่ 1.1 ถึง 3.9 ปี ไม่ใช่ 8.6 ปี บทความนี้ยกโครงสร้าง Specification Package ค่าที่ต้องระบุใน API 610 Data Sheet เช่น เสียงไม่เกิน 85 dBA และการสั่นสะเทือนไม่เกิน 0.15 in/sec รวมถึงเกณฑ์ตรวจหน้าแปลน .001 นิ้วต่อฟุต ก่อนออก PO</description>
+      <category>มาตรฐาน วัสดุ &amp; ซีล</category>
+      <pubDate>Tue, 15 Dec 2026 09:00:00 +0700</pubDate>
+    </item>
+    <item>
+      <title>LCC ของระบบปั๊ม: ทำไมปั๊มราคาถูกถึงแพงที่สุดเมื่อคิดทั้งอายุ</title>
+      <link>https://www.flowcore-waterpump.com/guru/pump-system-lcc.html</link>
+      <guid isPermaLink="true">https://www.flowcore-waterpump.com/guru/pump-system-lcc.html</guid>
+      <description>ปั๊มที่ MTBF เพียง 1.1–3.9 ปี กินค่าซ่อมนอกแผนและค่าพลังงานจนราคาซื้อกลายเป็นก้อนเล็กที่สุดของ LCC · Mechanical Seal เป็นสาเหตุ 70% ของเหตุปั๊มขัดข้อง และการยืด MTBF จาก 12 เป็น 18 เดือน ประหยัดค่าซ่อมได้ $2,500 ต่อปีต่อเครื่อง</description>
+      <category>เลือกปั๊ม &amp; Hydraulics</category>
       <pubDate>Tue, 15 Dec 2026 09:00:00 +0700</pubDate>
     </item>
     <item>

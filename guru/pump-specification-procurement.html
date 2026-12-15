@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>จัดทำสเปกและจัดซื้อ Centrifugal Pump: เอกสารที่ต้องคุมและเกณฑ์ตรวจรับ | Pump Guru — FlowCore</title>
+<meta name="description" content="สเปกที่เขียนไม่ครบทำให้ MTBF อยู่ที่ 1.1 ถึง 3.9 ปี ไม่ใช่ 8.6 ปี บทความนี้ยกโครงสร้าง Specification Package ค่าที่ต้องระบุใน API 610 Data Sheet เช่น เสียงไม่เกิน 85 dBA และการสั่นสะเทือนไม่เกิน 0.15 in/sec รวมถึงเกณฑ์ตรวจหน้าแปลน .001 นิ้วต่อฟุต ก่อนออก PO">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+<style>
+.art-hero{padding:44px 0 8px;background:linear-gradient(180deg,#F4F7F9 0%,#fff 100%);border-bottom:1px solid var(--line)}
+.art-hero .eyebrow{display:inline-block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--aqua);font-weight:600;margin-bottom:12px}
+.art-hero h1{font-size:clamp(26px,3.4vw,40px);line-height:1.28;max-width:900px;color:var(--navy)}
+.art-meta{display:flex;flex-wrap:wrap;gap:18px;margin-top:18px;font-size:13px;color:var(--muted)}
+.art-meta .pill{background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-weight:600;color:var(--navy)}
+.crumb{font-size:13px;color:var(--muted);padding:16px 0 0}
+.crumb a{color:var(--blue)}
+.art-wrap{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:48px;padding:36px 0 64px;align-items:start}
+@media(max-width:900px){.art-wrap{grid-template-columns:1fr;gap:24px} aside.toc{display:none}}
+article.prose{min-width:0;max-width:760px;font-size:16.5px}
+article.prose h2{margin:38px 0 14px;font-size:clamp(20px,2.2vw,26px);line-height:1.35;color:var(--navy);scroll-margin-top:90px}
+article.prose h3{margin:26px 0 10px;font-size:18px;color:var(--navy)}
+article.prose p{margin:0 0 16px}
+article.prose>p:first-of-type{font-size:17.5px;background:#F4F7F9;border-left:3px solid var(--aqua);padding:16px 20px;border-radius:0 4px 4px 0}
+article.prose ul,article.prose ol{margin:0 0 18px 22px}
+article.prose li{margin-bottom:8px}
+article.prose blockquote{margin:0 0 18px;padding:12px 18px;border-left:3px solid var(--blue-brand);background:#F4F7F9;color:#33475a}
+article.prose code{font-family:"IBM Plex Mono",monospace;font-size:.92em;background:#EEF3F7;padding:1px 6px;border-radius:3px}
+article.prose pre{background:#0F2233;color:#E8F0F6;padding:16px;border-radius:5px;overflow-x:auto;margin:0 0 18px}
+article.prose pre code{background:none;color:inherit;padding:0}
+.tblwrap{overflow-x:auto;max-width:100%;margin:0 0 22px;border:1px solid var(--line);border-radius:5px}
+article.prose table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:420px}
+article.prose th{background:var(--navy);color:#fff;text-align:left;padding:10px 14px;font-weight:600}
+article.prose td{padding:9px 14px;border-top:1px solid var(--line)}
+article.prose tbody tr:nth-child(even){background:#FAFCFD}
+aside.toc{position:sticky;top:96px;font-size:13.5px;border-left:1px solid var(--line);padding-left:18px}
+aside.toc b{display:block;margin-bottom:10px;color:var(--navy);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+aside.toc a{display:block;padding:5px 0;color:var(--muted);line-height:1.45;border-left:2px solid transparent;padding-left:10px;margin-left:-12px}
+aside.toc a:hover{color:var(--blue);border-left-color:var(--aqua)}
+.authorbox{margin:40px 0 0;padding:20px;border:1px solid var(--line);border-radius:6px;background:#fff;display:flex;gap:16px;align-items:flex-start}
+.authorbox .av{flex:0 0 52px;height:52px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:18px}
+.authorbox h4{font-size:15px;color:var(--navy);margin-bottom:4px}
+.authorbox p{font-size:13.5px;color:var(--muted);margin:0}
+.cta-art{margin:36px 0 0;padding:26px;border-radius:6px;background:var(--navy);color:#fff}
+.cta-art h3{color:#fff;margin:0 0 8px;font-size:20px}
+.cta-art p{color:#C9D6E2;font-size:14.5px;margin:0 0 16px}
+.cta-art .btn-art{display:inline-flex;align-items:center;height:42px;padding:0 20px;border-radius:4px;background:var(--aqua);color:#fff;font-weight:600;font-size:14.5px;margin-right:10px}
+.cta-art a.alt{color:#fff;text-decoration:underline;font-size:14.5px}
+.tags{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-size:12.5px;background:#EEF3F7;color:#33475a;border-radius:999px;padding:4px 12px}
+.art-band{background:#EEF3F7;border-bottom:1px solid var(--line);overflow:hidden}
+.art-band img{display:block;width:100%;height:clamp(190px,26vw,360px);object-fit:cover;object-position:center 18%}
+.poster{margin:40px 0 0;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fff}
+.poster img{display:block;width:100%;height:auto}
+.poster figcaption{font-size:13px;color:var(--muted);padding:10px 14px;border-top:1px solid var(--line);background:#FAFCFD}
+.fig{margin:0 0 22px}
+.fig img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:5px}
+.fig figcaption{font-size:13px;color:var(--muted);padding-top:8px}
+.peers{margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+.peers b{display:block;margin-bottom:8px;color:var(--navy);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.peers a{display:block;padding:4px 0;color:var(--muted);font-size:13px;line-height:1.45}
+.peers a:hover{color:var(--blue)}
+.related{padding:26px 0 10px;border-top:1px solid var(--line)}
+.related h2{font-size:clamp(19px,2.2vw,24px);color:var(--navy);margin:28px 0 16px}
+.rel-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.relcard{display:block;border:1px solid var(--line);border-radius:6px;background:#fff;padding:16px 18px;transition:border-color .18s,box-shadow .18s}
+.relcard span{display:block;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--aqua);font-weight:600;margin-bottom:6px}
+.relcard b{display:block;font-size:15px;line-height:1.45;color:var(--navy);font-weight:600}
+.relcard:hover{border-color:var(--blue-brand);box-shadow:0 6px 20px rgba(16,28,46,.08)}
+@media(max-width:640px){.rel-grid{grid-template-columns:1fr}}
+</style>
+<!-- calc-assets -->
+<!-- ai-layer:start (generated by scripts/build_ai_layer.py) -->
+<!-- AI/LLM layer: llms.txt · llms-full.txt · md/ · JSON-LD -->
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta name="author" content="Siamraj Public Company Limited">
+<link rel="alternate" type="text/markdown" href="../md/guru/pump-specification-procurement.md">
+<link rel="canonical" href="https://www.flowcore-waterpump.com/guru/pump-specification-procurement.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="FlowCore — Siamraj PLC">
+<meta property="og:title" content="จัดทำสเปกและจัดซื้อ Centrifugal Pump: เอกสารที่ต้องคุมและเกณฑ์ตรวจรับ | Pump Guru — FlowCore">
+<meta property="og:description" content="สเปกที่เขียนไม่ครบทำให้ MTBF อยู่ที่ 1.1 ถึง 3.9 ปี ไม่ใช่ 8.6 ปี บทความนี้ยกโครงสร้าง Specification Package ค่าที่ต้องระบุใน API 610 Data Sheet เช่น เสียงไม่เกิน 85 dBA และการสั่นสะเทือนไม่เกิน 0.15 in/sec รวมถึงเกณฑ์ตรวจหน้าแปลน .001 นิ้วต่อฟุต ก่อนออก PO">
+<meta property="og:url" content="https://www.flowcore-waterpump.com/guru/pump-specification-procurement.html">
+<meta property="og:image" content="https://www.flowcore-waterpump.com/guru/img/pump-specification-procurement.jpg">
+<meta name="twitter:image" content="https://www.flowcore-waterpump.com/guru/img/pump-specification-procurement.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="จัดทำสเปกและจัดซื้อ Centrifugal Pump: เอกสารที่ต้องคุมและเกณฑ์ตรวจรับ | Pump Guru — FlowCore">
+<meta name="twitter:description" content="สเปกที่เขียนไม่ครบทำให้ MTBF อยู่ที่ 1.1 ถึง 3.9 ปี ไม่ใช่ 8.6 ปี บทความนี้ยกโครงสร้าง Specification Package ค่าที่ต้องระบุใน API 610 Data Sheet เช่น เสียงไม่เกิน 85 dBA และการสั่นสะเทือนไม่เกิน 0.15 in/sec รวมถึงเกณฑ์ตรวจหน้าแปลน .001 นิ้วต่อฟุต ก่อนออก PO">
+<link rel="alternate" type="application/rss+xml" title="Pump Guru — FlowCore" href="https://www.flowcore-waterpump.com/feed.xml">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://www.flowcore-waterpump.com/#organization",
+   "name": "Siamraj Public Company Limited",
+   "alternateName": "FlowCore",
+   "email": "pump@siamrajplc.com",
+   "telephone": "02 743 5010",
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "289/9 Moo 10, Old Rain Way Road, Samrong, Phrapradaeng, Samutprakarn 10130",
+    "addressLocality": "Samut Prakan",
+    "addressCountry": "TH"
+   },
+   "contactPoint": {
+    "@type": "ContactPoint",
+    "telephone": "+66 2743 5010",
+    "contactType": "customer service",
+    "areaServed": "TH",
+    "availableLanguage": [
+     "th",
+     "en"
+    ]
+   },
+   "sameAs": [
+    "https://www.siamrajpump.com/",
+    "https://www.siamrajplc.com/",
+    "https://line.me/R/ti/p/@922hjfkh"
+   ],
+   "url": "https://www.flowcore-waterpump.com/"
+  },
+  {
+   "@type": "BlogPosting",
+   "headline": "จัดทำสเปกและจัดซื้อ Centrifugal Pump: เอกสารที่ต้องคุมและเกณฑ์ตรวจรับ",
+   "description": "สเปกที่เขียนไม่ครบทำให้ MTBF อยู่ที่ 1.1 ถึง 3.9 ปี ไม่ใช่ 8.6 ปี บทความนี้ยกโครงสร้าง Specification Package ค่าที่ต้องระบุใน API 610 Data Sheet เช่น เสียงไม่เกิน 85 dBA และการสั่นสะเทือนไม่เกิน 0.15 in/sec รวมถึงเกณฑ์ตรวจหน้าแปลน .001 นิ้วต่อฟุต ก่อนออก PO",
+   "inLanguage": "th-TH",
+   "datePublished": "2026-12-15",
+   "dateModified": "2026-12-15",
+   "author": {
+    "@type": "Person",
+    "name": "ปฏิภาณ สุขเสงี่ยม",
+    "jobTitle": "Product Manager — EPS, Siamraj Public Company Limited",
+    "worksFor": {
+     "@id": "https://www.flowcore-waterpump.com/#organization"
+    }
+   },
+   "publisher": {
+    "@id": "https://www.flowcore-waterpump.com/#organization"
+   },
+   "articleSection": "มาตรฐาน วัสดุ & ซีล",
+   "keywords": "เขียนสเปกจัดซื้อ Centrifugal Pump อย่างไร",
+   "isPartOf": {
+    "@id": "https://www.flowcore-waterpump.com/guru/#blog"
+   },
+   "audience": {
+    "@type": "Audience",
+    "audienceType": "Thai engineers and maintenance technicians",
+    "geographicArea": {
+     "@type": "Country",
+     "name": "Thailand"
+    }
+   },
+   "about": [
+    {
+     "@type": "Thing",
+     "name": "Centrifugal pump"
+    },
+    {
+     "@type": "Thing",
+     "name": "Net positive suction head"
+    }
+   ],
+   "image": [
+    "https://www.flowcore-waterpump.com/guru/img/pump-specification-procurement.jpg"
+   ],
+   "@id": "https://www.flowcore-waterpump.com/guru/pump-specification-procurement.html#article",
+   "url": "https://www.flowcore-waterpump.com/guru/pump-specification-procurement.html",
+   "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://www.flowcore-waterpump.com/guru/pump-specification-procurement.html"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "inLanguage": "th-TH",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "API 610 Data Sheet อย่างเดียวพอสำหรับสั่งซื้อหรือไม่",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "ไม่พอ เพราะ API 610 กำหนดเพียงข้อกำหนดขั้นต่ำ ต้องมี Supplementary Specification หรือ User Addenda ปิดช่องว่าง เช่น เสียง 85 dBA ที่ 3 ฟุต, Vibration 0.15 in/sec, VFD De-rating 10–15% และ Seal Pot ที่ต้องทน Hydrostatic 1.5 เท่าของพิกัด"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "ทำไมต้องบังคับ Nameplate HP ถึง End of Pump Curve",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "เพราะ Service Factor 1.15 เป็นเพียง Margin ขั้นสุดท้าย ถ้าขนาดมอเตอร์คิดจาก SF แล้วปั๊มเดินไปทางขวาของโค้ง มอเตอร์จะกินกระแสเกินพิกัดต่อเนื่องจนฉนวนเสื่อมและไหม้"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "เกณฑ์หน้าแปลนที่ต้องผ่านก่อนยอมรับงานมีค่าอะไรบ้าง",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Discharge Flange Level ไม่เกิน .001 นิ้วต่อฟุต (ประมาณ 0.1 mm/m) · Flange Parallelism ไม่เกิน .010 นิ้ว (0.25 mm) · Shaft Deflection ขณะขันน็อตไม่เกิน .002 นิ้ว TIR และน็อตทุกตัวต้องสวมเข้าช่องได้ด้วยมือเปล่า"
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://www.flowcore-waterpump.com/index.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Pump Guru — จัดทำสเปกและจัดซื้อ Centrifugal Pump: เอกสารที่ต้องคุมและเกณฑ์ตรวจรับ",
+     "item": "https://www.flowcore-waterpump.com/guru/pump-specification-procurement.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<!-- ai-layer:end -->
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="../index.html"><img src="../flowcore-logo.png" alt="FlowCore"></a>
+    <nav class="nav-links">
+      <a href="../index.html#products">ผลิตภัณฑ์</a>
+      <a href="../selector.html">โปรแกรมเลือกปั๊ม</a>
+      <a href="../tdh.html">คำนวณ TDH</a>
+      <a href="index.html">Pump Guru</a>
+      <a href="calculators.html">เครื่องมือคำนวณ</a>
+      <a href="../index.html#contact">ติดต่อ</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-ghost" href="../index.html#contact">ขอใบเสนอราคา</a>
+      <a class="btn btn-primary" href="../selector.html">เลือกปั๊ม</a>
+    </div>
+  </div>
+</header>
+
+<div class="art-hero"><div class="wrap">
+<div class="crumb"><a href="../index.html">หน้าแรก</a> › <a href="index.html">Pump Guru</a> › <a href="index.html#c-standard">มาตรฐาน วัสดุ &amp; ซีล</a></div>
+<span class="eyebrow" style="margin-top:18px">มาตรฐาน วัสดุ &amp; ซีล</span>
+<h1>จัดทำสเปกและจัดซื้อ Centrifugal Pump: เอกสารที่ต้องคุมและเกณฑ์ตรวจรับ</h1>
+<div class="art-meta">
+<span class="pill">มาตรฐาน วัสดุ &amp; ซีล</span>
+<span>อ่านประมาณ 21 นาที</span>
+<span>โดย ปฏิภาณ สุขเสงี่ยม</span>
+<span>ปรับปรุง 2026-12-15</span>
+</div>
+</div></div>
+
+<div class="wrap art-wrap">
+<article class="prose">
+<p>สเปกที่ตัดสิน MTBF ไม่ใช่ราคาซื้อ เริ่มจาก Specification Package ครบเจ็ดหัวข้อ กำหนด ANSI B73.1 หรือ API 610 ตามระดับความเสี่ยง เขียน Supplementary Specification ปิดช่องว่างที่ API 610 เป็นเพียงข้อกำหนดขั้นต่ำ เช่น เสียงไม่เกิน 85 dBA สั่นสะเทือนไม่เกิน 0.15 in/sec แล้วตรวจจุดอ่อนในแบบแปลนตัดข้างและเกณฑ์หน้าแปลนก่อนออก PO</p>
+<h2 id="h-สเปกตัดสิน-mtbf-1-1-ปี-ถึง-8-6-ปี">สเปกตัดสิน MTBF: 1.1 ปี ถึง 8.6 ปี</h2>
+<p>ในโรงกลั่นและปิโตรเคมี ต้นทุนตลอดอายุการใช้งาน (Life Cycle Cost: LCC) ของปั๊มหอยโข่ง (Centrifugal Pump) ถูกตัดสินจากค่าแรงงานซ่อมและเวลาหยุดเดินนอกแผน (Unscheduled Downtime) ซึ่งเกือบทั้งหมดมาจาก Mechanical Seal และตลับลูกปืน (Rolling Element Bearings) ไม่ใช่ราคาซื้อครั้งแรก</p>
+<div class="tblwrap"><table><thead><tr><th>ประเด็น</th><th>Repair-Focused Mindset (เน้นซ่อมเมื่อพัง)</th><th>Reliability-Focused Mindset (เน้นความน่าเชื่อถือ)</th></tr></thead><tbody><tr><td>เกณฑ์ตัดสินราคา</td><td>ราคาซื้อแรกต่ำสุด</td><td>LCC ต่ำสุด</td></tr><tr><td>ระดับ MTBF ที่ได้</td><td>1.1 · 2.7 · 3.9 ปี</td><td>เป้าหมาย 8.6 ปี</td></tr><tr><td>ค่าซ่อมและอะไหล่</td><td>สูงและซ้ำซาก</td><td>ลดลง กำจัด Unscheduled Downtime</td></tr><tr><td>รายละเอียดชิ้นส่วนภายในสเปก</td><td>ละเลย</td><td>กำหนดรัดกุมทุกจุด</td></tr></tbody></table></div>
+<p>ค่า MTBF (Mean Time Between Failures) ระดับ 1.1 ถึง 3.9 ปี ไม่ได้เกิดจากตัวปั๊มเอง แต่เกิดจากสเปกที่ปล่อยให้ผู้ขายเลือกชิ้นส่วนภายในเอง การวิเคราะห์ตอนจัดทำสเปกต้องครอบคลุม 4 ปัจจัย: Hydraulic Selection (เลือกสภาวะให้ใกล้ Best Efficiency Point: BEP), Materials of Construction (วัสดุทนการกัดกร่อนและการสึกหรอ), Components Chosen (ชิ้นส่วนที่ออกแบบตรงภาระงานจริง) และ Ease of Access (เข้าถึงชิ้นส่วนเพื่อถอด เซอร์วิส และบำรุงรักษาหน้างาน)</p>
+<h2 id="h-โครงสร้าง-specification-package-scope-ถึง-design-requirement">โครงสร้าง Specification Package: Scope ถึง Design Requirements</h2>
+<p>ข้อกำหนดการจัดซื้อ (Specification Package) ที่สมบูรณ์ประกอบด้วยสามหัวข้อหลัก และส่วนที่กำหนดค่าพิกัดตายตัวคือ 3.0 Design Requirements</p>
+<div class="tblwrap"><table><thead><tr><th>หัวข้อ</th><th>เนื้อหา</th><th>จุดที่ต้องระบุ</th></tr></thead><tbody><tr><td>1.0 Scope of Supply (ขอบเขตส่งมอบ)</td><td>ออกแบบ ผลิต ตรวจสอบ และทดสอบชุดปั๊มพร้อมมอเตอร์ไฟฟ้า</td><td>ขอบเขตขั้นต่ำที่รวมตัวปั๊ม มอเตอร์ ฐานรอง และอุปกรณ์ประกอบ</td></tr><tr><td>2.0 General &amp; Applicable Standards (มาตรฐานอ้างอิง)</td><td>อ้าง Engineering Standards (ES) และ Specific Requirements Sheets (SRS) สำหรับ Heavy Duty Centrifugal Pumps และ A-C Motors</td><td>ระบุรุ่นแผ่นข้อกำหนดและฉบับที่ใช้</td></tr><tr><td>3.0 Design Requirements (ข้อกำหนดด้านออกแบบ)</td><td>Flexible Couplings, Mechanical Seals, Bearings, Motor Driver</td><td>ค่าพิกัดที่ยอมรับได้มีค่าเดียวเท่านั้น</td></tr></tbody></table></div>
+<p>รายละเอียดใน 3.0 ที่ทำให้ตรวจรับได้จริง:</p>
+<div class="tblwrap"><table><thead><tr><th>องค์ประกอบ</th><th>ข้อกำหนดที่ต้องเขียน</th><th>เหตุผลทางวิศวกรรม</th></tr></thead><tbody><tr><td>Flexible Coupling</td><td>ชนิด Elastomeric แบบ Non-lubricated</td><td>ไม่ต้องจารบี ไม่คราบน้ำมันใต้ปั๊ม</td></tr><tr><td>Mechanical Seals</td><td>Tandem mechanical seal ระบบ Flush ที่สองเป็น API Plan 52 พร้อมอุปกรณ์ของเหลวจัดหาโดยผู้ขายปั๊ม (Mechanical Seal Specification Sheet Type H)</td><td>กันไอระเหยออกสู่บรรยากาศ</td></tr><tr><td>Angular Contact Bearing</td><td>FAG Series 7...B.TVP.UO หรือ TRW Pumppac PP8000 series พร้อม K5 Shaft Fit</td><td>K5 เป็น Interference Fit กัน Inner Ring หมุนลื่น (Fretting/Creeping) บนเพลา</td></tr><tr><td>Radial Ball Bearing</td><td>C3 Loose Internal Clearance พร้อม K5 Shaft Fit</td><td>รองรับการขยายตัวทางความร้อนตามแนวรัศมี กัน Mechanical Binding และ Thermal Preload</td></tr><tr><td>Motor Driver</td><td>ประสิทธิภาพสูงชนิด Mill and Chemical Type หล่อลื่นแบบ Dry Sump Oil Mist (Through-the-Bearings) Service Factor 1.15</td><td>ลูกปืนได้น้ำมันตลอดเวลาเมื่อปั๊มเดิน</td></tr></tbody></table></div>
+<h2 id="h-ansi-b73-1-หรือ-api-610-ตัดสินด้วยความเสี่ยงไม่ใช่กฎหมาย">ANSI B73.1 หรือ API 610: ตัดสินด้วยความเสี่ยงไม่ใช่กฎหมาย</h2>
+<p>การเลือกระหว่างปั๊ม ANSI B73.1 กับ API 610 (ISO 13709) เป็นการตัดสินใจบริหารความเสี่ยงของผู้ใช้งานเอง ไม่มีข้อบังคับทางกฎหมาย เกณฑ์คือ LCC Modeling, Process Criticality, อุณหภูมิ ความดัน และความเป็นอันตรายของสารที่ปั๊มส่งจ่าย</p>
+<div class="tblwrap"><table><thead><tr><th>หัวข้อเปรียบเทียบ</th><th>ANSI Pump (ANSI B73.1)</th><th>API 610 Pump (Heavy-Duty Process)</th></tr></thead><tbody><tr><td>Corrosion Allowance (เผื่อหน้ากัดกร่อน)</td><td>ตามมาตรฐานทั่วไปขั้นต่ำ</td><td>สูงกว่า</td></tr><tr><td>Permissible Nozzle Loads (แรงและโมเมนต์ที่ขาท่อ)</td><td>ต่ำ</td><td>สูงกว่ามาก</td></tr><tr><td>Stuffing Box Dimensions (ขนาดซองซีล)</td><td>เล็ก พื้นที่จำกัด</td><td>ใหญ่ รองรับ Mechanical Seal แบบซับซ้อน</td></tr><tr><td>Wear Rings (วงแหวนกันสึก)</td><td>ส่วนใหญ่ไม่มี หรือมีเฉพาะด้านใบพัด</td><td>เปลี่ยนได้ทั้งด้าน Impeller และ Casing</td></tr><tr><td>Mounting Type (วิธีติดตั้ง)</td><td>Foot Mount</td><td>Centerline Mount</td></tr><tr><td>Bearing Housing Seals</td><td>Lip Seal เป็นมาตรฐาน</td><td>Bearing Isolator หรือ Magnetic Seal</td></tr><tr><td>Bearing Style &amp; Rating</td><td>เกรดมาตรฐาน ค่า L10 Life ต่ำกว่า</td><td>Heavy-duty ควบคุม Clearance, Preload, L10 Life สูง</td></tr></tbody></table></div>
+<p>ผลของ Thermal Growth คือเหตุผลที่ต้องใช้ Centerline Mount: ปั๊ม Foot Mount ขยายตัวขึ้นด้านบนทางเดียวจากฐานยึดล่าง ทำให้แนวเพลาปั๊มเบี่ยงจากมอเตอร์ (Shaft Misalignment) ขณะที่ Centerline Mount ยึดเรือนปั๊มที่แนวศูนย์กลางเพลา การขยายตัวจึงกระจายสมมาตรทุกทิศทางและรักษาแนวศูนย์กลางได้</p>
+<p>งานที่ไม่ต้องการงบเท่า API 610 ใช้ทางอัปเกรด Power End เป็น Upgraded Medium-Duty Power Ends หรือ ANSI Plus (เช่น เรือนตลับลูกปืนปิดซีลของ ITT/Goulds) ซึ่งเพิ่ม MTBF จาก 12 เดือนเป็น 18 เดือน และประหยัด Cost Avoidance ได้ USD 2,500 ต่อปีต่อเครื่อง การอัปเกรดมีสี่รายการ: Magnetic Shaft Seal แทน Lip Seal · Expansion Chamber แทน Breather แบบเปิด · Magnetic Oil Plug แทน Oil Plug ธรรมดา · Sight Window หรือ Oil Sight Glass ขนาดใหญ่แทน Constant Level Lubricator</p>
+<p>ข้อห้ามที่ต้องระบุในสเปกทุกรุ่นที่อัปเกรด: ห้ามใช้ตลับลูกปืนรังบอลโพลีเอไมด์ (Polyamide/Nylon Cage, P Suffix) เด็ดขาด เพราะเสื่อมเร็วเมื่ออุณหภูมิเกิน 100 °C (212 °F) และไม่ส่งสัญญาณความสั่นสะเทือนให้ Handheld Vibration Analyzer เห็นก่อนชำรุด ให้ใช้ Machined Brass Cage (M Suffix) หรือ Stamped Steel Cage (J Suffix) เท่านั้น</p>
+<h2 id="h-supplementary-specification-ค่าที่ต้องเติมเหนือ-api-610">Supplementary Specification: ค่าที่ต้องเติมเหนือ API 610</h2>
+<p>API 610 เป็นเพียงข้อกำหนดขั้นต่ำ (Minimum Requirements) ผู้ใช้งานต้องออก Supplementary Specification หรือ User Addenda คู่กับ Data Sheet เพื่อปิดช่องว่างทางวิศวกรรม</p>
+<div class="tblwrap"><table><thead><tr><th>หัวข้อ</th><th>ค่าที่ต้องกำหนด</th><th>เหตุผล</th></tr></thead><tbody><tr><td>Noise (เสียง)</td><td>ปั๊มและมอเตอร์รวมกันไม่เกิน 85 dBA ที่ระยะ 3 ฟุต ขณะทำงานที่ Design Conditions</td><td>ควบคุมความเสี่ยงจากเสียงในพื้นที่ทำงาน</td></tr><tr><td>Vibration (การสั่นสะเทือน)</td><td>ไม่เกิน 0.15 in/sec (Unfiltered) วัดที่ Bearing Housing ทั้งที่ Design Flow และ Minimum Flow</td><td>จับปัญหาที่เกิดทั้งปลายขวาและปลายซ้ายของโค้ง</td></tr><tr><td>Motor Nameplate Horsepower</td><td>ครอบคลุมถึง End of Pump Curve ห้ามคิดน้ำหนักจาก Overload Capability หรือ Service Factor 1.15</td><td>SF 1.15 เป็น Margin ขั้นสุดท้าย ไม่ใช่กำลังที่ใช้ได้ถาวร</td></tr><tr><td>VFD</td><td>ลดกำลังพิกัดมอเตอร์ลง 10–15% (Power De-rating) พร้อม Shaft Grounding Brush หรือ Insulated Outer Ring Bearing</td><td>คลื่น non-sinusoidal ทำให้อุณหภูมิมอเตอร์สูงขึ้นได้ถึง 40% และเกิด Stray Rotor Shaft Currents ที่ทำให้รางรอกเป็นร่อง (Fluting)</td></tr><tr><td>Seal Pot</td><td>พิกัดความดันไม่น้อยกว่า 500 psig และไม่น้อยกว่าความดันยอมรับได้สูงสุดของเรือนปั๊ม, ทดสอบ Hydrostatic ที่ 1.5 เท่าของพิกัด, รอยเชื่อมตาม ASME Code Section IX</td><td>กันการรั่วเมื่อปั๊มทำงานที่ความดันสูงสุด</td></tr><tr><td>Threaded Fittings</td><td>พิกัดขั้นต่ำ 3,000 lbs</td><td>กันข้อต่อหลุดที่ค่าแรงดันสูง</td></tr><tr><td>Pipe Nipples</td><td>Schedule 160 ทั้งหมด</td><td>ความหนาผนังรับความดันได้</td></tr><tr><td>Vent และ Drain Connection</td><td>Socket Welded หรือ Butt-welded, บังคับ Butt-weld เมื่อความดันออกแบบเกิน 1,000 psi (6,900 kPa) และ Socket Weld ที่ Extended Body Valve ต้องเป็น Complete Bridge Weld</td><td>ลดจุดรั่วเพิ่ม</td></tr></tbody></table></div>
+<p>การบังคับ Nameplate HP ให้ครอบคลุม End of Pump Curve ป้องกันมอเตอร์ไหม้เมื่อปั๊มถูกดันไปเดินที่อัตราการไหลสูงทางขวาของโค้ง ซึ่งมอเตอร์จะกินกระแสเกินพิกัดต่อเนื่องจนฉนวนเสื่อม</p>
+<h2 id="h-vendor-ต้องส่งอะไรมากับข้อเสนอ">Vendor ต้องส่งอะไรมากับข้อเสนอ</h2>
+<p>ใบเสนอราคา (Bid Package) ที่ตรวจรับได้ต้องแนบเอกสารครบเจ็ดรายการ ข้อใดขาดให้ถือว่าข้อเสนอไม่สมบูรณ์</p>
+<div class="tblwrap"><table><thead><tr><th>เอกสารที่ Vendor ต้องส่ง</th><th>ข้อมูลที่ต้องมี</th><th>ใช้ตรวจอะไร</th></tr></thead><tbody><tr><td>API Data Sheet</td><td>กรอกสมบูรณ์ทุกช่อง</td><td>เปรียบเทียบข้อเสนอแบบเทียบต่อเทียบ</td></tr><tr><td>Performance Curves</td><td>โค้งทุกย่านการทำงาน</td><td>ตรวจขนาดปั๊มและจุด BEP</td></tr><tr><td>Typical Cross-sectional Drawing</td><td>แบบแปลนตัดข้างพร้อมรายละเอียดสินค้า</td><td>ตรวจจุดอ่อนภายในโครงสร้าง</td></tr><tr><td>Compliance Statement / Deviation List</td><td>ระบุข้อเบี่ยงเบนและเหตุผลชัดเจน</td><td>ยอมรับหรือปฏิเสธเป็นรายข้อ</td></tr><tr><td>Warranty Statement และ Shipment Lead Time</td><td>คำรับรองการรับประกันและระยะจัดส่ง</td><td>คุมความเสี่ยงกำหนดส่งมอบ</td></tr><tr><td>Vendor Recommended Spare Parts</td><td>ราคาและระยะจัดส่ง แยกช่วง Start-up กับ Long-term Operation</td><td>งบอะไหล่ปีแรก</td></tr><tr><td>Minimum Allowable Flow และ NPSHr</td><td>ระบุ Minimum Allowable Flow สำหรับการเดินต่อเนื่องเกิน 1,000 ชั่วโมงต่อปี และเกณฑ์ว่าเป็น Thermal หรือ Recirculation-induced Mechanical</td><td>กัน Cavitation และ Recirculation</td></tr></tbody></table></div>
+<h2 id="h-drawing-review-จุดอ่อนที่ซ่อนในแบบแปลนตัดข้าง">Drawing Review: จุดอ่อนที่ซ่อนในแบบแปลนตัดข้าง</h2>
+<p>Drawing Review ก่อนสั่งซื้อคือขั้นตอนที่ผลตอบแทนสูงสุด จุดอ่อนหลายข้อซ่อนอยู่ในรายละเอียดภายในและผู้ขายมักจะปัดความรับผิดชอบว่า "ผลิตตามสเปกพื้นฐานแล้ว" จึงต้องตรวจห้าหัวข้อนี้:</p>
+<ol><li><strong>Casing &amp; Hydraulic Force</strong> — ปั๊ม Two-stage Overhung ต้องตรวจแรงแกน (Thrust Load) ที่จะทำลายตลับลูกปืนรับแรงแกน และตรวจความหนาเรือนปั๊มให้ทนการเดินชนวาล์วทางส่งที่ปิด (Closed Discharge Block Valve)</li><li><strong>Bearing Housing &amp; Lubrication</strong> — ห้ามใช้ Oil Rings ในปั๊มกระบวนการวิกฤต เพราะไวต่อระดับเพลา ไม่เสถียรที่ความเร็วรอบสูง และจ่ายน้ำมันไม่น่าเชื่อถือเมื่อเพลาเอียง ให้ใช้ Dry Sump Oil Mist ตาม API 610</li><li><strong>Mechanical Seal Cavity</strong> — ใช้ Telescoping Shaft Seal Sleeve เพื่อปรับตั้งซีลหลังประกอบ และรองรับ Single Inside Mechanical Seal กับ Stuffing Box แบบ Big Bore หรือ Taper Bore เพื่อระบายความร้อน</li><li><strong>Material Upgrade</strong> — Wear Rings, Throat Bushings, Line Shaft Bearings และ Inter-stage Bushings เปลี่ยนเป็น DuPont Vespel CR-6100 (Carbon Fiber Composite – PFA) เพื่อกัน Seizure และลด Internal Running Clearance ได้ 50% หรือมากกว่า</li><li><strong>Baseplate Stiffness</strong> — ตรวจความแข็งเกร็งกัน Resonant Vibration และกำหนด Pre-grouted Baseplate: พ่นทรายถึง White Metal, ลบมุมขอบที่สัมผัสอีพ็อกซี่เกราต์, ติด Vertical Jackscrew ทุกตำแหน่ง Anchor Bolt</li></ol>
+<p>น้ำมันที่ปนน้ำแม้เพียงน้อยย่อยสลาย Lubricant Film และเร่ง Fatigue ของตลับลูกปืน:</p>
+<div class="tblwrap"><table><thead><tr><th>ปริมาณน้ำปนเปื้อน</th><th>Fatigue Life ลดลง</th><th>อ้างอิง</th></tr></thead><tbody><tr><td>0.002% ใน Mineral Base Oil</td><td>48%</td><td>Grunberg &amp; Scott (1960)</td></tr><tr><td>0.014%</td><td>54%</td><td>Grunberg &amp; Scott (1960)</td></tr><tr><td>3.0%</td><td>78%</td><td>Grunberg &amp; Scott (1960)</td></tr><tr><td>6.0%</td><td>83%</td><td>Grunberg &amp; Scott (1960)</td></tr><tr><td>0.01% ใน Squalene</td><td>32–43%</td><td>Schatzberg &amp; Felsen</td></tr></tbody></table></div>
+<p>ผู้ใช้งานต้องยืนยัน Right to Technical Documents ในสัญญา และไม่รับข้ออ้างว่าแบบแปลนตัดข้างเป็น Proprietary (สิทธิบัตรหรือความลับทางการค้า) เพราะหากไม่มีแบบแปลนที่ระบุระยะส่วมแม่นยำ งาน Failure Analysis และ Troubleshooting ภายหลังจะทำไม่ได้</p>
+<h2 id="h-bid-tabulation-เกณฑ์ตรวจรับหน้าแปลนและท่อ">Bid Tabulation: เกณฑ์ตรวจรับหน้าแปลนและท่อ</h2>
+<p>ตัวเลขในตารางนี้เป็นเกณฑ์ติดตั้งที่ต้องผ่านก่อนยอมรับงาน ถ้า Pipe Strain สูง เรือนปั๊มจะบิดตัว วงแหวนในและนอกของตลับลูกปืนเสียแนวศูนย์กลาง แล้วซีลกับตลับลูกปืนพังเร็วไม่ว่า L10 Life จะสูงแค่ไหน</p>
+<div class="tblwrap"><table><thead><tr><th>รายการตรวจ</th><th>เกณฑ์ที่ต้องผ่าน</th><th>ผลกระทบถ้าไม่ผ่าน</th></tr></thead><tbody><tr><td>Discharge Flange Level</td><td>ไม่เกิน .001 นิ้วต่อฟุต (ประมาณ 0.1 mm/m)</td><td>โครงสร้างปั๊มบิดจากแรงเค้นท่อ</td></tr><tr><td>Flange Parallelism</td><td>ไม่เกิน .010 นิ้ว (0.25 mm) เทียบหน้าแปลนปั๊ม</td><td>Casing Distortion</td></tr><tr><td>Flange Concentricity</td><td>น็อตทุกตัวสวมเข้าช่องได้ด้วยมือเปล่า</td><td>แรงดึงถ่ายเข้าเรือนปั๊ม</td></tr><tr><td>Shaft Deflection During Tightening</td><td>ไม่เกิน .002 นิ้ว TIR (Total Indicator Reading)</td><td>ตลับลูกปืนเสียศูนย์และซีลรั่ว</td></tr><tr><td>Shaft Deflection Limits</td><td>อยู่ในเกณฑ์มาตรฐานต่ำสุด</td><td>อายุ Mechanical Seal และตลับลูกปืนสั้นลง</td></tr><tr><td>Minimum Flow &amp; NPSHr</td><td>ระบุ Minimum Allowable Flow และ NPSHr พร้อมเกณฑ์</td><td>Cavitation และ Recirculation</td></tr><tr><td>Suction Drop-out Spool Piece</td><td>มี Spool Piece ที่หน้าแปลนทางดูด</td><td>ติดตั้ง Temporary Cone Strainer ช่วงสตาร์ทไม่ได้ หรือถอดยาก</td></tr></tbody></table></div>
+<h2 id="h-ภาพอธิบาย-12-หน้า">ภาพอธิบาย 12 หน้า</h2>
+<figure class="fig"><img src="img/pump-specification-procurement/p01.jpg" alt="ภาพอธิบายหน้า 1: Repair-Focused กับ Reliability-Focused และเป้าหมาย MTBF 8.6 ปี" loading="lazy"><figcaption>ภาพอธิบายหน้า 1: Repair-Focused กับ Reliability-Focused และเป้าหมาย MTBF 8.6 ปี</figcaption></figure>
+<figure class="fig"><img src="img/pump-specification-procurement/p02.jpg" alt="ภาพอธิบายหน้า 2: โครงสร้าง Specification Package ตั้งแต่ Scope ถึง Design Requirements" loading="lazy"><figcaption>ภาพอธิบายหน้า 2: โครงสร้าง Specification Package ตั้งแต่ Scope ถึง Design Requirements</figcaption></figure>
+<figure class="fig"><img src="img/pump-specification-procurement/p03.jpg" alt="ภาพอธิบายหน้า 3: พิกัด K5 Shaft Fit กับ C3 Loose Clearance ในเรือนตลับลูกปืน" loading="lazy"><figcaption>ภาพอธิบายหน้า 3: พิกัด K5 Shaft Fit กับ C3 Loose Clearance ในเรือนตลับลูกปืน</figcaption></figure>
+<figure class="fig"><img src="img/pump-specification-procurement/p04.jpg" alt="ภาพอธิบายหน้า 4: ANSI Foot Mount กับ API 610 Centerline Mount และผลของ Thermal Growth" loading="lazy"><figcaption>ภาพอธิบายหน้า 4: ANSI Foot Mount กับ API 610 Centerline Mount และผลของ Thermal Growth</figcaption></figure>
+<figure class="fig"><img src="img/pump-specification-procurement/p05.jpg" alt="ภาพอธิบายหน้า 5: การยกระดับ Power End แบบ ANSI Plus สี่รายการ" loading="lazy"><figcaption>ภาพอธิบายหน้า 5: การยกระดับ Power End แบบ ANSI Plus สี่รายการ</figcaption></figure>
+<figure class="fig"><img src="img/pump-specification-procurement/p06.jpg" alt="ภาพอธิบายหน้า 6: Noise 85 dBA และ Vibration 0.15 in/sec ที่ต้องเขียนในสเปก" loading="lazy"><figcaption>ภาพอธิบายหน้า 6: Noise 85 dBA และ Vibration 0.15 in/sec ที่ต้องเขียนในสเปก</figcaption></figure>
+<figure class="fig"><img src="img/pump-specification-procurement/p07.jpg" alt="ภาพอธิบายหน้า 7: Motor Nameplate HP ต้องครอบคลุม End of Pump Curve" loading="lazy"><figcaption>ภาพอธิบายหน้า 7: Motor Nameplate HP ต้องครอบคลุม End of Pump Curve</figcaption></figure>
+<figure class="fig"><img src="img/pump-specification-procurement/p08.jpg" alt="ภาพอธิบายหน้า 8: VFD De-rating 10–15% กับ Shaft Grounding Brush และ Fluting" loading="lazy"><figcaption>ภาพอธิบายหน้า 8: VFD De-rating 10–15% กับ Shaft Grounding Brush และ Fluting</figcaption></figure>
+<figure class="fig"><img src="img/pump-specification-procurement/p09.jpg" alt="ภาพอธิบายหน้า 9: Seal Pot 500 psig กับการทดสอบ Hydrostatic 1.5 เท่า" loading="lazy"><figcaption>ภาพอธิบายหน้า 9: Seal Pot 500 psig กับการทดสอบ Hydrostatic 1.5 เท่า</figcaption></figure>
+<figure class="fig"><img src="img/pump-specification-procurement/p10.jpg" alt="ภาพอธิบายหน้า 10: จุดอ่อนห้าข้อที่ตรวจพบได้ในแบบแปลนตัดข้าง" loading="lazy"><figcaption>ภาพอธิบายหน้า 10: จุดอ่อนห้าข้อที่ตรวจพบได้ในแบบแปลนตัดข้าง</figcaption></figure>
+<figure class="fig"><img src="img/pump-specification-procurement/p11.jpg" alt="ภาพอธิบายหน้า 11: เกณฑ์หน้าแปลน .001 นิ้วต่อฟุต, .010 นิ้ว และ .002 นิ้ว TIR" loading="lazy"><figcaption>ภาพอธิบายหน้า 11: เกณฑ์หน้าแปลน .001 นิ้วต่อฟุต, .010 นิ้ว และ .002 นิ้ว TIR</figcaption></figure>
+<figure class="fig"><img src="img/pump-specification-procurement/p12.jpg" alt="ภาพอธิบายหน้า 12: Checklist ก่อนออก PO และรายการเอกสารที่ Vendor ต้องส่ง" loading="lazy"><figcaption>ภาพอธิบายหน้า 12: Checklist ก่อนออก PO และรายการเอกสารที่ Vendor ต้องส่ง</figcaption></figure>
+<h2 id="h-checklist-ก่อนออก-po">Checklist ก่อนออก PO</h2>
+<ol><li>Specification Package ครบ 1.0 Scope, 2.0 General &amp; Applicable Standards และ 3.0 Design Requirements โดยระบุ K5 Shaft Fit, C3 Loose Clearance, Elastomeric Coupling, Tandem Seal กับ API Plan 52 และ Dry Sump Oil Mist เรียบร้อย</li><li>เลือกระหว่าง ANSI B73.1 กับ API 610 พร้อมเหตุผลด้าน LCC และ Process Criticality และมีแผนอัปเกรด ANSI Plus ถ้าเลือก ANSI</li><li>ระบุห้ามใช้ Polyamide Cage (P Suffix) ที่เกิน 100 °C และกำหนด M หรือ J Suffix</li><li>Supplementary Specification มีค่า 85 dBA ที่ 3 ฟุต, 0.15 in/sec ที่ Design และ Minimum Flow, Motor HP ถึง End of Curve โดยไม่พึ่ง 1.15 SF, VFD De-rating 10–15%, Seal Pot 500 psig กับ Hydrostatic 1.5 เท่า</li><li>Bid Package มีครบทั้งเจ็ดรายการ รวม Minimum Allowable Flow สำหรับเดินเกิน 1,000 ชั่วโมงต่อปี และ NPSHr พร้อมเกณฑ์ Thermal หรือ Recirculation</li><li>Drawing Review ผ่านทั้งห้าข้อ และได้ Cross-sectional Drawing มาในสิทธิ์ Right to Technical Documents โดยไม่มีการอ้าง Proprietary</li><li>เกณฑ์ติดตั้งใน Bid Tabulation ถูกส่งต่อให้ผู้ติดตั้ง: .001 นิ้วต่อฟุต, .010 นิ้ว, .002 นิ้ว TIR และ Suction Drop-out Spool Piece</li></ol>
+<h2 id="h-คำถามที่พบบ่อย">คำถามที่พบบ่อย</h2>
+<h3>API 610 Data Sheet อย่างเดียวพอสำหรับสั่งซื้อหรือไม่</h3>
+<p>ไม่พอ เพราะ API 610 กำหนดเพียงข้อกำหนดขั้นต่ำ ต้องมี Supplementary Specification หรือ User Addenda ปิดช่องว่าง เช่น เสียง 85 dBA ที่ 3 ฟุต, Vibration 0.15 in/sec, VFD De-rating 10–15% และ Seal Pot ที่ต้องทน Hydrostatic 1.5 เท่าของพิกัด</p>
+<h3>ทำไมต้องบังคับ Nameplate HP ถึง End of Pump Curve</h3>
+<p>เพราะ Service Factor 1.15 เป็นเพียง Margin ขั้นสุดท้าย ถ้าขนาดมอเตอร์คิดจาก SF แล้วปั๊มเดินไปทางขวาของโค้ง มอเตอร์จะกินกระแสเกินพิกัดต่อเนื่องจนฉนวนเสื่อมและไหม้</p>
+<h3>เกณฑ์หน้าแปลนที่ต้องผ่านก่อนยอมรับงานมีค่าอะไรบ้าง</h3>
+<p>Discharge Flange Level ไม่เกิน .001 นิ้วต่อฟุต (ประมาณ 0.1 mm/m) · Flange Parallelism ไม่เกิน .010 นิ้ว (0.25 mm) · Shaft Deflection ขณะขันน็อตไม่เกิน .002 นิ้ว TIR และน็อตทุกตัวต้องสวมเข้าช่องได้ด้วยมือเปล่า</p>
+<h2 id="h-แหล่งอ้างอิง">แหล่งอ้างอิง</h2>
+<ul><li>API 610 / ISO 13709 — ข้อกำหนดขั้นต่ำของปั๊มหอยโข่งงานหนัก และ API 610 Data Sheet</li><li>ANSI B73.1 — มาตรฐานปั๊ม Horizontal End Suction สำหรับงานทั่วไป</li><li>Grunberg &amp; Scott (1960) — ผลของน้ำปนเปื้อนในน้ำมันหล่อลื่นต่อ Fatigue Life; Schatzberg &amp; Felsen — ข้อมูล Squalene</li><li>คู่มือการจัดทำสเปก การคัดเลือก และการตรวจสอบเอกสารทางเทคนิคสำหรับ Centrifugal Pump ในงานอุตสาหกรรม (ชุดเดียวกับภาพอธิบาย 12 หน้าในบทความนี้)</li></ul>
+<figure class="poster"><a href="img/pump-specification-procurement.jpg" target="_blank" rel="noopener"><img src="img/pump-specification-procurement.jpg" alt="โปสเตอร์สรุป: จัดทำสเปกและจัดซื้อ Centrifugal Pump: เอกสารที่ต้องคุมและเกณฑ์ตรวจรับ" loading="lazy"></a><figcaption>โปสเตอร์สรุปบทความ — คลิกเพื่อเปิดรูปเต็ม</figcaption></figure>
+<!-- /prose -->
+<div class="authorbox">
+<div class="av">ป</div>
+<div>
+<h4>ปฏิภาณ สุขเสงี่ยม</h4>
+<p>Product Manager — EPS, Siamraj Public Company Limited — เขียนจากงานเลือกปั๊มและแก้ปัญหาหน้างานจริง</p>
+</div></div>
+<div class="cta-art">
+<h3>ให้ทีมวิศวกรช่วยตรวจระบบคุณไหม</h3>
+<p>ส่งข้อมูลท่อดูด ระดับน้ำ และอัตราการไหลมาให้ทีมวิศวกร FlowCore ตรวจ NPSH กับจุดทำงานให้ — ตอบกลับภายในวันทำการ</p>
+<a class="btn-art" href="../index.html#contact">ขอใบเสนอราคา</a>
+<a class="alt" href="../selector.html">ลองเลือกปั๊มเอง</a>
+</div>
+<div class="tags"><span>Specification</span><span>Procurement</span><span>Data Sheet</span><span>API 610</span><span>Bid Evaluation</span><span>Vendor</span><span>มาตรฐาน วัสดุ &amp; ซีล</span></div>
+</article>
+<aside class="toc"><b>ในบทความนี้</b><a href="#h-สเปกตัดสิน-mtbf-1-1-ปี-ถึง-8-6-ปี">สเปกตัดสิน MTBF: 1.1 ปี ถึง 8.6 ปี</a><a href="#h-โครงสร้าง-specification-package-scope-ถึง-design-requirement">โครงสร้าง Specification Package: Scope ถึง Design Requirements</a><a href="#h-ansi-b73-1-หรือ-api-610-ตัดสินด้วยความเสี่ยงไม่ใช่กฎหมาย">ANSI B73.1 หรือ API 610: ตัดสินด้วยความเสี่ยงไม่ใช่กฎหมาย</a><a href="#h-supplementary-specification-ค่าที่ต้องเติมเหนือ-api-610">Supplementary Specification: ค่าที่ต้องเติมเหนือ API 610</a><a href="#h-vendor-ต้องส่งอะไรมากับข้อเสนอ">Vendor ต้องส่งอะไรมากับข้อเสนอ</a><a href="#h-drawing-review-จุดอ่อนที่ซ่อนในแบบแปลนตัดข้าง">Drawing Review: จุดอ่อนที่ซ่อนในแบบแปลนตัดข้าง</a><a href="#h-bid-tabulation-เกณฑ์ตรวจรับหน้าแปลนและท่อ">Bid Tabulation: เกณฑ์ตรวจรับหน้าแปลนและท่อ</a><a href="#h-ภาพอธิบาย-12-หน้า">ภาพอธิบาย 12 หน้า</a><a href="#h-checklist-ก่อนออก-po">Checklist ก่อนออก PO</a><a href="#h-คำถามที่พบบ่อย">คำถามที่พบบ่อย</a><a href="#h-แหล่งอ้างอิง">แหล่งอ้างอิง</a><div class="peers"><b>บทความในหมวดเดียวกัน</b><a href="mechanical-seal-api-plans.html">Mechanical Seal รั่วเพราะอะไร: API Plan 11/13/32/52/53/62 และภาพอธิบาย 12 หน้า</a><a href="mechanical-seal-selection-application.html">เลือก Mechanical Seal ให้ Centrifugal Pump: ชนิด Seal วัสดุ Seal Face และ API Plan 23/32/52</a><a href="pump-types-materials-reliability.html">ชนิดปั๊มและวัสดุตามงานเฉพาะทาง: API 610 vs ANSI B73.1 และ LCC ที่ CapEx ไม่ใช่ตัวตัดสิน</a></div></aside>
+</div>
+<section class="related"><div class="wrap"><h2>บทความที่เกี่ยวข้อง</h2><div class="rel-grid"><a class="relcard" href="mechanical-seal-api-plans.html"><span>มาตรฐาน วัสดุ &amp; ซีล</span><b>Mechanical Seal รั่วเพราะอะไร: API Plan 11/13/32/52/53/62 และภาพอธิบาย 12 หน้า</b></a><a class="relcard" href="pump-types-materials-reliability.html"><span>มาตรฐาน วัสดุ &amp; ซีล</span><b>ชนิดปั๊มและวัสดุตามงานเฉพาะทาง: API 610 vs ANSI B73.1 และ LCC ที่ CapEx ไม่ใช่ตัวตัดสิน</b></a><a class="relcard" href="mechanical-seal-selection-application.html"><span>มาตรฐาน วัสดุ &amp; ซีล</span><b>เลือก Mechanical Seal ให้ Centrifugal Pump: ชนิด Seal วัสดุ Seal Face และ API Plan 23/32/52</b></a></div></div></section>
+
+<footer>
+  <div class="wrap">
+    <div class="fbottom" style="border-top:1px solid var(--line);margin-top:40px;padding:22px 0;font-size:13px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px">
+      <span>© 2026 Siamraj Public Company Limited · FlowCore</span>
+      <span>ตัวเลขเส้นโค้งอ้างอิงจากผลทดสอบผู้ผลิต · ควรยืนยันด้วยโปรแกรมเลือกปั๊ม</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

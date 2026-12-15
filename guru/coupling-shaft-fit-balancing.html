@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coupling, Shaft Fit และ Dynamic Balancing: จุดที่ทำให้ปั๊มสั่นและพังซ้ำ | Pump Guru — FlowCore</title>
+<meta name="description" content="ปั๊มกลุ่ม Bad actors เพียง 7% กินงบซ่อมถึง 60% และค่าซ่อมต่อครั้งสูงถึง $5,600–$10,287 บทความนี้รวมตารางเลือก Coupling, พิกัด Shaft Fit ISO k5/j6 คู่ C3 Clearance, เกณฑ์ Laser Alignment 0.04 mils และ Pipe Strain ไม่เกิน 0.002 นิ้ว พร้อมภาพอธิบาย 12 หน้า">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+<style>
+.art-hero{padding:44px 0 8px;background:linear-gradient(180deg,#F4F7F9 0%,#fff 100%);border-bottom:1px solid var(--line)}
+.art-hero .eyebrow{display:inline-block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--aqua);font-weight:600;margin-bottom:12px}
+.art-hero h1{font-size:clamp(26px,3.4vw,40px);line-height:1.28;max-width:900px;color:var(--navy)}
+.art-meta{display:flex;flex-wrap:wrap;gap:18px;margin-top:18px;font-size:13px;color:var(--muted)}
+.art-meta .pill{background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-weight:600;color:var(--navy)}
+.crumb{font-size:13px;color:var(--muted);padding:16px 0 0}
+.crumb a{color:var(--blue)}
+.art-wrap{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:48px;padding:36px 0 64px;align-items:start}
+@media(max-width:900px){.art-wrap{grid-template-columns:1fr;gap:24px} aside.toc{display:none}}
+article.prose{min-width:0;max-width:760px;font-size:16.5px}
+article.prose h2{margin:38px 0 14px;font-size:clamp(20px,2.2vw,26px);line-height:1.35;color:var(--navy);scroll-margin-top:90px}
+article.prose h3{margin:26px 0 10px;font-size:18px;color:var(--navy)}
+article.prose p{margin:0 0 16px}
+article.prose>p:first-of-type{font-size:17.5px;background:#F4F7F9;border-left:3px solid var(--aqua);padding:16px 20px;border-radius:0 4px 4px 0}
+article.prose ul,article.prose ol{margin:0 0 18px 22px}
+article.prose li{margin-bottom:8px}
+article.prose blockquote{margin:0 0 18px;padding:12px 18px;border-left:3px solid var(--blue-brand);background:#F4F7F9;color:#33475a}
+article.prose code{font-family:"IBM Plex Mono",monospace;font-size:.92em;background:#EEF3F7;padding:1px 6px;border-radius:3px}
+article.prose pre{background:#0F2233;color:#E8F0F6;padding:16px;border-radius:5px;overflow-x:auto;margin:0 0 18px}
+article.prose pre code{background:none;color:inherit;padding:0}
+.tblwrap{overflow-x:auto;max-width:100%;margin:0 0 22px;border:1px solid var(--line);border-radius:5px}
+article.prose table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:420px}
+article.prose th{background:var(--navy);color:#fff;text-align:left;padding:10px 14px;font-weight:600}
+article.prose td{padding:9px 14px;border-top:1px solid var(--line)}
+article.prose tbody tr:nth-child(even){background:#FAFCFD}
+aside.toc{position:sticky;top:96px;font-size:13.5px;border-left:1px solid var(--line);padding-left:18px}
+aside.toc b{display:block;margin-bottom:10px;color:var(--navy);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+aside.toc a{display:block;padding:5px 0;color:var(--muted);line-height:1.45;border-left:2px solid transparent;padding-left:10px;margin-left:-12px}
+aside.toc a:hover{color:var(--blue);border-left-color:var(--aqua)}
+.authorbox{margin:40px 0 0;padding:20px;border:1px solid var(--line);border-radius:6px;background:#fff;display:flex;gap:16px;align-items:flex-start}
+.authorbox .av{flex:0 0 52px;height:52px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:18px}
+.authorbox h4{font-size:15px;color:var(--navy);margin-bottom:4px}
+.authorbox p{font-size:13.5px;color:var(--muted);margin:0}
+.cta-art{margin:36px 0 0;padding:26px;border-radius:6px;background:var(--navy);color:#fff}
+.cta-art h3{color:#fff;margin:0 0 8px;font-size:20px}
+.cta-art p{color:#C9D6E2;font-size:14.5px;margin:0 0 16px}
+.cta-art .btn-art{display:inline-flex;align-items:center;height:42px;padding:0 20px;border-radius:4px;background:var(--aqua);color:#fff;font-weight:600;font-size:14.5px;margin-right:10px}
+.cta-art a.alt{color:#fff;text-decoration:underline;font-size:14.5px}
+.tags{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-size:12.5px;background:#EEF3F7;color:#33475a;border-radius:999px;padding:4px 12px}
+.art-band{background:#EEF3F7;border-bottom:1px solid var(--line);overflow:hidden}
+.art-band img{display:block;width:100%;height:clamp(190px,26vw,360px);object-fit:cover;object-position:center 18%}
+.poster{margin:40px 0 0;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fff}
+.poster img{display:block;width:100%;height:auto}
+.poster figcaption{font-size:13px;color:var(--muted);padding:10px 14px;border-top:1px solid var(--line);background:#FAFCFD}
+.fig{margin:0 0 22px}
+.fig img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:5px}
+.fig figcaption{font-size:13px;color:var(--muted);padding-top:8px}
+.peers{margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+.peers b{display:block;margin-bottom:8px;color:var(--navy);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.peers a{display:block;padding:4px 0;color:var(--muted);font-size:13px;line-height:1.45}
+.peers a:hover{color:var(--blue)}
+.related{padding:26px 0 10px;border-top:1px solid var(--line)}
+.related h2{font-size:clamp(19px,2.2vw,24px);color:var(--navy);margin:28px 0 16px}
+.rel-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.relcard{display:block;border:1px solid var(--line);border-radius:6px;background:#fff;padding:16px 18px;transition:border-color .18s,box-shadow .18s}
+.relcard span{display:block;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--aqua);font-weight:600;margin-bottom:6px}
+.relcard b{display:block;font-size:15px;line-height:1.45;color:var(--navy);font-weight:600}
+.relcard:hover{border-color:var(--blue-brand);box-shadow:0 6px 20px rgba(16,28,46,.08)}
+@media(max-width:640px){.rel-grid{grid-template-columns:1fr}}
+</style>
+<!-- calc-assets -->
+<!-- ai-layer:start (generated by scripts/build_ai_layer.py) -->
+<!-- AI/LLM layer: llms.txt · llms-full.txt · md/ · JSON-LD -->
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta name="author" content="Siamraj Public Company Limited">
+<link rel="alternate" type="text/markdown" href="../md/guru/coupling-shaft-fit-balancing.md">
+<link rel="canonical" href="https://www.flowcore-waterpump.com/guru/coupling-shaft-fit-balancing.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="FlowCore — Siamraj PLC">
+<meta property="og:title" content="Coupling, Shaft Fit และ Dynamic Balancing: จุดที่ทำให้ปั๊มสั่นและพังซ้ำ | Pump Guru — FlowCore">
+<meta property="og:description" content="ปั๊มกลุ่ม Bad actors เพียง 7% กินงบซ่อมถึง 60% และค่าซ่อมต่อครั้งสูงถึง $5,600–$10,287 บทความนี้รวมตารางเลือก Coupling, พิกัด Shaft Fit ISO k5/j6 คู่ C3 Clearance, เกณฑ์ Laser Alignment 0.04 mils และ Pipe Strain ไม่เกิน 0.002 นิ้ว พร้อมภาพอธิบาย 12 หน้า">
+<meta property="og:url" content="https://www.flowcore-waterpump.com/guru/coupling-shaft-fit-balancing.html">
+<meta property="og:image" content="https://www.flowcore-waterpump.com/guru/img/coupling-shaft-fit-balancing.jpg">
+<meta name="twitter:image" content="https://www.flowcore-waterpump.com/guru/img/coupling-shaft-fit-balancing.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Coupling, Shaft Fit และ Dynamic Balancing: จุดที่ทำให้ปั๊มสั่นและพังซ้ำ | Pump Guru — FlowCore">
+<meta name="twitter:description" content="ปั๊มกลุ่ม Bad actors เพียง 7% กินงบซ่อมถึง 60% และค่าซ่อมต่อครั้งสูงถึง $5,600–$10,287 บทความนี้รวมตารางเลือก Coupling, พิกัด Shaft Fit ISO k5/j6 คู่ C3 Clearance, เกณฑ์ Laser Alignment 0.04 mils และ Pipe Strain ไม่เกิน 0.002 นิ้ว พร้อมภาพอธิบาย 12 หน้า">
+<link rel="alternate" type="application/rss+xml" title="Pump Guru — FlowCore" href="https://www.flowcore-waterpump.com/feed.xml">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://www.flowcore-waterpump.com/#organization",
+   "name": "Siamraj Public Company Limited",
+   "alternateName": "FlowCore",
+   "email": "pump@siamrajplc.com",
+   "telephone": "02 743 5010",
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "289/9 Moo 10, Old Rain Way Road, Samrong, Phrapradaeng, Samutprakarn 10130",
+    "addressLocality": "Samut Prakan",
+    "addressCountry": "TH"
+   },
+   "contactPoint": {
+    "@type": "ContactPoint",
+    "telephone": "+66 2743 5010",
+    "contactType": "customer service",
+    "areaServed": "TH",
+    "availableLanguage": [
+     "th",
+     "en"
+    ]
+   },
+   "sameAs": [
+    "https://www.siamrajpump.com/",
+    "https://www.siamrajplc.com/",
+    "https://line.me/R/ti/p/@922hjfkh"
+   ],
+   "url": "https://www.flowcore-waterpump.com/"
+  },
+  {
+   "@type": "BlogPosting",
+   "headline": "Coupling, Shaft Fit และ Dynamic Balancing: จุดที่ทำให้ปั๊มสั่นและพังซ้ำ",
+   "description": "ปั๊มกลุ่ม Bad actors เพียง 7% กินงบซ่อมถึง 60% และค่าซ่อมต่อครั้งสูงถึง $5,600–$10,287 บทความนี้รวมตารางเลือก Coupling, พิกัด Shaft Fit ISO k5/j6 คู่ C3 Clearance, เกณฑ์ Laser Alignment 0.04 mils และ Pipe Strain ไม่เกิน 0.002 นิ้ว พร้อมภาพอธิบาย 12 หน้า",
+   "inLanguage": "th-TH",
+   "datePublished": "2026-12-15",
+   "dateModified": "2026-12-15",
+   "author": {
+    "@type": "Person",
+    "name": "ปฏิภาณ สุขเสงี่ยม",
+    "jobTitle": "Product Manager — EPS, Siamraj Public Company Limited",
+    "worksFor": {
+     "@id": "https://www.flowcore-waterpump.com/#organization"
+    }
+   },
+   "publisher": {
+    "@id": "https://www.flowcore-waterpump.com/#organization"
+   },
+   "articleSection": "การติดตั้ง & ระบบท่อ",
+   "keywords": "เลือก Coupling และตั้ง Shaft Fit อย่างไรให้ปั๊มไม่สั่น",
+   "isPartOf": {
+    "@id": "https://www.flowcore-waterpump.com/guru/#blog"
+   },
+   "audience": {
+    "@type": "Audience",
+    "audienceType": "Thai engineers and maintenance technicians",
+    "geographicArea": {
+     "@type": "Country",
+     "name": "Thailand"
+    }
+   },
+   "about": [
+    {
+     "@type": "Thing",
+     "name": "Centrifugal pump"
+    },
+    {
+     "@type": "Thing",
+     "name": "Net positive suction head"
+    }
+   ],
+   "image": [
+    "https://www.flowcore-waterpump.com/guru/img/coupling-shaft-fit-balancing.jpg"
+   ],
+   "@id": "https://www.flowcore-waterpump.com/guru/coupling-shaft-fit-balancing.html#article",
+   "url": "https://www.flowcore-waterpump.com/guru/coupling-shaft-fit-balancing.html",
+   "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://www.flowcore-waterpump.com/guru/coupling-shaft-fit-balancing.html"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "inLanguage": "th-TH",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "ปั๊มแนวนอนใช้ Rigid Coupling ได้ไหม",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "ไม่ได้ Rigid Coupling ไม่ชดเชย Misalignment ได้เลย การเยื้องที่เกิดจาก Thermal Growth หรือ Pipe Strain จะกลายเป็น Bending Load เข้า Bearing โดยตรง ปั๊มแนวนอน ANSI และ API 610 จึงต้องใช้ Flexible Coupling โดยเลือก Disc Pack หรือ Diaphragm สำหรับงานเดินต่อเนื่อง"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Shaft Fit k5 ต้องคู่กับ C3 เสมอหรือเปล่า",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "ใช่ เพราะการสวมเพลาแบบแน่นทำให้ Inner Ring ขยายตัวทางรัศมีและกิน Radial Internal Clearance ไปแล้ว ถ้าใช้ตลับลูกปืน Normal Clearance (CN) เมื่อเพลาร้อนจะเหลือ Zero Running Clearance เม็ดลูกปืนขัดถู เกิด Micro-Spalling แล้วล็อก ตัวเลขที่ต้องจำคือการวัด 2 แนว 90° และ 3 ตำแหน่ง ก่อนเทียบตาราง ISO"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "ตั้งศูนย์ด้วยเลเซอร์แม่นยำแค่ไหนถึงเรียกว่าผ่าน",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Laser-optic ให้ความแม่นยำถึง 0.04 mils เทียบกับ Dial Indicator ที่ราว 0.4 mils และการทาบสายตาที่คลาดได้ถึง 4 mils แต่เกณฑ์ยอมรับจริงต้องดูที่ RPM ถ้าเกิน 4,000 RPM ให้คำนวณ TIR_max = f(L, P, RPM) และต้องผ่านเงื่อนไข Pipe Strain ≤ 0.002 นิ้ว (0.05 mm) TIR ก่อนปิดงาน"
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://www.flowcore-waterpump.com/index.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Pump Guru — Coupling, Shaft Fit และ Dynamic Balancing: จุดที่ทำให้ปั๊มสั่นและพังซ้ำ",
+     "item": "https://www.flowcore-waterpump.com/guru/coupling-shaft-fit-balancing.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<!-- ai-layer:end -->
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="../index.html"><img src="../flowcore-logo.png" alt="FlowCore"></a>
+    <nav class="nav-links">
+      <a href="../index.html#products">ผลิตภัณฑ์</a>
+      <a href="../selector.html">โปรแกรมเลือกปั๊ม</a>
+      <a href="../tdh.html">คำนวณ TDH</a>
+      <a href="index.html">Pump Guru</a>
+      <a href="calculators.html">เครื่องมือคำนวณ</a>
+      <a href="../index.html#contact">ติดต่อ</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-ghost" href="../index.html#contact">ขอใบเสนอราคา</a>
+      <a class="btn btn-primary" href="../selector.html">เลือกปั๊ม</a>
+    </div>
+  </div>
+</header>
+
+<div class="art-hero"><div class="wrap">
+<div class="crumb"><a href="../index.html">หน้าแรก</a> › <a href="index.html">Pump Guru</a> › <a href="index.html#c-install">การติดตั้ง &amp; ระบบท่อ</a></div>
+<span class="eyebrow" style="margin-top:18px">การติดตั้ง &amp; ระบบท่อ</span>
+<h1>Coupling, Shaft Fit และ Dynamic Balancing: จุดที่ทำให้ปั๊มสั่นและพังซ้ำ</h1>
+<div class="art-meta">
+<span class="pill">การติดตั้ง &amp; ระบบท่อ</span>
+<span>อ่านประมาณ 24 นาที</span>
+<span>โดย ปฏิภาณ สุขเสงี่ยม</span>
+<span>ปรับปรุง 2026-12-15</span>
+</div>
+</div></div>
+
+<div class="wrap art-wrap">
+<article class="prose">
+<p>Coupling (ข้อต่อเพลา) ทำหน้าที่ยิ่งกว่าการส่ง Torque — มันกำหนดว่า Misalignment, Unbalance และแรงแกนจะไปลงที่ Bearing กับ Mechanical Seal มากแค่ไหน บทความนี้สรุปการเลือก Disc Pack หรือ Diaphragm แทน Gear, การคุม Shaft Fit ตาม ISO k5/j6 คู่กับ C3 Clearance, และการตั้ง Laser Alignment ที่ 0.04 mils พร้อมค่า Pipe Strain ไม่เกิน 0.002 นิ้ว</p>
+<h2 id="h-ตารางตัดสินใจ-coupling-shaft-fit-และ-alignment">ตารางตัดสินใจ: Coupling, Shaft Fit และ Alignment</h2>
+<p>ตารางแรกเทียบ Rigid กับ Flexible ตามเกณฑ์ที่หน้างานใช้ตัดสินจริง ตารางที่สองแยกข้อเสียของ Flexible แต่ละชนิด และตารางที่สามจับคู่ชนิดปั๊มกับสิ่งที่ต้องกำหนดในแบบ</p>
+<div class="tblwrap"><table><thead><tr><th>เกณฑ์</th><th>Rigid Coupling</th><th>Flexible Coupling</th></tr></thead><tbody><tr><td>ชดเชย Misalignment (การเยื้องศูนย์)</td><td>ไม่ได้เลย ต้องตั้งศูนย์ให้ตรง 100% ถ้าเยื้องจะเกิด Bending Stress มหาศาล</td><td>ชดเชยได้ทั้ง Angular (แนวมุม) · Parallel (แนวขนาน) · Axial (แนวแกน)</td></tr><tr><td>แรงแนวแกน</td><td>ส่งแรงแกนและ Bending Load ทั้งหมดเข้าเพลาและ Bearing โดยตรง ทำให้ Thrust Bearing รับภาระหนัก</td><td>ยอมให้เคลื่อนตัวแนวแกนหรือดูดซับแรงดัน ไม่ส่งต่อไปถึง Thrust Bearing</td></tr><tr><td>Lubrication</td><td>ไม่ต้องใช้จารบี</td><td>ขึ้นกับชนิด: Mechanically flexible ต้องอัดจารบี · Material-flexible ไม่ต้อง</td></tr><tr><td>งานบำรุงรักษา</td><td>ตัว Coupling ดูแลน้อย แต่ Bearing และ Mechanical Seal พังบ่อยถ้าตั้งศูนย์ไม่ได้ตามมาตรฐาน</td><td>ชนิด Non-lubricated บำรุงรักษาต่ำที่สุด · ชนิด Lubricated ต้องหยอดจารบีตามรอบ</td></tr><tr><td>งานที่เหมาะ</td><td>ปั๊มแนวตั้งเฉพาะทาง เช่น Vertical Turbine Pump หรือ Vertical Hollow-Shaft Motor ที่ใช้ Self-releasing Coupling</td><td>ปั๊มกระบวนการแนวนอนทั้ง ANSI และ API 610</td></tr></tbody></table></div>
+<div class="tblwrap"><table><thead><tr><th>ชนิด Flexible Coupling</th><th>กลุ่ม</th><th>ต้องหล่อลื่น</th><th>จุดเสี่ยงที่ทำให้อายุปั๊มสั้น</th></tr></thead><tbody><tr><td>Gear Coupling</td><td>Mechanically flexible (ฟันสไลด์ผ่าน Clearance)</td><td>ต้องอัดจารบีสม่ำเสมอ</td><td>Gear Tooth Frictional Lockup ส่งแรงแกนลง Thrust Bearing · จารบีแยกชั้นจากแรงเหวี่ยง</td></tr><tr><td>Elastomeric</td><td>Material-flexible (ยางใน Compression หรือ Shear)</td><td>ไม่ต้อง</td><td>Rubber Aging ตามอุณหภูมิและสารเคมี · รับ Torque และรอบสูงไม่ไหว · Permanent Deformation</td></tr><tr><td>Disc Pack</td><td>Material-flexible (แผ่นโลหะซ้อนบาง)</td><td>ไม่ต้องตลอดอายุ</td><td>ไม่มีชิ้นส่วนสึกภายใน · ส่งแรงแกนต่ำ · รอยร้าวเห็นได้จาก Vibration Monitoring</td></tr><tr><td>Diaphragm</td><td>Material-flexible (ไดอะแฟรมโลหะ)</td><td>ไม่ต้องตลอดอายุ</td><td>เลือกใช้กับปั๊ม High-Speed / High-Duty ที่มากกว่า 4,000 RPM</td></tr></tbody></table></div>
+<div class="tblwrap"><table><thead><tr><th>ชนิดปั๊ม</th><th>สภาวะใช้งาน</th><th>Coupling ที่แนะนำ</th><th>Shaft Fit และ Clearance</th><th>Alignment และ Balancing</th></tr></thead><tbody><tr><td>Horizontal End-Suction (ANSI / API 610)</td><td>อุณหภูมิและความดันปานกลางถึงสูง เดินเครื่องต่อเนื่อง 24/7</td><td>Disc Pack Coupling (Non-lubricated)</td><td>เพลา ISO k5 / j6 · ตลับลูกปืน C3</td><td>Laser-optic 0.04 mils · Pipe Strain ≤ 0.002 นิ้ว TIR</td></tr><tr><td>High-Speed / High-Duty (&gt; 4,000 RPM)</td><td>รอบสูงมาก แรงบิดสูง ต้องการความน่าเชื่อถือสูงสุด</td><td>Diaphragm หรือ Metallic Disc Pack</td><td>เพลา ISO k5 · ตลับลูกปืน C3 · Hub ฟิตแน่นตามแบบ</td><td>Laser-optic ชดเชย Thermal Growth · TIR ตาม f(L, P, RPM)</td></tr><tr><td>Vertical Turbine / Hollow-Shaft Motor</td><td>ปั๊มแนวตั้ง บ่อน้ำ ถังเก็บสารเคมีใต้ดิน</td><td>Rigid / Self-releasing Coupling สำหรับ Hollow-shaft</td><td>เพลา ISO j6 สำหรับ Thrust Bearing ชุดบน</td><td>ตั้งศูนย์แนวตั้ง รักษาความขนานของหน้าแปลนมอเตอร์กับปั๊ม</td></tr><tr><td>Heavy-Duty Double Suction / Axially Split</td><td>อัตราการไหลสูง มีแรงรัศมีและแรงแกนผสม</td><td>Disc Pack ขนาดใหญ่ (Power-dense)</td><td>เพลา ISO k5 / K5 · ตรวจความเรียวและความเบี้ยวเพลา</td><td>Dynamic Balancing ใบพัด (ปลายใบพัดต่างกัน ≤ 2 mm) · Laser-optic</td></tr></tbody></table></div>
+<h2 id="h-ภาพอธิบาย-12-หน้า">ภาพอธิบาย 12 หน้า</h2>
+<figure class="fig"><img src="img/coupling-shaft-fit-balancing/p01.jpg" alt="ภาพอธิบายหน้า 1: ช่างและวิศวกรตรวจ Coupling ที่สึกหรอพร้อมรอย Fretting บนเพลา" loading="lazy"><figcaption>ภาพอธิบายหน้า 1: ช่างและวิศวกรตรวจ Coupling ที่สึกหรอพร้อมรอย Fretting บนเพลา</figcaption></figure>
+<figure class="fig"><img src="img/coupling-shaft-fit-balancing/p02.jpg" alt="ภาพอธิบายหน้า 2: ตำแหน่ง Coupling ในชุดขับ ตั้งแต่ Motor ถึง Bearing และ Mechanical Seal" loading="lazy"><figcaption>ภาพอธิบายหน้า 2: ตำแหน่ง Coupling ในชุดขับ ตั้งแต่ Motor ถึง Bearing และ Mechanical Seal</figcaption></figure>
+<figure class="fig"><img src="img/coupling-shaft-fit-balancing/p03.jpg" alt="ภาพอธิบายหน้า 3: Rigid Coupling ส่ง Bending Moment เข้าตลับลูกปืนเมื่อเพลาเยื้องศูนย์" loading="lazy"><figcaption>ภาพอธิบายหน้า 3: Rigid Coupling ส่ง Bending Moment เข้าตลับลูกปืนเมื่อเพลาเยื้องศูนย์</figcaption></figure>
+<figure class="fig"><img src="img/coupling-shaft-fit-balancing/p04.jpg" alt="ภาพอธิบายหน้า 4: Flexible Coupling ชดเชย Angular, Parallel และ Axial Misalignment" loading="lazy"><figcaption>ภาพอธิบายหน้า 4: Flexible Coupling ชดเชย Angular, Parallel และ Axial Misalignment</figcaption></figure>
+<figure class="fig"><img src="img/coupling-shaft-fit-balancing/p05.jpg" alt="ภาพอธิบายหน้า 5: Gear Coupling และกลไก Gear Tooth Frictional Lockup ที่ดัน Thrust Bearing" loading="lazy"><figcaption>ภาพอธิบายหน้า 5: Gear Coupling และกลไก Gear Tooth Frictional Lockup ที่ดัน Thrust Bearing</figcaption></figure>
+<figure class="fig"><img src="img/coupling-shaft-fit-balancing/p06.jpg" alt="ภาพอธิบายหน้า 6: Elastomeric Coupling เสื่อมสภาพแบบ Rubber Aging และ Permanent Deformation" loading="lazy"><figcaption>ภาพอธิบายหน้า 6: Elastomeric Coupling เสื่อมสภาพแบบ Rubber Aging และ Permanent Deformation</figcaption></figure>
+<figure class="fig"><img src="img/coupling-shaft-fit-balancing/p07.jpg" alt="ภาพอธิบายหน้า 7: Disc Pack กับ Diaphragm ใช้การงอของแผ่นโลหะและคืนตัวแนวแกน" loading="lazy"><figcaption>ภาพอธิบายหน้า 7: Disc Pack กับ Diaphragm ใช้การงอของแผ่นโลหะและคืนตัวแนวแกน</figcaption></figure>
+<figure class="fig"><img src="img/coupling-shaft-fit-balancing/p08.jpg" alt="ภาพอธิบายหน้า 8: Shaft Fit หลวมเกินไป เกิด Slippage และ Fretting Corrosion บนผิวเพลา" loading="lazy"><figcaption>ภาพอธิบายหน้า 8: Shaft Fit หลวมเกินไป เกิด Slippage และ Fretting Corrosion บนผิวเพลา</figcaption></figure>
+<figure class="fig"><img src="img/coupling-shaft-fit-balancing/p09.jpg" alt="ภาพอธิบายหน้า 9: Shaft Fit แน่นเกินไป Inner Ring ขยายตัวบดบัง Internal Clearance จน Seizure" loading="lazy"><figcaption>ภาพอธิบายหน้า 9: Shaft Fit แน่นเกินไป Inner Ring ขยายตัวบดบัง Internal Clearance จน Seizure</figcaption></figure>
+<figure class="fig"><img src="img/coupling-shaft-fit-balancing/p10.jpg" alt="ภาพอธิบายหน้า 10: วัดเพลาด้วย Outside Micrometer สองแนว 90 องศา สามตำแหน่งตลอดความยาว" loading="lazy"><figcaption>ภาพอธิบายหน้า 10: วัดเพลาด้วย Outside Micrometer สองแนว 90 องศา สามตำแหน่งตลอดความยาว</figcaption></figure>
+<figure class="fig"><img src="img/coupling-shaft-fit-balancing/p11.jpg" alt="ภาพอธิบายหน้า 11: Dynamic Balancing Rotor และตรวจความกว้างปลายใบพัดให้ต่างกันไม่เกิน 2 มิลลิเมตร" loading="lazy"><figcaption>ภาพอธิบายหน้า 11: Dynamic Balancing Rotor และตรวจความกว้างปลายใบพัดให้ต่างกันไม่เกิน 2 มิลลิเมตร</figcaption></figure>
+<figure class="fig"><img src="img/coupling-shaft-fit-balancing/p12.jpg" alt="ภาพอธิบายหน้า 12: Laser-optic Alignment พร้อมตรวจ Soft Foot และ Pipe Strain ที่หน้าแปลน" loading="lazy"><figcaption>ภาพอธิบายหน้า 12: Laser-optic Alignment พร้อมตรวจ Soft Foot และ Pipe Strain ที่หน้าแปลน</figcaption></figure>
+<h2 id="h-ทำไม-coupling-ถึงกำหนด-mtbf-ไม่ใช่แค่อุปกรณ์ส่ง-torque">ทำไม Coupling ถึงกำหนด MTBF ไม่ใช่แค่อุปกรณ์ส่ง Torque</h2>
+<p>Coupling (ข้อต่อเพลา) ถูกมองข้ามเพราะอยู่ระหว่างเครื่องสองตัวที่ดูเหมือนทำงานแยกกัน แต่ภาระที่มันรับคือ Misalignment จาก Thermal Growth ของเพลา แรงดึงจากท่อ (Pipe Strain) และความคลาดเคลื่อนจากการติดตั้ง ทั้งสามอย่างนี้ไม่หายไปไหน — ถ้า Coupling ดูดซับไม่ได้ มันจะส่งกลายเป็น Bending Moment เข้าไปที่ Bearing Inner Ring กับ Outer Ring จนสูญเสียความร่วมศูนย์ เกิด Edge Loading ที่ขอบเม็ดลูกปืน และไปทำลาย Mechanical Seal ตามมา</p>
+<p>ตัวเลขจากงานวิเคราะห์ความล้มเหลวในอุตสาหกรรมปิโตรเคมีวางน้ำหนักเรื่องนี้ไว้ชัด:</p>
+<ul><li>กว่า <strong>70%</strong> ของเหตุการณ์ Unscheduled Downtime (ปั๊มหยุดโดยไม่ได้วางแผน) มาจากความเสียหายของ Mechanical Seal</li><li>ทุก <strong>1 ดอลลาร์</strong> ของงบซ่อมบำรุงเครื่องจักรหมุน มีถึง <strong>50 เซนต์</strong> ที่หมดไปกับปัญหาซีลรั่ว</li><li>ค่าใช้จ่ายซ่อมปั๊มต่อเหตุการณ์ (Repair Cost per Failure Event) อยู่ที่ <strong>$5,600</strong> ในโรงงานที่ปั๊มเฉลี่ย 29 HP (ประชากรประมาณ 400 เครื่อง) และ <strong>$10,287</strong> ในโรงงานที่ปั๊มเฉลี่ย 73 HP (ประมาณ 2,754 เครื่อง)</li><li>ปั๊มกลุ่ม Bad Actors ที่พังเกิน <strong>3 ครั้งต่อปี</strong> มีเพียง <strong>7%</strong> ของจำนวนปั๊มทั้งหมด แต่กินงบซ่อมปั๊มถึง <strong>60%</strong></li><li>โรงงานแบบเดิมมี MTBF ราว <strong>0.5–1 ปี</strong> (ค่าเฉลี่ยที่พบคือ 1.1 · 2.7 · 3.9 ปี) ขณะที่โรงงาน Best-of-Class ซึ่งเลือก Coupling ถูกต้อง จัดการ Shaft Fit และตั้งศูนย์ด้วยเลเซอร์ ทำได้ <strong>3–4 ปี</strong> และสูงสุด <strong>8.6 ปี</strong></li></ul>
+<p>แปลว่าการลงทุนเรื่อง Coupling, พิกัดเพลา และ Alignment ไม่ใช่ค่าใช้จ่ายเพื่อความเรียบร้อย แต่เป็นการซื้อ MTBF ตรง ๆ และควรเริ่มที่ปั๊ม 7% ที่พังซ้ำก่อน</p>
+<h2 id="h-rigid-กับ-flexible-ใครส่งอะไรเข้า-bearing">Rigid กับ Flexible: ใครส่งอะไรเข้า Bearing</h2>
+<p>Rigid Coupling ยึดเพลาทั้งสองเป็นชิ้นเดียวอย่างสมบูรณ์ มันจึงไม่ชดเชย Angular, Parallel หรือ Axial Misalignment ได้เลยแม้แต่นิดเดียว เมื่อเกิดการเยื้องจากการติดตั้ง การขยายตัวทางความร้อน หรือ Pipe Strain Coupling จะส่ง Bending Load และแรงปฏิกิริยาก้อนใหญ่เข้าไปที่ Bearing Inner Ring และ Outer Ring จนความร่วมศูนย์หาย และเกิด Edge Loading ที่ขอบเม็ดลูกปืน ตามมาด้วย Mechanical Seal รั่ว</p>
+<p>Flexible Coupling ถูกออกแบบให้มีความยืดหยุ่นในตัวเองเพื่อรับความคลาดเคลื่อนทั้งสามแบบ และลดการถ่ายโอนภาระภายนอกไปยังชุด Bearing แต่ไม่ได้แปลว่าซื้อแล้วจบ — ยังต้องตั้งศูนย์ให้อยู่ในเกณฑ์ที่ความเร็วรอบกำหนดอยู่ดี เพราะ Coupling ทำหน้าที่ "ดูดซับ" ไม่ใช่ "แก้" การเยื้องศูนย์ที่เกินพิกัดของมัน</p>
+<p>หลักการเลือกที่ตรงไปตรงมา:</p>
+<ul><li>ปั๊มกระบวนการแนวนอน (Horizontal End-Suction หรือ Axially Split Case) ต้องใช้ Flexible Coupling เป็นข้อกำหนดมาตรฐาน ไม่ใช่ทางเลือก</li><li>Rigid Coupling เหมาะกับโครงสร้างปั๊มแนวตั้งเฉพาะทาง เช่น Vertical Turbine Pump หรือ Hollow-Shaft Vertical Motor ซึ่งออกแบบให้ Thrust Bearing อยู่ที่มอเตอร์ด้านบน ใช้ Self-releasing Anti-reverse Rotation Coupling เชื่อมเพลาปั๊ม</li><li>ห้ามใช้ Rigid Coupling กับปั๊มแนวนอนโดยหวังว่าจะประหยัด เพราะค่า Bearing และ Seal ที่จะพังตามมาแพงกว่า Coupling หลายเท่า</li></ul>
+<h2 id="h-gear-elastomeric-disc-pack-diaphragm-ข้อเสียที่ต้องรู้ก่อนเล">Gear, Elastomeric, Disc Pack, Diaphragm: ข้อเสียที่ต้องรู้ก่อนเลือก</h2>
+<p>Flexible Coupling แบ่งเป็นสองกลุ่มตามกลไกการชดเชย คือ Mechanically Flexible ที่อาศัยระยะห่างเชิงกล และ Material-Flexible ที่อาศัยการยืดหยุ่นของเนื้อวัสดุ โรงงานที่เน้น Reliability ได้ทยอยเปลี่ยนจาก Gear และ Elastomeric ไปเป็น Disc Pack กับ Diaphragm ด้วยเหตุผลข้อเสียเป็นตัวกำหนด</p>
+<p><strong>Gear Coupling</strong> จุดเด่นคือ Power-Dense ส่ง Torque ได้สูงมากในขนาดกะทัดรัด แต่ต้องอาศัยฟันเฟืองสไลด์ถูผ่าน Clearance จึงต้องอัดจารบีเป็นรอบ ข้อเสียที่กัดอายุปั๊มมีสามข้อ:</p>
+<ol><li><strong>Gear Tooth Frictional Lockup</strong> — เมื่อ Torque สูง แรงเสียดทานที่ฟันเฟืองเพิ่มจน Coupling ล็อกตัวเชิงแกน ไม่ยอมยืดหดตาม Thermal Expansion ของเพลา แรงดันแนวแกนทั้งหมดจึงไหลตรงไปที่ Thrust Bearing จนร้อนและพังฉับพลัน</li><li><strong>จารบีแยกชั้น (Oil Separation / Bleed)</strong> — แรงเหวี่ยงที่รอบสูงแยกน้ำมันพื้นฐานออกจากสารเพิ่มความหนา ฟันเฟืองขาดฟิล์ม เกิดการสึกหรอและกัดกร่อนเร็ว</li><li><strong>ขัดกับเป้าหมายการเดินเครื่องต่อเนื่อง</strong> — ต้องหยุดเครื่องเพื่ออัดจารบี ขณะที่โรงงานยุคใหม่ต้องการเดิน 3–5 ปีโดยไม่หยุดพัก</li></ol>
+<p><strong>Elastomeric Coupling</strong> ไม่ต้องหล่อลื่น แต่ยางเสื่อมตามอุณหภูมิ ไอสารเคมี และน้ำมัน (Rubber Aging) ทำให้แข็งและแตกร้าว รับ Torque สูงหรือรอบสูงไม่ได้เพราะยางฉีกหรือเสียรูปถาวร (Permanent Deformation) ซึ่งกลายเป็น Unbalance ชุดใหม่ในระบบ</p>
+<p><strong>Disc Pack และ Diaphragm Coupling</strong> ใช้การงอของแผ่นโลหะบางซ้อนกัน (Flexing of Metal Elements) โดยไม่มีชิ้นส่วนที่สไลด์ถูซ้ำ ๆ จึงไม่ต้องหล่อลื่นเลยตลอดอายุ ส่งแรงกระแทกแนวแกนไปที่ Thrust Bearing น้อยมาก และถ้ามีความเค้นสะสมจะเห็นเป็นรอยร้าวบนแผ่นโลหะก่อนพัง ซึ่งจับได้ด้วย Vibration Monitoring — จุดนี้คือความต่างระหว่าง "พังโดยมีสัญญาณ" กับ "พังโดยไม่ทันตั้งตัว"</p>
+<h2 id="h-shaft-fit-หลวมก็พัง-แน่นก็พัง">Shaft Fit: หลวมก็พัง แน่นก็พัง</h2>
+<p>Shaft Fit (พิกัดความเผื่อการสวมเพลา) คือปัจจัยพื้นฐานที่กำหนดความร่วมศูนย์ของชุดหมุน ถ้าผิดพลาดแม้ไมครอนเดียว Coupling ที่ดีที่สุดก็ช่วยไม่ได้</p>
+<p><strong>หลวมเกินไป (Loose Fit / Under-sized Shaft):</strong> Bearing Inner Ring หรือ Coupling Hub ไม่ยึดแน่นกับเพลา เกิด Slippage ระดับไมครอนซ้ำ ๆ ทุกครั้งที่สตาร์ต กลายเป็น Fretting Corrosion (รอยกัดกร่อนสีแดงหรือดำตามผิวเพลา) ผิวเพลาสึกจนเสียทรง เกิด Unbalance ใหม่และ Mechanical Seal รั่วตามมา</p>
+<p><strong>แน่นเกินไป (Over-Interference / Over-sized Shaft):</strong> การสวมอัดด้วยความแน่นเกินกำหนดทำให้ Inner Ring ขยายตัวทางรัศมี (Radial Expansion) และไปกิน Radial Internal Clearance ของตลับลูกปืน ถ้าผู้ใช้เลือกตลับลูกปืน Normal Clearance (CN) แทนที่จะเป็น C3 เมื่อปั๊มเดินและเพลาขยายตามความร้อน ระยะวิ่งจะเหลือศูนย์ (Zero Running Clearance) เม็ดลูกปืนขัดถู เกิด Micro-Spalling ความร้อนพุ่ง และตามด้วย Catastrophic Bearing Seizure</p>
+<div class="tblwrap"><table><thead><tr><th>รายการ</th><th>ค่า/เกณฑ์</th><th>ใช้ตรวจอะไร</th></tr></thead><tbody><tr><td>Shaft Fit — Radial Ball Bearing</td><td>ISO k5 หรือ j6</td><td>เพลาตรงจุดติดตั้งตลับลูกปืน</td></tr><tr><td>Shaft Fit — Angular Contact Thrust Bearing</td><td>ISO k5 หรือ j6</td><td>คู่กับ C3 Clearance เสมอ</td></tr><tr><td>Shaft Fit — ตลับลูกปืนรับแรงผสมในปั๊มเฉพาะทาง</td><td>ISO K5</td><td>ให้ Interference พอดี ไม่หลวมจน Fretting และไม่แน่นจน Clearance หมด</td></tr><tr><td>Shaft Fit — Thrust Bearing ปั๊มแนวตั้ง (ชุดบน)</td><td>ISO j6</td><td>สมดุลระหว่างการรับแรงแกนกับการขยายตัว</td></tr><tr><td>พิกัดที่ต้องเทียบรายจุด</td><td>g6 · h6 · h5 · j5 · j6 · k5</td><td>ตรวจกับตาราง ISO และแบบวิศวกรรมก่อนประกอบทุกครั้ง</td></tr><tr><td>Internal Clearance</td><td>C3 จับคู่กับเพลาแบบแน่น (k5)</td><td>กัน Zero Running Clearance จาก Radial Expansion</td></tr><tr><td>การวัดเพลา</td><td>Outside Micrometer ที่สอบเทียบ · 2 แนวตัดกัน 90° · 3 ตำแหน่ง</td><td>ตรวจ Taper และ Out-of-Roundness</td></tr><tr><td>อุณหภูมิอบ/ต้มประกอบ</td><td>ไม่เกิน 110–120 °C · ห้ามใช้เปลวไฟลนโดยตรง</td><td>กัน Bearing เสียรูป</td></tr><tr><td>Bearing Cage Polyamide (P-suffix)</td><td>ห้ามเกิน 100 °C (212 °F) เด็ดขาด</td><td>กันรังหมอนเสื่อมสภาพและเสียทรง</td></tr><tr><td>Chamfer / Undercut</td><td>ตรวจ OD/ID Chamfer และ Undercut ก่อนสวม</td><td>กันขอบคมบาด O-ring ของ Mechanical Seal และกัน Hub หรือ Sleeve ดันเพลาจนโก่ง</td></tr></tbody></table></div>
+<h2 id="h-dynamic-balancing-ลบ-unbalance-ที่ต้นกำเนิด">Dynamic Balancing: ลบ Unbalance ที่ต้นกำเนิด</h2>
+<p>Rotor Unbalance และ Shaft Misalignment คือสาเหตุอันดับหนึ่งและอันดับสองของแรงสั่นสะเทือนที่ทำลายล้าง Centrifugal Pump ความไม่สมดุลของใบพัด (Impeller Unbalance) มาจากการสึกหรอ (Wear) และจากขั้นตอนการหล่อหรือการขึ้นรูป (Casting Core Shift) ซึ่งต้องแก้ที่ชุด Rotor ก่อนประกอบกลับ</p>
+<p>เกณฑ์เชิงมิติที่ตรวจได้ง่ายที่สุดคือความกว้างของปลายใบพัด (Vane Dimensions at Impeller Outlet) ทุกช่องต้องเท่ากัน โดยต่างกันไม่เกิน <strong>0.08 นิ้ว (2 มิลลิเมตร)</strong> ถ้ามากกว่านั้นจะเกิด Hydraulic Unbalance กดให้แรงสั่นสะเทือนสูงตลอดทั้งช่วงเดินเครื่อง และ Dynamic Balancing แก้ไม่ได้เพราะต้นเหตุไม่ใช่การกระจายมวล</p>
+<p>ชุด Rotor Assembly ต้องผ่าน Dynamic Balancing ที่โรงซ่อมตามมาตรฐาน ISO 1940-1 ก่อนประกอบทุกครั้ง โดยทั่วไปปั๊มกระบวนการกำหนด Balance Quality Grade ที่ G6.3 และปั๊มรอบสูงหรือใบพัดเบาจะเข้มที่ G2.5 ค่าความไม่สมดุลที่ยอมรับได้ต่อมวล Rotor คำนวณจากรอบทำงาน:</p>
+<div class="tblwrap"><table><thead><tr><th>Balance Quality Grade (ISO 1940-1)</th><th>Permissible e_per ที่ 1,500 rpm</th><th>Permissible e_per ที่ 3,600 rpm</th><th>ลักษณะงานที่มักกำหนด</th></tr></thead><tbody><tr><td>G2.5</td><td>15.9 g·mm/kg</td><td>6.6 g·mm/kg</td><td>ปั๊มความเร็วสูง ใบพัดเบา Turbine</td></tr><tr><td>G6.3</td><td>40.1 g·mm/kg</td><td>16.7 g·mm/kg</td><td>ปั๊มกระบวนการทั่วไปและ Impeller ปั๊มน้ำ ANSI / API 610</td></tr><tr><td>G16</td><td>101.9 g·mm/kg</td><td>42.4 g·mm/kg</td><td>งานทั่วไปไม่กังวลแรงสั่นสะเทือน</td></tr><tr><td>G40</td><td>254.6 g·mm/kg</td><td>106.1 g·mm/kg</td><td>งานหยาบ ชิ้นส่วนประกอบไม่ละเอียด</td></tr></tbody></table></div>
+<p>ค่า e_per คิดจาก e_per = 9549 × G ÷ n (g·mm/kg โดย n เป็น rpm) ดังนั้นปั๊มยิ่งรอบสูง ระดับ G เดียวกันจะยอมให้ความไม่สมดุลต่อมวลน้อยลงตามรอบ</p>
+<h2 id="h-shaft-alignment-0-04-mils-คือเกณฑ์ของโรงงาน-reliability">Shaft Alignment: 0.04 mils คือเกณฑ์ของโรงงาน Reliability</h2>
+<p>โรงงานที่มุ่ง Reliability ได้ยกเลิกการทาบสายตาและการใช้ Dial Indicator แบบดั้งเดิม แล้วใช้ Laser-optic Shaft Alignment 100% เพราะผลต่างความแม่นยำไม่ใช่แค่ปรับปรุงเล็กน้อย</p>
+<div class="tblwrap"><table><thead><tr><th>วิธีตั้งศูนย์</th><th>ความคลาดเคลื่อนสูงสุด</th><th>ข้อจำกัด</th></tr></thead><tbody><tr><td>Straightedge / สายตา</td><td>4 mils</td><td>เห็นได้แค่ Parallel Misalignment คร่าว ๆ</td></tr><tr><td>Dial Indicator (Rim &amp; Face)</td><td>0.4 mils</td><td>มีปัญหา Bar Sag ของขาจับ และอ่านค่าตีความต่างกัน</td></tr><tr><td>Laser-optic Alignment</td><td>0.04 mils</td><td>ตัด Human Error และ Bar Sag ออก</td></tr></tbody></table></div>
+<p>สำหรับปั๊มที่รอบสูงกว่า <strong>4,000 RPM</strong> เกณฑ์ Alignment ต้องคำนวณจากความเร็วรอบ ไม่ใช่ใช้ค่าเดียวทั้งโรงงาน โดยใช้วิธีอ้างอิงแนวทางปิโตรเคมี: TIR_max = f(L, P, RPM) เมื่อ L คือระยะระหว่างระนาบยืดหยุ่นของ Coupling (หรือระยะระหว่างศูนย์กลางฟันเฟือง Coupling) และ P คือระยะจากขาด้านหน้าของ Driver ถึงระนาบยืดหยุ่นของ Coupling ยิ่ง RPM สูง ค่า TIR_max ที่ยอมรับได้ยิ่งลดลงสู่ระดับ sub-mil</p>
+<p>อีกสองเรื่องที่ทำปั๊มพังสม่ำเสมอและมักถูกข้าม:</p>
+<ul><li><strong>Soft Foot</strong> — ขามอเตอร์ลอยไม่แนบแท่น เมื่อขัน Hold-down Bolt แรงขันจะดึงขาลงและบิด Bearing Housing ไปด้วย รูเสื้อ Bearing ออกจากทรงกลม (Out-of-Round Bore) แล้วบังคับให้ Inner และ Outer Ring เอียงในร่องแทร็ก เกิด Internal Raceway Angular Misalignment และ Edge Loading วิธีแก้คือคลายทีละขา ตรวจด้วยเลเซอร์ แล้วชิมด้วยสแตนเลส ห้ามซ้อนเกิน <strong>4–5 แผ่นต่อขา</strong></li><li><strong>Pipe Strain</strong> — ก่อนตั้งศูนย์ขั้นสุดท้าย ต้องต่อท่อดูดและท่อส่งเข้ากับหน้าแปลนปั๊มด้วยสลักเกลียว จับ Dial Indicator ที่คอเพลาปั๊ม แล้วขันสลักหน้าแปลนตามลำดับไขว้ (Crisscross) ด้วยประแจปอนด์ ค่าเบี่ยงเบนของเพลาต้องไม่เกิน <strong>0.002 นิ้ว (0.05 mm) TIR</strong> ถ้าเกิน ตัดแต่งดัดท่อใหม่ ห้ามใช้ปั๊มเป็นตัวดึงท่อ</li></ul>
+<p>ปั๊มอุณหภูมิสูงยังต้องคำนวณการชดเชย Thermal Growth หรือใช้ระบบตรวจติดตามขณะเดินเครื่อง เช่น Permalign เพื่อยืนยันว่าเพลาตรงกันจริงที่อุณหภูมิทำงาน ไม่ใช่ตอนที่ปั๊มยังเย็นอยู่</p>
+<h2 id="h-field-checklist-ก่อนประกอบกลับ">Field Checklist ก่อนประกอบกลับ</h2>
+<ol><li>ระบุชนิดปั๊มแล้วเลือก Coupling ตามตาราง: ปั๊มแนวนอนใช้ Disc Pack หรือ Diaphragm · ปั๊มแนวตั้งใช้ Rigid / Self-releasing ตามแบบ</li><li>ตรวจว่า Coupling ที่ได้ไม่ใช่ Gear Coupling ที่ต้องอัดจารบี และไม่มีชิ้นส่วน Mechanically Flexible ในปั๊มเดินต่อเนื่อง 24/7</li><li>วัดขนาดเพลาด้วย Outside Micrometer 2 แนว 90° และ 3 ตำแหน่ง เปรียบกับตาราง ISO g6 / h6 / h5 / j5 / j6 / k5 ให้ได้ Interference ตามแบบ</li><li>Deep Groove Radial Ball Bearing ต้องเป็น C3 เมื่อจับคู่กับเพลา k5 · ห้ามใช้ Normal Clearance (CN)</li><li>ประกอบด้วยความร้อนไม่เกิน 110–120 °C · Bearing รัง Polyamide (P-suffix) ห้ามเกิน 100 °C (212 °F) · ห้ามเปลวไฟลน</li><li>ตรวจความกว้างปลายใบพัดทุกช่องต่างกันไม่เกิน 0.08 นิ้ว (2 mm) และผ่าน Dynamic Balancing ตาม ISO 1940-1 ที่ระดับ Grade ของงานนั้น</li><li>ตั้งศูนย์ด้วย Laser-optic ที่ 0.04 mils · ตรวจ Soft Foot (ชิมไม่เกิน 4–5 แผ่นต่อขา) · ค่า Pipe Strain ≤ 0.002 นิ้ว (0.05 mm) TIR · ปั๊มเกิน 4,000 RPM ให้ใช้เกณฑ์ TIR_max = f(L, P, RPM)</li></ol>
+<h2 id="h-คำถามที่พบบ่อย">คำถามที่พบบ่อย</h2>
+<h3>ปั๊มแนวนอนใช้ Rigid Coupling ได้ไหม</h3>
+<p>ไม่ได้ Rigid Coupling ไม่ชดเชย Misalignment ได้เลย การเยื้องที่เกิดจาก Thermal Growth หรือ Pipe Strain จะกลายเป็น Bending Load เข้า Bearing โดยตรง ปั๊มแนวนอน ANSI และ API 610 จึงต้องใช้ Flexible Coupling โดยเลือก Disc Pack หรือ Diaphragm สำหรับงานเดินต่อเนื่อง</p>
+<h3>Shaft Fit k5 ต้องคู่กับ C3 เสมอหรือเปล่า</h3>
+<p>ใช่ เพราะการสวมเพลาแบบแน่นทำให้ Inner Ring ขยายตัวทางรัศมีและกิน Radial Internal Clearance ไปแล้ว ถ้าใช้ตลับลูกปืน Normal Clearance (CN) เมื่อเพลาร้อนจะเหลือ Zero Running Clearance เม็ดลูกปืนขัดถู เกิด Micro-Spalling แล้วล็อก ตัวเลขที่ต้องจำคือการวัด 2 แนว 90° และ 3 ตำแหน่ง ก่อนเทียบตาราง ISO</p>
+<h3>ตั้งศูนย์ด้วยเลเซอร์แม่นยำแค่ไหนถึงเรียกว่าผ่าน</h3>
+<p>Laser-optic ให้ความแม่นยำถึง 0.04 mils เทียบกับ Dial Indicator ที่ราว 0.4 mils และการทาบสายตาที่คลาดได้ถึง 4 mils แต่เกณฑ์ยอมรับจริงต้องดูที่ RPM ถ้าเกิน 4,000 RPM ให้คำนวณ TIR_max = f(L, P, RPM) และต้องผ่านเงื่อนไข Pipe Strain ≤ 0.002 นิ้ว (0.05 mm) TIR ก่อนปิดงาน</p>
+<h2 id="h-แหล่งอ้างอิง">แหล่งอ้างอิง</h2>
+<ul><li>API 610 / ISO 13709 — ข้อกำหนด Coupling, Shaft Fit และ Alignment สำหรับปั๊มกระบวนการ</li><li>ISO 1940-1 — Balance Quality Requirements for Rotors in a Constant (Rigid) State</li><li>Bloch, H.P. — Pump Handbook: กฎ Pipe Strain 0.002 นิ้ว TIR และแนวทาง Alignment หน้างาน</li><li>คู่มือวิศวกรรม: การเลือก Coupling, Shaft Fit และ Dynamic Balancing (ชุดเดียวกับภาพอธิบาย 12 หน้าในบทความนี้)</li></ul>
+<figure class="poster"><a href="img/coupling-shaft-fit-balancing.jpg" target="_blank" rel="noopener"><img src="img/coupling-shaft-fit-balancing.jpg" alt="โปสเตอร์สรุป: Coupling, Shaft Fit และ Dynamic Balancing: จุดที่ทำให้ปั๊มสั่นและพังซ้ำ" loading="lazy"></a><figcaption>โปสเตอร์สรุปบทความ — คลิกเพื่อเปิดรูปเต็ม</figcaption></figure>
+<!-- /prose -->
+<div class="authorbox">
+<div class="av">ป</div>
+<div>
+<h4>ปฏิภาณ สุขเสงี่ยม</h4>
+<p>Product Manager — EPS, Siamraj Public Company Limited — เขียนจากงานเลือกปั๊มและแก้ปัญหาหน้างานจริง</p>
+</div></div>
+<div class="cta-art">
+<h3>ให้ทีมวิศวกรช่วยตรวจระบบคุณไหม</h3>
+<p>ส่งข้อมูลท่อดูด ระดับน้ำ และอัตราการไหลมาให้ทีมวิศวกร FlowCore ตรวจ NPSH กับจุดทำงานให้ — ตอบกลับภายในวันทำการ</p>
+<a class="btn-art" href="../index.html#contact">ขอใบเสนอราคา</a>
+<a class="alt" href="../selector.html">ลองเลือกปั๊มเอง</a>
+</div>
+<div class="tags"><span>Coupling</span><span>Shaft Fit</span><span>Dynamic Balancing</span><span>Runout</span><span>Vibration</span><span>การติดตั้ง &amp; ระบบท่อ</span></div>
+</article>
+<aside class="toc"><b>ในบทความนี้</b><a href="#h-ตารางตัดสินใจ-coupling-shaft-fit-และ-alignment">ตารางตัดสินใจ: Coupling, Shaft Fit และ Alignment</a><a href="#h-ภาพอธิบาย-12-หน้า">ภาพอธิบาย 12 หน้า</a><a href="#h-ทำไม-coupling-ถึงกำหนด-mtbf-ไม่ใช่แค่อุปกรณ์ส่ง-torque">ทำไม Coupling ถึงกำหนด MTBF ไม่ใช่แค่อุปกรณ์ส่ง Torque</a><a href="#h-rigid-กับ-flexible-ใครส่งอะไรเข้า-bearing">Rigid กับ Flexible: ใครส่งอะไรเข้า Bearing</a><a href="#h-gear-elastomeric-disc-pack-diaphragm-ข้อเสียที่ต้องรู้ก่อนเล">Gear, Elastomeric, Disc Pack, Diaphragm: ข้อเสียที่ต้องรู้ก่อนเลือก</a><a href="#h-shaft-fit-หลวมก็พัง-แน่นก็พัง">Shaft Fit: หลวมก็พัง แน่นก็พัง</a><a href="#h-dynamic-balancing-ลบ-unbalance-ที่ต้นกำเนิด">Dynamic Balancing: ลบ Unbalance ที่ต้นกำเนิด</a><a href="#h-shaft-alignment-0-04-mils-คือเกณฑ์ของโรงงาน-reliability">Shaft Alignment: 0.04 mils คือเกณฑ์ของโรงงาน Reliability</a><a href="#h-field-checklist-ก่อนประกอบกลับ">Field Checklist ก่อนประกอบกลับ</a><a href="#h-คำถามที่พบบ่อย">คำถามที่พบบ่อย</a><a href="#h-แหล่งอ้างอิง">แหล่งอ้างอิง</a><div class="peers"><b>บทความในหมวดเดียวกัน</b><a href="pump-installation-alignment.html">ติดตั้ง Centrifugal Pump ให้อยู่ตัว: ฐานรองรับ ท่อ และการตั้งศูนย์เพลา</a></div></aside>
+</div>
+<section class="related"><div class="wrap"><h2>บทความที่เกี่ยวข้อง</h2><div class="rel-grid"><a class="relcard" href="pump-installation-alignment.html"><span>การติดตั้ง &amp; ระบบท่อ</span><b>ติดตั้ง Centrifugal Pump ให้อยู่ตัว: ฐานรองรับ ท่อ และการตั้งศูนย์เพลา</b></a><a class="relcard" href="pump-parts-upgrade.html"><span>อาการเสีย &amp; ซ่อมบำรุง</span><b>อัปเกรดชิ้นส่วนกล Centrifugal Pump: ลงทุนตรงไหนคืนทุนเร็วที่สุด</b></a><a class="relcard" href="npsh-cavitation-prevention.html"><span>NPSH &amp; Cavitation</span><b>Cavitation ใน Centrifugal Pump: อ่าน NPSHA ให้ถูกก่อนฟองไอจะกัด Impeller</b></a></div></div></section>
+
+<footer>
+  <div class="wrap">
+    <div class="fbottom" style="border-top:1px solid var(--line);margin-top:40px;padding:22px 0;font-size:13px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px">
+      <span>© 2026 Siamraj Public Company Limited · FlowCore</span>
+      <span>ตัวเลขเส้นโค้งอ้างอิงจากผลทดสอบผู้ผลิต · ควรยืนยันด้วยโปรแกรมเลือกปั๊ม</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
