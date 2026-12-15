@@ -3,6 +3,23 @@
  "language": "th-TH",
  "articles": [
   {
+   "slug": "bearing-selection-application",
+   "title": "เลือก Bearing ให้ Centrifugal Pump: ชนิด Cage Fits และข้อจำกัดที่ตัดสินอายุ",
+   "description": "ค่า MTBF ของโรงงานแยกกันที่ 1.1 ถึง 8.6 ปี ขึ้นกับรายละเอียด 6 ข้อ ตั้งแต่ชนิด Bearing วัสดุ Cage พิกัด K5/C3 ไปจนถึงน้ำใน Lubricant แค่ 20 ppm ที่ลด Fatigue Life 48% บทความนี้รวมตารางเลือก Bearing และภาพอธิบาย 12 หน้า",
+   "cluster": "troubleshoot",
+   "cluster_label": "อาการเสีย & ซ่อมบำรุง",
+   "primary_query": "เลือก Bearing ให้ Centrifugal Pump อย่างไร",
+   "cover": "img/bearing-selection-application.jpg",
+   "tags": "Bearing, Cage, Preload, Clearance, ISO VG 68, Contamination, MTBF",
+   "order": "46",
+   "date_published": "2026-12-15",
+   "date_modified": "2026-12-15",
+   "author": "ปฏิภาณ สุขเสงี่ยม",
+   "role": "Product Manager — EPS, Siamraj Public Company Limited",
+   "read_min": 11,
+   "file": "guru/bearing-selection-application.html"
+  },
+  {
    "slug": "mechanical-seal-api-plans",
    "title": "Mechanical Seal รั่วเพราะอะไร: API Plan 11/13/32/52/53/62 และภาพอธิบาย 12 หน้า",
    "description": "Mechanical Seal ไม่ได้รั่วเพราะ Seal อย่างเดียว น้ำใน Lubricant เพียง 200 ppm (0.002%) ลดอายุ Bearing ได้ถึง 48% และที่ 6% ลดถึง 83% บทความนี้รวมหลักการควบคุมสภาพแวดล้อม Seal ตาราง API Plan ที่ใช้จริง และภาพอธิบาย 12 หน้าให้อ่านคู่กัน",

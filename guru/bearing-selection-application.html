@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>เลือก Bearing ให้ Centrifugal Pump: ชนิด Cage Fits และข้อจำกัดที่ตัดสินอายุ | Pump Guru — FlowCore</title>
+<meta name="description" content="ค่า MTBF ของโรงงานแยกกันที่ 1.1 ถึง 8.6 ปี ขึ้นกับรายละเอียด 6 ข้อ ตั้งแต่ชนิด Bearing วัสดุ Cage พิกัด K5/C3 ไปจนถึงน้ำใน Lubricant แค่ 20 ppm ที่ลด Fatigue Life 48% บทความนี้รวมตารางเลือก Bearing และภาพอธิบาย 12 หน้า">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+<style>
+.art-hero{padding:44px 0 8px;background:linear-gradient(180deg,#F4F7F9 0%,#fff 100%);border-bottom:1px solid var(--line)}
+.art-hero .eyebrow{display:inline-block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--aqua);font-weight:600;margin-bottom:12px}
+.art-hero h1{font-size:clamp(26px,3.4vw,40px);line-height:1.28;max-width:900px;color:var(--navy)}
+.art-meta{display:flex;flex-wrap:wrap;gap:18px;margin-top:18px;font-size:13px;color:var(--muted)}
+.art-meta .pill{background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-weight:600;color:var(--navy)}
+.crumb{font-size:13px;color:var(--muted);padding:16px 0 0}
+.crumb a{color:var(--blue)}
+.art-wrap{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:48px;padding:36px 0 64px;align-items:start}
+@media(max-width:900px){.art-wrap{grid-template-columns:1fr;gap:24px} aside.toc{display:none}}
+article.prose{min-width:0;max-width:760px;font-size:16.5px}
+article.prose h2{margin:38px 0 14px;font-size:clamp(20px,2.2vw,26px);line-height:1.35;color:var(--navy);scroll-margin-top:90px}
+article.prose h3{margin:26px 0 10px;font-size:18px;color:var(--navy)}
+article.prose p{margin:0 0 16px}
+article.prose>p:first-of-type{font-size:17.5px;background:#F4F7F9;border-left:3px solid var(--aqua);padding:16px 20px;border-radius:0 4px 4px 0}
+article.prose ul,article.prose ol{margin:0 0 18px 22px}
+article.prose li{margin-bottom:8px}
+article.prose blockquote{margin:0 0 18px;padding:12px 18px;border-left:3px solid var(--blue-brand);background:#F4F7F9;color:#33475a}
+article.prose code{font-family:"IBM Plex Mono",monospace;font-size:.92em;background:#EEF3F7;padding:1px 6px;border-radius:3px}
+article.prose pre{background:#0F2233;color:#E8F0F6;padding:16px;border-radius:5px;overflow-x:auto;margin:0 0 18px}
+article.prose pre code{background:none;color:inherit;padding:0}
+.tblwrap{overflow-x:auto;max-width:100%;margin:0 0 22px;border:1px solid var(--line);border-radius:5px}
+article.prose table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:420px}
+article.prose th{background:var(--navy);color:#fff;text-align:left;padding:10px 14px;font-weight:600}
+article.prose td{padding:9px 14px;border-top:1px solid var(--line)}
+article.prose tbody tr:nth-child(even){background:#FAFCFD}
+aside.toc{position:sticky;top:96px;font-size:13.5px;border-left:1px solid var(--line);padding-left:18px}
+aside.toc b{display:block;margin-bottom:10px;color:var(--navy);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+aside.toc a{display:block;padding:5px 0;color:var(--muted);line-height:1.45;border-left:2px solid transparent;padding-left:10px;margin-left:-12px}
+aside.toc a:hover{color:var(--blue);border-left-color:var(--aqua)}
+.authorbox{margin:40px 0 0;padding:20px;border:1px solid var(--line);border-radius:6px;background:#fff;display:flex;gap:16px;align-items:flex-start}
+.authorbox .av{flex:0 0 52px;height:52px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:18px}
+.authorbox h4{font-size:15px;color:var(--navy);margin-bottom:4px}
+.authorbox p{font-size:13.5px;color:var(--muted);margin:0}
+.cta-art{margin:36px 0 0;padding:26px;border-radius:6px;background:var(--navy);color:#fff}
+.cta-art h3{color:#fff;margin:0 0 8px;font-size:20px}
+.cta-art p{color:#C9D6E2;font-size:14.5px;margin:0 0 16px}
+.cta-art .btn-art{display:inline-flex;align-items:center;height:42px;padding:0 20px;border-radius:4px;background:var(--aqua);color:#fff;font-weight:600;font-size:14.5px;margin-right:10px}
+.cta-art a.alt{color:#fff;text-decoration:underline;font-size:14.5px}
+.tags{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-size:12.5px;background:#EEF3F7;color:#33475a;border-radius:999px;padding:4px 12px}
+.art-band{background:#EEF3F7;border-bottom:1px solid var(--line);overflow:hidden}
+.art-band img{display:block;width:100%;height:clamp(190px,26vw,360px);object-fit:cover;object-position:center 18%}
+.poster{margin:40px 0 0;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fff}
+.poster img{display:block;width:100%;height:auto}
+.poster figcaption{font-size:13px;color:var(--muted);padding:10px 14px;border-top:1px solid var(--line);background:#FAFCFD}
+.fig{margin:0 0 22px}
+.fig img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:5px}
+.fig figcaption{font-size:13px;color:var(--muted);padding-top:8px}
+.peers{margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+.peers b{display:block;margin-bottom:8px;color:var(--navy);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.peers a{display:block;padding:4px 0;color:var(--muted);font-size:13px;line-height:1.45}
+.peers a:hover{color:var(--blue)}
+.related{padding:26px 0 10px;border-top:1px solid var(--line)}
+.related h2{font-size:clamp(19px,2.2vw,24px);color:var(--navy);margin:28px 0 16px}
+.rel-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.relcard{display:block;border:1px solid var(--line);border-radius:6px;background:#fff;padding:16px 18px;transition:border-color .18s,box-shadow .18s}
+.relcard span{display:block;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--aqua);font-weight:600;margin-bottom:6px}
+.relcard b{display:block;font-size:15px;line-height:1.45;color:var(--navy);font-weight:600}
+.relcard:hover{border-color:var(--blue-brand);box-shadow:0 6px 20px rgba(16,28,46,.08)}
+@media(max-width:640px){.rel-grid{grid-template-columns:1fr}}
+</style>
+<!-- calc-assets -->
+<!-- ai-layer:start (generated by scripts/build_ai_layer.py) -->
+<!-- AI/LLM layer: llms.txt · llms-full.txt · md/ · JSON-LD -->
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta name="author" content="Siamraj Public Company Limited">
+<link rel="alternate" type="text/markdown" href="../md/guru/bearing-selection-application.md">
+<link rel="canonical" href="https://www.flowcore-waterpump.com/guru/bearing-selection-application.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="FlowCore — Siamraj PLC">
+<meta property="og:title" content="เลือก Bearing ให้ Centrifugal Pump: ชนิด Cage Fits และข้อจำกัดที่ตัดสินอายุ | Pump Guru — FlowCore">
+<meta property="og:description" content="ค่า MTBF ของโรงงานแยกกันที่ 1.1 ถึง 8.6 ปี ขึ้นกับรายละเอียด 6 ข้อ ตั้งแต่ชนิด Bearing วัสดุ Cage พิกัด K5/C3 ไปจนถึงน้ำใน Lubricant แค่ 20 ppm ที่ลด Fatigue Life 48% บทความนี้รวมตารางเลือก Bearing และภาพอธิบาย 12 หน้า">
+<meta property="og:url" content="https://www.flowcore-waterpump.com/guru/bearing-selection-application.html">
+<meta property="og:image" content="https://www.flowcore-waterpump.com/guru/img/bearing-selection-application.jpg">
+<meta name="twitter:image" content="https://www.flowcore-waterpump.com/guru/img/bearing-selection-application.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="เลือก Bearing ให้ Centrifugal Pump: ชนิด Cage Fits และข้อจำกัดที่ตัดสินอายุ | Pump Guru — FlowCore">
+<meta name="twitter:description" content="ค่า MTBF ของโรงงานแยกกันที่ 1.1 ถึง 8.6 ปี ขึ้นกับรายละเอียด 6 ข้อ ตั้งแต่ชนิด Bearing วัสดุ Cage พิกัด K5/C3 ไปจนถึงน้ำใน Lubricant แค่ 20 ppm ที่ลด Fatigue Life 48% บทความนี้รวมตารางเลือก Bearing และภาพอธิบาย 12 หน้า">
+<link rel="alternate" type="application/rss+xml" title="Pump Guru — FlowCore" href="https://www.flowcore-waterpump.com/feed.xml">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://www.flowcore-waterpump.com/#organization",
+   "name": "Siamraj Public Company Limited",
+   "alternateName": "FlowCore",
+   "email": "pump@siamrajplc.com",
+   "telephone": "02 743 5010",
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "289/9 Moo 10, Old Rain Way Road, Samrong, Phrapradaeng, Samutprakarn 10130",
+    "addressLocality": "Samut Prakan",
+    "addressCountry": "TH"
+   },
+   "contactPoint": {
+    "@type": "ContactPoint",
+    "telephone": "+66 2743 5010",
+    "contactType": "customer service",
+    "areaServed": "TH",
+    "availableLanguage": [
+     "th",
+     "en"
+    ]
+   },
+   "sameAs": [
+    "https://www.siamrajpump.com/",
+    "https://www.siamrajplc.com/",
+    "https://line.me/R/ti/p/@922hjfkh"
+   ],
+   "url": "https://www.flowcore-waterpump.com/"
+  },
+  {
+   "@type": "BlogPosting",
+   "headline": "เลือก Bearing ให้ Centrifugal Pump: ชนิด Cage Fits และข้อจำกัดที่ตัดสินอายุ",
+   "description": "ค่า MTBF ของโรงงานแยกกันที่ 1.1 ถึง 8.6 ปี ขึ้นกับรายละเอียด 6 ข้อ ตั้งแต่ชนิด Bearing วัสดุ Cage พิกัด K5/C3 ไปจนถึงน้ำใน Lubricant แค่ 20 ppm ที่ลด Fatigue Life 48% บทความนี้รวมตารางเลือก Bearing และภาพอธิบาย 12 หน้า",
+   "inLanguage": "th-TH",
+   "datePublished": "2026-12-15",
+   "dateModified": "2026-12-15",
+   "author": {
+    "@type": "Person",
+    "name": "ปฏิภาณ สุขเสงี่ยม",
+    "jobTitle": "Product Manager — EPS, Siamraj Public Company Limited",
+    "worksFor": {
+     "@id": "https://www.flowcore-waterpump.com/#organization"
+    }
+   },
+   "publisher": {
+    "@id": "https://www.flowcore-waterpump.com/#organization"
+   },
+   "articleSection": "อาการเสีย & ซ่อมบำรุง",
+   "keywords": "เลือก Bearing ให้ Centrifugal Pump อย่างไร",
+   "isPartOf": {
+    "@id": "https://www.flowcore-waterpump.com/guru/#blog"
+   },
+   "audience": {
+    "@type": "Audience",
+    "audienceType": "Thai engineers and maintenance technicians",
+    "geographicArea": {
+     "@type": "Country",
+     "name": "Thailand"
+    }
+   },
+   "about": [
+    {
+     "@type": "Thing",
+     "name": "Centrifugal pump"
+    },
+    {
+     "@type": "Thing",
+     "name": "Net positive suction head"
+    }
+   ],
+   "image": [
+    "https://www.flowcore-waterpump.com/guru/img/bearing-selection-application.jpg"
+   ],
+   "@id": "https://www.flowcore-waterpump.com/guru/bearing-selection-application.html#article",
+   "url": "https://www.flowcore-waterpump.com/guru/bearing-selection-application.html",
+   "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://www.flowcore-waterpump.com/guru/bearing-selection-application.html"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "inLanguage": "th-TH",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "ทำไม Cage Polyamide ถึงอันตรายกว่ารังหมอนเหล็ก",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "เพราะ Polyamide มี Modulus of Elasticity ต่ำ ดูดซับแรงสั่นสะเทือนช่วงเริ่มสึก ทำให้ Vibration Analyzer มองไม่เห็นความผิดปกติ และรับอุณหภูมิได้ไม่เกิน Outer Ring 100 °C ซึ่งต่ำกว่างานจริงของปั๊มกระบวนการ"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "ต้องใช้ Shaft Fit ระดับไหน",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Angular Contact Ball Bearing และ Deep Groove Radial Ball Bearing ใช้ K5 · Thrust Bearing ในปั๊มแนวตั้งใช้ ISO j6 เพื่อให้สมดุลระหว่างการรับ Axial Load กับการขยายตัวทางความร้อน"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "น้ำในน้ำมันหล่อลื่นแค่ไหนจึงเรียกว่าปลอดภัย",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "ต่ำกว่า 0.002% (20 ppm) เพราะที่ระดับนั้น Fatigue Life ลดไปแล้ว 48% · ที่ 3% ลด 78% · และที่ 6% ลดถึง 83%"
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://www.flowcore-waterpump.com/index.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Pump Guru — เลือก Bearing ให้ Centrifugal Pump: ชนิด Cage Fits และข้อจำกัดที่ตัดสินอายุ",
+     "item": "https://www.flowcore-waterpump.com/guru/bearing-selection-application.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<!-- ai-layer:end -->
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="../index.html"><img src="../flowcore-logo.png" alt="FlowCore"></a>
+    <nav class="nav-links">
+      <a href="../index.html#products">ผลิตภัณฑ์</a>
+      <a href="../selector.html">โปรแกรมเลือกปั๊ม</a>
+      <a href="../tdh.html">คำนวณ TDH</a>
+      <a href="index.html">Pump Guru</a>
+      <a href="calculators.html">เครื่องมือคำนวณ</a>
+      <a href="../index.html#contact">ติดต่อ</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-ghost" href="../index.html#contact">ขอใบเสนอราคา</a>
+      <a class="btn btn-primary" href="../selector.html">เลือกปั๊ม</a>
+    </div>
+  </div>
+</header>
+
+<div class="art-hero"><div class="wrap">
+<div class="crumb"><a href="../index.html">หน้าแรก</a> › <a href="index.html">Pump Guru</a> › <a href="index.html#c-troubleshoot">อาการเสีย &amp; ซ่อมบำรุง</a></div>
+<span class="eyebrow" style="margin-top:18px">อาการเสีย &amp; ซ่อมบำรุง</span>
+<h1>เลือก Bearing ให้ Centrifugal Pump: ชนิด Cage Fits และข้อจำกัดที่ตัดสินอายุ</h1>
+<div class="art-meta">
+<span class="pill">อาการเสีย &amp; ซ่อมบำรุง</span>
+<span>อ่านประมาณ 11 นาที</span>
+<span>โดย ปฏิภาณ สุขเสงี่ยม</span>
+<span>ปรับปรุง 2026-12-15</span>
+</div>
+</div></div>
+
+<div class="wrap art-wrap">
+<article class="prose">
+<p>Bearing (ตลับลูกปืน) ใน Centrifugal Pump ไม่ใช่แค่ตัวรองรับเพลา แต่เป็นตัวกำหนดว่า Mechanical Seal และ Impeller จะอยู่ศูนย์หรือไม่ โรงงานที่ได้ MTBF เพียง 1.1 · 2.7 · 3.9 ปี กับโรงงาน Best-of-Class ที่ 8.6 ปี ต่างกันที่รายละเอียดหกข้อ: ชนิด Bearing, วัสดุ Cage, พิกัด Fits, Internal Clearance, Preload และการควบคุมน้ำใน Lubricant</p>
+<h2 id="h-radial-load-และ-axial-load-ภาระที่-bearing-ต้องแบก">Radial Load และ Axial Load: ภาระที่ Bearing ต้องแบก</h2>
+<div class="tblwrap"><table><thead><tr><th>ชนิดภาระ</th><th>เกิดจาก</th><th>จุดที่แย่ที่สุด</th></tr></thead><tbody><tr><td>Radial Load (แรงแนวรัศมี)</td><td>ความดันไฮดรอลิกไม่สมดุลรอบ Impeller (Hydraulic Unbalance) + แรงเหวี่ยงของ Rotor</td><td>ปั๊มเดินไกล BEP ในเรือนปั๊ม Single-Volute</td></tr><tr><td>Axial Load (แรงแนวแกน)</td><td>ความต่างความดันระหว่างด้าน Suction กับ Discharge ที่กระทำต่อพื้นที่ Impeller Shrouds ทั้ง Front และ Back</td><td>ปั๊มที่ Balance Holes อุดตันหรือ Wear Ring ถูกกลึงผิดขนาด</td></tr></tbody></table></div>
+<p>เรือนปั๊ม Double-Volute ที่มี Cutwater หักมุม 180° หรือ Impeller ที่มี Balance Holes ช่วยหักล้าง Radial Load ได้มากกว่าแบบ Single-Volute ถ้าแรงสองชนิดนี้ไม่ถูกจัดการ Bearing วงในกับวงนอกจะเสียแนวศูนย์ (Misalignment) และทำให้ Mechanical Seal รั่วตามมาทันที</p>
+<h2 id="h-ชนิด-bearing-กับงานใน-centrifugal-pump">ชนิด Bearing กับงานใน Centrifugal Pump</h2>
+<div class="tblwrap"><table><thead><tr><th>ชนิด Bearing</th><th>รับภาระหลัก</th><th>เหมาะกับปั๊มแบบไหน</th><th>ข้อกำหนดสำคัญ</th></tr></thead><tbody><tr><td>Angular Contact Ball Bearing</td><td>Radial + Axial สูง</td><td>ปั๊ม Horizontal/Vertical งานหนักตาม API 610 / ANSI</td><td>วางแบบ Duplex มุมสัมผัส 40° · Shaft Fit ระดับ K5 · ต้องมี Minimum Axial Load กัน Skidding</td></tr><tr><td>Cylindrical Roller Bearing</td><td>Radial สูงมาก</td><td>ปั๊ม Horizontal กำลังสูงขนาดใหญ่</td><td>ไม่รับ Axial Load · สวมอัด Shaft Fit เพื่อรับ Radial Load สูง</td></tr><tr><td>Spherical Roller Thrust Bearing</td><td>Axial สูง + Radial บางส่วน</td><td>ปั๊มแนวตั้งขนาดใหญ่ เช่น Vertical Turbine / Deep-Well</td><td>Overall Axial Clearance <strong>1.0 mm (0.040 นิ้ว)</strong> · Radial Clearance ใน Housing ≥ <strong>2.0 mm (0.080 นิ้ว)</strong> · Shaft Fit ISO j6</td></tr><tr><td>Deep Groove Radial Ball Bearing</td><td>Radial (และ Axial เบา)</td><td>ปั๊ม ANSI / งานทั่วไป</td><td>Internal Clearance แบบ <strong>C3</strong> · Shaft Fit K5</td></tr></tbody></table></div>
+<h2 id="h-cage-material-จุดที่ทำให้เครื่อง-vibration-analyzer-จับไม่ได">Cage Material: จุดที่ทำให้เครื่อง Vibration Analyzer จับไม่ได้</h2>
+<p>Cage (รังหมอน) แบ่งตาม Suffix: <strong>P</strong> = Polyamide เสริมใยแก้ว · <strong>M</strong> = Machined Brass · <strong>J</strong> = Stamped Steel · <strong>Y</strong> = Stamped Brass</p>
+<p>โรงงานที่เน้น Reliability ห้ามใช้ Bearing ที่ใช้ Cage Polyamide (P-suffix) ในปั๊มกระบวนการที่เดินต่อเนื่อง เพราะ Outer Ring ต้องไม่เกิน <strong>100 °C (212 °F)</strong> และที่สำคัญกว่า คือ <strong>Vibration Masking</strong>: Polyamide มี Modulus of Elasticity ต่ำ จึงดูดซับแรงกระแทกช่วงเริ่มเสื่อม ทำให้ Vibration Analyzer แบบพกพาไม่เห็นความผิดปกติ จนกว่าจะแตกหักเฉียบพลัน ในขณะที่ Cage โลหะ (M, J, Y) โชว์ความถี่ผิดปกติให้เห็นตั้งแต่เริ่มสึก</p>
+<h2 id="h-fits-clearance-preload-และ-skidding">Fits, Clearance, Preload และ Skidding</h2>
+<ul><li><strong>Shaft Fit:</strong> Angular Contact Ball Bearing และ Deep Groove Radial Ball Bearing ใช้ <strong>K5</strong> · Thrust Bearing ในปั๊มแนวตั้งใช้ <strong>ISO j6</strong></li><li><strong>Internal Clearance:</strong> Deep Groove Radial Ball Bearing ต้องเป็น <strong>C3 (Loose)</strong> เพราะถ้าใช้ Normal Clearance ความร้อนจะทำให้เม็ดหมอนขยายและกด Raceway จน Bearing ล็อก</li><li><strong>Skidding:</strong> ถ้า Angular Contact Ball Bearing ไม่มี Minimum Axial Load เพียงพอ เม็ดหมอนจะไถลแทนการกลิ้ง ขัดฟิล์ม Lubricant ออกและร้อนจนเสียหายในเวลาสั้น</li></ul>
+<blockquote>ความเข้าใจผิดหน้างาน: "Bearing Housing ร้อนจัด ฉีดน้ำเย็นรดเลย" — <strong>ห้ามทำ</strong> Outer Ring จะหดตัวทันทีในขณะที่ Inner Ring ยังขยายตัวจากความร้อนของเพลา เกิด Over-preload รุนแรง Clearance หายทั้งหมด และ Bearing ล็อก (Seize) ทันที</blockquote>
+<h2 id="h-lubricant-และ-contamination">Lubricant และ Contamination</h2>
+<div class="tblwrap"><table><thead><tr><th>รายการ</th><th>เกณฑ์</th><th>เหตุผล</th></tr></thead><tbody><tr><td>ความหนืด</td><td><strong>ISO VG 68</strong> (κ = ν/ν₁ &gt; 1.5 ที่อุณหภูมิทำงาน)</td><td>สร้างฟิล์ม Elastohydrodynamic หนาพอรับภาระ</td></tr><tr><td>ISO VG 32</td><td>ห้ามใช้ Mineral Oil กับ Rolling Element Bearing (κ &lt; 1.5)</td><td>ยกเว้นเป็น PAO/Diester synthetic หรือเรือนที่มี Sleeve Bearing</td></tr><tr><td>ขีดจำกัดจารบี</td><td><strong>dn ≤ 300,000</strong> (d = bore mm, n = rpm)</td><td>เกินนี้ต้องอัดจารบีถี่เกินไปจนไม่คุ้ม เปลี่ยนเป็น Oil Lubrication</td></tr><tr><td>Directed Oil Mist</td><td>เมื่อ <strong>ndm &gt; 300,000</strong> หรือรับ Axial Load สูง</td><td>ลดความร้อนและกันสิ่งปนเปื้อน</td></tr><tr><td>อัตราส่วน Oil Mist</td><td>อากาศสะอาด 200,000 ส่วน ต่อน้ำมัน 1 ส่วนโดยปริมาตร</td><td>Dry Sump หรือ Closed-loop</td></tr><tr><td>Magnetic Face Seal</td><td>Friction torque 0.13–0.83 เท่าของการหมุนของเม็ดหมอน · Differential Temperature เฉลี่ย <strong>12 °C (22 °F)</strong></td><td>กันความชื้นโดยไม่สร้างความร้อนสะสม</td></tr></tbody></table></div>
+<p><strong>น้ำใน Lubricant ลด Fatigue Life (อ้างอิง Grunberg &amp; Scott):</strong></p>
+<div class="tblwrap"><table><thead><tr><th>น้ำปนเปื้อน</th><th>ลดลง</th></tr></thead><tbody><tr><td>0.002% (20 ppm)</td><td>48%</td></tr><tr><td>0.014% (140 ppm)</td><td>54%</td></tr><tr><td>3.0% (30,000 ppm)</td><td>78%</td></tr><tr><td>6.0% (60,000 ppm)</td><td>83%</td></tr></tbody></table></div>
+<h2 id="h-ภาพอธิบาย-12-หน้า">ภาพอธิบาย 12 หน้า</h2>
+<figure class="fig"><img src="img/bearing-selection-application/p01.jpg" alt="ภาพ 1: ช่างกับวิศวกรตรวจ Bearing ที่ชำรุดและไล่หาสาเหตุจาก Cage และสารหล่อลื่น" loading="lazy"><figcaption>ภาพ 1: ช่างกับวิศวกรตรวจ Bearing ที่ชำรุดและไล่หาสาเหตุจาก Cage และสารหล่อลื่น</figcaption></figure>
+<figure class="fig"><img src="img/bearing-selection-application/p02.jpg" alt="ภาพ 2: Bearing ทำหน้าที่รักษา Alignment และ Concentricity ของ Mechanical Seal และ Impeller" loading="lazy"><figcaption>ภาพ 2: Bearing ทำหน้าที่รักษา Alignment และ Concentricity ของ Mechanical Seal และ Impeller</figcaption></figure>
+<figure class="fig"><img src="img/bearing-selection-application/p03.jpg" alt="ภาพ 3: Radial Load จากความดันไม่สมดุลรอบ Impeller และ Axial Load จากความต่างความดันสองด้าน" loading="lazy"><figcaption>ภาพ 3: Radial Load จากความดันไม่สมดุลรอบ Impeller และ Axial Load จากความต่างความดันสองด้าน</figcaption></figure>
+<figure class="fig"><img src="img/bearing-selection-application/p04.jpg" alt="ภาพ 4: เปรียบเทียบเรือนปั๊ม Single-Volute กับ Double-Volute และผลต่อแรงที่กระทำต่อเพลา" loading="lazy"><figcaption>ภาพ 4: เปรียบเทียบเรือนปั๊ม Single-Volute กับ Double-Volute และผลต่อแรงที่กระทำต่อเพลา</figcaption></figure>
+<figure class="fig"><img src="img/bearing-selection-application/p05.jpg" alt="ภาพ 5: ชนิด Bearing แต่ละแบบกับงานใน Centrifugal Pump" loading="lazy"><figcaption>ภาพ 5: ชนิด Bearing แต่ละแบบกับงานใน Centrifugal Pump</figcaption></figure>
+<figure class="fig"><img src="img/bearing-selection-application/p06.jpg" alt="ภาพ 6: Cage Polyamide ดูดซับแรงสั่นสะเทือน ทำให้ Vibration Analyzer จับความผิดปกติไม่ได้" loading="lazy"><figcaption>ภาพ 6: Cage Polyamide ดูดซับแรงสั่นสะเทือน ทำให้ Vibration Analyzer จับความผิดปกติไม่ได้</figcaption></figure>
+<figure class="fig"><img src="img/bearing-selection-application/p07.jpg" alt="ภาพ 7: พิกัด Fits ระดับ K5 และ ISO j6 กับการตั้ง Internal Clearance แบบ C3" loading="lazy"><figcaption>ภาพ 7: พิกัด Fits ระดับ K5 และ ISO j6 กับการตั้ง Internal Clearance แบบ C3</figcaption></figure>
+<figure class="fig"><img src="img/bearing-selection-application/p08.jpg" alt="ภาพ 8: ปรากฏการณ์ Skidding และการตั้ง Preload ของ Angular Contact Ball Bearing" loading="lazy"><figcaption>ภาพ 8: ปรากฏการณ์ Skidding และการตั้ง Preload ของ Angular Contact Ball Bearing</figcaption></figure>
+<figure class="fig"><img src="img/bearing-selection-application/p09.jpg" alt="ภาพ 9: ห้ามฉีดน้ำเย็นรด Bearing Housing ที่ร้อน เพราะ Outer Ring หดตัวจน Over-preload" loading="lazy"><figcaption>ภาพ 9: ห้ามฉีดน้ำเย็นรด Bearing Housing ที่ร้อน เพราะ Outer Ring หดตัวจน Over-preload</figcaption></figure>
+<figure class="fig"><img src="img/bearing-selection-application/p10.jpg" alt="ภาพ 10: ระบบ Oil Mist Lubrication และอัตราส่วนอากาศต่อน้ำมัน 200,000 ต่อ 1" loading="lazy"><figcaption>ภาพ 10: ระบบ Oil Mist Lubrication และอัตราส่วนอากาศต่อน้ำมัน 200,000 ต่อ 1</figcaption></figure>
+<figure class="fig"><img src="img/bearing-selection-application/p11.jpg" alt="ภาพ 11: Magnetic Face Seal เทียบกับ Lip Seal และผลต่อความชื้นที่เข้า Bearing Housing" loading="lazy"><figcaption>ภาพ 11: Magnetic Face Seal เทียบกับ Lip Seal และผลต่อความชื้นที่เข้า Bearing Housing</figcaption></figure>
+<figure class="fig"><img src="img/bearing-selection-application/p12.jpg" alt="ภาพ 12: รายการตรวจสอบภาคสนาม 6 ข้อ ก่อนประกอบ Bearing กลับเข้าเรือนปั๊ม" loading="lazy"><figcaption>ภาพ 12: รายการตรวจสอบภาคสนาม 6 ข้อ ก่อนประกอบ Bearing กลับเข้าเรือนปั๊ม</figcaption></figure>
+<h2 id="h-field-checklist-ก่อนประกอบกลับ">Field Checklist ก่อนประกอบกลับ</h2>
+<ol><li>Shaft Fit ของ Angular Contact Ball Bearing และ Deep Groove Radial Ball Bearing ตรงตาม <strong>K5</strong> · Thrust Bearing แนวตั้งตรงตาม <strong>ISO j6</strong></li><li>Overall Axial Clearance ของ Spherical Roller Thrust Bearing = <strong>1.0 mm (0.040 นิ้ว)</strong> · Radial Clearance ใน Housing ≥ <strong>2.0 mm (0.080 นิ้ว)</strong></li><li>Deep Groove Radial Ball Bearing ต้องเป็น <strong>C3</strong> ก่อนสวมเข้าด้วยทุกครั้ง</li><li>ห้ามใช้ Cage Polyamide <strong>(P-suffix)</strong> ในปั๊มเดินต่อเนื่องหรืออุณหภูมิเกิน <strong>100 °C</strong> · ใช้ <strong>M / J / Y</strong> แทนเพื่อไม่ให้ Vibration Masking</li><li>งานจารบีต้องมี <strong>dn ≤ 300,000</strong> · ถ้า <strong>ndm &gt; 300,000</strong> หรือรับ Axial Load สูง ให้ใช้ Directed Oil Mist</li><li>คุมน้ำใน Lubricant ให้ต่ำกว่า <strong>0.002% (20 ppm)</strong> และตรวจ Bearing Isolator / Magnetic Face Seal ไม่ให้เพลามีรอยถลอก · ห้ามฉีดน้ำเย็นรด Bearing Housing ร้อน</li></ol>
+<h2 id="h-คำถามที่พบบ่อย">คำถามที่พบบ่อย</h2>
+<h3>ทำไม Cage Polyamide ถึงอันตรายกว่ารังหมอนเหล็ก</h3>
+<p>เพราะ Polyamide มี Modulus of Elasticity ต่ำ ดูดซับแรงสั่นสะเทือนช่วงเริ่มสึก ทำให้ Vibration Analyzer มองไม่เห็นความผิดปกติ และรับอุณหภูมิได้ไม่เกิน Outer Ring 100 °C ซึ่งต่ำกว่างานจริงของปั๊มกระบวนการ</p>
+<h3>ต้องใช้ Shaft Fit ระดับไหน</h3>
+<p>Angular Contact Ball Bearing และ Deep Groove Radial Ball Bearing ใช้ K5 · Thrust Bearing ในปั๊มแนวตั้งใช้ ISO j6 เพื่อให้สมดุลระหว่างการรับ Axial Load กับการขยายตัวทางความร้อน</p>
+<h3>น้ำในน้ำมันหล่อลื่นแค่ไหนจึงเรียกว่าปลอดภัย</h3>
+<p>ต่ำกว่า 0.002% (20 ppm) เพราะที่ระดับนั้น Fatigue Life ลดไปแล้ว 48% · ที่ 3% ลด 78% · และที่ 6% ลดถึง 83%</p>
+<h2 id="h-แหล่งอ้างอิง">แหล่งอ้างอิง</h2>
+<ul><li>API 610 / ISO 13709 — ข้อกำหนด Bearing และ Housing สำหรับ Centrifugal Pump</li><li>Grunberg &amp; Scott — ผลของน้ำปนเปื้อนใน Lubricant ต่อ Fatigue Life</li><li>Urbiola Soto &amp; Kettleborough (Texas A&amp;M) — Magnetic Face Seal สำหรับ Bearing Housing</li><li>คู่มือวิศวกรรม: การเลือกและการใช้งาน Bearing ใน Centrifugal Pump (ชุดเดียวกับภาพอธิบาย 12 หน้าในบทความนี้)</li></ul>
+<figure class="poster"><a href="img/bearing-selection-application.jpg" target="_blank" rel="noopener"><img src="img/bearing-selection-application.jpg" alt="โปสเตอร์สรุป: เลือก Bearing ให้ Centrifugal Pump: ชนิด Cage Fits และข้อจำกัดที่ตัดสินอายุ" loading="lazy"></a><figcaption>โปสเตอร์สรุปบทความ — คลิกเพื่อเปิดรูปเต็ม</figcaption></figure>
+<!-- /prose -->
+<div class="authorbox">
+<div class="av">ป</div>
+<div>
+<h4>ปฏิภาณ สุขเสงี่ยม</h4>
+<p>Product Manager — EPS, Siamraj Public Company Limited — เขียนจากงานเลือกปั๊มและแก้ปัญหาหน้างานจริง</p>
+</div></div>
+<div class="cta-art">
+<h3>ให้ทีมวิศวกรช่วยตรวจระบบคุณไหม</h3>
+<p>ส่งข้อมูลท่อดูด ระดับน้ำ และอัตราการไหลมาให้ทีมวิศวกร FlowCore ตรวจ NPSH กับจุดทำงานให้ — ตอบกลับภายในวันทำการ</p>
+<a class="btn-art" href="../index.html#contact">ขอใบเสนอราคา</a>
+<a class="alt" href="../selector.html">ลองเลือกปั๊มเอง</a>
+</div>
+<div class="tags"><span>Bearing</span><span>Cage</span><span>Preload</span><span>Clearance</span><span>ISO VG 68</span><span>Contamination</span><span>MTBF</span><span>อาการเสีย &amp; ซ่อมบำรุง</span></div>
+</article>
+<aside class="toc"><b>ในบทความนี้</b><a href="#h-radial-load-และ-axial-load-ภาระที่-bearing-ต้องแบก">Radial Load และ Axial Load: ภาระที่ Bearing ต้องแบก</a><a href="#h-ชนิด-bearing-กับงานใน-centrifugal-pump">ชนิด Bearing กับงานใน Centrifugal Pump</a><a href="#h-cage-material-จุดที่ทำให้เครื่อง-vibration-analyzer-จับไม่ได">Cage Material: จุดที่ทำให้เครื่อง Vibration Analyzer จับไม่ได้</a><a href="#h-fits-clearance-preload-และ-skidding">Fits, Clearance, Preload และ Skidding</a><a href="#h-lubricant-และ-contamination">Lubricant และ Contamination</a><a href="#h-ภาพอธิบาย-12-หน้า">ภาพอธิบาย 12 หน้า</a><a href="#h-field-checklist-ก่อนประกอบกลับ">Field Checklist ก่อนประกอบกลับ</a><a href="#h-คำถามที่พบบ่อย">คำถามที่พบบ่อย</a><a href="#h-แหล่งอ้างอิง">แหล่งอ้างอิง</a></aside>
+</div>
+<section class="related"><div class="wrap"><h2>บทความที่เกี่ยวข้อง</h2><div class="rel-grid"><a class="relcard" href="npsh-cavitation-prevention.html"><span>NPSH &amp; Cavitation</span><b>Cavitation ใน Centrifugal Pump: อ่าน NPSHA ให้ถูกก่อนฟองไอจะกัด Impeller</b></a><a class="relcard" href="mechanical-seal-api-plans.html"><span>มาตรฐาน วัสดุ &amp; ซีล</span><b>Mechanical Seal รั่วเพราะอะไร: API Plan 11/13/32/52/53/62 และภาพอธิบาย 12 หน้า</b></a></div></div></section>
+
+<footer>
+  <div class="wrap">
+    <div class="fbottom" style="border-top:1px solid var(--line);margin-top:40px;padding:22px 0;font-size:13px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px">
+      <span>© 2026 Siamraj Public Company Limited · FlowCore</span>
+      <span>ตัวเลขเส้นโค้งอ้างอิงจากผลทดสอบผู้ผลิต · ควรยืนยันด้วยโปรแกรมเลือกปั๊ม</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
