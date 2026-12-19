@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ออกแบบท่อปั๊มให้ Friction Loss 2–5 ft/100 ft รับ Water Hammer 50 psi ได้อย่างไร | Pump Guru — FlowCore</title>
+<meta name="description" content="สรุปหลักออกแบบระบบปั๊มและแนวท่อ: ควบคุม Friction Loss 2–5 ft ต่อท่อ 100 ft, ความเร็วไหล 5–10 ft/sec และคาด Pressure Surge จาก Water Hammer ประมาณ 50 psi ต่อการตัดความเร็ว 1 ft/sec พร้อมวิธีลด Pipe Strain และผลกระทบงานก่อสร้างต่อ Baseplate และการวาง Eccentric Reducer ด้านดูด">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+<style>
+.art-hero{padding:44px 0 8px;background:linear-gradient(180deg,#F4F7F9 0%,#fff 100%);border-bottom:1px solid var(--line)}
+.art-hero .eyebrow{display:inline-block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--aqua);font-weight:600;margin-bottom:12px}
+.art-hero h1{font-size:clamp(26px,3.4vw,40px);line-height:1.28;max-width:900px;color:var(--navy)}
+.art-meta{display:flex;flex-wrap:wrap;gap:18px;margin-top:18px;font-size:13px;color:var(--muted)}
+.art-meta .pill{background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-weight:600;color:var(--navy)}
+.crumb{font-size:13px;color:var(--muted);padding:16px 0 0}
+.crumb a{color:var(--blue)}
+.art-wrap{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:48px;padding:36px 0 64px;align-items:start}
+@media(max-width:900px){.art-wrap{grid-template-columns:1fr;gap:24px} aside.toc{display:none}}
+article.prose{min-width:0;max-width:760px;font-size:16.5px}
+article.prose h2{margin:38px 0 14px;font-size:clamp(20px,2.2vw,26px);line-height:1.35;color:var(--navy);scroll-margin-top:90px}
+article.prose h3{margin:26px 0 10px;font-size:18px;color:var(--navy)}
+article.prose p{margin:0 0 16px}
+article.prose>p:first-of-type{font-size:17.5px;background:#F4F7F9;border-left:3px solid var(--aqua);padding:16px 20px;border-radius:0 4px 4px 0}
+article.prose ul,article.prose ol{margin:0 0 18px 22px}
+article.prose li{margin-bottom:8px}
+article.prose blockquote{margin:0 0 18px;padding:12px 18px;border-left:3px solid var(--blue-brand);background:#F4F7F9;color:#33475a}
+article.prose code{font-family:"IBM Plex Mono",monospace;font-size:.92em;background:#EEF3F7;padding:1px 6px;border-radius:3px}
+article.prose pre{background:#0F2233;color:#E8F0F6;padding:16px;border-radius:5px;overflow-x:auto;margin:0 0 18px}
+article.prose pre code{background:none;color:inherit;padding:0}
+.tblwrap{overflow-x:auto;max-width:100%;margin:0 0 22px;border:1px solid var(--line);border-radius:5px}
+article.prose table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:420px}
+article.prose th{background:var(--navy);color:#fff;text-align:left;padding:10px 14px;font-weight:600}
+article.prose td{padding:9px 14px;border-top:1px solid var(--line)}
+article.prose tbody tr:nth-child(even){background:#FAFCFD}
+aside.toc{position:sticky;top:96px;font-size:13.5px;border-left:1px solid var(--line);padding-left:18px}
+aside.toc b{display:block;margin-bottom:10px;color:var(--navy);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+aside.toc a{display:block;padding:5px 0;color:var(--muted);line-height:1.45;border-left:2px solid transparent;padding-left:10px;margin-left:-12px}
+aside.toc a:hover{color:var(--blue);border-left-color:var(--aqua)}
+.authorbox{margin:40px 0 0;padding:20px;border:1px solid var(--line);border-radius:6px;background:#fff;display:flex;gap:16px;align-items:flex-start}
+.authorbox .av{flex:0 0 52px;height:52px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:18px}
+.authorbox h4{font-size:15px;color:var(--navy);margin-bottom:4px}
+.authorbox p{font-size:13.5px;color:var(--muted);margin:0}
+.cta-art{margin:36px 0 0;padding:26px;border-radius:6px;background:var(--navy);color:#fff}
+.cta-art h3{color:#fff;margin:0 0 8px;font-size:20px}
+.cta-art p{color:#C9D6E2;font-size:14.5px;margin:0 0 16px}
+.cta-art .btn-art{display:inline-flex;align-items:center;height:42px;padding:0 20px;border-radius:4px;background:var(--aqua);color:#fff;font-weight:600;font-size:14.5px;margin-right:10px}
+.cta-art a.alt{color:#fff;text-decoration:underline;font-size:14.5px}
+.tags{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-size:12.5px;background:#EEF3F7;color:#33475a;border-radius:999px;padding:4px 12px}
+.art-band{background:#EEF3F7;border-bottom:1px solid var(--line);overflow:hidden}
+.art-band img{display:block;width:100%;height:clamp(190px,26vw,360px);object-fit:cover;object-position:center 18%}
+.poster{margin:40px 0 0;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fff}
+.poster img{display:block;width:100%;height:auto}
+.poster figcaption{font-size:13px;color:var(--muted);padding:10px 14px;border-top:1px solid var(--line);background:#FAFCFD}
+.fig{margin:0 0 22px}
+.fig img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:5px}
+.fig figcaption{font-size:13px;color:var(--muted);padding-top:8px}
+.peers{margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+.peers b{display:block;margin-bottom:8px;color:var(--navy);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.peers a{display:block;padding:4px 0;color:var(--muted);font-size:13px;line-height:1.45}
+.peers a:hover{color:var(--blue)}
+.related{padding:26px 0 10px;border-top:1px solid var(--line)}
+.related h2{font-size:clamp(19px,2.2vw,24px);color:var(--navy);margin:28px 0 16px}
+.rel-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.relcard{display:block;border:1px solid var(--line);border-radius:6px;background:#fff;padding:16px 18px;transition:border-color .18s,box-shadow .18s}
+.relcard span{display:block;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--aqua);font-weight:600;margin-bottom:6px}
+.relcard b{display:block;font-size:15px;line-height:1.45;color:var(--navy);font-weight:600}
+.relcard:hover{border-color:var(--blue-brand);box-shadow:0 6px 20px rgba(16,28,46,.08)}
+@media(max-width:640px){.rel-grid{grid-template-columns:1fr}}
+</style>
+<!-- calc-assets -->
+<!-- ai-layer:start (generated by scripts/build_ai_layer.py) -->
+<!-- AI/LLM layer: llms.txt · llms-full.txt · md/ · JSON-LD -->
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta name="author" content="Siamraj Public Company Limited">
+<link rel="alternate" type="text/markdown" href="../md/guru/pump-system-design-piping-and-construction.md">
+<link rel="canonical" href="https://www.flowcore-waterpump.com/guru/pump-system-design-piping-and-construction.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="FlowCore — Siamraj PLC">
+<meta property="og:title" content="ออกแบบท่อปั๊มให้ Friction Loss 2–5 ft/100 ft รับ Water Hammer 50 psi ได้อย่างไร | Pump Guru — FlowCore">
+<meta property="og:description" content="สรุปหลักออกแบบระบบปั๊มและแนวท่อ: ควบคุม Friction Loss 2–5 ft ต่อท่อ 100 ft, ความเร็วไหล 5–10 ft/sec และคาด Pressure Surge จาก Water Hammer ประมาณ 50 psi ต่อการตัดความเร็ว 1 ft/sec พร้อมวิธีลด Pipe Strain และผลกระทบงานก่อสร้างต่อ Baseplate และการวาง Eccentric Reducer ด้านดูด">
+<meta property="og:url" content="https://www.flowcore-waterpump.com/guru/pump-system-design-piping-and-construction.html">
+<meta property="og:image" content="https://www.flowcore-waterpump.com/guru/img/pump-system-design-piping-and-construction.jpg">
+<meta name="twitter:image" content="https://www.flowcore-waterpump.com/guru/img/pump-system-design-piping-and-construction.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ออกแบบท่อปั๊มให้ Friction Loss 2–5 ft/100 ft รับ Water Hammer 50 psi ได้อย่างไร | Pump Guru — FlowCore">
+<meta name="twitter:description" content="สรุปหลักออกแบบระบบปั๊มและแนวท่อ: ควบคุม Friction Loss 2–5 ft ต่อท่อ 100 ft, ความเร็วไหล 5–10 ft/sec และคาด Pressure Surge จาก Water Hammer ประมาณ 50 psi ต่อการตัดความเร็ว 1 ft/sec พร้อมวิธีลด Pipe Strain และผลกระทบงานก่อสร้างต่อ Baseplate และการวาง Eccentric Reducer ด้านดูด">
+<link rel="alternate" type="application/rss+xml" title="Pump Guru — FlowCore" href="https://www.flowcore-waterpump.com/feed.xml">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://www.flowcore-waterpump.com/#organization",
+   "name": "Siamraj Public Company Limited",
+   "alternateName": "FlowCore",
+   "email": "pump@siamrajplc.com",
+   "telephone": "02 743 5010",
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "289/9 Moo 10, Old Rain Way Road, Samrong, Phrapradaeng, Samutprakarn 10130",
+    "addressLocality": "Samut Prakan",
+    "addressCountry": "TH"
+   },
+   "contactPoint": {
+    "@type": "ContactPoint",
+    "telephone": "+66 2743 5010",
+    "contactType": "customer service",
+    "areaServed": "TH",
+    "availableLanguage": [
+     "th",
+     "en"
+    ]
+   },
+   "sameAs": [
+    "https://www.siamrajpump.com/",
+    "https://www.siamrajplc.com/",
+    "https://line.me/R/ti/p/@922hjfkh"
+   ],
+   "url": "https://www.flowcore-waterpump.com/"
+  },
+  {
+   "@type": "BlogPosting",
+   "headline": "ออกแบบท่อปั๊มให้ Friction Loss 2–5 ft/100 ft รับ Water Hammer 50 psi ได้อย่างไร",
+   "description": "สรุปหลักออกแบบระบบปั๊มและแนวท่อ: ควบคุม Friction Loss 2–5 ft ต่อท่อ 100 ft, ความเร็วไหล 5–10 ft/sec และคาด Pressure Surge จาก Water Hammer ประมาณ 50 psi ต่อการตัดความเร็ว 1 ft/sec พร้อมวิธีลด Pipe Strain และผลกระทบงานก่อสร้างต่อ Baseplate และการวาง Eccentric Reducer ด้านดูด",
+   "inLanguage": "th-TH",
+   "datePublished": "2026-12-19",
+   "dateModified": "2026-12-19",
+   "author": {
+    "@type": "Person",
+    "name": "ปฏิภาณ สุขเสงี่ยม",
+    "jobTitle": "Product Manager — EPS, Siamraj Public Company Limited",
+    "worksFor": {
+     "@id": "https://www.flowcore-waterpump.com/#organization"
+    }
+   },
+   "publisher": {
+    "@id": "https://www.flowcore-waterpump.com/#organization"
+   },
+   "articleSection": "การติดตั้ง & ระบบท่อ",
+   "keywords": "ควบคุม Friction Loss และ Water Hammer ในระบบท่อปั๊มด้วยการกำหนดขนาดและแนวท่ออย่างไร",
+   "isPartOf": {
+    "@id": "https://www.flowcore-waterpump.com/guru/#blog"
+   },
+   "audience": {
+    "@type": "Audience",
+    "audienceType": "Thai engineers and maintenance technicians",
+    "geographicArea": {
+     "@type": "Country",
+     "name": "Thailand"
+    }
+   },
+   "about": [
+    {
+     "@type": "Thing",
+     "name": "Centrifugal pump"
+    },
+    {
+     "@type": "Thing",
+     "name": "Net positive suction head"
+    }
+   ],
+   "image": [
+    "https://www.flowcore-waterpump.com/guru/img/pump-system-design-piping-and-construction.jpg"
+   ],
+   "@id": "https://www.flowcore-waterpump.com/guru/pump-system-design-piping-and-construction.html#article",
+   "url": "https://www.flowcore-waterpump.com/guru/pump-system-design-piping-and-construction.html",
+   "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://www.flowcore-waterpump.com/guru/pump-system-design-piping-and-construction.html"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "inLanguage": "th-TH",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "ควรจำกัด Friction Loss ในท่อปั๊มไว้เท่าใด และมีเกณฑ์ความเร็วไหลอย่างไร",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "บทความระบุให้จำกัด Friction Loss ไว้ที่ 2–5 ft ต่อความยาวท่อ 100 ft ณ อัตราการไหลออกแบบ และไม่แนะนำให้ใช้ความเร็วไหลสูงในท่อด้านดูด โดยทั่วไปแนะนำ 5–10 ft/sec. สำหรับท่อด้านส่งระยะยาวมักอยู่ในช่วงเดียวกัน. การเลือกขนาดท่อเป็นการถ่วงดุลระหว่างต้นทุนค่าติดตั้งท่อกับพลังงานไฟฟ้าของปั๊ม."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Water Hammer จากความเร็วไหลที่ถูกตัดขาด 1 ft/sec ก่อให้เกิดแรงดันกระแทกประมาณเท่าใด",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "การหยุดไหลอย่างกะทันหันสามารถก่อให้เกิด Pressure Surge สูงประมาณ 50 psi ต่อความเร็วไหลที่ถูกตัดขาดทุกๆ 1 ft/sec ทั้งในท่อด้านดูดและด้านส่ง. จึงต้องพิจารณา Water Hammer ในการออกแบบท่อปั๊ม."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "ข้อกำหนดสำคัญสำหรับท่อด้านดูดเพื่อป้องกัน Cavitation มีอะไรบ้าง",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "ควรออกแบบให้ NPSHA สูงกว่า NPSHR อย่างน้อย 2–5 ft สำหรับ Centrifugal Pump และ 2–8 ft สำหรับ Positive Displacement Pump. ควรเพิ่มขนาดท่อดูดให้ใหญ่กว่าขนาด Pump Suction Nozzle 1–2 ไซส์ และห้ามเล็กกว่า Nozzle ของปั๊มเด็ดขาด. ควรจัดให้มี Straight Run ก่อนเข้าหน้าแปลนดูดอย่างน้อย 5 เท่าของเส้นผ่านศูนย์กลางท่อ (5D) และแนะนำที่ 7D."
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://www.flowcore-waterpump.com/index.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Pump Guru — ออกแบบท่อปั๊มให้ Friction Loss 2–5 ft/100 ft รับ Water Hammer 50 psi ได้อย่างไร",
+     "item": "https://www.flowcore-waterpump.com/guru/pump-system-design-piping-and-construction.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<!-- ai-layer:end -->
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="../index.html"><img src="../flowcore-logo.png" alt="FlowCore"></a>
+    <nav class="nav-links">
+      <a href="../index.html#products">ผลิตภัณฑ์</a>
+      <a href="../selector.html">โปรแกรมเลือกปั๊ม</a>
+      <a href="../tdh.html">คำนวณ TDH</a>
+      <a href="index.html">Pump Guru</a>
+      <a href="calculators.html">เครื่องมือคำนวณ</a>
+      <a href="../index.html#contact">ติดต่อ</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-ghost" href="../index.html#contact">ขอใบเสนอราคา</a>
+      <a class="btn btn-primary" href="../selector.html">เลือกปั๊ม</a>
+    </div>
+  </div>
+</header>
+
+<div class="art-hero"><div class="wrap">
+<div class="crumb"><a href="../index.html">หน้าแรก</a> › <a href="index.html">Pump Guru</a> › <a href="index.html#c-install">การติดตั้ง &amp; ระบบท่อ</a></div>
+<span class="eyebrow" style="margin-top:18px">การติดตั้ง &amp; ระบบท่อ</span>
+<h1>ออกแบบท่อปั๊มให้ Friction Loss 2–5 ft/100 ft รับ Water Hammer 50 psi ได้อย่างไร</h1>
+<div class="art-meta">
+<span class="pill">การติดตั้ง &amp; ระบบท่อ</span>
+<span>อ่านประมาณ 23 นาที</span>
+<span>โดย ปฏิภาณ สุขเสงี่ยม</span>
+<span>ปรับปรุง 2026-12-19</span>
+</div>
+</div></div>
+
+<div class="wrap art-wrap">
+<article class="prose">
+<blockquote><strong>ข้อแนะนำการใช้งานและคำศัพท์เฉพาะ:</strong> เอกสารฉบับนี้คงคำศัพท์เฉพาะทางวิศวกรรมและชื่ออุปกรณ์เป็นภาษาอังกฤษแบบทับศัพท์ (เช่น <em>System Head Curve</em>, <em>NPSHA</em>, <em>Friction Loss</em>, <em>Water Hammer</em>, <em>Eccentric Reducer</em>, <em>Nozzle Loading</em>, <em>Baseplate</em>, <em>Epoxy Grout</em>, <em>Pipe Strain</em>) เพื่อความถูกต้องแม่นยำในการสื่อสารและใช้อ้างอิงร่วมกับคู่มือมาตรฐานสากล</blockquote>
+<p>เอกสารนี้สรุปและสังเคราะห์เนื้อหาจากชุดบทความใน <strong>Pump Handbook Series</strong> ได้แก่ <em>Pump System Design (Part 1–3)</em>, <em>Pumping System Piping</em>, และ <em>Construction Impacts on Pumps and Systems</em> พร้อมแนวทางปฏิบัติเพิ่มเติมจาก <em>Inlet Piping Configuration</em>, <em>Piping-to-Pump Alignment</em> และ <em>Hydraulic Pressure Reactions in Pump Piping Systems</em></p>
+<hr>
+<h2 id="h-ส่วนที่-1-pump-system-design-และการวิเคราะห์-system-head-cur">ส่วนที่ 1: Pump System Design และการวิเคราะห์ System Head Curve <em>(Pump System Design Part 1–3)</em></h2>
+<h3>1.1 ขั้นตอนการออกแบบระบบและสมการ Total Head</h3>
+<p>ในการออกแบบระบบปั๊ม (ทั้งแบบ <strong>Open-Transfer System</strong> และ <strong>Closed-Circulating System</strong>) ผู้ออกแบบต้องรวบรวมข้อมูลพื้นฐาน ได้แก่ คุณสมบัติของเหลว (<strong>Liquid Properties</strong>), ตำแหน่งแหล่งจ่ายและปลายทาง (<strong>Source &amp; Destination Locations</strong>), แนวท่อและความยาวท่อ (<strong>Pipe Routing &amp; Lengths</strong>), ข้อกำหนดทางกฎหมาย และอัตราการไหล (<strong>Flow Rates</strong>) เพื่อนำมาสร้าง <strong>System Head Curve</strong></p>
+<p>สำหรับระบบ <strong>Open-Transfer System</strong> ค่า <strong>Total Head (\\(H_1\\))</strong> ที่ปั๊มต้องสร้างขึ้น ณ อัตราการไหลออกแบบ (\\(Q_1\\)) คำนวณได้จาก:</p>
+<pre><code>H1 = [Pd + h] - [Ps + hsu] + [hfs + hfd]</code></pre>
+<p>โดยที่:</p>
+<ul><li>\\(P_d\\) = แรงดันที่ปลายทาง (<strong>Destination Pressure</strong>)</li><li>\\(P_s\\) = แรงดันที่แหล่งจ่าย (<strong>Source Pressure</strong>)</li><li>\\(h - h_{su}\\) = ผลต่างระดับความสูงสุทธิ (<strong>Static Head</strong>)</li><li>\\(h_{fs}, h_{fd}\\) = การสูญเสียจากความเสียดทานในท่อด้านดูดและด้านส่ง (<strong>Friction Losses</strong>)</li></ul>
+<blockquote><strong>การตรวจสอบ NPSHA:</strong> แรงดันด้านดูดที่หน้าแปลนปั๊มเท่ากับ \\(P_s + h_{su} - h_{fs}\\) ซึ่งต้องนำมาคำนวณเพื่อยืนยันว่ามี <strong>NPSHA</strong> เพียงพอ</blockquote>
+<h3>1.2 เกณฑ์การเลือกขนาดท่อ (Pipe Sizing) และ Water Hammer</h3>
+<p>การเลือกขนาดท่อที่เหมาะสมเป็นการถ่วงดุลระหว่าง <strong>ต้นทุนค่าติดตั้งท่อ</strong> (เพิ่มขึ้นตามขนาดเส้นผ่านศูนย์กลาง) กับ <strong>พลังงานไฟฟ้าของปั๊ม</strong> (เพิ่มขึ้นตาม <strong>Friction Loss</strong> ในท่อขนาดเล็ก) โดยมีเกณฑ์เริ่มต้นดังนี้:</p>
+<ul><li><strong>Friction Loss:</strong> จำกัดให้อยู่ในช่วง <strong>2–5 ft ต่อความยาวท่อ 100 ft</strong> ณ อัตราการไหลออกแบบ</li><li><strong>Flow Velocity:</strong> ไม่แนะนำให้ใช้ความเร็วไหลสูงในท่อด้านดูด โดยทั่วไปแนะนำ <strong>5–10 ft/sec</strong> (ท่อด้านส่งระยะยาวมักอยู่ในช่วงเดียวกัน)</li><li><strong>Water Hammer:</strong> การหยุดไหลอย่างกะทันหันสามารถก่อให้เกิดคลื่นแรงดันกระแทก (<strong>Pressure Surge</strong>) สูงประมาณ <strong>50 psi ต่อความเร็วไหลที่ถูกตัดขาดทุกๆ 1 ft/sec</strong> ทั้งในท่อด้านดูดและด้านส่ง</li><li><strong>ข้อมูลอ้างอิงการคำนวณ:</strong> ใช้สมการ <strong>Darcy-Weisbach</strong>, ตารางใน <em>Cameron Hydraulic Data</em> (Chapter 3), หรือ <em>Hydraulic Institute Engineering Data Book</em> (Table III B-4)</li></ul>
+<p><strong>ตัวอย่างเปรียบเทียบขนาดท่อ (อัตราการไหล 200 gpm, ท่อเหล็ก Schedule 40):</strong></p>
+<div class="tblwrap"><table><thead><tr><th>ขนาดท่อ</th><th>Velocity (ft/sec)</th><th>Friction Loss (ft / 100 ft)</th><th>Total Head ของระบบ</th></tr></thead><tbody><tr><td><strong>3-inch Pipe</strong></td><td>8.7 ft/sec</td><td>9.0 ft</td><td>183.7 ft</td></tr><tr><td><strong>4-inch Pipe</strong></td><td>5.0 ft/sec</td><td>2.3 ft</td><td>110.1 ft</td></tr></tbody></table></div>
+<h3>1.3 การวิเคราะห์ระบบที่ซับซ้อน (Complex Systems)</h3>
+<ol><li><strong>Single-Pump Multi-Destination System:</strong></li><li>ออกแบบขนาดปั๊มจากสภาวะความต้องการสูงสุด (ทุกปลายทางเปิดใช้งานพร้อมกัน) และคำนวณ <strong>Friction Loss</strong> ตามแนวท่อที่ยาวที่สุดหรือมีภาระสูงสุด</li><li>แรงดันด้านส่งของปั๊ม (<strong>Pump Discharge Pressure</strong>) คือค่าแรงดันสูงสุดที่คำนวณได้จากแต่ละปลายทาง (แรงดันปลายทาง + <strong>Friction Loss</strong> ย้อนกลับมาถึงปั๊ม)</li><li>เมื่อความต้องการไหลต่ำกว่าค่าสูงสุด สามารถควบคุมระบบได้ 4 แนวทาง: (1) ใช้ <strong>Bypass Control Valve</strong> วนกลับถังจ่าย, (2) เดินเครื่องแบบ <strong>On-Off Cycle</strong>, (3) ใช้ถัง <strong>Hydro-Pneumatic Tank</strong>, หรือ (4) ใช้ <strong>Variable Speed Control (VFD)</strong></li><li><strong>Multi-Pump Single-Destination System:</strong></li><li>ต้องวิเคราะห์ทั้งกรณีเดินเครื่องพร้อมกันและเดินเครื่องเดี่ยว</li><li>เนื่องจาก <strong>Friction Loss</strong> แปรผันตามกำลังสองของอัตราการไหล (<strong>\\(Q^2\\)</strong>) หากปั๊ม 1 ใน 2 ตัวหยุดทำงาน อัตราไหลในท่อร่วมจะลดลงเหลือครึ่งหนึ่ง ทำให้ <strong>Friction Loss</strong> ในท่อร่วมลดลงเหลือเพียง <strong>1/4</strong> ของสภาวะเดินเครื่องคู่ ซึ่งเป็นปัจจัยสำคัญในการเลือก <strong>Pump Curve</strong></li><li><strong>ผลกระทบจากการเลือก Curve, Aging Pipe และ Operating Head Range:</strong></li><li><strong>Operating Point &amp; BHP:</strong> ปั๊มจะทำงาน ณ จุดตัดระหว่าง <strong>Pump Performance Curve</strong> กับ <strong>System Head Curve</strong> เท่านั้น โดยกำลังขับคำนวณจาก:</li></ol>
+<pre><code>BHP = (Q × H)/(3960 × Eff)</code></pre>
+<ul><li><strong>Pipe Aging:</strong> คราบตะกรันและการกัดกร่อนสะสมตามอายุการใช้งานทำให้เส้นผ่านศูนย์กลางภายในท่อเล็กลงและความหยาบเพิ่มขึ้น ส่งผลให้ <strong>Friction Loss</strong> สูงขึ้นและอัตราไหลลดลง</li><li><strong>Operating Head Range:</strong> เมื่อระดับของเหลวหรือแรงดันที่แหล่งจ่าย/ปลายทางเปลี่ยนแปลง <strong>Static Head</strong> จะเปลี่ยนตาม ทำให้จุดทำงานเลื่อนไปมาบนกราฟ จึงควรเลือกปั๊มที่มี <strong>Performance Curve</strong> ยกตัวขึ้นอย่างสม่ำเสมอจนถึง <strong>Shut-off Head</strong> (0 flow)</li></ul>
+<hr>
+<h2 id="h-ส่วนที่-2-piping-layout-และข้อกำหนดท่อด้านดูด-ด้านส่ง-pumpin">ส่วนที่ 2: Piping Layout และข้อกำหนดท่อด้านดูด–ด้านส่ง <em>(Pumping System Piping)</em></h2>
+<p>ปัญหาด้านท่อฝั่งดูด (<strong>Suction Side</strong>) ส่งผลรุนแรงและแก้ไขยากกว่าฝั่งส่ง (<strong>Discharge Side</strong>) เพราะความผิดพลาดฝั่งดูดก่อให้เกิด <strong>Hydraulic Instabilities</strong>, <strong>Cavitation</strong>, แรงกระทำต่อเพลาที่สูงขึ้น, การสั่นสะเทือน (<strong>Vibration</strong>), รวมถึงความเสียหายก่อนกำหนดของ <strong>Mechanical Seal</strong> และ <strong>Bearing</strong></p>
+<h3>2.1 กฎ 5 ข้อสำหรับการออกแบบ Suction Piping (Inlet Piping Rules)</h3>
+<ol><li><strong>Provide Sufficient NPSH:</strong> ออกแบบท่อดูดให้ <strong>NPSHA</strong> สูงกว่า <strong>NPSHR</strong> อย่างน้อย <strong>2–5 ft</strong> สำหรับ Centrifugal Pump (และ <strong>2–8 ft</strong> สำหรับ Positive Displacement Pump)</li><li><strong>Minimize Friction Loss:</strong></li><li>เพิ่มขนาดท่อดูดให้ใหญ่กว่าขนาดหัวต่อปั๊ม (<strong>Pump Suction Nozzle</strong>) <strong>1–2 ไซส์</strong> และ <strong>ห้ามเล็กกว่า Nozzle ของปั๊มเด็ดขาด</strong> (การเปลี่ยนจากท่อ 12" เป็น 14" ลด Friction ได้มากกว่า 50% และจาก 6" เป็น 8" ลดได้ถึง 75%)</li><li>ใช้ <strong>Long-Sweep / Long-Radius Elbows</strong> และลดจำนวนข้อต่อ/วาล์วให้น้อยที่สุด</li><li><strong>No Elbows on the Suction Flange:</strong></li><li>จัดวางท่อตรง (<strong>Straight Run</strong>) ก่อนเข้าหน้าแปลนดูดอย่างน้อย <strong>5 เท่าของเส้นผ่านศูนย์กลางท่อ (5D)</strong> และแนะนำที่ <strong>7D</strong> (หรือ <strong>5–10D</strong> เพื่อลด Turbulence และป้องกันการไหลหมุนวนล่วงหน้าหรือ Prerotation)</li><li>หากพื้นที่จำกัดจนต้องวางข้องอติดกับตัวลดขนาด (<strong>Reducer</strong>) ให้รวมเป็น <strong>Reducing Wide-Sweep Elbow</strong> แทน</li><li>สำหรับปั๊ม <strong>Double Suction Impeller</strong> ต้องติดตั้งก้านวาล์ว (<strong>Valve Stems</strong>) และทางแยกสามทาง (<strong>Tee Branches</strong>) ในแนว <strong>ตั้งฉากกับเพลา (Perpendicular to Shaft)</strong> เพื่อไม่ให้การไหลเข้าใบพัดสองข้างไม่สมดุล</li><li><strong>Eliminate Vapor / Air Pockets:</strong></li><li>เดินท่อดูดให้มีความชันขึ้นอย่างต่อเนื่อง (<strong>Continual Rise</strong>) หรืออยู่ในแนวราบสนิทโดย <strong>ไม่มีจุดสูง (High Spots)</strong> ที่จะกักเก็บฟองอากาศ</li><li>ในท่อดูดแนวนอน ต้องใช้ <strong>Eccentric Reducer</strong> โดยหัน <strong>ด้านเรียบอยู่ด้านบน (Flat Side Up)</strong> เพื่อป้องกัน Air Pocket (หากของเหลวมีอุณหภูมิใกล้จุดเดือดภายใน 20°F ให้ติดตั้ง Eccentric Reducer ที่หน้าแปลนดูดของปั๊มโดยตรง)</li><li>ปลายท่อดูดต้องจุ่มลึกจากระดับน้ำต่ำสุดอย่างน้อย <strong>3 ft</strong> (หรือตามกราฟ Minimum Submergence) และหากมีช่องระบายไอ ให้ต่อ Vent กลับไปยัง Vapor Space ของถังจ่าย</li><li><strong>Ensure Correct Piping Alignment:</strong> ท่อต้องไม่ส่งแรงดึงหรือแรงบิดเข้าสู่ตัวปั๊ม <em>(และกฎข้อที่ 6: หากละเลยกฎข้อ 1–5 ไปแล้ว ให้กลับไปทำตามกฎข้อ 1–5)</em></li></ol>
+<h3>2.2 เกณฑ์ความเร็วไหล วาล์ว และ Strainer</h3>
+<div class="tblwrap"><table><thead><tr><th>รายการ</th><th>เกณฑ์แนะนำจากคู่มือ</th></tr></thead><tbody><tr><td><strong>Suction Line Velocity</strong></td><td>ไม่เกิน <strong>5–6 ft/sec</strong> สำหรับระบบใหม่ (ค่า Bulk Velocity ≤ 5 ft/sec; และ ≤ 2 ft/sec สำหรับ Hot Condensate หรือของเหลวที่อยู่ภายใน 10°F จากจุดเดือด) ห้ามเกิน <strong>10 ft/sec</strong></td></tr><tr><td><strong>Discharge Line Velocity</strong></td><td>แนะนำให้อยู่ต่ำกว่า <strong>15 ft/sec</strong> และหลีกเลี่ยงการเปลี่ยนขนาดท่อแบบกะทันหัน (Abrupt Diameter Change) ซึ่งทำให้เกิด <strong>Vena Contracta Turbulence</strong> ที่อาจทำให้ Head ตกลงถึง <strong>10%</strong></td></tr><tr><td><strong>Valves in Suction Line</strong></td><td><strong>ห้ามใช้ Globe Valve</strong> (Turbulence และ Friction Loss สูง) และ <strong>ไม่ควรใช้ Check Valve</strong> ด้านดูด; หากจำเป็นต้องใช้ <strong>Foot Valve</strong> เพื่อช่วย Priming ต้องมีพื้นที่ไหลใหญ่กว่าพื้นที่หน้าตัดท่อ <strong>50%</strong> และใช้เฉพาะงาน Static Head ต่ำ (หลีกเลี่ยงในงาน High Static Head เพราะเสี่ยง Water Hammer รุนแรงเมื่อไฟดับ)</td></tr><tr><td><strong>Suction Strainer</strong></td><td>ช่วง Commissioning แนะนำใช้ <strong>"Witch's Hat" Strainer</strong> แบบชั่วคราว (ช่องเปิด ~1/2 ของขนาดก้อนแข็งสูงสุดที่ใบพัดรับได้, พื้นที่เปิด ~5 เท่าของพื้นที่หน้าตัดท่อ, หุ้มตะแกรง 100-mesh ช่วง Start-up, ติดตั้งใน Spool Piece เพื่อถอดล้างทุก 8 ชั่วโมงและถอดออกเมื่อสะอาด) หากต้องใช้ Strainer ถาวรควรย้ายไปไว้ <strong>ด้านส่ง (Discharge)</strong> ถ้าทำได้</td></tr></tbody></table></div>
+<h3>2.3 การออกแบบท่อสำหรับงานเฉพาะทาง</h3>
+<ul><li><strong>Self-Priming Pumps:</strong></li><li>หลีกเลี่ยงการเดินท่อด้านส่งที่มี <strong>Liquid Loops หรือ Traps</strong> ซึ่งขัดขวางการระบายอากาศ</li><li>ติดตั้ง <strong>Air Bleed Line</strong> หรือ <strong>Air Release Valve</strong> ที่ท่อส่งเพื่อให้ปั๊มไล่อากาศออกจากท่อดูดได้</li><li>ห้ามใส่ข้องอ 90° ติดหน้าแปลนส่งทันที และควรเผื่อปริมาตรท่อด้านส่งก่อนถึง Check Valve / Isolation Valve ให้เท่ากับปริมาตรของ Casing เพื่อให้มีน้ำไหลกลับลงมาเติมใน Priming Chamber เมื่อหยุดปั๊ม</li><li><strong>Positive Displacement (PD) &amp; Metering Pumps:</strong></li><li>การไหลแบบเป็นจังหวะของ <strong>Reciprocating Plunger Metering Pump</strong> ทำให้เกิดอัตราไหลสูงสุดชั่วขณะ (<strong>Peak Flow Rate</strong>) ประมาณ <strong>\\(\pi \approx 3.14\\) เท่า</strong> ของอัตราไหลเฉลี่ย ส่งผลให้ Friction Pressure Drop สูงกว่าปั๊มแรงเหวี่ยง <strong>มากกว่า 8–16 เท่า</strong> และเกิด <strong>Acceleration (Inertia) Pressure Drop</strong></li><li>ควรใช้ท่อดูดที่สั้นและมีขนาดใหญ่ขึ้น, ใช้ระบบ Flooded Suction, ติดตั้ง <strong>Standpipe</strong> ด้านดูด (ขนาด ≥ 1.5 เท่าของเส้นผ่านศูนย์กลางลูกสูบ, ระยะห่างไม่เกิน 25 เท่าของขนาดท่อดูด, ความหนืด &lt; 50 cP) หรือใช้ <strong>Membrane-Type Pulsation Dampener</strong> ด้านส่ง</li></ul>
+<h3>2.4 Pipe Anchors, Expansion Joints และ Nozzle Loading</h3>
+<p>ตามมาตรฐาน <strong>ANSI/HI 1.1-1.5</strong> และ <strong>ANSI/HI 2.1-2.5</strong> ท่อด้านดูดและด้านส่งต้องได้รับการยึดตรึง (<strong>Anchored</strong>), รองรับ (<strong>Supported</strong>) และจำกัดการเคลื่อนที่ (<strong>Restrained</strong>) ใกล้ตัวปั๊มเพื่อไม่ให้เกิดแรงและโมเมนต์เกินพิกัด (<strong>Nozzle Loading</strong>) ที่หน้าแปลนปั๊ม:</p>
+<ul><li><strong>ข้อห้าม (Arrangement 1 — Not Recommended):</strong> ห้ามติดตั้ง <strong>Expansion Joint</strong> หรือ <strong>Flexible Pipe Coupling</strong> แบบ <strong>ไม่มี Tie Rods</strong> ระหว่างตัวปั๊มกับ <strong>Pipe Anchor</strong> ที่ใกล้ที่สุด เพราะแรงดันภายในท่อ (\\(P \times A_{\text{max ID}}\\)) จะผลักตัวปั๊มโดยตรงจนทำให้ปั๊มเสียศูนย์หรือเสียหายรุนแรง</li><li><strong>รูปแบบแนะนำ (Arrangement 4):</strong> ติดตั้ง <strong>Pipe Anchor</strong> คั่นกลางระหว่าง <strong>Expansion Joint</strong> กับตัวปั๊ม (โดยให้ระยะ \\(L\\) ระหว่าง Anchor กับปั๊มสั้นที่สุด) เพื่อให้ Anchor รับแรงแนวแกนแทนปั๊ม</li><li><strong>ทางเลือกสำรอง (Arrangement 5):</strong> หากไม่สามารถติดตั้ง Anchor ได้ ต้องใช้ <strong>Tie Rods</strong> ที่ออกแบบอย่างเพียงพอและปรับตั้งเพื่อจำกัดการโก่งตัวแนวแกนไม่ให้เกิน <strong>0.005"</strong></li><li><strong>Piping Supports:</strong> ท่อดูดแนวขวางควรมี Support และ Guide ห่างจากหน้าแปลน <strong>1.5–3 ft</strong> ส่วนท่อส่งแนวตั้งควรรองรับจากด้านบนด้วย <strong>Spring Hangers</strong> และควรเลือก Support ที่ปรับระดับได้เพื่อรองรับการทรุดตัวของฐานราก (<strong>Foundation Settlement</strong>)</li><li><strong>Hot Service Warm-up:</strong> สำหรับปั๊มอุณหภูมิสูง <strong>ไม่ควร</strong> ต่อบายพาสข้าม Discharge Check Valve ให้ไหลผ่านเฉพาะด้านบนของปั๊ม เพราะจะเกิดผลต่างอุณหภูมิบน–ล่างถึง <strong>150–300°F</strong> ทำให้ Casing โก่งตัว (<strong>Humping</strong>) และเพลาแอ่นจน Wear Rings เสียดสีกัน ควรออกแบบท่อ Warm-up ให้ของเหลวร้อนไหลเข้าที่ <strong>ด้านล่างของ Pump Casing</strong> (โดยทั่วไปใช้เวลา Warm-up อย่างน้อย 2 ชั่วโมง)</li></ul>
+<hr>
+<h2 id="h-ส่วนที่-3-ผลกระทบจากงานก่อสร้าง-การติดตั้ง-baseplate-groutin">ส่วนที่ 3: ผลกระทบจากงานก่อสร้าง การติดตั้ง Baseplate, Grouting และ Pipe Strain <em>(Construction Impacts on Pumps and Systems)</em></h2>
+<p>ความพยายามในการเลือกปั๊มและออกแบบระบบท่ออย่างดีจะสูญเปล่าทั้งหมดหากขั้นตอนการก่อสร้างและติดตั้งหน้างานไม่ได้มาตรฐาน แนวทางปฏิบัติสำคัญตามลำดับงานก่อสร้าง (อ้างอิงร่วมกับ <strong>API RP 686</strong>) มีดังนี้:</p>
+<h3>3.1 การส่งมอบและการเก็บรักษาหน้างาน (Delivery &amp; Storage)</h3>
+<ul><li><strong>กรณีส่งมอบล่าช้า:</strong> ต้องมีแบบ <strong>Certified Elevation Drawings</strong> จากผู้ผลิตเพื่อให้ทีมท่อทำ <strong>Isometrics</strong> และ <strong>Piping Takeoffs</strong> ได้ตรงตามระดับจริงโดยไม่กระทบแผนก่อสร้าง</li><li><strong>กรณีส่งมอบล่วงหน้า:</strong> ต้องจัดเตรียมการเก็บรักษาระยะยาว (<strong>Long-Term Storage</strong>) เช่น ใช้ระบบ <strong>Oil Mist Lubrication</strong> และอัดแรงดันอ่อนๆ เหนือความดันบรรยากาศเล็กน้อยภายใน <strong>Bearing Housing</strong> และ <strong>Casing</strong> เพื่อป้องกันความชื้นและสิ่งสกปรกเข้าทำลายซีลและชิ้นส่วนภายใน</li></ul>
+<h3>3.2 การเตรียม Foundation, Baseplate และ Grouting</h3>
+<ol><li><strong>Concrete Foundation:</strong> คอนกรีตต้องบ่มตัวจนสมบูรณ์ก่อนเท Grout (<strong>Curing</strong> นานถึง <strong>28 วัน</strong> เพื่อไม่ให้ความชื้นและความร้อนที่คายออกมามาทำลายการยึดเกาะของ Epoxy Grout) พื้นผิวต้องสะอาด ปราศจากคราบน้ำมัน/จาระบีด้วยตัวทำละลาย และปล่อยให้ระเหยแห้งสนิท</li><li><strong>Baseplate Design &amp; Leveling:</strong></li><li>ควรเลือก <strong>Baseplate</strong> ที่มีความแข็งแรงสูง มีรูเท Grout ขนาด <strong>4"</strong> ตรงกลาง, มี <strong>Motor Jacking Bolts</strong> สำหรับตั้งศูนย์, และมี <strong>Machined Pads</strong> (ความเรียบระดับ <strong>0.002 in./ft</strong>)</li><li>ปรับระดับ <strong>Baseplate</strong> ให้ได้ค่าความเบี่ยงเบนไม่เกิน <strong>0.025"</strong> จากปลายด้านหนึ่งถึงอีกด้านหนึ่งในสองระนาบ โดยใช้เครื่องมือวัดบน <strong>Machined Pads</strong></li><li>ทำ <strong>Rough Alignment</strong> ระหว่างปั๊มและมอเตอร์ (ยังไม่ต่อ Coupling) <strong>ก่อน</strong> สร้างแบบหล่อ Grout และถอดอุปกรณ์ออกจาก Baseplate เพื่อเท Grout</li><li><strong>Epoxy Grouting:</strong></li><li>นิยมใช้ <strong>Epoxy Grout</strong> เพราะมีแรงยึดเกาะกับเหล็กและคอนกรีตสูงและหดตัวต่ำกว่า Cementitious Grout</li><li>เท <strong>Epoxy Grout</strong> ให้เต็มใต้ Baseplate <strong>โดยห้ามมีโพรงอากาศ (No Voids or Hollows)</strong> และบ่มตามคำแนะนำผู้ผลิต (ปกติ <strong>24 ชั่วโมง ที่ 80°F</strong>; ถอดท่อระบายอากาศเมื่อ Grout แข็งตัวคล้ายยาง และถอดแบบหล่อหลัง <strong>48 ชั่วโมง</strong> จากนั้นถอด Jack-bolts แล้วอุดรูด้วย RTV)</li><li><em>หมายเหตุ:</em> Grouted Baseplate ให้ความแข็งแรงและการดูดซับแรงสั่นสะเทือนสูงสุด แต่จะล็อกภาระจากท่อไว้ที่ตัวปั๊ม หากเกิด <strong>Pipe Strain</strong> ปั๊มจะรับภาระเต็มที่</li></ol>
+<h3>3.3 การติดตั้งท่อขั้นสุดท้ายและการตรวจสอบ Pipe Strain (Final Piping &amp; Alignment)</h3>
+<ol><li><strong>ติดตั้งอุปกรณ์และทำ Shimming:</strong> ติดตั้งปั๊มและมอเตอร์กลับบน Baseplate โดยใส่ <strong>Stainless Steel Shims</strong> หนาอย่างน้อย <strong>1/8" (0.125")</strong> ใต้ขามอเตอร์เพื่อเผื่อระยะปรับแต่ง (<strong>ห้ามใส่ Shims ใต้ขาปั๊มเด็ดขาด</strong>) และทำ <strong>Rough Alignment</strong> อีกครั้งด้วย <strong>Reverse Dial Indicator</strong> หรือ <strong>Laser Alignment</strong></li><li><strong>เดินท่อจากตัวปั๊มออกไป (Fabricate from Pump Outward):</strong></li><li>การประกอบท่อควรเริ่มจากหน้าแปลนปั๊มออกไปหา Pipe Rack หรือหากเดินท่อมาจากท่อหลัก ให้เว้น <strong>Last Spool Piece</strong> (หน้าแปลนสุดท้ายติดตัวปั๊ม) ไว้จนกว่าปั๊มจะถูกปรับระดับ เท Grout และทำ Rough Alignment เรียบร้อยแล้ว</li><li>ยึด <strong>Pipe Anchor</strong> ให้มั่นคงก่อนหน้าแปลน Last Spool เพื่อป้องกันการขยายตัวจากความร้อนดันเข้าหาหน้าแปลนปั๊ม</li><li><strong>มาตรฐานการต่อหน้าแปลน (Flange Fit-up):</strong></li><li>เว้นช่องว่างระหว่างหน้าแปลนแบบขนานและได้ฉาก (<strong>Square and Parallel Gap</strong>) เท่ากับความหนา <strong>Gasket + 1/16" ถึง 1/8"</strong></li><li>ตรวจสอบความขนานของหน้าแปลนด้วย <strong>Feeler Gauge</strong> (หน้าแปลนที่ไม่ขนานกันเป็นสาเหตุอันดับต้นๆ ของ <strong>Pipe Strain</strong> ที่ทำให้ Casing บิดเบี้ยวจนหมุนเพลาไม่ไป)</li><li>รูโบลต์หน้าแปลนต้องตรงกันจนสามารถ <strong>สอดโบลต์ด้วยมือเปล่าได้ (By Hand)</strong> โดยห้ามใช้เครื่องมือดึงรั้งท่อเข้าหาปั๊ม (หากสอดไม่ได้ต้องแก้ไข Spool Piece ใหม่)</li><li><strong>การทดสอบ Pipe Strain ด้วย Dial Indicator:</strong></li><li>ติดตั้ง <strong>Dial Indicators</strong> ที่เพลาหรือ Coupling ของปั๊มและมอเตอร์ทั้งในระนาบแนวนอน (<strong>Horizontal</strong>) และแนวตั้ง (<strong>Vertical</strong>)</li><li>ขัน (หรือคลาย) โบลต์หน้าแปลนด้านดูดและด้านส่ง <strong>ทีละด้านแยกกัน</strong> พร้อมสังเกตเข็ม Indicator ตลอดเวลา</li><li><strong>เกณฑ์ยอมรับ:</strong> หากเข็ม Indicator ขยับเกิน <strong>0.001"–0.002"</strong> แสดงว่ามี <strong>Pipe Strain</strong> สูงเกินไป <strong>ห้ามฝืนใช้งาน</strong> ต้องตัดต่อหรือแก้ไข Spool Piece ใหม่จนกว่าการเคลื่อนตัวจะอยู่ในเกณฑ์</li><li><strong>Final Alignment &amp; Doweling:</strong></li><li>ทำ <strong>Final Alignment</strong> (เช่น ภายใน <strong>0.002" TIR</strong> หรือ <strong>0.001"</strong> ด้วย Laser Alignment) โดยคำนึงถึง <strong>Thermal Growth</strong> ในสภาวะร้อน/เย็น</li><li>ใส่ <strong>Dowel Pins</strong> ยึดปั๊มและมอเตอร์กับ Baseplate เพื่อล็อกตำแหน่ง; สำหรับปั๊มอุณหภูมิสูง (&gt; 200°F) แบบ Multistage ให้ใส่ Dowel เฉพาะ <strong>Drive End (ด้าน Coupling)</strong> และปล่อยให้ด้าน <strong>Outboard</strong> เคลื่อนตัวตามแนวแกนบน Guide Blocks ได้อย่างอิสระ</li></ol>
+<h2 id="h-คำถามที่พบบ่อย">คำถามที่พบบ่อย</h2>
+<h3>ควรจำกัด Friction Loss ในท่อปั๊มไว้เท่าใด และมีเกณฑ์ความเร็วไหลอย่างไร</h3>
+<p>บทความระบุให้จำกัด Friction Loss ไว้ที่ 2–5 ft ต่อความยาวท่อ 100 ft ณ อัตราการไหลออกแบบ และไม่แนะนำให้ใช้ความเร็วไหลสูงในท่อด้านดูด โดยทั่วไปแนะนำ 5–10 ft/sec. สำหรับท่อด้านส่งระยะยาวมักอยู่ในช่วงเดียวกัน. การเลือกขนาดท่อเป็นการถ่วงดุลระหว่างต้นทุนค่าติดตั้งท่อกับพลังงานไฟฟ้าของปั๊ม.</p>
+<h3>Water Hammer จากความเร็วไหลที่ถูกตัดขาด 1 ft/sec ก่อให้เกิดแรงดันกระแทกประมาณเท่าใด</h3>
+<p>การหยุดไหลอย่างกะทันหันสามารถก่อให้เกิด Pressure Surge สูงประมาณ 50 psi ต่อความเร็วไหลที่ถูกตัดขาดทุกๆ 1 ft/sec ทั้งในท่อด้านดูดและด้านส่ง. จึงต้องพิจารณา Water Hammer ในการออกแบบท่อปั๊ม.</p>
+<h3>ข้อกำหนดสำคัญสำหรับท่อด้านดูดเพื่อป้องกัน Cavitation มีอะไรบ้าง</h3>
+<p>ควรออกแบบให้ NPSHA สูงกว่า NPSHR อย่างน้อย 2–5 ft สำหรับ Centrifugal Pump และ 2–8 ft สำหรับ Positive Displacement Pump. ควรเพิ่มขนาดท่อดูดให้ใหญ่กว่าขนาด Pump Suction Nozzle 1–2 ไซส์ และห้ามเล็กกว่า Nozzle ของปั๊มเด็ดขาด. ควรจัดให้มี Straight Run ก่อนเข้าหน้าแปลนดูดอย่างน้อย 5 เท่าของเส้นผ่านศูนย์กลางท่อ (5D) และแนะนำที่ 7D.</p>
+<figure class="poster"><a href="img/pump-system-design-piping-and-construction.jpg" target="_blank" rel="noopener"><img src="img/pump-system-design-piping-and-construction.jpg" alt="โปสเตอร์สรุป: ออกแบบท่อปั๊มให้ Friction Loss 2–5 ft/100 ft รับ Water Hammer 50 psi ได้อย่างไร" loading="lazy"></a><figcaption>โปสเตอร์สรุปบทความ — คลิกเพื่อเปิดรูปเต็ม</figcaption></figure>
+<!-- /prose -->
+<div class="authorbox">
+<div class="av">ป</div>
+<div>
+<h4>ปฏิภาณ สุขเสงี่ยม</h4>
+<p>Product Manager — EPS, Siamraj Public Company Limited — เขียนจากงานเลือกปั๊มและแก้ปัญหาหน้างานจริง</p>
+</div></div>
+<div class="cta-art">
+<h3>ให้ทีมวิศวกรช่วยตรวจระบบคุณไหม</h3>
+<p>ส่งข้อมูลท่อดูด ระดับน้ำ และอัตราการไหลมาให้ทีมวิศวกร FlowCore ตรวจ NPSH กับจุดทำงานให้ — ตอบกลับภายในวันทำการ</p>
+<a class="btn-art" href="../index.html#contact">ขอใบเสนอราคา</a>
+<a class="alt" href="../selector.html">ลองเลือกปั๊มเอง</a>
+</div>
+<div class="tags"><span>pump system design</span><span>piping layout</span><span>friction loss</span><span>water hammer</span><span>NPSHA</span><span>pipe strain</span><span>baseplate</span><span>การติดตั้ง &amp; ระบบท่อ</span></div>
+</article>
+<aside class="toc"><b>ในบทความนี้</b><a href="#h-ส่วนที่-1-pump-system-design-และการวิเคราะห์-system-head-cur">ส่วนที่ 1: Pump System Design และการวิเคราะห์ System Head Curve <em>(Pump System Design Part 1–3)</em></a><a href="#h-ส่วนที่-2-piping-layout-และข้อกำหนดท่อด้านดูด-ด้านส่ง-pumpin">ส่วนที่ 2: Piping Layout และข้อกำหนดท่อด้านดูด–ด้านส่ง <em>(Pumping System Piping)</em></a><a href="#h-ส่วนที่-3-ผลกระทบจากงานก่อสร้าง-การติดตั้ง-baseplate-groutin">ส่วนที่ 3: ผลกระทบจากงานก่อสร้าง การติดตั้ง Baseplate, Grouting และ Pipe Strain <em>(Construction Impacts on Pumps and Systems)</em></a><a href="#h-คำถามที่พบบ่อย">คำถามที่พบบ่อย</a><div class="peers"><b>บทความในหมวดเดียวกัน</b><a href="pump-installation-alignment.html">ติดตั้ง Centrifugal Pump ให้อยู่ตัว: ฐานรองรับ ท่อ และการตั้งศูนย์เพลา</a><a href="coupling-shaft-fit-balancing.html">Coupling, Shaft Fit และ Dynamic Balancing: จุดที่ทำให้ปั๊มสั่นและพังซ้ำ</a><a href="pump-downhill-and-venting.html">Pumping Downhill: 2 กับดัก Siphon Effect และ Air Pocket ที่ต้องระวังก่อนเดินปั๊ม</a><a href="pump-inlet-piping-and-vertical-intakes.html">วาง Inlet Piping 5 กฎ ลด Air Pocket ในปั๊มหอยโข่ง</a></div></aside>
+</div>
+<section class="related"><div class="wrap"><h2>บทความที่เกี่ยวข้อง</h2><div class="rel-grid"><a class="relcard" href="pump-installation-alignment.html"><span>การติดตั้ง &amp; ระบบท่อ</span><b>ติดตั้ง Centrifugal Pump ให้อยู่ตัว: ฐานรองรับ ท่อ และการตั้งศูนย์เพลา</b></a><a class="relcard" href="pump-parallel-and-series.html"><span>การติดตั้ง &amp; ระบบท่อ</span><b>ต่อ Pump แบบ Parallel หรือ Series: ทำไม 1+1 ไม่เท่ากับ 2</b></a><a class="relcard" href="coupling-shaft-fit-balancing.html"><span>การติดตั้ง &amp; ระบบท่อ</span><b>Coupling, Shaft Fit และ Dynamic Balancing: จุดที่ทำให้ปั๊มสั่นและพังซ้ำ</b></a></div></div></section>
+
+<footer>
+  <div class="wrap">
+    <div class="fbottom" style="border-top:1px solid var(--line);margin-top:40px;padding:22px 0;font-size:13px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px">
+      <span>© 2026 Siamraj Public Company Limited · FlowCore</span>
+      <span>ตัวเลขเส้นโค้งอ้างอิงจากผลทดสอบผู้ผลิต · ควรยืนยันด้วยโปรแกรมเลือกปั๊ม</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

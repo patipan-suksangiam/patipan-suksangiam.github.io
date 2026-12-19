@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ปั๊มแนวตั้ง Vertical Pump เลือก Well/Wet Pit/Can อย่างไรให้รับ NPSHA และหัวส่ง 1,000 psi | Pump Guru — FlowCore</title>
+<meta name="description" content="ปั๊มแนวตั้ง Radially Split Bowl รองรับ Specific Speed สูงถึง 15,000 ทำงานถึง 3,600 rpm เลือกแบบ Well, Wet Pit หรือ Barrel/Can ตาม NPSHA ความลึกบ่อ และแรงดันส่งเกิน 1,000 psi รองรับของเหลว Cryogenic ถึงโลหะหลอมเหลว พร้อมข้อควรระวังฐานรากและระบบท่อ">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+<style>
+.art-hero{padding:44px 0 8px;background:linear-gradient(180deg,#F4F7F9 0%,#fff 100%);border-bottom:1px solid var(--line)}
+.art-hero .eyebrow{display:inline-block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--aqua);font-weight:600;margin-bottom:12px}
+.art-hero h1{font-size:clamp(26px,3.4vw,40px);line-height:1.28;max-width:900px;color:var(--navy)}
+.art-meta{display:flex;flex-wrap:wrap;gap:18px;margin-top:18px;font-size:13px;color:var(--muted)}
+.art-meta .pill{background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-weight:600;color:var(--navy)}
+.crumb{font-size:13px;color:var(--muted);padding:16px 0 0}
+.crumb a{color:var(--blue)}
+.art-wrap{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:48px;padding:36px 0 64px;align-items:start}
+@media(max-width:900px){.art-wrap{grid-template-columns:1fr;gap:24px} aside.toc{display:none}}
+article.prose{min-width:0;max-width:760px;font-size:16.5px}
+article.prose h2{margin:38px 0 14px;font-size:clamp(20px,2.2vw,26px);line-height:1.35;color:var(--navy);scroll-margin-top:90px}
+article.prose h3{margin:26px 0 10px;font-size:18px;color:var(--navy)}
+article.prose p{margin:0 0 16px}
+article.prose>p:first-of-type{font-size:17.5px;background:#F4F7F9;border-left:3px solid var(--aqua);padding:16px 20px;border-radius:0 4px 4px 0}
+article.prose ul,article.prose ol{margin:0 0 18px 22px}
+article.prose li{margin-bottom:8px}
+article.prose blockquote{margin:0 0 18px;padding:12px 18px;border-left:3px solid var(--blue-brand);background:#F4F7F9;color:#33475a}
+article.prose code{font-family:"IBM Plex Mono",monospace;font-size:.92em;background:#EEF3F7;padding:1px 6px;border-radius:3px}
+article.prose pre{background:#0F2233;color:#E8F0F6;padding:16px;border-radius:5px;overflow-x:auto;margin:0 0 18px}
+article.prose pre code{background:none;color:inherit;padding:0}
+.tblwrap{overflow-x:auto;max-width:100%;margin:0 0 22px;border:1px solid var(--line);border-radius:5px}
+article.prose table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:420px}
+article.prose th{background:var(--navy);color:#fff;text-align:left;padding:10px 14px;font-weight:600}
+article.prose td{padding:9px 14px;border-top:1px solid var(--line)}
+article.prose tbody tr:nth-child(even){background:#FAFCFD}
+aside.toc{position:sticky;top:96px;font-size:13.5px;border-left:1px solid var(--line);padding-left:18px}
+aside.toc b{display:block;margin-bottom:10px;color:var(--navy);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+aside.toc a{display:block;padding:5px 0;color:var(--muted);line-height:1.45;border-left:2px solid transparent;padding-left:10px;margin-left:-12px}
+aside.toc a:hover{color:var(--blue);border-left-color:var(--aqua)}
+.authorbox{margin:40px 0 0;padding:20px;border:1px solid var(--line);border-radius:6px;background:#fff;display:flex;gap:16px;align-items:flex-start}
+.authorbox .av{flex:0 0 52px;height:52px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:18px}
+.authorbox h4{font-size:15px;color:var(--navy);margin-bottom:4px}
+.authorbox p{font-size:13.5px;color:var(--muted);margin:0}
+.cta-art{margin:36px 0 0;padding:26px;border-radius:6px;background:var(--navy);color:#fff}
+.cta-art h3{color:#fff;margin:0 0 8px;font-size:20px}
+.cta-art p{color:#C9D6E2;font-size:14.5px;margin:0 0 16px}
+.cta-art .btn-art{display:inline-flex;align-items:center;height:42px;padding:0 20px;border-radius:4px;background:var(--aqua);color:#fff;font-weight:600;font-size:14.5px;margin-right:10px}
+.cta-art a.alt{color:#fff;text-decoration:underline;font-size:14.5px}
+.tags{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-size:12.5px;background:#EEF3F7;color:#33475a;border-radius:999px;padding:4px 12px}
+.art-band{background:#EEF3F7;border-bottom:1px solid var(--line);overflow:hidden}
+.art-band img{display:block;width:100%;height:clamp(190px,26vw,360px);object-fit:cover;object-position:center 18%}
+.poster{margin:40px 0 0;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fff}
+.poster img{display:block;width:100%;height:auto}
+.poster figcaption{font-size:13px;color:var(--muted);padding:10px 14px;border-top:1px solid var(--line);background:#FAFCFD}
+.fig{margin:0 0 22px}
+.fig img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:5px}
+.fig figcaption{font-size:13px;color:var(--muted);padding-top:8px}
+.peers{margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+.peers b{display:block;margin-bottom:8px;color:var(--navy);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.peers a{display:block;padding:4px 0;color:var(--muted);font-size:13px;line-height:1.45}
+.peers a:hover{color:var(--blue)}
+.related{padding:26px 0 10px;border-top:1px solid var(--line)}
+.related h2{font-size:clamp(19px,2.2vw,24px);color:var(--navy);margin:28px 0 16px}
+.rel-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.relcard{display:block;border:1px solid var(--line);border-radius:6px;background:#fff;padding:16px 18px;transition:border-color .18s,box-shadow .18s}
+.relcard span{display:block;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--aqua);font-weight:600;margin-bottom:6px}
+.relcard b{display:block;font-size:15px;line-height:1.45;color:var(--navy);font-weight:600}
+.relcard:hover{border-color:var(--blue-brand);box-shadow:0 6px 20px rgba(16,28,46,.08)}
+@media(max-width:640px){.rel-grid{grid-template-columns:1fr}}
+</style>
+<!-- calc-assets -->
+<!-- ai-layer:start (generated by scripts/build_ai_layer.py) -->
+<!-- AI/LLM layer: llms.txt · llms-full.txt · md/ · JSON-LD -->
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta name="author" content="Siamraj Public Company Limited">
+<link rel="alternate" type="text/markdown" href="../md/guru/vertical-pumps.md">
+<link rel="canonical" href="https://www.flowcore-waterpump.com/guru/vertical-pumps.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="FlowCore — Siamraj PLC">
+<meta property="og:title" content="ปั๊มแนวตั้ง Vertical Pump เลือก Well/Wet Pit/Can อย่างไรให้รับ NPSHA และหัวส่ง 1,000 psi | Pump Guru — FlowCore">
+<meta property="og:description" content="ปั๊มแนวตั้ง Radially Split Bowl รองรับ Specific Speed สูงถึง 15,000 ทำงานถึง 3,600 rpm เลือกแบบ Well, Wet Pit หรือ Barrel/Can ตาม NPSHA ความลึกบ่อ และแรงดันส่งเกิน 1,000 psi รองรับของเหลว Cryogenic ถึงโลหะหลอมเหลว พร้อมข้อควรระวังฐานรากและระบบท่อ">
+<meta property="og:url" content="https://www.flowcore-waterpump.com/guru/vertical-pumps.html">
+<meta property="og:image" content="https://www.flowcore-waterpump.com/guru/img/vertical-pumps.jpg">
+<meta name="twitter:image" content="https://www.flowcore-waterpump.com/guru/img/vertical-pumps.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ปั๊มแนวตั้ง Vertical Pump เลือก Well/Wet Pit/Can อย่างไรให้รับ NPSHA และหัวส่ง 1,000 psi | Pump Guru — FlowCore">
+<meta name="twitter:description" content="ปั๊มแนวตั้ง Radially Split Bowl รองรับ Specific Speed สูงถึง 15,000 ทำงานถึง 3,600 rpm เลือกแบบ Well, Wet Pit หรือ Barrel/Can ตาม NPSHA ความลึกบ่อ และแรงดันส่งเกิน 1,000 psi รองรับของเหลว Cryogenic ถึงโลหะหลอมเหลว พร้อมข้อควรระวังฐานรากและระบบท่อ">
+<link rel="alternate" type="application/rss+xml" title="Pump Guru — FlowCore" href="https://www.flowcore-waterpump.com/feed.xml">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://www.flowcore-waterpump.com/#organization",
+   "name": "Siamraj Public Company Limited",
+   "alternateName": "FlowCore",
+   "email": "pump@siamrajplc.com",
+   "telephone": "02 743 5010",
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "289/9 Moo 10, Old Rain Way Road, Samrong, Phrapradaeng, Samutprakarn 10130",
+    "addressLocality": "Samut Prakan",
+    "addressCountry": "TH"
+   },
+   "contactPoint": {
+    "@type": "ContactPoint",
+    "telephone": "+66 2743 5010",
+    "contactType": "customer service",
+    "areaServed": "TH",
+    "availableLanguage": [
+     "th",
+     "en"
+    ]
+   },
+   "sameAs": [
+    "https://www.siamrajpump.com/",
+    "https://www.siamrajplc.com/",
+    "https://line.me/R/ti/p/@922hjfkh"
+   ],
+   "url": "https://www.flowcore-waterpump.com/"
+  },
+  {
+   "@type": "BlogPosting",
+   "headline": "ปั๊มแนวตั้ง Vertical Pump เลือก Well/Wet Pit/Can อย่างไรให้รับ NPSHA และหัวส่ง 1,000 psi",
+   "description": "ปั๊มแนวตั้ง Radially Split Bowl รองรับ Specific Speed สูงถึง 15,000 ทำงานถึง 3,600 rpm เลือกแบบ Well, Wet Pit หรือ Barrel/Can ตาม NPSHA ความลึกบ่อ และแรงดันส่งเกิน 1,000 psi รองรับของเหลว Cryogenic ถึงโลหะหลอมเหลว พร้อมข้อควรระวังฐานรากและระบบท่อ",
+   "inLanguage": "th-TH",
+   "datePublished": "2026-12-19",
+   "dateModified": "2026-12-19",
+   "author": {
+    "@type": "Person",
+    "name": "ปฏิภาณ สุขเสงี่ยม",
+    "jobTitle": "Product Manager — EPS, Siamraj Public Company Limited",
+    "worksFor": {
+     "@id": "https://www.flowcore-waterpump.com/#organization"
+    }
+   },
+   "publisher": {
+    "@id": "https://www.flowcore-waterpump.com/#organization"
+   },
+   "articleSection": "มาตรฐาน วัสดุ & ซีล",
+   "keywords": "เลือกปั๊มแนวตั้งแบบ Well, Wet Pit หรือ Barrel/Can ตาม NPSHA และความลึกบ่ออย่างไร",
+   "isPartOf": {
+    "@id": "https://www.flowcore-waterpump.com/guru/#blog"
+   },
+   "audience": {
+    "@type": "Audience",
+    "audienceType": "Thai engineers and maintenance technicians",
+    "geographicArea": {
+     "@type": "Country",
+     "name": "Thailand"
+    }
+   },
+   "about": [
+    {
+     "@type": "Thing",
+     "name": "Centrifugal pump"
+    },
+    {
+     "@type": "Thing",
+     "name": "Net positive suction head"
+    }
+   ],
+   "image": [
+    "https://www.flowcore-waterpump.com/guru/img/vertical-pumps.jpg"
+   ],
+   "@id": "https://www.flowcore-waterpump.com/guru/vertical-pumps.html#article",
+   "url": "https://www.flowcore-waterpump.com/guru/vertical-pumps.html",
+   "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://www.flowcore-waterpump.com/guru/vertical-pumps.html"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "inLanguage": "th-TH",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "ปั๊มแนวตั้งมีรูปแบบโครงสร้างหลักอะไรบ้าง และแต่ละแบบจัดการกับ NPSHA อย่างไร",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "ปั๊มแนวตั้งแบ่งโครงสร้างพื้นฐานออกเป็น 3 รูปแบบหลัก ได้แก่ Well Pumps, Wet Pit Pumps และ Barrel-Mounted หรือ Can-Mounted Pumps โดย Well Pumps ติดตั้งในบ่อที่มีปลอกบ่อและวาง Bowl Assembly ให้ลึกพอใต้ระดับน้ำพลวัตเพื่อให้ได้ NPSH เพียงพอ ส่วน Wet Pit Pumps อาศัยระดับน้ำสถิตเหนือใบพัดขั้นแรกในบ่อเปิดหรือโครงสร้างรับน้ำ และ Barrel-Mounted/Can-Mounted Pumps สามารถยืดความยาว Barrel เพื่อลดระดับใบพัดขั้นแรกให้ต่ำลงจนได้ NPSHA เพียงพอสำหรับระบบปิด"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "ปั๊มแนวตั้งมีช่วง Specific Speed และความเร็วรอบการใช้งานอย่างไร",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "ปั๊มแนวตั้งสามารถออกแบบให้ได้ประสิทธิภาพสูงสุดครอบคลุมช่วงค่าความเร็วจำเพาะ (Ns) ตั้งแต่ 1,500 ไปจนถึง 15,000 โดยในช่วง Ns ระดับสูงลักษณะใบพัดจะเปลี่ยนเป็นแบบไหลตามแนวแกนหรือแบบใบพัดเรือ และโดยปกติมักไม่นิยมใช้งานที่ความเร็วรอบสูงเกิน 3,600 รอบต่อนาที (rpm) ยกเว้นการออกแบบเฉพาะทางขั้นสูง"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "ปั๊มแนวตั้งรองรับอุณหภูมิและความดันส่งสูงได้แค่ไหน",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "ปั๊มแนวตั้งสามารถปรับแต่งให้รองรับการสูบของเหลวอุณหภูมิต่ำจัดระดับไครโอเจนิคในช่วง -200°F ถึง -300°F ไปจนถึงโลหะหลอมเหลวที่อุณหภูมิสูงกว่า 1,000°F และสำหรับงานความดันสูงที่ความดันด้านส่งเกินกว่า 1,000 psi สามารถเพิ่มเรือนปั๊มชั้นนอก (Outer Pressure Casing) เข้ามาหุ้มคล้ายกับปั๊มแนวนอนแบบ Double-Case ได้ ยกเว้นปั๊มบ่อบาดาลมาตรฐานทั่วไป"
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://www.flowcore-waterpump.com/index.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Pump Guru — ปั๊มแนวตั้ง Vertical Pump เลือก Well/Wet Pit/Can อย่างไรให้รับ NPSHA และหัวส่ง 1,000 psi",
+     "item": "https://www.flowcore-waterpump.com/guru/vertical-pumps.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<!-- ai-layer:end -->
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="../index.html"><img src="../flowcore-logo.png" alt="FlowCore"></a>
+    <nav class="nav-links">
+      <a href="../index.html#products">ผลิตภัณฑ์</a>
+      <a href="../selector.html">โปรแกรมเลือกปั๊ม</a>
+      <a href="../tdh.html">คำนวณ TDH</a>
+      <a href="index.html">Pump Guru</a>
+      <a href="calculators.html">เครื่องมือคำนวณ</a>
+      <a href="../index.html#contact">ติดต่อ</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-ghost" href="../index.html#contact">ขอใบเสนอราคา</a>
+      <a class="btn btn-primary" href="../selector.html">เลือกปั๊ม</a>
+    </div>
+  </div>
+</header>
+
+<div class="art-hero"><div class="wrap">
+<div class="crumb"><a href="../index.html">หน้าแรก</a> › <a href="index.html">Pump Guru</a> › <a href="index.html#c-standard">มาตรฐาน วัสดุ &amp; ซีล</a></div>
+<span class="eyebrow" style="margin-top:18px">มาตรฐาน วัสดุ &amp; ซีล</span>
+<h1>ปั๊มแนวตั้ง Vertical Pump เลือก Well/Wet Pit/Can อย่างไรให้รับ NPSHA และหัวส่ง 1,000 psi</h1>
+<div class="art-meta">
+<span class="pill">มาตรฐาน วัสดุ &amp; ซีล</span>
+<span>อ่านประมาณ 39 นาที</span>
+<span>โดย ปฏิภาณ สุขเสงี่ยม</span>
+<span>ปรับปรุง 2026-12-19</span>
+</div>
+</div></div>
+
+<div class="wrap art-wrap">
+<article class="prose">
+<p>ปั๊มแนวตั้งที่กล่าวถึงในคู่มือนี้คือปั๊มแบบเรือนปั๊มแยกตามแนวรัศมี (Radially Split Bowl Pumps) ที่ติดตั้งในแนวดิ่ง ซึ่งในเอกสารทางเทคนิคยุคเก่ามักเรียกอย่างไม่ถูกต้องนักว่าปั๊มเทอร์ไบน์แนวตั้ง (Vertical Turbine Pumps) จุดเด่นทางชลศาสตร์ที่สำคัญของปั๊มประเภทนี้คือความสามารถในการออกแบบให้ได้ประสิทธิภาพสูงสุดครอบคลุมตลอดช่วงค่าความเร็วจำเพาะ (Specific Speed, <code>Ns</code>) ตั้งแต่ 1,500 ไปจนถึง 15,000 โดยในช่วงค่าความเร็วจำเพาะระดับสูง ลักษณะใบพัดจะเปลี่ยนเป็นแบบไหลตามแนวแกน (Axial Flow) หรือแบบใบพัดเรือ (Propeller Pumps) แม้ว่าสมรรถนะและประสิทธิภาพทางชลศาสตร์ของปั๊มแนวตั้งจะทัดเทียมกับปั๊มหอยโข่งแบบ Volute และ Diffuser ทั่วไป แต่โดยปกติมักไม่นิยมใช้งานที่ความเร็วรอบสูงเกิน 3,600 รอบต่อนาที (rpm) ยกเว้นการออกแบบเฉพาะทางขั้นสูง</p>
+<p>ในด้านความยืดหยุ่นทางกลไก ปั๊มแนวตั้งสามารถปรับแต่งให้รองรับสภาพการทำงานที่ท้าทายได้หลากหลาย ตั้งแต่การสูบของเหลวอุณหภูมิต่ำจัดระดับไครโอเจนิค (Cryogenic Liquids) ในช่วง <code>-200°F</code> ถึง <code>-300°F</code> ไปจนถึงโลหะหลอมเหลวที่อุณหภูมิสูงกว่า <code>1,000°F</code> การออกแบบเรือนปั๊มแบบแยกตามแนวรัศมีเอื้อต่อการใช้ปะเก็นแบบปิดล้อม (Confined Gasketing) ที่ปลอดภัยสูง และสำหรับงานความดันสูงที่ความดันด้านส่งเกินกว่า <code>1,000 psi</code> สามารถเพิ่มเรือนปั๊มชั้นนอก (Outer Pressure Casing) เข้ามาหุ้มคล้ายกับปั๊มแนวนอนแบบ Double-Case ได้ ยกเว้นปั๊มบ่อบาดาลมาตรฐานทั่วไป โครงสร้างทางกลของปั๊มแนวตั้งส่วนใหญ่มักต้องออกแบบเฉพาะตามเงื่อนไขหน้างาน ซึ่งจำเป็นต้องอาศัยความร่วมมืออย่างใกล้ชิดระหว่างผู้ผลิตปั๊มกับวิศวกรผู้ออกแบบโครงสร้างฐานรากและระบบท่อ</p>
+<hr>
+<h2 id="h-1-รูปแบบโครงสร้างหลักของปั๊มแนวตั้ง-primary-configurations">1. รูปแบบโครงสร้างหลักของปั๊มแนวตั้ง (Primary Configurations)</h2>
+<p>ปั๊มแนวตั้งแบ่งโครงสร้างพื้นฐานออกเป็น 3 รูปแบบหลักตามลักษณะการติดตั้งและสภาวะการดูดของเหลว ได้แก่ Well Pumps, Wet Pit Pumps และ Barrel-Mounted หรือ Can-Mounted Pumps การเลือกใช้โครงสร้างแต่ละแบบขึ้นอยู่กับข้อจำกัดด้านพื้นที่ ความลึกของแหล่งน้ำ ลักษณะระบบเปิดหรือระบบปิด และความต้องการค่าหัวดูดสุทธิที่มีอยู่ (NPSHA) ดังตารางเปรียบเทียบต่อไปนี้</p>
+<div class="tblwrap"><table><thead><tr><th>คุณลักษณะเปรียบเทียบ</th><th>Well Pumps</th><th>Wet Pit Pumps</th><th>Barrel-Mounted / Can-Mounted Pumps</th></tr></thead><tbody><tr><td><strong>ลักษณะการติดตั้ง</strong></td><td>ติดตั้งในบ่อที่มีปลอกบ่อ (Cased Well)</td><td>จุ่มในบ่อเปิดหรือโครงสร้างรับน้ำ (Open Pit / Intake Structure)</td><td>บรรจุในกระบอกดูดปิด (Suction Barrel / Can) สำหรับระบบปิด</td></tr><tr><td><strong>ข้อจำกัดขนาดและอัตราไหล</strong></td><td>เส้นผ่านศูนย์กลาง Bowl และอัตราไหลถูกจำกัดตามขนาดบ่อ</td><td>ผลิตได้ทุกขนาดและทุกอัตราไหลที่ต้องการ</td><td>ปรับขนาดตามความต้องการและพื้นที่ติดตั้งหน้างาน</td></tr><tr><td><strong>ระยะความลึกการติดตั้ง (Pump Setting)</strong></td><td>ลึกได้ตั้งแต่ไม่กี่ร้อยฟุตจนเกิน 400 ฟุต (ในรุ่น Submersible)</td><td>โดยทั่วไปน้อยกว่า 100 ฟุต</td><td>ขยายความยาวกระบอกดูดลงด้านล่างตามค่า NPSHR ที่ต้องการ</td></tr><tr><td><strong>ต้นกำลังหลักที่นิยม</strong></td><td>Hollow Shaft Motor, Right Angle Gear, หรือ Submersible Motor</td><td>Vertical Solid Shaft Motor, Right Angle Gear, หรือ Variable Speed</td><td>Vertical Solid Shaft Motor หรือ Horizontal Driver ผ่าน Right Angle Gear</td></tr><tr><td><strong>การจัดการ NPSHA</strong></td><td>ติดตั้ง Bowl Assembly ให้ลึกพอใต้ระดับน้ำขณะสูบ (Dynamic Water Level)</td><td>อาศัยระดับน้ำสถิตเหนือใบพัดขั้นแรก (มักคุม Submergence ต่ำสุดเพื่อลดค่าขุดบ่อ)</td><td>ยืดความยาว Barrel เพื่อลดระดับใบพัดขั้นแรกให้ต่ำลงจนได้ NPSHA เพียงพอ</td></tr></tbody></table></div>
+<p>จากภาพรวมข้างต้น โครงสร้างแต่ละรูปแบบมีรายละเอียดทางวิศวกรรมและข้อกำหนดการติดตั้งเฉพาะตัวที่วิศวกรต้องพิจารณาอย่างรอบคอบ</p>
+<h3>1.1 Well Pumps (ปั๊มสำหรับบ่อลึก)</h3>
+<p>Well Pumps ถูกออกแบบมาเพื่อติดตั้งภายในบ่อที่มีปลอกหุ้ม (Cased Wells) โดยประกอบด้วยชุดใบพัดหลายขั้น (Multi-Stage Bowl Assembly) ที่ติดตั้งอยู่ต่ำกว่าระดับน้ำพลวัต (Dynamic Water Level หรือระดับน้ำในบ่อขณะปั๊มกำลังทำงาน) ในระดับความลึกที่ให้ค่า NPSH เพียงพอต่อการป้องกันโพรงอากาศ (Cavitation) ชุด Bowl Assembly ประกอบด้วยใบพัดหลายตัวติดตั้งบนเพลาเดียวกันภายในเรือนกระจายน้ำ (Diffuser Bowls) โดยจำนวนขั้นของใบพัดจะถูกกำหนดจากความสูงที่ต้องยกของเหลวขึ้นสู่ผิวดินรวมกับความดันใช้งานที่ต้องการบนปากบ่อ</p>
+<p>ชุด Bowl Assembly จะถูกแขวนห้อยลงมาจากท่อส่งแนวตั้งแบบแบ่งท่อน (Segmented Column Pipe) ซึ่งทำหน้าที่ลำเลียงของเหลวขึ้นสู่หัวจ่ายด้านบน (Discharge Head) และเป็นตัวเรือนห่อหุ้มเพลาส่งกำลัง (Lineshaft) พร้อมแบริ่งประคองเพลา หัวจ่ายด้านบนนอกจากจะเชื่อมต่อกับระบบท่อของผู้ใช้งานแล้ว ยังทำหน้าที่เป็นฐานรองรับต้นกำลัง ซึ่งอาจเป็นมอเตอร์ไฟฟ้าแบบเพลากลวง (Hollow Shaft Construction) หรือชุดเกียร์มุมฉาก (Right Angle Gear Drive) ที่ขับด้วยเครื่องยนต์หรือกังหันแนวนอน ฐานรากของ Discharge Head ต้องออกแบบให้รับน้ำหนักของชุดปั๊มรวมน้ำที่บรรจุอยู่ภายในบวกกับน้ำหนักของต้นกำลังได้ทั้งหมด อย่างไรก็ตาม แรงผลักตามแนวแกนทางชลศาสตร์ (Hydraulic Thrust) ที่เกิดขึ้นจากใบพัดจะไม่ถูกถ่ายทอดลงสู่ฐานราก</p>
+<p>อีกทางเลือกหนึ่งสำหรับบ่อลึกคือการใช้มอเตอร์ไฟฟ้าแบบจุ่มใต้น้ำ (Submersible Electric Motor Drive) ต่อตรงแบบ Close-Coupled เข้ากับตัวปั๊ม โครงสร้างมอเตอร์มีทั้งแบบขดลวดเปียก (Wet Winding) และแบบขดลวดแห้ง (Dry Winding) โดยสำหรับมอเตอร์ขนาดใหญ่ตั้งแต่ <code>250 HP</code> ขึ้นไป นิยมใช้แบบขดลวดแห้งที่มีซีลปิดสนิทและบรรจุน้ำมันหล่อเย็นไว้ภายใน มอเตอร์จะติดตั้งอยู่ด้านล่างของชุดปั๊มเพื่อให้ของเหลวที่ถูกสูบไหลผ่านรอบเปลือกมอเตอร์เพื่อระบายความร้อนอย่างต่อเนื่อง การใช้มอเตอร์จุ่มใต้น้ำช่วยตัดความจำเป็นในการใช้ Lineshaft และแบริ่งประคองเพลาตลอดความยาวท่อ</p>
+<h3>1.2 Wet Pit Pumps (ปั๊มสำหรับบ่อเปิด)</h3>
+<p>Wet Pit Pumps ทำงานในบ่อเปิดหรือโครงสร้างรับน้ำที่มีความดันบรรยากาศกดทับผิวหน้าของเหลว ค่า NPSHA จึงขึ้นอยู่กับความดันบรรยากาศบวกกับความสูงระดับน้ำสถิตเหนือใบพัดขั้นแรกหักลบด้วยความดันไอของของเหลวที่อุณหภูมิสูบ เนื่องจากค่าก่อสร้างบ่อหรือโครงสร้างรับน้ำแปรผันตามความลึก ระยะจม (Submergence) จึงมักถูกออกแบบให้อยู่ในระดับต่ำสุดที่ยังคงปลอดภัยตามหลักวิศวกรรม ส่งผลให้ความเร็วรอบสูงสุดของปั๊มถูกจำกัดโดยค่า NPSHA และอัตราไหลที่ต้องการ สำหรับความดันส่ง (Head) ไม่เกิน 200 ฟุต มักใช้ปั๊มแบบขั้นเดียว (Single-Stage) แต่หากต้องการ Head สูงกว่านี้จำเป็นต้องใช้แบบหลายขั้น (Multi-Stage)</p>
+<p>ข้อได้เปรียบสำคัญของ Wet Pit Pumps เมื่อเทียบกับ Well Pumps คือสามารถผลิตได้ทุกขนาดและทุกอัตราไหลที่ต้องการ (เช่น การติดตั้งขนาด 100,000 GPM) แต่ในทางปฏิบัติสำหรับระบบที่ต้องการอัตราไหลสูงมาก มักแบ่งการทำงานออกเป็นปั๊ม 2 เครื่องขึ้นไปทำงานขนานกัน ระยะ Pump Setting (ความยาวตามแนวแกนของ Bowl Assembly รวมกับความยาวของ Discharge Column) โดยปกติจะน้อยกว่า 100 ฟุต ภายในท่อ Column มี Lineshaft ที่เชื่อมต่อกับเพลาต้นกำลังด้วยข้อต่อแบบแข็ง (Rigid Coupling) ภายใน Discharge Head ซึ่งติดตั้งอุปกรณ์ซีลเพลาไว้ด้วย ต้นกำลังด้านบนมักมี Thrust Bearing ที่รับได้ทั้งน้ำหนักชุดหมุนของมอเตอร์ ปั๊ม และแรง Hydraulic Axial Thrust แต่หากต้นกำลังไม่ได้ออกแบบมาให้รับแรงผลักทั้งหมดได้ ต้องติดตั้งชุด Thrust Bearing เพิ่มเติมใน Discharge Head เหนือซีลเพลา และเปลี่ยนมาใช้ข้อต่อแบบยืดหยุ่น (Flexible Coupling) ระหว่างปั๊มกับต้นกำลังแทน</p>
+<p>ในแง่การจัดวางท่อ ข้องอทางออก (Discharge Elbow) มักอยู่เหนือพื้นติดตั้ง แต่บางกรณีอาจย้ายลงไปติดตั้งที่ Discharge Column ใต้ระดับพื้นติดตั้ง ซึ่งผู้ออกแบบระบบท่อต้องยึดตรึงท่อไม่ให้การขยายตัวในแนวราบดันให้ Column และ Lineshaft เสียแนวศูนย์ (Out of Alignment) และต้องปล่อยให้ท่อ Column ยืดตัวตามแนวแกนได้อย่างอิสระเมื่อมีน้ำบรรจุเต็ม โดยติดตั้ง Flexible Coupling ในท่อส่งใกล้กับ Discharge Elbow ส่วนระบบขับเคลื่อนมักใช้มอเตอร์แบบ Vertical Solid Shaft (Induction หรือ Synchronous) หรือขับผ่าน Right Angle Gear และในงานที่อัตราไหลหรือ Head แปรผันกว้างสามารถใช้ชุดขับปรับความเร็วรอบได้ เช่น Eddy Current Clutches หรือ Variable Frequency Electric Drives ซึ่งแบบหลังให้ประสิทธิภาพสูงกว่า</p>
+<h3>1.3 Barrel-Mounted หรือ Can-Mounted Pumps (ปั๊มแบบติดตั้งในกระบอกดูด)</h3>
+<p>Barrel-Mounted หรือ Can-Mounted Pumps ถูกออกแบบมาให้ตัวปั๊มติดตั้งอยู่ภายในกระบอกดูดปิด (Suction Barrel หรือ Can) ที่บรรจุของเหลวจากแหล่งดูดไว้เต็ม ในระบบปิดเช่นนี้ ค่า NPSHA จะไม่เกี่ยวข้องกับความดันบรรยากาศ แต่เป็นฟังก์ชันของความดันสัมบูรณ์ (Absolute Pressure) ที่จุดศูนย์กลางหน้าแปลนท่อดูด บวกกับความสูงของของเหลวจากจุดศูนย์กลางท่อดูดลงไปยังใบพัดขั้นแรก หักลบด้วยความสูญเสียภายในกระบอก (Barrel Losses) และความดันไอของของเหลว</p>
+<p>จุดเด่นสำคัญที่ทำให้วิศวกรเลือกใช้ปั๊มแบบ Barrel-Mounted คือความสามารถในการเพิ่มค่า NPSHA ได้ง่ายเพียงแค่ลดระดับความสูงของใบพัดขั้นแรกและยืดความยาวของ Suction Barrel ลงไปใต้ดินจนกว่า NPSHA จะมากกว่าหรือเท่ากับ NPSHR การทำเช่นเดียวกันในปั๊มแนวนอนจะต้องขุดลดระดับทั้งฐานเครื่องซึ่งมีค่าใช้จ่ายสูงมาก นอกจากนี้ ยังมักใช้ใบพัดขั้นแรกที่ออกแบบพิเศษให้มีคุณสมบัติ NPSH ที่ดีเยี่ยม หรือต่อ Bowl Assembly เข้ากับ Discharge Head ด้วยท่อ Discharge Spool ที่กำหนดความยาวตามค่า NPSHR ส่วนใบพัดขั้นถัดไปจะเป็นแบบ Radial หรือ Semi-Radial Flow ที่เหมือนกัน</p>
+<p>โครงสร้างแบบ Pull-Out Type ช่วยให้สามารถถอดยกตัวปั๊มขึ้นมาซ่อมบำรุงได้โดยไม่ต้องรบกวนการเชื่อมต่อท่อดูดและท่อส่ง การจัดวางหัวดูดสามารถติดตั้งไว้ที่ตัว Suction Barrel หรือไว้ที่ Discharge Head ในแนวเดียวกับท่อส่งก็ได้ ซึ่งโครงสร้างแบบ "In-Line" ดังกล่าวนิยมใช้เป็น Booster Pumps ในระบบท่อส่ง ส่วนซีลเพลาใน Discharge Head มักเป็น Mechanical Face Seal และรองรับต้นกำลังแบบ Solid Shaft (ต่อตรงหรือผ่านเกียร์มุมฉาก) ตัวปั๊มมักรองรับน้ำหนักใต้หน้าแปลนบนของ Suction Barrel และยึดสลักเกลียวเข้ากับฐานรากซึ่งควรมีมวลประมาณ 5 เท่าของน้ำหนักรวมทั้งหมดของชุดปั๊ม และสามารถฝังกระบอกลงในคอนกรีตหรือหุ้มฉนวนความร้อนสำหรับงานอุณหภูมิสูงหรือต่ำได้</p>
+<hr>
+<h2 id="h-2-การประยุกต์ใช้งานเฉพาะทางในอุตสาหกรรม-specialized-applicat">2. การประยุกต์ใช้งานเฉพาะทางในอุตสาหกรรม (Specialized Applications)</h2>
+<p>รูปแบบโครงสร้างทั้ง 3 ประเภทข้างต้นถูกนำไปปรับแต่งรายละเอียดทางวัสดุ ซีลเพลา และระบบหล่อลื่น เพื่อตอบสนองเงื่อนไขเฉพาะทางของอุตสาหกรรมต่างๆ ดังนี้</p>
+<h3>2.1 กลุ่มงานระบบผลิตไฟฟ้าและกระบวนการความร้อน</h3>
+<p>กลุ่มงานนี้ส่วนใหญ่ใช้โครงสร้างแบบ <strong>Barrel-Mounted Pumps</strong> เพื่อรับมือกับของเหลวที่อยู่ใกล้จุดเดือดและมีค่า NPSHA จำกัดมาก</p>
+<ul><li><strong>Condensate และ Heater Drain Pumps:</strong> สำหรับโรงไฟฟ้า มักติดตั้งแบบ 2 เครื่อง ขนาดเครื่องละ 50% ของกำลังการผลิต โดยดูดจากท่อร่วมที่ต่อจาก Condenser หรือ Heater เนื่องจากค่า NPSHA ที่ระดับพื้นติดตั้งมีเพียง 2–4 ฟุต จึงต้องสร้าง Head เพิ่มเติมด้วยความยาวของ Barrel ชุด Bowl Assembly มักอยู่ในช่วง <code>Ns</code> 1,500–2,500 และอาจใช้ใบพัดขั้นแรกแบบดูดสองทาง (Double Suction First-Stage Impeller) เพื่อลด NPSHR การทำงานในสภาวะสุญญากาศขณะ Standby ทำให้ Mechanical Seal ใน Discharge Head ต้องมีการหล่อเย็นและปิดผนึกด้วยน้ำ (Water Quenched) และต้องติดตั้งท่อระบายไอต่อเนื่อง (Continuous Vent Line) จากด้านบนของฝั่งดูดกลับไปยังส่วนไอของถังดูด รวมถึงท่อ Bypass อัตราไหลต่ำสุด (Minimum Flow Bypass) ที่วาล์วควบคุมด้านส่งหากต้องเดินเครื่องที่อัตราไหลต่ำเป็นเวลานาน</li><li><em>ข้อกำหนดด้านวัสดุสำหรับ Condensate Pumps:</em> อุณหภูมิใช้งานราว <code>130°F</code> ใช้เรือน Bowl เหล็กหล่อร่วมกับใบพัดและแบริ่งทองสัมฤทธิ์ (Bronze) แต่หากความเร็วรอบวงของครีบใบพัดที่ Suction Eye เกิน 80 ฟุตต่อวินาที ต้องเปลี่ยนเป็นใบพัดสเตนเลสสตีล และในระบบที่ห้ามใช้วัสดุทองแดงหรือทองสัมฤทธิ์เพื่อป้องกันการกัดกร่อนรอยเชื่อมท่อ Condenser ต้องใช้ใบพัดเหล็กกล้ามาร์เทนซิติก (Martensitic Steel) ทั้งหมด</li><li><em>ข้อกำหนดสำหรับ Heater Drain Pumps:</em> อุณหภูมิใช้งานสูงถึง <code>350°F</code> ต้องใช้ใบพัด Martensitic Steel และแบริ่งวัสดุผสมคาร์บอน-กราไฟต์ (Carbon-Graphite Composite) และเนื่องจากไม่สามารถหลีกเลี่ยงการเกิด Flashing ในขั้นแรกได้เสมอไป จึงแนะนำให้ต่อท่อฉีดแรงดันจากปั๊มขั้นที่สองเข้าสู่แบริ่งของ Suction Case</li><li><strong>Small Boiler Feed Pumps:</strong> มีลักษณะการออกแบบคล้ายกับ Heater Drain Pumps แต่โดยทั่วไปมี NPSH Margin เพียงพอจึงไม่จำเป็นต้องฉีดแรงดันเข้าแบริ่งขั้นแรก ซีลเพลาแบบ Mechanical Seal ควรติดตั้งใน Stuffing Box ภายนอกบน Discharge Head วัสดุขั้นต่ำที่แนะนำคือเรือน Bowl เหล็กหล่อ ใบพัด Martensitic Steel และแบริ่ง Carbon/Graphite</li></ul>
+<h3>2.2 กลุ่มงานอุณหภูมิต่ำจัด ไฮโดรคาร์บอน และระบบท่อส่ง</h3>
+<p>งานในกลุ่มนี้ใช้โครงสร้าง <strong>Barrel-Mounted Pumps</strong> เป็นหลัก โดยเน้นความปลอดภัยจากการรั่วซึมและการจัดการเสถียรภาพทางความร้อน</p>
+<ul><li><strong>Cryogenic Pumps:</strong> ปั๊มแบบ Barrel แนวตั้งเหมาะอย่างยิ่งสำหรับของเหลวเย็นจัด (<code>-200°F</code> ถึง <code>-300°F</code>) เนื่องจากการหดและขยายตัวทางความร้อนในแนวดิ่งไม่ทำให้เกิดการเยื้องศูนย์ (Misalignment) ของเพลา ตราบใดที่ควบคุมแรงกระทำที่หน้าแปลนท่อดูดและส่งอย่างเหมาะสม มอเตอร์ที่ตั้งอยู่บน Discharge Head จะคงแนวศูนย์กับปั๊มโดยอัตโนมัติ และสามารถหุ้มฉนวนหรือติดตั้งใน "Cold Box" ได้ง่าย ด้านบนของ Discharge Head เหนือท่อส่งจะมีส่วนกั้นความร้อนที่เรียกว่า "Warming Box" พร้อม Throttle Bushing และ Double Mechanical Seal หรือ Gas Shaft Seal เพื่อปล่อยให้ของเหลวไครโอเจนิคระเหยและระบายกลับสู่แหล่งดูด โดยมีม่านก๊าซเฉื่อย (Inert Gas Blanket) ป้องกันการรั่วไหลออกสู่บรรยากาศ วัสดุที่ใช้ต้องทนแรงกระแทกที่อุณหภูมิต่ำได้ดี เช่น ทองสัมฤทธิ์ อะลูมิเนียม และ Austenitic Stainless Steels โดยต้องเลือกวัสดุที่มีค่าสัมประสิทธิ์การขยายตัวทางความร้อนใกล้เคียงกันในจุดที่ระยะเผื่อมีความสำคัญ</li><li><strong>Process Pumps:</strong> สำหรับสูบของเหลวใกล้จุดเดือดที่มี NPSHA จำกัด ต้องมีท่อ Continuous Vent Line กลับสู่แหล่งดูด ส่วน Mechanical Seal สามารถติดตั้งภายในกระแสของเหลวด้านส่งเพื่อให้ของเหลวที่สูบช่วยระบายความร้อนและชะล้าง หรือติดตั้งใน Stuffing Box ภายนอกที่มีเสื้อน้ำหล่อเย็นสำหรับงานอุณหภูมิสูง พร้อมเลือกใช้วัสดุทน Cavitation สำหรับใบพัดขั้นแรกเมื่อจำเป็น</li><li><strong>Loading Pumps:</strong> ติดตั้งติดกับถังเก็บขนาดใหญ่เพื่อสูบถ่ายผลิตภัณฑ์เข้าสู่ท่อส่งหรือเรือขนส่ง ออกแบบให้สามารถสูบจนเกือบหมดถังได้แม้ค่า NPSHA ที่ก้นถังจะลดลงเหลือศูนย์ จึงต้องมีระบบระบายไอที่ Suction Barrel และ Minimum Flow Bypass อย่างเพียงพอ</li><li><strong>Pipeline Booster Pumps:</strong> มักทำงานแบบไร้คนเฝ้า (Unattended) จึงต้องการความเชื่อถือได้สูง นิยมจัดวางทั้งท่อดูดและท่อส่งไว้ที่ Discharge Head (แบบ In-Line) เพื่อความเรียบง่ายของระบบท่อและวาล์ว สำหรับของเหลวอันตรายที่ไม่สามารถให้รั่วสู่บรรยากาศได้ ต้องใช้ Tandem หรือ Double Mechanical Seal พร้อมของเหลวกันรั่ว (Buffer Fluid) สามารถจัดวางให้ทำงานเดี่ยว ขนาน หรืออนุกรมก็ได้</li></ul>
+<h3>2.3 กลุ่มงานหล่อเย็นและระบบน้ำขนาดใหญ่</h3>
+<p>กลุ่มงานนี้อาศัยโครงสร้าง <strong>Wet Pit Pumps</strong> เพื่อรองรับอัตราไหลสูงและปริมาณน้ำมหาศาล</p>
+<ul><li><strong>Cooling Tower Pumps:</strong> ทำหน้าที่ดูดน้ำจากอ่างรับน้ำของหอหล่อเย็น (Cooling Tower Basin) เพื่อหมุนเวียนน้ำผ่านระบบปิด</li><li><strong>Condenser Cooling Water Pumps:</strong> ใช้ในโรงไฟฟ้าขนาดใหญ่ โดยดูดน้ำจากแหล่งน้ำธรรมชาติทั้งน้ำจืดและน้ำเค็ม</li><li><strong>Water Supply Pumps:</strong> ติดตั้งเป็นชุดหลายเครื่องทำงานขนานกันในโครงสร้างรับน้ำริมทะเลสาบ แม่น้ำ หรืออ่างเก็บน้ำ มี Pump Setting ตั้งแต่ 15–80 ฟุต การออกแบบโครงสร้างรับน้ำ (Intake Structure) มีความสำคัญเทียบเท่าตัวปั๊ม โดยต้องติดตั้งในจุดที่ตะกอนและขยะไหลเข้าน้อย มีตะแกรงดักขยะ (Trash Racks) และตะแกรงหมุน (Rotating Screens) ที่ทำความสะอาดได้ มีความเร็วไหลเข้าต่ำ พร้อมผนังกั้นแบ่งช่อง (Dividing Walls) เพื่อกระจายความเร็วเข้าสู่ Suction Bell อย่างสม่ำเสมอและป้องกันการเกิดกระแสน้ำวน (Vortex) หรือการดูดอากาศ (Air Entrainment) รวมถึงต้องคำนึงถึงรูปแบบการไหลเมื่อมีปั๊มบางเครื่องหยุดทำงาน ท่อส่งด้านออกต้องยึดตรึงถัดจากหน้าแปลนปั๊ม และหากใช้ข้อต่อท่อแบบยืดหยุ่นต้องติดตั้งเหล็กยึด (Tie Bars) คร่อมข้อต่อเพื่อต้านแรงแยกทางชลศาสตร์ไม่ให้ดึงปั๊มเสียศูนย์</li><li><strong>Flood Control Pumps และ Transfer Pumps:</strong> ใช้ควบคุมระดับน้ำบริเวณเขื่อน อ่างเก็บน้ำ (มักใช้ปั๊มแบบใบพัดเรือที่หล่อโครงสร้างบางส่วนด้วยคอนกรีต) และส่งน้ำในระบบชลประทานหรือโรงบำบัดน้ำเสีย โดยในงานที่มีกากตะกอนหรือเส้นใยจะใช้ปั๊มแบบ Non-Clog ที่มีใบพัด Semi-Open 2 หรือ 3 ครีบ พร้อมช่องฉีดน้ำสะอาดเข้าหล่อลื่นแบริ่งและฝาเปิดทำความสะอาด (Handhole Covers)</li></ul>
+<h3>2.4 กลุ่มงานบ่อบาดาล เหมืองแร่ และคลังเก็บใต้ดิน</h3>
+<p>กลุ่มงานนี้ประยุกต์ใช้โครงสร้าง <strong>Well Pumps</strong> ในสภาพแวดล้อมที่เข้าถึงยากหรือมีข้อจำกัดด้านพื้นที่</p>
+<ul><li><strong>Water Well Pumps:</strong> สำหรับความลึก (Pump Setting) ไม่เกิน 400 ฟุต นิยมใช้โครงสร้าง Lineshaft ขับจากผิวดิน ซึ่งต้องตรวจสอบความตรงของบ่อก่อนติดตั้งเพื่อให้แบริ่งเพลาอยู่ในแนวศูนย์ แต่หากลึกเกิน 400 ฟุตและมีไฟฟ้าเข้าถึง ชุด Submersible แบบ Close-Coupled จะคุ้มค่า เชื่อถือได้สูงกว่า และเดินเครื่องที่รอบสูงกว่าได้ โดยไม่กังวลเรื่องความตรงของบ่อมากนัก แต่ต้องทำ "Caging" (หย่อนชุดจำลองขนาดเท่าปั๊ม/มอเตอร์ลงไปทดสอบ) เพื่อป้องกันการติดขัดในจุดที่บ่อคดงอ (Dog Legs)</li><li><strong>Incline-Mounted Pumps:</strong> ติดตั้งเอียงตามแนวตลิ่งแม่น้ำหรือทะเลสาบภายในท่อหรือรางที่ยึดบนตอม่อ เพื่อลดค่าใช้จ่ายในการขุดสร้างโครงสร้างรับน้ำแนวตั้งในจุดที่ระดับน้ำขึ้นลงต่างกันมาก</li><li><strong>Cavern Pumps:</strong> ใช้สูบถ่ายผลิตภัณฑ์ปิโตรเลียม (เช่น โพรเพนถึงน้ำมันดิบ) จากถ้ำเก็บใต้ดิน โดยติดตั้งปั๊ม (มักเป็นแบบ Submersible) ในปล่อง Caisson ที่ซีลด้านบน เมื่อต้องซ่อมบำรุงจะปล่อยน้ำเข้าถ้ำให้น้ำมันลอยตัวด้านบน เกิดเป็น "Water Plug" ปิดกั้นก๊าซไม่ให้รั่วไหลขึ้นมาทางปล่อง Caisson</li><li><strong>Mine Dewatering Pumps:</strong> นิยมใช้สูบระบายน้ำในเหมืองเพราะสามารถติดตั้งอุปกรณ์ไฟฟ้าและตู้ควบคุมทั้งหมดไว้เหนือระดับที่อาจเกิดน้ำท่วมหรือบริเวณที่มีก๊าซไวไฟได้</li></ul>
+<hr>
+<h2 id="h-3-วิศวกรรมส่วนประกอบสำคัญของปั๊มแนวตั้ง-design-features">3. วิศวกรรมส่วนประกอบสำคัญของปั๊มแนวตั้ง (Design Features)</h2>
+<p>การประเมินและออกแบบปั๊มแนวตั้งในเชิงลึกพิจารณาจากชุดประกอบหลัก 3 ส่วน ได้แก่ Bowl Assembly, Column Assembly และ Head Assembly</p>
+<h3>3.1 The Bowl Assembly (ชุดเรือนใบพัด)</h3>
+<p>โครงสร้าง Bowl Assembly แบบพื้นฐานที่สุดใช้เพลาตรง (Straight Shaft) ยึดใบพัดด้วย Taper Collet ตัว Bowl ต่อกันด้วยเกลียวตรงและอัดแบริ่งแบบ Shrink Fit โดยแบริ่งตัวล่างสุด (Bottom Case Bearing) มักอัดจาระบีถาวร ส่วนแบริ่งตัวอื่นหล่อลื่นด้วยของเหลวที่สูบ โครงสร้างแบบนี้เหมาะกับปั๊มขนาดเล็กที่มีเส้นผ่านศูนย์กลาง Bowl ไม่เกิน 18 นิ้ว และเพลาไม่เกิน 2 นิ้ว โดยมีข้อจำกัดสำคัญคือ Taper Collet และใบพัดแบบ Semi-Open แนะนำให้ใช้กับของเหลวในช่วงอุณหภูมิ <code>0°F</code> ถึง <code>200°F</code> เท่านั้น และแบริ่งล่างแบบอัดจาระบีเหมาะกับน้ำอุณหภูมิห้องเท่านั้น นอกเหนือจากนี้ต้องหล่อลื่นด้วยของเหลวที่สูบ (อาจต้องมีการกรองร่วมด้วย)</p>
+<p>สำหรับปั๊มขนาดใหญ่ขึ้นหรืองานอุณหภูมิร้อน/เย็นจัด ต้องเปลี่ยนไปใช้ข้อต่อ Bowl แบบหน้าแปลนขันโบลต์ (Flanged and Bolted) พร้อมซีล O-ring เพื่อให้หน้าสัมผัสประกบกันแบบโลหะชนโลหะ (Metal-to-Metal) รักษาแนวศูนย์ของปั๊มได้อย่างเที่ยงตรง และยึดใบพัดกับเพลาด้วยลิ่ม (Key Drives) พร้อมล็อกแนวแกนด้วย Split Rings และ Thrust Collars</p>
+<p>การเลือกใช้ระหว่างใบพัดแบบปิด (Closed Impeller) และแบบกึ่งเปิด (Semi-Open Impeller) มีข้อพิจารณาเปรียบเทียบดังนี้</p>
+<div class="tblwrap"><table><thead><tr><th>เกณฑ์การพิจารณา</th><th>ใบพัดแบบปิด (Closed Impeller)</th><th>ใบพัดแบบกึ่งเปิด (Semi-Open Impeller)</th></tr></thead><tbody><tr><td><strong>ช่วงอุณหภูมิใช้งาน</strong></td><td>ต้องใช้เสมอสำหรับของเหลวร้อนจัดหรือไครโอเจนิค</td><td>จำกัดเฉพาะช่วง <code>0°F</code> ถึง <code>200°F</code></td></tr><tr><td><strong>ประสิทธิภาพและการปรับตั้ง</strong></td><td>มีแรงเสียดทานของแผ่นจาน (Disc Friction) ที่ Shroud หน้า</td><td>ประสิทธิภาพสูงกว่า และชดเชยการสึกหรอได้โดยปรับตั้งระยะที่ Coupling (ครั้งละ ~0.016 นิ้ว)</td></tr><tr><td><strong>แรงผลักตามแนวแกน (Axial Thrust)</strong></td><td>มีแรงกดลง (Downthrust) ต่ำกว่าเมื่อไม่สมดุลตามแนวแกน</td><td>เมื่อปรับสมดุลแล้วสามารถรักษา Downthrust ได้ตลอดช่วงการทำงาน ป้องกันการสะบัด (Shaft Whip) จาก Upthrust</td></tr><tr><td><strong>การประกอบและความทนทาน</strong></td><td>ประกอบง่ายกว่าในปั๊มขนาดใหญ่ที่มีมากกว่า 3 ขั้น</td><td>พอกผิวแข็ง (Hardsurfaced) ต้านทานการกัดกร่อนได้ง่าย และโอกาสติดขัดจากทรายหรือสิ่งแปลกปลอมน้อยกว่า</td></tr></tbody></table></div>
+<h3>3.2 The Column Assembly (ชุดท่อส่งและเพลาส่งกำลัง)</h3>
+<p>ชุด Column Assembly ประกอบด้วยชิ้นส่วนหลัก 3 ส่วนที่ทำงานประสานกันเพื่อลำเลียงของเหลวและส่งถ่ายกำลัง</p>
+<ul><li><strong>Outer Column (ท่อคอลัมน์ชั้นนอก):</strong> ทำหน้าที่เป็นท่อลำเลียงและขอบเขตความดันของของเหลวที่ออกจาก Bowl Assembly โครงสร้างพื้นฐานใช้ท่อความยาวท่อนละ 10 ฟุต ทำเกลียวตรงทั้งสองด้านต่อกันด้วย Pipe Couplings สำหรับขนาดเส้นผ่านศูนย์กลางไม่เกิน 12 นิ้ว หากสูบของเหลวสะอาดจะใช้โครงสร้างแบบ <strong>Open Lineshaft</strong> โดยติดตั้งแบริ่งยางในเรือนประคองแบบ 3 ขาหรือ 4 ขา (Spider) ยึดหนีบอยู่ระหว่างรอยต่อท่อคอลัมน์</li><li><strong>Column Shaft / Lineshaft (เพลาส่งกำลัง):</strong> ส่งถ่ายแรงบิดจากต้นกำลังลงสู่ใบพัดและรับแรง Hydraulic Thrust ขึ้นสู่ Thrust Bearing ด้านบน</li><li><em>เพลาขนาด <code>≤ 3</code> นิ้ว:</em> มักต่อด้วยข้อต่อเกลียว (Threaded Couplings) ซึ่งต้อง <strong>ตรวจสอบทิศทางการหมุนของมอเตอร์ให้ถูกต้องก่อนต่อเข้ากับปั๊มเสมอ</strong> เพราะการหมุนกลับทางจะทำให้ข้อต่อเกลียวคลายตัวและเกิดการดันเพลาจนเสียหายรุนแรง (Jacking Motion) อย่างไรก็ตาม การหมุนกลับทางจากน้ำไหลย้อนผ่านใบพัดไม่ทำให้เกลียวคลาย เพราะทิศทางแรงบิดที่กระทำต่อเพลายังคงเหมือนขณะเดินเครื่องปกติ</li><li><em>เพลาขนาด <code>≥ 4</code> นิ้ว:</em> ควรใช้ Keyed Sleeve Coupling สำหรับส่งแรงบิด และรับแรง Axial Thrust ผ่าน Split Rings ที่ยึดด้วย Thrust Collars พร้อมแนะนำให้ใช้แบริ่งแบบมีหน้าแปลน (Flanged Bearings) ทั้งใน Column และ Bowl Assembly</li><li><strong>Shaft Enclosing Tube / Inner Column (ท่อหุ้มเพลา):</strong> ใช้เมื่อของเหลวมีสารกัดกร่อนหรือสิ่งสกปรกเจือปนจนไม่สามารถใช้หล่อลื่นแบริ่งได้ แบริ่ง (มักทำจากทองสัมฤทธิ์) จะทำเกลียวด้านนอกเพื่อใช้เป็นตัวต่อท่อหุ้มเพลาที่ยาวท่อนละ 5 ฟุต แนวศูนย์ของท่อหุ้มเพลาถูกจัดให้ตรงด้วยการดึงตึง (Tensioning) จากอุปกรณ์เกลียวใน Discharge Head และประคองภายใน Outer Column ด้วย Spider ยางแข็งเป็นระยะ สารหล่อลื่น (น้ำมัน จาระบี น้ำสะอาด หรือของเหลวที่เข้ากันได้) จะถูกป้อนจากปลายบนของท่อ สำหรับปั๊มขนาดใหญ่ขึ้น นิยมเชื่อมครีบ (Ribs) ยึดท่อหุ้มเพลาเข้ากับ Outer Column แล้วกลึงบ่าสวม (Registered Fits), ข้อต่อท่อชั้นในแบบสวม O-ring และบ่าแบริ่งพร้อมกัน ซึ่งช่วยรับประกันแนวศูนย์ ตัดความจำเป็นของอุปกรณ์ดึงตึง และลดเวลาประกอบถอดลงอย่างมาก</li></ul>
+<h3>3.3 The Head Assembly (ชุดหัวจ่าย)</h3>
+<p>Discharge Head ทำหน้าที่หลัก 3 ประการคือ รับน้ำหนักชุดปั๊มที่ห้อยแขวนอยู่รวมกับน้ำหนักของเหลวภายใน รองรับน้ำหนักและแรงจากต้นกำลัง และเป็นท่อทางออก (Discharge Nozzle) เชื่อมต่อสู่ระบบท่อ (รวมถึง Suction Nozzle ใน Barrel Pumps) ภายใน Discharge Head จะติดตั้ง Stuffing Box สำหรับซีลเพลาที่ทนความดันสูงสุดของระบบได้ โดยอาจติดตั้งในกระแสน้ำส่งเพื่อระบายความร้อนหรือแยกติดตั้งภายนอกเพื่อหล่อเย็นด้วยน้ำ ใช้ได้ทั้ง Packing หรือ Mechanical Face Seal และสามารถเพิ่ม Pressure Breakdown Bushing พร้อมท่อระบายแรงดันกลับสู่ด้านดูดสำหรับงานความดันสูง</p>
+<p>สำหรับต้นกำลังแบบ Solid Shaft จะใช้ Rigid Coupling ที่ออกแบบให้มีจานเกลียวปรับระดับใบพัด (Impeller Setting) คั่นกลางระหว่างหน้าแปลน Coupling แต่หากต้นกำลังรับ Axial Thrust ได้จำกัด ต้องติดตั้ง Thrust Bearing ไว้ใน Discharge Head ส่วนต้นกำลังแบบ Hollow Shaft จะส่งแรงบิดผ่าน Keyed Clutch ที่ด้านบนสุดของมอเตอร์ และปรับตั้งระยะใบพัดด้วยน็อตที่นั่งอยู่บน Clutch</p>
+<p>ข้อควรพิจารณาเชิงโครงสร้างที่สำคัญคือ ยกเว้น Well Pumps ขนาดเล็กและ Barrel-Mounted Pumps แล้ว ปั๊มแนวตั้งส่วนใหญ่มักเป็นโครงสร้างที่มีความยืดหยุ่นเชิงกล (Structurally Flexible Design) ซึ่งหมายความว่าความถี่ธรรมชาติเชิงโครงสร้างลำดับที่ 1 (First-Order Structural Natural Frequency) มีขนาดใกล้เคียงกับความเร็วรอบการทำงานของปั๊ม จึงต้องวิเคราะห์ความสัมพันธ์ระหว่าง Discharge Head, ฐานราก, ต้นกำลัง และระบบท่อ เพื่อไม่ให้ความถี่ธรรมชาติรวมตรงกับความเร็วรอบทำงาน รวมถึงคำนวณการโก่งตัว (Deflection) จากแรงกระทำที่หน้าแปลนท่อและน้ำหนักน้ำไม่ให้กระทบต่อแนวศูนย์ของเพลา</p>
+<hr>
+<h2 id="h-4-การวิเคราะห์และจัดการการสั่นสะเทือนในปั๊มแนวตั้ง-pump-vibr">4. การวิเคราะห์และจัดการการสั่นสะเทือนในปั๊มแนวตั้ง (Pump Vibration Management)</h2>
+<p>รูปแบบการสั่นสะเทือนของปั๊มแนวตั้งเป็นผลลัพธ์โดยตรงจากโครงสร้าง มาตรฐานการผลิต สภาพทางกายภาพ และสภาพแวดล้อมการติดตั้ง</p>
+<h3>4.1 แหล่งกำเนิดการสั่นสะเทือน</h3>
+<p>การสั่นสะเทือนที่เกิดขึ้นในปั๊มแนวตั้งไม่ได้เป็นเพียงผลมาจากความบกพร่องทางกลไกของชิ้นส่วนหมุนภายในตัวปั๊มเท่านั้น แต่ยังได้รับอิทธิพลอย่างมากจากปฏิสัมพันธ์ระหว่างตัวปั๊ม สภาวะการไหลของของเหลว และความแข็งแรงของโครงสร้างรองรับรวมถึงระบบท่อที่เชื่อมต่ออยู่ โดยสามารถจำแนกสาเหตุหลักออกเป็น 2 กลุ่มดังนี้</p>
+<ul><li><strong>ปัจจัยทางกลไกและการประกอบ:</strong> ความไม่สมดุลของชุดหมุน (Rotating Element Unbalance), การเยื้องศูนย์ (Misalignment), ความหลวมคลอนในการประกอบ, เพลาคดงอ (Bent Shafting) หรือแบริ่งของต้นกำลังชำรุด</li><li><strong>ปัจจัยด้านสภาวะการทำงานและการติดตั้ง:</strong> ความแข็งแรงของโครงสร้างรองรับและระบบท่อที่เชื่อมต่อ ซึ่งนำไปสู่การสั่นพ้องทางชลศาสตร์ในท่อ (Hydraulic Resonance), ความปั่นป่วนบริเวณทางดูด (Intake Turbulence), โพรงอากาศ (Cavitation), การไหลวนกลับเมื่ออัตราไหลต่ำ (Low Flow Recirculation) และการสั่นพ้องเชิงโครงสร้าง (Structural Resonance) ของชุดปั๊มและต้นกำลัง</li></ul>
+<h3>4.2 การตรวจวัดและวิเคราะห์ Vibration Signatures</h3>
+<p>การเก็บข้อมูลการสั่นสะเทือนเพื่อสร้างลายเซ็นการสั่นสะเทือน (Vibration Signatures) มีความสำคัญทั้งในการตรวจรับปั๊มติดตั้งใหม่และการวางแผนบำรุงรักษาเชิงคาดการณ์ การตรวจวัดต้องครอบคลุมทั้งทิศทางแนวแกน (Axial) แนวขวาง (Lateral) และการเคลื่อนที่สัมพัทธ์ของเพลา ตามตำแหน่งมาตรฐานดังนี้</p>
+<ul><li><strong>การวัดแบบสัมบูรณ์ (Absolute Measurement):</strong> ใช้ Velocity Transducers หรือ Accelerometers (แบบติดถาวรหรือฐานแม่เหล็ก โดยต้องวางตั้งฉากกับทิศทางการวัด) วัดค่า Axial ที่เรือน Thrust Bearing ของมอเตอร์โดยตรง และวัดค่า Lateral บนตัวมอเตอร์และ Discharge Head ใน <strong>แนวเดียวกับ (In Line)</strong> และ <strong>ตั้งฉากกับ (At Right Angle)</strong> ท่อจ่าย (Discharge Nozzle)</li><li><strong>การวัดแบบสัมพัทธ์ (Relative Measurement):</strong> ใช้ Proximity Transducers วัดการเคลื่อนที่สัมพัทธ์ระหว่างเพลากับเรือนแบริ่งหรือโครงสร้างปั๊ม โดยติดตั้งทำมุมห่างกัน <code>90°</code> บริเวณเหนือ Stuffing Box ทั้งนี้ต้องระมัดระวังเป็นพิเศษว่า Proximity Transducers มีความไวต่อคุณสมบัติทางวัสดุและผิวสำเร็จ (Surface Finish) ของเพลา</li></ul>
+<h3>4.3 การจัดการ Torsional Vibration และ Structural Resonance</h3>
+<p>โดยทั่วไป การสั่นสะเทือนแบบบิด (Torsional Vibration) มักไม่เป็นปัญหาในปั๊มแนวตั้งที่ขับตรงด้วยมอเตอร์ไฟฟ้า เนื่องจากแรงกระตุ้นที่เกิดจากครีบใบพัดหมุนผ่านครีบ Stationary Bowl มีค่าน้อย อย่างไรก็ตาม <strong>ในงานที่ใช้ชุดเกียร์มุมฉาก (Right Angle Gears) และเครื่องยนต์ขับเคลื่อน (Engines)</strong> จะเกิดแรงกระตุ้นที่อาจก่อให้เกิด Torsional Vibration ที่เป็นอันตรายได้ จึงจำเป็นต้องทำการวิเคราะห์หาความถี่วิกฤตของการบิด (Torsional Critical Frequencies) ด้วยแบบจำลองคอมพิวเตอร์ตั้งแต่ขั้นตอนการออกแบบ เพื่อหลีกเลี่ยงความเสียหายต่อชุดเพลาและระบบส่งกำลังในระยะยาว</p>
+<h2 id="h-ภาพอธิบาย-13-หน้า">ภาพอธิบาย 13 หน้า</h2>
+<p>ภาพชุดนี้สรุปเนื้อหาบทความ «ปั๊มแนวตั้ง Vertical Pump เลือก Well/Wet Pit/Can อย่างไรให้รับ NPSHA แ» ทีละหน้า — เปิดดูประกอบกับตัวเลขในตารางด้านบนได้เลย</p>
+<figure class="fig"><img src="img/vertical-pumps/p01.jpg" alt="ภาพอธิบายหน้า 1: ปั๊มแนวตั้ง Vertical Pump เลือก Well/Wet Pit/Can อย่างไรให้รับ NPSHA แ" loading="lazy"><figcaption>ภาพอธิบายหน้า 1: ปั๊มแนวตั้ง Vertical Pump เลือก Well/Wet Pit/Can อย่างไรให้รับ NPSHA แ</figcaption></figure>
+<figure class="fig"><img src="img/vertical-pumps/p02.jpg" alt="ภาพอธิบายหน้า 2: ปั๊มแนวตั้ง Vertical Pump เลือก Well/Wet Pit/Can อย่างไรให้รับ NPSHA แ" loading="lazy"><figcaption>ภาพอธิบายหน้า 2: ปั๊มแนวตั้ง Vertical Pump เลือก Well/Wet Pit/Can อย่างไรให้รับ NPSHA แ</figcaption></figure>
+<figure class="fig"><img src="img/vertical-pumps/p03.jpg" alt="ภาพอธิบายหน้า 3: ปั๊มแนวตั้ง Vertical Pump เลือก Well/Wet Pit/Can อย่างไรให้รับ NPSHA แ" loading="lazy"><figcaption>ภาพอธิบายหน้า 3: ปั๊มแนวตั้ง Vertical Pump เลือก Well/Wet Pit/Can อย่างไรให้รับ NPSHA แ</figcaption></figure>
+<figure class="fig"><img src="img/vertical-pumps/p04.jpg" alt="ภาพอธิบายหน้า 4: ปั๊มแนวตั้ง Vertical Pump เลือก Well/Wet Pit/Can อย่างไรให้รับ NPSHA แ" loading="lazy"><figcaption>ภาพอธิบายหน้า 4: ปั๊มแนวตั้ง Vertical Pump เลือก Well/Wet Pit/Can อย่างไรให้รับ NPSHA แ</figcaption></figure>
+<figure class="fig"><img src="img/vertical-pumps/p05.jpg" alt="ภาพอธิบายหน้า 5: ปั๊มแนวตั้ง Vertical Pump เลือก Well/Wet Pit/Can อย่างไรให้รับ NPSHA แ" loading="lazy"><figcaption>ภาพอธิบายหน้า 5: ปั๊มแนวตั้ง Vertical Pump เลือก Well/Wet Pit/Can อย่างไรให้รับ NPSHA แ</figcaption></figure>
+<figure class="fig"><img src="img/vertical-pumps/p06.jpg" alt="ภาพอธิบายหน้า 6: ปั๊มแนวตั้ง Vertical Pump เลือก Well/Wet Pit/Can อย่างไรให้รับ NPSHA แ" loading="lazy"><figcaption>ภาพอธิบายหน้า 6: ปั๊มแนวตั้ง Vertical Pump เลือก Well/Wet Pit/Can อย่างไรให้รับ NPSHA แ</figcaption></figure>
+<figure class="fig"><img src="img/vertical-pumps/p07.jpg" alt="ภาพอธิบายหน้า 7: ปั๊มแนวตั้ง Vertical Pump เลือก Well/Wet Pit/Can อย่างไรให้รับ NPSHA แ" loading="lazy"><figcaption>ภาพอธิบายหน้า 7: ปั๊มแนวตั้ง Vertical Pump เลือก Well/Wet Pit/Can อย่างไรให้รับ NPSHA แ</figcaption></figure>
+<figure class="fig"><img src="img/vertical-pumps/p08.jpg" alt="ภาพอธิบายหน้า 8: ปั๊มแนวตั้ง Vertical Pump เลือก Well/Wet Pit/Can อย่างไรให้รับ NPSHA แ" loading="lazy"><figcaption>ภาพอธิบายหน้า 8: ปั๊มแนวตั้ง Vertical Pump เลือก Well/Wet Pit/Can อย่างไรให้รับ NPSHA แ</figcaption></figure>
+<figure class="fig"><img src="img/vertical-pumps/p09.jpg" alt="ภาพอธิบายหน้า 9: ปั๊มแนวตั้ง Vertical Pump เลือก Well/Wet Pit/Can อย่างไรให้รับ NPSHA แ" loading="lazy"><figcaption>ภาพอธิบายหน้า 9: ปั๊มแนวตั้ง Vertical Pump เลือก Well/Wet Pit/Can อย่างไรให้รับ NPSHA แ</figcaption></figure>
+<figure class="fig"><img src="img/vertical-pumps/p10.jpg" alt="ภาพอธิบายหน้า 10: ปั๊มแนวตั้ง Vertical Pump เลือก Well/Wet Pit/Can อย่างไรให้รับ NPSHA แ" loading="lazy"><figcaption>ภาพอธิบายหน้า 10: ปั๊มแนวตั้ง Vertical Pump เลือก Well/Wet Pit/Can อย่างไรให้รับ NPSHA แ</figcaption></figure>
+<figure class="fig"><img src="img/vertical-pumps/p11.jpg" alt="ภาพอธิบายหน้า 11: ปั๊มแนวตั้ง Vertical Pump เลือก Well/Wet Pit/Can อย่างไรให้รับ NPSHA แ" loading="lazy"><figcaption>ภาพอธิบายหน้า 11: ปั๊มแนวตั้ง Vertical Pump เลือก Well/Wet Pit/Can อย่างไรให้รับ NPSHA แ</figcaption></figure>
+<figure class="fig"><img src="img/vertical-pumps/p12.jpg" alt="ภาพอธิบายหน้า 12: ปั๊มแนวตั้ง Vertical Pump เลือก Well/Wet Pit/Can อย่างไรให้รับ NPSHA แ" loading="lazy"><figcaption>ภาพอธิบายหน้า 12: ปั๊มแนวตั้ง Vertical Pump เลือก Well/Wet Pit/Can อย่างไรให้รับ NPSHA แ</figcaption></figure>
+<figure class="fig"><img src="img/vertical-pumps/p13.jpg" alt="ภาพอธิบายหน้า 13: ปั๊มแนวตั้ง Vertical Pump เลือก Well/Wet Pit/Can อย่างไรให้รับ NPSHA แ" loading="lazy"><figcaption>ภาพอธิบายหน้า 13: ปั๊มแนวตั้ง Vertical Pump เลือก Well/Wet Pit/Can อย่างไรให้รับ NPSHA แ</figcaption></figure>
+<h2 id="h-คำถามที่พบบ่อย">คำถามที่พบบ่อย</h2>
+<h3>ปั๊มแนวตั้งมีรูปแบบโครงสร้างหลักอะไรบ้าง และแต่ละแบบจัดการกับ NPSHA อย่างไร</h3>
+<p>ปั๊มแนวตั้งแบ่งโครงสร้างพื้นฐานออกเป็น 3 รูปแบบหลัก ได้แก่ Well Pumps, Wet Pit Pumps และ Barrel-Mounted หรือ Can-Mounted Pumps โดย Well Pumps ติดตั้งในบ่อที่มีปลอกบ่อและวาง Bowl Assembly ให้ลึกพอใต้ระดับน้ำพลวัตเพื่อให้ได้ NPSH เพียงพอ ส่วน Wet Pit Pumps อาศัยระดับน้ำสถิตเหนือใบพัดขั้นแรกในบ่อเปิดหรือโครงสร้างรับน้ำ และ Barrel-Mounted/Can-Mounted Pumps สามารถยืดความยาว Barrel เพื่อลดระดับใบพัดขั้นแรกให้ต่ำลงจนได้ NPSHA เพียงพอสำหรับระบบปิด</p>
+<h3>ปั๊มแนวตั้งมีช่วง Specific Speed และความเร็วรอบการใช้งานอย่างไร</h3>
+<p>ปั๊มแนวตั้งสามารถออกแบบให้ได้ประสิทธิภาพสูงสุดครอบคลุมช่วงค่าความเร็วจำเพาะ (Ns) ตั้งแต่ 1,500 ไปจนถึง 15,000 โดยในช่วง Ns ระดับสูงลักษณะใบพัดจะเปลี่ยนเป็นแบบไหลตามแนวแกนหรือแบบใบพัดเรือ และโดยปกติมักไม่นิยมใช้งานที่ความเร็วรอบสูงเกิน 3,600 รอบต่อนาที (rpm) ยกเว้นการออกแบบเฉพาะทางขั้นสูง</p>
+<h3>ปั๊มแนวตั้งรองรับอุณหภูมิและความดันส่งสูงได้แค่ไหน</h3>
+<p>ปั๊มแนวตั้งสามารถปรับแต่งให้รองรับการสูบของเหลวอุณหภูมิต่ำจัดระดับไครโอเจนิคในช่วง -200°F ถึง -300°F ไปจนถึงโลหะหลอมเหลวที่อุณหภูมิสูงกว่า 1,000°F และสำหรับงานความดันสูงที่ความดันด้านส่งเกินกว่า 1,000 psi สามารถเพิ่มเรือนปั๊มชั้นนอก (Outer Pressure Casing) เข้ามาหุ้มคล้ายกับปั๊มแนวนอนแบบ Double-Case ได้ ยกเว้นปั๊มบ่อบาดาลมาตรฐานทั่วไป</p>
+<figure class="poster"><a href="img/vertical-pumps.jpg" target="_blank" rel="noopener"><img src="img/vertical-pumps.jpg" alt="โปสเตอร์สรุป: ปั๊มแนวตั้ง Vertical Pump เลือก Well/Wet Pit/Can อย่างไรให้รับ NPSHA และหัวส่ง 1,000 psi" loading="lazy"></a><figcaption>โปสเตอร์สรุปบทความ — คลิกเพื่อเปิดรูปเต็ม</figcaption></figure>
+<!-- /prose -->
+<div class="authorbox">
+<div class="av">ป</div>
+<div>
+<h4>ปฏิภาณ สุขเสงี่ยม</h4>
+<p>Product Manager — EPS, Siamraj Public Company Limited — เขียนจากงานเลือกปั๊มและแก้ปัญหาหน้างานจริง</p>
+</div></div>
+<div class="cta-art">
+<h3>ให้ทีมวิศวกรช่วยตรวจระบบคุณไหม</h3>
+<p>ส่งข้อมูลท่อดูด ระดับน้ำ และอัตราการไหลมาให้ทีมวิศวกร FlowCore ตรวจ NPSH กับจุดทำงานให้ — ตอบกลับภายในวันทำการ</p>
+<a class="btn-art" href="../index.html#contact">ขอใบเสนอราคา</a>
+<a class="alt" href="../selector.html">ลองเลือกปั๊มเอง</a>
+</div>
+<div class="tags"><span>Vertical Pump</span><span>Radially Split Bowl Pump</span><span>Well Pump</span><span>Wet Pit Pump</span><span>Barrel Mounted Pump</span><span>NPSHA</span><span>Specific Speed</span><span>มาตรฐาน วัสดุ &amp; ซีล</span></div>
+</article>
+<aside class="toc"><b>ในบทความนี้</b><a href="#h-1-รูปแบบโครงสร้างหลักของปั๊มแนวตั้ง-primary-configurations">1. รูปแบบโครงสร้างหลักของปั๊มแนวตั้ง (Primary Configurations)</a><a href="#h-2-การประยุกต์ใช้งานเฉพาะทางในอุตสาหกรรม-specialized-applicat">2. การประยุกต์ใช้งานเฉพาะทางในอุตสาหกรรม (Specialized Applications)</a><a href="#h-3-วิศวกรรมส่วนประกอบสำคัญของปั๊มแนวตั้ง-design-features">3. วิศวกรรมส่วนประกอบสำคัญของปั๊มแนวตั้ง (Design Features)</a><a href="#h-4-การวิเคราะห์และจัดการการสั่นสะเทือนในปั๊มแนวตั้ง-pump-vibr">4. การวิเคราะห์และจัดการการสั่นสะเทือนในปั๊มแนวตั้ง (Pump Vibration Management)</a><a href="#h-ภาพอธิบาย-13-หน้า">ภาพอธิบาย 13 หน้า</a><a href="#h-คำถามที่พบบ่อย">คำถามที่พบบ่อย</a><div class="peers"><b>บทความในหมวดเดียวกัน</b><a href="mechanical-seal-api-plans.html">Mechanical Seal รั่วเพราะอะไร: API Plan 11/13/32/52/53/62 และภาพอธิบาย 12 หน้า</a><a href="mechanical-seal-selection-application.html">เลือก Mechanical Seal ให้ Centrifugal Pump: ชนิด Seal วัสดุ Seal Face และ API Plan 23/32/52</a><a href="pump-types-materials-reliability.html">ชนิดปั๊มและวัสดุตามงานเฉพาะทาง: API 610 vs ANSI B73.1 และ LCC ที่ CapEx ไม่ใช่ตัวตัดสิน</a><a href="pump-specification-procurement.html">จัดทำสเปกและจัดซื้อ Centrifugal Pump: เอกสารที่ต้องคุมและเกณฑ์ตรวจรับ</a></div></aside>
+</div>
+<section class="related"><div class="wrap"><h2>บทความที่เกี่ยวข้อง</h2><div class="rel-grid"><a class="relcard" href="pump-specification-procurement.html"><span>มาตรฐาน วัสดุ &amp; ซีล</span><b>จัดทำสเปกและจัดซื้อ Centrifugal Pump: เอกสารที่ต้องคุมและเกณฑ์ตรวจรับ</b></a><a class="relcard" href="slurry-pumps.html"><span>มาตรฐาน วัสดุ &amp; ซีล</span><b>ออกแบบ Slurry Pump: ลดความเร็วเพลาเพื่อคุม Wear Rate ตาม V^2.5–4 ได้เท่าไร</b></a><a class="relcard" href="pump-types-materials-reliability.html"><span>มาตรฐาน วัสดุ &amp; ซีล</span><b>ชนิดปั๊มและวัสดุตามงานเฉพาะทาง: API 610 vs ANSI B73.1 และ LCC ที่ CapEx ไม่ใช่ตัวตัดสิน</b></a></div></div></section>
+
+<footer>
+  <div class="wrap">
+    <div class="fbottom" style="border-top:1px solid var(--line);margin-top:40px;padding:22px 0;font-size:13px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px">
+      <span>© 2026 Siamraj Public Company Limited · FlowCore</span>
+      <span>ตัวเลขเส้นโค้งอ้างอิงจากผลทดสอบผู้ผลิต · ควรยืนยันด้วยโปรแกรมเลือกปั๊ม</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

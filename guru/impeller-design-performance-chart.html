@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ออกแบบ Impeller สู่ Performance Chart ครอบคลุม Ns 400–3,600 | Pump Guru — FlowCore</title>
+<meta name="description" content="เจาะหลักการออกแบบ Impeller และจัดทำ Performance Chart ให้ครอบคลุม Ns 400 ถึง 3,600 พร้อมกติกาสำคัญของ Double-Suction ที่ห้ามหาร Ns ด้วย √2 และการแบ่งอัตราการไหลกับ Eye Area เป็น 2 ส่วนเท่า ๆ กัน เพื่อวางกลุ่มผลิตภัณฑ์ปั๊มไม่ให้ซ้ำซ้อนและขยายรุ่นได้แม่นยำ">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+<style>
+.art-hero{padding:44px 0 8px;background:linear-gradient(180deg,#F4F7F9 0%,#fff 100%);border-bottom:1px solid var(--line)}
+.art-hero .eyebrow{display:inline-block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--aqua);font-weight:600;margin-bottom:12px}
+.art-hero h1{font-size:clamp(26px,3.4vw,40px);line-height:1.28;max-width:900px;color:var(--navy)}
+.art-meta{display:flex;flex-wrap:wrap;gap:18px;margin-top:18px;font-size:13px;color:var(--muted)}
+.art-meta .pill{background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-weight:600;color:var(--navy)}
+.crumb{font-size:13px;color:var(--muted);padding:16px 0 0}
+.crumb a{color:var(--blue)}
+.art-wrap{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:48px;padding:36px 0 64px;align-items:start}
+@media(max-width:900px){.art-wrap{grid-template-columns:1fr;gap:24px} aside.toc{display:none}}
+article.prose{min-width:0;max-width:760px;font-size:16.5px}
+article.prose h2{margin:38px 0 14px;font-size:clamp(20px,2.2vw,26px);line-height:1.35;color:var(--navy);scroll-margin-top:90px}
+article.prose h3{margin:26px 0 10px;font-size:18px;color:var(--navy)}
+article.prose p{margin:0 0 16px}
+article.prose>p:first-of-type{font-size:17.5px;background:#F4F7F9;border-left:3px solid var(--aqua);padding:16px 20px;border-radius:0 4px 4px 0}
+article.prose ul,article.prose ol{margin:0 0 18px 22px}
+article.prose li{margin-bottom:8px}
+article.prose blockquote{margin:0 0 18px;padding:12px 18px;border-left:3px solid var(--blue-brand);background:#F4F7F9;color:#33475a}
+article.prose code{font-family:"IBM Plex Mono",monospace;font-size:.92em;background:#EEF3F7;padding:1px 6px;border-radius:3px}
+article.prose pre{background:#0F2233;color:#E8F0F6;padding:16px;border-radius:5px;overflow-x:auto;margin:0 0 18px}
+article.prose pre code{background:none;color:inherit;padding:0}
+.tblwrap{overflow-x:auto;max-width:100%;margin:0 0 22px;border:1px solid var(--line);border-radius:5px}
+article.prose table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:420px}
+article.prose th{background:var(--navy);color:#fff;text-align:left;padding:10px 14px;font-weight:600}
+article.prose td{padding:9px 14px;border-top:1px solid var(--line)}
+article.prose tbody tr:nth-child(even){background:#FAFCFD}
+aside.toc{position:sticky;top:96px;font-size:13.5px;border-left:1px solid var(--line);padding-left:18px}
+aside.toc b{display:block;margin-bottom:10px;color:var(--navy);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+aside.toc a{display:block;padding:5px 0;color:var(--muted);line-height:1.45;border-left:2px solid transparent;padding-left:10px;margin-left:-12px}
+aside.toc a:hover{color:var(--blue);border-left-color:var(--aqua)}
+.authorbox{margin:40px 0 0;padding:20px;border:1px solid var(--line);border-radius:6px;background:#fff;display:flex;gap:16px;align-items:flex-start}
+.authorbox .av{flex:0 0 52px;height:52px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:18px}
+.authorbox h4{font-size:15px;color:var(--navy);margin-bottom:4px}
+.authorbox p{font-size:13.5px;color:var(--muted);margin:0}
+.cta-art{margin:36px 0 0;padding:26px;border-radius:6px;background:var(--navy);color:#fff}
+.cta-art h3{color:#fff;margin:0 0 8px;font-size:20px}
+.cta-art p{color:#C9D6E2;font-size:14.5px;margin:0 0 16px}
+.cta-art .btn-art{display:inline-flex;align-items:center;height:42px;padding:0 20px;border-radius:4px;background:var(--aqua);color:#fff;font-weight:600;font-size:14.5px;margin-right:10px}
+.cta-art a.alt{color:#fff;text-decoration:underline;font-size:14.5px}
+.tags{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-size:12.5px;background:#EEF3F7;color:#33475a;border-radius:999px;padding:4px 12px}
+.art-band{background:#EEF3F7;border-bottom:1px solid var(--line);overflow:hidden}
+.art-band img{display:block;width:100%;height:clamp(190px,26vw,360px);object-fit:cover;object-position:center 18%}
+.poster{margin:40px 0 0;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fff}
+.poster img{display:block;width:100%;height:auto}
+.poster figcaption{font-size:13px;color:var(--muted);padding:10px 14px;border-top:1px solid var(--line);background:#FAFCFD}
+.fig{margin:0 0 22px}
+.fig img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:5px}
+.fig figcaption{font-size:13px;color:var(--muted);padding-top:8px}
+.peers{margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+.peers b{display:block;margin-bottom:8px;color:var(--navy);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.peers a{display:block;padding:4px 0;color:var(--muted);font-size:13px;line-height:1.45}
+.peers a:hover{color:var(--blue)}
+.related{padding:26px 0 10px;border-top:1px solid var(--line)}
+.related h2{font-size:clamp(19px,2.2vw,24px);color:var(--navy);margin:28px 0 16px}
+.rel-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.relcard{display:block;border:1px solid var(--line);border-radius:6px;background:#fff;padding:16px 18px;transition:border-color .18s,box-shadow .18s}
+.relcard span{display:block;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--aqua);font-weight:600;margin-bottom:6px}
+.relcard b{display:block;font-size:15px;line-height:1.45;color:var(--navy);font-weight:600}
+.relcard:hover{border-color:var(--blue-brand);box-shadow:0 6px 20px rgba(16,28,46,.08)}
+@media(max-width:640px){.rel-grid{grid-template-columns:1fr}}
+</style>
+<!-- calc-assets -->
+<!-- ai-layer:start (generated by scripts/build_ai_layer.py) -->
+<!-- AI/LLM layer: llms.txt · llms-full.txt · md/ · JSON-LD -->
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta name="author" content="Siamraj Public Company Limited">
+<link rel="alternate" type="text/markdown" href="../md/guru/impeller-design-performance-chart.md">
+<link rel="canonical" href="https://www.flowcore-waterpump.com/guru/impeller-design-performance-chart.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="FlowCore — Siamraj PLC">
+<meta property="og:title" content="ออกแบบ Impeller สู่ Performance Chart ครอบคลุม Ns 400–3,600 | Pump Guru — FlowCore">
+<meta property="og:description" content="เจาะหลักการออกแบบ Impeller และจัดทำ Performance Chart ให้ครอบคลุม Ns 400 ถึง 3,600 พร้อมกติกาสำคัญของ Double-Suction ที่ห้ามหาร Ns ด้วย √2 และการแบ่งอัตราการไหลกับ Eye Area เป็น 2 ส่วนเท่า ๆ กัน เพื่อวางกลุ่มผลิตภัณฑ์ปั๊มไม่ให้ซ้ำซ้อนและขยายรุ่นได้แม่นยำ">
+<meta property="og:url" content="https://www.flowcore-waterpump.com/guru/impeller-design-performance-chart.html">
+<meta property="og:image" content="https://www.flowcore-waterpump.com/guru/img/impeller-design-performance-chart.jpg">
+<meta name="twitter:image" content="https://www.flowcore-waterpump.com/guru/img/impeller-design-performance-chart.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ออกแบบ Impeller สู่ Performance Chart ครอบคลุม Ns 400–3,600 | Pump Guru — FlowCore">
+<meta name="twitter:description" content="เจาะหลักการออกแบบ Impeller และจัดทำ Performance Chart ให้ครอบคลุม Ns 400 ถึง 3,600 พร้อมกติกาสำคัญของ Double-Suction ที่ห้ามหาร Ns ด้วย √2 และการแบ่งอัตราการไหลกับ Eye Area เป็น 2 ส่วนเท่า ๆ กัน เพื่อวางกลุ่มผลิตภัณฑ์ปั๊มไม่ให้ซ้ำซ้อนและขยายรุ่นได้แม่นยำ">
+<link rel="alternate" type="application/rss+xml" title="Pump Guru — FlowCore" href="https://www.flowcore-waterpump.com/feed.xml">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://www.flowcore-waterpump.com/#organization",
+   "name": "Siamraj Public Company Limited",
+   "alternateName": "FlowCore",
+   "email": "pump@siamrajplc.com",
+   "telephone": "02 743 5010",
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "289/9 Moo 10, Old Rain Way Road, Samrong, Phrapradaeng, Samutprakarn 10130",
+    "addressLocality": "Samut Prakan",
+    "addressCountry": "TH"
+   },
+   "contactPoint": {
+    "@type": "ContactPoint",
+    "telephone": "+66 2743 5010",
+    "contactType": "customer service",
+    "areaServed": "TH",
+    "availableLanguage": [
+     "th",
+     "en"
+    ]
+   },
+   "sameAs": [
+    "https://www.siamrajpump.com/",
+    "https://www.siamrajplc.com/",
+    "https://line.me/R/ti/p/@922hjfkh"
+   ],
+   "url": "https://www.flowcore-waterpump.com/"
+  },
+  {
+   "@type": "BlogPosting",
+   "headline": "ออกแบบ Impeller สู่ Performance Chart ครอบคลุม Ns 400–3,600",
+   "description": "เจาะหลักการออกแบบ Impeller และจัดทำ Performance Chart ให้ครอบคลุม Ns 400 ถึง 3,600 พร้อมกติกาสำคัญของ Double-Suction ที่ห้ามหาร Ns ด้วย √2 และการแบ่งอัตราการไหลกับ Eye Area เป็น 2 ส่วนเท่า ๆ กัน เพื่อวางกลุ่มผลิตภัณฑ์ปั๊มไม่ให้ซ้ำซ้อนและขยายรุ่นได้แม่นยำ",
+   "inLanguage": "th-TH",
+   "datePublished": "2026-12-19",
+   "dateModified": "2026-12-19",
+   "author": {
+    "@type": "Person",
+    "name": "ปฏิภาณ สุขเสงี่ยม",
+    "jobTitle": "Product Manager — EPS, Siamraj Public Company Limited",
+    "worksFor": {
+     "@id": "https://www.flowcore-waterpump.com/#organization"
+    }
+   },
+   "publisher": {
+    "@id": "https://www.flowcore-waterpump.com/#organization"
+   },
+   "articleSection": "เลือกปั๊ม & Hydraulics",
+   "keywords": "กำหนด Performance Chart ของ Impeller ให้ครอบคลุม Ns 400–3,600 อย่างไร",
+   "isPartOf": {
+    "@id": "https://www.flowcore-waterpump.com/guru/#blog"
+   },
+   "audience": {
+    "@type": "Audience",
+    "audienceType": "Thai engineers and maintenance technicians",
+    "geographicArea": {
+     "@type": "Country",
+     "name": "Thailand"
+    }
+   },
+   "about": [
+    {
+     "@type": "Thing",
+     "name": "Centrifugal pump"
+    },
+    {
+     "@type": "Thing",
+     "name": "Net positive suction head"
+    }
+   ],
+   "image": [
+    "https://www.flowcore-waterpump.com/guru/img/impeller-design-performance-chart.jpg"
+   ],
+   "@id": "https://www.flowcore-waterpump.com/guru/impeller-design-performance-chart.html#article",
+   "url": "https://www.flowcore-waterpump.com/guru/impeller-design-performance-chart.html",
+   "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://www.flowcore-waterpump.com/guru/impeller-design-performance-chart.html"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "inLanguage": "th-TH",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "ข้อมูลออกแบบใบพัดชุดนี้ครอบคลุมค่า Ns และประเภทปั๊มใดบ้าง?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "ข้อมูลออกแบบชุดนี้ครอบคลุมปั๊มที่มีค่า Ns ตั้งแต่ 400 ถึง 3,600 และใช้ได้กับใบพัดแบบเปิดและแบบปิด เรือนปั๊มแบบก้นหอยและแบบใบนำทาง ทั้งปั๊มใบพัดเดียวและหลายใบพัด รวมถึงปั๊มแนวตั้งและแนวนอน ตลอดจนใบพัดดูดทางเดียวและดูดสองทาง"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "ใบพัดแบบ Double-Suction ต้องใช้ค่า Ns และแฟกเตอร์ด้านทางส่งอย่างไร?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "สำหรับด้านทางส่งให้ใช้ค่าแฟกเตอร์และค่า Ns ตามปกติ และห้ามหารค่าความเร็วจำเพาะด้วย √(2) เพราะจะทำให้ผลลัพธ์ด้านทางออกคลาดเคลื่อน ส่วนด้านทางดูดให้แบ่งอัตราการไหลเข้าและพื้นที่หน้าตัดตาใบพัดออกเป็น 2 ส่วนเท่าๆ กันสำหรับแต่ละข้างของแนวศูนย์กลางใบพัด"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "กราฟ NPSHR Prediction Chart ใช้ได้ในช่วงใดและต้องปรับค่าอย่างไรเมื่ออัตราการไหลเกิน 100% BEP?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "กราฟนี้พัฒนาจากข้อมูลทดสอบปั๊มน้ำเย็นที่เกณฑ์การสูญเสียเฮด 3% และใช้ได้เฉพาะช่วงอัตราการไหล 50% ถึง 100% BEP ที่ขนาดใบพัดโตสุดเท่านั้น รวมทั้งห้ามประมาณค่านอกช่วงความเร็วที่แสดงบนกราฟ หากอัตราการไหลเกิน 100% BEP ให้คูณค่า NPSHR ที่อ่านได้ ณ 100% BEP ด้วยตัวคูณ 1.2 ที่ 110% BEP และ 1.6 ที่ 120% BEP ส่วนอัตราการไหลต่ำกว่า 50% BEP ให้ใช้ค่า NPSHR ที่คำนวณ ณ 50% BEP"
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://www.flowcore-waterpump.com/index.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Pump Guru — ออกแบบ Impeller สู่ Performance Chart ครอบคลุม Ns 400–3,600",
+     "item": "https://www.flowcore-waterpump.com/guru/impeller-design-performance-chart.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<!-- ai-layer:end -->
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="../index.html"><img src="../flowcore-logo.png" alt="FlowCore"></a>
+    <nav class="nav-links">
+      <a href="../index.html#products">ผลิตภัณฑ์</a>
+      <a href="../selector.html">โปรแกรมเลือกปั๊ม</a>
+      <a href="../tdh.html">คำนวณ TDH</a>
+      <a href="index.html">Pump Guru</a>
+      <a href="calculators.html">เครื่องมือคำนวณ</a>
+      <a href="../index.html#contact">ติดต่อ</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-ghost" href="../index.html#contact">ขอใบเสนอราคา</a>
+      <a class="btn btn-primary" href="../selector.html">เลือกปั๊ม</a>
+    </div>
+  </div>
+</header>
+
+<div class="art-hero"><div class="wrap">
+<div class="crumb"><a href="../index.html">หน้าแรก</a> › <a href="index.html">Pump Guru</a> › <a href="index.html#c-sizing">เลือกปั๊ม &amp; Hydraulics</a></div>
+<span class="eyebrow" style="margin-top:18px">เลือกปั๊ม &amp; Hydraulics</span>
+<h1>ออกแบบ Impeller สู่ Performance Chart ครอบคลุม Ns 400–3,600</h1>
+<div class="art-meta">
+<span class="pill">เลือกปั๊ม &amp; Hydraulics</span>
+<span>อ่านประมาณ 29 นาที</span>
+<span>โดย ปฏิภาณ สุขเสงี่ยม</span>
+<span>ปรับปรุง 2026-12-19</span>
+</div>
+</div></div>
+
+<div class="wrap art-wrap">
+<article class="prose">
+<p>การออกแบบปั๊มแรงเหวี่ยงหนีศูนย์กลางที่มีสมรรถนะสูงและแข่งขันได้ในเชิงอุตสาหกรรมไม่ได้จบลงเพียงการคำนวณรูปทรงใบพัดเดี่ยวให้ได้จุดประสิทธิภาพสูงสุด (Best Efficiency Point: BEP) ตามต้องการเท่านั้น แต่ต้องอาศัยการเชื่อมโยงระหว่าง <strong>การออกแบบทางไฮดรอลิกของใบพัด (Impeller Design)</strong> ในระดับชิ้นส่วน กับ <strong>การวางแผนกลุ่มผลิตภัณฑ์ด้วย Performance Chart (Range Chart)</strong> ในระดับระบบ เพื่อไม่ให้เกิดช่องว่างหรือความซ้ำซ้อนของรุ่นปั๊ม และเพื่อให้สามารถขยายขนาดรุ่น (Factoring) ตามเส้นค่าความเร็วจำเพาะคงที่ได้อย่างแม่นยำ เอกสารฉบับนี้สังเคราะห์หลักการคำนวณ การวางเลย์เอาต์ และการวางแผนกลุ่มผลิตภัณฑ์จากบทที่ 3 และบทที่ 4 ของตำรา <em>Centrifugal Pumps: Design &amp; Application</em></p>
+<hr>
+<h2 id="h-1-ขอบเขตการใช้งานและตัวแปรหลักในการออกแบบ-impeller">1. ขอบเขตการใช้งานและตัวแปรหลักในการออกแบบ Impeller</h2>
+<p>ระเบียบวิธีออกแบบใบพัดในบทที่ 3 พัฒนาขึ้นจากแนวทางทฤษฎีร่วมกับการรวบรวมผลการทดสอบสมรรถนะปั๊มจริงนับพันชุด สำหรับกรณีที่เป็นการออกแบบใหม่ซึ่งยังไม่มีปั๊มต้นแบบ (Model) ในช่วงความเร็วจำเพาะ (<code>Ns</code>) เดียวกัน การนำค่าคงที่และกราฟออกแบบไปใช้ต้องอยู่ภายใต้ขอบเขตที่กำหนดไว้อย่างชัดเจน</p>
+<p>กรอบการใช้งานของข้อมูลออกแบบชุดนี้ครอบคลุมปั๊มที่มีค่าความเร็วจำเพาะ (<code>Ns</code>) ตั้งแต่ <strong>400 ถึง 3,600</strong> ใช้ได้กับทั้งใบพัดแบบเปิด (Open Impeller) และแบบปิด (Closed Impeller) เรือนปั๊มแบบก้นหอย (Volute-Type) และแบบใบนำทาง (Diffuser-Type) ทั้งปั๊มแบบใบพัดเดียว (Single-Stage) และหลายใบพัด (Multi-Stage) รวมถึงปั๊มแนวตั้งและแนวนอน ตลอดจนใบพัดดูดทางเดียว (Single-Suction) และดูดสองทาง (Double-Suction)</p>
+<blockquote><strong>ข้อควรระวังสำคัญสำหรับใบพัดแบบ Double-Suction:</strong> ในการคำนวณรูปทรงด้านทางส่ง (Discharge Geometry) ให้ใช้ค่าแฟกเตอร์และค่า <code>Ns</code> ตามปกติ <strong>ห้ามหารค่าความเร็วจำเพาะด้วย <code>√(2)</code></strong> เพราะจะทำให้ผลลัพธ์ด้านทางออกคลาดเคลื่อน อย่างไรก็ตาม สำหรับด้านทางดูด (Suction Side) ให้แบ่งอัตราการไหลเข้าและพื้นที่หน้าตัดตาใบพัด (Eye Area) ออกเป็น 2 ส่วนเท่าๆ กันสำหรับแต่ละข้างของแนวศูนย์กลางใบพัด</blockquote>
+<p>สมการพื้นฐานและตัวแปรหลักที่ใช้ตลอดกระบวนการคำนวณขนาดใบพัดและเรือนปั๊มแสดงไว้ในตารางด้านล่างนี้ เพื่อใช้เป็นอ้างอิงในการคำนวณทุกขั้นตอน</p>
+<div class="tblwrap"><table><thead><tr><th>สัญลักษณ์</th><th>ความหมายและหน่วย</th><th>สมการหรือนิยามที่ใช้ในการคำนวณ</th></tr></thead><tbody><tr><td><code>Ku</code></td><td>Speed Constant (ค่าคงที่ความเร็ว)</td><td><code>Ku = U2/√(2gH)</code></td></tr><tr><td><code>U2</code></td><td>ความเร็วเชิงเส้นรอบวงนอกของใบพัด (<code>ft/sec</code>)</td><td><code>U2 = (D2 × RPM)/229</code></td></tr><tr><td><code>D2</code></td><td>เส้นผ่านศูนย์กลางภายนอกของใบพัด (<code>in.</code>)</td><td><code>D2 = (1840 Ku H^0.5)/RPM</code></td></tr><tr><td><code>Km2</code></td><td>Capacity Constant (ค่าคงที่อัตราการไหล)</td><td><code>Km2 = Cm2/√(2gH)</code></td></tr><tr><td><code>Cm2</code></td><td>ความเร็วในแนวรัศมีที่ทางออกใบพัด (<code>ft/sec</code>)</td><td><code>Cm2 = (0.321 Q)/A2</code></td></tr><tr><td><code>A2</code></td><td>พื้นที่ทางออกของใบพัด (<code>sq in.</code>)</td><td><code>A2 = (D2 π- Z Su) b2</code></td></tr><tr><td><code>b2</code></td><td>ความกว้างภายในของใบพัดที่ <code>D2</code> (<code>in.</code>)</td><td><code>b2 = (0.321 Q)/(Cm2 (D2 π- Z Su))</code></td></tr><tr><td><code>K3</code></td><td>Volute Velocity Constant (ค่าคงที่ความเร็วใน Volute)</td><td><code>K3 = C3/√(2gH)</code></td></tr><tr><td><code>A8</code></td><td>พื้นที่คอคอดของ Volute (Volute Throat Area, <code>sq in.</code>)</td><td><code>A8 = (0.04 Q)/(K3 H^0.5)</code></td></tr><tr><td><code>Cm1</code></td><td>ความเร็วเฉลี่ยในแนวเมอริเดียนที่ทางเข้าครีบใบพัด (<code>ft/sec</code>)</td><td><code>Cm1 = (0.321 Q)/Ae</code></td></tr><tr><td><code>Ut</code></td><td>ความเร็วเชิงเส้นรอบวงที่ขอบใบพัดด้านเข้า (<code>ft/sec</code>)</td><td><code>Ut = (Dt × RPM)/229</code></td></tr></tbody></table></div>
+<p>ในการคำนวณข้างต้น ตัวแปร <code>Z</code> คือจำนวนครีบใบพัด <code>Su</code> คือความหนาครีบที่เส้นผ่านศูนย์กลาง <code>D2</code> (<code>in.</code>) <code>Q</code> คืออัตราการไหลที่จุด BEP (<code>GPM</code>) <code>H</code> คือเฮดต่อหนึ่งใบพัด (<code>ft</code>) และ <code>Ae</code> คือพื้นที่ตาใบพัดที่ทางเข้าครีบ (<code>sq in.</code>) เมื่อกำหนดกรอบตัวแปรครบถ้วนแล้ว ขั้นตอนถัดไปคือการคำนวณมิติหลักทั้ง 9 ขั้นตอนเพื่อสร้างโครงสร้างเรขาคณิตของใบพัด</p>
+<hr>
+<h2 id="h-2-กระบวนการคำนวณมิติหลักของ-impeller-และ-volute-9-ขั้นตอน">2. กระบวนการคำนวณมิติหลักของ Impeller และ Volute (9 ขั้นตอน)</h2>
+<p>เพื่อแสดงให้เห็นลำดับการตัดสินใจทางวิศวกรรมอย่างเป็นรูปธรรม บทที่ 3 ได้สาธิตการออกแบบใบพัดใหม่สำหรับปั๊มน้ำสะอาดที่มีจุดสมรรถนะสูงสุด (BEP) ที่อัตราการไหล <strong>2,100 GPM</strong> เฮด <strong>450 ft</strong> และความเร็วรอบ <strong>3,600 RPM</strong> โดยต้องการเส้นโค้ง H-Q ที่เพิ่มขึ้นอย่างต่อเนื่อง (Continuously Rising) จากจุด BEP ไปยังจุดปิดวาล์ว (Zero GPM) ร้อยละ <strong>20%</strong></p>
+<p>ขั้นตอนการคำนวณมิติหลักทั้ง 9 ขั้นตอนดำเนินไปตามลำดับดังนี้</p>
+<ol><li><strong>คำนวณค่าความเร็วจำเพาะ (<code>Ns</code>):</strong> นำค่าอัตราการไหล เฮดต่อขั้น และความเร็วรอบที่จุด BEP มาคำนวณค่า <code>Ns</code> เพื่อใช้เป็นดัชนีหลักในการเปิดกราฟค่าคงที่ทางไฮดรอลิกทั้งหมด</li><li><strong>เลือกจำนวนครีบใบพัด (<code>Z</code>) และมุมทางออก (Discharge Angle):</strong> จากความต้องการให้เฮดเพิ่มขึ้น 20% อย่างต่อเนื่องจากจุด BEP ถึง 0 GPM กราฟ Percent Head Rise กำหนดให้ใช้ครีบใบพัดจำนวน <strong>6 ครีบ</strong> วางระยะห่างเท่ากัน และมีมุมทางออก <strong>25°</strong></li><li><strong>คำนวณเส้นผ่านศูนย์กลางภายนอกของใบพัด (<code>D2</code>):</strong> อ่านค่า Speed Constant (<code>Ku</code>) จากกราฟ Head Constant ตามค่า <code>Ns</code> แล้วคำนวณขนาดใบพัดด้วยสมการ <code>D2 = 1840 Ku H^0.5 / RPM</code> ซึ่งในตัวอย่างนี้ได้ค่า <strong><code>D2 = 11.66 in.</code></strong></li><li><strong>คำนวณความกว้างทางออกใบพัด (<code>b2</code>):</strong> อ่านค่า Capacity Constant (<code>Km2</code>) จากกราฟเพื่อหาความเร็วแนวรัศมี <code>Cm2</code> และประมาณค่าความหนาครีบที่ทางออกเบื้องต้น (<code>Su = 1/2 in.</code> ในตัวอย่าง) แล้วคำนวณหา <code>b2</code> จากสมการความกว้างทางออก ทั้งนี้ค่า <code>Su</code> จะถูกตรวจสอบยืนยันอีกครั้งระหว่างขั้นตอน Vane Development และคำนวณซ้ำหากจำเป็น</li><li><strong>กำหนดเส้นผ่านศูนย์กลางตาใบพัด (<code>D1</code>):</strong> เปิดกราฟอัตราส่วน <code>D1 / D2</code> เทียบกับค่า <code>Ns</code> ในตัวอย่างได้อัตราส่วน <code>D1 / D2 = 0.47</code> จึงคำนวณได้ <strong><code>D1 = 11.66 × 0.47 = 5.5 in.</code></strong></li><li><strong>กำหนดขนาดเส้นผ่านศูนย์กลางเพลาใต้ตาใบพัด:</strong> คำนวณขนาดเพลาตามหลักการออกแบบเพลา (Shaft Design) โดยในตัวอย่างสมมติขนาดเพลาใต้ตาใบพัดเท่ากับ <strong>2 in.</strong></li><li><strong>ประเมินพื้นที่หน้าตัดตาใบพัด (<code>Ae</code>):</strong> หักพื้นที่หน้าตัดเพลาออกจากพื้นที่วงกลมของตาใบพัด เพื่อหาพื้นที่การไหลสุทธิที่ทางเข้าใบพัด โดยได้ค่า <code>Ae = 23.76 - 3.1 = 20.66 sq in.</code></li><li><strong>ประเมินค่า NPSHR เบื้องต้น:</strong> คำนวณความเร็วของเหลวเข้าตาใบพัด (<code>Cm1</code>) และความเร็วรอบขอบใบพัด (<code>Ut</code>) เพื่อเปิดกราฟ NPSHR Prediction Chart ซึ่งพัฒนาจากข้อมูลทดสอบปั๊มน้ำเย็นที่เกณฑ์การสูญเสียเฮด <strong>3%</strong> กราฟนี้ใช้ได้เฉพาะช่วงอัตราการไหล <strong>50% ถึง 100% BEP</strong> ที่ขนาดใบพัดโตสุดเท่านั้น และห้ามประมาณค่านอกช่วงความเร็วที่แสดงบนกราฟ หากอัตราการไหลเกิน 100% BEP ให้คูณค่า NPSHR ที่อ่านได้ ณ 100% BEP ด้วยตัวคูณ <strong>1.2</strong> ที่ 110% BEP และ <strong>1.6</strong> ที่ 120% BEP ส่วนอัตราการไหลต่ำกว่า 50% BEP ให้ใช้ค่า NPSHR ที่คำนวณ ณ 50% BEP</li><li><strong>กำหนดพารามิเตอร์ของ Volute:</strong> การออกแบบใบพัดเพียงอย่างเดียวไม่เพียงพอ ต้องตรวจสอบความสอดคล้องเชิงกลและไฮดรอลิกร่วมกับเรือนปั๊ม ได้แก่ พื้นที่คอคอด <code>A8</code> ความกว้างเรือนปั๊ม (<code>b3</code>) และเส้นผ่านศูนย์กลางลิ้นเรือนปั๊ม (<code>D3</code>)</li></ol>
+<p>สำหรับพื้นที่คอคอด <code>A8</code> ที่คำนวณจากค่าเฉลี่ย <code>K3</code> จะเป็นพื้นที่รวมทั้งหมดสำหรับเรือนปั๊มแบบ Single-Volute แต่หากเป็นแบบ <strong>Double-Volute</strong> ต้องหารพื้นที่ <code>A8</code> ด้วย <strong>2</strong> และหากเป็นเรือนปั๊มแบบ <strong>Diffuser</strong> ต้องหารด้วยจำนวนครีบของ Diffuser ส่วนความกว้าง Volute (<code>b3</code>) และเส้นผ่านศูนย์กลาง Cutwater (<code>D3</code>) ให้กำหนดตามช่วง <code>Ns</code> ดังตารางด้านล่าง</p>
+<div class="tblwrap"><table><thead><tr><th>ช่วงความเร็วจำเพาะ (<code>Ns</code>)</th><th>ความกว้างเรือนปั๊ม (<code>b3</code>) เทียบกับ <code>b2</code></th><th>ช่วงความเร็วจำเพาะ (<code>Ns</code>)</th><th>เส้นผ่านศูนย์กลาง Cutwater (<code>D3</code>) เทียบกับ <code>D2</code></th></tr></thead><tbody><tr><td><code>Ns &lt; 1,000</code></td><td><code>2.0 b2</code></td><td><code>600--1,000</code></td><td><code>D2 × 1.05</code></td></tr><tr><td><code>1,000 ≤ Ns ≤ 3,000</code></td><td><code>1.75 b2</code></td><td><code>1,000--1,500</code></td><td><code>D2 × 1.06</code></td></tr><tr><td><code>Ns &gt; 3,000</code></td><td><code>1.6 b2</code></td><td><code>1,500--2,500</code></td><td><code>D2 × 1.07</code></td></tr><tr><td>—</td><td>—</td><td><code>2,500--4,000</code></td><td><code>D2 × 1.09</code></td></tr></tbody></table></div>
+<p>เมื่อได้มิติทางไฮดรอลิกหลักทั้งด้านเข้า ด้านออก และเรือนปั๊มครบถ้วนแล้ว ขั้นตอนต่อไปคือการถ่ายทอดตัวเลขเหล่านี้ลงบนแบบร่างวิศวกรรมผ่านการวางเลย์เอาต์ 3 มุมมองสัมพันธ์กัน</p>
+<hr>
+<h2 id="h-3-การวางเลย์เอาต์และพัฒนาครีบใบพัด-plan-view-end-view-และ-va">3. การวางเลย์เอาต์และพัฒนาครีบใบพัด (Plan View, End View และ Vane Development)</h2>
+<p>การขึ้นรูปครีบใบพัดแรงเหวี่ยงหนีศูนย์กลางอาศัยความสัมพันธ์ทางเรขาคณิตระหว่างภาพด้านข้าง (Plan View) ภาพด้านหน้า (End View) และกราฟคลี่ครีบ (Vane Development) เพื่อให้การเปลี่ยนแปลงพื้นที่หน้าตัดการไหลจากตาใบพัดไปยังทางออกเป็นไปอย่างราบรื่น และลดแรงกระทำที่ไม่สมดุล</p>
+<h3>3.1 การพัฒนาภาพด้านข้าง (Plan View / Impeller Profile)</h3>
+<p>เริ่มต้นด้วยการเขียนความกว้าง <code>b2</code> ที่เส้นผ่านศูนย์กลางภายนอก <code>D2</code> จากนั้นจึงพัฒนาเส้นขอบของแผ่นหลัง (Hub) และแผ่นหน้า (Shroud) โดยขยายความกว้างออกจากแนวแกนตั้งประมาณ <strong>5°</strong> ในแต่ละด้านมุ่งหน้าเข้าสู่ตาใบพัด การลากเส้นโค้งของ Hub และ Shroud ต้องจบลงในตำแหน่งที่ให้พื้นที่ตาใบพัด (<code>Ae</code>) ตามที่คำนวณไว้ โดยให้การเปลี่ยนแปลงพื้นที่หน้าตัดจากตาใบพัดถึงทางออกค่อยเป็นค่อยไป (Gradual) และออกแบบให้ใบพัดมี<strong>ความสมมาตรรอบแกนตั้ง (Vertical Centerline)</strong> มากที่สุดเท่าที่จะทำได้ เพื่อลดแรงดันตามแนวแกน (Axial Thrust) และแรงในแนวรัศมี (Radial Thrust)</p>
+<h3>3.2 การพัฒนาภาพด้านหน้า (End View)</h3>
+<p>เขียนวงกลมขนาดเท่ากับเส้นผ่านศูนย์กลางภายนอกเต็มของใบพัด (<code>D2</code>) แล้วแบ่งเส้นรอบวงออกเป็นส่วนๆ ด้วยมุมที่เท่ากัน เช่น แบ่งเป็นช่วงละ <strong>15°</strong> (กำหนดเป็นจุด 1 ถึง 10) ยิ่งแบ่งช่วงมุมให้เล็กลงเท่าใด ความแม่นยำในการวางโครงร่างครีบใบพัดก็จะยิ่งสูงขึ้นเท่านั้น</p>
+<h3>3.3 การกำหนดมุมทางเข้าใบพัด (Impeller Inlet Angles)</h3>
+<p>มุมทางเข้าครีบใบพัดกำหนดขึ้นจากสามเหลี่ยมความเร็ว (Inlet Velocity Triangle) ที่ขอบนอกของตาใบพัด ซึ่งประกอบด้วยความเร็วรอบขอบใบพัด (<code>Ut</code>) ความเร็วแนวเมอริเดียน (<code>Cm1</code>) ความเร็วสัมพัทธ์ (<code>W1</code>) และความเร็วสัมบูรณ์ (<code>C1</code>) โดยเวกเตอร์ที่เชื่อมระหว่าง <code>Ut</code> และ <code>Cm1</code> จะกำหนดมุมการไหลที่พุ่งเข้าหาครีบ (<code>θ</code>) อย่างไรก็ตาม มุมของครีบใบพัด (<code>B1</code>) ต้องถูกออกแบบให้มีขนาด<strong>มากกว่ามุม <code>θ</code></strong> โดยลากให้ไปตัดกับเส้น <code>PS1</code> เพื่อชดเชยการไหลหมุนวนกลับ (Recirculated Flow) และความไม่สม่ำเสมอของความเร็วที่ทางเข้า</p>
+<p>เพื่อให้การออกแบบทางเข้าใบพัดมีเสถียรภาพและค่า NPSHR ที่ดีที่สุด ข้อกำหนดเชิงออกแบบระบุว่ามุมหมุนล่วงหน้าของของเหลว (Prerotation Angle) <strong>ต้องไม่เกิน 30°</strong> และค่า <code>PS1</code> ควรมีค่าอยู่ระหว่าง <strong>1.05 ถึง 1.2 เท่าของ <code>Cm1</code></strong> (โดย <code>PS1 = Cm1 / R1</code>)</p>
+<h3>3.4 ขั้นตอนการพัฒนาครีบใบพัด (Vane Development)</h3>
+<p>การสร้างเส้นโค้งครีบใบพัดบนแผ่นหน้า (Front Shroud) และแผ่นหลัง (Back Shroud) ใช้กระบวนการถ่ายทอดระยะแบบทำซ้ำ (Iterative Projection) ระหว่างมุมมองทั้งสามตามขั้นตอนต่อไปนี้</p>
+<ol><li><strong>ตั้งต้นมุมทางออกบน Vane Development:</strong> ลากเส้นตรงให้ทำมุมเท่ากับมุมทางออกที่กำหนดไว้ (เช่น 25°)</li><li><strong>ประมาณและถ่ายทอดระยะสำหรับจุดตัด:</strong> ประมาณค่าระยะ <code>ar</code> บนภาพ End View แล้วถ่ายทอดระยะ <code>ar</code> ไปยังเส้นมุมทางออกบนภาพ Vane Development เพื่อกำหนดจุดระยะ <code>a</code> จากนั้นนำระยะ <code>a</code> ไปวางบนเส้นขอบแผ่นหน้า (Front Shroud) ในภาพ Plan View เพื่อวัดค่ารัศมี <code>R2</code></li><li><strong>ตรวจสอบและทำซ้ำจนถึงระยะตัดใบพัดต่ำสุด:</strong> นำรัศมี <code>R2</code> ไปเขียนส่วนโค้งตัดบนภาพ End View เพื่อระบุตำแหน่งจุดที่ 2 แล้วตรวจสอบว่าค่า <code>ar</code> ที่ประมาณไว้ในตอนแรกใกล้เคียงความจริงหรือไม่ หากคลาดเคลื่อนให้ปรับแก้และทำซ้ำ จากนั้นดำเนินการแบบเดียวกันต่อไปจนถึงเส้นผ่านศูนย์กลางตัดใบพัดต่ำสุด (Minimum Impeller Cut Diameter เช่น จุดที่ 4)</li><li><strong>เชื่อมมุมทางเข้าและวางจุดที่เหลือ:</strong> ลากเส้นมุมทางเข้าด้านดูดหลายเส้นบน Vane Development เพื่อเชื่อมจุดตัดกับเส้นมุมทางออกด้วยเส้นโค้งที่ราบรื่น (Smooth Curve) เมื่อได้แนวโค้งที่ต่อเนื่องกันแล้ว จึงวางตำแหน่งจุดที่เหลือไปจนถึงเส้นผ่านศูนย์กลางตาใบพัด (จุดที่ 10)</li><li><strong>ทำซ้ำสำหรับแผ่นหลัง (Back Shroud) และตรวจสอบจุดตัด Hub:</strong> ดำเนินการแบบเดียวกันสำหรับแผ่นหลังโดยใช้มุมครีบที่ดุมใบพัด (Hub Vane Angle) จุดที่ 10 ควรบรรจบกับเส้นผ่านศูนย์กลางดุมใบพัดที่ประมาณไว้ หากจุดที่ 10 พลาดจากเส้นผ่านศูนย์กลางดุมใบพัดเกินกว่า <strong>1/4 นิ้ว</strong> ต้องปรับแก้ค่า Hub Vane Angle แล้ววางเลย์เอาต์ใหม่อีกครั้ง</li></ol>
+<hr>
+<h2 id="h-4-ข้อเสนอแนะเชิงวิศวกรรมและข้อจำกัดด้านการหล่อขึ้นรูป">4. ข้อเสนอแนะเชิงวิศวกรรมและข้อจำกัดด้านการหล่อขึ้นรูป</h2>
+<p>นอกเหนือจากการวางเลย์เอาต์ตามลำดับขั้นตอนแล้ว ประสบการณ์จากการทดสอบจริงในบทที่ 3 ได้วางแนวทางปฏิบัติเพื่อควบคุมรูปทรงของกราฟ H-Q ประสิทธิภาพ และความสามารถในการผลิตจริงในโรงหล่อ</p>
+<h3>4.1 ความสัมพันธ์ของจำนวนครีบ มุมทางออก และความกว้าง <code>b2</code></h3>
+<p>วิศวกรควรกำหนดมาตรฐานความสัมพันธ์ระหว่างจำนวนครีบ (<code>Z</code>) และมุมทางออก เพราะตัวแปรทั้งสองส่งผลโดยตรงต่อลักษณะของกราฟ H-Q และการทำนายสมรรถนะ การลดจำนวนครีบลงในเรือนปั๊มเดิมจะส่งผลให้เฮดและประสิทธิภาพที่จุด BEP ลดลง แต่จะทำให้ความชันของกราฟ H-Q เพิ่มขึ้น (Steeper Curve)</p>
+<p>อย่างไรก็ตาม ผู้ออกแบบยังสามารถรักษาตำแหน่ง BEP อัตราการไหล (<code>Q</code>) และประสิทธิภาพให้คงเดิมได้เมื่อลดจำนวนครีบและมุมทางออก โดยการ<strong>เพิ่มความกว้างทางออก <code>b2</code></strong> ทั้งนี้ต้องรักษาอัตราส่วนความเร็วระหว่างเรือนปั๊ม (Volute) กับขอบนอกใบพัดให้คงที่เพื่อให้ได้ประสิทธิภาพสูงสุด ในทางกลับกัน หากคงขนาด <code>D2</code> จำนวนครีบ และมุมทางออกไว้เท่าเดิม การเปลี่ยนค่า <code>b2</code> เพียงอย่างเดียวจะทำให้ตำแหน่งจุด BEP เปลี่ยนแปลงไป</p>
+<blockquote><strong>ข้อห้ามสำหรับเรือนปั๊มแบบ Double-Volute:</strong> หลีกเลี่ยงการใช้จำนวนครีบใบพัดเป็น<strong>เลขคู่</strong> (Even Number of Vanes) ในปั๊มที่ใช้เรือนปั๊มแบบ Double-Volute</blockquote>
+<h3>4.2 ข้อกำหนดความหนาขั้นต่ำเพื่อการหล่อขึ้นรูป (Castability)</h3>
+<p>การออกแบบใบพัดที่บางเกินไปอาจทำให้โลหะหลอมไหลไม่เต็มแม่พิมพ์หรือเกิดความเสียหายระหว่างการหล่อ ตำราได้ระบุค่าความหนาขั้นต่ำของแผ่นใบพัด (Shroud) และครีบใบพัด (<code>t1</code> และ <code>t2</code>) สำหรับวัสดุหล่อมาตรฐานไว้ดังตารางด้านล่าง</p>
+<div class="tblwrap"><table><thead><tr><th>ช่วงเส้นผ่านศูนย์กลางใบพัด (<code>in.</code>)</th><th>ความหนา Shroud ที่ O.D. (<code>in.</code>)</th><th>ความหนา Shroud ช่วงกลาง (<code>in.</code>)</th><th>ความหนา Shroud ที่ทางเข้า (<code>in.</code>)</th><th>ความหนาครีบ <code>t1</code> (<code>in.</code>)</th><th>ความหนาครีบ <code>t2</code> (<code>in.</code>)</th></tr></thead><tbody><tr><td><code>&gt; 6--11</code></td><td><code>7/32</code></td><td><code>5/16</code></td><td><code>1/8</code></td><td><code>1/8</code></td><td><code>3/16</code></td></tr><tr><td><code>&gt; 11--15</code></td><td><code>1/4</code></td><td><code>3/8</code></td><td><code>3/16</code></td><td><code>5/32</code></td><td><code>5/16</code></td></tr><tr><td><code>&gt; 15--19</code></td><td><code>9/32</code></td><td><code>7/16</code></td><td><code>3/16</code></td><td><code>3/16</code></td><td><code>3/8</code></td></tr><tr><td><code>&gt; 19--23</code></td><td><code>5/16</code></td><td><code>1/2</code></td><td><code>1/4</code></td><td><code>7/32</code></td><td><code>7/16</code></td></tr><tr><td><code>&gt; 23--31</code></td><td><code>11/32</code></td><td><code>9/16</code></td><td><code>1/4</code></td><td><code>1/4</code></td><td><code>9/16</code></td></tr><tr><td><code>&gt; 31--35</code></td><td><code>3/8</code></td><td><code>5/8</code></td><td><code>5/16</code></td><td><code>5/16</code></td><td><code>5/8</code></td></tr><tr><td><code>&gt; 35--39</code></td><td><code>7/16</code></td><td><code>11/16</code></td><td><code>5/16</code></td><td><code>3/8</code></td><td><code>11/16</code></td></tr><tr><td><code>&gt; 39--50</code></td><td><code>1/2</code></td><td><code>3/4</code></td><td><code>3/8</code></td><td><code>7/16</code></td><td><code>3/4</code></td></tr></tbody></table></div>
+<p>นอกจากนี้ ในการออกแบบปั๊มใหม่ทุกครั้งควรจัดเตรียมกราฟสมรรถนะ (Performance Curve) และแบบตัดขวางทั่วไป (General Sectional Drawing) ไว้คู่กัน จัดเก็บบันทึกการออกแบบอย่างเป็นระเบียบและแม่นยำ คำนึงถึงข้อกำหนดทางกลที่เกี่ยวข้อง และใช้การประเมินประสิทธิภาพทั้งสองฝั่งของจุด BEP เพื่อความสมบูรณ์ของการทำนายผล</p>
+<hr>
+<h2 id="h-5-การจัดทำ-performance-chart-range-chart-และมาตรฐานอุตสาหกรร">5. การจัดทำ Performance Chart (Range Chart) และมาตรฐานอุตสาหกรรม</h2>
+<p>เมื่อเข้าใจการออกแบบใบพัดเดี่ยวแล้ว บทที่ 4 ได้ขยายมุมมองสู่ <strong>General Pump Design</strong> ซึ่งการออกแบบปั๊มให้เหมาะกับอุตสาหกรรมเฉพาะทางจำเป็นต้องอาศัยทั้งความรู้ด้านไฮดรอลิก ประสบการณ์เกี่ยวกับข้อกำหนดมาตรฐานอุตสาหกรรม (Industrial Specifications) และความต้องการของผู้ใช้งานจริง</p>
+<p>งานออกแบบปั๊มทั่วไปแบ่งออกเป็น 3 กลุ่มหลัก ได้แก่ (1) การออกแบบปั๊มเดี่ยวเพื่อตอบสนองข้อกำหนดวิศวกรรมพื้นฐาน เช่น รูปทรงกราฟ H-Q ค่า NPSHA และประสิทธิภาพ (2) การออกแบบปั๊มสำหรับงานเฉพาะทาง เช่น Boilerfeed, Nuclear Coolant, Pipeline, Large Circulator, Condensate และ Secondary Recovery และ (3) การออกแบบ<strong>กลุ่มผลิตภัณฑ์ปั๊มรุ่นใหม่ทั้งชุด (New Line of Pumps)</strong> เช่น ปั๊มมาตรฐาน <strong>API</strong>, ปั๊มมาตรฐาน <strong>ANSI</strong>, ปั๊ม Double-Suction, ปั๊มอุตสาหกรรมเยื่อและกระดาษ (Pulp and Paper) และปั๊มงานอาคาร</p>
+<h3>5.1 บทบาทของ Performance Chart และปัญหาของผังรุ่นที่วางแผนไม่ดี</h3>
+<p>สำหรับปั๊มในทุกกลุ่มงาน ขั้นตอนแรกของการศึกษาออกแบบคือการจัดทำ <strong>Performance Chart (Range Chart)</strong> โดยรวม เพื่อกำหนดช่วงอัตราการไหลและเฮดของปั๊มแต่ละรุ่น กำหนดจำนวนและขนาดของปั๊มทั้งหมดที่ต้องใช้ให้ครอบคลุมช่วงการทำงาน และป้องกันปัญหาขนาดรุ่นซ้อนทับกัน (Overlap) หรือเกิดช่องว่าง (Gap) ระหว่างรุ่น แม้ในกรณีที่ต้องการออกแบบปั๊มเพียงตัวเดียว ก็ยังต้องนำไปตรวจสอบเทียบกับ Range Chart เพื่อให้มั่นใจว่าปั๊มใหม่นั้นสอดคล้องกับแผนผลิตภัณฑ์โดยรวม</p>
+<p>กลุ่มผลิตภัณฑ์ปั๊มรุ่นเก่าจำนวนมากมี Range Chart ที่วางแผนไม่ดี ส่งผลให้มีรุ่นปั๊มที่สมรรถนะซ้อนทับกันแต่กลับมีพื้นที่ที่ไม่มีปั๊มครอบคลุม การตัดรุ่นที่ซ้ำซ้อนออกไปจากตารางจะช่วยลดปริมาณชิ้นส่วนคงคลัง (Inventory) ลงได้อย่างมากโดยไม่กระทบต่อความครอบคลุมทางไฮดรอลิกโดยรวม</p>
+<h3>5.2 ขั้นตอนการจัดทำ Performance Range Chart ที่แนะนำ (4 ขั้นตอน)</h3>
+<p>เพื่อสร้าง Range Chart ที่ไม่มีช่องว่าง ไม่ซ้อนทับกัน และแต่ละบล็อกสมรรถนะสามารถครอบคลุมได้ด้วยการตัดแต่งขนาดใบพัดตามปกติ (Normal Impeller Trim) บทที่ 4 ได้กำหนดวิธีสร้างตารางตามแนวเส้นค่าความเร็วจำเพาะคงที่ด้วยค่าคงที่ <strong>1.75</strong> และ <strong>1.45</strong> ดังนี้</p>
+<ol><li><strong>กำหนดจุด BEP ของปั๊มขนาดเล็กที่สุด:</strong> กำหนดอัตราการไหลและเฮดต่ำสุดที่ต้องการในกลุ่มผลิตภัณฑ์ ตัวอย่างเช่น ปั๊มขนาด 1 นิ้ว ใบพัด 7 นิ้ว ที่มีจุด BEP ที่ <strong>86 GPM</strong> และเฮด <strong>150 ft</strong></li><li><strong>ขยายช่วงอัตราการไหลตามแนวฐาน (Baseline BEP):</strong> ขยายจุด BEP ที่ความสูงเฮดคงที่ 150 ft ออกไปทางขวาด้วยการคูณอัตราการไหลด้วย <strong>1.75</strong> ต่อเนื่องกัน รุ่นที่สองจะมี BEP ที่ <code>86 × 1.75 = 150 GPM</code> รุ่นที่สามที่ <code>150 × 1.75 = 260 GPM</code> และขยายต่อไปจนครบช่วงอัตราการไหลฐาน</li><li><strong>สร้างรุ่นถัดไปในแนวตั้ง/แนวทแยง:</strong> สำหรับปั๊มขนาดถัดไปจากแต่ละรุ่นฐาน ให้คูณค่า BEP ของรุ่นฐานด้วยตัวคูณคงที่ทั้งสองแกน ได้แก่ <strong><code>GPM × 1.75</code></strong> และ <strong><code>Head × 1.45</code></strong> ตัวอย่างเช่น จากรุ่นเล็กสุด (86 GPM, 150 ft) รุ่นถัดไปจะมี BEP ที่ <code>86 × 1.75 = 150 GPM</code> และ <code>150 × 1.45 = 220 ft</code> ซึ่งที่เฮด 220 ft นี้จะต้องใช้ใบพัดขนาด <strong>9 นิ้ว</strong></li><li><strong>ขยายรุ่นที่เหลือทั้งหมดตามเส้น Specific Speed คงที่:</strong> สำหรับจุด BEP ของปั๊มเพิ่มเติมทั้งหมด ให้คูณอัตราการไหลของรุ่นก่อนหน้าด้วย <strong>1.75</strong> และคูณเฮดด้วย <strong>1.45</strong> ต่อเนื่องไปเรื่อยๆ</li></ol>
+<p>ความได้เปรียบเชิงวิศวกรรมและต้นทุนของวิธีนี้คือ ในตัวอย่างผังผลิตภัณฑ์ทั้งหมด ผู้ออกแบบจำเป็นต้องออกแบบและทดสอบจริง (Test Checked) เฉพาะ<strong>ปั๊มขนาดเล็กเพียง 6 รุ่นแรก</strong>เท่านั้น ส่วนปั๊มขนาดใหญ่รุ่นอื่นๆ ที่เรียงตัวอยู่บนแนวเส้นความเร็วจำเพาะคงที่เดียวกันสามารถใช้กฎการขยายขนาด (Factoring Laws จากบทที่ 2) เพื่อคำนวณและทำนายสมรรถนะได้อย่างแม่นยำ</p>
+<h3>5.3 การตรวจสอบข้อกำหนดทางกลและมาตรฐานอุตสาหกรรม (API / ANSI)</h3>
+<p>เมื่อโครงสร้าง Range Chart ทางไฮดรอลิกเสร็จสมบูรณ์แล้ว ผู้ออกแบบต้องตรวจสอบข้อกำหนดทางกล (Mechanical Requirements) ตามมาตรฐานอุตสาหกรรมที่เกี่ยวข้อง เช่น มาตรฐาน API หรือ ANSI โดยรายการหลักที่ต้องตรวจสอบเมื่อออกแบบกลุ่มผลิตภัณฑ์ครบชุดประกอบด้วย</p>
+<ul><li><strong>ขนาดเพลาและระบบรองรับ:</strong> ตรวจสอบขนาดเพลา (Shaft Sizes) การจัดวางตลับลูกปืน (Ball, Sleeve หรือ Kingsbury-Type Bearings) และระบบหล่อลื่น (Oil Rings, Forced Feed, Oil Mist, Submerged หรือ Grease Packed)</li><li><strong>การซีลและความดัน:</strong> ออกแบบห้องซีล (Stuffing Box Design) การจัดขนาดสลักเกลียว (Bolting) สำหรับความดันใช้งานสูงสุด และการรองรับความดันด้านดูด (Suction Pressures)</li><li><strong>ความสมดุลและโครงสร้างยึดติดตั้ง:</strong> ตรวจสอบความสมดุลของแรงแนวแกนและแนวรัศมี (Axial and Radial Balance) โครงสร้างแท่นปั๊มและฐานมอเตอร์ (Bed Plates, Motor Supports) รวมถึงการเลือกใช้ปะเก็น (Gasketing)</li></ul>
+<p>ในขั้นตอนสุดท้ายนี้ ควรพิจารณาการทำมาตรฐานชิ้นส่วนและการใช้ชิ้นส่วนร่วมกัน (Standardization and Use of Existing Parts) เพื่อลดต้นทุนการผลิต อย่างไรก็ตาม กฎเหล็กของการออกแบบปั๊มคือ <strong>ห้ามลดทอนสมรรถนะทางไฮดรอลิกเพียงเพื่อเหตุผลทางกลหรือต้นทุน</strong> หากความจำเป็นทางกลบังคับให้ต้องปรับเปลี่ยนโครงสร้าง ผู้ออกแบบต้องกลับไปปรับแก้การออกแบบทางไฮดรอลิกของปั๊มให้สอดคล้องกันอย่างเป็นระบบ</p>
+<h2 id="h-ภาพอธิบาย-13-หน้า">ภาพอธิบาย 13 หน้า</h2>
+<p>ภาพชุดนี้สรุปเนื้อหาบทความ «ออกแบบ Impeller สู่ Performance Chart ครอบคลุม Ns 400–3,600» ทีละหน้า — เปิดดูประกอบกับตัวเลขในตารางด้านบนได้เลย</p>
+<figure class="fig"><img src="img/impeller-design-performance-chart/p01.jpg" alt="ภาพอธิบายหน้า 1: ออกแบบ Impeller สู่ Performance Chart ครอบคลุม Ns 400–3,600" loading="lazy"><figcaption>ภาพอธิบายหน้า 1: ออกแบบ Impeller สู่ Performance Chart ครอบคลุม Ns 400–3,600</figcaption></figure>
+<figure class="fig"><img src="img/impeller-design-performance-chart/p02.jpg" alt="ภาพอธิบายหน้า 2: ออกแบบ Impeller สู่ Performance Chart ครอบคลุม Ns 400–3,600" loading="lazy"><figcaption>ภาพอธิบายหน้า 2: ออกแบบ Impeller สู่ Performance Chart ครอบคลุม Ns 400–3,600</figcaption></figure>
+<figure class="fig"><img src="img/impeller-design-performance-chart/p03.jpg" alt="ภาพอธิบายหน้า 3: ออกแบบ Impeller สู่ Performance Chart ครอบคลุม Ns 400–3,600" loading="lazy"><figcaption>ภาพอธิบายหน้า 3: ออกแบบ Impeller สู่ Performance Chart ครอบคลุม Ns 400–3,600</figcaption></figure>
+<figure class="fig"><img src="img/impeller-design-performance-chart/p04.jpg" alt="ภาพอธิบายหน้า 4: ออกแบบ Impeller สู่ Performance Chart ครอบคลุม Ns 400–3,600" loading="lazy"><figcaption>ภาพอธิบายหน้า 4: ออกแบบ Impeller สู่ Performance Chart ครอบคลุม Ns 400–3,600</figcaption></figure>
+<figure class="fig"><img src="img/impeller-design-performance-chart/p05.jpg" alt="ภาพอธิบายหน้า 5: ออกแบบ Impeller สู่ Performance Chart ครอบคลุม Ns 400–3,600" loading="lazy"><figcaption>ภาพอธิบายหน้า 5: ออกแบบ Impeller สู่ Performance Chart ครอบคลุม Ns 400–3,600</figcaption></figure>
+<figure class="fig"><img src="img/impeller-design-performance-chart/p06.jpg" alt="ภาพอธิบายหน้า 6: ออกแบบ Impeller สู่ Performance Chart ครอบคลุม Ns 400–3,600" loading="lazy"><figcaption>ภาพอธิบายหน้า 6: ออกแบบ Impeller สู่ Performance Chart ครอบคลุม Ns 400–3,600</figcaption></figure>
+<figure class="fig"><img src="img/impeller-design-performance-chart/p07.jpg" alt="ภาพอธิบายหน้า 7: ออกแบบ Impeller สู่ Performance Chart ครอบคลุม Ns 400–3,600" loading="lazy"><figcaption>ภาพอธิบายหน้า 7: ออกแบบ Impeller สู่ Performance Chart ครอบคลุม Ns 400–3,600</figcaption></figure>
+<figure class="fig"><img src="img/impeller-design-performance-chart/p08.jpg" alt="ภาพอธิบายหน้า 8: ออกแบบ Impeller สู่ Performance Chart ครอบคลุม Ns 400–3,600" loading="lazy"><figcaption>ภาพอธิบายหน้า 8: ออกแบบ Impeller สู่ Performance Chart ครอบคลุม Ns 400–3,600</figcaption></figure>
+<figure class="fig"><img src="img/impeller-design-performance-chart/p09.jpg" alt="ภาพอธิบายหน้า 9: ออกแบบ Impeller สู่ Performance Chart ครอบคลุม Ns 400–3,600" loading="lazy"><figcaption>ภาพอธิบายหน้า 9: ออกแบบ Impeller สู่ Performance Chart ครอบคลุม Ns 400–3,600</figcaption></figure>
+<figure class="fig"><img src="img/impeller-design-performance-chart/p10.jpg" alt="ภาพอธิบายหน้า 10: ออกแบบ Impeller สู่ Performance Chart ครอบคลุม Ns 400–3,600" loading="lazy"><figcaption>ภาพอธิบายหน้า 10: ออกแบบ Impeller สู่ Performance Chart ครอบคลุม Ns 400–3,600</figcaption></figure>
+<figure class="fig"><img src="img/impeller-design-performance-chart/p11.jpg" alt="ภาพอธิบายหน้า 11: ออกแบบ Impeller สู่ Performance Chart ครอบคลุม Ns 400–3,600" loading="lazy"><figcaption>ภาพอธิบายหน้า 11: ออกแบบ Impeller สู่ Performance Chart ครอบคลุม Ns 400–3,600</figcaption></figure>
+<figure class="fig"><img src="img/impeller-design-performance-chart/p12.jpg" alt="ภาพอธิบายหน้า 12: ออกแบบ Impeller สู่ Performance Chart ครอบคลุม Ns 400–3,600" loading="lazy"><figcaption>ภาพอธิบายหน้า 12: ออกแบบ Impeller สู่ Performance Chart ครอบคลุม Ns 400–3,600</figcaption></figure>
+<figure class="fig"><img src="img/impeller-design-performance-chart/p13.jpg" alt="ภาพอธิบายหน้า 13: ออกแบบ Impeller สู่ Performance Chart ครอบคลุม Ns 400–3,600" loading="lazy"><figcaption>ภาพอธิบายหน้า 13: ออกแบบ Impeller สู่ Performance Chart ครอบคลุม Ns 400–3,600</figcaption></figure>
+<h2 id="h-คำถามที่พบบ่อย">คำถามที่พบบ่อย</h2>
+<h3>ข้อมูลออกแบบใบพัดชุดนี้ครอบคลุมค่า Ns และประเภทปั๊มใดบ้าง?</h3>
+<p>ข้อมูลออกแบบชุดนี้ครอบคลุมปั๊มที่มีค่า Ns ตั้งแต่ 400 ถึง 3,600 และใช้ได้กับใบพัดแบบเปิดและแบบปิด เรือนปั๊มแบบก้นหอยและแบบใบนำทาง ทั้งปั๊มใบพัดเดียวและหลายใบพัด รวมถึงปั๊มแนวตั้งและแนวนอน ตลอดจนใบพัดดูดทางเดียวและดูดสองทาง</p>
+<h3>ใบพัดแบบ Double-Suction ต้องใช้ค่า Ns และแฟกเตอร์ด้านทางส่งอย่างไร?</h3>
+<p>สำหรับด้านทางส่งให้ใช้ค่าแฟกเตอร์และค่า Ns ตามปกติ และห้ามหารค่าความเร็วจำเพาะด้วย √(2) เพราะจะทำให้ผลลัพธ์ด้านทางออกคลาดเคลื่อน ส่วนด้านทางดูดให้แบ่งอัตราการไหลเข้าและพื้นที่หน้าตัดตาใบพัดออกเป็น 2 ส่วนเท่าๆ กันสำหรับแต่ละข้างของแนวศูนย์กลางใบพัด</p>
+<h3>กราฟ NPSHR Prediction Chart ใช้ได้ในช่วงใดและต้องปรับค่าอย่างไรเมื่ออัตราการไหลเกิน 100% BEP?</h3>
+<p>กราฟนี้พัฒนาจากข้อมูลทดสอบปั๊มน้ำเย็นที่เกณฑ์การสูญเสียเฮด 3% และใช้ได้เฉพาะช่วงอัตราการไหล 50% ถึง 100% BEP ที่ขนาดใบพัดโตสุดเท่านั้น รวมทั้งห้ามประมาณค่านอกช่วงความเร็วที่แสดงบนกราฟ หากอัตราการไหลเกิน 100% BEP ให้คูณค่า NPSHR ที่อ่านได้ ณ 100% BEP ด้วยตัวคูณ 1.2 ที่ 110% BEP และ 1.6 ที่ 120% BEP ส่วนอัตราการไหลต่ำกว่า 50% BEP ให้ใช้ค่า NPSHR ที่คำนวณ ณ 50% BEP</p>
+<figure class="poster"><a href="img/impeller-design-performance-chart.jpg" target="_blank" rel="noopener"><img src="img/impeller-design-performance-chart.jpg" alt="โปสเตอร์สรุป: ออกแบบ Impeller สู่ Performance Chart ครอบคลุม Ns 400–3,600" loading="lazy"></a><figcaption>โปสเตอร์สรุปบทความ — คลิกเพื่อเปิดรูปเต็ม</figcaption></figure>
+<!-- /prose -->
+<div class="authorbox">
+<div class="av">ป</div>
+<div>
+<h4>ปฏิภาณ สุขเสงี่ยม</h4>
+<p>Product Manager — EPS, Siamraj Public Company Limited — เขียนจากงานเลือกปั๊มและแก้ปัญหาหน้างานจริง</p>
+</div></div>
+<div class="cta-art">
+<h3>ให้ทีมวิศวกรช่วยตรวจระบบคุณไหม</h3>
+<p>ส่งข้อมูลท่อดูด ระดับน้ำ และอัตราการไหลมาให้ทีมวิศวกร FlowCore ตรวจ NPSH กับจุดทำงานให้ — ตอบกลับภายในวันทำการ</p>
+<a class="btn-art" href="../index.html#contact">ขอใบเสนอราคา</a>
+<a class="alt" href="../selector.html">ลองเลือกปั๊มเอง</a>
+</div>
+<div class="tags"><span>Impeller</span><span>Performance Chart</span><span>Centrifugal Pump</span><span>Specific Speed</span><span>Double-Suction</span><span>Range Chart</span><span>เลือกปั๊ม &amp; Hydraulics</span></div>
+</article>
+<aside class="toc"><b>ในบทความนี้</b><a href="#h-1-ขอบเขตการใช้งานและตัวแปรหลักในการออกแบบ-impeller">1. ขอบเขตการใช้งานและตัวแปรหลักในการออกแบบ Impeller</a><a href="#h-2-กระบวนการคำนวณมิติหลักของ-impeller-และ-volute-9-ขั้นตอน">2. กระบวนการคำนวณมิติหลักของ Impeller และ Volute (9 ขั้นตอน)</a><a href="#h-3-การวางเลย์เอาต์และพัฒนาครีบใบพัด-plan-view-end-view-และ-va">3. การวางเลย์เอาต์และพัฒนาครีบใบพัด (Plan View, End View และ Vane Development)</a><a href="#h-4-ข้อเสนอแนะเชิงวิศวกรรมและข้อจำกัดด้านการหล่อขึ้นรูป">4. ข้อเสนอแนะเชิงวิศวกรรมและข้อจำกัดด้านการหล่อขึ้นรูป</a><a href="#h-5-การจัดทำ-performance-chart-range-chart-และมาตรฐานอุตสาหกรร">5. การจัดทำ Performance Chart (Range Chart) และมาตรฐานอุตสาหกรรม</a><a href="#h-ภาพอธิบาย-13-หน้า">ภาพอธิบาย 13 หน้า</a><a href="#h-คำถามที่พบบ่อย">คำถามที่พบบ่อย</a><div class="peers"><b>บทความในหมวดเดียวกัน</b><a href="pump-operating-efficiency.html">เพิ่มประสิทธิภาพปั๊มทั้งระบบ: จุดที่เสียไฟจริงและวิธีดึงกลับ</a><a href="hydraulic-selection-reliability.html">เลือกคุณสมบัติทางชลศาสตร์เพื่อยืดอายุปั๊ม: BEP, NPSH และสภาวะวิกฤต</a><a href="pump-system-lcc.html">LCC ของระบบปั๊ม: ทำไมปั๊มราคาถูกถึงแพงที่สุดเมื่อคิดทั้งอายุ</a><a href="pump-system-analysis-selection.html">วิเคราะห์ระบบท่อ 4 องค์ประกอบ ก่อนเลือก Centrifugal Pump ให้ตรง 7 ปัจจัย</a></div></aside>
+</div>
+<section class="related"><div class="wrap"><h2>บทความที่เกี่ยวข้อง</h2><div class="rel-grid"><a class="relcard" href="specific-speed-modeling-laws.html"><span>เลือกปั๊ม &amp; Hydraulics</span><b>ถอดรหัส Specific Speed ที่ 1 GPM/1 ft: ใช้ Affinity Law เลือก Impeller อย่างไร</b></a><a class="relcard" href="volute-multistage-casing-design.html"><span>เลือกปั๊ม &amp; Hydraulics</span><b>ออกแบบ Volute Casing ให้ Radial Load เหลือ 16% และหล่อง่ายขึ้น</b></a><a class="relcard" href="double-suction-side-suction-design.html"><span>เลือกปั๊ม &amp; Hydraulics</span><b>ออกแบบ Side-Suction Passage ปั๊ม Double-Suction ให้ NPSHR ต่ำ รับ 700–1,000 GPM</b></a></div></div></section>
+
+<footer>
+  <div class="wrap">
+    <div class="fbottom" style="border-top:1px solid var(--line);margin-top:40px;padding:22px 0;font-size:13px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px">
+      <span>© 2026 Siamraj Public Company Limited · FlowCore</span>
+      <span>ตัวเลขเส้นโค้งอ้างอิงจากผลทดสอบผู้ผลิต · ควรยืนยันด้วยโปรแกรมเลือกปั๊ม</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

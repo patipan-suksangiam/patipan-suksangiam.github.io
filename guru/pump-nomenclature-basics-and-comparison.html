@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>อ่าน Nomenclature ปั๊มให้ขาดใน 4 บท: Head, Cavitation และ Centrifugal vs PD Pump | Pump Guru — FlowCore</title>
+<meta name="description" content="สรุป Nomenclature ปั๊มจาก 4 บทความหลัก อธิบาย Vapor Pressure, Cavitation, Head และ Static Head พร้อมสูตรแปลงความดันเป็น Head ด้วยตัวคูณ 2.31 และเทียบ Centrifugal Pump กับ Positive Displacement (PD) Pump ให้เห็นภาพในระบบท่อ อ่านแล้วเลือกคำศัพท์และตีความอาการผิดปกติได้ถูกต้อง">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+<style>
+.art-hero{padding:44px 0 8px;background:linear-gradient(180deg,#F4F7F9 0%,#fff 100%);border-bottom:1px solid var(--line)}
+.art-hero .eyebrow{display:inline-block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--aqua);font-weight:600;margin-bottom:12px}
+.art-hero h1{font-size:clamp(26px,3.4vw,40px);line-height:1.28;max-width:900px;color:var(--navy)}
+.art-meta{display:flex;flex-wrap:wrap;gap:18px;margin-top:18px;font-size:13px;color:var(--muted)}
+.art-meta .pill{background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-weight:600;color:var(--navy)}
+.crumb{font-size:13px;color:var(--muted);padding:16px 0 0}
+.crumb a{color:var(--blue)}
+.art-wrap{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:48px;padding:36px 0 64px;align-items:start}
+@media(max-width:900px){.art-wrap{grid-template-columns:1fr;gap:24px} aside.toc{display:none}}
+article.prose{min-width:0;max-width:760px;font-size:16.5px}
+article.prose h2{margin:38px 0 14px;font-size:clamp(20px,2.2vw,26px);line-height:1.35;color:var(--navy);scroll-margin-top:90px}
+article.prose h3{margin:26px 0 10px;font-size:18px;color:var(--navy)}
+article.prose p{margin:0 0 16px}
+article.prose>p:first-of-type{font-size:17.5px;background:#F4F7F9;border-left:3px solid var(--aqua);padding:16px 20px;border-radius:0 4px 4px 0}
+article.prose ul,article.prose ol{margin:0 0 18px 22px}
+article.prose li{margin-bottom:8px}
+article.prose blockquote{margin:0 0 18px;padding:12px 18px;border-left:3px solid var(--blue-brand);background:#F4F7F9;color:#33475a}
+article.prose code{font-family:"IBM Plex Mono",monospace;font-size:.92em;background:#EEF3F7;padding:1px 6px;border-radius:3px}
+article.prose pre{background:#0F2233;color:#E8F0F6;padding:16px;border-radius:5px;overflow-x:auto;margin:0 0 18px}
+article.prose pre code{background:none;color:inherit;padding:0}
+.tblwrap{overflow-x:auto;max-width:100%;margin:0 0 22px;border:1px solid var(--line);border-radius:5px}
+article.prose table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:420px}
+article.prose th{background:var(--navy);color:#fff;text-align:left;padding:10px 14px;font-weight:600}
+article.prose td{padding:9px 14px;border-top:1px solid var(--line)}
+article.prose tbody tr:nth-child(even){background:#FAFCFD}
+aside.toc{position:sticky;top:96px;font-size:13.5px;border-left:1px solid var(--line);padding-left:18px}
+aside.toc b{display:block;margin-bottom:10px;color:var(--navy);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+aside.toc a{display:block;padding:5px 0;color:var(--muted);line-height:1.45;border-left:2px solid transparent;padding-left:10px;margin-left:-12px}
+aside.toc a:hover{color:var(--blue);border-left-color:var(--aqua)}
+.authorbox{margin:40px 0 0;padding:20px;border:1px solid var(--line);border-radius:6px;background:#fff;display:flex;gap:16px;align-items:flex-start}
+.authorbox .av{flex:0 0 52px;height:52px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:18px}
+.authorbox h4{font-size:15px;color:var(--navy);margin-bottom:4px}
+.authorbox p{font-size:13.5px;color:var(--muted);margin:0}
+.cta-art{margin:36px 0 0;padding:26px;border-radius:6px;background:var(--navy);color:#fff}
+.cta-art h3{color:#fff;margin:0 0 8px;font-size:20px}
+.cta-art p{color:#C9D6E2;font-size:14.5px;margin:0 0 16px}
+.cta-art .btn-art{display:inline-flex;align-items:center;height:42px;padding:0 20px;border-radius:4px;background:var(--aqua);color:#fff;font-weight:600;font-size:14.5px;margin-right:10px}
+.cta-art a.alt{color:#fff;text-decoration:underline;font-size:14.5px}
+.tags{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-size:12.5px;background:#EEF3F7;color:#33475a;border-radius:999px;padding:4px 12px}
+.art-band{background:#EEF3F7;border-bottom:1px solid var(--line);overflow:hidden}
+.art-band img{display:block;width:100%;height:clamp(190px,26vw,360px);object-fit:cover;object-position:center 18%}
+.poster{margin:40px 0 0;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fff}
+.poster img{display:block;width:100%;height:auto}
+.poster figcaption{font-size:13px;color:var(--muted);padding:10px 14px;border-top:1px solid var(--line);background:#FAFCFD}
+.fig{margin:0 0 22px}
+.fig img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:5px}
+.fig figcaption{font-size:13px;color:var(--muted);padding-top:8px}
+.peers{margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+.peers b{display:block;margin-bottom:8px;color:var(--navy);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.peers a{display:block;padding:4px 0;color:var(--muted);font-size:13px;line-height:1.45}
+.peers a:hover{color:var(--blue)}
+.related{padding:26px 0 10px;border-top:1px solid var(--line)}
+.related h2{font-size:clamp(19px,2.2vw,24px);color:var(--navy);margin:28px 0 16px}
+.rel-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.relcard{display:block;border:1px solid var(--line);border-radius:6px;background:#fff;padding:16px 18px;transition:border-color .18s,box-shadow .18s}
+.relcard span{display:block;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--aqua);font-weight:600;margin-bottom:6px}
+.relcard b{display:block;font-size:15px;line-height:1.45;color:var(--navy);font-weight:600}
+.relcard:hover{border-color:var(--blue-brand);box-shadow:0 6px 20px rgba(16,28,46,.08)}
+@media(max-width:640px){.rel-grid{grid-template-columns:1fr}}
+</style>
+<!-- calc-assets -->
+<!-- ai-layer:start (generated by scripts/build_ai_layer.py) -->
+<!-- AI/LLM layer: llms.txt · llms-full.txt · md/ · JSON-LD -->
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta name="author" content="Siamraj Public Company Limited">
+<link rel="alternate" type="text/markdown" href="../md/guru/pump-nomenclature-basics-and-comparison.md">
+<link rel="canonical" href="https://www.flowcore-waterpump.com/guru/pump-nomenclature-basics-and-comparison.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="FlowCore — Siamraj PLC">
+<meta property="og:title" content="อ่าน Nomenclature ปั๊มให้ขาดใน 4 บท: Head, Cavitation และ Centrifugal vs PD Pump | Pump Guru — FlowCore">
+<meta property="og:description" content="สรุป Nomenclature ปั๊มจาก 4 บทความหลัก อธิบาย Vapor Pressure, Cavitation, Head และ Static Head พร้อมสูตรแปลงความดันเป็น Head ด้วยตัวคูณ 2.31 และเทียบ Centrifugal Pump กับ Positive Displacement (PD) Pump ให้เห็นภาพในระบบท่อ อ่านแล้วเลือกคำศัพท์และตีความอาการผิดปกติได้ถูกต้อง">
+<meta property="og:url" content="https://www.flowcore-waterpump.com/guru/pump-nomenclature-basics-and-comparison.html">
+<meta property="og:image" content="https://www.flowcore-waterpump.com/guru/img/pump-nomenclature-basics-and-comparison.jpg">
+<meta name="twitter:image" content="https://www.flowcore-waterpump.com/guru/img/pump-nomenclature-basics-and-comparison.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="อ่าน Nomenclature ปั๊มให้ขาดใน 4 บท: Head, Cavitation และ Centrifugal vs PD Pump | Pump Guru — FlowCore">
+<meta name="twitter:description" content="สรุป Nomenclature ปั๊มจาก 4 บทความหลัก อธิบาย Vapor Pressure, Cavitation, Head และ Static Head พร้อมสูตรแปลงความดันเป็น Head ด้วยตัวคูณ 2.31 และเทียบ Centrifugal Pump กับ Positive Displacement (PD) Pump ให้เห็นภาพในระบบท่อ อ่านแล้วเลือกคำศัพท์และตีความอาการผิดปกติได้ถูกต้อง">
+<link rel="alternate" type="application/rss+xml" title="Pump Guru — FlowCore" href="https://www.flowcore-waterpump.com/feed.xml">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://www.flowcore-waterpump.com/#organization",
+   "name": "Siamraj Public Company Limited",
+   "alternateName": "FlowCore",
+   "email": "pump@siamrajplc.com",
+   "telephone": "02 743 5010",
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "289/9 Moo 10, Old Rain Way Road, Samrong, Phrapradaeng, Samutprakarn 10130",
+    "addressLocality": "Samut Prakan",
+    "addressCountry": "TH"
+   },
+   "contactPoint": {
+    "@type": "ContactPoint",
+    "telephone": "+66 2743 5010",
+    "contactType": "customer service",
+    "areaServed": "TH",
+    "availableLanguage": [
+     "th",
+     "en"
+    ]
+   },
+   "sameAs": [
+    "https://www.siamrajpump.com/",
+    "https://www.siamrajplc.com/",
+    "https://line.me/R/ti/p/@922hjfkh"
+   ],
+   "url": "https://www.flowcore-waterpump.com/"
+  },
+  {
+   "@type": "BlogPosting",
+   "headline": "อ่าน Nomenclature ปั๊มให้ขาดใน 4 บท: Head, Cavitation และ Centrifugal vs PD Pump",
+   "description": "สรุป Nomenclature ปั๊มจาก 4 บทความหลัก อธิบาย Vapor Pressure, Cavitation, Head และ Static Head พร้อมสูตรแปลงความดันเป็น Head ด้วยตัวคูณ 2.31 และเทียบ Centrifugal Pump กับ Positive Displacement (PD) Pump ให้เห็นภาพในระบบท่อ อ่านแล้วเลือกคำศัพท์และตีความอาการผิดปกติได้ถูกต้อง",
+   "inLanguage": "th-TH",
+   "datePublished": "2026-12-19",
+   "dateModified": "2026-12-19",
+   "author": {
+    "@type": "Person",
+    "name": "ปฏิภาณ สุขเสงี่ยม",
+    "jobTitle": "Product Manager — EPS, Siamraj Public Company Limited",
+    "worksFor": {
+     "@id": "https://www.flowcore-waterpump.com/#organization"
+    }
+   },
+   "publisher": {
+    "@id": "https://www.flowcore-waterpump.com/#organization"
+   },
+   "articleSection": "มาตรฐาน วัสดุ & ซีล",
+   "keywords": "Centrifugal Pump กับ Positive Displacement Pump ต่างกันอย่างไรในระบบท่อ",
+   "isPartOf": {
+    "@id": "https://www.flowcore-waterpump.com/guru/#blog"
+   },
+   "audience": {
+    "@type": "Audience",
+    "audienceType": "Thai engineers and maintenance technicians",
+    "geographicArea": {
+     "@type": "Country",
+     "name": "Thailand"
+    }
+   },
+   "about": [
+    {
+     "@type": "Thing",
+     "name": "Centrifugal pump"
+    },
+    {
+     "@type": "Thing",
+     "name": "Net positive suction head"
+    }
+   ],
+   "image": [
+    "https://www.flowcore-waterpump.com/guru/img/pump-nomenclature-basics-and-comparison.jpg"
+   ],
+   "@id": "https://www.flowcore-waterpump.com/guru/pump-nomenclature-basics-and-comparison.html#article",
+   "url": "https://www.flowcore-waterpump.com/guru/pump-nomenclature-basics-and-comparison.html",
+   "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://www.flowcore-waterpump.com/guru/pump-nomenclature-basics-and-comparison.html"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "inLanguage": "th-TH",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "NPSHA กับ NPSHR ต่างกันอย่างไร และต้องมี Safety Margin เท่าใด?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "NPSHA คือค่าความดันสัมบูรณ์ที่เหนือกว่า Vapor Pressure ณ หน้าแปลนทางดูด ขณะที่ NPSHR คือค่าความดันที่สูญเสียไปเมื่อของเหลวไหลจาก Suction Flange เข้าสู่ Impeller ตามมาตรฐาน Hydraulic Institute Standard 1.6 จุด NPSHR ของ Centrifugal Pump กำหนดที่จุด Head ลดลง 3% ณ อัตราการไหลคงที่ และระบบต้องมี NPSHA มากกว่า NPSHR พร้อม Safety Margin เพียงพอเสมอเพื่อป้องกัน Cavitation"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "สูตรแปลงความดันเป็น Head ของ Centrifugal Pump คืออะไร?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "เอกสารระบุว่า Head (ft) = (Pressure (psi) × 2.31)/(Specific Gravity) เพื่อแปลงความดันเป็นความสูงของลำของเหลวและใช้เปรียบเทียบกับของเหลวที่มีความหนาแน่นต่างกันได้ นอกจากนี้ Velocity Head ใช้ hv = V^2/2g โดย g = 32.2 ft/sec^2"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Centrifugal Pump และ Rotary Pump รับความหนืดได้ต่างกันอย่างไร?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "เอกสารระบุว่า Centrifugal Pump มีประสิทธิภาพและ Head/Flow ตกอย่างรวดเร็วเมื่อความหนืดสูง และปกติใช้งานได้ดีไม่เกิน ~3,000 SSU หรือ 600 cSt ขณะที่ Rotary Pump รับความหนืดสูงได้ดีมากถึง 100,000 SSU หรือสูงกว่า และความหนืดสูงช่วยลด Slip ภายใน"
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://www.flowcore-waterpump.com/index.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Pump Guru — อ่าน Nomenclature ปั๊มให้ขาดใน 4 บท: Head, Cavitation และ Centrifugal vs PD Pump",
+     "item": "https://www.flowcore-waterpump.com/guru/pump-nomenclature-basics-and-comparison.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<!-- ai-layer:end -->
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="../index.html"><img src="../flowcore-logo.png" alt="FlowCore"></a>
+    <nav class="nav-links">
+      <a href="../index.html#products">ผลิตภัณฑ์</a>
+      <a href="../selector.html">โปรแกรมเลือกปั๊ม</a>
+      <a href="../tdh.html">คำนวณ TDH</a>
+      <a href="index.html">Pump Guru</a>
+      <a href="calculators.html">เครื่องมือคำนวณ</a>
+      <a href="../index.html#contact">ติดต่อ</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-ghost" href="../index.html#contact">ขอใบเสนอราคา</a>
+      <a class="btn btn-primary" href="../selector.html">เลือกปั๊ม</a>
+    </div>
+  </div>
+</header>
+
+<div class="art-hero"><div class="wrap">
+<div class="crumb"><a href="../index.html">หน้าแรก</a> › <a href="index.html">Pump Guru</a> › <a href="index.html#c-standard">มาตรฐาน วัสดุ &amp; ซีล</a></div>
+<span class="eyebrow" style="margin-top:18px">มาตรฐาน วัสดุ &amp; ซีล</span>
+<h1>อ่าน Nomenclature ปั๊มให้ขาดใน 4 บท: Head, Cavitation และ Centrifugal vs PD Pump</h1>
+<div class="art-meta">
+<span class="pill">มาตรฐาน วัสดุ &amp; ซีล</span>
+<span>อ่านประมาณ 20 นาที</span>
+<span>โดย ปฏิภาณ สุขเสงี่ยม</span>
+<span>ปรับปรุง 2026-12-19</span>
+</div>
+</div></div>
+
+<div class="wrap art-wrap">
+<article class="prose">
+<blockquote><strong>ข้อแนะนำการใช้งานและคำศัพท์เฉพาะ (Terminology Note):</strong> เอกสารฉบับนี้คงคำศัพท์เฉพาะทางวิศวกรรม ชื่ออุปกรณ์ และพารามิเตอร์ทางเทคนิคเป็นภาษาอังกฤษแบบทับศัพท์ (เช่น <em>Mechanical Seal</em>, <em>Centrifugal Pump</em>, <em>Positive Displacement (PD) Pump</em>, <em>NPSH</em>, <em>Cavitation</em>, <em>Impeller</em>, <em>Volute</em>) เพื่อความถูกต้องในการสื่อสารและตรงตามมาตรฐานคู่มือต้นฉบับ</blockquote>
+<p>เอกสารสรุปเนื้อหาจากชุดคู่มือ <em>The Pump Handbook Series</em> ครอบคลุมบทความหลัก 4 เรื่อง ได้แก่:</p>
+<ol><li><em>Nomenclature and Definitions</em> (<em>CENTRIFUGAL PUMPS HANDBOOK</em>)</li><li><em>Centrifugal and Positive Displacement Pumps in the Operating System</em> (<em>CENTRIFUGAL PUMPS HANDBOOK</em> / <em>Positive Displacement Pumps</em>)</li><li><em>A Review of Positive Displacement Pumps</em> และบทความพื้นฐานกลุ่ม <em>Rotary / Reciprocating Pumps</em> (<em>Positive Displacement Pumps</em>)</li><li><em>Fluid and Material Basics</em> (<em>Pump Maintenance and Reliability</em>)</li></ol>
+<hr>
+<h2 id="h-1-nomenclature-definitions-คำศัพท์และนิยามพื้นฐาน">1. Nomenclature &amp; Definitions (คำศัพท์และนิยามพื้นฐาน)</h2>
+<h3>1.1 Vapor Pressure และ Cavitation</h3>
+<ul><li><strong>Vapor Pressure:</strong> ความดันสัมบูรณ์ (Absolute Pressure, <code>psia = psig + Atmospheric Pressure</code>) ที่ทำให้ของเหลว ณ อุณหภูมิหนึ่งๆ เริ่มเดือดหรือเปลี่ยนสถานะเป็นไอ (Flash to a gas)</li><li><strong>Pure Liquid vs. Solution:</strong> ของเหลวที่มีก๊าซหรืออากาศละลายอยู่ (Solution) จะมี Vapor Pressure สูงกว่าของเหลวบริสุทธิ์ และเดือดที่อุณหภูมิต่ำกว่า</li><li><strong>Cavitation:</strong> ปรากฏการณ์ที่ความดันของของเหลวในท่อดูด (Suction Line) หรือทางเข้า Pump ลดลงต่ำกว่า Vapor Pressure จนเกิดฟองไอ (Flashing) เมื่อฟองไอเหล่านี้เคลื่อนที่เข้าสู่บริเวณที่มีความดันสูงขึ้น (บริเวณ Impeller Eye ถัดจากปลายใบพัด/Vane Tips) ฟองไอจะยุบตัวลงอย่างรุนแรง (<strong>Implosion</strong>)</li><li><strong>ผลกระทบ:</strong> เกิดเสียงดังคล้ายสูบกรวดหิน (Gravel noise), การสั่นสะเทือน (Vibration) สูง, ความเสียหายแบบ Pitting บน Impeller, <strong>Bearing Failure</strong>, <strong>Shaft Breakage</strong> และ <strong>Mechanical Seal Leakage</strong></li></ul>
+<h3>1.2 Head, Static Head และ Dynamic Head</h3>
+<p>ในระบบ Centrifugal Pump นิยมแปลงความดันเป็นความสูงของลำของเหลวที่เรียกว่า <strong>Head</strong> (หน่วยฟุต) เพื่อให้เปรียบเทียบกับของเหลวที่มีความหนาแน่นต่างกันได้:</p>
+<pre><code>Head (ft) = (Pressure (psi) × 2.31)/(Specific Gravity)</code></pre>
+<h4>นิยามด้าน Static System</h4>
+<ul><li><strong>Total Static Head:</strong> ระยะแนวดิ่งระหว่างผิวน้ำฝั่งดูด (Suction Source) ถึงผิวน้ำฝั่งส่ง (Discharge Surface)</li><li><strong>Static Discharge Head:</strong> ระยะแนวดิ่งจากแนวกึ่งกลางท่อดูด (Centerline of Suction Nozzle) ขึ้นไปยังผิวน้ำฝั่งส่ง</li><li><strong>Static Suction Head:</strong> ใช้เมื่อระดับของเหลวฝั่งดูดอยู่ <strong>สูงกว่า</strong> ตัว Pump (วัดจาก Suction Nozzle Centerline ขึ้นไปถึงผิวของเหลวฝั่งดูด)</li><li><strong>Static Suction Lift:</strong> ใช้เมื่อระดับของเหลวฝั่งดูดอยู่ <strong>ต่ำกว่า</strong> ตัว Pump (วัดจาก Suction Nozzle Centerline ลงไปถึงผิวของเหลวฝั่งดูด)</li></ul>
+<h4>นิยามด้าน Dynamic System</h4>
+<ul><li><strong>Velocity Head (<code>hv</code>):</strong> พลังงานจลน์ของของเหลวที่เคลื่อนที่ด้วยความเร็ว <code>V</code> (ft/sec) โดย <code>hv = V^2/2g</code> (<code>g = 32.2 ft/sec^2</code>)</li><li><strong>Friction Head:</strong> Head ที่ใช้เอาชนะแรงเสียดทานในท่อ, Valve และ Fittings ต่างๆ</li><li><strong>Pressure Head:</strong> ความดันในถังหรือภาชนะฝั่ง Suction หรือ Discharge เมื่อแปลงเป็นหน่วยฟุตของเหลว</li><li><strong>Total Dynamic Discharge Head:</strong> Static Discharge Head + Velocity Head ที่ Discharge Flange + Total Friction Head ฝั่งส่ง</li><li><strong>Total Dynamic Suction Lift:</strong> Static Suction Lift - Velocity Head ที่ Suction Flange + Total Friction Head ฝั่งดูด</li><li><strong>Total Dynamic Head (TDH):</strong></li><li>กรณีแหล่งจ่ายอยู่สูงกว่า Pump: <code>Total Dynamic Discharge Head - Total Dynamic Suction Head</code></li><li>กรณีแหล่งจ่ายอยู่ต่ำกว่า Pump: <code>Total Dynamic Discharge Head + Total Dynamic Suction Lift</code></li></ul>
+<h3>1.3 Net Positive Suction Head (NPSH)</h3>
+<ul><li><strong>NPSHA (NPSH Available):</strong> ค่าความดันสัมบูรณ์ที่เหนือกว่า Vapor Pressure ของของเหลว ณ หน้าแปลนทางดูด (Suction Flange) อ้างอิงที่ระดับ Centerline ของ Pump หรือ Impeller Eye (ขึ้นอยู่กับการออกแบบระบบท่อดูดและระดับถัง)</li><li><strong>NPSHR (NPSH Required):</strong> ค่าความดันที่สูญเสียไปเมื่อของเหลวไหลจาก Suction Flange ผ่านเข้าสู่ Impeller (เนื่องจาก Friction และ Turbulence) กำหนดจากการทดสอบของโรงงานผู้ผลิต โดยมาตรฐาน <strong>Hydraulic Institute Standard 1.6</strong> กำหนดจุด NPSHR ของ Centrifugal Pump ที่จุดที่ Head ลดลง <strong>3%</strong> ณ อัตราการไหลคงที่</li><li><strong>หลักเกณฑ์ความปลอดภัย:</strong> ค่า <code>NPSHA</code> ของระบบต้องมากกว่า <code>NPSHR</code> ของ Pump โดยมี Safety Margin เพียงพอเสมอ เพื่อป้องกัน Cavitation</li></ul>
+<hr>
+<h2 id="h-2-centrifugal-pump-vs-positive-displacement-pd-pump-ในระบบปฏ">2. Centrifugal Pump vs. Positive Displacement (PD) Pump ในระบบปฏิบัติการ</h2>
+<p>ความแตกต่างสำคัญที่สุดระหว่าง Pump ทั้งสองประเภทคือ <strong>ลักษณะการตอบสนองต่อ Back Pressure ของระบบ</strong></p>
+<div class="tblwrap"><table><thead><tr><th>หัวข้อเปรียบเทียบ</th><th>Centrifugal Pump (Kinetic)</th><th>Positive Displacement (PD) Pump</th></tr></thead><tbody><tr><td><strong>หลักการทำงาน</strong></td><td>ใช้ Impeller เพิ่มความเร็ว (Velocity) แล้วแปลงเป็นความดัน (Pressure Energy) ผ่าน Volute/Casing</td><td>กักเก็บของเหลวเป็นปริมาตรคงที่ในแต่ละรอบการทำงาน แล้วดันเข้าสู่ระบบโดยตรง (Mechanical Displacement)</td></tr><tr><td><strong>ผลกระทบของ Back Pressure</strong></td><td>เมื่อ Back Pressure เพิ่มขึ้น อัตราการไหล (Capacity) จะ <strong>ลดลง</strong> ตาม Pump Curve</td><td>ส่งอัตราการไหลค่อนข้าง <strong>คงที่</strong> ไม่ขึ้นกับ Back Pressure (ขึ้นอยู่กับ Design และความเร็วรอบเป็นหลัก)</td></tr><tr><td><strong>การควบคุมการไหล</strong></td><td>ใช้ Control Valve (Throttling) หรือปรับความเร็วรอบ (VFD)</td><td>ปรับความเร็วรอบ (Speed) หรือเปลี่ยนขนาด/ระยะชัก; หากปิดวาล์วฝั่งส่งความดันจะพุ่งสูงไม่จำกัด</td></tr><tr><td><strong>ความจำเป็นของ Relief Valve</strong></td><td>มักไม่จำเป็น (เนื่องจาก Shutoff Pressure ค่อนข้างต่ำ)</td><td><strong>จำเป็นอย่างยิ่ง</strong> ต้องติดตั้ง Full-Capacity Pressure Relief Valve ก่อนถึงวาล์วตัวแรกฝั่ง Discharge</td></tr><tr><td><strong>ความสามารถในการรับความหนืด</strong></td><td>ประสิทธิภาพและ Head/Flow ตกอย่างรวดเร็วเมื่อความหนืดสูง (ปกติใช้งานได้ดีไม่เกิน ~3,000 SSU / 600 cSt)</td><td>รับความหนืดสูงได้ดีมาก (Rotary Pump รับได้ถึง 100,000 SSU หรือสูงกว่า) และความหนืดสูงช่วยลด Slip ภายใน</td></tr><tr><td><strong>มาตรฐานการวัด NPSH (HI)</strong></td><td>ใช้ <strong>3% Head Reduction</strong></td><td>Rotary Pump ใช้ <strong>5% Flow Reduction</strong> (นิยมเรียก <strong>NPIP</strong>); Reciprocating Pump ใช้ <strong>3% Flow Reduction</strong></td></tr></tbody></table></div>
+<h3>2.1 Pump Performance Curve vs. System Curve (สำหรับ Centrifugal Pump)</h3>
+<ul><li><strong>Pump Curve:</strong> แสดงความสัมพันธ์ระหว่าง Head (H) และ Capacity (Q) โดยที่ Capacity เพิ่มขึ้น Head จะลดลง และที่จุด Zero Flow (Shutoff) จะได้ Head สูงสุด</li><li><strong>System Curve:</strong> แสดงความต้องการ Head ของระบบ ณ อัตราการไหลต่างๆ ประกอบด้วย 3 ส่วน:</li><li><strong>Static Head</strong> (ค่าคงที่ตามความสูงระดับของเหลว)</li><li><strong>Friction Head</strong> (แปรผันตามกำลังสองของอัตราการไหล)</li><li><strong>Velocity Head</strong> (มักมีค่าน้อยและอาจละเลยได้ในระบบทั่วไป)</li><li><strong>Operating Point:</strong> จุดตัด <code>(H, Q)</code> ระหว่าง Pump Curve และ System Curve คือจุดทำงานจริงของ Pump</li><li><strong>สาเหตุที่จุดทำงานเปลี่ยนแปลง:</strong> เกิดขึ้นได้จาก 2 ทางเท่านั้น:</li><li><strong>Pump Curve เปลี่ยน:</strong> Impeller สึกหรอ, ความเร็วรอบเปลี่ยน, ขนาดเส้นผ่านศูนย์กลาง Impeller เปลี่ยน, หรือความหนืดของของเหลวเปลี่ยน</li><li><strong>System Curve เปลี่ยน:</strong> Static Head เปลี่ยน (เช่น ระดับน้ำในถังลดลง) หรือ Friction Head เปลี่ยน (เช่น ปรับเปิด-ปิด Valve หรือ Strainer อุดตัน) — <em>การเปลี่ยนแปลงอย่างกะทันหันมักเกิดจาก System Curve</em></li></ul>
+<hr>
+<h2 id="h-3-เจาะลึก-positive-displacement-pd-pumps">3. เจาะลึก Positive Displacement (PD) Pumps</h2>
+<p>PD Pump แบ่งออกเป็น 2 กลุ่มหลัก ได้แก่ <strong>Rotary Pumps</strong> และ <strong>Reciprocating Pumps</strong></p>
+<h3>3.1 Rotary Pumps</h3>
+<p>อาศัยการหมุนของชิ้นส่วนภายในที่สวมพอดีกับ Casing เพื่อสร้างโพรง (Cavity) พาของเหลวจากฝั่ง Suction ไปยัง Discharge อย่างต่อเนื่อง ทำให้ได้การไหลที่ราบเรียบแทบไม่มี Pulsation</p>
+<ul><li><strong>ประเภทหลักและช่วงการใช้งานทั่วไป (Industrial Hydraulic Range):</strong></li><li><strong>Gear Pump:</strong> สูงสุด ~1,200 gpm / 500 psi</li><li><strong>Lobe Pump:</strong> สูงสุด ~1,200 gpm / 500 psi</li><li><strong>Progressing Cavity (PC) Pump:</strong> สูงสุด ~1,000 gpm / 1,000 psi (โดดเด่นด้านงานหนืดสูง, มีกากตะกอน, และของเหลวที่ไวต่อแรงเฉือน/Shear-sensitive)</li><li><strong>Three-Screw Pump:</strong> สูงสุด ~1,000 gpm / 500 psi</li><li><strong>Two-Screw Pump:</strong> สูงสุด ~9,000 gpm / 1,500 psi (รับความหนืดได้สูงมาก)</li><li><strong>Vane Pump:</strong> สูงสุด ~1,000 gpm / 150 psi</li><li><strong>Peristaltic Pump:</strong> ใช้ท่อยืดหยุ่นในการรีดของเหลว เหมาะกับสารเคมีอันตรายหรือของเหลวที่มีอนุภาค</li><li><strong>Slippage และ Crossover Point:</strong> ช่องว่าง (Clearance) สำหรับหล่อลื่นชิ้นส่วนหมุนทำให้เกิดการรั่วไหลย้อนกลับ (<strong>Slip</strong>) จากด้านความดันสูงไปต่ำ เมื่อของเหลวหนืดขึ้น Slip จะลดลง ส่งผลให้ Rotary Pump มีประสิทธิภาพสูงกว่า Centrifugal Pump ที่ความหนืดสูง (จุดตัด <strong>Crossover Point</strong> มักอยู่ที่ประมาณ <strong>700–1,000 SSU</strong>)</li><li><strong>ตัวชี้วัดประสิทธิภาพของ Rotary Pump</strong> (ไม่มีจุด BEP เดียวเหมือน Centrifugal Pump):</li><li><strong>Volumetric Efficiency (<code>Evol</code>):</strong> <code>Qactual/Qtheo = (Qtheo - Qslip)/Qtheo</code> (บ่งชี้การสึกหรอภายใน)</li><li><strong>Mechanical Efficiency (<code>Emech</code>):</strong> <code>Ptheo/Pactual</code></li><li><strong>Overall Efficiency (<code>Eoverall</code>):</strong> <code>Evol × Emech</code></li></ul>
+<h3>3.2 Reciprocating Pumps</h3>
+<p>อาศัยการเคลื่อนที่ชักกลับไปกลับมาของ <strong>Piston</strong>, <strong>Plunger</strong>, หรือ <strong>Diaphragm</strong> ร่วมกับ <strong>Check Valves</strong> (Suction/Discharge)</p>
+<ul><li><strong>ประเภทหลัก:</strong></li><li><strong>Piston / Plunger Pump:</strong> เหมาะกับงานแรงดันสูงมาก (High Pressure)</li><li><strong>Diaphragm Pump (Mechanically / Hydraulically Actuated):</strong> ใช้แผ่น Diaphragm กั้นของเหลวออกจากส่วนขับเคลื่อน จึงไม่มี Dynamic Seal (ช่วยลดการรั่วไหลของสารอันตราย)</li><li><strong>Air-Operated Double-Diaphragm (AODD) Pump:</strong> ขับเคลื่อนด้วยลมอัด (Quasi-PD Pump) ทนทานต่อการทำงานแบบ Dry Running, Self-Priming และปรับอัตราการไหลได้ง่าย</li><li><strong>Metering / Controlled-Volume Pump:</strong> ใช้สำหรับฉีดจ่ายสารเคมีที่ต้องการความแม่นยำสูงมาก (Steady-state accuracy <code>≤ 1%</code>)</li><li><strong>ข้อควรระวัง (Pulsation &amp; Acceleration Head):</strong> การดูดและอัดเป็นจังหวะทำให้ของเหลวในท่อหยุดนิ่งแล้วเร่งความเร็วสลับกัน เกิดแรงกระเพื่อม (<strong>Pulsation</strong>) และ <strong>Acceleration / Inertia Pressure</strong> จึงมักต้องติดตั้ง <strong>Pulsation Dampener</strong> และ <strong>Suction Stabilizer</strong></li></ul>
+<hr>
+<h2 id="h-4-fluid-material-basics-พื้นฐานของไหลและวัสดุ">4. Fluid &amp; Material Basics (พื้นฐานของไหลและวัสดุ)</h2>
+<h3>4.1 คุณสมบัติของไหล (Fluid Properties)</h3>
+<ul><li><strong>Viscosity (ความหนืด):</strong></li><li><strong>Dynamic / Absolute Viscosity:</strong> วัดในหน่วย Centipoise (<code>cP</code>)</li><li><strong>Kinematic Viscosity:</strong> วัดในหน่วย Centistokes (<code>cSt</code>) หรือ <code>SSU</code> (<code>Kinematic Viscosity = (Absolute Viscosity)/(Mass Density)</code>)</li><li><strong>พฤติกรรมความหนืด (Newtonian vs. Non-Newtonian):</strong></li><li><strong>Newtonian Fluids:</strong> ความหนืดคงที่ไม่ขึ้นกับแรงเฉือน (Shear Rate) เช่น น้ำ, น้ำมัน</li><li><strong>Non-Newtonian Fluids:</strong> ความสัมพันธ์ระหว่าง Shear Rate และ Shear Stress ไม่เป็นเชิงเส้น แบ่งเป็น 4 กลุ่ม:</li><li><em>Bingham-plastic:</em> ไม่ไหลจนกว่าจะถึงค่า Shear Stress เริ่มต้น จากนั้นความหนืดจะลดลงเมื่อ Shear Rate เพิ่มขึ้น (เช่น Slurry, ซอสมะเขือเทศ)</li><li><em>Dilatant:</em> ความหนืด <strong>เพิ่มขึ้น</strong> เมื่อ Shear Rate เพิ่มขึ้น (เช่น น้ำแป้ง, Clay Slurry)</li><li><em>Pseudo-plastic:</em> คล้าย Bingham-plastic แต่ไม่มีจุด Yield Stress ที่ชัดเจน (เช่น Emulsions)</li><li><em>Thixotropic:</em> ความหนืด <strong>ลดลง</strong> ถึงระดับต่ำสุดเมื่อ Shear Rate เพิ่มขึ้น และขึ้นอยู่กับประวัติการเฉือนก่อนหน้า (เช่น สี, ยางมะตอย, กากน้ำตาล, Drilling Mud)</li><li><strong>การจำแนกกลุ่มของเหลวสำหรับงาน Sealing:</strong> ควรพิจารณาปัจจัยเพิ่มเติม เช่น ของเหลวที่ไวต่ออุณหภูมิ/ความดัน (Flashing Hydrocarbons), ของเหลวที่ตกผลึก (Crystallizing), ของเหลวที่ก่อตัวเป็นฟิล์ม/คราบโค้ก, ของเหลวที่สร้างอนุภาคแม่เหล็ก (Magnetite ในระบบน้ำร้อน), ของเหลวที่ไม่มีคุณสมบัติหล่อลื่น (Non-lubricating), ก๊าซแห้ง และ Slurry</li></ul>
+<h3>4.2 การแยกแยะ Erosion vs. Corrosion</h3>
+<p>การวิเคราะห์สาเหตุความเสียหายของชิ้นส่วน Pump ต้องแยกความแตกต่างระหว่างกลไกทั้งสองให้ชัดเจน:</p>
+<ul><li><strong>Erosion:</strong> เกิดจากอนุภาคของแข็ง (Solids), ความเร็วของไหลสูง, หรือการยุบตัวของฟองไอ (<strong>Cavitation</strong>) ลักษณะหลุมบนผิวโลหะจะมี <strong>ขอบเรียบโค้งมน (Smooth edges)</strong></li><li><strong>Corrosion:</strong> เกิดจากปฏิกิริยาทางเคมีระหว่างของเหลวกับวัสดุ ลักษณะหลุมบนผิวโลหะจะมี <strong>ขอบคมและไม่สม่ำเสมอ (Sharp, irregular edges)</strong></li></ul>
+<h4>ประเภทของ Corrosion ที่พบบ่อย</h4>
+<ol><li><strong>Uniform Corrosion:</strong> การกัดกร่อนสม่ำเสมอทั่วพื้นผิว (คาดการณ์อายุการใช้งานจาก Corrosion Chart ได้)</li><li><strong>Pitting Corrosion:</strong> การกัดกร่อนเฉพาะจุดเมื่อฟิล์มป้องกันผิวถูกทำลาย เกิดเป็นหลุมลึกขอบคม</li><li><strong>Stress Corrosion Cracking (SCC):</strong> การแตกร้าวเฉพาะจุดจากความเค้น (Load/Residual Stress) ร่วมกับสภาพแวดล้อม เช่น Austenitic Stainless Steel ที่สัมผัส Chloride อิสระ</li><li><strong>Intergranular Corrosion:</strong> การเสื่อมสภาพตามขอบเกรนของโลหะ มักเกิดในงานหล่อหรือบริเวณแนวเชื่อม (Heat-Affected Zone)</li><li><strong>Fretting Corrosion:</strong> เกิดจากการเสียดสีระดับไมโครระหว่างผิวโลหะสองชิ้นจนเกิดอนุภาคออกไซด์และหลุดร่อน</li><li><strong>Galvanic Corrosion:</strong> ปฏิกิริยาไฟฟ้าเคมีเมื่อโลหะต่างชนิดสัมผัสกันในสารละลายอิเล็กโทรไลต์ (โลหะที่ Noble น้อยกว่า/Anode จะผุกร่อนเร็วขึ้น)</li><li><strong>Crevice Corrosion:</strong> การกัดกร่อนในซอกมุมหรือรอยต่อแคบๆ ที่มีสารเคมีขังตัวนิ่ง (Stagnant solution)</li></ol>
+<h3>4.3 Pump Materials of Construction (วัสดุสร้าง Pump)</h3>
+<p>การเลือกวัสดุต้องสมดุลระหว่างความต้านทานการกัดกร่อน การสึกหรอ อุณหภูมิ ความแข็งแรง และต้นทุน:</p>
+<ul><li><strong>Metallic Materials:</strong></li><li><em>กลุ่มเหล็กและเหล็กหล่อ:</em> Cast Iron, Ductile Iron, Carbon &amp; Low Alloy Steels (1018, 4140, 4130), Chrome Steels (11%, 12%, 13%)</li><li><em>กลุ่มทองแดง:</em> Bronze</li><li><em>Stainless Steels:</em> Martensitic (400 series), Precipitation Hardening (17-4 PH, 15-5 PH), Austenitic (300 series, Alloy 20, Nitronic), Duplex (CD4MCU)</li><li><em>Exotic Alloys:</em> Nickel, Hastelloy, Titanium, Monel, Tantalum, Zirconium</li><li><strong>Non-Metallic Materials (Solid หรือ Lined บน Carbon Steel):</strong></li><li>Polypropylene, PVDF (<code>Kynar</code>), PPS (<code>Ryton</code>), Polyethylene, Fiberglass, High Silicon</li><li><strong>Lining Materials:</strong></li><li><code>Teflon</code> (PTFE), Glass, Ceramic, และ Rubber Compounds (Neoprene, <code>Viton</code>, EPDM, Buna)</li><li><strong>Positive Material Identification (PMI):</strong> ก่อนดำเนินการซ่อมบำรุงชิ้นส่วน Pump ควรตรวจสอบชนิดวัสดุด้วยเครื่องวิเคราะห์แบบไม่ทำลาย (Non-destructive testing) หรือชุดทดสอบทางเคมี เพื่อป้องกันการใช้วัสดุผิดประเภท</li></ul>
+<h2 id="h-คำถามที่พบบ่อย">คำถามที่พบบ่อย</h2>
+<h3>NPSHA กับ NPSHR ต่างกันอย่างไร และต้องมี Safety Margin เท่าใด?</h3>
+<p>NPSHA คือค่าความดันสัมบูรณ์ที่เหนือกว่า Vapor Pressure ณ หน้าแปลนทางดูด ขณะที่ NPSHR คือค่าความดันที่สูญเสียไปเมื่อของเหลวไหลจาก Suction Flange เข้าสู่ Impeller ตามมาตรฐาน Hydraulic Institute Standard 1.6 จุด NPSHR ของ Centrifugal Pump กำหนดที่จุด Head ลดลง 3% ณ อัตราการไหลคงที่ และระบบต้องมี NPSHA มากกว่า NPSHR พร้อม Safety Margin เพียงพอเสมอเพื่อป้องกัน Cavitation</p>
+<h3>สูตรแปลงความดันเป็น Head ของ Centrifugal Pump คืออะไร?</h3>
+<p>เอกสารระบุว่า Head (ft) = (Pressure (psi) × 2.31)/(Specific Gravity) เพื่อแปลงความดันเป็นความสูงของลำของเหลวและใช้เปรียบเทียบกับของเหลวที่มีความหนาแน่นต่างกันได้ นอกจากนี้ Velocity Head ใช้ hv = V^2/2g โดย g = 32.2 ft/sec^2</p>
+<h3>Centrifugal Pump และ Rotary Pump รับความหนืดได้ต่างกันอย่างไร?</h3>
+<p>เอกสารระบุว่า Centrifugal Pump มีประสิทธิภาพและ Head/Flow ตกอย่างรวดเร็วเมื่อความหนืดสูง และปกติใช้งานได้ดีไม่เกิน ~3,000 SSU หรือ 600 cSt ขณะที่ Rotary Pump รับความหนืดสูงได้ดีมากถึง 100,000 SSU หรือสูงกว่า และความหนืดสูงช่วยลด Slip ภายใน</p>
+<figure class="poster"><a href="img/pump-nomenclature-basics-and-comparison.jpg" target="_blank" rel="noopener"><img src="img/pump-nomenclature-basics-and-comparison.jpg" alt="โปสเตอร์สรุป: อ่าน Nomenclature ปั๊มให้ขาดใน 4 บท: Head, Cavitation และ Centrifugal vs PD Pump" loading="lazy"></a><figcaption>โปสเตอร์สรุปบทความ — คลิกเพื่อเปิดรูปเต็ม</figcaption></figure>
+<!-- /prose -->
+<div class="authorbox">
+<div class="av">ป</div>
+<div>
+<h4>ปฏิภาณ สุขเสงี่ยม</h4>
+<p>Product Manager — EPS, Siamraj Public Company Limited — เขียนจากงานเลือกปั๊มและแก้ปัญหาหน้างานจริง</p>
+</div></div>
+<div class="cta-art">
+<h3>ให้ทีมวิศวกรช่วยตรวจระบบคุณไหม</h3>
+<p>ส่งข้อมูลท่อดูด ระดับน้ำ และอัตราการไหลมาให้ทีมวิศวกร FlowCore ตรวจ NPSH กับจุดทำงานให้ — ตอบกลับภายในวันทำการ</p>
+<a class="btn-art" href="../index.html#contact">ขอใบเสนอราคา</a>
+<a class="alt" href="../selector.html">ลองเลือกปั๊มเอง</a>
+</div>
+<div class="tags"><span>Pump Nomenclature</span><span>Centrifugal Pump</span><span>Positive Displacement Pump</span><span>Cavitation</span><span>Vapor Pressure</span><span>Head</span><span>Static Head</span><span>มาตรฐาน วัสดุ &amp; ซีล</span></div>
+</article>
+<aside class="toc"><b>ในบทความนี้</b><a href="#h-1-nomenclature-definitions-คำศัพท์และนิยามพื้นฐาน">1. Nomenclature &amp; Definitions (คำศัพท์และนิยามพื้นฐาน)</a><a href="#h-2-centrifugal-pump-vs-positive-displacement-pd-pump-ในระบบปฏ">2. Centrifugal Pump vs. Positive Displacement (PD) Pump ในระบบปฏิบัติการ</a><a href="#h-3-เจาะลึก-positive-displacement-pd-pumps">3. เจาะลึก Positive Displacement (PD) Pumps</a><a href="#h-4-fluid-material-basics-พื้นฐานของไหลและวัสดุ">4. Fluid &amp; Material Basics (พื้นฐานของไหลและวัสดุ)</a><a href="#h-คำถามที่พบบ่อย">คำถามที่พบบ่อย</a><div class="peers"><b>บทความในหมวดเดียวกัน</b><a href="mechanical-seal-api-plans.html">Mechanical Seal รั่วเพราะอะไร: API Plan 11/13/32/52/53/62 และภาพอธิบาย 12 หน้า</a><a href="mechanical-seal-selection-application.html">เลือก Mechanical Seal ให้ Centrifugal Pump: ชนิด Seal วัสดุ Seal Face และ API Plan 23/32/52</a><a href="pump-types-materials-reliability.html">ชนิดปั๊มและวัสดุตามงานเฉพาะทาง: API 610 vs ANSI B73.1 และ LCC ที่ CapEx ไม่ใช่ตัวตัดสิน</a><a href="pump-specification-procurement.html">จัดทำสเปกและจัดซื้อ Centrifugal Pump: เอกสารที่ต้องคุมและเกณฑ์ตรวจรับ</a></div></aside>
+</div>
+<section class="related"><div class="wrap"><h2>บทความที่เกี่ยวข้อง</h2><div class="rel-grid"><a class="relcard" href="mechanical-seal-api-plans.html"><span>มาตรฐาน วัสดุ &amp; ซีล</span><b>Mechanical Seal รั่วเพราะอะไร: API Plan 11/13/32/52/53/62 และภาพอธิบาย 12 หน้า</b></a><a class="relcard" href="pump-pressure-ratings-and-oversizing.html"><span>มาตรฐาน วัสดุ &amp; ซีล</span><b>แรงดัน MAWP Casing ปั๊มถึง 14,000 psig: เลือก Radially หรือ Axially Split อย่างไรไม่ให้ Oversizing</b></a><a class="relcard" href="fire-pump-systems-design-and-specifications.html"><span>มาตรฐาน วัสดุ &amp; ซีล</span><b>ออกแบบ Fire Pump Systems ให้เดินจนพังได้อย่างไร: เช็ก 150% Flow และ 140% Shut-off Head</b></a></div></div></section>
+
+<footer>
+  <div class="wrap">
+    <div class="fbottom" style="border-top:1px solid var(--line);margin-top:40px;padding:22px 0;font-size:13px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px">
+      <span>© 2026 Siamraj Public Company Limited · FlowCore</span>
+      <span>ตัวเลขเส้นโค้งอ้างอิงจากผลทดสอบผู้ผลิต · ควรยืนยันด้วยโปรแกรมเลือกปั๊ม</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

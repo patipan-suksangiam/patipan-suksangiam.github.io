@@ -85,14 +85,50 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://www.flowcore-waterpump.com/guru/chemical-pumps.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://www.flowcore-waterpump.com/guru/coupling-shaft-fit-balancing.html</loc>
     <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://www.flowcore-waterpump.com/guru/double-case-pumps-hprt.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.flowcore-waterpump.com/guru/double-suction-side-suction-design.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.flowcore-waterpump.com/guru/fire-pump-systems-design-and-specifications.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.flowcore-waterpump.com/guru/high-speed-pumps-inducer.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://www.flowcore-waterpump.com/guru/hydraulic-selection-reliability.html</loc>
     <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.flowcore-waterpump.com/guru/impeller-design-performance-chart.html</loc>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -115,8 +151,20 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://www.flowcore-waterpump.com/guru/mechanical-seals-reliability.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://www.flowcore-waterpump.com/guru/npsh-cavitation-prevention.html</loc>
     <lastmod>2026-12-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.flowcore-waterpump.com/guru/npsh-safety-margin-cavitation-free.html</loc>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -127,8 +175,20 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://www.flowcore-waterpump.com/guru/pipeline-waterflood-co2-pumps.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://www.flowcore-waterpump.com/guru/pump-condition-monitoring.html</loc>
     <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.flowcore-waterpump.com/guru/pump-downhill-and-venting.html</loc>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -139,8 +199,26 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://www.flowcore-waterpump.com/guru/pump-inlet-piping-and-vertical-intakes.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://www.flowcore-waterpump.com/guru/pump-installation-alignment.html</loc>
     <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.flowcore-waterpump.com/guru/pump-lifecycle-cost-what-does-it-cost.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.flowcore-waterpump.com/guru/pump-nomenclature-basics-and-comparison.html</loc>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -151,14 +229,56 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://www.flowcore-waterpump.com/guru/pump-parallel-and-series.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://www.flowcore-waterpump.com/guru/pump-parts-upgrade.html</loc>
     <lastmod>2026-12-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://www.flowcore-waterpump.com/guru/pump-performance-curve-and-efficiency.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.flowcore-waterpump.com/guru/pump-pressure-ratings-and-oversizing.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.flowcore-waterpump.com/guru/pump-selection-basics.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.flowcore-waterpump.com/guru/pump-sizing-complex-systems.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://www.flowcore-waterpump.com/guru/pump-specification-procurement.html</loc>
     <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.flowcore-waterpump.com/guru/pump-system-analysis-selection.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.flowcore-waterpump.com/guru/pump-system-design-piping-and-construction.html</loc>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -171,6 +291,42 @@
   <url>
     <loc>https://www.flowcore-waterpump.com/guru/pump-types-materials-reliability.html</loc>
     <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.flowcore-waterpump.com/guru/shaft-design-axial-thrust.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.flowcore-waterpump.com/guru/slurry-pumps.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.flowcore-waterpump.com/guru/specific-speed-modeling-laws.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.flowcore-waterpump.com/guru/vertical-pumps.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.flowcore-waterpump.com/guru/vibration-alignment-bearing-lubrication.html</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.flowcore-waterpump.com/guru/volute-multistage-casing-design.html</loc>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>

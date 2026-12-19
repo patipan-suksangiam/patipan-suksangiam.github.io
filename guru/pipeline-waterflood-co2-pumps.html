@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>เจาะ Pipeline Pumps 40,000 แรงม้า: 7 การสูญเสียที่กำหนดค่าไฟ $1,000/แรงม้า/ปี | Pump Guru — FlowCore</title>
+<meta name="description" content="บทความนี้ชี้จุดตัดสินสมรรถนะ Pipeline Pumps ในระบบท่อส่ง Waterflood และ CO2 Pumps ตั้งแต่ Hydraulic Gradient, System Head Curve ไปจนถึง Specific Speed โดยยกตัวอย่างสถานีกำลังขับ 40,000 แรงม้าและเกณฑ์มูลค่าพลังงาน $1,000 ต่อแรงม้าต่อปี พร้อมแจกแจงการสูญเสีย 7 ประการ เพื่อเลือกปั๊มและวางแผนขยายกำลังได้คุ้มค่า">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+<style>
+.art-hero{padding:44px 0 8px;background:linear-gradient(180deg,#F4F7F9 0%,#fff 100%);border-bottom:1px solid var(--line)}
+.art-hero .eyebrow{display:inline-block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--aqua);font-weight:600;margin-bottom:12px}
+.art-hero h1{font-size:clamp(26px,3.4vw,40px);line-height:1.28;max-width:900px;color:var(--navy)}
+.art-meta{display:flex;flex-wrap:wrap;gap:18px;margin-top:18px;font-size:13px;color:var(--muted)}
+.art-meta .pill{background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-weight:600;color:var(--navy)}
+.crumb{font-size:13px;color:var(--muted);padding:16px 0 0}
+.crumb a{color:var(--blue)}
+.art-wrap{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:48px;padding:36px 0 64px;align-items:start}
+@media(max-width:900px){.art-wrap{grid-template-columns:1fr;gap:24px} aside.toc{display:none}}
+article.prose{min-width:0;max-width:760px;font-size:16.5px}
+article.prose h2{margin:38px 0 14px;font-size:clamp(20px,2.2vw,26px);line-height:1.35;color:var(--navy);scroll-margin-top:90px}
+article.prose h3{margin:26px 0 10px;font-size:18px;color:var(--navy)}
+article.prose p{margin:0 0 16px}
+article.prose>p:first-of-type{font-size:17.5px;background:#F4F7F9;border-left:3px solid var(--aqua);padding:16px 20px;border-radius:0 4px 4px 0}
+article.prose ul,article.prose ol{margin:0 0 18px 22px}
+article.prose li{margin-bottom:8px}
+article.prose blockquote{margin:0 0 18px;padding:12px 18px;border-left:3px solid var(--blue-brand);background:#F4F7F9;color:#33475a}
+article.prose code{font-family:"IBM Plex Mono",monospace;font-size:.92em;background:#EEF3F7;padding:1px 6px;border-radius:3px}
+article.prose pre{background:#0F2233;color:#E8F0F6;padding:16px;border-radius:5px;overflow-x:auto;margin:0 0 18px}
+article.prose pre code{background:none;color:inherit;padding:0}
+.tblwrap{overflow-x:auto;max-width:100%;margin:0 0 22px;border:1px solid var(--line);border-radius:5px}
+article.prose table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:420px}
+article.prose th{background:var(--navy);color:#fff;text-align:left;padding:10px 14px;font-weight:600}
+article.prose td{padding:9px 14px;border-top:1px solid var(--line)}
+article.prose tbody tr:nth-child(even){background:#FAFCFD}
+aside.toc{position:sticky;top:96px;font-size:13.5px;border-left:1px solid var(--line);padding-left:18px}
+aside.toc b{display:block;margin-bottom:10px;color:var(--navy);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+aside.toc a{display:block;padding:5px 0;color:var(--muted);line-height:1.45;border-left:2px solid transparent;padding-left:10px;margin-left:-12px}
+aside.toc a:hover{color:var(--blue);border-left-color:var(--aqua)}
+.authorbox{margin:40px 0 0;padding:20px;border:1px solid var(--line);border-radius:6px;background:#fff;display:flex;gap:16px;align-items:flex-start}
+.authorbox .av{flex:0 0 52px;height:52px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:18px}
+.authorbox h4{font-size:15px;color:var(--navy);margin-bottom:4px}
+.authorbox p{font-size:13.5px;color:var(--muted);margin:0}
+.cta-art{margin:36px 0 0;padding:26px;border-radius:6px;background:var(--navy);color:#fff}
+.cta-art h3{color:#fff;margin:0 0 8px;font-size:20px}
+.cta-art p{color:#C9D6E2;font-size:14.5px;margin:0 0 16px}
+.cta-art .btn-art{display:inline-flex;align-items:center;height:42px;padding:0 20px;border-radius:4px;background:var(--aqua);color:#fff;font-weight:600;font-size:14.5px;margin-right:10px}
+.cta-art a.alt{color:#fff;text-decoration:underline;font-size:14.5px}
+.tags{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-size:12.5px;background:#EEF3F7;color:#33475a;border-radius:999px;padding:4px 12px}
+.art-band{background:#EEF3F7;border-bottom:1px solid var(--line);overflow:hidden}
+.art-band img{display:block;width:100%;height:clamp(190px,26vw,360px);object-fit:cover;object-position:center 18%}
+.poster{margin:40px 0 0;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fff}
+.poster img{display:block;width:100%;height:auto}
+.poster figcaption{font-size:13px;color:var(--muted);padding:10px 14px;border-top:1px solid var(--line);background:#FAFCFD}
+.fig{margin:0 0 22px}
+.fig img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:5px}
+.fig figcaption{font-size:13px;color:var(--muted);padding-top:8px}
+.peers{margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+.peers b{display:block;margin-bottom:8px;color:var(--navy);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.peers a{display:block;padding:4px 0;color:var(--muted);font-size:13px;line-height:1.45}
+.peers a:hover{color:var(--blue)}
+.related{padding:26px 0 10px;border-top:1px solid var(--line)}
+.related h2{font-size:clamp(19px,2.2vw,24px);color:var(--navy);margin:28px 0 16px}
+.rel-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.relcard{display:block;border:1px solid var(--line);border-radius:6px;background:#fff;padding:16px 18px;transition:border-color .18s,box-shadow .18s}
+.relcard span{display:block;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--aqua);font-weight:600;margin-bottom:6px}
+.relcard b{display:block;font-size:15px;line-height:1.45;color:var(--navy);font-weight:600}
+.relcard:hover{border-color:var(--blue-brand);box-shadow:0 6px 20px rgba(16,28,46,.08)}
+@media(max-width:640px){.rel-grid{grid-template-columns:1fr}}
+</style>
+<!-- calc-assets -->
+<!-- ai-layer:start (generated by scripts/build_ai_layer.py) -->
+<!-- AI/LLM layer: llms.txt · llms-full.txt · md/ · JSON-LD -->
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta name="author" content="Siamraj Public Company Limited">
+<link rel="alternate" type="text/markdown" href="../md/guru/pipeline-waterflood-co2-pumps.md">
+<link rel="canonical" href="https://www.flowcore-waterpump.com/guru/pipeline-waterflood-co2-pumps.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="FlowCore — Siamraj PLC">
+<meta property="og:title" content="เจาะ Pipeline Pumps 40,000 แรงม้า: 7 การสูญเสียที่กำหนดค่าไฟ $1,000/แรงม้า/ปี | Pump Guru — FlowCore">
+<meta property="og:description" content="บทความนี้ชี้จุดตัดสินสมรรถนะ Pipeline Pumps ในระบบท่อส่ง Waterflood และ CO2 Pumps ตั้งแต่ Hydraulic Gradient, System Head Curve ไปจนถึง Specific Speed โดยยกตัวอย่างสถานีกำลังขับ 40,000 แรงม้าและเกณฑ์มูลค่าพลังงาน $1,000 ต่อแรงม้าต่อปี พร้อมแจกแจงการสูญเสีย 7 ประการ เพื่อเลือกปั๊มและวางแผนขยายกำลังได้คุ้มค่า">
+<meta property="og:url" content="https://www.flowcore-waterpump.com/guru/pipeline-waterflood-co2-pumps.html">
+<meta property="og:image" content="https://www.flowcore-waterpump.com/guru/img/pipeline-waterflood-co2-pumps.jpg">
+<meta name="twitter:image" content="https://www.flowcore-waterpump.com/guru/img/pipeline-waterflood-co2-pumps.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="เจาะ Pipeline Pumps 40,000 แรงม้า: 7 การสูญเสียที่กำหนดค่าไฟ $1,000/แรงม้า/ปี | Pump Guru — FlowCore">
+<meta name="twitter:description" content="บทความนี้ชี้จุดตัดสินสมรรถนะ Pipeline Pumps ในระบบท่อส่ง Waterflood และ CO2 Pumps ตั้งแต่ Hydraulic Gradient, System Head Curve ไปจนถึง Specific Speed โดยยกตัวอย่างสถานีกำลังขับ 40,000 แรงม้าและเกณฑ์มูลค่าพลังงาน $1,000 ต่อแรงม้าต่อปี พร้อมแจกแจงการสูญเสีย 7 ประการ เพื่อเลือกปั๊มและวางแผนขยายกำลังได้คุ้มค่า">
+<link rel="alternate" type="application/rss+xml" title="Pump Guru — FlowCore" href="https://www.flowcore-waterpump.com/feed.xml">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://www.flowcore-waterpump.com/#organization",
+   "name": "Siamraj Public Company Limited",
+   "alternateName": "FlowCore",
+   "email": "pump@siamrajplc.com",
+   "telephone": "02 743 5010",
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "289/9 Moo 10, Old Rain Way Road, Samrong, Phrapradaeng, Samutprakarn 10130",
+    "addressLocality": "Samut Prakan",
+    "addressCountry": "TH"
+   },
+   "contactPoint": {
+    "@type": "ContactPoint",
+    "telephone": "+66 2743 5010",
+    "contactType": "customer service",
+    "areaServed": "TH",
+    "availableLanguage": [
+     "th",
+     "en"
+    ]
+   },
+   "sameAs": [
+    "https://www.siamrajpump.com/",
+    "https://www.siamrajplc.com/",
+    "https://line.me/R/ti/p/@922hjfkh"
+   ],
+   "url": "https://www.flowcore-waterpump.com/"
+  },
+  {
+   "@type": "BlogPosting",
+   "headline": "เจาะ Pipeline Pumps 40,000 แรงม้า: 7 การสูญเสียที่กำหนดค่าไฟ $1,000/แรงม้า/ปี",
+   "description": "บทความนี้ชี้จุดตัดสินสมรรถนะ Pipeline Pumps ในระบบท่อส่ง Waterflood และ CO2 Pumps ตั้งแต่ Hydraulic Gradient, System Head Curve ไปจนถึง Specific Speed โดยยกตัวอย่างสถานีกำลังขับ 40,000 แรงม้าและเกณฑ์มูลค่าพลังงาน $1,000 ต่อแรงม้าต่อปี พร้อมแจกแจงการสูญเสีย 7 ประการ เพื่อเลือกปั๊มและวางแผนขยายกำลังได้คุ้มค่า",
+   "inLanguage": "th-TH",
+   "datePublished": "2026-12-19",
+   "dateModified": "2026-12-19",
+   "author": {
+    "@type": "Person",
+    "name": "ปฏิภาณ สุขเสงี่ยม",
+    "jobTitle": "Product Manager — EPS, Siamraj Public Company Limited",
+    "worksFor": {
+     "@id": "https://www.flowcore-waterpump.com/#organization"
+    }
+   },
+   "publisher": {
+    "@id": "https://www.flowcore-waterpump.com/#organization"
+   },
+   "articleSection": "เลือกปั๊ม & Hydraulics",
+   "keywords": "ออกแบบ Pipeline Pumps ให้รองรับ Throughput และ System Head Curve ที่ผันแปรได้อย่างไร",
+   "isPartOf": {
+    "@id": "https://www.flowcore-waterpump.com/guru/#blog"
+   },
+   "audience": {
+    "@type": "Audience",
+    "audienceType": "Thai engineers and maintenance technicians",
+    "geographicArea": {
+     "@type": "Country",
+     "name": "Thailand"
+    }
+   },
+   "about": [
+    {
+     "@type": "Thing",
+     "name": "Centrifugal pump"
+    },
+    {
+     "@type": "Thing",
+     "name": "Net positive suction head"
+    }
+   ],
+   "image": [
+    "https://www.flowcore-waterpump.com/guru/img/pipeline-waterflood-co2-pumps.jpg"
+   ],
+   "@id": "https://www.flowcore-waterpump.com/guru/pipeline-waterflood-co2-pumps.html#article",
+   "url": "https://www.flowcore-waterpump.com/guru/pipeline-waterflood-co2-pumps.html",
+   "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://www.flowcore-waterpump.com/guru/pipeline-waterflood-co2-pumps.html"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "inLanguage": "th-TH",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "ระบบท่อส่งในบทความอาจใช้กำลังขับสูงถึงเท่าใด และเกณฑ์การประเมินมูลค่าพลังงานเป็นเท่าใด",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "บทความระบุว่าระบบท่อส่งขนาดใหญ่อาจใช้กำลังขับสูงถึง 40,000 แรงม้าต่อสถานี และมีเกณฑ์การประเมินมูลค่าพลังงานสูงกว่า 1,000 ต่อแรงม้าต่อปี ดังนั้นการคัดเลือกปั๊มให้มีประสิทธิภาพสูงสุดจึงเป็นหัวใจสำคัญทางเศรษฐศาสตร์"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "การสูญเสียในปั๊มมีกี่ประการ และจัดกลุ่มได้กี่หมวดหลัก",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "ประสิทธิภาพรวมของปั๊มถูกกำหนดโดยผลรวมของการสูญเสีย 7 ประการ ซึ่งจัดกลุ่มได้เป็น 4 หมวดหลัก ได้แก่ การสูญเสียทางชลศาสตร์ การสูญเสียทางกล การสูญเสียจากการรั่วไหล และการสูญเสียจากแรงเสียดทานของจานใบพัด"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "เทคนิคการปรับเปลี่ยนสมรรถนะปั๊มเมื่อสภาวะท่อส่งเปลี่ยนแปลงมีกี่วิธีหลัก และมีวิธีใดบ้าง",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "บทที่ 10 นำเสนอเทคนิคการปรับแต่งสมรรถนะเชิงชลศาสตร์และเชิงกล 4 วิธีหลัก เพื่อให้ปั๊มทำงานที่จุดประสิทธิภาพสูงสุดได้ทั้งในสภาวะเริ่มต้นและสภาวะปลายทาง วิธีเหล่านี้ได้แก่ Volute Chipping, Impeller Underfiling, การติดตั้ง Volute Inserts และการถอดลดขั้นใบพัด (Destaging)"
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://www.flowcore-waterpump.com/index.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Pump Guru — เจาะ Pipeline Pumps 40,000 แรงม้า: 7 การสูญเสียที่กำหนดค่าไฟ $1,000/แรงม้า/ปี",
+     "item": "https://www.flowcore-waterpump.com/guru/pipeline-waterflood-co2-pumps.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<!-- ai-layer:end -->
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="../index.html"><img src="../flowcore-logo.png" alt="FlowCore"></a>
+    <nav class="nav-links">
+      <a href="../index.html#products">ผลิตภัณฑ์</a>
+      <a href="../selector.html">โปรแกรมเลือกปั๊ม</a>
+      <a href="../tdh.html">คำนวณ TDH</a>
+      <a href="index.html">Pump Guru</a>
+      <a href="calculators.html">เครื่องมือคำนวณ</a>
+      <a href="../index.html#contact">ติดต่อ</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-ghost" href="../index.html#contact">ขอใบเสนอราคา</a>
+      <a class="btn btn-primary" href="../selector.html">เลือกปั๊ม</a>
+    </div>
+  </div>
+</header>
+
+<div class="art-hero"><div class="wrap">
+<div class="crumb"><a href="../index.html">หน้าแรก</a> › <a href="index.html">Pump Guru</a> › <a href="index.html#c-sizing">เลือกปั๊ม &amp; Hydraulics</a></div>
+<span class="eyebrow" style="margin-top:18px">เลือกปั๊ม &amp; Hydraulics</span>
+<h1>เจาะ Pipeline Pumps 40,000 แรงม้า: 7 การสูญเสียที่กำหนดค่าไฟ $1,000/แรงม้า/ปี</h1>
+<div class="art-meta">
+<span class="pill">เลือกปั๊ม &amp; Hydraulics</span>
+<span>อ่านประมาณ 36 นาที</span>
+<span>โดย ปฏิภาณ สุขเสงี่ยม</span>
+<span>ปรับปรุง 2026-12-19</span>
+</div>
+</div></div>
+
+<div class="wrap art-wrap">
+<article class="prose">
+<p>การออกแบบและประยุกต์ใช้ปั๊มแรงเหวี่ยงหนีศูนย์กลางในอุตสาหกรรมขนส่งปิโตรเลียมและวิศวกรรมแหล่งกักเก็บน้ำมันมีความซับซ้อนแตกต่างจากงานสูบส่งในโรงงานอุตสาหกรรมทั่วไปอย่างมีนัยสำคัญ เนื่องจากระบบท่อส่งระยะไกลต้องรองรับการเปลี่ยนแปลงของอัตราการไหล (Throughput) คุณสมบัติของของไหล และระดับความดันตลอดอายุการใช้งานของโครงการ เอกสารฉบับนี้สังเคราะห์หลักการทางวิศวกรรมและแนวทางปฏิบัติจากบทที่ 10 (<em>Pipeline, Waterflood, and <code>CO2</code> Pumps</em>) ร่วมกับข้อมูลเสริมด้านโครงสร้างเรือนปั๊มสองชั้นและระบบซีลเชิงกลจากบทที่ 12 และ 17 ของคู่มือ <em>Centrifugal Pumps: Design and Application (2nd Edition)</em> เพื่อวางกรอบการวิเคราะห์ตั้งแต่ระดับระบบท่อ เทคนิคการปรับแต่งสมรรถนะปั๊ม สถาปัตยกรรมพิเศษ ไปจนถึงข้อกำหนดเฉพาะสำหรับงานอัดน้ำและก๊าซคาร์บอนไดออกไซด์เหลว</p>
+<hr>
+<h2 id="h-1-พื้นฐานการออกแบบระบบท่อส่งและการวิเคราะห์การสูญเสียในปั๊ม">1. พื้นฐานการออกแบบระบบท่อส่งและการวิเคราะห์การสูญเสียในปั๊ม</h2>
+<p>ระบบท่อส่งน้ำมันดิบและไฮโดรคาร์บอนมักเผชิญกับความผันผวนของอัตราการไหล ความหนืด ความถ่วงจำเพาะ และความต้องการแรงดันอย่างต่อเนื่อง ซึ่งส่งผลให้เกิดเส้นโค้งความต้านทานของระบบ (System Head Curve) ที่หลากหลาย การคัดเลือกปั๊มจึงต้องอาศัยความยืดหยุ่นในการปฏิบัติงานสูง ทั้งการเดินเครื่องแบบอนุกรม (Series) การเดินเครื่องแบบขนาน (Parallel) การปรับความเร็วรอบ และการดัดแปลงชิ้นส่วนชลศาสตร์เพื่อรองรับแผนการขยายกำลังการผลิตในอนาคต</p>
+<h3>1.1 การวิเคราะห์ Hydraulic Gradient และเศรษฐศาสตร์ของระบบท่อ</h3>
+<p>ขั้นตอนแรกของการคัดเลือกปั๊มสำหรับระบบท่อส่งคือการวิเคราะห์ <strong>Hydraulic Gradient และแนวระดับท่อ (Pipeline Profile)</strong> เพื่อกำหนดความยาวและระดับความสูงต่ำของเส้นทางท่อ ข้อมูลนี้ใช้ในการคำนวณความดันใช้งาน กำลังม้าของระบบ จำนวนสถานีสูบส่ง (Stations) จำนวนปั๊มต่อสถานี และรูปแบบการเดินเครื่องที่เหมาะสม การกำหนดขนาดเส้นผ่านศูนย์กลางท่อจะพิจารณาจากอัตราการไหลเป้าหมายควบคู่กับความคุ้มค่าของเงินลงทุนและค่าใช้จ่ายในการเดินเครื่อง</p>
+<p>เมื่อคำนวณการสูญเสียจากความเสียดทาน (Friction Loss) และความสูงสถิต (Static Head) จนได้ความดันที่ต้องใช้ในการผลักดันของไหลแล้ว วิศวกรจะประเมินประสิทธิภาพของปั๊มเพื่อคำนวณกำลังม้ารวมของระบบ จากนั้นจึงกำหนดจำนวนปั๊มโดยอ้างอิงจากขนาดต้นกำลังขับ (Driver Size) ที่เหมาะสม และกำหนดจำนวนสถานีสูบส่งจากค่า <strong>ความดันใช้งานที่ปลอดภัยของท่อ (Safe Working Pressure: S.W.P.)</strong> เทียบกับความดันรวมที่ระบบต้องการ</p>
+<h3>1.2 การจำแนกการสูญเสียในปั๊มและบทบาทของ Specific Speed</h3>
+<p>ในระบบท่อส่งขนาดใหญ่ที่อาจใช้กำลังขับสูงถึง <strong>40,000 แรงม้าต่อสถานี</strong> และมีเกณฑ์การประเมินมูลค่าพลังงานสูงกว่า <strong>\<code>1,000 ต่อแรงม้าต่อปี</strong> การคัดเลือกปั๊มให้มีประสิทธิภาพสูงสุดจึงเป็นหัวใจสำคัญทางเศรษฐศาสตร์ ประสิทธิภาพรวมของปั๊มถูกกำหนดโดยผลรวมของการสูญเสีย 7 ประการภายในตัวปั๊ม ซึ่งจัดกลุ่มได้เป็น 4 หมวดหลัก ได้แก่ การสูญเสียทางชลศาสตร์ (Hydrodynamic Losses) การสูญเสียทางกล (Mechanical Losses) การสูญเสียจากการรั่วไหล (Ring Leakage) และการสูญเสียจากแรงเสียดทานของจานใบพัด (Disc Friction) <em> <strong>Hydrodynamic Losses (การสูญเสียทางชลศาสตร์)</strong>: ประกอบด้วยการสูญเสียจากความเสียดทานภายในช่องทางไหล การสูญเสียจากการกระแทก (Shock Losses) ที่ทางเข้าใบพัด ทางออกใบพัด และระหว่างการเปลี่ยนพลังงานกลเป็นพลังงานความเร็วและพลังงานศักย์ </em> <strong>Mechanical Losses (การสูญเสียทางกล)</strong>: เกิดจากแรงเสียดทานในแบริ่งและชุดซีลเพลา <em> <strong>Leakage Losses (การสูญเสียจากการรั่วไหล)</strong>: เกิดจากการไหลย้อนกลับผ่านช่องว่างของแหวนกันสึก (Impeller Rings) และปลอกกั้นระหว่างขั้น (Interstage Bushings) </em> <strong>Disc Friction Losses (การสูญเสียจากแรงเสียดทานของจาน)</strong>: เกิดจากแรงต้านของของไหลบนผิวด้านนอกของฝาประกับใบพัด (Impeller Shrouds) การวิเคราะห์การสูญเสียเหล่านี้ที่ความเร็วรอบต่างๆ ชี้ให้เห็นว่าประสิทธิภาพของปั๊มขึ้นอยู่กับค่า <strong>Specific Speed</strong> ซึ่งเป็นเลขไร้มิติที่สะท้อนถึงรูปทรงเรขาคณิตของใบพัด แม้ค่าทางกายภาพของ Specific Speed จะไม่มีความหมายโดยตรงในเชิงปฏิบัติ แต่เป็นดัชนีมาตรฐานที่ใช้ในการจำลองแบบปั๊มที่มีลักษณะคล้ายคลึงกันทางชลศาสตร์ได้อย่างแม่นยำ --- ## 2. เทคนิคการปรับเปลี่ยนสมรรถนะปั๊มเมื่อสภาวะท่อส่งเปลี่ยนแปลง เนื่องจากท่อส่งมักเริ่มต้นเดินเครื่องที่อัตราการไหลหรือความดันต่ำในช่วงแรกของการพัฒนาแหล่งผลิต แล้วจึงเพิ่มขึ้นสู่ระดับเป้าหมายในระยะยาว การเปลี่ยนชุดปั๊มใหม่ทั้งหมดเมื่อเงื่อนไขเปลี่ยนไปย่อมไม่คุ้มค่าทางเศรษฐศาสตร์ บทที่ 10 จึงนำเสนอเทคนิคการปรับแต่งสมรรถนะเชิงชลศาสตร์และเชิงกล 4 วิธีหลัก เพื่อให้ปั๊มทำงานที่จุดประสิทธิภาพสูงสุด (BEP) ได้ทั้งในสภาวะเริ่มต้นและสภาวะปลายทาง ### 2.1 การปรับแต่งเรือนปั๊มและใบพัด (Volute Chipping และ Impeller Underfiling) หลักการพื้นฐานของการขยับจุดประสิทธิภาพสูงสุดของปั๊มอยู่ที่การควบคุมอัตราส่วนความเร็วระหว่างของไหลที่ออกจากใบพัดกับความเร็วของของไหลที่ไหลเข้าสู่คอโข่ง (Volute Throat) การปรับแต่งเฉพาะจุดบนชิ้นส่วนเดิมช่วยขยายช่วงการทำงานที่มีประสิทธิภาพได้โดยไม่ต้องเปลี่ยนโครงสร้างหลัก <em> <strong>Volute Chipping (การปาดแต่งปากโข่ง)</strong>: เป็นการตัดหรือเจียแต่งปลายลิ้นของโข่ง (Stationary Volute Lip หรือ Cutwater) ออกไปตามระยะที่คำนวณไว้ล่วงหน้าเพื่อขยายพื้นที่คอโข่งและลดความเร็วของไหลบริเวณคอโข่ง เทคนิคนี้สามารถประยุกต์ใช้ได้ทั้งกับเรือนปั๊มแบบ Single-Volute และ Double-Volute </em> <strong>Impeller Underfiling (การเจียแต่งด้านหลังครีบใบพัด)</strong>: เป็นการเจียเนื้อโลหะออกจากด้านที่ไม่รับแรง (Non-working Side) บริเวณปลายครีบใบพัด เพื่อปรับมุมและความเร็วของของไหลที่ออกจากใบพัด เมื่อผสานเทคนิค Volute Chipping เข้ากับ Impeller Underfiling และการเปลี่ยนไปใช้ใบพัดความจุสูง (High-Capacity Impeller) ในระยะท้าย ปั๊มตัวเดียวจะสามารถรองรับสภาวะการทำงานที่หลากหลายได้ด้วยประสิทธิภาพที่เหมาะสมตลอดช่วง ### 2.2 การติดตั้ง Volute Inserts ในกรณีที่ปั๊มถูกจัดซื้อมาสำหรับอัตราการไหลสูงในอนาคต แต่ต้องนำมาเดินเครื่องในช่วงเริ่มต้นที่มีอัตราการไหลต่ำ หรือใช้สำหรับการทดสอบภาคสนาม (Field Testing) ที่อัตราการไหลน้อย การติดตั้ง <strong>Volute Inserts</strong> เป็นทางเลือกที่มีประสิทธิภาพ ชิ้นส่วนแบบถอดประกอบได้นี้จะถูกสอดเข้าไปในช่องทางไหลของเรือนปั๊มเพื่อลดพื้นที่หน้าตัดภายใน เป็นการแปลงสภาพปั๊มความจุสูงให้ทำงานเสมือนปั๊มความจุต่ำทางกายภาพ ทำให้จุด BEP เลื่อนมาตรงกับอัตราการไหลที่ลดลงและช่วยยกระดับประสิทธิภาพการสูบส่งได้อย่างชัดเจน ### 2.3 การถอดลดขั้นใบพัด (Destaging) สำหรับระบบท่อส่งที่เริ่มต้นเดินเครื่องด้วยความดันต่ำแต่ต้องการอัตราการไหลคงที่ แล้วจึงเพิ่มความดันในภายหลัง วิธีที่เหมาะสมคือการคัดเลือกปั๊มแบบหลายใบพัด (Multi-Stage Pump) ที่มีขนาดรองรับความดันสูงสุดในอนาคตไว้ล่วงหน้า จากนั้นในช่วงเริ่มต้นจะทำการถอดใบพัดบางขั้นออกและติดตั้ง <strong>ท่อกั้นขั้น (Destaging Tubes)</strong> เพื่อแยกห้องระหว่างขั้นที่ไม่ได้ใช้งานออกจากกัน เมื่อระบบต้องการความดันสูงขึ้นในระยะถัดไป จึงถอด Destaging Tubes ออกและประกอบใบพัดกลับเข้าไปให้ครบตามจำนวนขั้นเดิม ทั้งนี้ จากการเปรียบเทียบโครงสร้างในบทที่ 12 พบว่าปั๊มที่จัดเรียงใบพัดแบบเรียงตามกัน (Inline Impellers) จะทำ Destaging ได้ง่ายกว่าปั๊มแบบใบพัดหันหลังชนกัน (Opposed Impellers) ซึ่งมีขั้นตอนซับซ้อนกว่า ตารางด้านล่างสรุปกลไกการทำงานและขอบเขตการใช้งานของเทคนิคการปรับสมรรถนะทั้ง 4 รูปแบบเพื่อให้วิศวกรเลือกใช้ได้สอดคล้องกับลักษณะการเปลี่ยนแปลงของระบบท่อส่ง | เทคนิคการปรับแต่ง | กลไกการเปลี่ยนแปลงทางชลศาสตร์/กลศาสตร์ | สภาวะการใช้งานที่เหมาะสม | ข้อดีและข้อพิจารณาสำคัญ | | :--- | :--- | :--- | :--- | | <strong>Volute Chipping</strong> | ขยายพื้นที่คอโข่งโดยปาดแต่ง Stationary Volute Lip | เพิ่มอัตราการไหลของปั๊มเดิมเมื่อระบบต้องการ Throughput สูงขึ้น | ใช้ได้ทั้ง Single และ Double-Volute; ทำได้โดยไม่ต้องเปลี่ยนใบพัด | | <strong>Impeller Underfiling</strong> | เจียแต่งด้าน Non-working Side ของครีบใบพัดเพื่อปรับความเร็วทางออก | ปรับแต่ง Head และ Capacity เพิ่มเติมจาก Volute Chipping | เมื่อใช้ร่วมกับ Volute Chipping และใบพัด High-Capacity จะได้ช่วงทำงานกว้าง | | <strong>Volute Inserts</strong> | ใส่ชิ้นส่วนถอดประกอบเพื่อลดพื้นที่หน้าตัดทางไหลในโข่ง | เดินเครื่องช่วงเริ่มต้นที่อัตราการไหลต่ำ หรือ Field Testing ความจุต่ำ | ถอดออกได้เมื่อต้องการกลับไปใช้อัตราการไหลสูง เพิ่มประสิทธิภาพช่วง Flow ต่ำ | | <strong>Destaging</strong> | ถอดใบพัดบางขั้นออกและใส่ Destaging Tubes กั้นห้องระหว่างขั้น | อัตราการไหลคงที่ แต่ความดันเริ่มต้นต่ำกว่าความดันเป้าหมายระยะยาว | คงเส้นผ่านศูนย์กลางใบพัดเต็มขนาด (ไม่เสียประสิทธิภาพจากการ Trim) | --- ## 3. ปั๊มแบบ Bi-Rotors และการควบคุมการสั่นพ้องทางเสียง เมื่อระบบท่อส่งมีอัตราการไหลสูงมากหรือมีการเปลี่ยนแปลงสภาวะระหว่างแรงดันสูงกับอัตราการไหลสูงอย่างก้าวกระโดด ปั๊มแบบ <strong>Bi-rotors</strong> เป็นทางเลือกเชิงสถาปัตยกรรมที่ให้ความยืดหยุ่นสูง โดยโครงสร้างพื้นฐานประกอบด้วยปั๊มขั้นเดียว (Single-Stage Pumps) สองชุดติดตั้งอยู่บนเพลาเดียวกัน ภายในเรือนปั๊มมีท่อทางเข้าและทางออกแยกกันสำหรับแต่ละห้องใบพัด เดิมทีออกแบบมาให้ใช้ใบพัดแบบ Double-Suction เพื่อลดค่า NPSHR ที่อัตราการไหลสูง ### 3.1 การประยุกต์ใช้ Bi-Rotor Pipeline Pump กรณีศึกษาในบทที่ 10 แสดงให้เห็นความคุ้มค่าของปั๊ม Bi-rotor ในระบบท่อส่งที่มีกำลังส่งเป้าหมายปลายทาง <strong>60,000 GPM</strong> ซึ่งต้องใช้ปั๊ม 3 ตัวเดินเครื่องแบบขนาน (Parallel) โดยแต่ละตัวส่งน้ำที่ 20,000 GPM ที่ความดันสูงสุดของท่อ แต่ในช่วงเริ่มต้นของโครงการ อัตราการไหลอยู่ที่ <strong>40,000 GPM</strong> หากใช้ปั๊มแบบดั้งเดิมที่มีท่อเชื่อมระหว่างขั้นหล่อติดเป็นเนื้อเดียวกับเรือนปั๊ม (Integral Cast Crossover) ผู้ปฏิบัติงานจะต้องเดินเครื่องปั๊ม 2 ตัวแบบขนานแล้วหรี่วาล์ว (Throttling) เพื่อทิ้งความดันส่วนเกิน หรือไม่ก็ต้องลดความเร็วรอบลง แต่หากเปลี่ยนมาใช้ปั๊ม Bi-rotor ที่ออกแบบให้ <strong>ท่อเชื่อมระหว่างขั้นเป็นแบบขันโบลต์ถอดได้ (Bolted-on Crossover)</strong> จะสามารถปรับเปลี่ยนโหมดการทำงานของใบพัดทั้งสองชุดได้ทันที: 1. <strong>โหมดช่วงเริ่มต้น (Parallel Operation)</strong>: ถอดท่อ Bolted-on Crossover ออก เพื่อให้ใบพัดทั้งสองชุดทำงานแบบขนาน ปั๊ม 1 ตัวจะส่งอัตราการไหลได้เป็น <strong>2 เท่าของค่าปกติ (40,000 GPM)</strong> ที่ <strong>ความดันครึ่งหนึ่งของค่าปกติ</strong> ทำให้ใช้ปั๊มเดินเครื่องเพียงตัวเดียวแทนที่จะใช้สองตัว 2. <strong>โหมดปลายทาง (Series Operation)</strong>: ติดตั้ง Bolted-on Crossover กลับเข้าที่ เพื่อให้ใบพัดทั้งสองชุดทำงานแบบอนุกรม ปั๊มแต่ละตัวจะส่งอัตราการไหล 20,000 GPM ที่ความดันสูงสุดเต็มพิกัด แล้วเดินเครื่องปั๊ม 3 ตัวขนานกันเพื่อให้ได้ 60,000 GPM จุดเด่นสำคัญของแนวทางนี้คือ <strong>ขนาดของต้นกำลังขับ (Driver Size) ไม่ได้รับผลกระทบ</strong> เนื่องจากกำลังม้าที่ต้องการในการเดินเครื่องทั้งสองโหมดมีค่าเท่ากัน ### 3.2 การควบคุม Pressure Pulsation และ Acoustic Resonance ท่อเชื่อมแบบ Bolted-on Crossover ยังมีประโยชน์อย่างยิ่งในการแก้ไขปัญหาการสั่นพ้องทางเสียง (Acoustic Resonance) ปั๊มหอยโข่งทุกตัวจะสร้างแหล่งพลังงานความผันผวนของความดันที่ <strong>ความถี่ใบพัดผ่าน (Blade Passing Frequency:</code>f<code>)</strong> </code>`<code> f = (N × Vane No.)/60 </code>`<code> เมื่อความถี่ของความดันกระเพื่อม (</code>f<code>) ไปตรงกับความถี่ธรรมชาติของของไหลหรือโครงสร้างท่อ (Sympathetic Acoustic Frequency) ทั้งในท่อดูด ท่อส่ง หรือภายในตัวปั๊มหลายขั้นเอง จะเกิดการขยายสัญญาณสั่นสะเทือนอย่างรุนแรง วิธีแก้ไขทั่วไปคือการเปลี่ยนความเร็วรอบหรือเปลี่ยนจำนวนครีบใบพัด แต่สำหรับปั๊มที่ใช้ Bolted-on Crossover วิศวกรสามารถแก้ไขได้ง่ายกว่ามากด้วยการ <strong>เพิ่มความยาวท่อตามที่คำนวณไว้ระหว่างเรือนปั๊มกับตัว Crossover</strong> เพื่อเปลี่ยนความยาวคลื่น (Wave Length) ซึ่งจะไปเลื่อนความถี่เสียงของระบบ (</code>f_1<code>) ให้หนีออกจากความถี่กำเนิดของปั๊ม </code>`<code> f1 = (Velocity of Pulsation (ft/sec))/(Wave Length (ft)) </code>`<code> --- ## 4. แนวโน้มการใช้ปั๊มหอยโข่งในระบบท่อส่งสารละลาย (Slurry Pipelines) ในระบบท่อส่งสารละลายที่มีใช้งานอยู่ทั่วไป ปั๊มที่นิยมใช้มากที่สุดคือ <strong>ปั๊มแบบแทนที่เชิงบวก (Positive Displacement: PD Pumps)</strong> ซึ่งมีข้อจำกัดด้านอัตราการไหล โดยทั่วไปทำงานได้สูงสุดประมาณ <strong>2,000 GPM</strong> และรุ่นขนาดใหญ่ที่พัฒนาขึ้นรองรับได้ถึง <strong>4,000 GPM</strong> อย่างไรก็ตาม สำหรับโครงการท่อส่งสารละลายความจุสูงในอนาคตที่ใช้ท่อขนาดใหญ่ถึง <strong>42 นิ้ว</strong> และมีอัตราการส่ง <strong>500,000 ถึง 1,000,000 BPD</strong> การใช้ปั๊ม PD จำนวนมากมาต่อขนานกันจะทำให้ค่าใช้จ่ายในการติดตั้งและปัญหาการบำรุงรักษาพุ่งสูงขึ้นอย่างมาก เนื่องจากต้นทุนและปัญหาหน้างานแปรผันตรงกับจำนวนเครื่องจักรที่ต้องติดตั้ง ในสภาวะดังกล่าว <strong>ปั๊มหอยโข่งความจุสูง (High-Capacity Centrifugal Pumps)</strong> ที่นำมาต่อทำงานแบบอนุกรม (Series) จะกลายเป็นทางเลือกที่มีความคุ้มค่าทางเศรษฐศาสตร์มากกว่าปั๊ม PD แบบขนานอย่างชัดเจน ทั้งนี้เนื่องจากประสิทธิภาพของปั๊มหอยโข่งจะเพิ่มขึ้นตามค่า Specific Speed โดยคู่มือระบุเกณฑ์ความคุ้มทุนทางเศรษฐศาสตร์ว่าปั๊มหอยโข่งจะเริ่มแข่งขันได้กับปั๊ม PD ที่อัตราการไหลตั้งแต่ <strong>20,000 GPM ขึ้นไป</strong> --- ## 5. กรณีศึกษาการคัดเลือกปั๊มท่อส่งน้ำมันดิบระยะทาง 120 ไมล์ เพื่อให้เห็นภาพการบูรณาการหลักการออกแบบและการปรับสมรรถนะในสถานการณ์จริง บทที่ 10 ได้แสดงตัวอย่างการคัดเลือกปั๊มสำหรับท่อส่งน้ำมันดิบ (ความถ่วงจำเพาะ 0.89) จากแหล่งผลิตไปยังคลังน้ำมันระยะทาง <strong>120 ไมล์</strong> ซึ่งกำหนดขนาดท่อและพิกัดความดันท่อเรียบร้อยแล้ว โดยมีปั๊ม Booster ทำหน้าที่จัดหาค่า NPSH ให้กับปั๊มหลัก ### 5.1 การวิเคราะห์ Profile, Control Point และเงื่อนไขการออกแบบ จากการวิเคราะห์แนวระดับท่อและ Hydraulic Gradient พบว่าตำแหน่ง <strong>Milepost 085</strong> เป็นจุดควบคุมสำคัญ (Control Point) ซึ่งสถานีสูบส่งต้องสร้าง Head อย่างน้อย <strong>1,200 ฟุต</strong> เพื่อเอาชนะระดับความสูงและรักษาความดันบวกให้ได้อย่างน้อย <strong>50 psi</strong> ณ จุดสูงสุดนี้ โดยมีเงื่อนไขการออกแบบแบ่งเป็นระยะเริ่มต้นและระยะอนาคตดังตาราง | พารามิเตอร์ | สภาวะเริ่มต้น (Initial) | สภาวะอนาคต (Future) | | :--- | :--- | :--- | | <strong>อัตราการไหล (BPD)</strong> | 15,000 – 30,000 | 35,000 | | <strong>อัตราการไหล (GPM)</strong> | 437 – 875 | 1,021 | | <strong>Differential Head (ft)</strong> | 1,800 – 3,700 | 4,650 | | <strong>Differential Head (psi)</strong> | 694 – 1,246 | 1,792 | ### 5.2 การคัดเลือกเครื่องจักรและกลยุทธ์ช่วงเริ่มต้น การคัดเลือกเริ่มจากพิจารณาสภาวะ <strong>Future (35,000 BPD / 1,021 GPM)</strong> ที่ Head 4,650 ฟุต บนความถ่วงจำเพาะ 0.89 และประเมินประสิทธิภาพเบื้องต้นที่ 76% จะต้องใช้กำลังขับรวมประมาณ <strong>1,400 BHP</strong> แต่เนื่องจากข้อจำกัดด้านกระแสไฟสตาร์ทของสถานีไฟฟ้าท้องถิ่นที่จำกัดขนาดมอเตอร์ และความต้องการความยืดหยุ่นให้เดินเครื่องบางส่วนได้เมื่อปั๊มตัวหนึ่งหยุดซ่อม จึงเลือกใช้ <strong>ปั๊ม 2 ตัวขับด้วยมอเตอร์ขนาด 700 HP เดินเครื่องแบบอนุกรม (Series)</strong> โดยปั๊มแต่ละตัวรับภาระที่ <strong>1,021 GPM ที่ 2,325 ฟุต</strong> <em> <strong>การคัดเลือกปั๊มหลัก</strong>: เลือกปั๊มขนาด 4 นิ้ว แบบ 5 ขั้น (5 Stages) ใช้ใบพัดขนาด</code>10\frac{3}{8}<code>นิ้ว (Pattern #2008-H) ที่สร้าง Head ได้ 465 ฟุตต่อขั้น ซึ่งให้ประสิทธิภาพสูงถึง <strong>80%</strong> และใช้กำลังขับจริง <strong>667 BHP</strong> ต่อเครื่อง </em> <strong>การปรับปรุงประสิทธิภาพช่วงเริ่มต้น (437–875 GPM)</strong>: หากใช้ใบพัด #2008-H ในช่วงอัตราการไหลต่ำจะต้องสูญเสียพลังงานจากการหรี่วาล์ว จึงเปลี่ยนไปใช้ใบพัดความจุต่ำ <strong>Pattern #2010-H</strong> (ซึ่งมีจุดประสิทธิภาพสูงสุดที่ 800 GPM และให้ประสิทธิภาพดีกว่า #2008-H เมื่ออัตราการไหลต่ำกว่า 760 GPM) พร้อมทั้งทำการ <strong>Destaging ปั๊มตัวที่ 1 เหลือ 4 ขั้น</strong> (อีกตัวคงไว้ 5 ขั้น) ทำให้สถานีสามารถเลือกเดินเครื่องได้ทั้งแบบ 4, 5 หรือ 9 ขั้น เพื่อรองรับอัตราการไหลต่างๆ ได้โดย <strong>ไม่ต้องหรี่วาล์ว (No Throttling)</strong> และเมื่ออัตราการไหลเกิน 830 GPM จึงใส่ใบพัดขั้นที่ 5 กลับคืน (Upstage) และเปลี่ยนเป็นใบพัด #2008-H เมื่อเข้าใกล้ 35,000 BPD ### 5.3 การขยายกำลังส่งสู่ 45,000 BPD ด้วย Volute Chipping และ Destaging เมื่อใช้งานไปหลายปีและมีความต้องการขยายกำลังส่งเป็น <strong>45,000 BPD (1,312 GPM)</strong> ซึ่งต้องการ Head รวม <strong>6,800 ฟุต (2,620 psi)</strong> การอัดความดันทั้งหมดจากสถานีเดียวจะเกินพิกัดความดันท่อ จึงต้องเพิ่มสถานีสูบส่งกลางทาง (Intermediate Station) เพื่อให้เกิดสมดุลทางชลศาสตร์ แบ่งภาระเหลือสถานีละ <strong>3,400 ฟุต</strong> ที่ประสิทธิภาพ 76% จะใช้กำลังขับสถานีละ 1,319 BHP หรือเมื่อใช้ปั๊ม 2 ตัวต่ออนุกรมกัน จะรับภาระตัวละ <strong>1,700 ฟุต และ 660 BHP</strong> ซึ่งยังอยู่ในพิกัดของมอเตอร์ 700 HP เดิม ในขั้นตอนนี้ วิศวกรทำการ <strong>ปาดแต่งคอโข่ง (Volute Chipping)</strong> ของปั๊มเดิมให้มีพื้นที่คอโข่งเทียบเท่า Pattern #2204-A เพื่อเพิ่มอัตราการไหลโดยไม่ต้องเปลี่ยนใบพัด #2008-H จากนั้นเพื่อลด Head จาก 2,325 ฟุต เหลือ 1,700 ฟุต มีทางเลือก 2 ทางคือ: 1. กลึงลดขนาดใบพัด (Trimming) จาก</code>10\frac{3}{8}<code>นิ้ว ลงเหลือประมาณ</code>9\frac{3}{4}<code>นิ้ว เพื่อลด Head เหลือ 340 ฟุตต่อขั้น 2. ถอดลดใบพัด (Destaging) จาก 5 ขั้น เหลือ <strong>4 ขั้น</strong> เพื่อสร้าง Head 425 ฟุตต่อขั้นโดยไม่ต้องกลึงใบพัด เมื่อตรวจสอบจากเส้นโค้งประสิทธิภาพเท่ากัน (Iso-efficiency Curve) พบว่าการกลึงลดขนาดใบพัดทำให้ประสิทธิภาพตกลงอย่างมากเมื่อทำงานใกล้หรือเลยจุดสูงสุด ดังนั้นที่อัตราการไหล 1,319 GPM <strong>วิธี Destaging จึงเป็นทางเลือกที่เหนือกว่าอย่างชัดเจน</strong> --- ## 6. การเปรียบเทียบการทำงานแบบอนุกรมและขนาน (Series vs. Parallel) การตัดสินใจเลือกระหว่างการจัดวางปั๊มแบบอนุกรมหรือแบบขนานขึ้นอยู่กับสัดส่วนของ Static Head ต่อ Friction Head ในระบบท่อ รวมถึงลักษณะของเส้นโค้ง Head-Capacity (H-Q Curve) ของปั๊มที่เลือกใช้ <em> <strong>การทำงานแบบอนุกรม (Series Operation)</strong>: ปั๊มทุกตัวจะส่งผ่านอัตราการไหลเท่ากันและช่วยกันสร้างความดันรวมของสถานี ปั๊มที่เหมาะสมควรมี <strong>H-Q Curve ค่อนข้างแบน (Flat Curve)</strong> เพราะเมื่อต้องควบคุมอัตราการไหลด้วยการหรี่วาล์ว จะสูญเสียกำลังม้าน้อยกว่าปั๊มที่มีกราฟชัน และการควบคุมสมดุลอัตราการไหลระหว่างเครื่องทำได้ง่ายเพราะเป็นสายท่อเดียวกัน </em> <strong>การทำงานแบบขนาน (Parallel Operation)</strong>: เหมาะสำหรับระบบท่อที่มีสัดส่วนของ <strong>Static Head สูง</strong> โดยต้องใช้ปั๊มที่เหมือนกันทุกประการและมี <strong>H-Q Curve ที่ยกตัวสูงขึ้นอย่างต่อเนื่อง (Continuously Rising Curve)</strong> เพื่อให้ปั๊มแต่ละตัวแบ่งภาระอัตราการไหลเท่ากันและลดความเสี่ยงที่ปั๊มตัวใดตัวหนึ่งจะถูกดันให้ไปทำงานต่ำกว่าอัตราการไหลเสถียรต่ำสุด (Minimum Continuous Stable Flow) ในกรณีศึกษาท่อส่ง 120 ไมล์ข้างต้น หากนำปั๊มขนาดครึ่งความจุแต่สร้างความดันเต็มพิกัด (Half-Capacity Full Head) 2 ตัวมาต่อขนานกัน จะเป็นทางเลือกที่แย่มาก เพราะเมื่อเดินเครื่องเพียงตัวเดียว ระบบที่เน้นความเสียดทาน (Friction-dominated) จะมีแรงดันต้านต่ำกว่ากราฟปั๊มมาก จนต้องหรี่วาล์วอย่างหนักเพื่อดึงจุดทำงานให้อยู่ในช่วงปลอดภัย ดังนั้นเมื่อรูปแบบไม่ชัดเจน วิศวกรต้องพล็อต System Curve ของแต่ละสถานีทับลงบนกราฟสมรรถนะของปั๊มเพื่อวิเคราะห์เปรียบเทียบทั้งสองแบบเสมอ --- ## 7. ปั๊มสำหรับกระบวนการอัดน้ำเพิ่มแรงดันแหล่งน้ำมัน (Waterflood Pumps) เมื่อแรงดันธรรมชาติในแหล่งกักเก็บน้ำมันลดลง กระบวนการฟื้นฟูสภาพขั้นที่สอง (Secondary Recovery) ด้วยการอัดน้ำเข้าสู่ชั้นหิน (Waterflooding) จะถูกนำมาใช้ที่ระดับความดันตั้งแต่ <strong>2,000 psi ถึง 8,000 psi</strong> โดยปั๊มหอยโข่งจะเป็นตัวเลือกหลักเมื่ออัตราการอัดฉีดสูงเกินกว่า <strong>10,000 BPD</strong> ### 7.1 ขอบเขตสมรรถนะและโครงสร้างเรือนปั๊ม โดยทั่วไป ปั๊ม Waterflood แบบแรงเหวี่ยงหนีศูนย์กลางครอบคลุมอัตราการไหลได้สูงถึง <strong>5,000 GPM</strong> และสร้าง Head ได้สูงถึง <strong>11,000 ฟุต</strong> โครงสร้างเป็นแบบหลายใบพัด (Multi-stage) ชนิดเรือนปั๊มผ่าตามแนวนอน (Horizontally Split) หรือเรือนปั๊มสองชั้น (Double-Case / Barrel-Type) ซึ่งในบทที่ 12 ระบุว่าสำหรับความดันปลายทางสูงถึง 8,000 psi มักใช้ปั๊ม Double-Case สองตัวเดินเครื่องแบบอนุกรม ### 7.2 การวิเคราะห์คุณสมบัติของน้ำและการเลือกใช้วัสดุ เนื่องจากงาน Waterflood จำนวนมากใช้น้ำจากชั้นหิน (Formation Water) ซึ่งมีฤทธิ์กัดกร่อนสูงเป็นของไหลทำงาน การคัดเลือกวัสดุจึงต้องวิเคราะห์องค์ประกอบของน้ำอย่างละเอียดครอบคลุม 8 ปัจจัยหลัก ได้แก่ ความเค็ม (Salinity) การปนเปื้อนอากาศ (Aeration) ปริมาณอนุภาคของแข็ง (Particulate Matter) ปริมาณก๊าซไข่เน่าหรือก๊าซเปรี้ยว (</code>\text{H}_2\text{S}<code>) สารเคมีเติมแต่งยับยั้งการกัดกร่อน ค่าความเป็นกรด-ด่าง (</code>\text{pH}<code>) ลักษณะการเดินเครื่อง (ต่อเนื่องหรือเป็นช่วงๆ) และชนิดวัสดุของระบบท่อที่เชื่อมต่อ ตารางด้านล่างแสดงกลุ่มวัสดุที่ใช้งานได้ผลดีในงาน Waterflood (Table 10-1 จากบทที่ 10) โดยจัดเรียงตามลำดับความต้านทานการกัดกร่อนจากน้อยไปมาก | กลุ่มวัสดุ (Group) | Pressure Casing | Impeller | Shaft | Wear Parts | | :--- | :--- | :--- | :--- | :--- | | <strong>Group 1</strong> | Steel | CA-6NM<em> | 410 SS</em> | 410 hardened | | <strong>Group 2</strong> | CA-6NM<em> | CA-6NM</em> | 410 SS<em> | 410 hardened | | <strong>Group 3</strong> | 316 SS | 316 SS หรือ 17-4 PH | Monel K-500 หรือ 17-4 PH | 316L พอกผิว Stellite | | <strong>Group 4</strong> | Duplex SS | Duplex SS | Monel K-500 | Duplex alloy พอกผิว Stellite | &gt; <strong>ข้อกำหนดด้านความแข็งสำหรับสภาพแวดล้อมที่มี</code>\text{H}_2\text{S}<code></strong>: สำหรับวัสดุที่มีเครื่องหมายดอกจัน (</code></em><code>) ในตาราง หากตรวจพบหรือสงสัยว่ามีก๊าซ</code>\text{H}_2\text{S}<code>ปนเปื้อนอยู่ในของไหล ความแข็งของวัสดุต้องถูกควบคุมไม่ให้เกิน <strong></code>R_c\ 22<code>(240 HB)</strong> --- ## 8. ปั๊มก๊าซคาร์บอนไดออกไซด์เหลว ระบบซีล และการคำนวณกำลังขับ เมื่อการอัดน้ำ (Waterflood) ไม่สามารถเพิ่มผลผลิตได้อีกต่อไป การอัดก๊าซคาร์บอนไดออกไซด์ (</code>\text{CO}_2<code>) และก๊าซอื่นๆ ในกระบวนการฟื้นฟูสภาพขั้นสูง (Enhanced Oil Recovery) สามารถช่วยสกัดน้ำมันที่หลงเหลืออยู่ได้สูงถึง <strong>70%</strong> โดยสามารถขนส่ง</code>\text{CO}_2<code>ในสถานะก๊าซด้วยคอมเพรสเซอร์ หรือในสถานะของเหลวด้วยปั๊มหอยโข่ง ### 8.1 คุณสมบัติการหล่อลื่นต่ำและการป้องกันการเสียดสีภายใน ของเหลว</code>\text{CO}_2<code>มีคุณสมบัติในการหล่อลื่นต่ำมาก (Questionable Lubricating Properties) จึงต้องออกแบบป้องกันความเสียหายหากเกิดการสัมผัสกันระหว่างโลหะกับโลหะภายในปั๊ม แนวทางที่ประสบความสำเร็จคือการฝังชิ้นส่วน <strong>Bronze-Impregnated Graphite Inserts</strong> ลงในแหวนกันสึกชุดอยู่กับที่ (Stationary Wear Rings) ทุกตำแหน่ง ซึ่งผ่านการทดสอบเดินเครื่องแบบแห้ง (Dry Running Tests) บนปั๊มหลายขั้นในสภาวะที่เพลาโก่งตัวจนแหวนหมุนและแหวนนิ่งสัมผัสกันได้โดยไม่เกิดความเสียหาย ### 8.2 การออกแบบ Mechanical Seals สำหรับ</code>\text{CO}_2<code>ความดันสูง การซีล</code>\text{CO}_2<code>เหลวมีความท้าทายสามประการพร้อมกัน ได้แก่ คุณสมบัติการหล่อลื่นที่แย่มาก ความเสี่ยงในการเกิดน้ำแข็งเกาะที่หน้าสัมผัสซีล (Icing at the Faces) และความดันด้านดูด (Suction Pressure) ที่สูงมาก ตัวอย่างปั๊มท่อส่ง</code>\text{CO}_2<code>ในบทที่ 10 มีอัตราการไหลสูงถึง <strong>16,000 GPM</strong> และความดันด้านดูดสูงสุด <strong>1,800 psia</strong> ซึ่งต้องเลือกใช้ <strong>Double Mechanical Seals</strong> ร่วมกับของเหลวหล่อลื่นตัวกลาง (Buffer Fluid) ที่เข้ากันได้และมีคุณสมบัติหล่อลื่นเพียงพอ รายละเอียดเชิงลึกจากกรณีศึกษาในบทที่ 17 (ซีลแพ็กเกจสำหรับงานอัด</code>\text{CO}_2<code>ที่ความดัน Stuffing Box <strong>2,400 psig</strong>, อุณหภูมิ</code>65^\circ\text{F}<code>, ความเร็วรอบ 3,550 rpm, ขนาดซีล 3.750 นิ้ว) ระบุว่ามีการหมุนเวียนน้ำมัน Buffer Oil (SG 0.76) ที่ความดันสูงกว่าความดัน</code>\text{CO}_2<code>ด้านใน <strong>10%</strong> โดย: <em> <strong>หน้าสัมผัสซีลด้านใน (Inboard Seal Faces)</strong>: ใช้ <strong>โลหะผสม (Metal Alloy) ประกบกับ Tungsten Carbide</strong> เพื่อหลีกเลี่ยงปัญหาการพองตัวเป็นตุ่ม (Blistering) ที่อาจเกิดขึ้นกับวัสดุคาร์บอนเมื่อสัมผัสกับ</code>\text{CO}_2<code>เหลว </em> <strong>หน้าสัมผัสซีลด้านนอก (Outboard Seal Faces)</strong>: ซึ่งทำงานที่ระดับค่า PV สูงกว่า ใช้ <strong>Carbon ประกบกับ Tungsten Carbide</strong> ### 8.3 การคำนวณกำลังขับ (Horsepower Considerations): GHP vs. BHP เนื่องจาก</code>\text{CO}_2<code>เหลวเป็นของไหลที่ <strong>อัดตัวได้ (Compressible)</strong> วิศวกรไม่สามารถคำนวณกำลังขับด้วยสูตรของเหลวไม่อัดตัวเพียงอย่างเดียวได้ แต่ต้องคำนวณทั้ง <strong>Gas Horsepower (GHP)</strong> และ <strong>Brake Horsepower (BHP)</strong> แล้ว <strong>เลือกขนาดเพลาปั๊มและต้นกำลังขับ (Driver) ให้รองรับค่าที่มากกว่าเสมอ</strong> เพราะขึ้นอยู่กับคุณสมบัติทางเทอร์โมไดนามิกส์ว่าค่าใดจะสูงกว่ากัน สำหรับการทำนายพฤติกรรมของของไหลข้ามตัวปั๊มเพื่อคำนวณ GHP สามารถทำได้ 2 วิธี: 1. การประมาณค่าในช่วงจาก <strong>ตารางเทอร์โมไดนามิกส์ (Thermodynamic Tables)</strong> สำหรับ</code>\text{CO}_2<code>บริสุทธิ์ ซึ่งเหมาะสำหรับการคัดเลือกปั๊มขั้นต้น 2. การคำนวณด้วยคอมพิวเตอร์โดยใช้ <strong>สมการสภาวะ (Equation of State: Starling 1973)</strong> สำหรับส่วนผสมจริงของ</code>\text{CO}_2<code>และไฮโดรคาร์บอน ซึ่งเป็นวิธีที่แนะนำสำหรับการออกแบบขั้นสุดท้าย นอกจากนี้ เมื่ออัตราการไหลเชิงมวลหรือปริมาตรมาตรฐาน (SCFD) คงที่ อัตราการไหลเชิงปริมาตรจริงที่ทางเข้า (</code>Q_1<code>) และทางออก (</code>Q_2<code>) ในหน่วย GPM จะเปลี่ยนแปลงตามการเปลี่ยนแปลงของปริมาตรจำเพาะ (Specific Volume) ขั้นตอนการคำนวณมาตรฐาน 5 ขั้นตอนจากตารางเทอร์โมไดนามิกส์ (หมายเหตุ: สมการเชิงพีชคณิตเฉพาะในบางขั้นตอนของต้นฉบับถูกฝังเป็นภาพ จึงสรุปลำดับขั้นตอนและตัวแปรหลักตามที่ระบุในเอกสาร) ประกอบด้วย: 1. <strong>หาสภาวะทางเข้า (Inlet Conditions)</strong>: จาก</code>P_1<code>และ</code>T_1<code>เปิดตารางหา</code>H_1<code>,</code>V_1<code>และ</code>S_1<code>จากนั้นคำนวณ</code>\gamma_1<code>,</code>\text{SG}_1<code>,</code>Q_1<code>และ Head (</code>H<code>) เพื่อใช้คัดเลือกปั๊มเบื้องต้น (เช่น ในตัวอย่างเลือกปั๊มสำหรับ 5,220 GPM, Head 693 ฟุต ที่ประสิทธิภาพ 85%) และคำนวณ BHP 2. <strong>หาสภาวะทางออกทางทฤษฎี (Outlet Conditions)</strong>: สมมติให้เอนโทรปีคงที่ (</code>S_1 = S_2<code>) จากนั้นใช้ความดันทางออก (เช่น</code>P_2 = 1,650\text{ psia}<code>) และ</code>S_2<code>(เช่น</code>0.7877\text{ Btu/lb }^\circ\text{R}<code>) เปิดตารางหา</code>H_2<code>,</code>V_2<code>และ</code>T_2<code>แล้วคำนวณผลต่างเอนทาลปี</code>\Delta H$</p>
+<ol><li><strong>ปรับแก้สภาวะทางออกด้วยประสิทธิภาพปั๊ม</strong>: คงค่า <code>P2</code> ไว้แล้วคำนวณเอนทาลปีที่ปรับแก้แล้ว (<code>Hc</code>) และ <code>ΔH'</code> จากนั้นเปิดตารางหา <code>Vc</code>, <code>Sc</code> และ <code>Tc</code> เพื่อคำนวณ <code>γc</code> และอัตราการไหลทางออก <code>Q2</code></li><li><strong>คำนวณ Gas Horsepower (GHP)</strong>: คำนวณ GHP ตามขั้นตอนจากอัตราการไหลเชิงมวล (<code>M</code>) และผลต่างเอนทาลปีที่ปรับแก้แล้ว (<code>ΔH'</code>)</li><li><strong>กำหนดขนาดต้นกำลังขับและเพลา</strong>: เปรียบเทียบ GHP กับ BHP แล้วเลือกใช้ค่าที่สูงกว่าในการกำหนดขนาดเพลาและมอเตอร์ (เช่น <strong>896 BHP</strong> ในตัวอย่างคำนวณ)</li></ol>
+<h2 id="h-ภาพอธิบาย-12-หน้า">ภาพอธิบาย 12 หน้า</h2>
+<p>ภาพชุดนี้สรุปเนื้อหาบทความ «เจาะ Pipeline Pumps 40,000 แรงม้า» ทีละหน้า — เปิดดูประกอบกับตัวเลขในตารางด้านบนได้เลย</p>
+<figure class="fig"><img src="img/pipeline-waterflood-co2-pumps/p01.jpg" alt="ภาพอธิบายหน้า 1: เจาะ Pipeline Pumps 40,000 แรงม้า" loading="lazy"><figcaption>ภาพอธิบายหน้า 1: เจาะ Pipeline Pumps 40,000 แรงม้า</figcaption></figure>
+<figure class="fig"><img src="img/pipeline-waterflood-co2-pumps/p02.jpg" alt="ภาพอธิบายหน้า 2: เจาะ Pipeline Pumps 40,000 แรงม้า" loading="lazy"><figcaption>ภาพอธิบายหน้า 2: เจาะ Pipeline Pumps 40,000 แรงม้า</figcaption></figure>
+<figure class="fig"><img src="img/pipeline-waterflood-co2-pumps/p03.jpg" alt="ภาพอธิบายหน้า 3: เจาะ Pipeline Pumps 40,000 แรงม้า" loading="lazy"><figcaption>ภาพอธิบายหน้า 3: เจาะ Pipeline Pumps 40,000 แรงม้า</figcaption></figure>
+<figure class="fig"><img src="img/pipeline-waterflood-co2-pumps/p04.jpg" alt="ภาพอธิบายหน้า 4: เจาะ Pipeline Pumps 40,000 แรงม้า" loading="lazy"><figcaption>ภาพอธิบายหน้า 4: เจาะ Pipeline Pumps 40,000 แรงม้า</figcaption></figure>
+<figure class="fig"><img src="img/pipeline-waterflood-co2-pumps/p05.jpg" alt="ภาพอธิบายหน้า 5: เจาะ Pipeline Pumps 40,000 แรงม้า" loading="lazy"><figcaption>ภาพอธิบายหน้า 5: เจาะ Pipeline Pumps 40,000 แรงม้า</figcaption></figure>
+<figure class="fig"><img src="img/pipeline-waterflood-co2-pumps/p06.jpg" alt="ภาพอธิบายหน้า 6: เจาะ Pipeline Pumps 40,000 แรงม้า" loading="lazy"><figcaption>ภาพอธิบายหน้า 6: เจาะ Pipeline Pumps 40,000 แรงม้า</figcaption></figure>
+<figure class="fig"><img src="img/pipeline-waterflood-co2-pumps/p07.jpg" alt="ภาพอธิบายหน้า 7: เจาะ Pipeline Pumps 40,000 แรงม้า" loading="lazy"><figcaption>ภาพอธิบายหน้า 7: เจาะ Pipeline Pumps 40,000 แรงม้า</figcaption></figure>
+<figure class="fig"><img src="img/pipeline-waterflood-co2-pumps/p08.jpg" alt="ภาพอธิบายหน้า 8: เจาะ Pipeline Pumps 40,000 แรงม้า" loading="lazy"><figcaption>ภาพอธิบายหน้า 8: เจาะ Pipeline Pumps 40,000 แรงม้า</figcaption></figure>
+<figure class="fig"><img src="img/pipeline-waterflood-co2-pumps/p09.jpg" alt="ภาพอธิบายหน้า 9: เจาะ Pipeline Pumps 40,000 แรงม้า" loading="lazy"><figcaption>ภาพอธิบายหน้า 9: เจาะ Pipeline Pumps 40,000 แรงม้า</figcaption></figure>
+<figure class="fig"><img src="img/pipeline-waterflood-co2-pumps/p10.jpg" alt="ภาพอธิบายหน้า 10: เจาะ Pipeline Pumps 40,000 แรงม้า" loading="lazy"><figcaption>ภาพอธิบายหน้า 10: เจาะ Pipeline Pumps 40,000 แรงม้า</figcaption></figure>
+<figure class="fig"><img src="img/pipeline-waterflood-co2-pumps/p11.jpg" alt="ภาพอธิบายหน้า 11: เจาะ Pipeline Pumps 40,000 แรงม้า" loading="lazy"><figcaption>ภาพอธิบายหน้า 11: เจาะ Pipeline Pumps 40,000 แรงม้า</figcaption></figure>
+<figure class="fig"><img src="img/pipeline-waterflood-co2-pumps/p12.jpg" alt="ภาพอธิบายหน้า 12: เจาะ Pipeline Pumps 40,000 แรงม้า" loading="lazy"><figcaption>ภาพอธิบายหน้า 12: เจาะ Pipeline Pumps 40,000 แรงม้า</figcaption></figure>
+<h2 id="h-คำถามที่พบบ่อย">คำถามที่พบบ่อย</h2>
+<h3>ระบบท่อส่งในบทความอาจใช้กำลังขับสูงถึงเท่าใด และเกณฑ์การประเมินมูลค่าพลังงานเป็นเท่าใด</h3>
+<p>บทความระบุว่าระบบท่อส่งขนาดใหญ่อาจใช้กำลังขับสูงถึง 40,000 แรงม้าต่อสถานี และมีเกณฑ์การประเมินมูลค่าพลังงานสูงกว่า 1,000 ต่อแรงม้าต่อปี ดังนั้นการคัดเลือกปั๊มให้มีประสิทธิภาพสูงสุดจึงเป็นหัวใจสำคัญทางเศรษฐศาสตร์</p>
+<h3>การสูญเสียในปั๊มมีกี่ประการ และจัดกลุ่มได้กี่หมวดหลัก</h3>
+<p>ประสิทธิภาพรวมของปั๊มถูกกำหนดโดยผลรวมของการสูญเสีย 7 ประการ ซึ่งจัดกลุ่มได้เป็น 4 หมวดหลัก ได้แก่ การสูญเสียทางชลศาสตร์ การสูญเสียทางกล การสูญเสียจากการรั่วไหล และการสูญเสียจากแรงเสียดทานของจานใบพัด</p>
+<h3>เทคนิคการปรับเปลี่ยนสมรรถนะปั๊มเมื่อสภาวะท่อส่งเปลี่ยนแปลงมีกี่วิธีหลัก และมีวิธีใดบ้าง</h3>
+<p>บทที่ 10 นำเสนอเทคนิคการปรับแต่งสมรรถนะเชิงชลศาสตร์และเชิงกล 4 วิธีหลัก เพื่อให้ปั๊มทำงานที่จุดประสิทธิภาพสูงสุดได้ทั้งในสภาวะเริ่มต้นและสภาวะปลายทาง วิธีเหล่านี้ได้แก่ Volute Chipping, Impeller Underfiling, การติดตั้ง Volute Inserts และการถอดลดขั้นใบพัด (Destaging)</p>
+<figure class="poster"><a href="img/pipeline-waterflood-co2-pumps.jpg" target="_blank" rel="noopener"><img src="img/pipeline-waterflood-co2-pumps.jpg" alt="โปสเตอร์สรุป: เจาะ Pipeline Pumps 40,000 แรงม้า: 7 การสูญเสียที่กำหนดค่าไฟ $1,000/แรงม้า/ปี" loading="lazy"></a><figcaption>โปสเตอร์สรุปบทความ — คลิกเพื่อเปิดรูปเต็ม</figcaption></figure>
+<!-- /prose -->
+<div class="authorbox">
+<div class="av">ป</div>
+<div>
+<h4>ปฏิภาณ สุขเสงี่ยม</h4>
+<p>Product Manager — EPS, Siamraj Public Company Limited — เขียนจากงานเลือกปั๊มและแก้ปัญหาหน้างานจริง</p>
+</div></div>
+<div class="cta-art">
+<h3>ให้ทีมวิศวกรช่วยตรวจระบบคุณไหม</h3>
+<p>ส่งข้อมูลท่อดูด ระดับน้ำ และอัตราการไหลมาให้ทีมวิศวกร FlowCore ตรวจ NPSH กับจุดทำงานให้ — ตอบกลับภายในวันทำการ</p>
+<a class="btn-art" href="../index.html#contact">ขอใบเสนอราคา</a>
+<a class="alt" href="../selector.html">ลองเลือกปั๊มเอง</a>
+</div>
+<div class="tags"><span>Pipeline Pumps</span><span>Waterflood</span><span>CO2 Pumps</span><span>Hydraulic Gradient</span><span>System Head Curve</span><span>Specific Speed</span><span>Centrifugal Pump</span><span>เลือกปั๊ม &amp; Hydraulics</span></div>
+</article>
+<aside class="toc"><b>ในบทความนี้</b><a href="#h-1-พื้นฐานการออกแบบระบบท่อส่งและการวิเคราะห์การสูญเสียในปั๊ม">1. พื้นฐานการออกแบบระบบท่อส่งและการวิเคราะห์การสูญเสียในปั๊ม</a><a href="#h-ภาพอธิบาย-12-หน้า">ภาพอธิบาย 12 หน้า</a><a href="#h-คำถามที่พบบ่อย">คำถามที่พบบ่อย</a><div class="peers"><b>บทความในหมวดเดียวกัน</b><a href="pump-operating-efficiency.html">เพิ่มประสิทธิภาพปั๊มทั้งระบบ: จุดที่เสียไฟจริงและวิธีดึงกลับ</a><a href="hydraulic-selection-reliability.html">เลือกคุณสมบัติทางชลศาสตร์เพื่อยืดอายุปั๊ม: BEP, NPSH และสภาวะวิกฤต</a><a href="pump-system-lcc.html">LCC ของระบบปั๊ม: ทำไมปั๊มราคาถูกถึงแพงที่สุดเมื่อคิดทั้งอายุ</a><a href="pump-system-analysis-selection.html">วิเคราะห์ระบบท่อ 4 องค์ประกอบ ก่อนเลือก Centrifugal Pump ให้ตรง 7 ปัจจัย</a></div></aside>
+</div>
+<section class="related"><div class="wrap"><h2>บทความที่เกี่ยวข้อง</h2><div class="rel-grid"><a class="relcard" href="double-case-pumps-hprt.html"><span>เลือกปั๊ม &amp; Hydraulics</span><b>ปั๊ม Double-Case กับ HPRT: รับแรงดัน 4,000 psi และกู้คืนพลังงานอย่างไร</b></a><a class="relcard" href="pump-lifecycle-cost-what-does-it-cost.html"><span>เลือกปั๊ม &amp; Hydraulics</span><b>เจาะ Lifecycle Cost ของ Pump: ทำไม Lowest Bidder แพงกว่าเมื่อมี 20 รุ่นจาก 5 ผู้ผลิต</b></a><a class="relcard" href="high-speed-pumps-inducer.html"><span>เลือกปั๊ม &amp; Hydraulics</span><b>ปั๊มความเร็วรอบสูง Partial Emission: มุมกรวย 10° กับ Inducer ลด NPSHR อย่างไร</b></a></div></div></section>
+
+<footer>
+  <div class="wrap">
+    <div class="fbottom" style="border-top:1px solid var(--line);margin-top:40px;padding:22px 0;font-size:13px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px">
+      <span>© 2026 Siamraj Public Company Limited · FlowCore</span>
+      <span>ตัวเลขเส้นโค้งอ้างอิงจากผลทดสอบผู้ผลิต · ควรยืนยันด้วยโปรแกรมเลือกปั๊ม</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

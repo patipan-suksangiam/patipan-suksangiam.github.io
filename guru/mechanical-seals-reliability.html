@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mechanical Seal รั่วก่อนกำหนด: เช็กลิสต์ 3 จุดซีลและสาเหตุ Premature Failure | Pump Guru — FlowCore</title>
+<meta name="description" content="เจาะหลักการ Mechanical Seal จากคู่มือ Centrifugal Pumps บทที่ 17 และ 21: ทำไมซีลเสียก่อนอายุการใช้งานจริง พร้อมเช็กลิสต์ 3 จุดกันรั่วหลักและจุดซีลเพิ่มเติมเมื่อติดตั้งบน Shaft Sleeve รวมถึงแนวคิดเลือกวัสดุและวิเคราะห์ความเสียหายเพื่อยืดอายุซีล">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+<style>
+.art-hero{padding:44px 0 8px;background:linear-gradient(180deg,#F4F7F9 0%,#fff 100%);border-bottom:1px solid var(--line)}
+.art-hero .eyebrow{display:inline-block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--aqua);font-weight:600;margin-bottom:12px}
+.art-hero h1{font-size:clamp(26px,3.4vw,40px);line-height:1.28;max-width:900px;color:var(--navy)}
+.art-meta{display:flex;flex-wrap:wrap;gap:18px;margin-top:18px;font-size:13px;color:var(--muted)}
+.art-meta .pill{background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-weight:600;color:var(--navy)}
+.crumb{font-size:13px;color:var(--muted);padding:16px 0 0}
+.crumb a{color:var(--blue)}
+.art-wrap{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:48px;padding:36px 0 64px;align-items:start}
+@media(max-width:900px){.art-wrap{grid-template-columns:1fr;gap:24px} aside.toc{display:none}}
+article.prose{min-width:0;max-width:760px;font-size:16.5px}
+article.prose h2{margin:38px 0 14px;font-size:clamp(20px,2.2vw,26px);line-height:1.35;color:var(--navy);scroll-margin-top:90px}
+article.prose h3{margin:26px 0 10px;font-size:18px;color:var(--navy)}
+article.prose p{margin:0 0 16px}
+article.prose>p:first-of-type{font-size:17.5px;background:#F4F7F9;border-left:3px solid var(--aqua);padding:16px 20px;border-radius:0 4px 4px 0}
+article.prose ul,article.prose ol{margin:0 0 18px 22px}
+article.prose li{margin-bottom:8px}
+article.prose blockquote{margin:0 0 18px;padding:12px 18px;border-left:3px solid var(--blue-brand);background:#F4F7F9;color:#33475a}
+article.prose code{font-family:"IBM Plex Mono",monospace;font-size:.92em;background:#EEF3F7;padding:1px 6px;border-radius:3px}
+article.prose pre{background:#0F2233;color:#E8F0F6;padding:16px;border-radius:5px;overflow-x:auto;margin:0 0 18px}
+article.prose pre code{background:none;color:inherit;padding:0}
+.tblwrap{overflow-x:auto;max-width:100%;margin:0 0 22px;border:1px solid var(--line);border-radius:5px}
+article.prose table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:420px}
+article.prose th{background:var(--navy);color:#fff;text-align:left;padding:10px 14px;font-weight:600}
+article.prose td{padding:9px 14px;border-top:1px solid var(--line)}
+article.prose tbody tr:nth-child(even){background:#FAFCFD}
+aside.toc{position:sticky;top:96px;font-size:13.5px;border-left:1px solid var(--line);padding-left:18px}
+aside.toc b{display:block;margin-bottom:10px;color:var(--navy);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+aside.toc a{display:block;padding:5px 0;color:var(--muted);line-height:1.45;border-left:2px solid transparent;padding-left:10px;margin-left:-12px}
+aside.toc a:hover{color:var(--blue);border-left-color:var(--aqua)}
+.authorbox{margin:40px 0 0;padding:20px;border:1px solid var(--line);border-radius:6px;background:#fff;display:flex;gap:16px;align-items:flex-start}
+.authorbox .av{flex:0 0 52px;height:52px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:18px}
+.authorbox h4{font-size:15px;color:var(--navy);margin-bottom:4px}
+.authorbox p{font-size:13.5px;color:var(--muted);margin:0}
+.cta-art{margin:36px 0 0;padding:26px;border-radius:6px;background:var(--navy);color:#fff}
+.cta-art h3{color:#fff;margin:0 0 8px;font-size:20px}
+.cta-art p{color:#C9D6E2;font-size:14.5px;margin:0 0 16px}
+.cta-art .btn-art{display:inline-flex;align-items:center;height:42px;padding:0 20px;border-radius:4px;background:var(--aqua);color:#fff;font-weight:600;font-size:14.5px;margin-right:10px}
+.cta-art a.alt{color:#fff;text-decoration:underline;font-size:14.5px}
+.tags{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-size:12.5px;background:#EEF3F7;color:#33475a;border-radius:999px;padding:4px 12px}
+.art-band{background:#EEF3F7;border-bottom:1px solid var(--line);overflow:hidden}
+.art-band img{display:block;width:100%;height:clamp(190px,26vw,360px);object-fit:cover;object-position:center 18%}
+.poster{margin:40px 0 0;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fff}
+.poster img{display:block;width:100%;height:auto}
+.poster figcaption{font-size:13px;color:var(--muted);padding:10px 14px;border-top:1px solid var(--line);background:#FAFCFD}
+.fig{margin:0 0 22px}
+.fig img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:5px}
+.fig figcaption{font-size:13px;color:var(--muted);padding-top:8px}
+.peers{margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+.peers b{display:block;margin-bottom:8px;color:var(--navy);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.peers a{display:block;padding:4px 0;color:var(--muted);font-size:13px;line-height:1.45}
+.peers a:hover{color:var(--blue)}
+.related{padding:26px 0 10px;border-top:1px solid var(--line)}
+.related h2{font-size:clamp(19px,2.2vw,24px);color:var(--navy);margin:28px 0 16px}
+.rel-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.relcard{display:block;border:1px solid var(--line);border-radius:6px;background:#fff;padding:16px 18px;transition:border-color .18s,box-shadow .18s}
+.relcard span{display:block;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--aqua);font-weight:600;margin-bottom:6px}
+.relcard b{display:block;font-size:15px;line-height:1.45;color:var(--navy);font-weight:600}
+.relcard:hover{border-color:var(--blue-brand);box-shadow:0 6px 20px rgba(16,28,46,.08)}
+@media(max-width:640px){.rel-grid{grid-template-columns:1fr}}
+</style>
+<!-- calc-assets -->
+<!-- ai-layer:start (generated by scripts/build_ai_layer.py) -->
+<!-- AI/LLM layer: llms.txt · llms-full.txt · md/ · JSON-LD -->
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta name="author" content="Siamraj Public Company Limited">
+<link rel="alternate" type="text/markdown" href="../md/guru/mechanical-seals-reliability.md">
+<link rel="canonical" href="https://www.flowcore-waterpump.com/guru/mechanical-seals-reliability.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="FlowCore — Siamraj PLC">
+<meta property="og:title" content="Mechanical Seal รั่วก่อนกำหนด: เช็กลิสต์ 3 จุดซีลและสาเหตุ Premature Failure | Pump Guru — FlowCore">
+<meta property="og:description" content="เจาะหลักการ Mechanical Seal จากคู่มือ Centrifugal Pumps บทที่ 17 และ 21: ทำไมซีลเสียก่อนอายุการใช้งานจริง พร้อมเช็กลิสต์ 3 จุดกันรั่วหลักและจุดซีลเพิ่มเติมเมื่อติดตั้งบน Shaft Sleeve รวมถึงแนวคิดเลือกวัสดุและวิเคราะห์ความเสียหายเพื่อยืดอายุซีล">
+<meta property="og:url" content="https://www.flowcore-waterpump.com/guru/mechanical-seals-reliability.html">
+<meta property="og:image" content="https://www.flowcore-waterpump.com/guru/img/mechanical-seals-reliability.jpg">
+<meta name="twitter:image" content="https://www.flowcore-waterpump.com/guru/img/mechanical-seals-reliability.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Mechanical Seal รั่วก่อนกำหนด: เช็กลิสต์ 3 จุดซีลและสาเหตุ Premature Failure | Pump Guru — FlowCore">
+<meta name="twitter:description" content="เจาะหลักการ Mechanical Seal จากคู่มือ Centrifugal Pumps บทที่ 17 และ 21: ทำไมซีลเสียก่อนอายุการใช้งานจริง พร้อมเช็กลิสต์ 3 จุดกันรั่วหลักและจุดซีลเพิ่มเติมเมื่อติดตั้งบน Shaft Sleeve รวมถึงแนวคิดเลือกวัสดุและวิเคราะห์ความเสียหายเพื่อยืดอายุซีล">
+<link rel="alternate" type="application/rss+xml" title="Pump Guru — FlowCore" href="https://www.flowcore-waterpump.com/feed.xml">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://www.flowcore-waterpump.com/#organization",
+   "name": "Siamraj Public Company Limited",
+   "alternateName": "FlowCore",
+   "email": "pump@siamrajplc.com",
+   "telephone": "02 743 5010",
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "289/9 Moo 10, Old Rain Way Road, Samrong, Phrapradaeng, Samutprakarn 10130",
+    "addressLocality": "Samut Prakan",
+    "addressCountry": "TH"
+   },
+   "contactPoint": {
+    "@type": "ContactPoint",
+    "telephone": "+66 2743 5010",
+    "contactType": "customer service",
+    "areaServed": "TH",
+    "availableLanguage": [
+     "th",
+     "en"
+    ]
+   },
+   "sameAs": [
+    "https://www.siamrajpump.com/",
+    "https://www.siamrajplc.com/",
+    "https://line.me/R/ti/p/@922hjfkh"
+   ],
+   "url": "https://www.flowcore-waterpump.com/"
+  },
+  {
+   "@type": "BlogPosting",
+   "headline": "Mechanical Seal รั่วก่อนกำหนด: เช็กลิสต์ 3 จุดซีลและสาเหตุ Premature Failure",
+   "description": "เจาะหลักการ Mechanical Seal จากคู่มือ Centrifugal Pumps บทที่ 17 และ 21: ทำไมซีลเสียก่อนอายุการใช้งานจริง พร้อมเช็กลิสต์ 3 จุดกันรั่วหลักและจุดซีลเพิ่มเติมเมื่อติดตั้งบน Shaft Sleeve รวมถึงแนวคิดเลือกวัสดุและวิเคราะห์ความเสียหายเพื่อยืดอายุซีล",
+   "inLanguage": "th-TH",
+   "datePublished": "2026-12-19",
+   "dateModified": "2026-12-19",
+   "author": {
+    "@type": "Person",
+    "name": "ปฏิภาณ สุขเสงี่ยม",
+    "jobTitle": "Product Manager — EPS, Siamraj Public Company Limited",
+    "worksFor": {
+     "@id": "https://www.flowcore-waterpump.com/#organization"
+    }
+   },
+   "publisher": {
+    "@id": "https://www.flowcore-waterpump.com/#organization"
+   },
+   "articleSection": "มาตรฐาน วัสดุ & ซีล",
+   "keywords": "ทำไม Mechanical Seal เสียก่อนอายุการใช้งานจริง และควรวิเคราะห์สาเหตุความเสียหายอย่างไร",
+   "isPartOf": {
+    "@id": "https://www.flowcore-waterpump.com/guru/#blog"
+   },
+   "audience": {
+    "@type": "Audience",
+    "audienceType": "Thai engineers and maintenance technicians",
+    "geographicArea": {
+     "@type": "Country",
+     "name": "Thailand"
+    }
+   },
+   "about": [
+    {
+     "@type": "Thing",
+     "name": "Centrifugal pump"
+    },
+    {
+     "@type": "Thing",
+     "name": "Net positive suction head"
+    }
+   ],
+   "image": [
+    "https://www.flowcore-waterpump.com/guru/img/mechanical-seals-reliability.jpg"
+   ],
+   "@id": "https://www.flowcore-waterpump.com/guru/mechanical-seals-reliability.html#article",
+   "url": "https://www.flowcore-waterpump.com/guru/mechanical-seals-reliability.html",
+   "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://www.flowcore-waterpump.com/guru/mechanical-seals-reliability.html"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "inLanguage": "th-TH",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Mechanical Seal มีจุดกันรั่วซึมหลักกี่จุด และได้แก่อะไรบ้าง",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Mechanical Seal มีจุดกันรั่วซึมหลัก 3 จุด ได้แก่ บริเวณหน้าสัมผัสระหว่าง Primary Ring กับ Mating Ring ซึ่งเป็น Dynamic Sealing, ระหว่างชิ้นส่วนที่หมุนได้กับเพลาหรือ Shaft Sleeve ซึ่งเป็น Secondary Seal แบบกึ่งเคลื่อนที่ได้ และระหว่างชิ้นส่วนที่อยู่กับที่กับ Gland Plate ซึ่งเป็น Static Seal"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Surface Waviness เริ่มต้นของ Tungsten Carbide และ Carbon Graphite อยู่ที่ประมาณเท่าใด",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "ผิวหน้าวัสดุแข็งอย่าง Tungsten Carbide มี Surface Waviness เริ่มต้นประมาณ 2–8 micro-inches ส่วนวัสดุที่อ่อนกว่าอย่าง Carbon Graphite อยู่ที่ประมาณ 10–16 micro-inches"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "กำลังงานขณะเริ่มเดินเครื่องของ Mechanical Seal สูงกว่ากำลังงานขณะเดินเครื่องปกติกี่เท่า",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "กำลังงานขณะเริ่มเดินเครื่อง (Starting Power) ของ Mechanical Seal จะสูงเป็น 5 เท่าของกำลังงานขณะเดินเครื่องปกติ"
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://www.flowcore-waterpump.com/index.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Pump Guru — Mechanical Seal รั่วก่อนกำหนด: เช็กลิสต์ 3 จุดซีลและสาเหตุ Premature Failure",
+     "item": "https://www.flowcore-waterpump.com/guru/mechanical-seals-reliability.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<!-- ai-layer:end -->
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="../index.html"><img src="../flowcore-logo.png" alt="FlowCore"></a>
+    <nav class="nav-links">
+      <a href="../index.html#products">ผลิตภัณฑ์</a>
+      <a href="../selector.html">โปรแกรมเลือกปั๊ม</a>
+      <a href="../tdh.html">คำนวณ TDH</a>
+      <a href="index.html">Pump Guru</a>
+      <a href="calculators.html">เครื่องมือคำนวณ</a>
+      <a href="../index.html#contact">ติดต่อ</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-ghost" href="../index.html#contact">ขอใบเสนอราคา</a>
+      <a class="btn btn-primary" href="../selector.html">เลือกปั๊ม</a>
+    </div>
+  </div>
+</header>
+
+<div class="art-hero"><div class="wrap">
+<div class="crumb"><a href="../index.html">หน้าแรก</a> › <a href="index.html">Pump Guru</a> › <a href="index.html#c-standard">มาตรฐาน วัสดุ &amp; ซีล</a></div>
+<span class="eyebrow" style="margin-top:18px">มาตรฐาน วัสดุ &amp; ซีล</span>
+<h1>Mechanical Seal รั่วก่อนกำหนด: เช็กลิสต์ 3 จุดซีลและสาเหตุ Premature Failure</h1>
+<div class="art-meta">
+<span class="pill">มาตรฐาน วัสดุ &amp; ซีล</span>
+<span>อ่านประมาณ 48 นาที</span>
+<span>โดย ปฏิภาณ สุขเสงี่ยม</span>
+<span>ปรับปรุง 2026-12-19</span>
+</div>
+</div></div>
+
+<div class="wrap art-wrap">
+<article class="prose">
+<p>ความเชื่อถือได้ของปั๊มหอยโข่งในโรงงานอุตสาหกรรมปิโตรเคมี เคมี และโรงกลั่นน้ำมัน ขึ้นอยู่กับประสิทธิภาพของอุปกรณ์กันรั่วซึมบริเวณเพลาเป็นสำคัญ จากสถิติในโรงกลั่นและโรงงานเคมีพบว่า Mechanical Seal ส่วนใหญ่มักเกิดความเสียหายก่อนถึงอายุการใช้งานจริง (Premature Failure) ซึ่งไม่ได้เกิดจากการสึกหรอตามธรรมชาติ แต่เป็นผลจากปัญหาการเดินเครื่อง การติดตั้งที่ไม่ถูกต้อง การออกแบบห้องซีล หรือการเลือกใช้ซีลที่ไม่สอดคล้องกับคุณสมบัติของของเหลว</p>
+<p>เอกสารฉบับนี้สังเคราะห์หลักการเชิงลึกจากบทที่ 17 (<em>Mechanical Seals</em>) และบทที่ 21 (<em>Mechanical Seal Reliability</em>) ของคู่มือ <em>Centrifugal Pumps: Design and Application</em> เพื่อวางกรอบความรู้ตั้งแต่ทฤษฎีไทรโบโลยีที่หน้าสัมผัส การจัดประเภทและการเลือกวัสดุ การประยุกต์ใช้งานเฉพาะทาง ไปจนถึงกระบวนการสืบสวนสาเหตุความเสียหายและกลยุทธ์การยืดอายุการใช้งานของ Mechanical Seal อย่างเป็นระบบ</p>
+<hr>
+<h2 id="h-1-โครงสร้างพื้นฐานและจุดกันรั่วซึมของ-mechanical-seal">1. โครงสร้างพื้นฐานและจุดกันรั่วซึมของ Mechanical Seal</h2>
+<p>แม้ว่า Mechanical Seal ในท้องตลาดจะมีรูปลักษณ์และโครงสร้างปลีกย่อยที่แตกต่างกันเพื่อความสะดวกในการติดตั้ง ความยืดหยุ่น และความคุ้มค่าทางเศรษฐศาสตร์ แต่ทุกแบบล้วนทำงานบนหลักการพื้นฐานเดียวกัน โดยมีตำแหน่งที่ต้องทำหน้าที่กันรั่วซึมหลักอยู่ 3 จุด และอาจมีจุดเพิ่มเติมขึ้นอยู่กับรูปแบบการประกอบ ดังนี้</p>
+<ol><li><strong>บริเวณหน้าสัมผัสระหว่าง Primary Ring และ Mating Ring</strong>: เป็นจุดซีลแบบเคลื่อนที่ (Dynamic Sealing) ที่เกิดการเสียดสีระหว่างผิวหน้าสัมผัสที่ขัดเรียบ โดยปกติคู่หน้าสัมผัสจะผลิตจากวัสดุต่างชนิดกัน และถูกกดให้สัมผัสกันไว้ด้วยแรงสปริงเพื่อป้องกันการรั่วไหลขณะเครื่องหยุดทำงานหรือขณะไม่มีแรงดันของเหลวในห้องซีล</li><li><strong>ระหว่างชิ้นส่วนที่หมุนได้กับเพลาหรือปลอกเพลา (Shaft Sleeve)</strong>: เป็นซีลรอง (Secondary Seal) ที่ต้องมีคุณสมบัติ <strong>กึ่งเคลื่อนที่ได้ (Partially Dynamic)</strong> เนื่องจากเมื่อหน้าสัมผัสของ Primary Ring สึกหรอลง ชิ้นส่วนนี้ต้องสามารถเลื่อนตัวตามแนวแกนไปข้างหน้าได้เล็กน้อย รวมถึงต้องรองรับการสั่นสะเทือนของเครื่องจักร ระยะหนีศูนย์ของเพลา (Shaft Runout) และการขยายตัวทางความร้อนระหว่างเพลากับเรือนปั๊ม ความยืดหยุ่นนี้ได้มาจากโครงสร้างซีลรองแบบ Bellows, O-ring, Wedge หรือ V-ring</li><li><strong>ระหว่างชิ้นส่วนที่อยู่กับที่กับแผ่นปิดห้องซีล (Gland Plate)</strong>: เป็นจุดซีลแบบอยู่กับที่ (Static Seal) เพื่อป้องกันของเหลวรั่วออกทางด้านหลังของ Mating Ring</li><li><strong>จุดซีลเพิ่มเติมในกรณีติดตั้งบนปลอกเพลาหรือแผ่นปิด</strong>: เมื่อติดตั้งซีลบน Shaft Sleeve จำเป็นต้องมีซีลสถิตเพิ่มระหว่างเพลากับปลอกเพลา และในบางการออกแบบของ Mating Ring อาจต้องมีซีลเพิ่มเติมระหว่าง Gland Plate กับตัว Stuffing Box ด้วย</li></ol>
+<p>นอกจากนี้ การออกแบบ Mechanical Seal ส่วนใหญ่มักยึดชุดหัวซีล (Seal Head) เข้ากับปลอกเพลาและมีกลไกขับเคลื่อนเชิงบวก (Positive Drive) ส่งกำลังหมุนไปยัง Primary Ring เพื่อให้การส่งแรงบิดเป็นไปอย่างมั่นคง</p>
+<hr>
+<h2 id="h-2-ทฤษฎีการทำงานของ-mechanical-seal-ฟิล์มหล่อลื่น-แรงกด-และค่">2. ทฤษฎีการทำงานของ Mechanical Seal: ฟิล์มหล่อลื่น แรงกด และค่า PV</h2>
+<p>ความสำเร็จในการทำงานของ Mechanical Seal ขึ้นอยู่กับปัจจัยสำคัญ 2 ประการ คือ การสร้างฟิล์มของเหลวหล่อลื่น (Lubricating Film) ระหว่างหน้าสัมผัส และการควบคุมความร้อนที่เกิดจากแรงเสียดทานให้อยู่ในระดับที่ปลอดภัย</p>
+<h3>2.1 กลไกการเกิดฟิล์มหล่อลื่นและ Surface Waviness</h3>
+<p>เมื่อเกิดการเคลื่อนที่สัมพัทธ์ระหว่าง Primary Ring และ Mating Ring จะเกิดความร้อนจากแรงเสียดทานขึ้นเสมอ นักวิจัยได้พัฒนาทฤษฎีหลายประการเพื่ออธิบายการก่อตัวของฟิล์มหล่อลื่น เช่น ลักษณะการเคลื่อนที่ที่ส่งผ่านมายังซีล การบิดเบี้ยวทางความร้อนของระนาบซีล และ <strong>ความไม่เรียบแบบคลื่นของผิวหน้า (Surface Waviness)</strong> ซึ่งเป็นปัจจัยหลักที่เชื่อว่าทำให้เกิดฟิล์มหล่อลื่น</p>
+<p>แม้ว่าหน้าสัมผัสทั้งสองจะผ่านการเจียระไนขัดเรียบ (Lapped Flat) มาอย่างดี แต่ยังคงมีความเป็นคลื่นเริ่มต้นหลงเหลืออยู่ โดยผิวหน้าวัสดุแข็งอย่าง Tungsten Carbide จะมี Surface Waviness เริ่มต้นประมาณ 2–8 micro-inches ส่วนวัสดุที่อ่อนกว่าอย่าง Carbon Graphite จะอยู่ที่ประมาณ 10–16 micro-inches เมื่อเกิดการเสียดสี ความร้อนจะทำให้ความเป็นคลื่นขยายตัวไปสู่สภาพความเป็นคลื่นขณะทำงาน (Operating Waviness) หากเกิดคลื่นในรูปทรงที่เหมาะสมกับสภาวะการทำงาน จะเกิดฟิล์มหล่อลื่นแยกหน้าสัมผัสออกจากกัน ทำให้ซีลทำงานได้ต่อเนื่องโดยแทบไม่สึกหรอและไม่รั่วซึม</p>
+<p>ในทางกลับกัน หากความร้อนกระจายตัวไม่สม่ำเสมอ แรงเสียดทานจะกระจุกตัวจนบางส่วนของผิวหน้าทะลุผ่านฟิล์มหล่อลื่นเกิดการสัมผัสกันโดยตรง กลายเป็น <strong>จุดร้อน (Hot Spots)</strong> ที่ทวีความรุนแรงขึ้นเรื่อยๆ จนของเหลวที่ซีลไว้เกิดการเดือดกลายเป็นไอ (Flash/Vaporize) ส่งผลให้ซีลทำงานไม่เสถียร ปรากฏการณ์ที่ผิวหน้าเปลี่ยนจากสภาพราบเรียบไปสู่การเสียรูปอย่างรุนแรงนี้เรียกว่า <strong>Thermoelastic Instability</strong></p>
+<h3>2.2 แรงกดหน้าสัมผัส (Face Pressure) และ Pressure Wedge</h3>
+<p>ภายในช่องว่างระหว่างหน้าสัมผัสของ Primary Ring และ Mating Ring จะเกิดแรงดันไฮดรอลิกของฟิล์มของเหลวที่พยายามดันแยกหน้าสัมผัสทั้งสองออกจากกัน การกระจายตัวของแรงดันนี้เรียกว่า <strong>Pressure Wedge</strong> ซึ่งในการคำนวณทั่วไปสามารถประมาณค่าเป็นเชิงเส้นได้ โดยมีตัวประกอบความชันแรงดัน (Pressure Gradient Factor, <code>k</code>) เท่ากับ <code>0.5</code></p>
+<p>แรงกดหน้าสัมผัสจริง (<code>Pf</code>, หน่วย <code>lb/in^2</code>) คือผลรวมของแรงดันไฮดรอลิกสุทธิที่กดปิดหน้าสัมผัส (<code>Ph</code>) และแรงกดจากสปริงของซีล (<code>Psp</code>) ดังสมการต่อไปนี้</p>
+<pre><code>Ph = ΔP (b - k)</code></pre>
+<pre><code>Psp = Fsp/a0</code></pre>
+<pre><code>Pf = Ph + Psp = ΔP (b - k) + Fsp/a0</code></pre>
+<p>โดยที่ <code>ΔP</code> คือความต่างของแรงดันคร่อมหน้าซีล (<code>lb/in^2</code>), <code>b</code> คือสัดส่วนสมดุลของซีล (Seal Balance), <code>k</code> คือ Pressure Gradient Factor (ปกติใช้ <code>0.5</code>), <code>Fsp</code> คือแรงกดของสปริง (<code>lb</code>) และ <code>a0</code> คือพื้นที่หน้าสัมผัสของซีล (<code>in^2</code>) ค่า <code>Pf</code> นี้จะถูกนำไปใช้ประเมินค่า <code>PV</code> ของระบบต่อไป</p>
+<h3>2.3 ค่า PV การใช้กำลัง และสมดุลความร้อน</h3>
+<p>ค่า <strong>Pressure-Velocity (<code>PV</code>)</strong> คือผลคูณระหว่างแรงกดหน้าสัมผัสจริง (<code>Pf</code>) กับความเร็วเชิงเส้นที่เส้นผ่านศูนย์กลางเฉลี่ยของหน้าสัมผัส (<code>Vm</code>, หน่วย <code>ft/min</code> ที่เส้นผ่านศูนย์กลาง <code>dm</code>) ซึ่งเป็นดัชนีชี้วัดกำลังงานต่อหน่วยพื้นที่เมื่อสัมประสิทธิ์แรงเสียดทานเป็น 1 และใช้ประเมินขีดจำกัดการสึกหรอแบบยึดติด (Adhesive Wear)</p>
+<pre><code>PV = Pf · Vm</code></pre>
+<p>การสูญเสียกำลังงานทางกลของ Mechanical Seal ขณะทำงานสามารถประเมินได้จากค่า <code>PV</code> ร่วมกับสัมประสิทธิ์แรงเสียดทาน (<code>f</code>) ของคู่หน้าสัมผัส โดย <strong>กำลังงานขณะเริ่มเดินเครื่อง (Starting Power) จะสูงเป็น 5 เท่าของกำลังงานขณะเดินเครื่องปกติ</strong> ตารางด้านล่างแสดงค่าสัมประสิทธิ์แรงเสียดทานของวัสดุหน้าซีลที่พบบ่อยเมื่อหล่อลื่นด้วยน้ำที่ค่า <code>PV = 100,000 lb/in^2 · ft/min</code> (ในน้ำมัน ค่า <code>f</code> จะสูงกว่านี้เล็กน้อยเนื่องจากแรงเฉือนจากความหนืดของฟิล์มน้ำมัน)</p>
+<div class="tblwrap"><table><thead><tr><th>วัสดุ Primary Ring</th><th>วัสดุ Mating Ring</th><th>สัมประสิทธิ์แรงเสียดทาน (<code>f</code>)</th></tr></thead><tbody><tr><td>Carbon-Graphite (Resin Filled)</td><td>Cast Iron</td><td>0.07</td></tr><tr><td>Carbon-Graphite (Resin Filled)</td><td>Ceramic</td><td>0.07</td></tr><tr><td>Carbon-Graphite (Resin Filled)</td><td>Tungsten Carbide</td><td>0.07</td></tr><tr><td>Carbon-Graphite (Resin Filled)</td><td>Silicon Carbide</td><td>0.02</td></tr><tr><td>Carbon-Graphite (Resin Filled)</td><td>Siliconized Carbon</td><td>0.015</td></tr><tr><td>Silicon Carbide</td><td>Tungsten Carbide</td><td>0.02</td></tr><tr><td>Siliconized Carbon</td><td>Siliconized Carbon</td><td>0.05</td></tr><tr><td>Silicon Carbide</td><td>Silicon Carbide</td><td>0.02</td></tr><tr><td>Tungsten Carbide</td><td>Tungsten Carbide</td><td>0.08</td></tr></tbody></table></div>
+<p>กำลังงานทางกลที่สูญเสียไปจะเปลี่ยนรูปเป็นความร้อน (<code>Qs</code>, หน่วย <code>Btu/h</code> โดยมีค่าคงที่ <code>Ct = 0.077</code> ในสมการประเมินของคู่มือ) หากอัตราการระบายความร้อนออกจากห้องซีลน้อยกว่าอัตราการเกิดความร้อน อุณหภูมิที่หน้าสัมผัสจะพุ่งสูงขึ้นจนเกิดความเสียหาย การระบายความร้อนในซีลเดี่ยวมักใช้ <strong>Seal Flush</strong> จากท่อจ่ายของปั๊มหรือแหล่งจ่ายภายนอก ส่วนซีลคู่ (Double Seal) ต้องคำนวณรวมทั้งความร้อนจากซีลทั้งสองชุดและความร้อนที่ถ่ายเทมาจากกระบวนการผลิต (Heat Soak) โดยอาจใช้วงจรหล่อเย็นภายนอกที่มีปั๊มขนาดเล็ก หรือใช้ <strong>Axial Flow Pumping Ring</strong> หมุนเวียนของเหลวผ่านถังแลกเปลี่ยนความร้อนในระบบแรงดันต่ำ</p>
+<p>ในกรณีพิเศษที่ของเหลวมีแนวโน้มแข็งตัวหลังหยุดเครื่อง ห้องซีล (Stuffing Box) ต้องได้รับการอุ่นล่วงหน้า (Preheated) ก่อนเดินปั๊มเสมอเพื่อป้องกันความเสียหายต่อซีล สำหรับการประเมินอัตราการรั่วไหลของซีล (หน่วย <code>cc/min</code>) คู่มือระบุค่าคงที่ <code>C3 = 532</code> ไว้ในสมการประเมิน (หมายเหตุ: รูปสมการเชิงพีชคณิตฉบับเต็มของ <code>Qs</code>, อัตราการไหลของ Flush และสมการรั่วไหล ถูกฝังเป็นภาพในเอกสารต้นฉบับ)</p>
+<h3>2.4 กลไกการสึกหรอ (Seal Wear) และขีดจำกัด PV</h3>
+<p>การสึกหรอที่พบใน Mechanical Seal แบ่งออกเป็น 7 รูปแบบ ได้แก่ Adhesive, Abrasive, Corrosive, Pitting หรือ Fatigue, Blistering, Impact และ Fretting โดยในซีลที่ออกแบบมาอย่างเหมาะสม <strong>การสึกหรอแบบยึดติด (Adhesive Wear)</strong> จะเป็นกลไกหลัก แม้จะมีฟิล์มหล่อลื่น แต่การสัมผัสกันของผิวแข็งยังคงเกิดขึ้นในช่วงเริ่มเดินเครื่อง หยุดเครื่อง หรือช่วงที่สภาวะการทำงานเปลี่ยนแปลง</p>
+<p>โดยทั่วไป Primary Ring มักทำจาก Carbon Graphite เพื่อทำหน้าที่เป็นชิ้นส่วนสิ้นเปลืองวิ่งบน Mating Ring ที่แข็งกว่า แต่หากใช้งานกับของเหลวที่มีสารขัดสีรุนแรง (เช่น สารละลายทราย สี หรืออนุภาคคาร์บอนที่อุณหภูมิสูง) จำเป็นต้องเลือกใช้หน้าสัมผัสแบบแข็งทั้งคู่ (Hard-on-Hard) ผู้ผลิตซีลจะทำการทดสอบ 3 รูปแบบเพื่อกำหนดขีดจำกัดวัสดุ ได้แก่ <strong>PV Testing</strong> (วัด Adhesive wear), <strong>Abrasive Testing</strong> (จัดอันดับความทนทานการขัดสี) และ <strong>Hot Water Test</strong> (ประเมินพฤติกรรมที่อุณหภูมิสูงกว่าจุดเดือดบรรยากาศ)</p>
+<p>ตารางด้านล่างสรุปขีดจำกัดค่า <code>PV</code> ที่ออกแบบให้มีอัตราการสึกหรอเทียบเท่าอายุการใช้งาน 2 ปี สำหรับสารละลายน้ำที่อุณหภูมิ <code>120°F</code> (สำหรับของเหลวที่มีคุณสมบัติหล่อลื่นดี เช่น น้ำมัน สามารถใช้ค่า <code>PV</code> สูงขึ้นได้อีก <code>60%</code> หรือมากกว่า)</p>
+<div class="tblwrap"><table><thead><tr><th>คู่วัสดุ (Primary Ring vs. Mating Ring)</th><th>ขีดจำกัด PV (<code>lb/in^2 · ft/min</code>)</th><th>ข้อสังเกตเชิงวิศวกรรม</th></tr></thead><tbody><tr><td>Carbon Graphite vs. Ni-Resist</td><td>100,000</td><td>ทน Thermal Shock ได้ดีกว่าเซรามิก</td></tr><tr><td>Carbon Graphite vs. Ceramic (85% <code>Al2O3</code>)</td><td>100,000</td><td>ทน Thermal Shock ต่ำ แต่ทนกัดกร่อนดีกว่า Ni-Resist</td></tr><tr><td>Carbon Graphite vs. Ceramic (99% <code>Al2O3</code>)</td><td>100,000</td><td>ทนกัดกร่อนดีกว่าเซรามิก 85%</td></tr><tr><td>Carbon Graphite vs. Tungsten Carbide (6% Co)</td><td>500,000</td><td>หากใช้ Carbon เติมบรอนซ์ ค่า PV สูงถึง 800,000</td></tr><tr><td>Carbon Graphite vs. Tungsten Carbide (6% Ni)</td><td>500,000</td><td>ตัวประสานนิกเกิลช่วยเพิ่มความทนทานการกัดกร่อน</td></tr><tr><td>Carbon Graphite vs. Siliconized Carbon</td><td>500,000</td><td>ทนสึกหรอดี แต่ชั้น Si-C บาง ทำให้เจียระไนซ่อม (Relapping) ยาก</td></tr><tr><td>Carbon Graphite vs. Silicon Carbide (Solid)</td><td>500,000</td><td>ทนกัดกร่อนได้ดีกว่า Tungsten Carbide</td></tr><tr><td>Carbon Graphite vs. Carbon Graphite</td><td>50,000</td><td>ค่า PV ต่ำ แต่ต้านทานอาการ Face Blistering ได้ดีมาก</td></tr><tr><td>Ceramic vs. Ceramic</td><td>10,000</td><td>เหมาะกับงานซีลเม็ดสี (Paint Pigments)</td></tr><tr><td>Tungsten Carbide vs. Tungsten Carbide</td><td>120,000</td><td>ค่า PV เพิ่มได้ถึง 185,000 เมื่อเลือกเกรดตัวประสานต่างชนิด</td></tr><tr><td>Siliconized Carbon vs. Siliconized Carbon</td><td>500,000</td><td>ทนการขัดสีดีเยี่ยม ประหยัดกว่า Solid Silicon Carbide</td></tr><tr><td>Silicon Carbide vs. Silicon Carbide</td><td>500,000</td><td>ทนขัดสีดีเยี่ยม ทนกัดกร่อนดี ทน Thermal Shock ปานกลาง</td></tr></tbody></table></div>
+<hr>
+<h2 id="h-3-การจัดประเภทของ-mechanical-seal-ตาม-arrangement-และ-design">3. การจัดประเภทของ Mechanical Seal ตาม Arrangement และ Design</h2>
+<p>การระบุคุณลักษณะของ Mechanical Seal ให้ชัดเจนจำเป็นต้องจำแนกทั้งในมิติของ <strong>การจัดวางระบบ (Arrangement)</strong> และ <strong>ลักษณะการออกแบบเชิงกล (Design)</strong></p>
+<h3>3.1 การจัดประเภทตาม Arrangement</h3>
+<p>การจัดวางซีลแบ่งออกเป็น 2 กลุ่มหลัก คือ ซีลเดี่ยวและซีลหลายชุด พร้อมรูปแบบบรรจุสำเร็จ (Package Seal):</p>
+<ul><li><strong>Single Seal (Inside vs. Outside Mounted)</strong>: แบบติดตั้งภายในห้องซีล (Inside Mounted) เป็นแบบมาตรฐานทั่วไป ส่วนแบบติดตั้งภายนอก (Outside Mounted) ใช้สำหรับงานแรงดันต่ำหรือของเหลวที่มีฤทธิ์กัดกร่อนรุนแรงเพื่อลดการสัมผัสของชิ้นส่วนโลหะกับของเหลว</li><li><strong>Double Seal (Back-to-Back)</strong>: ใช้ชุดหัวซีล 2 ชุดหันหลังชนกัน (Primary Ring หันออกคนละทาง) โดยจ่ายของเหลวหล่อลื่นที่เป็นกลาง (Neutral Liquid) เข้าไปในห้องซีลด้วย <strong>แรงดันสูงกว่าแรงดันของเหลวที่ปั๊ม</strong> (ตามเกณฑ์ปฏิบัติคือสูงกว่าอย่างน้อย 10% หรือขั้นต่ำ 25 psig) ซีลตัวใน (Inboard) ทำหน้าที่กันไม่ให้ของเหลวจากปั๊มเข้าสู่ห้องซีล ขณะที่ซีลทั้งตัวในและตัวนอกป้องกันการรั่วไหลของของเหลวหล่อลื่น</li><li><strong>Double Seal (Opposed / Face-to-Face)</strong>: ติดตั้งซีล 2 ชุดหันหน้าเข้าหากันวิ่งบน Mating Ring ที่มีแผ่นรองรับร่วมกัน ของเหลวหล่อลื่นหมุนเวียนที่ด้านใน (ID) ด้วยแรงดันที่ปกติต่ำกว่าแรงดันกระบวนการ โดยซีลตัวในรับความต่างแรงดันเต็มที่และต้องออกแบบให้สมดุลแรงดันได้ทั้งด้าน OD และ ID เพื่อป้องกันหน้าซีลเปิด รูปแบบนี้เหมาะกับห้องซีลที่มีพื้นที่จำกัดกว่าแบบ Back-to-Back และนิยมใช้กับของเหลวเป็นพิษ</li><li><strong>Tandem Seal</strong>: จัดวางซีลเดี่ยว 2 ชุดเรียงไปในทิศทางเดียวกัน ซีลตัวในรับความต่างแรงดันเต็มที่จากกระบวนการ ส่วนซีลตัวนอกกักเก็บของเหลวที่เป็นกลางที่ความดันบรรยากาศเพื่อทำหน้าที่เป็นเขตกันชน (Buffer Zone) และต้องหมุนเวียนด้วย Pumping Ring เพื่อระบายความร้อน นิยมใช้กับของเหลวที่ไวไฟหรือเป็นพิษ</li><li><strong>Package Seal (Cartridge Seal)</strong>: เป็นการประกอบชุดหัวซีล Mating Ring และ Adaptive Hardware (Gland Plate, Sleeve, Drive Collar) เข้าด้วยกันสำเร็จรูป ทำให้ไม่ต้องวัดระยะติดตั้งหน้างาน เพียงล็อก Drive Collar เข้ากับเพลา ขันโบลต์ Gland Plate แล้วถอดตัวตั้งระยะ (Spacer Clips) ออกก็พร้อมใช้งาน</li></ul>
+<h3>3.2 การจัดประเภทตาม Design (4 กลุ่มหลัก)</h3>
+<p>ลักษณะการออกแบบเชิงกลของ Mechanical Seal ถูกแบ่งออกเป็น 4 คู่ตรงข้ามตามเงื่อนไขการใช้งาน ดังตารางเปรียบเทียบต่อไปนี้</p>
+<div class="tblwrap"><table><thead><tr><th>มิติการออกแบบ</th><th>ทางเลือกและเกณฑ์การตัดสินใจ</th><th>ข้อจำกัดและข้อได้เปรียบเชิงปฏิบัติ</th></tr></thead><tbody><tr><td><strong>1. สมดุลแรงดัน</strong></td><td><strong>Balanced (<code>b &lt; 100</code>)</strong> vs. <strong>Unbalanced (<code>b ≥ 100</code>)</strong></td><td>ค่า <code>b</code> คืออัตราส่วนระหว่างพื้นที่ปิดทางไฮดรอลิกต่อพื้นที่หน้าซีล แบบ Balanced ช่วยลดแรงกดหน้าสัมผัสและการสูญเสียกำลังงาน เหมาะกับงานแรงดันสูง</td></tr><tr><td><strong>2. การหมุนของหัวซีล</strong></td><td><strong>Rotating</strong> vs. <strong>Stationary Seal Head</strong></td><td>ปกติใช้ Rotating Head แต่เมื่อความเร็วรอบขอบเพลา <strong>เกิน 5,000 ft/min ต้องใช้ Stationary Seal</strong> เพื่อลดแรงเหวี่ยงที่ไม่สมดุลซึ่งก่อให้เกิดการสั่นสะเทือน นอกจากนี้ในงาน Vacuum Tower Bottoms แบบ Stationary ช่วยให้ฉีด Steam Quench รอบ ID ได้ทั่วถึงเพื่อกัน Hangup (ต้องใช้ห้องซีลหน้าตัดใหญ่)</td></tr><tr><td><strong>3. โครงสร้างสปริง</strong></td><td><strong>Single Spring</strong> vs. <strong>Multiple Spring</strong></td><td>Single Spring ใช้พื้นที่แนวรัศมีน้อยแต่มักยาวกว่า ส่วน Multiple Spring ใช้พื้นที่แนวแกนสั้นกว่า กระจายแรงกดรอบเพลา และมักใช้ร่วมกับซีลรองแบบ O-ring หรือ Wedge</td></tr><tr><td><strong>4. กลไกซีลรอง</strong></td><td><strong>Pusher</strong> vs. <strong>Non-Pusher</strong></td><td>Pusher (เช่น O-ring, Wedge) อาศัยแรงกลและแรงดันดันให้ซีลรองเลื่อนไถลไปตามเพลาเมื่อหน้าซีลสึก จึงเสี่ยงต่อการเกิด Fretting บนเพลา ส่วน Non-Pusher (เช่น Elastomeric Bellows, Metal Bellows) รับการเคลื่อนตัวด้วยการยืดหดของลอน Bellows แทนการเสียดสีบนเพลา</td></tr></tbody></table></div>
+<h3>3.3 การออกแบบ Mating Ring และ Adaptive Hardware</h3>
+<p>ชุด Mating Ring ทำหน้าที่สร้างผิวหน้าแข็งให้ Primary Ring วิ่งสัมผัส และต้องถอดเปลี่ยนได้เมื่อสึกหรอ โดยมี 5 รูปแบบหลัก ได้แก่ Groove O-ring, Square Section, Cup Mounted, Floating และ Clamped-in โดยวัสดุของซีลสถิตที่รองรับ Mating Ring จะเป็นตัวกำหนดขีดจำกัดอุณหภูมิของชุดประกอบ</p>
+<p>สำหรับ <strong>Adaptive Hardware</strong> ประกอบด้วย Shaft Sleeve, Gland Plates, Bushings และ Collars โดยปลอกเพลา (Shaft Sleeve) ควรถูกนำมาใช้ในทุกงานที่ต้องปกป้องเพลาจากของเหลวที่ปั๊ม ปลอกเพลาต้องทำจากวัสดุทนกัดกร่อนและทนสึกหรอ ยึดติดกับเพลาและซีลอย่างมั่นคงที่ปลายด้านหนึ่ง และต้องยื่นยาวพ้น Gland Plate ออกมา</p>
+<hr>
+<h2 id="h-4-การเลือกวัสดุและเทคโนโลยี-upstream-pumping">4. การเลือกวัสดุและเทคโนโลยี Upstream Pumping</h2>
+<p>การเลือกวัสดุที่เหมาะสมทั้งสำหรับหน้าสัมผัส ชิ้นส่วนโลหะ และซีลรอง เป็นหัวใจสำคัญในการป้องกันความล้มเหลวจากการกัดกร่อน ความร้อน และแรงกล</p>
+<h3>4.1 วัสดุโครงสร้างหลักและสมบัติทางกายภาพ</h3>
+<p>ตารางสรุปวัสดุมาตรฐานที่นิยมใช้ในชิ้นส่วนต่างๆ ของ Mechanical Seal (อ้างอิง Table 17-3) มีดังนี้</p>
+<div class="tblwrap"><table><thead><tr><th>ชิ้นส่วน (Component)</th><th>วัสดุมาตรฐานที่ใช้งาน</th></tr></thead><tbody><tr><td><strong>Secondary Seals: O-ring / Bellows</strong></td><td>Nitrile, Ethylene Propylene, Fluoroelastomer, Perfluoroelastomer, Chloroprene</td></tr><tr><td><strong>Secondary Seals: Wedge</strong></td><td>Fluorocarbon Resin, Graphite Foil</td></tr><tr><td><strong>Secondary Seals: Metal Bellows</strong></td><td>Stainless Steel, Nickel Base Alloy</td></tr><tr><td><strong>Primary Ring</strong></td><td>Carbon, Metal Filled Carbon, Tungsten Carbide, Silicon Carbide, Siliconized Carbon</td></tr><tr><td><strong>Mating Ring</strong></td><td>Ceramic, Cast Iron, Tungsten Carbide, Silicon Carbide</td></tr><tr><td><strong>Hardware</strong> (Retainer, Disc, Snap Ring, Set Screws, Springs)</td><td>18-8 Stainless Steel, 316 Stainless Steel, Nickel Base Alloys, Titanium</td></tr></tbody></table></div>
+<p><em>(หมายเหตุ: กราฟขีดจำกัดอุณหภูมิของซีลรองและซีลสถิตใน Table 17-4 อยู่ในรูปแบบภาพสแกนที่มีรายละเอียดเส้นแบ่งช่วงอุณหภูมิไม่ชัดเจนในข้อมูลสืบค้น จึงขออ้างอิงเฉพาะเกณฑ์อุณหภูมิที่ระบุในเนื้อหาหลัก เช่น เกณฑ์ <code>350°F</code> ของงานโรงกลั่น)</em></p>
+<p>สำหรับการประเมินความแข็งแรง การนำความร้อน และความทนทานต่อการเปลี่ยนแปลงอุณหภูมิ (Thermal Shock) ของวัสดุหน้าสัมผัส สามารถพิจารณาจากสมบัติทางกายภาพใน Table 17-5 ดังนี้</p>
+<div class="tblwrap"><table><thead><tr><th>สมบัติทางกายภาพ</th><th>Cast Iron</th><th>Ni-Resist</th><th>Ceramic (85%–99% <code>Al2O3</code>)</th><th>Tungsten Carbide (6% Ni)</th><th>Silicon Carbide</th><th>Carbon (Resin / Babbitt / Bronze)</th><th>Siliconized Carbon</th></tr></thead><tbody><tr><td><strong>Modulus of Elasticity</strong> (<code>× 10^6 lb/in^2</code>)</td><td>13–16</td><td>10.5–16.9</td><td>32–50</td><td>90</td><td>48–57</td><td>2.5–4.4 (Babbitt 1.04–4.1)</td><td>2.3</td></tr><tr><td><strong>Tensile Strength</strong> (<code>× 10^3 lb/in^2</code>)</td><td>65–120</td><td>20–45</td><td>20–39</td><td>123.25</td><td>20.65</td><td>7.5–9</td><td>2</td></tr><tr><td><strong>Thermal Expansion</strong> (<code>× 10^-6 in/in·°F</code>)</td><td>6.6</td><td>6.5–6.8</td><td>3.9–4.3</td><td>2.66</td><td>1.06</td><td>2.1–3.1</td><td>2.4–3.2</td></tr><tr><td><strong>Thermal Conductivity</strong> (<code>Btucdotft/hcdotft^2·°F</code>)</td><td>23–29</td><td>25–26</td><td>8.5–14.5</td><td>41–45</td><td>41–60</td><td>6–9.5</td><td>30</td></tr></tbody></table></div>
+<p>จากตารางจะเห็นว่า <strong>Silicon Carbide</strong> มีค่าสัมประสิทธิ์การขยายตัวทางความร้อนต่ำมาก (<code>1.06 × 10^-6</code>) และมีค่าการนำความร้อนสูงถึง <code>41–60 Btucdotft/hcdotft^2·°F</code> ทำให้ระบายความร้อนและต้านทานการบิดเบี้ยวทางความร้อนได้ดีเยี่ยม</p>
+<h3>4.2 เทคโนโลยี Upstream Pumping</h3>
+<p><strong>Upstream Pumping</strong> เป็นวิวัฒนาการต่อยอดจากเทคโนโลยีร่องเกลียว (Spiral Groove) ที่ใช้ในซีลก๊าซแบบแห้งของคอมเพรสเซอร์ โดยอาศัยการปรับรูปทรงหน้าสัมผัสและกัดร่องเกลียวบนหน้าซีลเพื่อ <strong>สูบของเหลวปริมาณเล็กน้อยจากด้านความดันต่ำให้ไหลย้อนกลับไปยังด้านความดันสูง (Stuffing Box)</strong></p>
+<p>ในขณะที่ซีลหน้าเรียบทั่วไปทำได้เพียงกั้นไม่ให้ของเหลวความดันสูงรั่วออกสู่บรรยากาศ ซีลแบบ Upstream Pumping สามารถสร้างฟิล์มของเหลวสมบูรณ์ที่หน้าสัมผัส ลดการสูญเสียกำลังงาน และใช้ฟลัชหน้าซีลด้วยของเหลวสะอาดเพียงไม่กี่ซีซีต่อนาทีแทนการใช้ระบบฟลัชทั่วไปที่ต้องใช้อัตราไหลหลายแกลลอนต่อนาที (gpm) จากการทดสอบซีลขนาดเส้นผ่านศูนย์กลาง <code>1.750 นิ้ว</code> ในน้ำที่ความเร็วรอบ <code>1,800 rpm</code> พบว่าสามารถสูบของเหลวได้ <code>0.6 cc/min</code> สู้แรงดันใน Stuffing Box สูงถึง <code>800 psig</code></p>
+<p>เมื่อนำไปประยุกต์ใช้ในชุดซีลหลายชั้น (Multiple Seals) ผู้ใช้งานสามารถจ่ายน้ำหรือของเหลวที่เป็นกลางความดันต่ำเข้าไประหว่างซีล เพื่อให้หน้าซีลสูบของเหลวสะอาดเข้าไปในห้องซีลความดันสูงได้อย่างต่อเนื่อง เทคโนโลยีนี้จึงกลายเป็นทางออกที่มีประสิทธิภาพแบบ <strong>Non-contacting และ Non-leaking</strong> สำหรับงานสารละลายขัดสี (Abrasive Slurry) น้ำร้อน ของเหลวอันตราย งานถ่ายเทความร้อน และของเหลวที่มีคุณสมบัติหล่อลื่นต่ำ</p>
+<hr>
+<h2 id="h-5-การประยุกต์ใช้งานใน-chemical-service-และ-refinery-service">5. การประยุกต์ใช้งานใน Chemical Service และ Refinery Service</h2>
+<p>สภาพแวดล้อมทางเคมีและโรงกลั่นน้ำมันมีข้อกำหนดด้านความปลอดภัย อุณหภูมิ และแรงดันที่แตกต่างกันอย่างชัดเจน การออกแบบห้องซีลและระบบท่อช่วยจึงต้องปรับให้สอดคล้องกับมาตรฐานและสภาวะการทำงาน</p>
+<h3>5.1 Chemical Service และวิวัฒนาการของ Stuffing Box</h3>
+<p>ในอดีต ปั๊มเคมีมักออกแบบห้องซีลไว้สำหรับเชือกกันรั่ว (Packing) เมื่อเปลี่ยนมาใช้ Mechanical Seal พื้นที่หน้าตัดที่แคบทำให้ติดตั้งซีลหลายชั้นได้ยากและทำให้ซีลทำงานร้อนขึ้น จากการทดสอบพบว่าเมื่อออกแบบ Stuffing Box ใหม่ (เช่น ในปั๊ม ANSI) ให้มี <strong>ระยะห่างรอบเพลา (Clearance) เพิ่มขึ้นมากกว่า 2 เท่า</strong> จะช่วยให้ซีลทำงานได้เย็นลงถึง <code>25°F</code> และหากเปิดพื้นที่ด้านหลังห้องซีลพร้อมทำรูเรียว (Tapered Bore) จะช่วยลดอุณหภูมิลงได้ถึง <strong><code>40°F</code></strong> เมื่อเทียบกับห้องซีลแบบดั้งเดิม</p>
+<p>ผลการศึกษาในห้องปฏิบัติการจากบทที่ 21 ยังยืนยันสอดคล้องกันว่า การเพิ่มระยะห่างแนวรัศมี (Radial Clearance) ระหว่างซีลกับผนังห้องซีลจาก <code>1/16 นิ้ว</code> เป็น <code>1/4 นิ้ว</code> สามารถลดอุณหภูมิหน้าสัมผัสซีลลงได้ถึง <code>38°F</code> ปัจจุบันผู้ผลิตปั๊มจึงนิยมจัดทำห้องซีลขนาดใหญ่พิเศษ (Oversized Stuffing Boxes / Seal Chambers) เพื่อยืดอายุการใช้งานของซีล</p>
+<h3>5.2 Refinery Service ตามมาตรฐาน API 610</h3>
+<p>งานในโรงกลั่นน้ำมันแบ่งออกเป็น 2 กลุ่มหลักตามเกณฑ์อุณหภูมิ <strong>350°F</strong>:</p>
+<ul><li><strong>งานอุณหภูมิต่ำกว่า <code>350°F</code></strong>: ควรใช้ซีลแบบอีลาสโตเมอร์ (Elastomeric Seals) ซึ่งสามารถรองรับงานแรงดันสูงได้ดี</li><li><strong>งานอุณหภูมิสูงกว่า <code>350°F</code></strong>: ต้องเลือกใช้ซีลแบบ <strong>Metal Bellows</strong> เพื่อหลีกเลี่ยงข้อจำกัดด้านอุณหภูมิของอีลาสโตเมอร์ (โดยทั่วไปงานอุณหภูมิสูงมักมีแรงดันไม่สูงนัก จึงอยู่ในขีดความสามารถของ Metal Bellows)</li></ul>
+<p>มาตรฐาน <strong>API 610</strong> กำหนดข้อบังคับขั้นต่ำสำหรับปั๊มในโรงกลั่น (โดยปล่อยให้การออกแบบชิ้นส่วนภายในเป็นหน้าที่ของผู้ผลิตซีล) ได้แก่ ข้อกำหนดด้านห้องซีลและปลอกเพลา ความแข็งของวัสดุซีลบนเพลา การเลือกใช้ <strong>Balanced Seal เป็นมาตรฐานหลัก</strong> และระบบกักเก็บการรั่วไหลอย่างใดอย่างหนึ่งจาก 3 รูปแบบ คือ (1) Single seal พร้อมอุปกรณ์เสริมเช่น Floating close clearance bushing, (2) Tandem seal ที่ควบคุมแรงดัน Barrier fluid ต่ำกว่าห้องซีล และ (3) Double seal ที่ควบคุมแรงดัน Barrier fluid สูงกว่าห้องซีล</p>
+<h3>5.3 กรณีศึกษาเฉพาะทาง: Light Hydrocarbon, High-Temp Charge Pump และ CO2</h3>
+<p>สำหรับงานปิโตรเคมีและโรงกลั่นที่มีสภาวะวิกฤต คู่มือได้ยกกรณีศึกษาความสำเร็จที่สำคัญดังนี้:</p>
+<ol><li><strong>การลดความร้อนด้วย Hydropads ในงาน Light Hydrocarbon</strong>: การเซาะร่อง <strong>Hydropad</strong> บนหน้าสัมผัส Carbon Primary Ring ช่วยลดการสูญเสียกำลังงานของหน้าซีลแบบเรียบได้มากถึง <strong>30%</strong> ทำให้อัตราการรั่วไหลลดลงเหลือระดับส่วนในล้านส่วน (ppm) ในงานซีลสารไฮโดรคาร์บอนเบาอย่าง <strong>Ethylene, Ethane และ Propane</strong> ที่แรงดันห้องซีล <code>500–1,200 psig</code>, อุณหภูมิ <code>30–60°F</code>, ความถ่วงจำเพาะ <code>0.3–0.9</code>, ความเร็วรอบ <code>1,500–3,480 rpm</code> (ขนาดซีล <code>5.375 นิ้ว</code>) โดยใช้คู่หน้าสัมผัส Carbon vs. Tungsten Carbide สามารถทำงานได้ยาวนานหลายพันชั่วโมง</li><li><strong>งาน High-Temperature Refinery Charge Pump</strong>: การนำ Hydropads มาประยุกต์ใช้ร่วมกับ Metal Bellows Seal สามารถแก้ปัญหาการระเหยเป็นไอที่หน้าสัมผัส (Vaporization) ในช่วงเริ่มเดินเครื่องได้สำเร็จ โดยมีอายุการใช้งานต่อเนื่องเกินกว่า 3 ปี</li><li><strong>งานซีลคาร์บอนไดออกไซด์เหลว (<code>CO2</code>) แรงดันสูง</strong>: ในระบบซีล <code>CO2</code> ที่แรงดันห้องซีล <code>2,400 psig</code>, อุณหภูมิ <code>65°F</code>, ความเร็วรอบ <code>3,550 rpm</code> (ขนาดซีล <code>3.750 นิ้ว</code>, Buffer liquid เป็นน้ำมันความถ่วงจำเพาะ <code>0.76</code>) ซีลตัวในเลือกใช้ <strong>โลหะผสม (Metal Alloy) วิ่งบน Tungsten Carbide</strong> เพื่อป้องกันอาการหน้าซีลพอง (Blistering) ที่มักเกิดกับวัสดุคาร์บอนเมื่อสัมผัส <code>CO2</code> เหลว ส่วนซีลตัวนอกที่รับค่า <code>PV</code> สูงกว่ายังคงใช้คู่ Carbon vs. Tungsten Carbide ได้อย่างปลอดภัย</li></ol>
+<hr>
+<h2 id="h-6-การติดตั้ง-กลไกความเสียหาย-และ-troubleshooting">6. การติดตั้ง กลไกความเสียหาย และ Troubleshooting</h2>
+<p>การติดตั้งที่รวบรัดหรือคลาดเคลื่อนเพียงเล็กน้อยอาจทำให้ปั๊มต้องหยุดเดินเครื่องภายในเวลาไม่กี่ชั่วโมงหรือกี่สัปดาห์หลังเริ่มใช้งาน กุญแจสำคัญคือการจำกัดความเคลื่อนไหวที่ส่งผ่านมายังซีลให้น้อยที่สุดและตรวจสอบค่าพิกัดความเผื่อของปั๊มทุกครั้งที่เปลี่ยนซีล</p>
+<h3>6.1 ความเคลื่อนไหวของเพลาที่ส่งผลต่อซีล</h3>
+<p>ความเสียหายที่หน้าสัมผัสหรือปลอกเพลามักมีสาเหตุมาจากความเคลื่อนไหวเชิงมุมและแนวแกน 4 รูปแบบหลัก:</p>
+<ul><li><strong>Angular Misalignment</strong>: เกิดเมื่อ Mating Ring ไม่ตั้งฉากกับเพลา หรือห้องซีลบิดเบี้ยวจากแรงดึงของท่อ (Piping Strain) ที่อุณหภูมิทำงาน ทำให้ Primary Ring ต้องขยับตามตลอดเวลา ส่งผลให้หน้าคาร์บอนสึกไม่สม่ำเสมอและเกิดการกัดกร่อนแบบเสียดสี (<strong>Fretting</strong>) บนเพลาหรือปลอกเพลาในซีลแบบ Pusher (การเคลือบแข็งบนปลอกเพลาหรือเปลี่ยนไปใช้ Full Convolution Elastomeric Bellows จะช่วยป้องกันความเสียหายนี้ได้)</li><li><strong>Parallel Misalignment</strong>: เกิดเมื่อห้องซีลไม่ได้ศูนย์กับตัวปั๊ม หากคลาดเคลื่อนมาก เพลาอาจกระแทกเข้ากับขอบใน (ID) ของ Mating Ring และทำความเสียหายต่อ Bushing ที่ก้นห้องซีลในตำแหน่งเดียวกัน</li><li><strong>Excessive Axial End Play</strong>: ระยะรุนแนวแกนที่มากเกินไปทำให้ซีลถูกกดและคลายตัวซ้ำๆ เปิดโอกาสให้อนุภาคขัดสีแทรกเข้าหน้าสัมผัส และหากซีลทำงานต่ำกว่าระยะความสูงใช้งาน (Working Height) จะเกิดความเสียหายจากความร้อนแบบ <strong>Heat Checking</strong></li><li><strong>Radial Shaft Runout</strong>: การแกว่งในแนวรัศมีที่เกินค่ามาตรฐานของผู้ผลิตทำให้เกิดการสึกหรอของชิ้นส่วนซีลและซีลรอง</li></ul>
+<h3>6.2 การบิดเบี้ยวทางความร้อนและทางกล</h3>
+<p>การบิดเบี้ยวของหน้าซีลก่อให้เกิดรูปแบบการรั่วไหลและการสึกหรอที่แตกต่างกันชัดเจน:</p>
+<ul><li><strong>Thermal Distortion</strong>: เกิดการสึกหรอที่ขอบด้านใน (ID) ของหน้าซีล เนื่องจากหน้าซีลขยายตัวทางความร้อนจนถ่างเปิดออกสู่ของเหลวในห้องซีล ทำให้รอยสัมผัสที่ขอบนอก (OD) หายไปและรั่วไหลมากขึ้น แก้ไขได้โดยเพิ่มอัตราการไหลของน้ำหล่อเย็นเข้าสู่หน้าซีล</li><li><strong>Mechanical Distortion</strong>: มักเกิดจากการขันโบลต์ของ Gland Plate แน่นเกินไป ทำให้เกิดจุดนูนสูง 2 จุดห่างกัน <code>180°</code> บนหน้าสัมผัส เมื่อหน้าซีลแยกออกจากกันขณะเครื่องหยุดนิ่งแต่ยังมีแรงดันในห้องซีล จะเกิดการกัดเซาะหน้าคาร์บอนเป็นร่องลึกเรียกว่า <strong>Wire Drawing</strong> และหากมีสารขัดสีปะปนอยู่ขณะเดินเครื่องจะเกิดรอยขีดข่วนที่เรียกว่า <strong>Wire Brushing</strong> การแก้ไขทำได้โดยควบคุมแรงบิดโบลต์ Gland Plate รองรับ Gland Plate นอกวงโบลต์ ปรับทิศทาง Flush เข้าด้านข้างหน้าซีล และติดตั้งตัวแยกสารขัดสี (Abrasive Separator)</li></ul>
+<h3>6.3 ความร้อนเฉพาะจุด (Hot Spots) การหล่อลื่นต่ำ และการกัดกร่อน</h3>
+<ol><li><strong>ความร้อนเฉพาะจุด (Hot Spots)</strong>: เมื่อเกิดความร้อนไม่สม่ำเสมอจนเกิดจุดนูนเล็กๆ (วัดได้สูงกว่าผิวรอบข้างเพียง <code>5–10 micro-inches</code> หลังถอดตรวจ แต่ขณะร้อนจะนูนสูงกว่าความหนาฟิล์มหล่อลื่น) ของเหลวจะระเหยกลายเป็นไอสลับกับซีลเปิดและปิดซ้ำๆ เกิดรอยแตกร้าวความร้อน (Heat Checking) สามารถสังเกตได้จาก <strong>เสียงดังปะทุเป็นจังหวะ (Spitting or Sputtering)</strong> และพบเศษคาร์บอนสะสมที่ภายนอก Gland Plate แนวทางแก้ไขคือเพิ่มการระบายความร้อนโดยตรงหรือใช้หน้าซีลแบบ Hydropads</li><li><strong>ของเหลวหล่อลื่นต่ำและอุณหภูมิใกล้จุดเดือด</strong>: ในของเหลวความหนืดต่ำมาก การใช้หน้าแข็งชนหน้าแข็งมักไม่สามารถสร้างฟิล์มหล่อลื่นแยกหน้าสัมผัสได้เพียงพอ ตัวอย่างจากกรณีศึกษาของซีลคู่ตัวในในเครื่องกวนที่ใช้ Tungsten Carbide ทั้งสองหน้าโดยมี Silicone Oil เป็นสารหล่อลื่น พบว่ามีอายุการใช้งานเพียง 11 เดือน และ Primary Ring สึกกินเข้าไปใน Mating Ring ลึกถึง <code>0.125 นิ้ว</code> ซึ่งแก้ไขได้สำเร็จเมื่อเปลี่ยนสารหล่อลื่นเป็นน้ำ เช่นเดียวกับกรณีของ Silicon Carbide วิ่งบน Tungsten Carbide ในอีเทนที่ <code>1,200 psig</code>, <code>3,600 rpm</code> ซึ่งเกิด Heat Checking บน WC และ SiC สึกกินเข้าไปประมาณ <code>0.030 นิ้ว</code> จึงต้องแก้ด้วยการเปลี่ยนมาใช้ Carbon เกรดเครื่องกลที่มี Hydropads วิ่งบน Tungsten Carbide สำหรับกรณีที่เดินซีลใกล้จุดเดือดบรรยากาศของของเหลว ต้องลดอุณหภูมิห้องซีลให้ <strong>ต่ำกว่าจุดเดือดบรรยากาศอย่างน้อย <code>50°</code></strong> หรือเปลี่ยนเป็น <strong>Double Opposed Metal Bellows</strong> ที่มีของเหลวหล่อลื่นที่ดีคั่นกลาง ซึ่งสามารถยืดอายุการใช้งานได้นานกว่าซีลเดี่ยวถึง <strong>2.5 เท่า</strong></li><li><strong>การกัดกร่อน (Corrosion)</strong>: อาจเกิดกับทุกชิ้นส่วน โดยคาร์บอนจะเปลี่ยนเป็นสีเทา มีรูพรุน และสูญเสียความแข็ง ส่วน Tungsten Carbide อาจถูกกัดกร่อนตัวประสาน (Binder Etched Out) จนเกิดการรั่วไหลเมื่อครอบคลุมทั่วหน้าสัมผัส</li></ol>
+<h3>6.4 ตาราง Troubleshooting (สรุปจาก Table 17-6)</h3>
+<p>ตารางด้านล่างรวบรวมอาการผิดปกติที่พบบ่อย สาเหตุที่เป็นไปได้ และขั้นตอนการแก้ไขเบื้องต้นสำหรับงานซ่อมบำรุง</p>
+<div class="tblwrap"><table><thead><tr><th>อาการที่พบ (Symptom)</th><th>สาเหตุที่เป็นไปได้ (Possible Causes)</th><th>แนวทางแก้ไข (Corrective Procedures)</th></tr></thead><tbody><tr><td><strong>ซีลมีเสียงปะทุเป็นจังหวะ ("Face Popping")</strong></td><td>ของเหลวที่หน้าซีลระเหยกลายเป็นไอ (Seal fluid vaporizing)</td><td>เพิ่มการระบายความร้อนหน้าซีล; ติดตั้งท่อ By-pass Flush หากยังไม่มี; ขยายขนาดท่อ Flush หรือรู Orifice ที่ Gland Plate; ตรวจสอบ Seal Balance และพิจารณาใช้ Hydropads กับผู้ผลิต</td></tr><tr><td><strong>ซีลหยดรั่วอย่างต่อเนื่อง (Seal drips steadily)</strong></td><td>หน้าสัมผัสไม่เรียบ, หน้า Carbon Graphite พอง (Blistered), หรือหน้าซีลบิดเบี้ยวจากความร้อน</td><td>ตรวจสอบระยะติดตั้ง; ตรวจสอบความเหมาะสมของวัสดุและแบบซีล; ปรับปรุงท่อ Flush หล่อเย็น; ตรวจสอบการบิดเบี้ยวของ Gland Plate จากการขันโบลต์แน่นเกินไป; ตรวจการอัดตัวของปะเก็น Gland; ทำความสะอาดสิ่งแปลกปลอมและ Relap หน้าซีล หรือเปลี่ยนใหม่หากแตกร้าว</td></tr><tr><td><strong>ซีลหยดรั่วอย่างต่อเนื่อง (สาเหตุจากซีลรองและฮาร์ดแวร์)</strong></td><td>ซีลรองเป็นรอยขีดข่วนขณะติดตั้ง, O-ring หมดอายุ, ซีลรองแข็งเปราะ (Compression Set) หรือบวมนิ่มจากสารเคมี, สปริงหัก, ฮาร์ดแวร์สึก/กัดกร่อน</td><td>เปลี่ยนซีลรองด้วยวัสดุที่ทนสารเคมีและอุณหภูมิที่ถูกต้อง ปรับปรุงขั้นตอนการประกอบไม่ให้บาดซีลรอง และเปลี่ยนชิ้นส่วนฮาร์ดแวร์ที่เสียหาย</td></tr><tr><td><strong>ซีลมีเสียงหวีดร้อง (Seal squeals) หรือมีผงคาร์บอนสะสมนอก Gland Plate</strong></td><td>ปริมาณของเหลวไม่เพียงพอต่อการหล่อลื่นหน้าสัมผัส</td><td>เพิ่มอัตราการไหลของ Flush หรือปรับปรุงระบบหล่อเย็น/หล่อลื่นที่ห้องซีลให้เพียงพอ</td></tr></tbody></table></div>
+<hr>
+<h2 id="h-7-การวิเคราะห์ความเสียหาย-failure-analysis-และการเพิ่มความเช">7. การวิเคราะห์ความเสียหาย (Failure Analysis) และการเพิ่มความเชื่อถือได้ (Reliability)</h2>
+<p>เพื่อยกระดับความเชื่อถือได้ของปั๊มอย่างยั่งยืน บทที่ 21 เน้นย้ำว่าต้องอาศัยการสืบสวนความเสียหายอย่างเป็นระบบควบคู่กับการปรับปรุงสภาพแวดล้อมทางกลของตัวปั๊มเอง</p>
+<h3>7.1 ระเบียบวิธีตรวจสอบและสถิติสาเหตุความล้มเหลว</h3>
+<p>เมื่อถอดซีลที่เสียหายออกมาตรวจสอบ สิ่งสำคัญที่สุดคือ <strong>ต้องจดบันทึกรายละเอียดลงในแบบฟอร์มทันทีขณะตรวจสอบหน้างาน</strong> (เช่น แบบฟอร์ม <em>Mechanical Seal Failure Analysis Checklist</em> ใน Table 21-1 ซึ่งครอบคลุมข้อมูลเครื่องจักร ชนิดซีล สภาวะการทำงาน และสภาพของหน้าสัมผัส ปะเก็น Gland Collar สปริง และร่องรอย Fretting/Corrosion) ห้ามอาศัยการจดจำแล้วมาบันทึกภายหลัง จากสถิติการวิเคราะห์ความล้มเหลวของซีลในโรงกลั่นและโรงงานเคมีจำนวนมาก (Table 21-2) พบสัดส่วนสาเหตุความเสียหายดังนี้:</p>
+<div class="tblwrap"><table><thead><tr><th>สาเหตุความเสียหายของ Mechanical Seal</th><th>สัดส่วน (%)</th></tr></thead><tbody><tr><td>ปัญหาจากการเดินเครื่อง (Operating problems)</td><td>30% ถึง 40%</td></tr><tr><td>การติดตั้งไม่ถูกต้อง (Improper installation)</td><td>20% ถึง 30%</td></tr><tr><td>การออกแบบหรือการซ่อมบำรุงปั๊ม (Pump design/repair)</td><td>10% ถึง 20%</td></tr><tr><td>การเลือกใช้ซีลผิดประเภท (Misapplied seal)</td><td>10% ถึง 20%</td></tr><tr><td>การสึกหรอหมดอายุตามธรรมชาติ (Worn out)</td><td>1% ถึง 5%</td></tr><tr><td>อื่นๆ (Miscellaneous)</td><td>15% ถึง 20%</td></tr></tbody></table></div>
+<p>ตัวเลขดังกล่าวชี้ให้เห็นว่า <strong>95% ถึง 99% ของความเสียหายเป็นความล้มเหลวก่อนวัยอันควร</strong> ซึ่งสามารถป้องกันได้ด้วยการเลือกซีลที่เหมาะสม การติดตั้งที่ถูกต้อง และการเดินปั๊มอย่างระมัดระวัง</p>
+<h3>7.2 การวิเคราะห์ความล้มเหลวของฮาร์ดแวร์ซีล (Table 21-3)</h3>
+<p>หากตัดปัญหาการติดตั้งและการซ่อมปั๊มที่ผิดพลาดออกไป สถิติความเสียหายเฉพาะในส่วนของฮาร์ดแวร์ซีลในโรงกลั่นและโรงงานเคมีแบ่งออกเป็น 5 กลุ่มหลัก:</p>
+<div class="tblwrap"><table><thead><tr><th>ความเสียหายของฮาร์ดแวร์ซีล</th><th>สัดส่วน (%)</th><th>แนวทางแก้ไขและกลยุทธ์เพิ่มความเชื่อถือได้</th></tr></thead><tbody><tr><td><strong>หน้าสัมผัสซีล (Rotating / Stationary Face)</strong></td><td>40% ถึง 70%</td><td>เปลี่ยนไปใช้วัสดุเกรดพรีเมียมทันที เช่น Carbon เกรดสูง, Solid Tungsten Carbide หรือ Silicon Carbide แทน Stellite หรือ Ceramic โดยมาตรฐานในโรงกลั่นและเคมีนิยมใช้มาตรฐานวัสดุเดียวกัน (สปริง Alloy 20, ชิ้นส่วน 316SS) แม้ในงานน้ำเย็นเพื่อลดความผิดพลาดในการเบิกอะไหล่</td></tr><tr><td><strong>การติดขัดแนวแกน (Hangup)</strong></td><td>10% ถึง 20%</td><td>เกิดจากของเหลวที่รั่วซึมสะสมและแข็งตัว (หรือเกิด Coke ที่อุณหภูมิสูง) ใต้ชิ้นส่วนที่ยืดหยุ่น แก้ไขได้ 4 ทาง: (1) ใช้ External Flush ที่ไม่แข็งตัว, (2) ลดการรั่วด้วย Balance Ratio สูงขึ้นหรือหน้าซีลแคบ, (3) ใช้ Steam Quench ชะล้าง, หรือ (4) เปลี่ยนเป็น <strong>Stationary Metal Bellows</strong> ที่ชิ้นส่วนลอยตัวมีความเคลื่อนที่สัมพัทธ์กับเพลา</td></tr><tr><td><strong>การสึกหรอจากแรงสั่นถี่ (Fretting)</strong></td><td>10% ถึง 20%</td><td>เกิดจากการถูซ้ำๆ ระดับน้อยกว่าหนึ่งส่วนพันนิ้วระหว่างซีลรองกับปลอกเพลาหรือ Drive Lug แก้ไขได้ 4 ทาง: (1) ปรับปรุง Alignment, (2) ลด Axial Float ของเพลา, (3) ใช้ O-ring แทนกัสเก็ตแบบอื่น, หรือ (4) เปลี่ยนเป็น Bellows Seal</td></tr><tr><td><strong>การกัดกร่อน (Corrosion)</strong></td><td>10% ถึง 20%</td><td>เลือกวัสดุทนกัดกร่อนเฉพาะทาง (316SS, Alloy 20, Hastelloy, Kalrez, Teflon, Graphite Foil, SiC, WC ชนิด Ni/Co binder) และป้องกันการหยิบวัสดุผิดเกรดมาใส่ทดแทนในการซ่อมครั้งถัดไป</td></tr><tr><td><strong>อื่นๆ (เช่น Flashing ใน Light Hydrocarbon)</strong></td><td>5% ถึง 20%</td><td>ในงานไฮโดรคาร์บอนเบามักไม่พบร่องรอยเสียหายชัดเจน เพราะของเหลวเดือดเป็นไอระหว่างหน้าซีลจนเกิดแรงผลักให้หน้าซีล "Pop Open" แก้ไขโดยปรับ Balance Ratio, เปลี่ยนชนิดซีล หรือจ่าย External Flush ที่ไม่ระเหยง่าย</td></tr></tbody></table></div>
+<h3>7.3 ปัจจัยจากเครื่องจักรและการเดินเครื่อง (Pump Design, Installation &amp; Operation)</h3>
+<p>Mechanical Seal มีความไวต่อสภาพแวดล้อมทางกลของตัวปั๊มเป็นอย่างมาก การยืดอายุซีลให้ได้ผลจึงต้องจัดการปัจจัยระดับระบบควบคู่กันไป:</p>
+<ol><li><strong>การควบคุมระยะรุนเพลา (Shaft Axial Movement)</strong>: ผู้ผลิตปั๊มหลายรายประกอบปั๊มให้เพลาสามารถขยับตัวแนวแกน (Axial Float) ได้ <code>3–8 mils</code> ซึ่งเป็นบ่อเกิดของปัญหา Fretting ผู้ใช้งานที่มีความเชี่ยวชาญจำนวนมากจึงปรับตั้งแบริ่งใหม่เพื่อจำกัด <strong>Axial Float ให้เหลือน้อยกว่า <code>1 mil</code></strong></li><li><strong>การถ่วงสมดุลและการจัดศูนย์ (Dynamic Balance &amp; Alignment)</strong>: ความไม่สมดุลของชุดหมุนสร้างแรงสั่นสะเทือนที่ความถี่ <code>1×</code> รอบหมุน เกณฑ์มาตรฐานเชิงพาณิชย์ที่ดีคือการถ่วงสมดุลให้ได้ไม่เกิน <strong><code>0.0045 oz-in/lb</code></strong> ของน้ำหนักชุดหมุน ส่วนการเยื้องศูนย์ระหว่างปั๊มกับต้นกำลัง (Misalignment) จะสร้างแรงสั่นสะเทือนที่ความถี่ <strong><code>2×</code> รอบหมุน</strong> ทั้งแนวรัศมีและแนวแกน จึงต้องจัดศูนย์ให้แม่นยำ (รวมถึงทำ Hot Alignment โดยเฉพาะปั๊มรุ่นเก่าที่ไม่ได้ออกแบบรองรับแรงท่อสูงตาม API 610 ฉบับที่ 6 และ 7)</li><li><strong>ระบบฟลัชซีล (Seal Flushing)</strong>: เพื่อระบายความร้อนจากแรงเสียดทาน รูปแบบที่นิยมที่สุดคือการต่อท่อบายพาสจากด้านจ่ายของปั๊ม (API Plan 11) หรือแผนท่อ API อื่นๆ ตามสภาวะของเหลว</li><li><strong>หลีกเลี่ยงการเดินปั๊มที่อัตราไหลต่ำ (Low Flow &amp; No Flow) และ Cavitation</strong>: แม้กราฟสมรรถนะจะแสดงช่วงทำงานตั้งแต่ศูนย์ถึงสูงสุด แต่ปั๊มหอยโข่งมักไม่สามารถทำงานได้อย่างราบรื่นที่อัตราไหล <strong>ต่ำกว่า 50% ของจุดประสิทธิภาพสูงสุด (BEP)</strong> การเดินเครื่องต่ำกว่าเกณฑ์นี้จะทำให้เกิดการสั่นสะเทือนและเสียงดังรุนแรงจนอายุซีลสั้นลง จึงต้องแก้ไขด้วยการปรับแต่งไฮดรอลิกหรือติดตั้งท่อ By-pass เพื่อรักษาอัตราไหลขั้นต่ำให้พ้นขีดอันตราย</li></ol>
+<hr>
+<h2 id="h-8-สรุปกรอบการตัดสินใจเชิงวิศวกรรม">8. สรุปกรอบการตัดสินใจเชิงวิศวกรรม</h2>
+<p>การออกแบบและบำรุงรักษา Mechanical Seal ให้มีอายุการใช้งานยาวนานต้องบูรณาการองค์ความรู้ทั้ง 3 ด้านเข้าด้วยกันอย่างสมดุล ได้แก่ (1) <strong>การควบคุมสภาวะหน้าสัมผัส</strong> ผ่านการเลือกใช้ Balanced Seal การคุมค่า <code>PV</code> ให้อยู่ในขีดจำกัดของคู่วัสดุ และการออกแบบห้องซีลขนาดใหญ่พร้อมระบบ Flush ที่ระบายความร้อนได้ทันท่วงที (2) <strong>การจับคู่เทคโนโลยีซีลกับของเหลว</strong> เช่น การใช้ Metal Bellows เมื่ออุณหภูมิเกิน <code>350°F</code>, การใช้ Hydropads ในงานไฮโดรคาร์บอนเบา, หรือการใช้ Upstream Pumping ในงานของเหลวอันตรายและหล่อลื่นต่ำ และ (3) <strong>การควบคุมความสมบูรณ์ทางกลของปั๊ม</strong> ทั้งการจำกัด Shaft Axial Float ให้น้อยกว่า <code>1 mil</code> การถ่วงสมดุลและจัดศูนย์เพลาอย่างแม่นยำ การเดินปั๊มให้อยู่เหนือ 50% BEP ตลอดจนการบันทึกข้อมูลลงแบบฟอร์มวิเคราะห์ความเสียหายทุกครั้งเพื่อกำจัดสาเหตุรากเหง้าอย่างถาวร</p>
+<h2 id="h-ภาพอธิบาย-12-หน้า">ภาพอธิบาย 12 หน้า</h2>
+<p>ภาพชุดนี้สรุปเนื้อหาบทความ «Mechanical Seal รั่วก่อนกำหนด» ทีละหน้า — เปิดดูประกอบกับตัวเลขในตารางด้านบนได้เลย</p>
+<figure class="fig"><img src="img/mechanical-seals-reliability/p01.jpg" alt="ภาพอธิบายหน้า 1: Mechanical Seal รั่วก่อนกำหนด" loading="lazy"><figcaption>ภาพอธิบายหน้า 1: Mechanical Seal รั่วก่อนกำหนด</figcaption></figure>
+<figure class="fig"><img src="img/mechanical-seals-reliability/p02.jpg" alt="ภาพอธิบายหน้า 2: Mechanical Seal รั่วก่อนกำหนด" loading="lazy"><figcaption>ภาพอธิบายหน้า 2: Mechanical Seal รั่วก่อนกำหนด</figcaption></figure>
+<figure class="fig"><img src="img/mechanical-seals-reliability/p03.jpg" alt="ภาพอธิบายหน้า 3: Mechanical Seal รั่วก่อนกำหนด" loading="lazy"><figcaption>ภาพอธิบายหน้า 3: Mechanical Seal รั่วก่อนกำหนด</figcaption></figure>
+<figure class="fig"><img src="img/mechanical-seals-reliability/p04.jpg" alt="ภาพอธิบายหน้า 4: Mechanical Seal รั่วก่อนกำหนด" loading="lazy"><figcaption>ภาพอธิบายหน้า 4: Mechanical Seal รั่วก่อนกำหนด</figcaption></figure>
+<figure class="fig"><img src="img/mechanical-seals-reliability/p05.jpg" alt="ภาพอธิบายหน้า 5: Mechanical Seal รั่วก่อนกำหนด" loading="lazy"><figcaption>ภาพอธิบายหน้า 5: Mechanical Seal รั่วก่อนกำหนด</figcaption></figure>
+<figure class="fig"><img src="img/mechanical-seals-reliability/p06.jpg" alt="ภาพอธิบายหน้า 6: Mechanical Seal รั่วก่อนกำหนด" loading="lazy"><figcaption>ภาพอธิบายหน้า 6: Mechanical Seal รั่วก่อนกำหนด</figcaption></figure>
+<figure class="fig"><img src="img/mechanical-seals-reliability/p07.jpg" alt="ภาพอธิบายหน้า 7: Mechanical Seal รั่วก่อนกำหนด" loading="lazy"><figcaption>ภาพอธิบายหน้า 7: Mechanical Seal รั่วก่อนกำหนด</figcaption></figure>
+<figure class="fig"><img src="img/mechanical-seals-reliability/p08.jpg" alt="ภาพอธิบายหน้า 8: Mechanical Seal รั่วก่อนกำหนด" loading="lazy"><figcaption>ภาพอธิบายหน้า 8: Mechanical Seal รั่วก่อนกำหนด</figcaption></figure>
+<figure class="fig"><img src="img/mechanical-seals-reliability/p09.jpg" alt="ภาพอธิบายหน้า 9: Mechanical Seal รั่วก่อนกำหนด" loading="lazy"><figcaption>ภาพอธิบายหน้า 9: Mechanical Seal รั่วก่อนกำหนด</figcaption></figure>
+<figure class="fig"><img src="img/mechanical-seals-reliability/p10.jpg" alt="ภาพอธิบายหน้า 10: Mechanical Seal รั่วก่อนกำหนด" loading="lazy"><figcaption>ภาพอธิบายหน้า 10: Mechanical Seal รั่วก่อนกำหนด</figcaption></figure>
+<figure class="fig"><img src="img/mechanical-seals-reliability/p11.jpg" alt="ภาพอธิบายหน้า 11: Mechanical Seal รั่วก่อนกำหนด" loading="lazy"><figcaption>ภาพอธิบายหน้า 11: Mechanical Seal รั่วก่อนกำหนด</figcaption></figure>
+<figure class="fig"><img src="img/mechanical-seals-reliability/p12.jpg" alt="ภาพอธิบายหน้า 12: Mechanical Seal รั่วก่อนกำหนด" loading="lazy"><figcaption>ภาพอธิบายหน้า 12: Mechanical Seal รั่วก่อนกำหนด</figcaption></figure>
+<h2 id="h-คำถามที่พบบ่อย">คำถามที่พบบ่อย</h2>
+<h3>Mechanical Seal มีจุดกันรั่วซึมหลักกี่จุด และได้แก่อะไรบ้าง</h3>
+<p>Mechanical Seal มีจุดกันรั่วซึมหลัก 3 จุด ได้แก่ บริเวณหน้าสัมผัสระหว่าง Primary Ring กับ Mating Ring ซึ่งเป็น Dynamic Sealing, ระหว่างชิ้นส่วนที่หมุนได้กับเพลาหรือ Shaft Sleeve ซึ่งเป็น Secondary Seal แบบกึ่งเคลื่อนที่ได้ และระหว่างชิ้นส่วนที่อยู่กับที่กับ Gland Plate ซึ่งเป็น Static Seal</p>
+<h3>Surface Waviness เริ่มต้นของ Tungsten Carbide และ Carbon Graphite อยู่ที่ประมาณเท่าใด</h3>
+<p>ผิวหน้าวัสดุแข็งอย่าง Tungsten Carbide มี Surface Waviness เริ่มต้นประมาณ 2–8 micro-inches ส่วนวัสดุที่อ่อนกว่าอย่าง Carbon Graphite อยู่ที่ประมาณ 10–16 micro-inches</p>
+<h3>กำลังงานขณะเริ่มเดินเครื่องของ Mechanical Seal สูงกว่ากำลังงานขณะเดินเครื่องปกติกี่เท่า</h3>
+<p>กำลังงานขณะเริ่มเดินเครื่อง (Starting Power) ของ Mechanical Seal จะสูงเป็น 5 เท่าของกำลังงานขณะเดินเครื่องปกติ</p>
+<figure class="poster"><a href="img/mechanical-seals-reliability.jpg" target="_blank" rel="noopener"><img src="img/mechanical-seals-reliability.jpg" alt="โปสเตอร์สรุป: Mechanical Seal รั่วก่อนกำหนด: เช็กลิสต์ 3 จุดซีลและสาเหตุ Premature Failure" loading="lazy"></a><figcaption>โปสเตอร์สรุปบทความ — คลิกเพื่อเปิดรูปเต็ม</figcaption></figure>
+<!-- /prose -->
+<div class="authorbox">
+<div class="av">ป</div>
+<div>
+<h4>ปฏิภาณ สุขเสงี่ยม</h4>
+<p>Product Manager — EPS, Siamraj Public Company Limited — เขียนจากงานเลือกปั๊มและแก้ปัญหาหน้างานจริง</p>
+</div></div>
+<div class="cta-art">
+<h3>ให้ทีมวิศวกรช่วยตรวจระบบคุณไหม</h3>
+<p>ส่งข้อมูลท่อดูด ระดับน้ำ และอัตราการไหลมาให้ทีมวิศวกร FlowCore ตรวจ NPSH กับจุดทำงานให้ — ตอบกลับภายในวันทำการ</p>
+<a class="btn-art" href="../index.html#contact">ขอใบเสนอราคา</a>
+<a class="alt" href="../selector.html">ลองเลือกปั๊มเอง</a>
+</div>
+<div class="tags"><span>Mechanical Seal</span><span>Premature Failure</span><span>Seal Reliability</span><span>Tribology</span><span>Shaft Sleeve</span><span>Failure Analysis</span><span>มาตรฐาน วัสดุ &amp; ซีล</span></div>
+</article>
+<aside class="toc"><b>ในบทความนี้</b><a href="#h-1-โครงสร้างพื้นฐานและจุดกันรั่วซึมของ-mechanical-seal">1. โครงสร้างพื้นฐานและจุดกันรั่วซึมของ Mechanical Seal</a><a href="#h-2-ทฤษฎีการทำงานของ-mechanical-seal-ฟิล์มหล่อลื่น-แรงกด-และค่">2. ทฤษฎีการทำงานของ Mechanical Seal: ฟิล์มหล่อลื่น แรงกด และค่า PV</a><a href="#h-3-การจัดประเภทของ-mechanical-seal-ตาม-arrangement-และ-design">3. การจัดประเภทของ Mechanical Seal ตาม Arrangement และ Design</a><a href="#h-4-การเลือกวัสดุและเทคโนโลยี-upstream-pumping">4. การเลือกวัสดุและเทคโนโลยี Upstream Pumping</a><a href="#h-5-การประยุกต์ใช้งานใน-chemical-service-และ-refinery-service">5. การประยุกต์ใช้งานใน Chemical Service และ Refinery Service</a><a href="#h-6-การติดตั้ง-กลไกความเสียหาย-และ-troubleshooting">6. การติดตั้ง กลไกความเสียหาย และ Troubleshooting</a><a href="#h-7-การวิเคราะห์ความเสียหาย-failure-analysis-และการเพิ่มความเช">7. การวิเคราะห์ความเสียหาย (Failure Analysis) และการเพิ่มความเชื่อถือได้ (Reliability)</a><a href="#h-8-สรุปกรอบการตัดสินใจเชิงวิศวกรรม">8. สรุปกรอบการตัดสินใจเชิงวิศวกรรม</a><a href="#h-ภาพอธิบาย-12-หน้า">ภาพอธิบาย 12 หน้า</a><a href="#h-คำถามที่พบบ่อย">คำถามที่พบบ่อย</a><div class="peers"><b>บทความในหมวดเดียวกัน</b><a href="mechanical-seal-api-plans.html">Mechanical Seal รั่วเพราะอะไร: API Plan 11/13/32/52/53/62 และภาพอธิบาย 12 หน้า</a><a href="mechanical-seal-selection-application.html">เลือก Mechanical Seal ให้ Centrifugal Pump: ชนิด Seal วัสดุ Seal Face และ API Plan 23/32/52</a><a href="pump-types-materials-reliability.html">ชนิดปั๊มและวัสดุตามงานเฉพาะทาง: API 610 vs ANSI B73.1 และ LCC ที่ CapEx ไม่ใช่ตัวตัดสิน</a><a href="pump-specification-procurement.html">จัดทำสเปกและจัดซื้อ Centrifugal Pump: เอกสารที่ต้องคุมและเกณฑ์ตรวจรับ</a></div></aside>
+</div>
+<section class="related"><div class="wrap"><h2>บทความที่เกี่ยวข้อง</h2><div class="rel-grid"><a class="relcard" href="fire-pump-systems-design-and-specifications.html"><span>มาตรฐาน วัสดุ &amp; ซีล</span><b>ออกแบบ Fire Pump Systems ให้เดินจนพังได้อย่างไร: เช็ก 150% Flow และ 140% Shut-off Head</b></a><a class="relcard" href="shaft-design-axial-thrust.html"><span>มาตรฐาน วัสดุ &amp; ซีล</span><b>ออกแบบ Shaft ปั๊มหอยโข่ง: 16 เช็กลิสต์คุม Axial Thrust ไม่ให้เพลาล้า</b></a><a class="relcard" href="pump-pressure-ratings-and-oversizing.html"><span>มาตรฐาน วัสดุ &amp; ซีล</span><b>แรงดัน MAWP Casing ปั๊มถึง 14,000 psig: เลือก Radially หรือ Axially Split อย่างไรไม่ให้ Oversizing</b></a></div></div></section>
+
+<footer>
+  <div class="wrap">
+    <div class="fbottom" style="border-top:1px solid var(--line);margin-top:40px;padding:22px 0;font-size:13px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px">
+      <span>© 2026 Siamraj Public Company Limited · FlowCore</span>
+      <span>ตัวเลขเส้นโค้งอ้างอิงจากผลทดสอบผู้ผลิต · ควรยืนยันด้วยโปรแกรมเลือกปั๊ม</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

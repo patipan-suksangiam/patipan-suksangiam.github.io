@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ลดเสียงปั๊มหอยโข่ง 100 dB: 8 กลไกการไหลและ 3 เสาหลักยืดอายุ | Pump Guru — FlowCore</title>
+<meta name="description" content="เจาะกลไกเสียงและการสั่นสะเทือนในปั๊มหอยโข่งเมื่อทำงานนอก BEP จากรายงาน EPRI CS-1445 พบ 8 รูปแบบการไหลทุติยภูมิและเสียงเกิน 100 dB พร้อมกรอบเชื่อม 3 เสาหลัก ทั้ง Alignment และการหล่อลื่น Rolling Element Bearing เพื่อวินิจฉัยและออกแบบเชิงปฏิบัติ">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+<style>
+.art-hero{padding:44px 0 8px;background:linear-gradient(180deg,#F4F7F9 0%,#fff 100%);border-bottom:1px solid var(--line)}
+.art-hero .eyebrow{display:inline-block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--aqua);font-weight:600;margin-bottom:12px}
+.art-hero h1{font-size:clamp(26px,3.4vw,40px);line-height:1.28;max-width:900px;color:var(--navy)}
+.art-meta{display:flex;flex-wrap:wrap;gap:18px;margin-top:18px;font-size:13px;color:var(--muted)}
+.art-meta .pill{background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-weight:600;color:var(--navy)}
+.crumb{font-size:13px;color:var(--muted);padding:16px 0 0}
+.crumb a{color:var(--blue)}
+.art-wrap{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:48px;padding:36px 0 64px;align-items:start}
+@media(max-width:900px){.art-wrap{grid-template-columns:1fr;gap:24px} aside.toc{display:none}}
+article.prose{min-width:0;max-width:760px;font-size:16.5px}
+article.prose h2{margin:38px 0 14px;font-size:clamp(20px,2.2vw,26px);line-height:1.35;color:var(--navy);scroll-margin-top:90px}
+article.prose h3{margin:26px 0 10px;font-size:18px;color:var(--navy)}
+article.prose p{margin:0 0 16px}
+article.prose>p:first-of-type{font-size:17.5px;background:#F4F7F9;border-left:3px solid var(--aqua);padding:16px 20px;border-radius:0 4px 4px 0}
+article.prose ul,article.prose ol{margin:0 0 18px 22px}
+article.prose li{margin-bottom:8px}
+article.prose blockquote{margin:0 0 18px;padding:12px 18px;border-left:3px solid var(--blue-brand);background:#F4F7F9;color:#33475a}
+article.prose code{font-family:"IBM Plex Mono",monospace;font-size:.92em;background:#EEF3F7;padding:1px 6px;border-radius:3px}
+article.prose pre{background:#0F2233;color:#E8F0F6;padding:16px;border-radius:5px;overflow-x:auto;margin:0 0 18px}
+article.prose pre code{background:none;color:inherit;padding:0}
+.tblwrap{overflow-x:auto;max-width:100%;margin:0 0 22px;border:1px solid var(--line);border-radius:5px}
+article.prose table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:420px}
+article.prose th{background:var(--navy);color:#fff;text-align:left;padding:10px 14px;font-weight:600}
+article.prose td{padding:9px 14px;border-top:1px solid var(--line)}
+article.prose tbody tr:nth-child(even){background:#FAFCFD}
+aside.toc{position:sticky;top:96px;font-size:13.5px;border-left:1px solid var(--line);padding-left:18px}
+aside.toc b{display:block;margin-bottom:10px;color:var(--navy);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+aside.toc a{display:block;padding:5px 0;color:var(--muted);line-height:1.45;border-left:2px solid transparent;padding-left:10px;margin-left:-12px}
+aside.toc a:hover{color:var(--blue);border-left-color:var(--aqua)}
+.authorbox{margin:40px 0 0;padding:20px;border:1px solid var(--line);border-radius:6px;background:#fff;display:flex;gap:16px;align-items:flex-start}
+.authorbox .av{flex:0 0 52px;height:52px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:18px}
+.authorbox h4{font-size:15px;color:var(--navy);margin-bottom:4px}
+.authorbox p{font-size:13.5px;color:var(--muted);margin:0}
+.cta-art{margin:36px 0 0;padding:26px;border-radius:6px;background:var(--navy);color:#fff}
+.cta-art h3{color:#fff;margin:0 0 8px;font-size:20px}
+.cta-art p{color:#C9D6E2;font-size:14.5px;margin:0 0 16px}
+.cta-art .btn-art{display:inline-flex;align-items:center;height:42px;padding:0 20px;border-radius:4px;background:var(--aqua);color:#fff;font-weight:600;font-size:14.5px;margin-right:10px}
+.cta-art a.alt{color:#fff;text-decoration:underline;font-size:14.5px}
+.tags{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-size:12.5px;background:#EEF3F7;color:#33475a;border-radius:999px;padding:4px 12px}
+.art-band{background:#EEF3F7;border-bottom:1px solid var(--line);overflow:hidden}
+.art-band img{display:block;width:100%;height:clamp(190px,26vw,360px);object-fit:cover;object-position:center 18%}
+.poster{margin:40px 0 0;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fff}
+.poster img{display:block;width:100%;height:auto}
+.poster figcaption{font-size:13px;color:var(--muted);padding:10px 14px;border-top:1px solid var(--line);background:#FAFCFD}
+.fig{margin:0 0 22px}
+.fig img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:5px}
+.fig figcaption{font-size:13px;color:var(--muted);padding-top:8px}
+.peers{margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+.peers b{display:block;margin-bottom:8px;color:var(--navy);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.peers a{display:block;padding:4px 0;color:var(--muted);font-size:13px;line-height:1.45}
+.peers a:hover{color:var(--blue)}
+.related{padding:26px 0 10px;border-top:1px solid var(--line)}
+.related h2{font-size:clamp(19px,2.2vw,24px);color:var(--navy);margin:28px 0 16px}
+.rel-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.relcard{display:block;border:1px solid var(--line);border-radius:6px;background:#fff;padding:16px 18px;transition:border-color .18s,box-shadow .18s}
+.relcard span{display:block;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--aqua);font-weight:600;margin-bottom:6px}
+.relcard b{display:block;font-size:15px;line-height:1.45;color:var(--navy);font-weight:600}
+.relcard:hover{border-color:var(--blue-brand);box-shadow:0 6px 20px rgba(16,28,46,.08)}
+@media(max-width:640px){.rel-grid{grid-template-columns:1fr}}
+</style>
+<!-- calc-assets -->
+<!-- ai-layer:start (generated by scripts/build_ai_layer.py) -->
+<!-- AI/LLM layer: llms.txt · llms-full.txt · md/ · JSON-LD -->
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta name="author" content="Siamraj Public Company Limited">
+<link rel="alternate" type="text/markdown" href="../md/guru/vibration-alignment-bearing-lubrication.md">
+<link rel="canonical" href="https://www.flowcore-waterpump.com/guru/vibration-alignment-bearing-lubrication.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="FlowCore — Siamraj PLC">
+<meta property="og:title" content="ลดเสียงปั๊มหอยโข่ง 100 dB: 8 กลไกการไหลและ 3 เสาหลักยืดอายุ | Pump Guru — FlowCore">
+<meta property="og:description" content="เจาะกลไกเสียงและการสั่นสะเทือนในปั๊มหอยโข่งเมื่อทำงานนอก BEP จากรายงาน EPRI CS-1445 พบ 8 รูปแบบการไหลทุติยภูมิและเสียงเกิน 100 dB พร้อมกรอบเชื่อม 3 เสาหลัก ทั้ง Alignment และการหล่อลื่น Rolling Element Bearing เพื่อวินิจฉัยและออกแบบเชิงปฏิบัติ">
+<meta property="og:url" content="https://www.flowcore-waterpump.com/guru/vibration-alignment-bearing-lubrication.html">
+<meta property="og:image" content="https://www.flowcore-waterpump.com/guru/img/vibration-alignment-bearing-lubrication.jpg">
+<meta name="twitter:image" content="https://www.flowcore-waterpump.com/guru/img/vibration-alignment-bearing-lubrication.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ลดเสียงปั๊มหอยโข่ง 100 dB: 8 กลไกการไหลและ 3 เสาหลักยืดอายุ | Pump Guru — FlowCore">
+<meta name="twitter:description" content="เจาะกลไกเสียงและการสั่นสะเทือนในปั๊มหอยโข่งเมื่อทำงานนอก BEP จากรายงาน EPRI CS-1445 พบ 8 รูปแบบการไหลทุติยภูมิและเสียงเกิน 100 dB พร้อมกรอบเชื่อม 3 เสาหลัก ทั้ง Alignment และการหล่อลื่น Rolling Element Bearing เพื่อวินิจฉัยและออกแบบเชิงปฏิบัติ">
+<link rel="alternate" type="application/rss+xml" title="Pump Guru — FlowCore" href="https://www.flowcore-waterpump.com/feed.xml">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://www.flowcore-waterpump.com/#organization",
+   "name": "Siamraj Public Company Limited",
+   "alternateName": "FlowCore",
+   "email": "pump@siamrajplc.com",
+   "telephone": "02 743 5010",
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "289/9 Moo 10, Old Rain Way Road, Samrong, Phrapradaeng, Samutprakarn 10130",
+    "addressLocality": "Samut Prakan",
+    "addressCountry": "TH"
+   },
+   "contactPoint": {
+    "@type": "ContactPoint",
+    "telephone": "+66 2743 5010",
+    "contactType": "customer service",
+    "areaServed": "TH",
+    "availableLanguage": [
+     "th",
+     "en"
+    ]
+   },
+   "sameAs": [
+    "https://www.siamrajpump.com/",
+    "https://www.siamrajplc.com/",
+    "https://line.me/R/ti/p/@922hjfkh"
+   ],
+   "url": "https://www.flowcore-waterpump.com/"
+  },
+  {
+   "@type": "BlogPosting",
+   "headline": "ลดเสียงปั๊มหอยโข่ง 100 dB: 8 กลไกการไหลและ 3 เสาหลักยืดอายุ",
+   "description": "เจาะกลไกเสียงและการสั่นสะเทือนในปั๊มหอยโข่งเมื่อทำงานนอก BEP จากรายงาน EPRI CS-1445 พบ 8 รูปแบบการไหลทุติยภูมิและเสียงเกิน 100 dB พร้อมกรอบเชื่อม 3 เสาหลัก ทั้ง Alignment และการหล่อลื่น Rolling Element Bearing เพื่อวินิจฉัยและออกแบบเชิงปฏิบัติ",
+   "inLanguage": "th-TH",
+   "datePublished": "2026-12-19",
+   "dateModified": "2026-12-19",
+   "author": {
+    "@type": "Person",
+    "name": "ปฏิภาณ สุขเสงี่ยม",
+    "jobTitle": "Product Manager — EPS, Siamraj Public Company Limited",
+    "worksFor": {
+     "@id": "https://www.flowcore-waterpump.com/#organization"
+    }
+   },
+   "publisher": {
+    "@id": "https://www.flowcore-waterpump.com/#organization"
+   },
+   "articleSection": "อาการเสีย & ซ่อมบำรุง",
+   "keywords": "ลดเสียงและการสั่นสะเทือนของปั๊มหอยโข่งเกิน 100 dB ได้อย่างไร",
+   "isPartOf": {
+    "@id": "https://www.flowcore-waterpump.com/guru/#blog"
+   },
+   "audience": {
+    "@type": "Audience",
+    "audienceType": "Thai engineers and maintenance technicians",
+    "geographicArea": {
+     "@type": "Country",
+     "name": "Thailand"
+    }
+   },
+   "about": [
+    {
+     "@type": "Thing",
+     "name": "Centrifugal pump"
+    },
+    {
+     "@type": "Thing",
+     "name": "Net positive suction head"
+    }
+   ],
+   "image": [
+    "https://www.flowcore-waterpump.com/guru/img/vibration-alignment-bearing-lubrication.jpg"
+   ],
+   "@id": "https://www.flowcore-waterpump.com/guru/vibration-alignment-bearing-lubrication.html#article",
+   "url": "https://www.flowcore-waterpump.com/guru/vibration-alignment-bearing-lubrication.html",
+   "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://www.flowcore-waterpump.com/guru/vibration-alignment-bearing-lubrication.html"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "inLanguage": "th-TH",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "ระดับเสียงที่สูงผิดปกติเกิน 100 dB หรือเสียงหวีดแหลมบ่งบอกอะไร และควรมุ่งแก้ที่ใด",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "ตามบทความ ระดับเสียงเกิน 100 dB หรือเสียงความถี่สูงลักษณะหวีดแหลม (whine หรือ squeal) ถือเป็นสัญญาณเตือนล่วงหน้าของความเสียหายทางกลหรือปัญหาการสั่นสะเทือนที่รุนแรง แนวทางแก้ไขที่มีประสิทธิภาพต้องมุ่งทำความเข้าใจกลไกต้นกำเนิดเพื่อขจัดสาเหตุของแรงกระตุ้นในตัวปั๊มและระบบท่อ มากกว่ามุ่งลดเสียงที่ปลายเหตุ"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Cavitation เกิดขึ้นเมื่อใด และมีเงื่อนไขเชิงพลวัตอย่างไร",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Cavitation เกิดขึ้นเมื่อความดันสถิตของของเหลวลดลงจนต่ำกว่าความดันไอ (Pvp) เนื่องจากความเร็วของของเหลวที่เร่งตัวเข้าสู่ตาใบพัดหรือการแยกตัวของกระแสไหลเมื่ออัตราการไหลสูงกว่าค่าออกแบบหรือมุมครีบทางเข้าไม่เหมาะสม เงื่อนไขเชิงพลวัตแสดงได้ว่า Pd > Ps - Pvp โดย Pd คือความดันกระเพื่อมพลวัต (zero-peak), Ps คือความดันสถิต และ Pvp คือความดันไอ เมื่อฟองไอยุบตัวรุนแรงบนด้านที่ไม่รับความดันของครีบใบพัด ก่อให้เกิดความเสียหายจากการกัดเซาะและเสียงแตกปะทุความถี่สูงลักษณะ \"crackling\""
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Recirculation เกิดเมื่อใด และมีอาการบ่งชี้อะไร",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "เมื่อลดอัตราการไหลลงต่ำกว่าจุดออกแบบ ปั๊มหอยโข่งทุกตัวจะเกิดการไหลวนกลับ (Recirculation) ที่ตาใบพัด ทางออกใบพัด หรือทั้งสองตำแหน่ง การทำงานในสภาวะนี้สร้างความเสียหายต่อด้านรับความดันของครีบใบพัดและครีบเรือนปั๊ม โดยมีอาการบ่งชี้คือเสียงดังลักษณะกระแทกกระทั้นแบบสุ่ม (banging-type, random noise) พร้อมกับแรงดันกระเพื่อมด้านดูดและด้านส่งที่เพิ่มสูงขึ้นเมื่อลดอัตราการไหล"
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://www.flowcore-waterpump.com/index.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Pump Guru — ลดเสียงปั๊มหอยโข่ง 100 dB: 8 กลไกการไหลและ 3 เสาหลักยืดอายุ",
+     "item": "https://www.flowcore-waterpump.com/guru/vibration-alignment-bearing-lubrication.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<!-- ai-layer:end -->
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="../index.html"><img src="../flowcore-logo.png" alt="FlowCore"></a>
+    <nav class="nav-links">
+      <a href="../index.html#products">ผลิตภัณฑ์</a>
+      <a href="../selector.html">โปรแกรมเลือกปั๊ม</a>
+      <a href="../tdh.html">คำนวณ TDH</a>
+      <a href="index.html">Pump Guru</a>
+      <a href="calculators.html">เครื่องมือคำนวณ</a>
+      <a href="../index.html#contact">ติดต่อ</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-ghost" href="../index.html#contact">ขอใบเสนอราคา</a>
+      <a class="btn btn-primary" href="../selector.html">เลือกปั๊ม</a>
+    </div>
+  </div>
+</header>
+
+<div class="art-hero"><div class="wrap">
+<div class="crumb"><a href="../index.html">หน้าแรก</a> › <a href="index.html">Pump Guru</a> › <a href="index.html#c-troubleshoot">อาการเสีย &amp; ซ่อมบำรุง</a></div>
+<span class="eyebrow" style="margin-top:18px">อาการเสีย &amp; ซ่อมบำรุง</span>
+<h1>ลดเสียงปั๊มหอยโข่ง 100 dB: 8 กลไกการไหลและ 3 เสาหลักยืดอายุ</h1>
+<div class="art-meta">
+<span class="pill">อาการเสีย &amp; ซ่อมบำรุง</span>
+<span>อ่านประมาณ 51 นาที</span>
+<span>โดย ปฏิภาณ สุขเสงี่ยม</span>
+<span>ปรับปรุง 2026-12-19</span>
+</div>
+</div></div>
+
+<div class="wrap art-wrap">
+<article class="prose">
+<p>ความเชื่อถือได้และอายุการใช้งานของปั๊มหอยโข่งในภาคอุตสาหกรรมไม่ได้ขึ้นอยู่กับการออกแบบทางไฮดรอลิกเพียงอย่างเดียว แต่ขึ้นอยู่กับการควบคุมปฏิสัมพันธ์ทางกลศาสตร์ของของไหล โครงสร้าง และชิ้นส่วนหมุนอย่างเป็นระบบ ดังที่นำเสนอไว้ในบทที่ 18, 19 และ 20 ของตำรา <em>Centrifugal Pumps: Design and Application</em> ซึ่งเชื่อมโยงสามเสาหลักของการยืดอายุเครื่องจักรเข้าด้วยกัน ได้แก่ การวิเคราะห์และลดแหล่งกำเนิดเสียงและการสั่นสะเทือน การตั้งศูนย์เพลา (Alignment) ที่แม่นยำ และการจัดการระบบหล่อลื่นร่วมกับการซีลเรือนตลับลูกปืนเม็ดกลม (Rolling Element Bearings) เอกสารฉบับนี้สังเคราะห์หลักการเชิงวิศวกรรม เกณฑ์การคำนวณ และกรณีศึกษาภาคสนามจากทั้งสามบท เพื่อวางกรอบการวินิจฉัยและออกแบบเชิงปฏิบัติสำหรับวิศวกรเครื่องกลและวิศวกรบำรุงรักษา</p>
+<hr>
+<h2 id="h-1-แหล่งกำเนิดเสียงรบกวนและการสั่นสะเทือนในปั๊มหอยโข่ง">1. แหล่งกำเนิดเสียงรบกวนและการสั่นสะเทือนในปั๊มหอยโข่ง</h2>
+<p>แม้การทำงานของปั๊มหอยโข่งและต้นกำลังจะมีเสียงรบกวนเป็นเรื่องปกติ แต่ระดับเสียงที่สูงผิดปกติเกินกว่า 100 dB หรือเสียงความถี่สูงลักษณะหวีดแหลม (whine หรือ squeal) ถือเป็นสัญญาณเตือนล่วงหน้าของความเสียหายทางกลหรือปัญหาการสั่นสะเทือนที่รุนแรง ตามการวิเคราะห์ของ Fred R. Szenasi ในบทที่ 18 แนวทางการแก้ปัญหาที่มีประสิทธิภาพต้องมุ่งเน้นไปที่การทำความเข้าใจกลไกต้นกำเนิดเพื่อขจัดสาเหตุของแรงกระตุ้นในตัวปั๊มและระบบท่อ มากกว่าการมุ่งลดเสียงที่ปลายเหตุ</p>
+<h3>1.1 กลไกกำเนิดเสียงรบกวนจากของเหลวและรูปแบบการไหลทุติยภูมิ</h3>
+<p>เมื่อปั๊มหอยโข่งทำงานในอัตราการไหลที่เบี่ยงเบนไปจากจุดประสิทธิภาพสูงสุด (Best Efficiency Point: BEP) มุมปะทะของครีบนำทางเข้า ใบพัด และครีบกระจายน้ำ (diffuser) จะไม่สอดคล้องกับทิศทางการไหลจริง ทำให้เกิดรูปแบบการไหลทุติยภูมิ (secondary flow patterns) หลายลักษณะที่สร้างความผันผวนของความดันและความสั่นสะเทือน</p>
+<p>จากรายงานการวิจัยของ EPRI (Project 1266-18, Report CS-1445) ที่อ้างอิงในบทที่ 18 รูปแบบการไหลทุติยภูมิรอบใบพัดขณะทำงานนอกจุดออกแบบประกอบด้วยกลไกสำคัญ 8 ประการ ได้แก่ ภาวะการไหลหลุดลอก (Stall) การไหลวนกลับ (Recirculation) การไหลหมุนเวียน (Circulation) การรั่วไหล (Leakage) ความผันผวนของการไหลที่ไม่คงตัว (Unsteady flow fluctuations) กระแสน้ำวนท้ายครีบ (Wake / vortices) ความปั่นป่วน (Turbulence) และการเกิดโพรงอากาศ (Cavitation) กลไกเหล่านี้ก่อให้เกิดองค์ประกอบเสียงรบกวนจากของเหลว 4 ประเภทหลัก ดังตารางเปรียบเทียบต่อไปนี้</p>
+<div class="tblwrap"><table><thead><tr><th>ประเภทแหล่งกำเนิดเสียงจากของเหลว</th><th>ลักษณะพลังงานและความถี่</th><th>กลไกต้นกำเนิดหลักในระบบปั๊ม</th></tr></thead><tbody><tr><td>Discrete-frequency components</td><td>ความถี่จำเพาะและทวีคูณ (harmonics)</td><td>เกิดจากใบพัดปั๊มตัดผ่านลิ้นเรือนปั๊มหรือครีบกระจายน้ำ เช่น ความถี่ผ่านครีบ (Vane Passing Frequency)</td></tr><tr><td>Flow-induced pulsation</td><td>แรงดันกระเพื่อมตามจังหวะการไหล</td><td>เกิดจากความปั่นป่วนเมื่อของเหลวไหลผ่านสิ่งกีดขวาง จุดคอคอด (restrictions) หรือท่อแยกด้านข้าง (side branches)</td></tr><tr><td>Broad-band turbulent energy</td><td>พลังงานความถี่กว้างต่อเนื่อง</td><td>เกิดจากความเร็วของการไหลที่สูงและการเฉือนกันของชั้นของไหลภายในระบบ</td></tr><tr><td>Intermittent bursts</td><td>พลังงานความถี่กว้างแบบเป็นช่วงๆ</td><td>เกิดจากปรากฏการณ์ Cavitation, การเดือดฉับพลัน (Flashing) และค้อนน้ำ (Water hammer)</td></tr></tbody></table></div>
+<p>นอกเหนือจากแหล่งกำเนิดจากของเหลวแล้ว แหล่งกำเนิดเสียงและการสั่นสะเทือนยังอาจเกิดจากข้อบกพร่องด้านการติดตั้งและบำรุงรักษา การเลือกใช้งานไม่เหมาะสม ปฏิสัมพันธ์ทางไฮดรอลิกกับระบบท่อ รวมถึงข้อบกพร่องในการออกแบบและการผลิต เช่น ความถี่ธรรมชาติของใบพัดและเรือนตลับลูกปืน การประเมินปัญหาจึงจำเป็นต้องพิจารณาระบบท่อ เครื่องจักร และของไหลร่วมกันทั้งหมด</p>
+<h3>1.2 Cavitation, Recirculation และ Flashing</h3>
+<p>ปรากฏการณ์ Cavitation เกิดขึ้นเมื่อความดันสถิตของของเหลวลดลงจนต่ำกว่าความดันไอ (<code>Pvp</code>) เนื่องจากความเร็วของของเหลวที่เร่งตัวเข้าสู่ตาใบพัด (impeller eye) หรือการแยกตัวของกระแสไหลเมื่ออัตราการไหลสูงกว่าค่าออกแบบหรือมุมครีบทางเข้าไม่เหมาะสม เงื่อนไขการเกิด Cavitation ในเชิงพลวัตแสดงได้ด้วยความสัมพันธ์ระหว่างความดันกระเพื่อมพลวัต (<code>Pd</code>, zero-peak) ความดันสถิต (<code>Ps</code>) และความดันไอ (<code>Pvp</code>) ดังนี้</p>
+<pre><code>Pd &gt; Ps - Pvp</code></pre>
+<p>เมื่อฟองไอเหล่านี้เคลื่อนที่เข้าสู่บริเวณที่มีความดันสูงขึ้นตามแนวทางการไหล ฟองไอจะยุบตัวอย่างรุนแรง (implosion) บนด้านที่ไม่รับความดัน (nonpressure side) ของครีบใบพัด ก่อให้เกิดความเสียหายจากการกัดเซาะเนื้อโลหะและเสียงแตกปะทุความถี่สูงลักษณะ "crackling" จากการตรวจวัดเสียงบนเรือนปั๊มขนาด 8,000 hp ในบทที่ 18 พบว่าแม้ Cavitation จะสร้างแรงกระแทกความถี่กว้าง แต่ความถี่ที่เด่นชัดที่สุดกลับเป็นความถี่ผ่านครีบ (จำนวนครีบใบพัดคูณด้วยรอบต่อวินาที) และทวีคูณของความถี่นั้น</p>
+<p>ในทางตรงกันข้าม เมื่อลดอัตราการไหลลงต่ำกว่าจุดออกแบบ ปั๊มหอยโข่งทุกตัวจะเกิดการไหลวนกลับ (Recirculation) ที่ตาใบพัด ทางออกใบพัด หรือทั้งสองตำแหน่ง การทำงานในสภาวะนี้จะสร้างความเสียหายต่อด้านรับความดัน (pressure side) ของครีบใบพัดและครีบเรือนปั๊ม โดยมีอาการบ่งชี้คือเสียงดังลักษณะกระแทกกระทั้นแบบสุ่ม (banging-type, random noise) พร้อมกับแรงดันกระเพื่อมด้านดูดและด้านส่งที่เพิ่มสูงขึ้นเมื่อลดอัตราการไหล</p>
+<p>สำหรับระบบน้ำร้อนที่มีความดันสูง เช่น ระบบปั๊มป้อนน้ำหม้อไอน้ำ (feedwater pump systems) มักเกิดปรากฏการณ์ <strong>Flashing</strong> เมื่อน้ำร้อนไหลผ่านอุปกรณ์ลดความดันอย่างวาล์วควบคุมการไหลแล้วความดันลดลงต่ำกว่าจุดเดือดทันที ทำให้เกิดเสียงคล้าย Cavitation วิธีแก้ไขตามคำแนะนำในบทที่ 18 คือต้องรักษาความดันต้านกลับ (back pressure) ให้เพียงพอหลังจุดลดความดัน หรือย้ายอุปกรณ์ลดความดันไปติดตั้งที่ปลายท่อเพื่อให้พลังงานจากการเดือดฉับพลันกระจายตัวออกสู่ปริมาตรที่ใหญ่ขึ้น</p>
+<h3>1.3 ความไม่สมดุลทางกล (Unbalance) และการเสื่อมสภาพระหว่างใช้งาน</h3>
+<p>ความไม่สมดุลทางกลเป็นสาเหตุหลักของการสั่นสะเทือนที่ความถี่เท่ากับความเร็วรอบ (<code>1timesRPM</code>) แม้ชุดโรเตอร์จะได้รับการถ่วงสมดุลอย่างถูกต้องตั้งแต่เริ่มเดินเครื่อง แต่เมื่อใช้งานไประยะหนึ่ง ปั๊มอาจสูญเสียสมดุลจากปัจจัยหลายประการ ได้แก่ การกัดเซาะ (erosion) จาก Cavitation หรือปฏิกิริยาเคมี การกัดกร่อน (corrosion) การสึกหรอจากการเสียดสี (rubs) บนใบพัดหรือเพลา การเกาะตัวที่ไม่สม่ำเสมอของผลิตภัณฑ์ที่สูบลงบนใบพัด (non-uniform plating) รวมถึงการสะสมตัวที่ไม่เท่ากันของจาระบีหรือตะกอนภายในคัปปลิ้งแบบหล่อลื่น (lubricated couplings) หากเกิดจากการเกาะตัวของผลิตภัณฑ์ การทำความสะอาดใบพัดสามารถคืนสมดุลได้ แต่หากเกิดจากการกัดเซาะหรือการเสียดสีถาวร จำเป็นต้องซ่อมแซมหรือเปลี่ยนชิ้นส่วนใหม่</p>
+<hr>
+<h2 id="h-2-ความปั่นป่วนของการไหล-แรงดันกระเพื่อม-และ-acoustic-resonan">2. ความปั่นป่วนของการไหล แรงดันกระเพื่อม และ Acoustic Resonance ในระบบท่อ</h2>
+<p>ความเสียหายของปั๊มและระบบท่อมักไม่ได้เกิดจากแหล่งกำเนิดความสั่นสะเทือนเพียงลำพัง แต่เกิดจากการที่พลังงานความปั่นป่วนของของไหลไปกระตุ้นความถี่ธรรมชาติทางเสียงของระบบท่อ (Acoustic Resonance) จนเกิดการขยายแอมพลิจูดของแรงดันกระเพื่อมอย่างรุนแรง</p>
+<h3>2.1 Flow Turbulence และ Vortex Shedding</h3>
+<p>แหล่งกำเนิดความดันพลวัตภายในปั๊มมาจากการเกิดกระแสน้ำวน (vortices หรือ wakes) ในช่องว่างระหว่างปลายครีบใบพัดกับลิ้นของเรือนปั๊มแบบ volute หรือ diffuser ซึ่งส่งแรงกระแทกไปยังใบพัดและเพลาโดยตรง ขณะเดียวกัน ในระบบท่อที่มีสิ่งกีดขวาง จุดคอคอด หรือบริเวณน้ำนิ่ง (deadwater regions) เช่น ท่อบายพาสที่ปิดวาล์วอยู่ แรงเฉือนระหว่างบริเวณความเร็วสูงกับความเร็วต่ำจะสร้างกระแสน้ำวน (vortex shedding) ที่แผ่พลังงานความถี่กว้าง โดยมีจุดศูนย์กลางความถี่สัมพันธ์กับเลขสตรูฮาล (Strouhal number, <code>Sn</code>) ในช่วง 0.2 ถึง 0.5 เมื่อความถี่การหลุดลอกของกระแสน้ำวนนี้ไปตรงกับโหมดความถี่ธรรมชาติทางเสียงของท่อ ความรุนแรงของการสั่นจะทวีคูณขึ้นทันที</p>
+<h3>2.2 Half-Wave Resonance และ Quarter-Wave Resonance</h3>
+<p>พฤติกรรมการสั่นพ้องทางเสียงในท่อขึ้นอยู่กับความยาวคลื่นเสียง (<code>lambda</code>) ซึ่งสัมพันธ์กับความเร็วเสียงในของเหลว (<code>c</code>, หน่วย <code>ft/sec</code>) และความถี่กระตุ้น (<code>f</code>, หน่วย <code>Hz</code>) ตามสมการ</p>
+<pre><code>lambda = c/f</code></pre>
+<p>เมื่อคลื่นตกกระทบและคลื่นสะท้อนเสริมแรงกันจะเกิดสภาวะคลื่นนิ่ง (standing wave) และเกิดการสั่นพ้อง 2 รูปแบบหลักดังนี้</p>
+<ul><li><strong>Half-Wave Resonance (ท่อปลายเปิด-เปิด และ ปลายปิด-ปิด):</strong> ท่อลักษณะ Open-Open และ Closed-Closed จะเกิดความถี่สั่นพ้องที่ความยาวคลื่นครึ่งลูกและทวีคูณจำนวนเต็ม (integer multiples) แม้ตำแหน่งยอดคลื่น (anti-nodes) ของความดันจะอยู่ต่างกัน สำหรับท่อแบบ Open-Open ในทางปฏิบัติต้องปรับแก้ความยาวท่อสำหรับผลกระทบที่ทางเข้าและทางออก โดยบวกความยาวเพิ่มประมาณ 80% ของเส้นผ่านศูนย์กลางภายในท่อ (ID) ซึ่งค่าปรับแก้นี้มีความสำคัญมากในท่อสั้น</li><li><strong>Quarter-Wave Resonance (ท่อปลายเปิด-ปิด หรือ Stub Resonance):</strong> ท่อแยกที่มีปลายด้านหนึ่งเปิดเข้าท่อหลักและอีกด้านปิดตาย (เช่น ท่อบายพาสที่ปิดวาล์ว หรือท่อต่อเกจวัดความดัน) จะทำหน้าที่เป็น "quarter-wave stub" ซึ่งเกิดความถี่สั่นพ้องที่ทวีคูณเลขคี่ของความถี่พื้นฐาน (1X, 3X, 5X, 7X, ...) โดยความเสถียรของระบบท่อมีความเสี่ยงต่อการสั่นพ้องสูงขึ้นที่อัตราการไหลต่ำ เนื่องจากความหน่วงทางเสียง (acoustic damping) ที่เกิดจากแรงเสียดทานของการไหลมีค่าน้อยกว่าที่อัตราการไหลสูง</li></ul>
+<h3>2.3 แนวทางป้องกันการวัดความดันผิดพลาดและลด Pulsation</h3>
+<p>ความเข้าใจเรื่อง Quarter-Wave Resonance มีความสำคัญอย่างยิ่งต่อความถูกต้องของการตรวจวัดในภาคสนาม บทที่ 18 ยกตัวอย่างท่อต่อเกจวัดความดันหรือทรานสดิวเซอร์ที่มีความยาว 1 ฟุตจากผิวท่อด้านใน ในระบบของเหลวที่มีความเร็วเสียง <code>4,500 ft/sec</code> ท่อแยกนี้จะมีความถี่สั่นพ้องแบบ quarter-wave อยู่ที่ <code>1,125 Hz</code> รวมถึงฮาร์มอนิกที่ 3X, 5X, 7X ซึ่งสามารถขยายสัญญาณแรงดันกระเพื่อมได้สูงถึง 200 เท่า ส่งผลให้เข็มเกจสั่นหรือเครื่องวัดอ่านค่าแรงดันกระเพื่อมเท็จที่ไม่ได้เกิดขึ้นจริงในท่อหลัก ดังนั้น การตรวจวัดแรงดันกระเพื่อมความถี่สูงจึงต้องติดตั้งทรานสดิวเซอร์แบบ <strong>flush-mounted</strong> ให้เสมอผิวท่อด้านใน</p>
+<p>สำหรับการลด Pulsation ในการออกแบบระบบท่อ ควรหลีกเลี่ยงการวางตำแหน่งปั๊มใกล้จุดที่มีความเร็วคลื่นสูงสุด (velocity maximum) ของระบบท่อที่เกิดเรโซแนนซ์ และควบคุมความยาวของท่อแยก (stub lengths) ให้ความถี่ quarter-wave อยู่ห่างจากความถี่กระตุ้น Strouhal และความถี่ผ่านครีบ</p>
+<hr>
+<h2 id="h-3-การวิเคราะห์-rotordynamic-analysis-เพื่อควบคุมเสถียรภาพและ">3. การวิเคราะห์ Rotordynamic Analysis เพื่อควบคุมเสถียรภาพและจุดวิกฤต</h2>
+<p>การออกแบบปั๊มสมรรถนะสูงและปั๊มหลายใบพัดจำเป็นต้องทำ <strong>Rotordynamic Audit</strong> เพื่อป้องกันความเสียหายจากความเร็ววิกฤตและความไม่เสถียรของโรเตอร์ การตรวจสอบที่สมบูรณ์ตามบทที่ 18 ประกอบด้วยการวิเคราะห์ 7 ส่วน ได้แก่ Critical Speed Map, Undamped Natural Frequencies และ Mode Shapes, คุณสมบัติ Stiffness และ Damping ของแบริ่ง, คุณสมบัติ Stiffness และ Damping ของซีล, การตอบสนองของโรเตอร์ต่อความไม่สมดุล, ผลกระทบของแท่นรองรับ (pedestal) และฐานราก และเสถียรภาพของโรเตอร์</p>
+<h3>3.1 Lateral Critical Speed และอิทธิพลของ Seal Stiffness (Lomakin Effect)</h3>
+<p>ความเร็ววิกฤตแนวข้าง (Lateral Critical Speed) คือความเร็วรอบที่เกิดการตอบสนองการสั่นสะเทือนสูงสุดและโรเตอร์มีความไวต่อความไม่สมดุลมากที่สุด ในการสร้างแบบจำลอง เพลาจะถูกแบ่งเป็นสถานี (stations) ตามจุดเปลี่ยนขนาดเส้นผ่านศูนย์กลาง ตำแหน่งมวลเพิ่มหรือโมเมนต์ความเฉื่อย ตำแหน่งแบริ่ง ซีล และจุดที่อาจเกิดความไม่สมดุล</p>
+<p>จุดเด่นของปั๊มหอยโข่งที่ต่างจากเครื่องจักรหมุนประเภทอื่นคือ อิทธิพลของฟิล์มของเหลวในช่องว่างแคบของซีลกันรั่วระหว่างสเตจ (interstage bushings), ซีลคอใบพัด (neck ring seals) และ balance piston ซึ่งสร้างแรงพยุงเสมือนแบริ่งที่เรียกว่า <strong>Lomakin Stiffness Effect</strong> แรงนี้ช่วยลดการโก่งตัวของเพลาขณะหมุนและสามารถดันให้ความเร็ววิกฤตของโรเตอร์สูงขึ้นจนหลุดพ้นจากความเร็วรอบใช้งาน อย่างไรก็ตาม เนื่องจากค่า stiffness ของซีลแปรผันตามความดันตกคร่อมซึ่งเพิ่มขึ้นประมาณกำลังสองของความเร็วรอบและจะ <strong>หายไปโดยสิ้นเชิงเมื่อปั๊มหยุดนิ่ง</strong> รวมถึงลดลงเมื่อซีลสึกหรอและช่องว่างขยายตัว การวิเคราะห์จึงต้องคำนวณครอบคลุมทั้งกรณีซีลใหม่ (tight clearances) และซีลสึกหรอ (loose clearances)</p>
+<p>บทที่ 18 แสดงตัวอย่างการวิเคราะห์ปั๊ม 8 สเตจ ที่กำหนดค่าความแข็งเกร็งของแบริ่งรองรับไว้ที่ <code>500,000 lb/in</code> เพื่อเปรียบเทียบผลระหว่างแบบจำลองโรเตอร์แห้ง (Dry Rotor) กับแบบจำลองที่รวมผลของซีล 8 จุด และ balance piston โดยค่าสัมประสิทธิ์ของซีลที่ใช้ในการคำนวณแสดงในตารางต่อไปนี้</p>
+<div class="tblwrap"><table><thead><tr><th>ประเภทซีลในปั๊ม 8 สเตจ</th><th>Principal Stiffness (<code>K</code>, <code>lb/in</code>)</th><th>Cross-Coupled Stiffness (<code>K</code>, <code>lb/in</code>)</th><th>Principal Damping (<code>C</code>, <code>lbcdotsec/in</code>)</th><th>Cross-Coupled Damping (<code>C</code>, <code>lbcdotsec/in</code>)</th></tr></thead><tbody><tr><td>Neck-Ring Seal</td><td>13,400</td><td>4,900</td><td>23</td><td>0</td></tr><tr><td>Interstage Bushing</td><td>-8</td><td>370</td><td>3</td><td>0</td></tr><tr><td>Balance Piston</td><td>-271,000</td><td>627,000</td><td>25,000</td><td>3,000</td></tr></tbody></table></div>
+<p>ผลลัพธ์จาก Critical Speed Map ชี้ให้เห็นชัดเจนว่า ในสภาพ Dry Rotor ความเร็ววิกฤตที่ไม่หน่วง (undamped critical speeds) ในโหมดที่ 1, 2 และ 3 อยู่ที่ <code>1,710</code>, <code>6,650</code> และ <code>8,830 cpm</code> ตามลำดับ แต่เมื่อรวมผลของซีลเข้าไป ความเร็ววิกฤตโหมดที่ 1 และ 2 เพิ่มสูงขึ้นเป็น <code>2,570</code> และ <code>7,120 cpm</code> (ส่วนโหมดที่ 3 คงเดิมที่ <code>8,830 cpm</code>) นอกจากนี้ในการประเมินผลวิศวกรต้องพิจารณารูปทรงการสั่น (mode shape) ด้วย เช่น โหมดที่ 2 ที่เป็นลักษณะ conical whirl จะไวต่อความไม่สมดุลที่คัปปลิ้งมากกว่าความไม่สมดุลกลางเพลา และหากความเร็ววิกฤตอยู่ในย่านเพลาอ่อน (flexible shaft region) การเพิ่มความแข็งเกร็งของแบริ่งจะไม่ช่วยเพิ่มความเร็ววิกฤตและจะให้ค่าความหน่วงต่ำที่แบริ่ง ในขณะที่ย่านเพลาแข็ง (stiff shaft region) ความเร็ววิกฤตจะแปรผันตามระยะรุนของแบริ่งโดยตรง</p>
+<p>สำหรับการจำลองแบริ่งรองรับเพลา (journal bearings) ใช้สัมประสิทธิ์เชิงเส้น 8 ตัว ได้แก่ <code>Kxx, Kyy, Kxy, Kyx</code> และ <code>Cxx, Cyy, Cxy, Cyx</code> ส่วนซีลที่มีความยาวจำกัดสามารถใช้ระเบียบวิธีของ Childs ร่วมกับ "damper seals" แบบผิวขรุขระ (เช่น knurled-indentation, diamond-grid post หรือ round-hole pattern) ตามแนวคิดของ von Pragenau เพื่อช่วยเพิ่มความหน่วงและเสถียรภาพ</p>
+<h3>3.2 การตอบสนองต่อความไม่สมดุล (Response to Unbalance) และเกณฑ์การสั่นสะเทือนที่ยอมรับได้</h3>
+<p>การประเมินความเร็ววิกฤตที่แท้จริงต้องดูจากการตอบสนองต่อความไม่สมดุล (unbalance response) ทั้งนี้ต้องแยกแยะระหว่างความเร็ววิกฤตจากการตอบสนองต่อความไม่สมดุลกับ damped eigenvalues ที่ใช้ประเมินเสถียรภาพ เนื่องจากความหน่วง (damping) มีแนวโน้มทำให้ความถี่ของ unbalance response critical speed <strong>สูงขึ้น</strong> แต่กลับทำให้ความถี่ของ damped eigenvalue <strong>ต่ำลง</strong> ซึ่งความแตกต่างนี้จะเห็นได้ชัดเจนในปั๊มที่มีซีลจำนวนมาก</p>
+<p>ในด้านเกณฑ์การตรวจวัด สำหรับปั๊มที่ใช้แบริ่งฟิล์มน้ำมัน (oil film / sleeve bearings) ฟิล์มน้ำมันและระยะรุนจะช่วยดูดซับแรงสั่นไม่ให้ส่งผ่านไปยังเรือนปั๊มเต็มที่ การวัดความสั่นที่เพลา (shaft vibration) ด้วย non-contacting proximity probes ในแนวตั้งและแนวนอนจึงแม่นยำกว่าการวัดที่ตัวเรือน โดยมาตรฐาน <strong>API-610</strong> กำหนดเกณฑ์ความสั่นสะเทือนที่ยอมรับได้สำหรับปั๊มที่ใช้ sleeve bearings ณ ความเร็วรอบและอัตราไหลพิกัดไว้ว่า ความสั่นรวม (unfiltered vibration) ต้องมีค่าความเร็วไม่เกิน <code>0.40 ips</code> และระยะกระจัดไม่เกิน <code>2.0 mils</code> peak-to-peak (รวม shaft runout) สำหรับเกณฑ์อ้างอิงจากประสบการณ์เมื่อไม่มีมาตรฐานบังคับ ระยะสั่นที่น้อยกว่า <code>1/4</code> ของระยะรุนแนวเส้นผ่านศูนย์กลางแบริ่ง (<code>Cd</code>) ถือว่ายอมรับได้ แต่หากเกินกว่า <code>1/2 Cd</code> ถือว่ายอมรับไม่ได้และต้องแก้ไขทันที</p>
+<h3>3.3 Rotor Stability: Oil Whirl, Self-Excited Vibration และ Logarithmic Decrement</h3>
+<p>ความไม่เสถียรของโรเตอร์เกิดขึ้นเมื่อแรงกระตุ้นที่ทำให้ไม่เสถียร (จากแบริ่ง ซีล ความไม่สมดุล แรงเสียดทานใน shrink fit หรือแรงทางไฮดรอลิก) เอาชนะแรงหน่วงที่ช่วยรักษาเสถียรภาพ โดยปัญหาความไม่เสถียรแบ่งเป็น 2 กลุ่มหลัก</p>
+<ul><li><strong>Bearing-Related Instability (Oil Whirl และ Half-Speed Whirl):</strong> เกิดจากค่า cross-coupled stiffness และ damping ในแบริ่งรูปทรงตายตัว (fixed geometry bearings) ทำให้เกิดการสั่นความถี่ต่ำกว่าความเร็วรอบ (subsynchronous) ประมาณ <code>0.5×</code> ของความเร็วรอบ โดย Oil Whirl จะไต่ความถี่ตามครึ่งหนึ่งของความเร็วรอบจนกระทั่งความเร็วรอบถึง 2 เท่าของความเร็ววิกฤตที่ 1 จากนั้นความถี่สั่นจะตรึงอยู่ใกล้ความเร็ววิกฤตที่ 1 ปัญหานี้แก้ไขได้โดยเปลี่ยนไปใช้แบริ่งแบบ pressure dam, elliptical, offset-half หรือ <strong>tilting pad bearing</strong></li><li><strong>Self-Excited Instability:</strong> สามารถเกิดขึ้นได้แม้ในโรเตอร์ที่ใช้ tilting pad bearings โดยการเคลื่อนที่ของโรเตอร์เองสร้างแรงกระตุ้นให้สั่นใกล้ความเร็ววิกฤตที่ 1 หรือสัดส่วนของความเร็วรอบ ความเสี่ยงนี้จะสูงขึ้นเมื่อกำลังม้า ความเร็วรอบ ความดันด้านส่ง และความหนาแน่นของเหลวเพิ่มขึ้น</li></ul>
+<p>การวิเคราะห์เสถียรภาพใช้วิธีคำนวณ damped (complex) eigenvalues เพื่อหาค่า <strong>Logarithmic Decrement (log dec)</strong> ซึ่งวัดความสามารถในการดูดซับพลังงานการสั่นสะเทือน ค่า log dec ที่เป็นบวกแสดงว่าระบบมีเสถียรภาพ แต่เนื่องจากมีความไม่แน่นอนในการคำนวณ บทที่ 18 ระบุว่าค่า log dec ที่คำนวณได้ควร <strong>มากกว่า <code>+0.3</code></strong> เพื่อรับประกันเสถียรภาพของโรเตอร์</p>
+<h3>3.4 Torsional Critical Speed และการตรวจวินิจฉัยปัญหาภาคสนาม</h3>
+<p>ความอันตรายของการสั่นสะเทือนเชิงบิด (Torsional Vibration) คือการที่เพลาสามารถเกิดความล้าจนขาดได้โดย <strong>ไม่มีเสียงเตือนหรือการสั่นแนวข้าง (lateral vibration) ที่สังเกตเห็นได้ชัดเจน</strong> ยกเว้นในระบบที่มีชุดเกียร์ซึ่งอาจได้ยินเสียงเฟืองกระแทกเตือนล่วงหน้า การวิเคราะห์ Torsional Critical Speed ต้องคำนวณความถี่ธรรมชาติเชิงบิดและ mode shape จัดทำ interference diagram คำนวณแรงบิดข้ามคัปปลิ้ง คำนวณความเค้นในเพลา และคำนวณความเค้นชั่วขณะ (transient torsional stresses) รวมถึงจำนวนครั้งการสตาร์ทที่ยอมรับได้สำหรับมอเตอร์ซิงโครนัส ตัวอย่างปั๊ม 6 สเตจในบทที่ 18 พบความเค้นบิดสูงสุดขณะสตาร์ทที่ <code>2,946 rpm</code> เมื่อลำดับกระตุ้นที่ 2 ตรงกับความเร็ววิกฤตที่ 1 เกิดความเค้น <code>395 psi</code> peak-to-peak บนเพลาด้านเข้าและแรงบิดพลวัตข้ามคัปปลิ้ง <code>48 ft-lbs</code> แต่ที่ความเร็วใช้งาน <code>3,600 rpm</code> ความเค้นอยู่ในระดับต่ำเพราะมีระยะห่าง (margin) จากความถี่ธรรมชาติประมาณ 17%</p>
+<p>ในการวินิจฉัยปัญหาภาคสนาม บทที่ 18 นำเสนอกรณีศึกษาที่สะท้อนประโยชน์ของเครื่องมือวัดสมัยใหม่ ดังนี้</p>
+<ol><li><strong>กรณี Feed Charge Pump (เรือนตลับลูกปืนสั่นพ้อง):</strong> ปั๊มขับด้วยมอเตอร์ที่ <code>3,587 rpm</code> (<code>59.8 Hz</code>) มีใบพัด 2 สเตจแรก 6 ครีบ และ 3 สเตจหลัง 7 ครีบ ปั๊ม A เกิดการสั่นสูงที่ <code>418 Hz</code> (<code>7timesRPM</code>) และซีลพังบ่อย แม้ปั๊ม B จะมีแรงดันกระเพื่อมด้านส่งสูงกว่าแต่ซีลไม่พัง การทำ <strong>Impact Test</strong> เผยว่าเรือนตลับลูกปืนด้านในของปั๊ม A มีความถี่ธรรมชาติอยู่ที่ <code>420 Hz</code> ซึ่งซ้อนทับกับความถี่ผ่านครีบ <code>418 Hz</code> พอดี เมื่อขันแน่นโบลต์หน้าแปลนความถี่ขยับขึ้นเป็น <code>430 Hz</code> ยืนยันว่าเป็นผลจากความแข็งเกร็งของจุดยึดเรือนตลับลูกปืน (ส่วนปั๊ม B มีความถี่ธรรมชาติอยู่ที่ <code>530 Hz</code> แนวนอน และ <code>600 Hz</code> แนวตั้ง จากความหนาหน้าตัดที่ต่างกันเล็กน้อย)</li><li><strong>กรณีเพลาปั๊ม High-Pressure Water Pump หักจากแรงไฮดรอลิก:</strong> ปั๊มแบบ single-stage overhung ที่ใช้เรือนแบบ double-volute เกิดเพลาขาดจากความล้าที่มุมเปลี่ยนขนาดเส้นผ่านศูนย์กลาง การวัดแรงดัน DC จาก proximity probes พบว่าใบพัดถูกแรงไฮดรอลิกดันขึ้นด้านบนจนเกิดการขยับตัวต่างระดับถึง <code>6 mils</code> ในช่วงสตาร์ทและรีไซเคิล จึงแก้ปัญหาได้ด้วยการปรับขั้นตอนการสตาร์ทเครื่อง</li><li><strong>กรณี High-Speed Pump สั่นรุนแรงช่วงสตาร์ท:</strong> เนื่องจากเวลาสตาร์ทสั้นมาก วิศวกรได้บันทึกสัญญาณลงเทป FM แล้วนำมาเล่นซ้ำที่ความเร็ว <code>1/8</code> ของความเร็วบันทึก เพื่อยืดช่วงเวลาสตาร์ทให้ยาวขึ้น 8 เท่าสำหรับวิเคราะห์สเปกตรัมความถี่</li></ol>
+<hr>
+<h2 id="h-4-หลักการตั้งศูนย์เพลา-alignment-และการชดเชย-thermal-growth">4. หลักการตั้งศูนย์เพลา (Alignment) และการชดเชย Thermal Growth</h2>
+<p>แม้ตัวปั๊มจะออกแบบด้านพลศาสตร์โรเตอร์มาอย่างสมบูรณ์ แต่หากขาดการตั้งศูนย์เพลาที่แม่นยำระหว่างปั๊มกับต้นกำลัง แรงกระทำส่วนเกินจะทำลายความสมบูรณ์ของระบบทันที บทที่ 19 โดย Malcolm G. Murray, Jr. นิยาม <strong>External Alignment</strong> ไว้ว่าเป็นการทำให้แนวเส้นศูนย์กลางของเพลาเครื่องจักรหนึ่งซ้อนทับเป็นแนวเดียวกับส่วนต่อขยายของแนวเส้นศูนย์กลางเพลาเครื่องจักรข้างเคียง ทั้งในระนาบแนวดิ่งและแนวนอน ครอบคลุมทั้งความเยื้องเชิงมุม (angular) และความเยื้องขนาน (parallel)</p>
+<h3>4.1 ผลกระทบของการเยื้องศูนย์ สาเหตุเชิงโครงสร้าง และขั้นตอนเตรียมความพร้อม (Pre-Alignment)</h3>
+<p>การปล่อยให้เครื่องจักรทำงานโดยมีค่าการเยื้องศูนย์เกินพิกัดนำไปสู่การเสียดสีภายใน การสั่นสะเทือนสูง ความเค้นสถิตและวัฏจักรที่เพิ่มขึ้น ซึ่งเป็นสาเหตุโดยตรงของการเสียหายก่อนกำหนดของตลับลูกปืน ซีลกันรั่ว และคัปปลิ้ง ในกรณีรุนแรงสามารถทำให้แบริ่งยึดตาย (seizure) เพลาขาด เกิดเพลิงไหม้ และอันตรายต่อบุคลากร โดยมีมูลค่าความเสียหายตั้งแต่หลักพันไปจนถึงหลายล้านดอลลาร์</p>
+<p>สาเหตุของการเยื้องศูนย์แบ่งได้เป็นปัญหาภายใน (Internal Misalignment) เช่น ชิ้นส่วนบกพร่อง การกลึงไม่ได้ฉาก การประกอบผิดพลาด หรือการขันทอร์กโบลต์ฝาครอบไม่เท่ากันเพื่อฝืนปรับแนว และปัญหาภายนอก (External Misalignment) ซึ่งมักเกิดจากปัจจัยด้านการจัดการและบุคคล (ขาดมาตรฐานและพิกัดความคลาดเคลื่อนที่ชัดเจน) และปัจจัยทางกายภาพ โดยเฉพาะแรงดึงรั้งจากท่อ (piping forces) รวมถึงข้อบกพร่องในการออกแบบพื้นที่เข้าถึง เช่น ไม่มีระยะเพลาโผล่ระหว่างหน้าเรือนตลับลูกปืนกับหลังคัปปลิ้งอย่างน้อย 1 นิ้วสำหรับจับยึดแคลมป์ และไม่มีช่องว่างแนวตั้งอย่างน้อย 2 นิ้วใต้ฐานมอเตอร์สำหรับสอดแม่แรงไฮดรอลิก</p>
+<p>ก่อนเริ่มการตั้งศูนย์ทุกครั้ง ต้องดำเนินการตามขั้นตอน <strong>Pre-Alignment Steps</strong> อย่างเคร่งครัดเพื่อความปลอดภัยและความแม่นยำ ได้แก่</p>
+<ol><li><strong>Work Permit and Power Lockout:</strong> ขอใบอนุญาตทำงานและตัดแยกแหล่งจ่ายไฟให้แน่ใจว่าเครื่องจักรไม่สามารถสตาร์ทได้โดยเด็ดขาดระหว่างปฏิบัติงาน</li><li><strong>Personnel Coordination:</strong> ประสานงานไม่ให้ช่างท่อหรือช่างไฟฟ้าทำงานในบริเวณเดียวกันขณะตั้งศูนย์ เพื่อป้องกันการพิงเครื่องจักรที่ยกอยู่หรือเตะโดนนาฬิกาวัด (dial indicator)</li><li><strong>Heaters and Circulation:</strong> ปิดฮีตเตอร์ที่ฐานหรือขดลวดมอเตอร์ รวมถึงหยุดการไหลเวียนของเหลวร้อนหรือไอน้ำผ่านปั๊มและกังหัน เพื่อป้องกันการขยายตัวจากความร้อนที่ไม่พึงประสงค์และป้องกันสนามแม่เหล็กจากฮีตเตอร์ดูดเข็มนาฬิกาวัดให้ค้าง</li></ol>
+<h3>4.2 เปรียบเทียบวิธีการวัด Alignment หลักและการใช้ Jig Posts</h3>
+<p>บทที่ 19 เปรียบเทียบวิธีการวัดตั้งศูนย์เพลาหลักที่ใช้ในอุตสาหกรรม (ตารางที่ 19-3) โดยเน้นจุดเด่นและข้อจำกัดของแต่ละวิธี ดังนี้</p>
+<div class="tblwrap"><table><thead><tr><th>วิธีการวัด Alignment</th><th>หลักการและจุดเด่นสำคัญ</th><th>ข้อจำกัดและข้อควรระวัง</th></tr></thead><tbody><tr><td>Reverse-Indicator</td><td>ติดตั้งนาฬิกาวัดไขว้กันระหว่างสองเพลา หมุนเพลาทั้งสองพร้อมกัน ทำให้ความเยื้องศูนย์หรือผิวไม่เรียบไม่เกิด error; หาค่า gap difference จากค่า rim ได้เลย; ปรับเทียบค่าตกท้องช้าง (sag) บนท่อแนวนอนได้ง่าย</td><td>ไม่เหมาะกับเครื่องจักรขนาดเล็กหรือแบบ close-coupled ที่มีระยะห่างน้อย</td></tr><tr><td>Face-Face-Distance</td><td>เหมาะสำหรับระยะห่างช่วงยาว (long spans) เช่น ชุดขับหอหล่อเย็น หรือปั๊มที่มี spacer ยาว รวมถึงกรณีเพลาทะลุผนัง; ค่า sag ของขาจับมักน้อยมากจนละเลยได้</td><td>ความแม่นยำต่ำกว่าวิธี dial indicator แบบอื่น ต้องระวังความคลาดเคลื่อนจากระยะรุนแนวแกน (axial float)</td></tr><tr><td>Partial Projection Reverse-Indicator</td><td>เหมาะสำหรับช่วงยาวที่ใช้ metal disk couplings; หลีกเลี่ยง error จาก axial float และแม่นยำกว่า Face-Face-Distance หากชดเชยค่า sag ถูกต้อง</td><td>ต้องปรับเทียบและคำนวณค่า sag ของขาจับ; เกิดความคลาดเคลื่อนมากขึ้นหากใช้กับ gear-type couplings</td></tr><tr><td>Laser-Optic (เช่น OPTALIGN)</td><td>รวดเร็วและแม่นยำ ลำแสงเลเซอร์ไม่มีค่า sag แม้ในช่วงยาว; รวมเครื่องมือวัดและคำนวณไว้ในตัว; สามารถลดระยะเพลาโผล่ที่ต้องการลงเหลือเพียง <code>9/16 in</code> เมื่อใช้ขาจับเฉพาะทาง; รองรับทั้งหน่วยเมตริก/นิ้ว ใช้วัด soft foot และช่วยขยับแนวราบแบบลด error ทีละขั้นได้</td><td>ราคาสูง; เป็นอุปกรณ์ไฟฟ้าต้องขออนุญาตใช้ในพื้นที่อันตราย (gas test) และเปลี่ยนแบตเตอรี่; ต้องบังแสงแดด ไอน้ำ หรือคลื่นความร้อน; เกิด error ได้หากกำจัด coupling backlash ระหว่างหมุนไม่ได้; ต้องสอบเทียบทุก 2 ปี</td></tr></tbody></table></div>
+<p>นอกจากนี้ ในการวัดด้วยนาฬิกาวัด (dial indicators) สามารถใช้แท่นวัดเสริมที่เรียกว่า <strong>Jig Posts</strong> สำหรับการวัดขอบ (rim) หรือหน้าแปลน (face) เพื่อย้ายจุดวัดไปยังตำแหน่งที่สะดวกขึ้น และหากผิวของ jig post เป็นพื้นราบจะช่วยขจัดความคลาดเคลื่อนจากความโค้งของเพลาขนาดเล็ก (curvature error) อีกทั้งสามารถใช้ jig post ที่กลึงอย่างแม่นยำหรือปรับระดับได้ 3 แกนเพื่อกำจัด inclined-plane error ได้อีกด้วย</p>
+<h3>4.3 วิธีคำนวณ Alignment Movements และการชดเชย Thermal Growth</h3>
+<p>เมื่อได้ค่าการวัดแล้ว มี 3 วิธีหลักในการคำนวณระยะขยับฐานเครื่องจักร (ตารางที่ 19-4) ได้แก่</p>
+<ol><li><strong>Nelson's Method:</strong> ใช้คณิตศาสตร์อย่างง่ายบนกระดาษกับข้อมูลแบบ Face-and-Rim เห็นภาพง่ายและแม่นยำ แต่เป็นการขยับ 4 จังหวะ (four-move) ซึ่งมีประสิทธิภาพน้อยกว่าแบบ 2 จังหวะ เพราะการขยับครั้งที่ 2 และ 4 อาจไปหักล้างการแก้ไขในครั้งที่ 1 และ 3</li><li><strong>Two-Step Mathematical Methods:</strong> ใช้ได้กับข้อมูลการวัดทุกประเภทและมีประสิทธิภาพสูงกว่า Nelson's Method แต่เห็นภาพตามได้ยากกว่าและมีโอกาสคำนวณผิดหากใส่เครื่องหมายบวก/ลบผิด</li><li><strong>Graph Paper Plot (Alignment Plotting Board):</strong> วาดกราฟลงบนกระดาษกราฟด้วยไม้บรรทัด เห็นภาพความสัมพันธ์ของแนวเพลาได้ชัดเจนและใช้คำนวณชุดเครื่องจักรหลายตัวต่อกัน (multi-element trains) เพื่อหาจุดขยับที่เหมาะสมที่สุดได้ แต่ไม่ค่อยสะดวกนักเมื่อใช้งานในพื้นที่แคบภาคสนาม</li></ol>
+<p>ประเด็นสำคัญที่สุดในขั้นตอนสุดท้ายของการตั้งศูนย์คือการชดเชย <strong>Thermal Growth</strong> เนื่องจากเมื่อเครื่องจักรทำงาน อุณหภูมิของปั๊ม ต้นกำลัง และท่อต่อจะเปลี่ยนแปลงไปไม่เท่ากัน รวมทั้งมีผลจากแรงบิด แรงไฮดรอลิก และความหนาของฟิล์มน้ำมัน ทำให้แนวเพลาที่ตั้งไว้ตรงสมบูรณ์ใน "สภาวะเย็น" (cold state) เกิดการเยื้องศูนย์เมื่อเข้าสู่ "สภาวะร้อน" (operating condition) หากทราบขนาดและทิศทางของการขยายตัวที่สม่ำเสมอ วิศวกรต้องกำหนดค่าชดเชยความร้อน (<strong>Thermal Offsets</strong>) โดยจงใจตั้งศูนย์ในสภาวะเย็นให้เยื้องไปในทิศทางตรงกันข้ามและมีขนาดเท่ากับการขยายตัว เพื่อให้เครื่องจักรเคลื่อนที่มาตรงแนวเดียวกันพอดีเมื่อทำงานจริง</p>
+<hr>
+<h2 id="h-5-การเลือกใช้-rolling-element-bearing-ระบบหล่อลื่น-และ-magne">5. การเลือกใช้ Rolling Element Bearing ระบบหล่อลื่น และ Magnetic Shaft Seals</h2>
+<p>ตลับลูกปืนเม็ดกลม (Rolling Element Bearings) ที่ทำงานในสภาวะอุดมคติจะถูกจำกัดอายุการใช้งานด้วยความล้า (fatigue failure) มากกว่าการสึกหรอ โดยอายุล้าทางทฤษฎีแปรผกผันกับ <strong>กำลังสามของภาระ (cube of the load)</strong> และแปรผกผันกับความเร็วรอบ กล่าวคือ หากภาระเพิ่มขึ้น 2 เท่า อายุล้าจะลดลงเหลือเพียง <code>1/8</code> และหากความเร็วรอบเพิ่มขึ้น 2 เท่า อายุล้าจะลดลงเหลือ <code>1/2</code> บทที่ 20 โดย Heinz P. Bloch ชี้ให้เห็นว่าความเข้าใจในกลไกการหล่อลื่นและการป้องกันการปนเปื้อนคือกุญแจสำคัญในการยืดอายุตลับลูกปืนให้เข้าใกล้ขีดจำกัดทางทฤษฎีนี้</p>
+<h3>5.1 กลศาสตร์ความล้า แรงเสียดทาน และคุณสมบัติของสารหล่อลื่น</h3>
+<p>แรงบิดเสียดทาน (Friction Torque) ในตลับลูกปืนประกอบด้วย 2 ส่วนหลัก คือ ส่วนที่ขึ้นกับแบบตลับลูกปืนและภาระที่กระทำ กับส่วนที่ขึ้นกับชนิด ปริมาณ และความเร็วของสารหล่อลื่น แรงเสียดทานจะ <strong>ต่ำที่สุดเมื่อมีปริมาณน้ำมันความหนืดที่เหมาะสมเพียงพอที่จะสร้างฟิล์มบางๆ</strong> คั่นระหว่างผิวสัมผัสเท่านั้น การเติมน้ำมันมากเกินไปหรือใช้ความหนืดสูงเกินความจำเป็นจะเพิ่มแรงเสียดทานกวน (churning friction) และทำให้อุณหภูมิพุ่งสูงขึ้น</p>
+<p>สารหล่อลื่นทำหน้าที่หลัก 6 ประการ ได้แก่ หล่อลื่นการเลื่อนไถลระหว่างรังลูกปืน (cage) กับชิ้นส่วนอื่น หล่อลื่นจุดลื่นไถลระหว่างรางวิ่งกับเม็ดลูกปืน หล่อลื่นผิวสัมผัสระหว่างลูกกลิ้งกับส่วนนำทาง ระบายความร้อนออกจากตลับลูกปืน ป้องกันการกัดกร่อนบนผิวขัดมัน และสร้างแนวกั้นป้องกันสิ่งแปลกปลอม</p>
+<p>ในแง่การเลือกใช้ระหว่างจาระบีกับน้ำมัน จาระบีมีข้อดีคือออกแบบเรือนตลับลูกปืนได้ง่าย ลดท่อทางและงานบำรุงรักษาระดับน้ำมัน ช่วยซีลกันฝุ่นและน้ำที่ขอบตลับลูกปืน ลดการรั่วซึมปนเปื้อนผลิตภัณฑ์ และให้การหล่อลื่นทันทีขณะสตาร์ทเครื่อง อย่างไรก็ตาม จาระบีไม่สามารถระบายความร้อนได้อย่างรวดเร็ว และห้ามใช้จาระบีชนิดเส้นใยยาวและนิ่ม (soft, long-fibered) หรืออัดจาระบีมากเกินไปในงานความเร็วสูงเพราะจะเกิดความร้อนสูงจากการกวน ควรเลือกใช้จาระบีแบบ <strong>channeling หรือ semi-channeling (short-fibered)</strong> ที่ถูกเม็ดลูกปืนกวาดออกไปพักอยู่ด้านข้างได้</p>
+<p>สำหรับการเลือกน้ำมันหล่อลื่น ต้องพิจารณาคุณสมบัติหลักต่อไปนี้</p>
+<ul><li><strong>Viscosity (ความหนืด):</strong> ผู้ผลิตแบริ่งแนะนำให้รักษาความหนืดขั้นต่ำของน้ำมันพื้นฐานไว้ที่ <strong>ไม่ต่ำกว่า <code>70 SUS</code> (<code>13.1 cSt</code>)</strong> ณ อุณหภูมิใช้งานสูงสุด จากแผนภูมิ Oil Viscosity Selection ในบทที่ 20 น้ำมันเกรด ISO VG 32 (<code>147 SUS @ 100°F</code> หรือ <code>28.8–35.2 cSt @ 40°C</code>) ใช้งานได้อย่างปลอดภัยถึงอุณหภูมิ <code>146°F</code> (<code>63°C</code>) ขณะที่ <strong>ISO VG 100</strong> (<code>557 SUS @ 100°F</code> หรือ <code>90–110 cSt @ 40°C</code>) ขยายขีดจำกัดอุณหภูมิปลอดภัยขึ้นไปได้ถึง <strong><code>199°F</code> (<code>93°C</code>)</strong> ส่วนขีดจำกัดทางโลหะวิทยาของตัวแบริ่งเองสามารถทนได้ถึง <code>250°F</code> (<code>121°C</code>)</li><li><strong>Viscosity Index (V.I.):</strong> บ่งชี้ความสามารถในการต้านทานการเปลี่ยนความหนืดเมื่ออุณหภูมิเปลี่ยน ค่า V.I. สูงมักสัมพันธ์กับเสถียรภาพต่อการเกิดออกซิเดชันที่ดี</li><li><strong>Pour Point (จุดไหลเท):</strong> อุณหภูมิต่ำสุดที่น้ำมันยังไหลได้ เช่น เครื่องจักรที่ทำงานที่ <code>10°F</code> ต้องใช้น้ำมันที่มี pour point ต่ำกว่า <code>0°F</code> หรือ <code>-10°F</code> ทั้งนี้ น้ำมันสังเคราะห์กลุ่ม dibasic ester หรือ polyalpha-olefin (PAO) มี pour point ต่ำถึง <code>-60°F</code> และช่วยป้องกันปัญหาไขมันอุดตัน (wax plugging) ในอากาศเย็นจัดได้ดีกว่าน้ำมันแร่</li><li><strong>Flash and Fire Point:</strong> ใช้ประเมินแนวโน้มการระเหยตัวของน้ำมันส่วนเบาและการติดไฟที่อุณหภูมิสูง</li></ul>
+<h3>5.2 เปรียบเทียบระบบหล่อลื่นแบบ Oil Bath, Drip Feed, Forced Feed และ Oil Mist</h3>
+<p>ปริมาณน้ำมันที่จำเป็นสำหรับการหล่อลื่นเพียงอย่างเดียวนั้นน้อยมาก (น้ำมัน <code>300 SUS</code> เพียง <code>1/1000</code> หยด สามารถหล่อลื่นแบริ่งขนาดรูเพลา <code>50 mm</code> ที่ <code>3,600 rpm</code> ได้นานถึง 1 ชั่วโมง) แต่ปริมาณน้ำมันที่มากขึ้นมีความจำเป็นเพื่อใช้ <strong>ระบายความร้อน</strong> ระบบหล่อลื่นน้ำมันเหลวในปั๊มจึงแบ่งตามภาระและความเร็วรอบได้ 4 ระบบหลัก ดังตารางเปรียบเทียบต่อไปนี้</p>
+<div class="tblwrap"><table><thead><tr><th>ระบบหล่อลื่น</th><th>หลักการทำงานและการควบคุม</th><th>การประยุกต์ใช้งานที่เหมาะสม</th><th>ข้อควรระวังและข้อจำกัด</th></tr></thead><tbody><tr><td>Oil Bath Lubrication</td><td>เม็ดลูกปืนจุ่มผ่านอ่างน้ำมันในแต่ละรอบ ใช้ sight gauge และ constant level oiler (หรือแบบ pressure-balanced สำหรับระบบที่มีแรงดันต้าน/สุญญากาศ)</td><td>ปั๊มหอยโข่งความเร็วต่ำถึงปานกลางที่ความร้อนสะสมไม่สูงมาก</td><td><strong>ระดับน้ำมันสถิตต้องไม่เกินเส้นศูนย์กลางของเม็ดลูกปืนล่างสุด</strong> เพื่อป้องกันการกวนน้ำมันจนร้อนจัด; ไม่เหมาะกับ oil ring ที่ระดับน้ำมันตกต่ำเกินจุดศูนย์กลางลูกปืนล่างสุด</td></tr><tr><td>Drip Feed Lubrication</td><td>จ่ายน้ำมันหยดผ่าน filter-type sight feed oiler โดยปรับอัตราการหยดตามอุณหภูมิการทำงานของแบริ่ง</td><td>แบริ่งขนาดเล็กถึงกลาง ความเร็วปานกลางถึงสูงที่ไม่ต้องการการระบายความร้อนมาก (พบบ้างในปั๊มแนวตั้งขนาดเล็ก)</td><td>ไม่พบบ่อยในปั๊มหอยโข่งมาตรฐาน และต้องคอยตรวจสอบการปรับอัตราหยด</td></tr><tr><td>Forced Feed Circulation &amp; Oil Jets</td><td>ปั๊มหมุนเวียนน้ำมันผ่านตัวแลกเปลี่ยนความร้อน (heat exchanger) หรือพ่นด้วย high-velocity oil jets เข้าช่องว่างระหว่าง cage bore กับ inner ring OD (หรือแบบ under-race ผ่านร่องบน split inner ring); คำนวณอัตราไหลหล่อเย็นตามแนวทาง MRC Bearing Division ด้วยการแปลง <code>(pounds of oil per minute) × 0.135 = gal/min</code></td><td>แบริ่งขนาดใหญ่ ภาระหนัก ความเร็วสูงมาก และอุณหภูมิสูง (เช่น ปั๊มสมรรถนะสูงในอนาคตที่ใช้ under-race)</td><td>ต้องมีท่อระบาย (scavenging drains) ที่เพียงพอทั้งสองฝั่งเพื่อไม่ให้น้ำมันขังและเกิดการกวน; ต้องป้องกันหัวพ่นอุดตัน</td></tr><tr><td>Oil Mist Lubrication</td><td>ระบบรวมศูนย์ใช้ลมอัดความดันต่ำ (<code>≈ 20 in</code> หรือ <code>500 mm H2O</code>) พาละอองน้ำมันผ่าน reclassifier nozzle (เปลี่ยนเป็น mist, spray หรือ condensate)</td><td>เหมาะอย่างยิ่งกับปั๊มอุตสาหกรรมเคมี/โรงกลั่น ใช้กับน้ำมัน ISO VG 100 naphthenic หรือ dibasic ester; แบบ once-through แก้ปัญหาออกซิเดชันที่อุณหภูมิสูง</td><td>ระบบเปิด (once-through) มีการปล่อยละอองสู่บรรยากาศ จึงควรพิจารณาระบบปิด (closed systems) เพื่อลดผลกระทบต่อสิ่งแวดล้อม; ใช้แบบ dry-sump ต้องอุดรูระบายอากาศ</td></tr></tbody></table></div>
+<p>ในลำดับความสำคัญของการเลือกระบบหล่อลื่นสำหรับปั๊มอุตสาหกรรม บทที่ 20 จัดวางระบบ <strong>Oil Mist</strong> (แบบ dry-sump ร่วมกับซีลแม่เหล็ก) เป็นตัวเลือกอันดับแรก หากพื้นที่หน้างานไม่มีระบบ Oil Mist ให้เลือกใช้ระบบหล่อลื่นแบบหมุนเวียนตามโครงสร้างที่ออกแบบให้ส่งน้ำมันถึงตลับลูกปืนทุกจุดอย่างทั่วถึงเป็นอันดับสอง และให้ระบบอ่างน้ำมันที่ใช้แหวนวิดน้ำมัน (oil ring) เป็นตัวเลือกอันดับสามโดยต้องรักษาระดับน้ำมันให้อยู่ที่กึ่งกลางเม็ดลูกปืนล่างสุดเสมอ</p>
+<h3>5.3 เกณฑ์การเลือกตลับลูกปืนเพื่อลดความเสี่ยงความเสียหาย</h3>
+<p>ข้อมูลจาก Harden Corporation ที่อ้างอิงในบทที่ 20 ระบุว่า <strong>น้อยกว่า 10% ของตลับลูกปืนเม็ดกลมที่ใช้งานจนหมดอายุล้าปกติ</strong> ส่วนใหญ่เสียหายก่อนวัยอันควรจากภาระเกินพิกัด (static overload) การสึกหรอ การกัดกร่อน การหล่อลื่นล้มเหลว การปนเปื้อน ความร้อนสูงเกิน และการลื่นไถลของเม็ดลูกปืน (skidding) แนวทางการเลือกใช้ตลับลูกปืนเพื่อลดความเสี่ยงมีดังนี้</p>
+<ul><li>ป้องกัน <strong>Skidding</strong> โดยการทำให้แบริ่งมีภาระกระทำอยู่ตลอดเวลา ซึ่งสำหรับแบริ่งรับแรงรุนแบบ angular contact ที่ติดตั้งเป็นคู่ จำเป็นต้องกำหนด <strong>preload</strong> ที่เหมาะสม</li><li><strong>หลีกเลี่ยงการใช้ double-row "filler notch" bearings</strong> ในงานรับแรงรุนของปั๊มหอยโข่ง เนื่องจากมีความเปราะบางกว่าแบบอื่นอย่างมาก</li><li>ควบคุมความเยื้องศูนย์ในการติดตั้งไม่ให้เกิน <strong><code>0.001 in/in</code> ของความยาวเพลา</strong> และหลีกเลี่ยงรังลูกปืนแบบหมุดย้ำ (riveted cages) ในสภาพที่เสี่ยงต่อการเยื้องศูนย์เพราะหมุดย้ำจะล้าและขาดง่าย</li><li>สำหรับเรือนตลับลูกปืนขนาดกลางที่อัปเกรดเพื่ออายุการใช้งานสูงสุด บทที่ 20 แนะนำโครงสร้างมาตรฐาน 5 จุด ได้แก่ (1) ตลับลูกปืนรับแรงแนวรัศมีแบบ deep-groove Conrad-type ที่มีระยะรุนภายในหลวม (<strong>C3</strong>), (2) ตลับลูกปืนรับแรงรุนแบบ duplex angular contact (<code>40°</code>) ติดตั้งแบบ <strong>back-to-back</strong> พร้อม preload เบาๆ, (3) ช่องระบายอากาศที่ปิดอุดไว้สำหรับ dry-sump oil mist หรือติดตั้ง expansion chamber สำหรับการหล่อลื่นทั่วไป, (4) ซีลแม่เหล็ก (magnetic seal) และ (5) ฝาปิดปลายเรือนที่ออกแบบเป็นข้อต่อ directed oil-mist</li></ul>
+<h3>5.4 Magnetic Shaft Seals และการป้องกันความชื้นเพื่อยืดอายุตลับลูกปืน</h3>
+<p>สาเหตุสำคัญที่ทำลายอายุตลับลูกปืนคือการปนเปื้อนของ <strong>ความชื้นและน้ำ</strong> งานวิจัยของ Grunberg และ Scott ที่สรุปโดย Armstrong และ Murphy ในบทที่ 20 แสดงให้เห็นว่า น้ำปนเปื้อนในน้ำมันหล่อลื่นเพียง <strong><code>0.002%</code> ลดอายุล้าของตลับลูกปืนลงถึง <code>48%</code></strong> และที่ระดับ <code>6.0%</code> ทำให้อายุล้าลดลงถึง <code>83%</code> (ขณะที่น้ำ <code>0.01%</code> ใน squalene ลดอายุลง <code>32–43%</code> และอากาศชื้นที่สัมผัสน้ำมันแร่แห้งลดอายุลงประมาณ <code>80%</code>) กลไกเบื้องหลังเกิดจากการแตกตัวของน้ำปลดปล่อยอะตอมไฮโดรเจน ทำให้เกิดการเปราะเนื่องจากไฮโดรเจน (<strong>hydrogen embrittlement</strong>) และเร่งอัตราการแตกร้าวของเนื้อโลหะแบริ่ง</p>
+<p>ซีลกันรั่วเรือนตลับลูกปืนแบบดั้งเดิมไม่สามารถป้องกันความชื้นนี้ได้อย่างสมบูรณ์ ซีลยางแบบ lip seals ในปั๊ม ANSI มักสึกหรอจนกันสิ่งสกปรกไม่ได้หลังใช้งานไปเพียง <code>2,000–3,000</code> ชั่วโมง และยังสร้างแรงเสียดทานและความร้อนบนเพลา ส่วน non-contacting labyrinth seals หรือ bearing isolators ในปั๊ม API ก็ยังไม่สามารถสกัดกั้นฝุ่นละอองและความชื้นในบรรยากาศได้ 100%</p>
+<p>ทางออกที่มีความเชื่อถือได้สูงซึ่งนำมาจากเทคโนโลยีปั๊มอากาศยานคือ <strong>Magnetic Face Seals</strong> ประกอบด้วยชิ้นส่วนหลัก 2 ชิ้น คือ (1) วงแหวนแม่เหล็ก (magnetized ring) ที่มีหน้าสัมผัสเรียบระดับแสง ยึดติดอยู่กับที่กับเรือนตลับลูกปืนด้วย O-ring และ (2) วงแหวนหมุน (rotating ring) ที่ทำจากสเตนเลสเฟอร์โรแมกเนติกซึ่งสามารถเลื่อนตัวตามแนวแกนเพลาได้และซีลกับเพลาด้วย O-ring แรงแม่เหล็กที่สม่ำเสมอจะดึงหน้าสัมผัสทั้งสองให้แนบสนิทโดยใช้แรงเสียดทานต่ำที่สุด ทำให้ซีลสามารถทำงานต่อเนื่องได้เกิน <strong><code>40,000</code> ชั่วโมง</strong> โดยไม่ต้องปรับตั้งหรือซ่อมบำรุง เมื่อใช้งานร่วมกับ <strong>Expansion Chamber</strong> ที่มีแผ่นไดอะแฟรมอีลาสโตเมอร์ติดตั้งบนช่องระบายอากาศของเรือนตลับลูกปืน ระบบจะสามารถรองรับการขยายและหดตัวของไอน้ำมันภายในเรือนปิดสนิทได้โดยไม่ดูดอากาศชื้นจากภายนอกเข้าไปปนเปื้อน</p>
+<hr>
+<h2 id="h-6-กรอบการบูรณาการเพื่อยืดอายุการใช้งานปั๊มหอยโข่ง">6. กรอบการบูรณาการเพื่อยืดอายุการใช้งานปั๊มหอยโข่ง</h2>
+<p>ความน่าเชื่อถือของปั๊มหอยโข่งในระยะยาวเกิดจากการประสานมาตรการจากทั้ง 3 บทเข้าด้วยกันอย่างเป็นระบบในทุกช่วงอายุของเครื่องจักร ดังสรุปแนวทางปฏิบัติหลักสำหรับวิศวกรต่อไปนี้</p>
+<ol><li><strong>ระยะออกแบบและคัดเลือก (Design &amp; Audit):</strong> ดำเนินการ Rotordynamic Audit ให้ครบถ้วนทั้ง Lateral และ Torsional Critical Speed โดยรวมผล Lomakin effect ของซีลทั้งสภาพใหม่และสึกหรอ ตรวจสอบค่า <code>log dec &gt; +0.3</code> เพื่อป้องกันความไม่เสถียร จัดวางระบบท่อหลีกเลี่ยง Quarter-Wave และ Half-Wave Resonance เลือกตลับลูกปืนแบบ C3 และ duplex angular contact <code>40°</code> (หลีกเลี่ยง filler notch) พร้อมออกแบบพื้นที่เข้าถึงสำหรับการตั้งศูนย์ (เพลาโผล่ <code>≥ 1 in</code>, ช่องแม่แรง <code>≥ 2 in</code>)</li><li><strong>ระยะติดตั้งและเริ่มเดินเครื่อง (Installation &amp; Commissioning):</strong> ปฏิบัติตาม Pre-Alignment Steps (ตัดไฟ, ปิดฮีตเตอร์/ระบบหมุนเวียนร้อน) ตรวจวัดด้วย Reverse-Indicator หรือ Laser-Optic พร้อมชดเชยค่า Thermal Growth (Thermal Offsets) และตรวจวัดค่าความสั่นสะเทือนตามเกณฑ์ API-610 (<code>≤ 0.40 ips</code> และ <code>≤ 2.0 mils</code> p-p) รวมถึงหลีกเลี่ยงการทำงานต่ำกว่าจุดเกิด Recirculation หรือสภาวะ Cavitation/Flashing</li><li><strong>ระยะเดินเครื่องและบำรุงรักษา (Operation &amp; Maintenance):</strong> รักษาความหนืดน้ำมันใช้งานให้ไม่ต่ำกว่า <code>70 SUS</code> (<code>13.1 cSt</code>) เลือกใช้ระบบหล่อลื่นที่สอดคล้องกับภาระความร้อน (แนะนำ Dry-Sump Oil Mist เป็นตัวเลือกแรกสำหรับงานอุตสาหกรรมหนัก) ควบคุมระดับ Oil Bath ไม่ให้เกินกึ่งกลางเม็ดลูกปืนล่างสุด และติดตั้ง Magnetic Shaft Seals ร่วมกับ Expansion Chamber เพื่อตัดวงจรการปนเปื้อนความชื้นและยืดอายุตลับลูกปืนอย่างยั่งยืน</li></ol>
+<h2 id="h-ภาพอธิบาย-12-หน้า">ภาพอธิบาย 12 หน้า</h2>
+<p>ภาพชุดนี้สรุปเนื้อหาบทความ «ลดเสียงปั๊มหอยโข่ง 100 dB» ทีละหน้า — เปิดดูประกอบกับตัวเลขในตารางด้านบนได้เลย</p>
+<figure class="fig"><img src="img/vibration-alignment-bearing-lubrication/p01.jpg" alt="ภาพอธิบายหน้า 1: ลดเสียงปั๊มหอยโข่ง 100 dB" loading="lazy"><figcaption>ภาพอธิบายหน้า 1: ลดเสียงปั๊มหอยโข่ง 100 dB</figcaption></figure>
+<figure class="fig"><img src="img/vibration-alignment-bearing-lubrication/p02.jpg" alt="ภาพอธิบายหน้า 2: ลดเสียงปั๊มหอยโข่ง 100 dB" loading="lazy"><figcaption>ภาพอธิบายหน้า 2: ลดเสียงปั๊มหอยโข่ง 100 dB</figcaption></figure>
+<figure class="fig"><img src="img/vibration-alignment-bearing-lubrication/p03.jpg" alt="ภาพอธิบายหน้า 3: ลดเสียงปั๊มหอยโข่ง 100 dB" loading="lazy"><figcaption>ภาพอธิบายหน้า 3: ลดเสียงปั๊มหอยโข่ง 100 dB</figcaption></figure>
+<figure class="fig"><img src="img/vibration-alignment-bearing-lubrication/p04.jpg" alt="ภาพอธิบายหน้า 4: ลดเสียงปั๊มหอยโข่ง 100 dB" loading="lazy"><figcaption>ภาพอธิบายหน้า 4: ลดเสียงปั๊มหอยโข่ง 100 dB</figcaption></figure>
+<figure class="fig"><img src="img/vibration-alignment-bearing-lubrication/p05.jpg" alt="ภาพอธิบายหน้า 5: ลดเสียงปั๊มหอยโข่ง 100 dB" loading="lazy"><figcaption>ภาพอธิบายหน้า 5: ลดเสียงปั๊มหอยโข่ง 100 dB</figcaption></figure>
+<figure class="fig"><img src="img/vibration-alignment-bearing-lubrication/p06.jpg" alt="ภาพอธิบายหน้า 6: ลดเสียงปั๊มหอยโข่ง 100 dB" loading="lazy"><figcaption>ภาพอธิบายหน้า 6: ลดเสียงปั๊มหอยโข่ง 100 dB</figcaption></figure>
+<figure class="fig"><img src="img/vibration-alignment-bearing-lubrication/p07.jpg" alt="ภาพอธิบายหน้า 7: ลดเสียงปั๊มหอยโข่ง 100 dB" loading="lazy"><figcaption>ภาพอธิบายหน้า 7: ลดเสียงปั๊มหอยโข่ง 100 dB</figcaption></figure>
+<figure class="fig"><img src="img/vibration-alignment-bearing-lubrication/p08.jpg" alt="ภาพอธิบายหน้า 8: ลดเสียงปั๊มหอยโข่ง 100 dB" loading="lazy"><figcaption>ภาพอธิบายหน้า 8: ลดเสียงปั๊มหอยโข่ง 100 dB</figcaption></figure>
+<figure class="fig"><img src="img/vibration-alignment-bearing-lubrication/p09.jpg" alt="ภาพอธิบายหน้า 9: ลดเสียงปั๊มหอยโข่ง 100 dB" loading="lazy"><figcaption>ภาพอธิบายหน้า 9: ลดเสียงปั๊มหอยโข่ง 100 dB</figcaption></figure>
+<figure class="fig"><img src="img/vibration-alignment-bearing-lubrication/p10.jpg" alt="ภาพอธิบายหน้า 10: ลดเสียงปั๊มหอยโข่ง 100 dB" loading="lazy"><figcaption>ภาพอธิบายหน้า 10: ลดเสียงปั๊มหอยโข่ง 100 dB</figcaption></figure>
+<figure class="fig"><img src="img/vibration-alignment-bearing-lubrication/p11.jpg" alt="ภาพอธิบายหน้า 11: ลดเสียงปั๊มหอยโข่ง 100 dB" loading="lazy"><figcaption>ภาพอธิบายหน้า 11: ลดเสียงปั๊มหอยโข่ง 100 dB</figcaption></figure>
+<figure class="fig"><img src="img/vibration-alignment-bearing-lubrication/p12.jpg" alt="ภาพอธิบายหน้า 12: ลดเสียงปั๊มหอยโข่ง 100 dB" loading="lazy"><figcaption>ภาพอธิบายหน้า 12: ลดเสียงปั๊มหอยโข่ง 100 dB</figcaption></figure>
+<h2 id="h-คำถามที่พบบ่อย">คำถามที่พบบ่อย</h2>
+<h3>ระดับเสียงที่สูงผิดปกติเกิน 100 dB หรือเสียงหวีดแหลมบ่งบอกอะไร และควรมุ่งแก้ที่ใด</h3>
+<p>ตามบทความ ระดับเสียงเกิน 100 dB หรือเสียงความถี่สูงลักษณะหวีดแหลม (whine หรือ squeal) ถือเป็นสัญญาณเตือนล่วงหน้าของความเสียหายทางกลหรือปัญหาการสั่นสะเทือนที่รุนแรง แนวทางแก้ไขที่มีประสิทธิภาพต้องมุ่งทำความเข้าใจกลไกต้นกำเนิดเพื่อขจัดสาเหตุของแรงกระตุ้นในตัวปั๊มและระบบท่อ มากกว่ามุ่งลดเสียงที่ปลายเหตุ</p>
+<h3>Cavitation เกิดขึ้นเมื่อใด และมีเงื่อนไขเชิงพลวัตอย่างไร</h3>
+<p>Cavitation เกิดขึ้นเมื่อความดันสถิตของของเหลวลดลงจนต่ำกว่าความดันไอ (Pvp) เนื่องจากความเร็วของของเหลวที่เร่งตัวเข้าสู่ตาใบพัดหรือการแยกตัวของกระแสไหลเมื่ออัตราการไหลสูงกว่าค่าออกแบบหรือมุมครีบทางเข้าไม่เหมาะสม เงื่อนไขเชิงพลวัตแสดงได้ว่า Pd &gt; Ps - Pvp โดย Pd คือความดันกระเพื่อมพลวัต (zero-peak), Ps คือความดันสถิต และ Pvp คือความดันไอ เมื่อฟองไอยุบตัวรุนแรงบนด้านที่ไม่รับความดันของครีบใบพัด ก่อให้เกิดความเสียหายจากการกัดเซาะและเสียงแตกปะทุความถี่สูงลักษณะ "crackling"</p>
+<h3>Recirculation เกิดเมื่อใด และมีอาการบ่งชี้อะไร</h3>
+<p>เมื่อลดอัตราการไหลลงต่ำกว่าจุดออกแบบ ปั๊มหอยโข่งทุกตัวจะเกิดการไหลวนกลับ (Recirculation) ที่ตาใบพัด ทางออกใบพัด หรือทั้งสองตำแหน่ง การทำงานในสภาวะนี้สร้างความเสียหายต่อด้านรับความดันของครีบใบพัดและครีบเรือนปั๊ม โดยมีอาการบ่งชี้คือเสียงดังลักษณะกระแทกกระทั้นแบบสุ่ม (banging-type, random noise) พร้อมกับแรงดันกระเพื่อมด้านดูดและด้านส่งที่เพิ่มสูงขึ้นเมื่อลดอัตราการไหล</p>
+<figure class="poster"><a href="img/vibration-alignment-bearing-lubrication.jpg" target="_blank" rel="noopener"><img src="img/vibration-alignment-bearing-lubrication.jpg" alt="โปสเตอร์สรุป: ลดเสียงปั๊มหอยโข่ง 100 dB: 8 กลไกการไหลและ 3 เสาหลักยืดอายุ" loading="lazy"></a><figcaption>โปสเตอร์สรุปบทความ — คลิกเพื่อเปิดรูปเต็ม</figcaption></figure>
+<!-- /prose -->
+<div class="authorbox">
+<div class="av">ป</div>
+<div>
+<h4>ปฏิภาณ สุขเสงี่ยม</h4>
+<p>Product Manager — EPS, Siamraj Public Company Limited — เขียนจากงานเลือกปั๊มและแก้ปัญหาหน้างานจริง</p>
+</div></div>
+<div class="cta-art">
+<h3>ให้ทีมวิศวกรช่วยตรวจระบบคุณไหม</h3>
+<p>ส่งข้อมูลท่อดูด ระดับน้ำ และอัตราการไหลมาให้ทีมวิศวกร FlowCore ตรวจ NPSH กับจุดทำงานให้ — ตอบกลับภายในวันทำการ</p>
+<a class="btn-art" href="../index.html#contact">ขอใบเสนอราคา</a>
+<a class="alt" href="../selector.html">ลองเลือกปั๊มเอง</a>
+</div>
+<div class="tags"><span>vibration</span><span>noise</span><span>alignment</span><span>bearing lubrication</span><span>rolling element bearing</span><span>centrifugal pump</span><span>BEP</span><span>อาการเสีย &amp; ซ่อมบำรุง</span></div>
+</article>
+<aside class="toc"><b>ในบทความนี้</b><a href="#h-1-แหล่งกำเนิดเสียงรบกวนและการสั่นสะเทือนในปั๊มหอยโข่ง">1. แหล่งกำเนิดเสียงรบกวนและการสั่นสะเทือนในปั๊มหอยโข่ง</a><a href="#h-2-ความปั่นป่วนของการไหล-แรงดันกระเพื่อม-และ-acoustic-resonan">2. ความปั่นป่วนของการไหล แรงดันกระเพื่อม และ Acoustic Resonance ในระบบท่อ</a><a href="#h-3-การวิเคราะห์-rotordynamic-analysis-เพื่อควบคุมเสถียรภาพและ">3. การวิเคราะห์ Rotordynamic Analysis เพื่อควบคุมเสถียรภาพและจุดวิกฤต</a><a href="#h-4-หลักการตั้งศูนย์เพลา-alignment-และการชดเชย-thermal-growth">4. หลักการตั้งศูนย์เพลา (Alignment) และการชดเชย Thermal Growth</a><a href="#h-5-การเลือกใช้-rolling-element-bearing-ระบบหล่อลื่น-และ-magne">5. การเลือกใช้ Rolling Element Bearing ระบบหล่อลื่น และ Magnetic Shaft Seals</a><a href="#h-6-กรอบการบูรณาการเพื่อยืดอายุการใช้งานปั๊มหอยโข่ง">6. กรอบการบูรณาการเพื่อยืดอายุการใช้งานปั๊มหอยโข่ง</a><a href="#h-ภาพอธิบาย-12-หน้า">ภาพอธิบาย 12 หน้า</a><a href="#h-คำถามที่พบบ่อย">คำถามที่พบบ่อย</a><div class="peers"><b>บทความในหมวดเดียวกัน</b><a href="bearing-selection-application.html">เลือก Bearing ให้ Centrifugal Pump: ชนิด Cage Fits และข้อจำกัดที่ตัดสินอายุ</a><a href="pump-failure-analysis-rcfa.html">RCFA วิเคราะห์ปั๊มเสียซ้ำซาก: 7% ของปั๊ม กินงบซ่อม 60%</a><a href="pump-condition-monitoring.html">ตรวจวัดสภาพปั๊ม (Condition Monitoring): เก็บข้อมูลแบบไหนให้ทำนายก่อนพัง</a><a href="oil-mist-lubrication.html">ระบบ Oil Mist Lubrication: อากาศ 200,000 ส่วนต่อน้ำมัน 1 ส่วน กับการเก็บรักษาปั๊ม</a></div></aside>
+</div>
+<section class="related"><div class="wrap"><h2>บทความที่เกี่ยวข้อง</h2><div class="rel-grid"><a class="relcard" href="bearing-selection-application.html"><span>อาการเสีย &amp; ซ่อมบำรุง</span><b>เลือก Bearing ให้ Centrifugal Pump: ชนิด Cage Fits และข้อจำกัดที่ตัดสินอายุ</b></a><a class="relcard" href="pump-parts-upgrade.html"><span>อาการเสีย &amp; ซ่อมบำรุง</span><b>อัปเกรดชิ้นส่วนกล Centrifugal Pump: ลงทุนตรงไหนคืนทุนเร็วที่สุด</b></a><a class="relcard" href="lubricant-selection-application.html"><span>อาการเสีย &amp; ซ่อมบำรุง</span><b>เลือกสารหล่อลื่นและวิธีจ่าย: ISO VG, ความหนืด และเทคนิคจ่ายขั้นสูง</b></a></div></div></section>
+
+<footer>
+  <div class="wrap">
+    <div class="fbottom" style="border-top:1px solid var(--line);margin-top:40px;padding:22px 0;font-size:13px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px">
+      <span>© 2026 Siamraj Public Company Limited · FlowCore</span>
+      <span>ตัวเลขเส้นโค้งอ้างอิงจากผลทดสอบผู้ผลิต · ควรยืนยันด้วยโปรแกรมเลือกปั๊ม</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

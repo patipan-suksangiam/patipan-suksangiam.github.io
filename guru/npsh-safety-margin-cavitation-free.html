@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>คำนวณ NPSH อย่างไรให้รอด 3 กับดัก Safety Margin ที่ทำให้ปั๊ม oversized | Pump Guru — FlowCore</title>
+<meta name="description" content="สรุปบทที่ 8 เรื่อง NPSH: แยก 3 สถานการณ์ฝั่งดูด และ 3 เสาหลักกำหนด NPSHA/NPSHR พร้อมชี้กับดัก Safety Margin ซ้อนหลายชั้นที่ทำให้ Impeller Eye โตเกินจนปั๊ม oversized ประสิทธิภาพลด ต้นทุนพุ่ง อ่านแล้วเข้าใจว่าการเผื่อมากไม่ใช่ปลอดภัยเสมอ">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+<style>
+.art-hero{padding:44px 0 8px;background:linear-gradient(180deg,#F4F7F9 0%,#fff 100%);border-bottom:1px solid var(--line)}
+.art-hero .eyebrow{display:inline-block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--aqua);font-weight:600;margin-bottom:12px}
+.art-hero h1{font-size:clamp(26px,3.4vw,40px);line-height:1.28;max-width:900px;color:var(--navy)}
+.art-meta{display:flex;flex-wrap:wrap;gap:18px;margin-top:18px;font-size:13px;color:var(--muted)}
+.art-meta .pill{background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-weight:600;color:var(--navy)}
+.crumb{font-size:13px;color:var(--muted);padding:16px 0 0}
+.crumb a{color:var(--blue)}
+.art-wrap{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:48px;padding:36px 0 64px;align-items:start}
+@media(max-width:900px){.art-wrap{grid-template-columns:1fr;gap:24px} aside.toc{display:none}}
+article.prose{min-width:0;max-width:760px;font-size:16.5px}
+article.prose h2{margin:38px 0 14px;font-size:clamp(20px,2.2vw,26px);line-height:1.35;color:var(--navy);scroll-margin-top:90px}
+article.prose h3{margin:26px 0 10px;font-size:18px;color:var(--navy)}
+article.prose p{margin:0 0 16px}
+article.prose>p:first-of-type{font-size:17.5px;background:#F4F7F9;border-left:3px solid var(--aqua);padding:16px 20px;border-radius:0 4px 4px 0}
+article.prose ul,article.prose ol{margin:0 0 18px 22px}
+article.prose li{margin-bottom:8px}
+article.prose blockquote{margin:0 0 18px;padding:12px 18px;border-left:3px solid var(--blue-brand);background:#F4F7F9;color:#33475a}
+article.prose code{font-family:"IBM Plex Mono",monospace;font-size:.92em;background:#EEF3F7;padding:1px 6px;border-radius:3px}
+article.prose pre{background:#0F2233;color:#E8F0F6;padding:16px;border-radius:5px;overflow-x:auto;margin:0 0 18px}
+article.prose pre code{background:none;color:inherit;padding:0}
+.tblwrap{overflow-x:auto;max-width:100%;margin:0 0 22px;border:1px solid var(--line);border-radius:5px}
+article.prose table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:420px}
+article.prose th{background:var(--navy);color:#fff;text-align:left;padding:10px 14px;font-weight:600}
+article.prose td{padding:9px 14px;border-top:1px solid var(--line)}
+article.prose tbody tr:nth-child(even){background:#FAFCFD}
+aside.toc{position:sticky;top:96px;font-size:13.5px;border-left:1px solid var(--line);padding-left:18px}
+aside.toc b{display:block;margin-bottom:10px;color:var(--navy);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+aside.toc a{display:block;padding:5px 0;color:var(--muted);line-height:1.45;border-left:2px solid transparent;padding-left:10px;margin-left:-12px}
+aside.toc a:hover{color:var(--blue);border-left-color:var(--aqua)}
+.authorbox{margin:40px 0 0;padding:20px;border:1px solid var(--line);border-radius:6px;background:#fff;display:flex;gap:16px;align-items:flex-start}
+.authorbox .av{flex:0 0 52px;height:52px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:18px}
+.authorbox h4{font-size:15px;color:var(--navy);margin-bottom:4px}
+.authorbox p{font-size:13.5px;color:var(--muted);margin:0}
+.cta-art{margin:36px 0 0;padding:26px;border-radius:6px;background:var(--navy);color:#fff}
+.cta-art h3{color:#fff;margin:0 0 8px;font-size:20px}
+.cta-art p{color:#C9D6E2;font-size:14.5px;margin:0 0 16px}
+.cta-art .btn-art{display:inline-flex;align-items:center;height:42px;padding:0 20px;border-radius:4px;background:var(--aqua);color:#fff;font-weight:600;font-size:14.5px;margin-right:10px}
+.cta-art a.alt{color:#fff;text-decoration:underline;font-size:14.5px}
+.tags{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-size:12.5px;background:#EEF3F7;color:#33475a;border-radius:999px;padding:4px 12px}
+.art-band{background:#EEF3F7;border-bottom:1px solid var(--line);overflow:hidden}
+.art-band img{display:block;width:100%;height:clamp(190px,26vw,360px);object-fit:cover;object-position:center 18%}
+.poster{margin:40px 0 0;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fff}
+.poster img{display:block;width:100%;height:auto}
+.poster figcaption{font-size:13px;color:var(--muted);padding:10px 14px;border-top:1px solid var(--line);background:#FAFCFD}
+.fig{margin:0 0 22px}
+.fig img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:5px}
+.fig figcaption{font-size:13px;color:var(--muted);padding-top:8px}
+.peers{margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+.peers b{display:block;margin-bottom:8px;color:var(--navy);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.peers a{display:block;padding:4px 0;color:var(--muted);font-size:13px;line-height:1.45}
+.peers a:hover{color:var(--blue)}
+.related{padding:26px 0 10px;border-top:1px solid var(--line)}
+.related h2{font-size:clamp(19px,2.2vw,24px);color:var(--navy);margin:28px 0 16px}
+.rel-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.relcard{display:block;border:1px solid var(--line);border-radius:6px;background:#fff;padding:16px 18px;transition:border-color .18s,box-shadow .18s}
+.relcard span{display:block;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--aqua);font-weight:600;margin-bottom:6px}
+.relcard b{display:block;font-size:15px;line-height:1.45;color:var(--navy);font-weight:600}
+.relcard:hover{border-color:var(--blue-brand);box-shadow:0 6px 20px rgba(16,28,46,.08)}
+@media(max-width:640px){.rel-grid{grid-template-columns:1fr}}
+</style>
+<!-- calc-assets -->
+<!-- ai-layer:start (generated by scripts/build_ai_layer.py) -->
+<!-- AI/LLM layer: llms.txt · llms-full.txt · md/ · JSON-LD -->
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta name="author" content="Siamraj Public Company Limited">
+<link rel="alternate" type="text/markdown" href="../md/guru/npsh-safety-margin-cavitation-free.md">
+<link rel="canonical" href="https://www.flowcore-waterpump.com/guru/npsh-safety-margin-cavitation-free.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="FlowCore — Siamraj PLC">
+<meta property="og:title" content="คำนวณ NPSH อย่างไรให้รอด 3 กับดัก Safety Margin ที่ทำให้ปั๊ม oversized | Pump Guru — FlowCore">
+<meta property="og:description" content="สรุปบทที่ 8 เรื่อง NPSH: แยก 3 สถานการณ์ฝั่งดูด และ 3 เสาหลักกำหนด NPSHA/NPSHR พร้อมชี้กับดัก Safety Margin ซ้อนหลายชั้นที่ทำให้ Impeller Eye โตเกินจนปั๊ม oversized ประสิทธิภาพลด ต้นทุนพุ่ง อ่านแล้วเข้าใจว่าการเผื่อมากไม่ใช่ปลอดภัยเสมอ">
+<meta property="og:url" content="https://www.flowcore-waterpump.com/guru/npsh-safety-margin-cavitation-free.html">
+<meta property="og:image" content="https://www.flowcore-waterpump.com/guru/img/npsh-safety-margin-cavitation-free.jpg">
+<meta name="twitter:image" content="https://www.flowcore-waterpump.com/guru/img/npsh-safety-margin-cavitation-free.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="คำนวณ NPSH อย่างไรให้รอด 3 กับดัก Safety Margin ที่ทำให้ปั๊ม oversized | Pump Guru — FlowCore">
+<meta name="twitter:description" content="สรุปบทที่ 8 เรื่อง NPSH: แยก 3 สถานการณ์ฝั่งดูด และ 3 เสาหลักกำหนด NPSHA/NPSHR พร้อมชี้กับดัก Safety Margin ซ้อนหลายชั้นที่ทำให้ Impeller Eye โตเกินจนปั๊ม oversized ประสิทธิภาพลด ต้นทุนพุ่ง อ่านแล้วเข้าใจว่าการเผื่อมากไม่ใช่ปลอดภัยเสมอ">
+<link rel="alternate" type="application/rss+xml" title="Pump Guru — FlowCore" href="https://www.flowcore-waterpump.com/feed.xml">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://www.flowcore-waterpump.com/#organization",
+   "name": "Siamraj Public Company Limited",
+   "alternateName": "FlowCore",
+   "email": "pump@siamrajplc.com",
+   "telephone": "02 743 5010",
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "289/9 Moo 10, Old Rain Way Road, Samrong, Phrapradaeng, Samutprakarn 10130",
+    "addressLocality": "Samut Prakan",
+    "addressCountry": "TH"
+   },
+   "contactPoint": {
+    "@type": "ContactPoint",
+    "telephone": "+66 2743 5010",
+    "contactType": "customer service",
+    "areaServed": "TH",
+    "availableLanguage": [
+     "th",
+     "en"
+    ]
+   },
+   "sameAs": [
+    "https://www.siamrajpump.com/",
+    "https://www.siamrajplc.com/",
+    "https://line.me/R/ti/p/@922hjfkh"
+   ],
+   "url": "https://www.flowcore-waterpump.com/"
+  },
+  {
+   "@type": "BlogPosting",
+   "headline": "คำนวณ NPSH อย่างไรให้รอด 3 กับดัก Safety Margin ที่ทำให้ปั๊ม oversized",
+   "description": "สรุปบทที่ 8 เรื่อง NPSH: แยก 3 สถานการณ์ฝั่งดูด และ 3 เสาหลักกำหนด NPSHA/NPSHR พร้อมชี้กับดัก Safety Margin ซ้อนหลายชั้นที่ทำให้ Impeller Eye โตเกินจนปั๊ม oversized ประสิทธิภาพลด ต้นทุนพุ่ง อ่านแล้วเข้าใจว่าการเผื่อมากไม่ใช่ปลอดภัยเสมอ",
+   "inLanguage": "th-TH",
+   "datePublished": "2026-12-19",
+   "dateModified": "2026-12-19",
+   "author": {
+    "@type": "Person",
+    "name": "ปฏิภาณ สุขเสงี่ยม",
+    "jobTitle": "Product Manager — EPS, Siamraj Public Company Limited",
+    "worksFor": {
+     "@id": "https://www.flowcore-waterpump.com/#organization"
+    }
+   },
+   "publisher": {
+    "@id": "https://www.flowcore-waterpump.com/#organization"
+   },
+   "articleSection": "NPSH & Cavitation",
+   "keywords": "กำหนด Safety Margin ของ NPSHA อย่างไรไม่ให้ปั๊ม oversized",
+   "isPartOf": {
+    "@id": "https://www.flowcore-waterpump.com/guru/#blog"
+   },
+   "audience": {
+    "@type": "Audience",
+    "audienceType": "Thai engineers and maintenance technicians",
+    "geographicArea": {
+     "@type": "Country",
+     "name": "Thailand"
+    }
+   },
+   "about": [
+    {
+     "@type": "Thing",
+     "name": "Centrifugal pump"
+    },
+    {
+     "@type": "Thing",
+     "name": "Net positive suction head"
+    }
+   ],
+   "image": [
+    "https://www.flowcore-waterpump.com/guru/img/npsh-safety-margin-cavitation-free.jpg"
+   ],
+   "@id": "https://www.flowcore-waterpump.com/guru/npsh-safety-margin-cavitation-free.html#article",
+   "url": "https://www.flowcore-waterpump.com/guru/npsh-safety-margin-cavitation-free.html",
+   "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://www.flowcore-waterpump.com/guru/npsh-safety-margin-cavitation-free.html"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "inLanguage": "th-TH",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "NPSHA กับ NPSHR ต่างกันอย่างไร และการเผื่อ Safety Margin ซ้ำซ้อนทำให้เกิดอะไร",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "NPSHA คือ Total Suction Head ในหน่วยฟุตของของเหลวสัมบูรณ์ที่วัด ณ หน้าแปลนท่อดูดและอ้างอิงระดับ Datum ลบด้วยความดันไอของของเหลว ส่วน NPSHR คือพลังงานด้านดูดขั้นต่ำที่ตัวปั๊มต้องการ การเผื่อ Safety Margin ซ้ำซ้อนจากผู้ใช้งานปลายทางและผู้รับเหมาออกแบบระบบทำให้ต้องขยายขนาดตาใบพัดและท่อดูดจนเกิดปั๊ม oversized ปั๊ม oversized จะมีจุดทำงานเลื่อนไปทางซ้ายของ BEP มากและเสี่ยง Surging, Flow Recirculation, Cavitation, เสียงดัง และแรงสั่นสะเทือนสูง โดยเฉพาะปั๊มที่มี Nss สูงกว่า 11,000"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "ช่วงอัตราการไหลที่เหมาะสมของปั๊มหอยโข่งคือเท่าใด และ Minimum Continuous Stable Flow ขึ้นอยู่กับอะไร",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "ช่วงอัตราการไหลที่เหมาะสมที่สุดคือ 80% ถึง 100% ของ BEP ส่วน Minimum Continuous Stable Flow ผันแปรตั้งแต่ 10% ถึง 60% ของ BEP ขึ้นอยู่กับขนาดทางกายภาพของปั๊ม ส่วนต่าง NPSHA และ NPSHR เรขาคณิตทางเข้าใบพัด เรขาคณิตท่อดูด รูปแบบการเดินเครื่อง และคุณสมบัติของของเหลวที่สูบ"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "อากาศหรือก๊าซปนเปื้อนและ Cavitation สร้างความเสียหายต่อปั๊มอย่างไร",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "ปริมาณอากาศหรือก๊าซที่ปะปนเพียง 1% โดยปริมาตรก็ทำให้แรงดันและประสิทธิภาพของปั๊มลดลงอย่างชัดเจน เมื่อของเหลวเข้าสู่ตาใบพัดและเผชิญความสูญเสียความดันจากแรงเสียดทาน การเร่งความเร็ว และแรงกระแทกที่ทางเข้าครีบใบพัด ความดันสถิตเฉพาะจุดอาจต่ำกว่าความดันไอจนเกิดฟองไอ ฟองไอจะยุบตัวรุนแรงบนด้านที่ไม่ใช่ด้านรับแรงดันของครีบใบพัด ทำให้เกิด Classic Cavitation และกัดกร่อน Impeller Eye กับ Leading Edge เป็นหลุมพรุน คลื่นความดันแบบไดนามิกของ Cavitation มีลักษณะไม่เป็นรูปคลื่นไซน์และมียอดคลื่นด้านบนแหลมคม"
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://www.flowcore-waterpump.com/index.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Pump Guru — คำนวณ NPSH อย่างไรให้รอด 3 กับดัก Safety Margin ที่ทำให้ปั๊ม oversized",
+     "item": "https://www.flowcore-waterpump.com/guru/npsh-safety-margin-cavitation-free.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<!-- ai-layer:end -->
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="../index.html"><img src="../flowcore-logo.png" alt="FlowCore"></a>
+    <nav class="nav-links">
+      <a href="../index.html#products">ผลิตภัณฑ์</a>
+      <a href="../selector.html">โปรแกรมเลือกปั๊ม</a>
+      <a href="../tdh.html">คำนวณ TDH</a>
+      <a href="index.html">Pump Guru</a>
+      <a href="calculators.html">เครื่องมือคำนวณ</a>
+      <a href="../index.html#contact">ติดต่อ</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-ghost" href="../index.html#contact">ขอใบเสนอราคา</a>
+      <a class="btn btn-primary" href="../selector.html">เลือกปั๊ม</a>
+    </div>
+  </div>
+</header>
+
+<div class="art-hero"><div class="wrap">
+<div class="crumb"><a href="../index.html">หน้าแรก</a> › <a href="index.html">Pump Guru</a> › <a href="index.html#c-npsh">NPSH &amp; Cavitation</a></div>
+<span class="eyebrow" style="margin-top:18px">NPSH &amp; Cavitation</span>
+<h1>คำนวณ NPSH อย่างไรให้รอด 3 กับดัก Safety Margin ที่ทำให้ปั๊ม oversized</h1>
+<div class="art-meta">
+<span class="pill">NPSH &amp; Cavitation</span>
+<span>อ่านประมาณ 34 นาที</span>
+<span>โดย ปฏิภาณ สุขเสงี่ยม</span>
+<span>ปรับปรุง 2026-12-19</span>
+</div>
+</div></div>
+
+<div class="wrap art-wrap">
+<article class="prose">
+<p>ความสมดุลระหว่างพลังงานด้านดูดที่ระบบส่งมอบให้ได้หรือ <strong>Net Positive Suction Head Available (NPSHA)</strong> กับพลังงานด้านดูดขั้นต่ำที่ตัวปั๊มต้องการหรือ <strong>Net Positive Suction Head Required (NPSHR)</strong> เป็นเงื่อนไขพื้นฐานที่กำหนดเสถียรภาพและอายุการใช้งานของปั๊มหอยโข่ง แม้หัวข้อเรื่อง NPSH จะมีการศึกษาไว้อย่างกว้างขวาง แต่ในทางปฏิบัติยังคงเกิดความเข้าใจคลาดเคลื่อนและการประยุกต์ใช้ที่ไม่เหมาะสมอยู่เสมอ ซึ่งนำไปสู่ผลลัพธ์สุดโต่งสองด้านคือ การออกแบบระบบและปั๊มที่มีขนาดใหญ่เกินความจำเป็นจนสิ้นเปลืองงบประมาณ หรือการเดินเครื่องที่เกิดความเสียหายเรื้อรังในสนาม ตามแนวทางวิศวกรรมในบทที่ 8 ของหนังสือ <em>Centrifugal Pumps: Design and Application</em> การหลีกเลี่ยงปัญหาเหล่านี้ต้องอาศัยสามเสาหลักร่วมกัน ได้แก่ การกำหนดค่า NPSHA อย่างเหมาะสม การคาดการณ์ค่า NPSHR ให้แม่นยำตามพิกัดความเร็วของปั๊ม และการออกแบบแนวท่อดูดและเรือนปั๊มให้ของเหลวไหลเข้าสู่ใบพัดได้อย่างสม่ำเสมอ</p>
+<hr>
+<h2 id="h-1-การกำหนดค่า-npsha-และกับดักของการเผื่อ-safety-margin-เกินข">1. การกำหนดค่า NPSHA และกับดักของการเผื่อ Safety Margin เกินขนาด</h2>
+<p>การประเมิน <strong>NPSHA</strong> เป็นความรับผิดชอบโดยตรงของผู้ออกแบบระบบท่อ โดยนิยามคือ <strong>Total Suction Head</strong> (ในหน่วยฟุตของของเหลวสัมบูรณ์) ที่วัด ณ หน้าแปลนท่อดูด (Suction Nozzle) และอ้างอิงกับระดับอ้างอิง (Datum) ลบด้วยความดันไอ (Vapor Pressure) ของของเหลวในหน่วยฟุตสัมบูรณ์เช่นเดียวกัน เนื่องจากค่า NPSHA ขึ้นอยู่กับลักษณะการติดตั้งฝั่งดูดของระบบ ในทางปฏิบัติจึงต้องแยกพิจารณาสถานการณ์หลักสามรูปแบบ ได้แก่ ระบบที่ปั๊มต้องดูดของเหลวขึ้นจากระดับต่ำกว่าแกนปั๊ม (Suction Lift) ระบบที่ดูดจากถังความดัน (Pressure Drum) และระบบที่สูบของเหลว ณ จุดเดือด (Liquid at Boiling Point) ซึ่งแต่ละกรณีมีองค์ประกอบของความดันบรรยากาศหรือความดันเหนือผิวของเหลว ระดับความสูงสถิต และความสูญเสียความดันเสียดทานในท่อดูดแตกต่างกัน</p>
+<p>ประเด็นที่มักก่อให้เกิดความล้มเหลวเชิงระบบไม่ได้อยู่ที่สูตรคำนวณ แต่อยู่ที่กระบวนการเผื่อค่าความปลอดภัย (Safety Margin) ที่ซ้ำซ้อนกันหลายชั้น เนื่องจากค่า NPSHR ของปั๊มจะเพิ่มสูงขึ้นตามอัตราการไหล แนวปฏิบัติทั่วไปจึงเริ่มจากการคำนวณ NPSHA ที่สภาวะเดินเครื่องปกติแล้วบวกส่วนเผื่อสำหรับอัตราการไหลที่อาจเพิ่มขึ้นในอนาคต ทว่าความเสียหายมักเริ่มต้นเมื่อผู้ใช้งานปลายทาง (Ultimate User) บวกส่วนเผื่ออัตราการไหลเข้าไปแล้วหนึ่งชั้น จากนั้นผู้รับเหมาออกแบบระบบ (Contractor) ก็บวกส่วนเผื่อซ้ำเข้าไปอีกเพื่อความมั่นใจ เมื่อข้อมูลถูกส่งถึงผู้ออกแบบปั๊ม ผู้ออกแบบจำต้องขยายขนาดเรขาคณิตของตาใบพัด (Impeller Eye) และท่อดูด (Suction Nozzle) ให้รองรับอัตราการไหลรวมส่วนเผื่อทั้งหมด นอกจากนี้ การระบุค่า NPSHA ต่ำเกินจริงอย่างอนุรักษ์นิยมเกินไป ยังบีบให้ผู้ผลิตปั๊มต้องลดความเร็วรอบหรือเพิ่มจำนวนขั้นและขนาดขั้นของปั๊ม ส่งผลให้ประสิทธิภาพลดลงและต้นทุนเริ่มต้นสูงขึ้นโดยไม่จำเป็น</p>
+<p>ผลลัพธ์ของการเผื่อส่วนต่างซ้ำซ้อนคือ <strong>ปั๊มที่มีขนาดใหญ่เกินจริง (Oversized Pump)</strong> ซึ่งเมื่อนำไปเดินเครื่องในสภาวะทำงานจริง จะมีจุดทำงานเลื่อนไปอยู่ทางด้านซ้ายของจุดประสิทธิภาพสูงสุด (Best Efficiency Point หรือ BEP) อย่างมาก ปั๊มที่ถูกออกแบบเกินขนาดในลักษณะนี้จะเปราะบางต่อการเกิดอาการ <strong>Surging, Flow Recirculation, Cavitation, เสียงดัง และแรงสั่นสะเทือนสูง</strong> โดยเฉพาะอย่างยิ่งในปั๊มที่มีค่า <strong>Suction Specific Speed (<code>Nss</code>) สูงกว่า 11,000</strong> ซึ่งเรขาคณิตทางเข้าถูกยืดขยายไว้จนสุดขีดเพื่อกดค่า NPSH ให้ต่ำอยู่แล้ว</p>
+<p>เพื่อลดการใช้พลังงานและให้ปั๊มเดินเครื่องได้อย่างราบรื่นโดยปราศจากปัญหา ช่วงอัตราการไหลที่เหมาะสมที่สุดคือ <strong>80% ถึง 100% ของ BEP</strong> แต่เนื่องจากระบบอุตสาหกรรมจำนวนมากไม่สามารถเดินเครื่องในช่วงแคบดังกล่าวได้ตลอดเวลา ผู้ออกแบบปั๊มจึงต้องกำหนดค่า <strong>Minimum Continuous Stable Flow</strong> อย่างรอบคอบ ซึ่งค่าอัตราการไหลขั้นต่ำนี้ผันแปรตั้งแต่ <strong>10% ถึง 60% ของ BEP</strong> ขึ้นอยู่กับปัจจัยหลักหกประการ ดังแสดงในรายละเอียดต่อไปนี้</p>
+<ul><li><strong>ขนาดทางกายภาพของปั๊ม (Physical Pump Size):</strong> ปั๊มขนาดใหญ่มีมวลและพลังงานการไหลหมุนวนภายในสูงกว่าปั๊มขนาดเล็กเมื่อเดินเครื่องที่อัตราการไหลต่ำ</li><li><strong>ส่วนต่างระหว่าง NPSHA และ NPSHR:</strong> ยิ่งมีส่วนต่างความดันดูดเหลือเฟือมากเท่าใด ปั๊มยิ่งทนต่อสภาวะการไหลต่ำได้ดีขึ้น</li><li><strong>เรขาคณิตทางเข้าใบพัด (Impeller Inlet Geometry):</strong> รูปทรงตาใบพัดที่ออกแบบมาเพื่อค่า NPSHR ต่ำมากมักมีหน้าตัดกว้าง ทำให้เกิดการไหลย้อนกลับที่ทางเข้าได้ง่ายเมื่ออัตราการไหลลดลง</li><li><strong>เรขาคณิตท่อดูด (Suction Nozzle Geometry):</strong> รูปทรงของช่องทางดูดที่นำพาของเหลวเข้าสู่ตาใบพัดมีผลต่อการกระจายความเร็วและความสูญเสียความดันที่ทางเข้า</li><li><strong>รูปแบบการเดินเครื่อง (Mode of Operation):</strong> การเดินเครื่องแบบต่อเนื่องเทียบกับการเดินเครื่องชั่วคราวส่งผลต่อระดับความเสี่ยงที่ยอมรับได้</li><li><strong>คุณสมบัติของของเหลวที่สูบ (Liquid Being Pumped):</strong> ของเหลวต่างชนิดกันมีพฤติกรรมการเกิดไอและพลังงานการยุบตัวของฟองไอแตกต่างกันอย่างมีนัยสำคัญ</li></ul>
+<hr>
+<h2 id="h-2-กลไกการเกิด-cavitation-และความเสียหายบริเวณ-impeller-eye-แ">2. กลไกการเกิด Cavitation และความเสียหายบริเวณ Impeller Eye และ Leading Edge</h2>
+<p>ปั๊มหอยโข่งถูกออกแบบให้เป็นเครื่องจักรกลชลศาสตร์สำหรับเคลื่อนย้ายของเหลวโดยเฉพาะ ดังนั้นการมีอากาศหรือก๊าซปนเปื้อน (Entrained Air or Gas) เพียงเล็กน้อยย่อมทำให้สมรรถนะลดลงทันที ผลการทดสอบหลายชุดยืนยันตรงกันว่า ปริมาณอากาศหรือก๊าซที่ปะปนมาเพียง <strong>1% โดยปริมาตร</strong> ก็เพียงพอที่จะทำให้ทั้งแรงดัน (Head) และประสิทธิภาพ (Efficiency) ของปั๊มลดลงอย่างชัดเจน</p>
+<p>เมื่อของเหลวเดินทางจากหน้าแปลนท่อดูดเข้าสู่ตาใบพัด (Impeller Eye) ซึ่งเป็นพื้นที่วิกฤตก่อนถึงขอบนำของใบพัดขั้นที่หนึ่ง (Leading Edge of First-Stage Impeller Blades) ของเหลวจะเผชิญกับความสูญเสียความดันจากสามสาเหตุหลัก ได้แก่ แรงเสียดทาน (Friction) การเร่งความเร็วของของเหลว (Acceleration) และแรงกระแทกที่ทางเข้าครีบใบพัด (Shock at Blade Entry) หากผลรวมของความสูญเสียความดันเหล่านี้ทำให้ความดันสถิตเฉพาะจุดของของเหลวลดลงต่ำกว่าความดันไอ ของเหลวจะเกิดการเดือดเฉพาะจุดและกลายเป็นฟองไอ (Vapor Bubbles) ขึ้นบริเวณตาใบพัด จากนั้นฟองไอจะไหลเคลื่อนที่ตามกระแสของเหลวเข้าไปยังบริเวณที่มีความดันสูงขึ้นภายในร่องใบพัด และเกิดการยุบตัวหรือระเบิดเข้าสู่ศูนย์กลางอย่างรุนแรง (<strong>Implosion</strong>) บนด้านที่ไม่ใช่ด้านรับแรงดัน (Nonpressure Side) ของครีบใบพัด</p>
+<p>ปรากฏการณ์การเกิดและยุบตัวของฟองไอนี้คือ <strong>Classic Cavitation</strong> ซึ่งสร้างความเสียหายสองต่อทั้งการลดทอนสมรรถนะทางชลศาสตร์และการกัดกร่อนทำลายเนื้อโลหะบริเวณ Impeller Eye และ Leading Edge ของครีบใบพัดให้เป็นหลุมพรุน (ดังที่บันทึกไว้ในภาพถ่ายความเสียหาย Figure 8-2 และ Figure 8-3 ของบทที่ 8) ในการตรวจวินิจฉัยด้วยเครื่องมือวัด เช่น Oscilloscope และ Pressure Transducer คลื่นความดันแบบไดนามิกของ Cavitation จะมีลักษณะไม่เป็นรูปคลื่นไซน์ (Non-Sinusoidal) โดยมี <strong>ยอดคลื่นด้านบนแหลมคม (Sharp Maximum Peaks)</strong> จากแรงกระแทกของการยุบตัว และมี <strong>ท้องคลื่นด้านล่างโค้งมน (Rounded Minimum Peaks)</strong> ซึ่งถูกจำกัดระดับต่ำสุดไว้ที่ความดันไอของของเหลว</p>
+<blockquote><strong>ข้อควรระวังในการวินิจฉัยเสียงผิดปกติ:</strong> เสียงดังที่มีลักษณะคล้าย Cavitation อาจเกิดขึ้นได้เมื่อเดินเครื่องที่อัตราการไหลต่ำกว่าจุดออกแบบ แม้ว่าค่า NPSHA จะสูงกว่า NPSHR อย่างชัดเจนก็ตาม งานวิจัยของ Fraser อธิบายว่าเสียงดังกล่าวเกิดจากการไหลหมุนวนย้อนกลับ (Recirculation) ที่ทางเข้า ซึ่งสร้างเสียงความถี่ต่ำแบบสุ่มแต่มีความเข้มสูง จึงไม่ควรด่วนสรุปว่าเป็น Cavitation จาก NPSHA ไม่พอเพียงอย่างเดียวโดยไม่ตรวจสอบจุดทำงานของปั๊ม</blockquote>
+<hr>
+<h2 id="h-3-การคาดการณ์และทดสอบ-npshr-moderate-speed-pumps-เทียบกับ-hi">3. การคาดการณ์และทดสอบ NPSHR: Moderate Speed Pumps เทียบกับ High Speed Pumps</h2>
+<p>แนวทางการคาดการณ์ค่า NPSHR และการทดสอบรับรองมาตรฐานต้องแยกพิจารณาตามระดับความเร็วปลายใบพัดที่ตาใบพัด (<strong><code>Ut</code></strong>) ไม่ใช่พิจารณาจากความเร็วรอบ (RPM) เพียงอย่างเดียว ในบทที่ 8 นิยามของ <strong>High Speed Pumps</strong> หมายถึงปั๊มที่มี <strong>Blade Peripheral Velocity สูงกว่า 160 ft/sec</strong> ดังนั้น ปั๊มที่หมุนด้วย RPM สูงแต่มีขนาดตาใบพัดเล็กอาจมีความเสี่ยงน้อยกว่าปั๊มที่หมุนช้ากว่าแต่มีตาใบพัดขนาดใหญ่</p>
+<p>สำหรับ <strong>Moderate Speed Pumps</strong> เมื่อสูบน้ำ ผู้ออกแบบสามารถคาดการณ์ค่า NPSHR ได้อย่างแม่นยำพอสมควรโดยคำนวณอัตราส่วนระหว่างความเร็วของเหลวที่ไหลเข้าตาใบพัด (<code>CM1</code>) กับความเร็วรอบวงของปลายครีบใบพัด (<code>Ut</code>) แล้วอ่านค่าจากกราฟอ้างอิง (Figure 3-6) ซึ่งพัฒนาขึ้นจากข้อมูลการทดสอบปั๊มเป็นเวลาหลายปี กราฟนี้ใช้ได้เฉพาะช่วงอัตราการไหล <strong>50% ถึง 100% BEP ที่ขนาดเส้นผ่านศูนย์กลางใบพัดสูงสุด</strong> หากเกิน 100% BEP ต้องใช้ตัวคูณปรับแก้ที่ระบุไว้บนกราฟ และห้ามลากเส้นต่อขยาย (Extrapolate) เกินช่วงความเร็วที่แสดงในกราฟ โดยค่าที่ได้จะใกล้เคียงกับเกณฑ์ทดสอบ <strong>3% Head Loss</strong></p>
+<p>ในการทดสอบภาคสนามหรือแท่นทดสอบเพื่อหาคุณลักษณะ Cavitation วิธีมาตรฐานที่นิยมใช้คือ <strong>Suppression Test</strong> โดยคงความเร็วรอบและความดันดูดให้คงที่แล้วแปรผันอัตราการไหล หรือคงความเร็วรอบให้คงที่แล้วค่อยๆ ลดความดันดูดลงที่อัตราการไหลต่างๆ เพื่อสังเกตจุดที่กราฟ Head พังทลายลง (Breakdown) มาตรฐาน <strong>Hydraulic Institute (HI)</strong> ยอมรับการลดลงของ Head ที่ <strong>3% Head Drop</strong> เป็นหลักฐานว่าเกิด Cavitation ภายใต้เงื่อนไขการทดสอบ อย่างไรก็ตาม HI ได้ให้คำเตือนสำคัญว่า หากต้องการกำหนดขอบเขตการทำงานปกติที่มีระยะเผื่อชัดเจนเหนือจุด NPSHR ขั้นต่ำ ควรใช้เกณฑ์ที่ต่ำลงถึง <strong>1% Head Drop</strong> และต้องเดินเครื่องเหนือค่า <strong>Break-away Sigma</strong> เสมอเพื่อหลีกเลี่ยงเสียงดังและแรงสั่นสะเทือน</p>
+<p>เมื่อก้าวเข้าสู่กลุ่ม <strong>High Speed Pumps</strong> (<code>Ut &gt; 160 ft/sec</code>) ทั้งวิธีการอ่านกราฟสำหรับ Moderate Speed และเกณฑ์ทดสอบ 3% Head Loss ล้วนไม่สามารถรับประกันการทำงานที่ปราศจากความเสียหายได้ จุดอ่อนสำคัญของ Suppression Test แบบ 3% Head Loss คือแม้จะทดสอบที่ความเร็วรอบเต็มพิกัด ก็ไม่สามารถบ่งชี้ระดับความรุนแรงของการกัดกร่อนได้หากปั๊มต้องเดินเครื่องต่อเนื่องในโซน 3% นั้น โดยเฉพาะปั๊มความเร็วสูงที่สูบน้ำ ซึ่งความเสียหายจาก Cavitation สามารถเกิดขึ้นได้ที่ค่า NPSHA สูงกว่าจุด 3% Head Loss หรือแม้กระทั่งในจุดที่ <strong>0% Head Loss</strong> ยิ่งไปกว่านั้น แม้แต่การตรวจจับจุดเริ่มต้นของการเกิดฟองไอด้วยเสียง (Acoustic Noise Inception) ก็ยังไม่สามารถใช้เป็นเกณฑ์ยืนยันระดับ NPSHA ที่ปราศจากความเสียหายได้</p>
+<p>ตารางต่อไปนี้สรุปความแตกต่างเชิงวิศวกรรมระหว่างปั๊มทั้งสองกลุ่มและแนวทางการรับรองสมรรถนะที่ผู้ผลิตควรเสนอต่อผู้ใช้งาน</p>
+<div class="tblwrap"><table><thead><tr><th>มิติการพิจารณา</th><th>Moderate Speed Pumps</th><th>High Speed Pumps</th></tr></thead><tbody><tr><td><strong>เกณฑ์จำแนกความเร็ว</strong></td><td>ความเร็วปลายใบพัด <code>Ut</code> ไม่เกิน <code>160 ft/sec</code></td><td>ความเร็วปลายใบพัด <code>Ut &gt; 160 ft/sec</code></td></tr><tr><td><strong>วิธีคาดการณ์เบื้องต้น</strong></td><td>ใช้อัตราส่วน <code>CM1/Ut</code> จากกราฟ Figure 3-6 (ช่วง 50%–100% BEP)</td><td>คำนวณเชิงทฤษฎีด้วยสมการ Cavitation-Free NPSHR</td></tr><tr><td><strong>ความเพียงพอของเกณฑ์ 3% Head Drop</strong></td><td>เพียงพอสำหรับการใช้งานทั่วไปบนน้ำ (ควรเผื่อ margin หรือใช้ 1% เมื่อต้องการความปลอดภัยสูง)</td><td>ไม่เพียงพอ เกิดการกัดกร่อนได้แม้ที่ 0% Head Loss หรือสูงกว่าจุด 3%</td></tr><tr><td><strong>แนวทางเสนอข้อมูลในใบเสนอราคา</strong></td><td>เสนอเส้นโค้ง NPSHR มาตรฐานตามเกณฑ์ทดสอบ 3%</td><td>เสนอเส้นโค้ง 2 เส้นคู่กัน: เส้น Cavitation-Free NPSHR (สำหรับอายุใช้งาน 40,000 ชม.) และเส้น 3% Head Loss (สำหรับทดสอบบน Test Stand)</td></tr></tbody></table></div>
+<hr>
+<h2 id="h-4-อิทธิพลของ-suction-specific-speed-nss-ต่อเสถียรภาพการดูด">4. อิทธิพลของ Suction Specific Speed (<code>Nss</code>) ต่อเสถียรภาพการดูด</h2>
+<p>ในการประเมินและเปรียบเทียบสมรรถนะด้านดูดของปั๊ม บทที่ 8 เน้นย้ำให้ใช้ค่า <strong>Suction Specific Speed (<code>Nss</code>)</strong> แทนการใช้ค่า Thoma Cavitation Parameter (<code>σ= NPSHR/H</code>) เหตุผลเชิงกลศาสตร์คือ ค่า <code>σ</code> ผูกติดอยู่กับค่า Head ที่ปั๊มสร้างได้ (<code>H</code>) ดังนั้นหากนำใบพัดตัวเดียวกันมาทดสอบก่อนและหลังการกลึงลดขนาดเส้นผ่านศูนย์กลาง (Diameter Trim) ค่า <code>σ</code> ที่คำนวณได้จะเปลี่ยนไป ทั้งที่พฤติกรรมการเกิด Cavitation บริเวณทางเข้าใบพัดยังคงเหมือนเดิมทุกประการ ในทางตรงกันข้าม <code>Nss</code> สะท้อนเฉพาะเงื่อนไขทางเข้าและเป็นอิสระจากเรขาคณิตทางออกรวมถึงค่า Specific Speed (<code>Ns</code>) ของปั๊ม</p>
+<pre><code>Nss = (N · Q^0.5)/(NPSHR)^0.75</code></pre>
+<p>โดยที่ <code>N</code> คือความเร็วรอบ (RPM) และ <code>Q</code> คืออัตราการไหล (GPM) ทั้งนี้สำหรับใบพัดแบบดูดสองทาง (Double-Suction Impeller) ต้องใช้ค่า <code>Q/2</code> ในการคำนวณแทน <code>Q</code></p>
+<p>เมื่อพิจารณาสามเหลี่ยมความเร็วทางเข้า (Suction Velocity Triangles) ในช่วง <code>Nss</code> ตั้งแต่ 7,000 ถึง 16,000 จะพบแนวโน้มสำคัญสามประการเมื่อ <code>Nss</code> เพิ่มสูงขึ้น ได้แก่ มุมทางเข้าของครีบใบพัด (<code>β1</code>) จะแบนราบลง ความเร็วเฉลี่ยตามแนวแกนที่ไหลเข้าตาใบพัด (<code>CM1</code>) relative กับเพลาจะเล็กลง และความเร็วรอบวงที่ตาใบพัด (<code>Ut</code>) จะสูงขึ้น การที่อัตราส่วน <code>CM1/Ut</code> มีค่าน้อยลงมากทำให้โอกาสเกิด Cavitation เพิ่มสูงขึ้นอย่างรวดเร็ว กลไกทางฟิสิกส์อธิบายได้ว่าการเคลื่อนที่ของของเหลวจากจุดหนึ่งไปยังอีกจุดหนึ่งต้องอาศัยความต่างของเกรเดียนต์ความดัน แต่เมื่อ <code>CM1</code> ลดลง ค่าหัวความเร็ว (<code>V^2/2g</code>) ก็จะลดลงตามไปด้วย จนกระทั่งมีค่าต่ำกว่าหัวความดันที่จำเป็นต้องใช้เอาชนะความสูญเสียที่ทางเข้าใบพัด ส่งผลให้ของเหลวไหลย้อนกลับ (Backflow) และก่อให้เกิด Cavitation รวมถึงความเสียหายต่อใบพัดในที่สุด</p>
+<p>ผลกระทบของ <code>Nss</code> ต่อช่วงการทำงานที่ปลอดภัยได้รับการยืนยันจากการทดสอบปั๊มขนาด 4 นิ้วที่ติดตั้งใบพัด 8 แบบซึ่งมีจุด BEP และโปรไฟล์ภายนอกเหมือนกัน แต่มีเรขาคณิตของตาใบพัดต่างกันเพื่อสร้างค่า <code>Nss</code> ต่างกัน (Figure 8-7) ผลการทดสอบแสดงให้เห็นชัดเจนว่า <strong>หน้าต่างการทำงานที่เสถียรและปราศจาก Cavitation (Stable Cavitation-Free Window)</strong> จะแคบลงอย่างมากเมื่อค่า <code>Nss</code> สูงขึ้น ข้อมูลนี้จึงเป็นเครื่องมือสำคัญสำหรับวิศวกรในการคัดเลือกปั๊มให้มี <code>Nss</code> สอดคล้องกับช่วงอัตราการไหลที่ระบบต้องการใช้งานจริง</p>
+<hr>
+<h2 id="h-5-แนวคิด-cavitation-free-npshr-และผลกระทบของ-internal-leakag">5. แนวคิด Cavitation-Free NPSHR และผลกระทบของ Internal Leakage</h2>
+<p>เพื่อตอบโจทย์ข้อกำหนดทางอุตสาหกรรมที่ต้องการการรับประกันอายุการใช้งานโดยปราศจากความเสียหายจาก Cavitation เช่น <strong>40,000 ชั่วโมง</strong> เนื่องจากไม่สามารถพิสูจน์ "Cavitation-Free NPSHR" ด้วยการทดสอบ Suppression Test ได้ (เพราะไม่มีการสูญเสีย Head ให้ตรวจวัด) ผู้ออกแบบจึงต้องคำนวณค่า NPSHR เชิงทฤษฎีจากความสูญเสียพลังงานทั้งหมดในบริเวณวิกฤตระหว่างหน้าแปลนท่อดูดถึงขอบนำของครีบใบพัดขั้นที่หนึ่ง ความสูญเสียดังกล่าวประกอบด้วยสามส่วน:</p>
+<ol><li><strong>ความสูญเสียจากแรงเสียดทาน (Friction Loss):</strong> เกิดขึ้นตลอดแนวช่องทางดูดก่อนถึงใบพัด</li><li><strong>ความสูญเสียจากการเร่งความเร็วของของเหลว (Fluid Acceleration Drop):</strong> พลังงานที่ใช้เร่งความเร็วการไหลจากท่อดูดเข้าสู่ตาใบพัด</li><li><strong>ความสูญเสียจากการกระแทกที่ทางเข้าใบพัด (Blade Entry Shock Loss):</strong> การลดลงของความดันเฉพาะจุดที่ขอบนำใบพัด ซึ่งขึ้นอยู่กับมุมตกกระทบ (<code>α</code>) และรูปร่างของขอบนำใบพัด</li></ol>
+<p>ความสูญเสียจากแรงเสียดทานและการเร่งความเร็วแปรผันตรงกับกำลังสองของความเร็วของเหลวที่เข้าสู่ตาใบพัด (<code>CM1</code>) โดยมีค่าคงที่สัดส่วนคือ <code>K1</code> ส่วนความสูญเสียที่ขอบนำใบพัดแปรผันตรงกับกำลังสองของความเร็วสัมพัทธ์ระหว่างของเหลวกับขอบนำใบพัด (<code>W</code>) โดยมีค่าคงที่สัดส่วนคือ <code>K2</code> เมื่อรวมพจน์ทั้งสองเข้าด้วยกันจะได้สมการ Cavitation-Free NPSHR (สมการ 8-1) ดังนี้</p>
+<pre><code>NPSHRcavitation-free = K1 CM1^2/2g + K2 W^2/2g</code></pre>
+<p>โดยที่ <code>CM1 = 0.321 Q/Ae</code> (เมื่อ <code>Ae</code> คือพื้นที่หน้าตัดตาใบพัดในหน่วยตารางนิ้ว และ <code>Q</code> อยู่ในหน่วย GPM) และ <code>Ut = (Dt N)/229</code> (เมื่อ <code>Dt</code> คือเส้นผ่านศูนย์กลางปลายใบพัดที่ทางเข้าในหน่วยนิ้ว) เนื่องจากการเกิด Cavitation มักเริ่มต้นในบริเวณที่ความเร็วสัมพัทธ์ <code>W</code> มีค่าสูงสุด การคำนวณจึงยึดตำแหน่งเส้นผ่านศูนย์กลางสูงสุดของปลายใบพัด <code>Dt</code> ที่ทางเข้าเป็นหลัก</p>
+<p>สมการนี้เผยให้เห็นความแตกต่างเชิงโครงสร้างระหว่างปั๊มขนาดเล็กกับปั๊มขนาดใหญ่หรือความเร็วสูงอย่างชัดเจน ใน <strong>ปั๊มขนาดเล็กที่ความเร็วต่ำ</strong> พจน์แรก (<code>K1 CM1^2 / 2g</code>) จะเป็นตัวแปรควบคุมหลัก ซึ่งอธิบายว่าเหตุใดการเปลี่ยนไปใช้ใบพัดที่มีตาใบพัดใหญ่ขึ้นจึงมักช่วยลด NPSHR ในปั๊มความเร็วปานกลางได้ผลดี ในทางกลับกัน สำหรับ <strong>ปั๊มขนาดใหญ่และ/หรือปั๊มความเร็วสูง</strong> พจน์ที่สอง (<code>K2 W^2 / 2g</code>) จะกลายเป็นตัวแปรควบคุมหลัก ขณะที่พจน์แรกมีความสำคัญรองลงมา</p>
+<p>นอกจากนี้ มุมตกกระทบ (<code>α</code>) ที่กำหนดค่า <code>K2</code> คือผลต่างระหว่างมุมครีบใบพัดทางเข้า (<code>β1</code>) กับมุมการไหลของของเหลว (<code>θ</code>) โดยมุม <code>β1</code> ถูกกำหนดจาก <code>CM1</code> คูณด้วยตัวประกอบ <code>R1</code> เพื่อชดเชยผลของการไหลหมุนเวียนย้อนกลับ (<code>QL</code>) และการกระจายความเร็วที่ไม่สม่ำเสมอ ในปั๊มจริง การรั่วไหลย้อนกลับ <code>QL</code> ผ่านระยะห่างของ <strong>Wear Ring</strong> และ <strong>Balance Bushing</strong> ในปั๊มหลายขั้น (Multi-Stage Pump) จะไหลกลับมาผสมที่ตาใบพัด ทำให้ต้องนำ <code>QL</code> บวกเพิ่มเข้าไปในอัตราการไหล <code>Q</code> ที่เข้าตาใบพัด การรั่วไหลนี้แปรผันตาม Head ที่ปั๊มสร้างได้ จึงส่งผลกระทบต่อมุม <code>α</code> มากเป็นพิเศษเมื่อเดินเครื่องที่อัตราการไหลต่ำ และในปั๊มที่มีค่า Specific Speed (<code>Ns</code>) ต่ำซึ่งสัดส่วนการรั่วไหลเทียบกับอัตราการไหลหลักมีนัยสำคัญ การสึกหรอจน Wear Ring Clearance กว้างขึ้นจะส่งผลให้ค่า NPSHR เพิ่มสูงขึ้นตามไปด้วย</p>
+<hr>
+<h2 id="h-6-ปัจจัยแวดล้อมและเรขาคณิตที่ส่งผลต่อ-npshr">6. ปัจจัยแวดล้อมและเรขาคณิตที่ส่งผลต่อ NPSHR</h2>
+<p>ค่า NPSHR ที่แท้จริงในภาคสนามไม่ได้ถูกกำหนดโดยตัวใบพัดเพียงอย่างเดียว แต่ขึ้นอยู่กับอันตรกิริยาระหว่างเรขาคณิตของช่องทางดูด คุณสมบัติทางความร้อนของของเหลว การจัดวางท่อหน้าปั๊ม และความหนืดของของไหล</p>
+<h3>6.1 อิทธิพลของ Suction Nozzle</h3>
+<p>ค่าสัมประสิทธิ์ <code>K1</code> ถูกกำหนดโดยตรงจากรูปทรงของ Suction Nozzle ที่นำพาของเหลวเข้าสู่ตาใบพัด กรณีที่อ่อนไหวที่สุดคือปั๊มแบบ <strong>Double-Inlet Split-Case</strong> ซึ่งช่องทางดูดที่ซับซ้อนบังคับให้ของเหลวต้องเปลี่ยนทิศทางอย่างน้อย 4 ครั้งและแยกออกเป็นสองช่องทาง ทำให้สูญเสียพลังงานได้สูงถึง <strong>2% ถึง 3% ของ Effective Head</strong> ของใบพัดหนึ่งตัว</p>
+<p>ในการทดสอบเพื่อยืนยันค่า <code>K1</code> บนปั๊มลักษณะดังกล่าว ผู้วิจัยได้ติดตั้งแผ่นเหล็กปรับลดพื้นที่หน้าตัดในช่องทางดูด (Area-Reducing Steel Plates) เพื่อจัดรูปทรงการไหล ผลการทดสอบตามมาตรฐาน HI ที่ 3% Head Loss แสดงให้เห็นว่าค่า NPSHR ลดลงอย่างมีนัยสำคัญ ซึ่งพิสูจน์ว่าใบพัดที่ออกแบบมาอย่างดีอาจสูญเสียสมรรถนะด้านดูดได้หาก Suction Nozzle ออกแบบไม่เหมาะสม หลักการออกแบบ Suction Nozzle ที่ดีจึงต้องให้ <strong>พื้นที่หน้าตัดค่อยๆ ลดลงอย่างต่อเนื่อง</strong> จากหน้าแปลนท่อดูดสู่ตาใบพัดเพื่อให้ความเร็วของเหลวเพิ่มขึ้นอย่างสม่ำเสมอ ตามแนวทางการกระจายพื้นที่ใน Figure 7-4 ซึ่งช่วยให้สามารถใช้ใบพัดที่มีค่า Suction Specific Speed ต่างกันกับท่อดูดร่วมกันได้ ในขั้นตอนการคำนวณ อัตราส่วนพื้นที่หน้าตัดที่ Section A-B ต่อพื้นที่ตาใบพัด (เช่น ในตัวอย่างการคำนวณปั๊มความเร็ว 8,100 RPM อัตราส่วน <code>24 / 17.2 = 1.4</code>) สามารถใช้เปิดหาค่า <code>K1</code> ได้จาก Figure 8-18 และใช้มุมตกกระทบ <code>α</code> เปิดหาค่า <code>K2</code> ได้จาก Figure 8-19</p>
+<h3>6.2 อิทธิพลของคุณสมบัติของเหลว (Thermal Effect และค่า <code>Cb</code>)</h3>
+<p>การเกิดฟองไอในกระบวนการ Cavitation เป็นกระบวนการทางความร้อนที่ต้องดึงความร้อนแฝงของการกลายเป็นไอ (Latent Heat of Vaporization) มาจากกระแสของเหลวโดยรอบ จึงขึ้นอยู่กับความดัน อุณหภูมิ ความร้อนแฝง และความร้อนจำเพาะ (Specific Heat) ของของเหลว ส่วนความรุนแรงของการกัดกร่อนขึ้นอยู่กับสัดส่วนของไอที่เกิดขึ้น ความเร็วในการปลดปล่อยไอ และ <strong>ปริมาตรจำเพาะของไอ (Vapor Specific Volume)</strong></p>
+<p>ในสมการคำนวณ Cavitation-Free NPSHR (สมการ 8-2) จึงต้องนำตัวประกอบแก้ไข <strong>Gas-to-Liquid Ratio Factor (<code>Cb</code>)</strong> จากวิธีของ D. J. Vlaming (ASME 81-WA/FE-32) มาปรับแก้ร่วมด้วย จากพื้นฐานทางอุณหพลศาสตร์นี้ <strong>น้ำเย็น (Cold Water)</strong> ถือเป็นของเหลวที่ก่อให้เกิดความเสียหายจาก Cavitation รุนแรงที่สุดในบรรดาของเหลวทั่วไปที่สูบกันในอุตสาหกรรม เนื่องจากที่อุณหภูมิและความดันต่ำ ปริมาตรจำเพาะของไอน้ำมีค่าสูงมากและลดลงอย่างรวดเร็วเมื่อความดันและอุณหภูมิสูงขึ้น ข้อเท็จจริงนี้สอดคล้องกับประสบการณ์ในโรงงานที่พบว่า ปั๊มที่สูบไฮโดรคาร์บอนบางชนิดหรือน้ำร้อนที่อุณหภูมิสูงกว่าอุณหภูมิห้องอย่างมีนัยสำคัญ สามารถเดินเครื่องได้อย่างน่าเชื่อถือที่ค่า NPSHA ต่ำกว่าที่จำเป็นสำหรับน้ำเย็น</p>
+<h3>6.3 การจัดวางท่อดูด (Suction Piping)</h3>
+<p>เช่นเดียวกับ Suction Nozzle การเดินท่อดูดที่หน้างานที่ไม่เหมาะสมสามารถทำลายค่า NPSHR และสมรรถนะของปั๊มได้ทันที ปั๊มแบบ <strong>Double-Suction First-Stage Impeller</strong> มีความไวต่อการไหลเข้าที่ไม่สม่ำเสมอสูงมาก หากจำเป็นต้องติดตั้งข้อศอก (Elbows) ใกล้ตัวปั๊ม ต้องจัดวางทิศทางของข้อศอกให้แบ่งกระแสน้ำเข้าสู่ตาใบพัดทั้งสองข้างอย่างเท่าเทียมกัน <strong>ข้อห้ามสำคัญคือการวางข้อศอกขนานกับแนวเพลาปั๊ม (Parallel to Pump Shaft) หน้าปั๊มโดยตรง</strong> เพราะจะเหนี่ยวนำให้เกิดการไหลแบบหมุนเป็นเกลียว (Spiral Flow) และการกระจายตัวของน้ำเข้าสู่ตาใบพัดทั้งสองข้างไม่สมดุล นำไปสู่การสั่นสะเทือนรุนแรง แรงรุนตามแนวแกน (Axial Thrust) สูงผิดปกติ เสียงดัง และการเกิด Cavitation</p>
+<h3>6.4 ผลกระทบของความหนืด (Effect of Viscosity)</h3>
+<p>แม้ผลกระทบของความหนืดต่อ Head, อัตราการไหล และประสิทธิภาพของปั๊มจะสามารถคาดการณ์ได้ชัดเจน แต่ข้อมูลทั่วไปที่ระบุผลของความหนืดต่อค่า NPSHR ยังมีอยู่างจำกัด จากประสบการณ์ทางวิศวกรรมในบทที่ 8 พบว่าสำหรับของเหลวที่มีความหนืด <strong>ไม่เกิน 2,000 SSU</strong> ผู้ออกแบบสามารถใช้ค่า NPSHR ของน้ำได้อย่างปลอดภัย แต่หากความหนืด <strong>สูงกว่า 2,000 SSU</strong> จำเป็นต้องอาศัยดุลยพินิจเชิงวิศวกรรมของผู้ออกแบบปั๊มหรือดำเนินการทดสอบหาคุณลักษณะ Cavitation จริง</p>
+<hr>
+<h2 id="h-7-กรอบการตัดสินใจเชิงวิศวกรรมและการเปรียบเทียบมาตรฐาน">7. กรอบการตัดสินใจเชิงวิศวกรรมและการเปรียบเทียบมาตรฐาน</h2>
+<p>จากการวิเคราะห์ชุดข้อมูลการทดสอบปั๊ม 60 การทดสอบจากปั๊ม 50 เครื่อง (ขนาดท่อส่ง 1 ถึง 30 นิ้ว เส้นผ่านศูนย์กลางใบพัด 7 ถึง 37 นิ้ว แบบขั้นเดียว มีทั้ง Single-Suction 26 เครื่อง และ Double-Suction 24 เครื่อง ในช่วง <code>Ns</code> 500 ถึง 4,750) โดยจำกัดมุมตกกระทบ <code>α≤ 6.5°</code> และความเร็วปลายใบพัดสูงสุดไม่เกิน <code>120 ft/sec</code> พบว่าความแตกต่างระหว่างค่า Cavitation-Free NPSHR กับค่ามาตรฐาน Hydraulic Institute (3% Head Loss) มีแนวโน้มชัดเจนขึ้นเรื่อยๆ เมื่อความเร็วรอบวงสูงขึ้น และเมื่อความเร็วสูงเกิน <code>120 ft/sec</code> ความแตกต่างจะยิ่งทวีความสำคัญ พร้อมทั้งคาดการณ์ได้ว่าจะได้ค่า <code>Nss</code> ที่ต่ำกว่าเกณฑ์ทดสอบมาตรฐาน</p>
+<p>เพื่อป้องกันปัญหา Cavitation ตั้งแต่ขั้นตอนออกแบบจนถึงการเดินเครื่อง วิศวกรระบบและผู้ออกแบบปั๊มควรยึดถือแนวปฏิบัติหลักดังต่อไปนี้</p>
+<ol><li><strong>ควบคุมการเผื่อ Safety Margin ด้านอัตราการไหลอย่างเป็นระบบ:</strong> หลีกเลี่ยงการบวกส่วนเผื่อซ้ำซ้อนระหว่างผู้ใช้งานและผู้รับเหมา เพื่อไม่ให้ได้ปั๊มขนาดใหญ่เกินจริงที่ต้องเดินเครื่องทางซ้ายของ BEP และเสี่ยงต่อการไหลหมุนวนย้อนกลับ โดยเฉพาะเมื่อ <code>Nss &gt; 11,000</code></li><li><strong>แยกเกณฑ์การประเมินตามความเร็วปลายใบพัด (<code>Ut</code>):</strong> ใช้เกณฑ์ 3% Head Drop สำหรับ Moderate Speed Pumps (หรือ 1% เมื่อต้องการระยะเผื่อสูง) แต่สำหรับ High Speed Pumps (<code>Ut &gt; 160 ft/sec</code>) ต้องใช้กราฟ Cavitation-Free NPSHR ควบคู่กับกราฟ 3% Head Loss เสมอ</li><li><strong>บริหารจัดการ <code>Nss</code> และสภาพ Wear Ring:</strong> เลือก <code>Nss</code> ให้สอดคล้องกับ Stable Cavitation-Free Window ของช่วงอัตราการไหลที่ใช้งานจริง และตรวจสอบระยะห่าง Wear Ring อย่างสม่ำเสมอในปั๊ม <code>Ns</code> ต่ำเพื่อคุมปริมาณการรั่วไหลย้อนกลับ <code>QL</code></li><li><strong>ให้ความสำคัญกับ Suction Approach และคุณสมบัติของเหลว:</strong> ตรวจสอบการลดพื้นที่หน้าตัดแบบค่อยเป็นค่อยไปใน Suction Nozzle หลีกเลี่ยงการวางข้อศอกขนานเพลาหน้าปั๊ม Double-Suction ให้ความระมัดระวังสูงสุดเมื่อสูบน้ำเย็น และประเมินความหนืดที่ระดับเกณฑ์ 2,000 SSU อย่างเคร่งครัด</li></ol>
+<h2 id="h-ภาพอธิบาย-12-หน้า">ภาพอธิบาย 12 หน้า</h2>
+<p>ภาพชุดนี้สรุปเนื้อหาบทความ «คำนวณ NPSH อย่างไรให้รอด 3 กับดัก Safety Margin ที่ทำให้ปั๊ม oversized» ทีละหน้า — เปิดดูประกอบกับตัวเลขในตารางด้านบนได้เลย</p>
+<figure class="fig"><img src="img/npsh-safety-margin-cavitation-free/p01.jpg" alt="ภาพอธิบายหน้า 1: คำนวณ NPSH อย่างไรให้รอด 3 กับดัก Safety Margin ที่ทำให้ปั๊ม oversized" loading="lazy"><figcaption>ภาพอธิบายหน้า 1: คำนวณ NPSH อย่างไรให้รอด 3 กับดัก Safety Margin ที่ทำให้ปั๊ม oversized</figcaption></figure>
+<figure class="fig"><img src="img/npsh-safety-margin-cavitation-free/p02.jpg" alt="ภาพอธิบายหน้า 2: คำนวณ NPSH อย่างไรให้รอด 3 กับดัก Safety Margin ที่ทำให้ปั๊ม oversized" loading="lazy"><figcaption>ภาพอธิบายหน้า 2: คำนวณ NPSH อย่างไรให้รอด 3 กับดัก Safety Margin ที่ทำให้ปั๊ม oversized</figcaption></figure>
+<figure class="fig"><img src="img/npsh-safety-margin-cavitation-free/p03.jpg" alt="ภาพอธิบายหน้า 3: คำนวณ NPSH อย่างไรให้รอด 3 กับดัก Safety Margin ที่ทำให้ปั๊ม oversized" loading="lazy"><figcaption>ภาพอธิบายหน้า 3: คำนวณ NPSH อย่างไรให้รอด 3 กับดัก Safety Margin ที่ทำให้ปั๊ม oversized</figcaption></figure>
+<figure class="fig"><img src="img/npsh-safety-margin-cavitation-free/p04.jpg" alt="ภาพอธิบายหน้า 4: คำนวณ NPSH อย่างไรให้รอด 3 กับดัก Safety Margin ที่ทำให้ปั๊ม oversized" loading="lazy"><figcaption>ภาพอธิบายหน้า 4: คำนวณ NPSH อย่างไรให้รอด 3 กับดัก Safety Margin ที่ทำให้ปั๊ม oversized</figcaption></figure>
+<figure class="fig"><img src="img/npsh-safety-margin-cavitation-free/p05.jpg" alt="ภาพอธิบายหน้า 5: คำนวณ NPSH อย่างไรให้รอด 3 กับดัก Safety Margin ที่ทำให้ปั๊ม oversized" loading="lazy"><figcaption>ภาพอธิบายหน้า 5: คำนวณ NPSH อย่างไรให้รอด 3 กับดัก Safety Margin ที่ทำให้ปั๊ม oversized</figcaption></figure>
+<figure class="fig"><img src="img/npsh-safety-margin-cavitation-free/p06.jpg" alt="ภาพอธิบายหน้า 6: คำนวณ NPSH อย่างไรให้รอด 3 กับดัก Safety Margin ที่ทำให้ปั๊ม oversized" loading="lazy"><figcaption>ภาพอธิบายหน้า 6: คำนวณ NPSH อย่างไรให้รอด 3 กับดัก Safety Margin ที่ทำให้ปั๊ม oversized</figcaption></figure>
+<figure class="fig"><img src="img/npsh-safety-margin-cavitation-free/p07.jpg" alt="ภาพอธิบายหน้า 7: คำนวณ NPSH อย่างไรให้รอด 3 กับดัก Safety Margin ที่ทำให้ปั๊ม oversized" loading="lazy"><figcaption>ภาพอธิบายหน้า 7: คำนวณ NPSH อย่างไรให้รอด 3 กับดัก Safety Margin ที่ทำให้ปั๊ม oversized</figcaption></figure>
+<figure class="fig"><img src="img/npsh-safety-margin-cavitation-free/p08.jpg" alt="ภาพอธิบายหน้า 8: คำนวณ NPSH อย่างไรให้รอด 3 กับดัก Safety Margin ที่ทำให้ปั๊ม oversized" loading="lazy"><figcaption>ภาพอธิบายหน้า 8: คำนวณ NPSH อย่างไรให้รอด 3 กับดัก Safety Margin ที่ทำให้ปั๊ม oversized</figcaption></figure>
+<figure class="fig"><img src="img/npsh-safety-margin-cavitation-free/p09.jpg" alt="ภาพอธิบายหน้า 9: คำนวณ NPSH อย่างไรให้รอด 3 กับดัก Safety Margin ที่ทำให้ปั๊ม oversized" loading="lazy"><figcaption>ภาพอธิบายหน้า 9: คำนวณ NPSH อย่างไรให้รอด 3 กับดัก Safety Margin ที่ทำให้ปั๊ม oversized</figcaption></figure>
+<figure class="fig"><img src="img/npsh-safety-margin-cavitation-free/p10.jpg" alt="ภาพอธิบายหน้า 10: คำนวณ NPSH อย่างไรให้รอด 3 กับดัก Safety Margin ที่ทำให้ปั๊ม oversized" loading="lazy"><figcaption>ภาพอธิบายหน้า 10: คำนวณ NPSH อย่างไรให้รอด 3 กับดัก Safety Margin ที่ทำให้ปั๊ม oversized</figcaption></figure>
+<figure class="fig"><img src="img/npsh-safety-margin-cavitation-free/p11.jpg" alt="ภาพอธิบายหน้า 11: คำนวณ NPSH อย่างไรให้รอด 3 กับดัก Safety Margin ที่ทำให้ปั๊ม oversized" loading="lazy"><figcaption>ภาพอธิบายหน้า 11: คำนวณ NPSH อย่างไรให้รอด 3 กับดัก Safety Margin ที่ทำให้ปั๊ม oversized</figcaption></figure>
+<figure class="fig"><img src="img/npsh-safety-margin-cavitation-free/p12.jpg" alt="ภาพอธิบายหน้า 12: คำนวณ NPSH อย่างไรให้รอด 3 กับดัก Safety Margin ที่ทำให้ปั๊ม oversized" loading="lazy"><figcaption>ภาพอธิบายหน้า 12: คำนวณ NPSH อย่างไรให้รอด 3 กับดัก Safety Margin ที่ทำให้ปั๊ม oversized</figcaption></figure>
+<h2 id="h-คำถามที่พบบ่อย">คำถามที่พบบ่อย</h2>
+<h3>NPSHA กับ NPSHR ต่างกันอย่างไร และการเผื่อ Safety Margin ซ้ำซ้อนทำให้เกิดอะไร</h3>
+<p>NPSHA คือ Total Suction Head ในหน่วยฟุตของของเหลวสัมบูรณ์ที่วัด ณ หน้าแปลนท่อดูดและอ้างอิงระดับ Datum ลบด้วยความดันไอของของเหลว ส่วน NPSHR คือพลังงานด้านดูดขั้นต่ำที่ตัวปั๊มต้องการ การเผื่อ Safety Margin ซ้ำซ้อนจากผู้ใช้งานปลายทางและผู้รับเหมาออกแบบระบบทำให้ต้องขยายขนาดตาใบพัดและท่อดูดจนเกิดปั๊ม oversized ปั๊ม oversized จะมีจุดทำงานเลื่อนไปทางซ้ายของ BEP มากและเสี่ยง Surging, Flow Recirculation, Cavitation, เสียงดัง และแรงสั่นสะเทือนสูง โดยเฉพาะปั๊มที่มี Nss สูงกว่า 11,000</p>
+<h3>ช่วงอัตราการไหลที่เหมาะสมของปั๊มหอยโข่งคือเท่าใด และ Minimum Continuous Stable Flow ขึ้นอยู่กับอะไร</h3>
+<p>ช่วงอัตราการไหลที่เหมาะสมที่สุดคือ 80% ถึง 100% ของ BEP ส่วน Minimum Continuous Stable Flow ผันแปรตั้งแต่ 10% ถึง 60% ของ BEP ขึ้นอยู่กับขนาดทางกายภาพของปั๊ม ส่วนต่าง NPSHA และ NPSHR เรขาคณิตทางเข้าใบพัด เรขาคณิตท่อดูด รูปแบบการเดินเครื่อง และคุณสมบัติของของเหลวที่สูบ</p>
+<h3>อากาศหรือก๊าซปนเปื้อนและ Cavitation สร้างความเสียหายต่อปั๊มอย่างไร</h3>
+<p>ปริมาณอากาศหรือก๊าซที่ปะปนเพียง 1% โดยปริมาตรก็ทำให้แรงดันและประสิทธิภาพของปั๊มลดลงอย่างชัดเจน เมื่อของเหลวเข้าสู่ตาใบพัดและเผชิญความสูญเสียความดันจากแรงเสียดทาน การเร่งความเร็ว และแรงกระแทกที่ทางเข้าครีบใบพัด ความดันสถิตเฉพาะจุดอาจต่ำกว่าความดันไอจนเกิดฟองไอ ฟองไอจะยุบตัวรุนแรงบนด้านที่ไม่ใช่ด้านรับแรงดันของครีบใบพัด ทำให้เกิด Classic Cavitation และกัดกร่อน Impeller Eye กับ Leading Edge เป็นหลุมพรุน คลื่นความดันแบบไดนามิกของ Cavitation มีลักษณะไม่เป็นรูปคลื่นไซน์และมียอดคลื่นด้านบนแหลมคม</p>
+<figure class="poster"><a href="img/npsh-safety-margin-cavitation-free.jpg" target="_blank" rel="noopener"><img src="img/npsh-safety-margin-cavitation-free.jpg" alt="โปสเตอร์สรุป: คำนวณ NPSH อย่างไรให้รอด 3 กับดัก Safety Margin ที่ทำให้ปั๊ม oversized" loading="lazy"></a><figcaption>โปสเตอร์สรุปบทความ — คลิกเพื่อเปิดรูปเต็ม</figcaption></figure>
+<!-- /prose -->
+<div class="authorbox">
+<div class="av">ป</div>
+<div>
+<h4>ปฏิภาณ สุขเสงี่ยม</h4>
+<p>Product Manager — EPS, Siamraj Public Company Limited — เขียนจากงานเลือกปั๊มและแก้ปัญหาหน้างานจริง</p>
+</div></div>
+<div class="cta-art">
+<h3>ให้ทีมวิศวกรช่วยตรวจระบบคุณไหม</h3>
+<p>ส่งข้อมูลท่อดูด ระดับน้ำ และอัตราการไหลมาให้ทีมวิศวกร FlowCore ตรวจ NPSH กับจุดทำงานให้ — ตอบกลับภายในวันทำการ</p>
+<a class="btn-art" href="../index.html#contact">ขอใบเสนอราคา</a>
+<a class="alt" href="../selector.html">ลองเลือกปั๊มเอง</a>
+</div>
+<div class="tags"><span>NPSH</span><span>NPSHA</span><span>NPSHR</span><span>Cavitation</span><span>Safety Margin</span><span>Impeller Eye</span><span>Centrifugal Pump</span><span>NPSH &amp; Cavitation</span></div>
+</article>
+<aside class="toc"><b>ในบทความนี้</b><a href="#h-1-การกำหนดค่า-npsha-และกับดักของการเผื่อ-safety-margin-เกินข">1. การกำหนดค่า NPSHA และกับดักของการเผื่อ Safety Margin เกินขนาด</a><a href="#h-2-กลไกการเกิด-cavitation-และความเสียหายบริเวณ-impeller-eye-แ">2. กลไกการเกิด Cavitation และความเสียหายบริเวณ Impeller Eye และ Leading Edge</a><a href="#h-3-การคาดการณ์และทดสอบ-npshr-moderate-speed-pumps-เทียบกับ-hi">3. การคาดการณ์และทดสอบ NPSHR: Moderate Speed Pumps เทียบกับ High Speed Pumps</a><a href="#h-4-อิทธิพลของ-suction-specific-speed-nss-ต่อเสถียรภาพการดูด">4. อิทธิพลของ Suction Specific Speed (<code>Nss</code>) ต่อเสถียรภาพการดูด</a><a href="#h-5-แนวคิด-cavitation-free-npshr-และผลกระทบของ-internal-leakag">5. แนวคิด Cavitation-Free NPSHR และผลกระทบของ Internal Leakage</a><a href="#h-6-ปัจจัยแวดล้อมและเรขาคณิตที่ส่งผลต่อ-npshr">6. ปัจจัยแวดล้อมและเรขาคณิตที่ส่งผลต่อ NPSHR</a><a href="#h-7-กรอบการตัดสินใจเชิงวิศวกรรมและการเปรียบเทียบมาตรฐาน">7. กรอบการตัดสินใจเชิงวิศวกรรมและการเปรียบเทียบมาตรฐาน</a><a href="#h-ภาพอธิบาย-12-หน้า">ภาพอธิบาย 12 หน้า</a><a href="#h-คำถามที่พบบ่อย">คำถามที่พบบ่อย</a><div class="peers"><b>บทความในหมวดเดียวกัน</b><a href="npsh-cavitation-prevention.html">Cavitation ใน Centrifugal Pump: อ่าน NPSHA ให้ถูกก่อนฟองไอจะกัด Impeller</a></div></aside>
+</div>
+<section class="related"><div class="wrap"><h2>บทความที่เกี่ยวข้อง</h2><div class="rel-grid"><a class="relcard" href="npsh-cavitation-prevention.html"><span>NPSH &amp; Cavitation</span><b>Cavitation ใน Centrifugal Pump: อ่าน NPSHA ให้ถูกก่อนฟองไอจะกัด Impeller</b></a><a class="relcard" href="double-suction-side-suction-design.html"><span>เลือกปั๊ม &amp; Hydraulics</span><b>ออกแบบ Side-Suction Passage ปั๊ม Double-Suction ให้ NPSHR ต่ำ รับ 700–1,000 GPM</b></a><a class="relcard" href="vibration-alignment-bearing-lubrication.html"><span>อาการเสีย &amp; ซ่อมบำรุง</span><b>ลดเสียงปั๊มหอยโข่ง 100 dB: 8 กลไกการไหลและ 3 เสาหลักยืดอายุ</b></a></div></div></section>
+
+<footer>
+  <div class="wrap">
+    <div class="fbottom" style="border-top:1px solid var(--line);margin-top:40px;padding:22px 0;font-size:13px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px">
+      <span>© 2026 Siamraj Public Company Limited · FlowCore</span>
+      <span>ตัวเลขเส้นโค้งอ้างอิงจากผลทดสอบผู้ผลิต · ควรยืนยันด้วยโปรแกรมเลือกปั๊ม</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

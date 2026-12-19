@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pumping Downhill: 2 กับดัก Siphon Effect และ Air Pocket ที่ต้องระวังก่อนเดินปั๊ม | Pump Guru — FlowCore</title>
+<meta name="description" content="สรุปจากคู่มือหน้า 50–51 และ 44–45 ว่าการสูบน้ำลงเนินทำให้ Static Head กลายเป็น Negative Static Head หลังเริ่มเดินปั๊ม ต้องจัดการ Siphon Effect, Backflow และ Air Pocket ด้วย ARV/VARV และเลือก Isolation Valve แทน Check Valve ทั่วไปอย่างไร พร้อมแนวป้องกัน Water Hammer และท่อยุบตัว">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+<style>
+.art-hero{padding:44px 0 8px;background:linear-gradient(180deg,#F4F7F9 0%,#fff 100%);border-bottom:1px solid var(--line)}
+.art-hero .eyebrow{display:inline-block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--aqua);font-weight:600;margin-bottom:12px}
+.art-hero h1{font-size:clamp(26px,3.4vw,40px);line-height:1.28;max-width:900px;color:var(--navy)}
+.art-meta{display:flex;flex-wrap:wrap;gap:18px;margin-top:18px;font-size:13px;color:var(--muted)}
+.art-meta .pill{background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-weight:600;color:var(--navy)}
+.crumb{font-size:13px;color:var(--muted);padding:16px 0 0}
+.crumb a{color:var(--blue)}
+.art-wrap{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:48px;padding:36px 0 64px;align-items:start}
+@media(max-width:900px){.art-wrap{grid-template-columns:1fr;gap:24px} aside.toc{display:none}}
+article.prose{min-width:0;max-width:760px;font-size:16.5px}
+article.prose h2{margin:38px 0 14px;font-size:clamp(20px,2.2vw,26px);line-height:1.35;color:var(--navy);scroll-margin-top:90px}
+article.prose h3{margin:26px 0 10px;font-size:18px;color:var(--navy)}
+article.prose p{margin:0 0 16px}
+article.prose>p:first-of-type{font-size:17.5px;background:#F4F7F9;border-left:3px solid var(--aqua);padding:16px 20px;border-radius:0 4px 4px 0}
+article.prose ul,article.prose ol{margin:0 0 18px 22px}
+article.prose li{margin-bottom:8px}
+article.prose blockquote{margin:0 0 18px;padding:12px 18px;border-left:3px solid var(--blue-brand);background:#F4F7F9;color:#33475a}
+article.prose code{font-family:"IBM Plex Mono",monospace;font-size:.92em;background:#EEF3F7;padding:1px 6px;border-radius:3px}
+article.prose pre{background:#0F2233;color:#E8F0F6;padding:16px;border-radius:5px;overflow-x:auto;margin:0 0 18px}
+article.prose pre code{background:none;color:inherit;padding:0}
+.tblwrap{overflow-x:auto;max-width:100%;margin:0 0 22px;border:1px solid var(--line);border-radius:5px}
+article.prose table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:420px}
+article.prose th{background:var(--navy);color:#fff;text-align:left;padding:10px 14px;font-weight:600}
+article.prose td{padding:9px 14px;border-top:1px solid var(--line)}
+article.prose tbody tr:nth-child(even){background:#FAFCFD}
+aside.toc{position:sticky;top:96px;font-size:13.5px;border-left:1px solid var(--line);padding-left:18px}
+aside.toc b{display:block;margin-bottom:10px;color:var(--navy);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+aside.toc a{display:block;padding:5px 0;color:var(--muted);line-height:1.45;border-left:2px solid transparent;padding-left:10px;margin-left:-12px}
+aside.toc a:hover{color:var(--blue);border-left-color:var(--aqua)}
+.authorbox{margin:40px 0 0;padding:20px;border:1px solid var(--line);border-radius:6px;background:#fff;display:flex;gap:16px;align-items:flex-start}
+.authorbox .av{flex:0 0 52px;height:52px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:18px}
+.authorbox h4{font-size:15px;color:var(--navy);margin-bottom:4px}
+.authorbox p{font-size:13.5px;color:var(--muted);margin:0}
+.cta-art{margin:36px 0 0;padding:26px;border-radius:6px;background:var(--navy);color:#fff}
+.cta-art h3{color:#fff;margin:0 0 8px;font-size:20px}
+.cta-art p{color:#C9D6E2;font-size:14.5px;margin:0 0 16px}
+.cta-art .btn-art{display:inline-flex;align-items:center;height:42px;padding:0 20px;border-radius:4px;background:var(--aqua);color:#fff;font-weight:600;font-size:14.5px;margin-right:10px}
+.cta-art a.alt{color:#fff;text-decoration:underline;font-size:14.5px}
+.tags{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-size:12.5px;background:#EEF3F7;color:#33475a;border-radius:999px;padding:4px 12px}
+.art-band{background:#EEF3F7;border-bottom:1px solid var(--line);overflow:hidden}
+.art-band img{display:block;width:100%;height:clamp(190px,26vw,360px);object-fit:cover;object-position:center 18%}
+.poster{margin:40px 0 0;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fff}
+.poster img{display:block;width:100%;height:auto}
+.poster figcaption{font-size:13px;color:var(--muted);padding:10px 14px;border-top:1px solid var(--line);background:#FAFCFD}
+.fig{margin:0 0 22px}
+.fig img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:5px}
+.fig figcaption{font-size:13px;color:var(--muted);padding-top:8px}
+.peers{margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+.peers b{display:block;margin-bottom:8px;color:var(--navy);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.peers a{display:block;padding:4px 0;color:var(--muted);font-size:13px;line-height:1.45}
+.peers a:hover{color:var(--blue)}
+.related{padding:26px 0 10px;border-top:1px solid var(--line)}
+.related h2{font-size:clamp(19px,2.2vw,24px);color:var(--navy);margin:28px 0 16px}
+.rel-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.relcard{display:block;border:1px solid var(--line);border-radius:6px;background:#fff;padding:16px 18px;transition:border-color .18s,box-shadow .18s}
+.relcard span{display:block;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--aqua);font-weight:600;margin-bottom:6px}
+.relcard b{display:block;font-size:15px;line-height:1.45;color:var(--navy);font-weight:600}
+.relcard:hover{border-color:var(--blue-brand);box-shadow:0 6px 20px rgba(16,28,46,.08)}
+@media(max-width:640px){.rel-grid{grid-template-columns:1fr}}
+</style>
+<!-- calc-assets -->
+<!-- ai-layer:start (generated by scripts/build_ai_layer.py) -->
+<!-- AI/LLM layer: llms.txt · llms-full.txt · md/ · JSON-LD -->
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta name="author" content="Siamraj Public Company Limited">
+<link rel="alternate" type="text/markdown" href="../md/guru/pump-downhill-and-venting.md">
+<link rel="canonical" href="https://www.flowcore-waterpump.com/guru/pump-downhill-and-venting.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="FlowCore — Siamraj PLC">
+<meta property="og:title" content="Pumping Downhill: 2 กับดัก Siphon Effect และ Air Pocket ที่ต้องระวังก่อนเดินปั๊ม | Pump Guru — FlowCore">
+<meta property="og:description" content="สรุปจากคู่มือหน้า 50–51 และ 44–45 ว่าการสูบน้ำลงเนินทำให้ Static Head กลายเป็น Negative Static Head หลังเริ่มเดินปั๊ม ต้องจัดการ Siphon Effect, Backflow และ Air Pocket ด้วย ARV/VARV และเลือก Isolation Valve แทน Check Valve ทั่วไปอย่างไร พร้อมแนวป้องกัน Water Hammer และท่อยุบตัว">
+<meta property="og:url" content="https://www.flowcore-waterpump.com/guru/pump-downhill-and-venting.html">
+<meta property="og:image" content="https://www.flowcore-waterpump.com/guru/img/pump-downhill-and-venting.jpg">
+<meta name="twitter:image" content="https://www.flowcore-waterpump.com/guru/img/pump-downhill-and-venting.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Pumping Downhill: 2 กับดัก Siphon Effect และ Air Pocket ที่ต้องระวังก่อนเดินปั๊ม | Pump Guru — FlowCore">
+<meta name="twitter:description" content="สรุปจากคู่มือหน้า 50–51 และ 44–45 ว่าการสูบน้ำลงเนินทำให้ Static Head กลายเป็น Negative Static Head หลังเริ่มเดินปั๊ม ต้องจัดการ Siphon Effect, Backflow และ Air Pocket ด้วย ARV/VARV และเลือก Isolation Valve แทน Check Valve ทั่วไปอย่างไร พร้อมแนวป้องกัน Water Hammer และท่อยุบตัว">
+<link rel="alternate" type="application/rss+xml" title="Pump Guru — FlowCore" href="https://www.flowcore-waterpump.com/feed.xml">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://www.flowcore-waterpump.com/#organization",
+   "name": "Siamraj Public Company Limited",
+   "alternateName": "FlowCore",
+   "email": "pump@siamrajplc.com",
+   "telephone": "02 743 5010",
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "289/9 Moo 10, Old Rain Way Road, Samrong, Phrapradaeng, Samutprakarn 10130",
+    "addressLocality": "Samut Prakan",
+    "addressCountry": "TH"
+   },
+   "contactPoint": {
+    "@type": "ContactPoint",
+    "telephone": "+66 2743 5010",
+    "contactType": "customer service",
+    "areaServed": "TH",
+    "availableLanguage": [
+     "th",
+     "en"
+    ]
+   },
+   "sameAs": [
+    "https://www.siamrajpump.com/",
+    "https://www.siamrajplc.com/",
+    "https://line.me/R/ti/p/@922hjfkh"
+   ],
+   "url": "https://www.flowcore-waterpump.com/"
+  },
+  {
+   "@type": "BlogPosting",
+   "headline": "Pumping Downhill: 2 กับดัก Siphon Effect และ Air Pocket ที่ต้องระวังก่อนเดินปั๊ม",
+   "description": "สรุปจากคู่มือหน้า 50–51 และ 44–45 ว่าการสูบน้ำลงเนินทำให้ Static Head กลายเป็น Negative Static Head หลังเริ่มเดินปั๊ม ต้องจัดการ Siphon Effect, Backflow และ Air Pocket ด้วย ARV/VARV และเลือก Isolation Valve แทน Check Valve ทั่วไปอย่างไร พร้อมแนวป้องกัน Water Hammer และท่อยุบตัว",
+   "inLanguage": "th-TH",
+   "datePublished": "2026-12-19",
+   "dateModified": "2026-12-19",
+   "author": {
+    "@type": "Person",
+    "name": "ปฏิภาณ สุขเสงี่ยม",
+    "jobTitle": "Product Manager — EPS, Siamraj Public Company Limited",
+    "worksFor": {
+     "@id": "https://www.flowcore-waterpump.com/#organization"
+    }
+   },
+   "publisher": {
+    "@id": "https://www.flowcore-waterpump.com/#organization"
+   },
+   "articleSection": "การติดตั้ง & ระบบท่อ",
+   "keywords": "สูบน้ำลงเนินแล้วเกิด Siphon Effect ต้องไล่อากาศและเลือกวาล์วกันไหลย้อนอย่างไร",
+   "isPartOf": {
+    "@id": "https://www.flowcore-waterpump.com/guru/#blog"
+   },
+   "audience": {
+    "@type": "Audience",
+    "audienceType": "Thai engineers and maintenance technicians",
+    "geographicArea": {
+     "@type": "Country",
+     "name": "Thailand"
+    }
+   },
+   "about": [
+    {
+     "@type": "Thing",
+     "name": "Centrifugal pump"
+    },
+    {
+     "@type": "Thing",
+     "name": "Net positive suction head"
+    }
+   ],
+   "image": [
+    "https://www.flowcore-waterpump.com/guru/img/pump-downhill-and-venting.jpg"
+   ],
+   "@id": "https://www.flowcore-waterpump.com/guru/pump-downhill-and-venting.html#article",
+   "url": "https://www.flowcore-waterpump.com/guru/pump-downhill-and-venting.html",
+   "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://www.flowcore-waterpump.com/guru/pump-downhill-and-venting.html"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "inLanguage": "th-TH",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "ทำไมการสูบจ่ายลงสู่ระดับต่ำกว่าจึงมีปัญหา Siphon Effect หลังหยุดปั๊ม และควรแก้อย่างไร",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "บทความระบุว่า Siphon Effect เป็น 1 ใน 2 กับดักที่ต้องระวัง เมื่อน้ำเต็มท่อ Static Head จะกลายเป็นค่าลบตามทฤษฎี Siphon Effect จึงช่วยดึงให้น้ำไหลได้เองจนถึงอัตราการไหลค่าหนึ่ง และหลังหยุดปั๊มน้ำอาจไหลผ่านปั๊มต่อไปยังท่อด้านส่งหากใช้ Swing Check Valve หรือ Ball Check Valve ทั่วไป ซึ่งเป็นสภาวะที่ต้องหลีกเลี่ยง แนวทางแก้ไขคือใช้ Actuator-Controlled Plug Valve หรือ Ball Valve แทน Check Valve เพื่อทำหน้าที่เป็น Isolation Valve ปิดกั้นการไหลทันทีที่หยุดปั๊ม หรือใช้ Controlled Closing Check Valve ร่วมกับ Surge Relief Valve"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "ระบบ Venting ที่ไม่สมบูรณ์ส่งผลต่อ Mechanical Seal และ Sealless Pump อย่างไร",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Gas Pocket ที่หลงเหลือใน Casing ไม่ได้ทำให้ Mechanical Seal พังทันทีในครั้งแรก แต่ทำให้ Seal Face เสียหายสะสมทุกครั้งที่ Start ในสภาพน้ำไม่เต็มห้องซีล และบทความยกตัวอย่างว่าหาก Mechanical Seal เสียทุกๆ 1 ปี ผู้ใช้อาจเข้าใจผิดว่ามีอายุการใช้งาน 1 ปี สำหรับ Sealless Pump การเดินเครื่องช่วงสั้นๆ โดย Vent ไม่สมบูรณ์ทำให้ Bearing ทำงานแบบ Run Dry โดย Carbon Graphite Bearings สึกหรออย่างรวดเร็ว และ SiC Bearings มีอุณหภูมิพุ่งสูงขึ้นจนเกิด Thermal Shock แตกหักเมื่อน้ำไหลเข้าเต็มภายหลัง"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "เกณฑ์เลือก Constant Speed Pump สำหรับระบบ Pumping Downhill มี 2 ข้ออะไรบ้าง",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "ต้องพิจารณา System Head Curves ทั้งเส้น Start-up/Priming Head และเส้น Operating Conditions โดย Pump ความเร็วรอบคงจะใช้ได้ก็ต่อเมื่อผ่านเงื่อนไข 2 ข้อ คือสามารถจ่ายอัตราไหลสำหรับการเติมท่อเริ่มต้นที่ Stationary Priming Head ได้ และสามารถรักษา Design Flow ที่ Operating Head ได้ หากไม่ผ่านเกณฑ์ทั้ง 2 ข้อ ต้องเลือกใช้ Variable Speed Pump"
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://www.flowcore-waterpump.com/index.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Pump Guru — Pumping Downhill: 2 กับดัก Siphon Effect และ Air Pocket ที่ต้องระวังก่อนเดินปั๊ม",
+     "item": "https://www.flowcore-waterpump.com/guru/pump-downhill-and-venting.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<!-- ai-layer:end -->
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="../index.html"><img src="../flowcore-logo.png" alt="FlowCore"></a>
+    <nav class="nav-links">
+      <a href="../index.html#products">ผลิตภัณฑ์</a>
+      <a href="../selector.html">โปรแกรมเลือกปั๊ม</a>
+      <a href="../tdh.html">คำนวณ TDH</a>
+      <a href="index.html">Pump Guru</a>
+      <a href="calculators.html">เครื่องมือคำนวณ</a>
+      <a href="../index.html#contact">ติดต่อ</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-ghost" href="../index.html#contact">ขอใบเสนอราคา</a>
+      <a class="btn btn-primary" href="../selector.html">เลือกปั๊ม</a>
+    </div>
+  </div>
+</header>
+
+<div class="art-hero"><div class="wrap">
+<div class="crumb"><a href="../index.html">หน้าแรก</a> › <a href="index.html">Pump Guru</a> › <a href="index.html#c-install">การติดตั้ง &amp; ระบบท่อ</a></div>
+<span class="eyebrow" style="margin-top:18px">การติดตั้ง &amp; ระบบท่อ</span>
+<h1>Pumping Downhill: 2 กับดัก Siphon Effect และ Air Pocket ที่ต้องระวังก่อนเดินปั๊ม</h1>
+<div class="art-meta">
+<span class="pill">การติดตั้ง &amp; ระบบท่อ</span>
+<span>อ่านประมาณ 13 นาที</span>
+<span>โดย ปฏิภาณ สุขเสงี่ยม</span>
+<span>ปรับปรุง 2026-12-19</span>
+</div>
+</div></div>
+
+<div class="wrap art-wrap">
+<article class="prose">
+<blockquote><strong>ข้อแนะนำการใช้งานและคำศัพท์เฉพาะ:</strong> เอกสารฉบับนี้คงคำศัพท์เฉพาะทางวิศวกรรม ชื่ออุปกรณ์ และศัพท์เทคนิคมาตรฐานเป็นภาษาอังกฤษแบบทับศัพท์ (เช่น <em>Negative Static Head</em>, <em>Siphon Effect</em>, <em>Air Release Valve (ARV)</em>, <em>VARV</em>, <em>Water Hammer</em>, <em>Gas Pocket</em>, <em>Mechanical Seal</em>, <em>Suction Line</em>) เพื่อให้ตรงกับคู่มืออ้างอิงต้นฉบับและใช้สื่อสารหน้างานได้อย่างแม่นยำ</blockquote>
+<p>สรุปเนื้อหาจากชุดคู่มือ <strong>Pump Handbook Series</strong> ในหัวข้อ <em>Pumping Downhill</em> (<em>Pump &amp; System Troubleshooting.pdf</em> หน้า 50–51) และ <em>Venting Pump Systems</em> (<em>CENTRIFUGAL PUMPS HANDBOOK.pdf</em> หน้า 44–45 รวมถึงแนวปฏิบัติเพิ่มเติมจาก <em>Pump Maintenance and Reliability.pdf</em>)</p>
+<hr>
+<h2 id="h-ส่วนที่-1-pumping-downhill-การสูบจ่ายลงสู่ระดับที่ต่ำกว่า">ส่วนที่ 1: Pumping Downhill (การสูบจ่ายลงสู่ระดับที่ต่ำกว่า)</h2>
+<h3>1. ลักษณะงานและการประยุกต์ใช้ (Applications)</h3>
+<p><strong>Downhill Pumping</strong> พบได้ในหลายรูปแบบของงานวิศวกรรมระบบท่อ ได้แก่:</p>
+<ul><li><strong>Ocean Outfalls:</strong> การสูบน้ำเสียที่บำบัดแล้ว (Effluent) ลงทะเลผ่านท่อส่งที่มีความยาวหลายไมล์ ซึ่ง Pump ต้องสร้างแรงดันเพื่อเอาชนะ <strong>Pipe Friction Loss</strong> ที่อัตราการไหลที่ต้องการ</li><li><strong>Commercial Building HVAC:</strong> ระบบ Heating และ Cooling แบบ <strong>Closed-Circulating System</strong> ซึ่งขนาด Pump ถูกออกแบบมาเพื่อชดเชย <strong>Friction Loss</strong> ในระบบ</li><li><strong>Raw Water &amp; Wastewater Pump Stations:</strong> ระบบที่ซับซ้อนกว่า โดยต้องสูบจากแหล่งน้ำข้ามจุดที่สูงกว่า (เช่น คันกั้นน้ำหรือ <strong>River Levee</strong>) แล้วจ่ายลงสู่ปลายทางที่ระดับต่ำกว่า ทำให้เกิดความแตกต่างระหว่าง <strong>Initial Priming Head</strong> (ช่วงเริ่มเดินเครื่อง) และ <strong>Operating Head</strong> (ช่วงเดินเครื่องปกติ)</li></ul>
+<hr>
+<h3>2. พฤติกรรมทางชลศาสตร์และปัญหาเมื่อหยุดเครื่อง</h3>
+<p>ในระบบภูมิประเทศที่มีเนินสูงและหุบเขา (Undulating Terrain) โดยมีจุดสูงสุดอยู่ที่ <strong>Point A</strong> และปลายทางที่ต่ำกว่าอยู่ที่ <strong>Point D</strong>:</p>
+<ul><li><strong>Start-up / Priming Head:</strong> ช่วงเริ่มเดินเครื่อง Pump ต้องเอาชนะ <strong>Static Head</strong> ณ จุดสูงสุด (Point A) ให้ได้ก่อน</li><li><strong>Operating Condition &amp; Siphon Effect:</strong> เมื่อน้ำเต็มท่อแล้ว <strong>Static Head</strong> จะกลายเป็น <strong>ค่าลบ (Negative Static Head)</strong> ตามทฤษฎี <strong>Siphon Effect</strong> จะช่วยดึงให้น้ำไหลได้เองจนถึงอัตราการไหลค่าหนึ่ง (\\(Q\\))</li><li><strong>ปัญหา Backflow / Gravity Flow หลังหยุด Pump:</strong> เนื่องจากปลายทาง (Point D) ต่ำกว่าแหล่งน้ำด้านดูด น้ำอาจไหลผ่าน Pump ที่หยุดทำงานแล้วต่อไปยังท่อด้านส่งได้ หากใช้ <strong>Swing Check Valve</strong> หรือ <strong>Ball Check Valve</strong> ทั่วไป (เป็นสภาวะที่ต้องหลีกเลี่ยง)</li><li><strong>แนวทางแก้ไข:</strong> ใช้ <strong>Actuator-Controlled Plug Valve</strong> หรือ <strong>Ball Valve</strong> แทน Check Valve เพื่อให้ทำหน้าที่เป็น <strong>Isolation Valve</strong> ปิดกั้นการไหลทันทีที่หยุด Pump หรือใช้ <strong>Controlled Closing Check Valve</strong> ร่วมกับ <strong>Surge Relief Valve</strong></li></ul>
+<hr>
+<h3>3. การไล่อากาศและการป้องกันท่อยุบตัว (ARVs &amp; VARVs)</h3>
+<div class="tblwrap"><table><thead><tr><th>อุปกรณ์</th><th>ตำแหน่งติดตั้ง</th><th>หน้าที่และหลักการออกแบบ</th></tr></thead><tbody><tr><td><strong>Air Release Valves (ARVs)</strong></td><td>จุดสูงของแนวท่อ (<strong>Points A, B, C</strong>)</td><td>• ระบายอากาศออกจากท่อระหว่าง <strong>Initial Filling</strong> และการเติมน้ำใหม่หลังระบายทิ้ง&lt;br&gt;• ระบาย <strong>Entrained Air</strong> ที่แยกตัวออกจากน้ำดิบหรือน้ำเสียระหว่างเดินเครื่องและลอยไปสะสมที่จุดสูง&lt;br&gt;• ต้องควบคุม <strong>Filling Flow Rate</strong> (ด้วย <strong>Discharge Throttling</strong> หรือ <strong>Variable Speed</strong>) ให้สอดคล้องกับขนาดท่อและความชัน เพื่อให้อากาศหนีออกได้ทัน</td></tr><tr><td><strong>Combination Vacuum &amp; Air Release Valves (VARVs)</strong></td><td>จุดสูงของแนวท่อ (<strong>Points A, B, C</strong>)</td><td>• เมื่อ Pump หยุดทำงานและวาล์วด้านส่งปิดขณะที่ปลายทาง Point D เปิดอยู่ น้ำจะไหลลงตามแรงโน้มถ่วง ทำให้เกิด <strong>Vacuum</strong> หรือ <strong>Vapor Cavity</strong> ในท่อ จนอาจเกิดความต่างของความดันที่เกินกว่า <strong>Collapse Threshold</strong> ของท่อ&lt;br&gt;• <strong>VARVs</strong> จะเปิดรับอากาศจากบรรยากาศเข้าสู่ท่อเพื่อลด Vacuum (ทำให้น้ำบางส่วนระบายออกที่ Point D) และระบายอากาศออกอีกครั้งเมื่อเริ่มเดินเครื่องใหม่&lt;br&gt;• <strong>ทางเลือกอื่น:</strong> ติดตั้งวาล์วควบคุมระยะไกล (<strong>Remotely Controlled Valve</strong>) ที่ Point D เพื่อปิดพร้อมกับการหยุด Pump</td></tr></tbody></table></div>
+<hr>
+<h3>4. Surge Pressure และเกณฑ์การเลือก Pump</h3>
+<ul><li><strong>Water Hammer &amp; Surge Analysis:</strong> การหยุดการไหลในระบบ Downhill Pumping อาจก่อให้เกิด <strong>Pressure Surges</strong> หรือ <strong>Water Hammer</strong> ที่รุนแรง จึงต้องออกแบบระบบลดแรงกระแทกทั้งกรณี <strong>Normal Shutdown</strong> และ <strong>Power Failure Shutdown</strong> (แนะนำให้ผู้เชี่ยวชาญเฉพาะทางทำการวิเคราะห์ระบบ)</li><li><strong>เกณฑ์การเลือก Constant Speed Pump:</strong> ต้องพิจารณา <strong>System Head Curves</strong> ทั้งเส้น <strong>Start-up/Priming Head</strong> และเส้น <strong>Operating Conditions</strong> โดย Pump ความเร็วรอบคงที่จะใช้ได้ก็ต่อเมื่อผ่านเงื่อนไขทั้ง 2 ข้อนี้:</li><li>สามารถจ่ายอัตราไหลสำหรับการเติมท่อเริ่มต้นที่ <strong>Stationary Priming Head</strong> ได้</li><li>สามารถรักษา <strong>Design Flow</strong> ที่ <strong>Operating Head</strong> ได้</li><li><em>หากไม่ผ่านเกณฑ์ทั้งสองข้อ ต้องเลือกใช้ <strong>Variable Speed Pump</strong></em></li></ul>
+<hr>
+<h2 id="h-ส่วนที่-2-ระบบ-venting-ใน-pump-systems">ส่วนที่ 2: ระบบ Venting ใน Pump Systems</h2>
+<h3>1. ทำไมระบบ Venting จึงมักถูกมองข้ามและเกิดความเสียหายแฝง?</h3>
+<p>เมื่อติดตั้ง <strong>Horizontal End-Suction Pump</strong> (หรือติดตั้งกลับหลังการซ่อมบำรุง) หากเปิด <strong>Suction Valve</strong> ในขณะที่ <strong>Discharge Valve</strong> ยังปิดอยู่หรือมีแรงดันต้านด้านส่ง น้ำจะไหลเข้าเติม Pump ได้เพียงแค่ระดับขอบบนของ <strong>Suction Pipe</strong> เท่านั้น เนื่องจากอากาศไม่มีทางออก จึงถูกอัดตัวเล็กน้อยตามแรงดันด้านดูดและหลงเหลือเป็น <strong>Gas Pocket</strong> ขนาดใหญ่ภายใน <strong>Casing</strong> (แม้ภายนอกจะดูเหมือนว่า Pump "Primed" แล้วก็ตาม)</p>
+<ul><li><strong>ผลกระทบต่อ Mechanical Seal:</strong> <strong>Gas Pocket</strong> ไม่ได้ทำให้พังทันทีในครั้งแรก แต่จะทำให้ <strong>Seal Face</strong> เกิดความเสียหายสะสมทุกครั้งที่ Start Pump ในสภาพที่น้ำไม่เต็มห้องซีล (เช่น หาก Mechanical Seal เสียทุกๆ 1 ปี ผู้ใช้งานมักเข้าใจว่ามีอายุการใช้งาน 1 ปี ทั้งที่ความจริงอาจพังทุกครั้งที่ Start หลังมีการระบายน้ำออกจากระบบ)</li><li><strong>ผลกระทบต่อ Sealless Pump:</strong> การเดินเครื่องเพียงช่วงสั้นๆ โดย Vent ไม่สมบูรณ์จะทำให้ <strong>Bearing</strong> ทำงานแบบแห้ง (<strong>Run Dry</strong>):</li><li><strong>Carbon Graphite Bearings:</strong> เกิดการสึกหรออย่างรวดเร็ว</li><li><strong>SiC (Silicon Carbide) Bearings:</strong> อุณหภูมิจะพุ่งสูงขึ้นอย่างรวดเร็ว และเมื่อ Vent จนน้ำไหลเข้าเต็มในภายหลัง จะเกิด <strong>Thermal Shock</strong> ทำให้วัสดุแข็งแต่เปราะอย่าง SiC แตกหัก และเศษคมของ Bearing จะสร้างความเสียหายต่อเนื่องต่อชิ้นส่วนภายใน Pump</li></ul>
+<hr>
+<h3>2. แนวทางการออกแบบเพื่อป้องกัน Gas Pocket</h3>
+<ol><li><strong>ระบบต้องสามารถ Vent ได้สมบูรณ์:</strong> จัดให้มี <strong>Vent Valve</strong> ในจุดที่สามารถปล่อยของเหลวหรือก๊าซออกสู่บรรยากาศได้อย่างปลอดภัย</li><li><strong>ห้ามมี High Points ใน Suction Line:</strong> แนวท่อด้านดูดต้องลาดเอียงขึ้นต่อเนื่องจากแหล่งจ่ายเข้าหา Pump หรือวางในแนวราบอย่างสมบูรณ์ และต้องใช้ <strong>Eccentric Reducer</strong> แบบ <strong>Flat Side Up</strong></li><li><em>หมายเหตุ:</em> ท่อดูดแนวยาวที่ออกแบบให้ราบอาจเกิด <strong>Local High Spots</strong> สูงกว่าปลายท่อหลายเท่าของขนาดท่อได้ จากความผิดพลาดขณะติดตั้งหรือการทรุดตัว/เลื่อนของ <strong>Pipe Supports</strong> ในภายหลัง หากหลีกเลี่ยง High Spot ไม่ได้ ต้องต่อท่อ Vent จากจุดนั้นกลับไปยัง <strong>Vapor Space</strong> ของ <strong>Supply Vessel</strong></li><li><strong>ข้อควรระวังในการเจาะรู Check Valve Flapper:</strong> ในระบบที่มีแรงดันค้างด้านส่งตลอดเวลา (<strong>Pressurized Discharge System</strong>) แม้ขณะ Pump หยุดทำงาน ผู้ใช้งานบางรายเลือกเจาะรูเล็กๆ ที่ <strong>Check Valve Flapper</strong> เพื่อช่วย Vent แต่เทคนิคนี้ <strong>ไม่เหมาะกับกลยุทธ์การทำงานทั่วไปส่วนใหญ่</strong></li><li><strong>ข้อควรระวังกรณี Air Pocket ในท่อดูดและขณะ Pump กำลังหมุน:</strong></li><li>Air Pocket ที่ค้างในท่อดูดภายใต้สภาวะ <strong>Partial Vacuum</strong> จะขยายตัวและลดพื้นที่หน้าตัดการไหล ทำให้ Pump ขาดน้ำ (<strong>Starving</strong>) หรือสูญเสีย Prime</li><li><strong>ห้ามเปิด Vent Valve บน Volute ขณะ Pump กำลังเดินเครื่อง</strong> เพราะน้ำที่หนักกว่าจะถูกเหวี่ยงออกไปที่ขอบนอก ส่วนอากาศจะถูกกักอยู่บริเวณศูนย์กลางของ <strong>Impeller</strong> หากสงสัยว่ามีอากาศค้างให้ <strong>หยุด Pump -&gt; เปิดและปิด Vent Valve -&gt; Start Pump ใหม่ทันที</strong></li></ol>
+<hr>
+<h3>3. ขั้นตอนการ Vent สำหรับระบบที่ไล่อากาศยาก (Hard-to-Vent Systems)</h3>
+<p><em>(อ้างอิงขั้นตอนโดย Michael D. Smith, พฤศจิกายน 1993 — ใช้ในกรณีที่ Pump ว่างเปล่า และทั้ง Suction Valve และ Discharge Valve ปิดอยู่)</em></p>
+<ol><li><strong>Open Suction Valve:</strong> เปิดวาล์วด้านดูด (น้ำจะไหลเข้าเติมใน Pump บางส่วน)</li><li><strong>Close Suction Valve:</strong> ปิดวาล์วด้านดูด</li><li><strong>Open Discharge Valve:</strong> เปิดวาล์วด้านส่ง (เมื่อความดันปรับสมดุลเท่ากัน อากาศที่ค้างอยู่จะลอยตัวขึ้นไปใน <strong>Discharge Piping</strong>)</li><li><strong>Open Suction Valve:</strong> เปิดวาล์วด้านดูดอีกครั้ง (เพื่อให้น้ำเข้าแทนที่จนเต็มสมบูรณ์)</li><li><strong>Start Pump:</strong> เริ่มเดินเครื่อง</li></ol>
+<h2 id="h-คำถามที่พบบ่อย">คำถามที่พบบ่อย</h2>
+<h3>ทำไมการสูบจ่ายลงสู่ระดับต่ำกว่าจึงมีปัญหา Siphon Effect หลังหยุดปั๊ม และควรแก้อย่างไร</h3>
+<p>บทความระบุว่า Siphon Effect เป็น 1 ใน 2 กับดักที่ต้องระวัง เมื่อน้ำเต็มท่อ Static Head จะกลายเป็นค่าลบตามทฤษฎี Siphon Effect จึงช่วยดึงให้น้ำไหลได้เองจนถึงอัตราการไหลค่าหนึ่ง และหลังหยุดปั๊มน้ำอาจไหลผ่านปั๊มต่อไปยังท่อด้านส่งหากใช้ Swing Check Valve หรือ Ball Check Valve ทั่วไป ซึ่งเป็นสภาวะที่ต้องหลีกเลี่ยง แนวทางแก้ไขคือใช้ Actuator-Controlled Plug Valve หรือ Ball Valve แทน Check Valve เพื่อทำหน้าที่เป็น Isolation Valve ปิดกั้นการไหลทันทีที่หยุดปั๊ม หรือใช้ Controlled Closing Check Valve ร่วมกับ Surge Relief Valve</p>
+<h3>ระบบ Venting ที่ไม่สมบูรณ์ส่งผลต่อ Mechanical Seal และ Sealless Pump อย่างไร</h3>
+<p>Gas Pocket ที่หลงเหลือใน Casing ไม่ได้ทำให้ Mechanical Seal พังทันทีในครั้งแรก แต่ทำให้ Seal Face เสียหายสะสมทุกครั้งที่ Start ในสภาพน้ำไม่เต็มห้องซีล และบทความยกตัวอย่างว่าหาก Mechanical Seal เสียทุกๆ 1 ปี ผู้ใช้อาจเข้าใจผิดว่ามีอายุการใช้งาน 1 ปี สำหรับ Sealless Pump การเดินเครื่องช่วงสั้นๆ โดย Vent ไม่สมบูรณ์ทำให้ Bearing ทำงานแบบ Run Dry โดย Carbon Graphite Bearings สึกหรออย่างรวดเร็ว และ SiC Bearings มีอุณหภูมิพุ่งสูงขึ้นจนเกิด Thermal Shock แตกหักเมื่อน้ำไหลเข้าเต็มภายหลัง</p>
+<h3>เกณฑ์เลือก Constant Speed Pump สำหรับระบบ Pumping Downhill มี 2 ข้ออะไรบ้าง</h3>
+<p>ต้องพิจารณา System Head Curves ทั้งเส้น Start-up/Priming Head และเส้น Operating Conditions โดย Pump ความเร็วรอบคงจะใช้ได้ก็ต่อเมื่อผ่านเงื่อนไข 2 ข้อ คือสามารถจ่ายอัตราไหลสำหรับการเติมท่อเริ่มต้นที่ Stationary Priming Head ได้ และสามารถรักษา Design Flow ที่ Operating Head ได้ หากไม่ผ่านเกณฑ์ทั้ง 2 ข้อ ต้องเลือกใช้ Variable Speed Pump</p>
+<figure class="poster"><a href="img/pump-downhill-and-venting.jpg" target="_blank" rel="noopener"><img src="img/pump-downhill-and-venting.jpg" alt="โปสเตอร์สรุป: Pumping Downhill: 2 กับดัก Siphon Effect และ Air Pocket ที่ต้องระวังก่อนเดินปั๊ม" loading="lazy"></a><figcaption>โปสเตอร์สรุปบทความ — คลิกเพื่อเปิดรูปเต็ม</figcaption></figure>
+<!-- /prose -->
+<div class="authorbox">
+<div class="av">ป</div>
+<div>
+<h4>ปฏิภาณ สุขเสงี่ยม</h4>
+<p>Product Manager — EPS, Siamraj Public Company Limited — เขียนจากงานเลือกปั๊มและแก้ปัญหาหน้างานจริง</p>
+</div></div>
+<div class="cta-art">
+<h3>ให้ทีมวิศวกรช่วยตรวจระบบคุณไหม</h3>
+<p>ส่งข้อมูลท่อดูด ระดับน้ำ และอัตราการไหลมาให้ทีมวิศวกร FlowCore ตรวจ NPSH กับจุดทำงานให้ — ตอบกลับภายในวันทำการ</p>
+<a class="btn-art" href="../index.html#contact">ขอใบเสนอราคา</a>
+<a class="alt" href="../selector.html">ลองเลือกปั๊มเอง</a>
+</div>
+<div class="tags"><span>Pumping Downhill</span><span>Air Release Valve</span><span>Siphon Effect</span><span>Negative Static Head</span><span>Water Hammer</span><span>Check Valve</span><span>Venting</span><span>การติดตั้ง &amp; ระบบท่อ</span></div>
+</article>
+<aside class="toc"><b>ในบทความนี้</b><a href="#h-ส่วนที่-1-pumping-downhill-การสูบจ่ายลงสู่ระดับที่ต่ำกว่า">ส่วนที่ 1: Pumping Downhill (การสูบจ่ายลงสู่ระดับที่ต่ำกว่า)</a><a href="#h-ส่วนที่-2-ระบบ-venting-ใน-pump-systems">ส่วนที่ 2: ระบบ Venting ใน Pump Systems</a><a href="#h-คำถามที่พบบ่อย">คำถามที่พบบ่อย</a><div class="peers"><b>บทความในหมวดเดียวกัน</b><a href="pump-installation-alignment.html">ติดตั้ง Centrifugal Pump ให้อยู่ตัว: ฐานรองรับ ท่อ และการตั้งศูนย์เพลา</a><a href="coupling-shaft-fit-balancing.html">Coupling, Shaft Fit และ Dynamic Balancing: จุดที่ทำให้ปั๊มสั่นและพังซ้ำ</a><a href="pump-inlet-piping-and-vertical-intakes.html">วาง Inlet Piping 5 กฎ ลด Air Pocket ในปั๊มหอยโข่ง</a><a href="pump-parallel-and-series.html">ต่อ Pump แบบ Parallel หรือ Series: ทำไม 1+1 ไม่เท่ากับ 2</a></div></aside>
+</div>
+<section class="related"><div class="wrap"><h2>บทความที่เกี่ยวข้อง</h2><div class="rel-grid"><a class="relcard" href="coupling-shaft-fit-balancing.html"><span>การติดตั้ง &amp; ระบบท่อ</span><b>Coupling, Shaft Fit และ Dynamic Balancing: จุดที่ทำให้ปั๊มสั่นและพังซ้ำ</b></a><a class="relcard" href="pump-inlet-piping-and-vertical-intakes.html"><span>การติดตั้ง &amp; ระบบท่อ</span><b>วาง Inlet Piping 5 กฎ ลด Air Pocket ในปั๊มหอยโข่ง</b></a><a class="relcard" href="pump-installation-alignment.html"><span>การติดตั้ง &amp; ระบบท่อ</span><b>ติดตั้ง Centrifugal Pump ให้อยู่ตัว: ฐานรองรับ ท่อ และการตั้งศูนย์เพลา</b></a></div></div></section>
+
+<footer>
+  <div class="wrap">
+    <div class="fbottom" style="border-top:1px solid var(--line);margin-top:40px;padding:22px 0;font-size:13px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px">
+      <span>© 2026 Siamraj Public Company Limited · FlowCore</span>
+      <span>ตัวเลขเส้นโค้งอ้างอิงจากผลทดสอบผู้ผลิต · ควรยืนยันด้วยโปรแกรมเลือกปั๊ม</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

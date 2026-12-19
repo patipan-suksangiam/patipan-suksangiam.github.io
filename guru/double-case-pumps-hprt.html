@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ปั๊ม Double-Case กับ HPRT: รับแรงดัน 4,000 psi และกู้คืนพลังงานอย่างไร | Pump Guru — FlowCore</title>
+<meta name="description" content="เจาะหลักการออกแบบ Double-Case Pumps (Barrel-Type) ที่แยก Inner Case กับ Outer Barrel เพื่อรับแรงดันสูงถึง 4,000 psi และอุณหภูมิ 800°F พร้อมเปรียบเทียบข้อจำกัดปั๊ม Single-Case ที่ 400°F/500 psi และอธิบายการประยุกต์ใช้ HPRT กู้คืนพลังงานจากของไหลความดันสูง">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+<style>
+.art-hero{padding:44px 0 8px;background:linear-gradient(180deg,#F4F7F9 0%,#fff 100%);border-bottom:1px solid var(--line)}
+.art-hero .eyebrow{display:inline-block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--aqua);font-weight:600;margin-bottom:12px}
+.art-hero h1{font-size:clamp(26px,3.4vw,40px);line-height:1.28;max-width:900px;color:var(--navy)}
+.art-meta{display:flex;flex-wrap:wrap;gap:18px;margin-top:18px;font-size:13px;color:var(--muted)}
+.art-meta .pill{background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-weight:600;color:var(--navy)}
+.crumb{font-size:13px;color:var(--muted);padding:16px 0 0}
+.crumb a{color:var(--blue)}
+.art-wrap{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:48px;padding:36px 0 64px;align-items:start}
+@media(max-width:900px){.art-wrap{grid-template-columns:1fr;gap:24px} aside.toc{display:none}}
+article.prose{min-width:0;max-width:760px;font-size:16.5px}
+article.prose h2{margin:38px 0 14px;font-size:clamp(20px,2.2vw,26px);line-height:1.35;color:var(--navy);scroll-margin-top:90px}
+article.prose h3{margin:26px 0 10px;font-size:18px;color:var(--navy)}
+article.prose p{margin:0 0 16px}
+article.prose>p:first-of-type{font-size:17.5px;background:#F4F7F9;border-left:3px solid var(--aqua);padding:16px 20px;border-radius:0 4px 4px 0}
+article.prose ul,article.prose ol{margin:0 0 18px 22px}
+article.prose li{margin-bottom:8px}
+article.prose blockquote{margin:0 0 18px;padding:12px 18px;border-left:3px solid var(--blue-brand);background:#F4F7F9;color:#33475a}
+article.prose code{font-family:"IBM Plex Mono",monospace;font-size:.92em;background:#EEF3F7;padding:1px 6px;border-radius:3px}
+article.prose pre{background:#0F2233;color:#E8F0F6;padding:16px;border-radius:5px;overflow-x:auto;margin:0 0 18px}
+article.prose pre code{background:none;color:inherit;padding:0}
+.tblwrap{overflow-x:auto;max-width:100%;margin:0 0 22px;border:1px solid var(--line);border-radius:5px}
+article.prose table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:420px}
+article.prose th{background:var(--navy);color:#fff;text-align:left;padding:10px 14px;font-weight:600}
+article.prose td{padding:9px 14px;border-top:1px solid var(--line)}
+article.prose tbody tr:nth-child(even){background:#FAFCFD}
+aside.toc{position:sticky;top:96px;font-size:13.5px;border-left:1px solid var(--line);padding-left:18px}
+aside.toc b{display:block;margin-bottom:10px;color:var(--navy);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+aside.toc a{display:block;padding:5px 0;color:var(--muted);line-height:1.45;border-left:2px solid transparent;padding-left:10px;margin-left:-12px}
+aside.toc a:hover{color:var(--blue);border-left-color:var(--aqua)}
+.authorbox{margin:40px 0 0;padding:20px;border:1px solid var(--line);border-radius:6px;background:#fff;display:flex;gap:16px;align-items:flex-start}
+.authorbox .av{flex:0 0 52px;height:52px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:18px}
+.authorbox h4{font-size:15px;color:var(--navy);margin-bottom:4px}
+.authorbox p{font-size:13.5px;color:var(--muted);margin:0}
+.cta-art{margin:36px 0 0;padding:26px;border-radius:6px;background:var(--navy);color:#fff}
+.cta-art h3{color:#fff;margin:0 0 8px;font-size:20px}
+.cta-art p{color:#C9D6E2;font-size:14.5px;margin:0 0 16px}
+.cta-art .btn-art{display:inline-flex;align-items:center;height:42px;padding:0 20px;border-radius:4px;background:var(--aqua);color:#fff;font-weight:600;font-size:14.5px;margin-right:10px}
+.cta-art a.alt{color:#fff;text-decoration:underline;font-size:14.5px}
+.tags{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-size:12.5px;background:#EEF3F7;color:#33475a;border-radius:999px;padding:4px 12px}
+.art-band{background:#EEF3F7;border-bottom:1px solid var(--line);overflow:hidden}
+.art-band img{display:block;width:100%;height:clamp(190px,26vw,360px);object-fit:cover;object-position:center 18%}
+.poster{margin:40px 0 0;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fff}
+.poster img{display:block;width:100%;height:auto}
+.poster figcaption{font-size:13px;color:var(--muted);padding:10px 14px;border-top:1px solid var(--line);background:#FAFCFD}
+.fig{margin:0 0 22px}
+.fig img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:5px}
+.fig figcaption{font-size:13px;color:var(--muted);padding-top:8px}
+.peers{margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+.peers b{display:block;margin-bottom:8px;color:var(--navy);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.peers a{display:block;padding:4px 0;color:var(--muted);font-size:13px;line-height:1.45}
+.peers a:hover{color:var(--blue)}
+.related{padding:26px 0 10px;border-top:1px solid var(--line)}
+.related h2{font-size:clamp(19px,2.2vw,24px);color:var(--navy);margin:28px 0 16px}
+.rel-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.relcard{display:block;border:1px solid var(--line);border-radius:6px;background:#fff;padding:16px 18px;transition:border-color .18s,box-shadow .18s}
+.relcard span{display:block;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--aqua);font-weight:600;margin-bottom:6px}
+.relcard b{display:block;font-size:15px;line-height:1.45;color:var(--navy);font-weight:600}
+.relcard:hover{border-color:var(--blue-brand);box-shadow:0 6px 20px rgba(16,28,46,.08)}
+@media(max-width:640px){.rel-grid{grid-template-columns:1fr}}
+</style>
+<!-- calc-assets -->
+<!-- ai-layer:start (generated by scripts/build_ai_layer.py) -->
+<!-- AI/LLM layer: llms.txt · llms-full.txt · md/ · JSON-LD -->
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta name="author" content="Siamraj Public Company Limited">
+<link rel="alternate" type="text/markdown" href="../md/guru/double-case-pumps-hprt.md">
+<link rel="canonical" href="https://www.flowcore-waterpump.com/guru/double-case-pumps-hprt.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="FlowCore — Siamraj PLC">
+<meta property="og:title" content="ปั๊ม Double-Case กับ HPRT: รับแรงดัน 4,000 psi และกู้คืนพลังงานอย่างไร | Pump Guru — FlowCore">
+<meta property="og:description" content="เจาะหลักการออกแบบ Double-Case Pumps (Barrel-Type) ที่แยก Inner Case กับ Outer Barrel เพื่อรับแรงดันสูงถึง 4,000 psi และอุณหภูมิ 800°F พร้อมเปรียบเทียบข้อจำกัดปั๊ม Single-Case ที่ 400°F/500 psi และอธิบายการประยุกต์ใช้ HPRT กู้คืนพลังงานจากของไหลความดันสูง">
+<meta property="og:url" content="https://www.flowcore-waterpump.com/guru/double-case-pumps-hprt.html">
+<meta property="og:image" content="https://www.flowcore-waterpump.com/guru/img/double-case-pumps-hprt.jpg">
+<meta name="twitter:image" content="https://www.flowcore-waterpump.com/guru/img/double-case-pumps-hprt.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ปั๊ม Double-Case กับ HPRT: รับแรงดัน 4,000 psi และกู้คืนพลังงานอย่างไร | Pump Guru — FlowCore">
+<meta name="twitter:description" content="เจาะหลักการออกแบบ Double-Case Pumps (Barrel-Type) ที่แยก Inner Case กับ Outer Barrel เพื่อรับแรงดันสูงถึง 4,000 psi และอุณหภูมิ 800°F พร้อมเปรียบเทียบข้อจำกัดปั๊ม Single-Case ที่ 400°F/500 psi และอธิบายการประยุกต์ใช้ HPRT กู้คืนพลังงานจากของไหลความดันสูง">
+<link rel="alternate" type="application/rss+xml" title="Pump Guru — FlowCore" href="https://www.flowcore-waterpump.com/feed.xml">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://www.flowcore-waterpump.com/#organization",
+   "name": "Siamraj Public Company Limited",
+   "alternateName": "FlowCore",
+   "email": "pump@siamrajplc.com",
+   "telephone": "02 743 5010",
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "289/9 Moo 10, Old Rain Way Road, Samrong, Phrapradaeng, Samutprakarn 10130",
+    "addressLocality": "Samut Prakan",
+    "addressCountry": "TH"
+   },
+   "contactPoint": {
+    "@type": "ContactPoint",
+    "telephone": "+66 2743 5010",
+    "contactType": "customer service",
+    "areaServed": "TH",
+    "availableLanguage": [
+     "th",
+     "en"
+    ]
+   },
+   "sameAs": [
+    "https://www.siamrajpump.com/",
+    "https://www.siamrajplc.com/",
+    "https://line.me/R/ti/p/@922hjfkh"
+   ],
+   "url": "https://www.flowcore-waterpump.com/"
+  },
+  {
+   "@type": "BlogPosting",
+   "headline": "ปั๊ม Double-Case กับ HPRT: รับแรงดัน 4,000 psi และกู้คืนพลังงานอย่างไร",
+   "description": "เจาะหลักการออกแบบ Double-Case Pumps (Barrel-Type) ที่แยก Inner Case กับ Outer Barrel เพื่อรับแรงดันสูงถึง 4,000 psi และอุณหภูมิ 800°F พร้อมเปรียบเทียบข้อจำกัดปั๊ม Single-Case ที่ 400°F/500 psi และอธิบายการประยุกต์ใช้ HPRT กู้คืนพลังงานจากของไหลความดันสูง",
+   "inLanguage": "th-TH",
+   "datePublished": "2026-12-19",
+   "dateModified": "2026-12-19",
+   "author": {
+    "@type": "Person",
+    "name": "ปฏิภาณ สุขเสงี่ยม",
+    "jobTitle": "Product Manager — EPS, Siamraj Public Company Limited",
+    "worksFor": {
+     "@id": "https://www.flowcore-waterpump.com/#organization"
+    }
+   },
+   "publisher": {
+    "@id": "https://www.flowcore-waterpump.com/#organization"
+   },
+   "articleSection": "เลือกปั๊ม & Hydraulics",
+   "keywords": "ปั๊ม Double-Case รับความดันและอุณหภูมิสูงกว่าปั๊ม Single-Case ได้อย่างไร",
+   "isPartOf": {
+    "@id": "https://www.flowcore-waterpump.com/guru/#blog"
+   },
+   "audience": {
+    "@type": "Audience",
+    "audienceType": "Thai engineers and maintenance technicians",
+    "geographicArea": {
+     "@type": "Country",
+     "name": "Thailand"
+    }
+   },
+   "about": [
+    {
+     "@type": "Thing",
+     "name": "Centrifugal pump"
+    },
+    {
+     "@type": "Thing",
+     "name": "Net positive suction head"
+    }
+   ],
+   "image": [
+    "https://www.flowcore-waterpump.com/guru/img/double-case-pumps-hprt.jpg"
+   ],
+   "@id": "https://www.flowcore-waterpump.com/guru/double-case-pumps-hprt.html#article",
+   "url": "https://www.flowcore-waterpump.com/guru/double-case-pumps-hprt.html",
+   "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://www.flowcore-waterpump.com/guru/double-case-pumps-hprt.html"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "inLanguage": "th-TH",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "ปั๊ม Double-Case ถูกนำมาใช้เมื่อใด เมื่อเทียบกับขีดจำกัดของปั๊มแบบเรือนเดี่ยว",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "ตามเกณฑ์ในบทที่ 12 ปั๊มหลายใบพัดแบบแบ่งครึ่งตามแนวนอนมีขีดจำกัดอุณหภูมิใช้งานที่ 400°F และอาจออกแบบรับความดันด้านจ่ายได้สูงถึง 4,000 psi แต่ผู้ใช้มักจำกัดต่ำกว่านั้น ส่วนปั๊มกระบวนการแบบแบ่งครึ่งตามแนวรัศมีทนอุณหภูมิได้ถึง 800°F แต่ถูกจำกัดความดันด้านจ่ายที่ 500 psi สำหรับรุ่น Single-Stage Double-Suction และ 1,000 psi สำหรับรุ่น Two-Stage ดังนั้นเมื่อระบบต้องการความดันหรืออุณหภูมิเหนือขอบเขตเหล่านี้ ปั๊มแบบ Double-Case จึงเป็นทางเลือกหลักที่จำเป็น"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Inner Case Assembly กับ Outer Barrel แบ่งหน้าที่กันอย่างไร",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "สถาปัตยกรรม Double-Case แยกหน้าที่ทางชลศาสตร์และหน้าที่รับความดันออกจากกันผ่านเรือนปั๊ม 2 ชั้น โดย Inner Case Assembly ทำหน้าที่ขึ้นรูปทางเดินของไหลที่ซับซ้อนและไม่จำเป็นต้องรับความดันต่างภายนอกมากนัก จึงใช้โบลต์ยึดประกอบเพียงเล็กน้อย ส่วน Outer Barrel ถูกออกแบบเป็นภาชนะรับความดันแบบไม่มีไฟเผาตามมาตรฐานอุตสาหกรรมเพื่อทำหน้าที่เป็นขอบเขตความดันหลักของของไหลที่สูบ"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Waterflood Pumps มีสมรรถนะและสภาวะการทำงานอย่างไร",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Waterflood Pumps ใช้สูบอัดน้ำเข้าแหล่งน้ำมันที่อัตราไหลสูงสุด 5,000 gpm และสร้าง Differential Head ได้สูงถึง 11,000 ft รวมถึงความดันด้านจ่ายสูงถึง 8,000 psi เมื่อเดินเครื่องแบบ 2 ปั๊มต่ออนุกรมกัน บทความระบุว่าการใช้งานนี้อยู่ในกลุ่มงานหลักของปั๊มแบบ Double-Case ในอุตสาหกรรมหนัก"
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://www.flowcore-waterpump.com/index.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Pump Guru — ปั๊ม Double-Case กับ HPRT: รับแรงดัน 4,000 psi และกู้คืนพลังงานอย่างไร",
+     "item": "https://www.flowcore-waterpump.com/guru/double-case-pumps-hprt.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<!-- ai-layer:end -->
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="../index.html"><img src="../flowcore-logo.png" alt="FlowCore"></a>
+    <nav class="nav-links">
+      <a href="../index.html#products">ผลิตภัณฑ์</a>
+      <a href="../selector.html">โปรแกรมเลือกปั๊ม</a>
+      <a href="../tdh.html">คำนวณ TDH</a>
+      <a href="index.html">Pump Guru</a>
+      <a href="calculators.html">เครื่องมือคำนวณ</a>
+      <a href="../index.html#contact">ติดต่อ</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-ghost" href="../index.html#contact">ขอใบเสนอราคา</a>
+      <a class="btn btn-primary" href="../selector.html">เลือกปั๊ม</a>
+    </div>
+  </div>
+</header>
+
+<div class="art-hero"><div class="wrap">
+<div class="crumb"><a href="../index.html">หน้าแรก</a> › <a href="index.html">Pump Guru</a> › <a href="index.html#c-sizing">เลือกปั๊ม &amp; Hydraulics</a></div>
+<span class="eyebrow" style="margin-top:18px">เลือกปั๊ม &amp; Hydraulics</span>
+<h1>ปั๊ม Double-Case กับ HPRT: รับแรงดัน 4,000 psi และกู้คืนพลังงานอย่างไร</h1>
+<div class="art-meta">
+<span class="pill">เลือกปั๊ม &amp; Hydraulics</span>
+<span>อ่านประมาณ 37 นาที</span>
+<span>โดย ปฏิภาณ สุขเสงี่ยม</span>
+<span>ปรับปรุง 2026-12-19</span>
+</div>
+</div></div>
+
+<div class="wrap art-wrap">
+<article class="prose">
+<p>ในระบบอุตสาหกรรมหนักอย่างโรงไฟฟ้าพลังความร้อน โรงกลั่นน้ำมัน และกระบวนการปิโตรเคมี เครื่องจักรกลหมุนต้องทำงานภายใต้สภาวะความดันและอุณหภูมิที่สูงเกินกว่าขีดความสามารถของปั๊มโครงสร้างเดี่ยวทั่วไป บทความทางเทคนิคนี้สังเคราะห์หลักการออกแบบและการประยุกต์ใช้งานจากบทที่ 12 และบทที่ 14 ของหนังสือ <em>Centrifugal Pumps: Design and Application</em> เพื่อวางกรอบความเข้าใจเชิงวิศวกรรมตั้งแต่สถาปัตยกรรมเรือนปั๊มสองชั้น (Double-Case หรือ Barrel-Type Pumps) กลไกการสมดุลแรงไฮดรอลิก การวิเคราะห์พลศาสตร์โรเตอร์ (Rotordynamics) และการเปรียบเทียบเรือนปั๊มแบบ Diffuser กับ Volute ไปจนถึงการนำหลักการเดียวกันมาประยุกต์ใช้ในทิศทางย้อนกลับเพื่อกู้คืนพลังงานจากของไหลความดันสูงด้วยเทคโนโลยี Hydraulic Power Recovery Turbines (HPRT)</p>
+<hr>
+<h2 id="h-1-สถาปัตยกรรม-barrel-type-double-case-pumps-สำหรับสภาวะความด">1. สถาปัตยกรรม Barrel-Type (Double-Case Pumps) สำหรับสภาวะความดันและอุณหภูมิสูง</h2>
+<h3>1.1 ขีดจำกัดทางความร้อนและความดันที่ผลักดันสู่โครงสร้างสองชั้น</h3>
+<p>ปั๊มแบบ Double-Case หรือที่รู้จักกันในชื่อ Double-Casing, Barrel-Case หรือ Barrel-Type Pumps ถูกพัฒนาขึ้นเพื่อรองรับสภาวะอุณหภูมิและความดันที่สูงกว่าขีดจำกัดของปั๊มหลายใบพัดแบบเรือนเดี่ยว (Single-Case) และปั๊มกระบวนการแบบแบ่งครึ่งตามแนวรัศมี (Radially Split Process Pumps) ตามเกณฑ์การใช้งานในบทที่ 12 ปั๊มหลายใบพัดแบบแบ่งครึ่งตามแนวนอน (Horizontally Split Multi-Stage Pumps) มีขีดจำกัดอุณหภูมิใช้งานอยู่ที่ 400°F และแม้จะสามารถออกแบบให้รับความดันด้านจ่ายได้สูงถึง 4,000 psi แต่ข้อกำหนดของผู้ใช้งานมักจำกัดความดันใช้งานให้ต่ำกว่านั้น ส่วนปั๊มกระบวนการแบบแบ่งครึ่งตามแนวรัศมีสามารถทนอุณหภูมิได้ถึง 800°F แต่ถูกจำกัดความดันด้านจ่ายไว้ที่ 500 psi สำหรับรุ่น Single-Stage Double-Suction และ 1,000 psi สำหรับรุ่น Two-Stage ดังนั้น เมื่อระบบต้องการความดันหรืออุณหภูมิที่เหนือกว่าขอบเขตเหล่านี้ ปั๊มแบบ Double-Case จึงเป็นทางเลือกหลักที่จำเป็น</p>
+<p>หัวใจของสถาปัตยกรรมแบบ Double-Case คือการแยกหน้าที่ทางชลศาสตร์และหน้าที่รับความดันออกจากกันผ่านโครงสร้างเรือนปั๊ม 2 ชั้น ชั้นในคือ <strong>Inner Case Assembly</strong> ซึ่งทำหน้าที่ขึ้นรูปทางเดินของไหลที่ซับซ้อน (Stationary Hydraulic Passages) โดยตัวเรือนชั้นในนี้ไม่จำเป็นต้องรับความดันต่างภายนอกมากนัก ทำให้ใช้โบลต์ยึดประกอบเพียงเล็กน้อย ส่วนชั้นนอกคือ <strong>Outer Barrel</strong> ซึ่งถูกออกแบบให้ทำหน้าที่เป็นภาชนะรับความดันแบบไม่มีไฟเผา (Unfired Pressure Vessel) ตามมาตรฐานอุตสาหกรรมเพื่อทำหน้าที่เป็นขอบเขตความดันหลัก (Pressure Boundary) ของของไหลที่สูบ</p>
+<h3>1.2 การประยุกต์ใช้งานหลักในอุตสาหกรรมหนัก</h3>
+<p>ความสามารถในการกักเก็บความดันสูงและการแยกชุดไส้ในออกจากท่อหลักทำให้ปั๊มแบบ Double-Case ถูกนำไปใช้งานในจุดวิกฤตของโรงงานอุตสาหกรรมหลายประเภท ตารางด้านล่างนี้สรุปขอบเขตการใช้งานและโจทย์ทางวิศวกรรมของงานหลักทั้ง 4 ประเภทตามที่ระบุไว้ในบทที่ 12</p>
+<div class="tblwrap"><table><thead><tr><th>ประเภทการใช้งาน</th><th>สภาวะการทำงานและสมรรถนะ</th><th>ความท้าทายทางวิศวกรรมที่สำคัญ</th></tr></thead><tbody><tr><td><strong>Boiler Feed Pumps</strong></td><td>ใช้ป้อนน้ำเข้าหม้อไอน้ำในโรงไฟฟ้าพลังความร้อนฟอสซิล</td><td>ต้องผสานประสิทธิภาพสูงเข้ากับความเชื่อถือได้สูงสุด ความเสียหายจนต้องหยุดเดินเครื่องในสหรัฐอเมริกาเมื่อปี 1981 สร้างมูลค่าความสูญเสียเฉพาะค่าไฟฟ้าทดแทนสูงกว่า 408 ล้านดอลลาร์สหรัฐ</td></tr><tr><td><strong>Refinery Charge Pumps</strong></td><td>สูบของเหลวไวไฟและมักเป็นพิษที่อุณหภูมิและความดันสูงมาก</td><td>ความหนืดของวัตถุดิบตั้งต้น (Feedstock) มีความผันแปรสูง และอาจมีอนุภาคกัดกร่อนปะปน จึงต้องออกแบบให้ทนทานควบคู่กับประสิทธิภาพที่ดี</td></tr><tr><td><strong>Waterflood Pumps</strong></td><td>สูบอัดน้ำเข้าแหล่งน้ำมันที่อัตราไหลสูงสุด 5,000 gpm</td><td>สร้าง Differential Head ได้สูงถึง 11,000 ft และความดันด้านจ่ายสูงถึง 8,000 psi เมื่อเดินเครื่องแบบ 2 ปั๊มต่ออนุกรมกัน</td></tr><tr><td><strong>Pipeline Pumps</strong></td><td>ใช้เฉพาะงานที่ความดันสูงเป็นพิเศษ</td><td>รองรับไฮโดรคาร์บอนที่มีความดันไอสูงมาก (โดยทั่วไปสูงกว่า 200 psi) ไฮโดรคาร์บอนใกล้จุดวิกฤตยิ่งยวด (Supercritical) หรือคอนเดนเสทนอกชายฝั่ง</td></tr></tbody></table></div>
+<h3>1.3 รายละเอียดการออกแบบเชิงกลและความทนทานต่อสภาวะวิกฤต</h3>
+<p>นอกจากการแยกโครงสร้างเรือนปั๊มแล้ว ปั๊มแบบ Double-Case ยังอาศัยรายละเอียดการออกแบบเฉพาะทางเพื่อให้บำรุงรักษาได้รวดเร็วและทนทานต่อความร้อนและสารกัดกร่อน ดังนี้</p>
+<ol><li><strong>ชุดไส้ในแบบถอดได้ (Removable Inner Case Subassembly):</strong> ปั๊มรุ่นใหม่มีชุดเรือนชั้นในและโรเตอร์แยกเป็นตลับ (Cartridge Pull-out Design) ซึ่งสามารถถอดออกจากฝาปิดด้านนอก (Outboard Cover) ได้โดยไม่ต้องรบกวนท่อดูด ท่อจ่าย หรือเครื่องต้นกำลัง การมีชุดสำรองช่วยให้เปลี่ยนสับได้ทันที ลดเวลาหยุดเครื่องฉุกเฉิน โดยเฉพาะบนแท่นผลิตนอกชายฝั่งที่การประกอบงานละเอียดในโรงซ่อมทำได้แม่นยำกว่าหน้างาน</li><li><strong>ท่อแยกจ่ายเสริม (Auxiliary Take-off Nozzles):</strong> สำหรับงาน Boiler Feed Pumps โครงสร้าง Double-Case สามารถติดตั้งท่อแยกความดันระหว่างขั้นได้สะดวก เพื่อจ่ายน้ำให้กับระบบสเปรย์ลดอุณหภูมิ (Attemperation Sprays) ของวงจร Reheat และ Superheat</li><li><strong>ใบพัดขั้นแรกแบบดูดสองทาง (Double-Suction First-Stage Impellers):</strong> ใช้เพื่อลดค่า NPSHR ของปั๊ม ซึ่งในหลายระบบช่วยตัดความจำเป็นในการติดตั้ง Booster Pump แยกต่างหาก</li><li><strong>การยึดใบพัดบนเพลา (Mounting of the Impellers):</strong> วิธีที่แนะนำคือการสวมอัดร้อน (Shrink Fit) เพื่อป้องกันการหลวมคลอนในทุกสภาวะการทำงาน และกำหนดตำแหน่งแนวแกนด้วย Split Rings ที่ด้านดูดของดุมใบพัดแต่ละตัว ส่วนวิธีทางเลือกที่ใช้การสวมแบบสไลด์ (Sliding Fit) คั่นด้วย Spacer Sleeve และขันล็อกด้วยนอตปลายเพลา ต้องควบคุมความขนานและความตั้งฉากของหน้าสัมผัสทุกชิ้นอย่างเข้มงวด มิฉะนั้นชุดใบพัดจะเยื้องศูนย์ได้ง่าย</li><li><strong>แหวนกันสึก (Impeller Wear Rings):</strong> งานโรงกลั่นมักระบุให้ใช้แหวนกันสึกบนใบพัด แต่ใน Boiler Feed Pumps ความเร็วสูงที่สูบน้ำสะอาดและเกิดการสึกหรอช้า มักไม่ใส่แหวนกันสึกแยกชิ้น แต่จะหล่อเนื้อโลหะเผื่อไว้ที่ผิวสึกหรอของใบพัดแทน เมื่อสึกหรอจึงกลึงปาดผิวให้เรียบ (Skim Cut) แล้วเปลี่ยน Case Wear Rings ที่มีขนาดรูในเล็กลงให้สอดคล้องกัน</li><li><strong>ซีลเพลา (Shaft Seals):</strong> ความเสียหายของซีลเพลาเป็นสาเหตุอันดับหนึ่งของการหยุดเดินเครื่องนอกแผน ปั๊มโรงกลั่นนิยมใช้ Face-Type Mechanical Seals โดยกฎหมายควบคุมมลพิษทางอากาศที่จำกัดการรั่วไหลของไฮโดรคาร์บอนผลักดันให้ใช้ระบบ Tandem Seal ร่วมกับซีลแบบ Bellows สำหรับงานน้ำมันร้อน</li><li><strong>การยึดเรือนปั๊ม (Mounting of the Barrel):</strong> สำหรับงานอุณหภูมิสูง ตัวถัง Barrel จะถูกยึดที่แนวศูนย์กลางเพลา (Centerline Mounting) เพื่อตรึงตำแหน่งแกนหมุนทั้งแนวตั้งและแนวนอนระหว่างการอุ่นเครื่องและลดอุณหภูมิ โดยยึดปลายด้านหนึ่งบน Baseplate ให้การขยายตัวทางความร้อนพุ่งออกไปในทิศทางตรงข้ามกับ Coupling เพื่อรักษาระยะห่างของ Coupling ให้คงที่</li><li><strong>การออกแบบสำหรับน้ำมันร้อนที่มีสารกัดกร่อน (Hot Oil with Abrasives):</strong> เมื่อต้องสูบน้ำมันร้อนตั้งแต่ 500°F ขึ้นไปที่มีของแข็งกัดกร่อนปะปน 2% ขึ้นไป แนวทางออกแบบหลักคือการพ่นเคลือบผิวแข็ง (Hard Surface Coating) ความแข็งขั้นต่ำ 60 Rockwell C ด้วยกระบวนการพ่นความเร็วสูงลงบนผิวสึกหรอ ทางเดินของไหลที่เข้าถึงได้ และผิวด้านนอกของ Shroud ใบพัด ซึ่งช่วยยืดอายุการใช้งานได้ 4 เท่าขึ้นไป สำหรับใบพัดให้ใช้การพอกผิวและเจียรแต่งขนาดแทนการใส่แหวนแยก และที่จุดวิกฤตของร่องลิ่ม (Keyways) ที่คร่อมความดันต่างมากกว่า 1 ขั้น ต้องเชื่อมดุมใบพัดคู่กลางเข้าด้วยกัน ทำร่องลิ่มแบบตัน (Blind Keyway) ในร่องหลบ และทำบ่าสวมอัด (Shrink-Fit Land) ด้านความดันสูงเพื่อกันการรั่วซึมและการกัดเซาะ เช่นเดียวกับปลอกเพลาใต้ Throttle Bushing หรือ Balance Drum</li></ol>
+<hr>
+<h2 id="h-2-กลไกการสมดุลแรงไฮดรอลิก-opposed-impellers-balance-drum-และ">2. กลไกการสมดุลแรงไฮดรอลิก: Opposed Impellers, Balance Drum และ Balance Disk</h2>
+<p>ในปั๊มหลายใบพัดความดันสูง แรงกระทำทางไฮดรอลิกทั้งแนวรัศมีและแนวแกนมีขนาดมหาศาลจนเกินกว่าที่แบริ่งมาตรฐานจะรับไหวโดยลำพัง สถาปัตยกรรมของเรือนชั้นในจึงถูกแบ่งออกเป็น 3 รูปแบบหลักตามลักษณะการจัดวางใบพัดและอุปกรณ์สมดุลแรง ดังนี้</p>
+<h3>2.1 Volute Casing ร่วมกับ Opposed Impellers</h3>
+<p>โครงสร้างแบบนี้ใช้เรือนชั้นในแบบแบ่งครึ่งตามแนวนอน (Horizontally Split) ที่ประกอบด้วยเรือนครึ่งบนและครึ่งล่างที่เหมือนกันทุกประการ หล่อจากแบบหล่อ (Pattern) ชุดเดียวกัน การใช้ <strong>Double-Volute</strong> ในแต่ละขั้นทำหน้าที่สร้างสมดุลแรงแนวรัศมี (Radial Hydraulic Balance) ขณะที่การจัดเรียงใบพัดแบบหันหลังชนกันหรือหันหน้าสวนทางกัน (<strong>Opposed Impellers</strong>) จะทำให้แรงผลักแนวแกน (Axial Thrust) ของใบพัดสองกลุ่มหักล้างกันเองโดยธรรมชาติ ส่งผลให้แรงแนวแกนสุทธิเหลือน้อยที่สุด</p>
+<h3>2.2 Diffuser Casing ร่วมกับ Balance Drum และ Balance Disk</h3>
+<p>ในทางตรงข้าม ปั๊มแบบ Diffuser Casing จะจัดเรียงใบพัดทั้งหมดหันไปในทิศทางเดียวกัน (Inline Impellers) ภายในเรือนชั้นในแบบแบ่งครึ่งตามแนวตั้ง (Vertically Split) แม้ความสมมาตรของครีบ Diffuser รอบวงจะช่วยสร้างสมดุลแรงแนวรัศมีได้ดีเยี่ยม แต่การเรียงใบพัดทิศทางเดียวกันทำให้เกิดแรงผลักแนวแกนรวมสูงมาก จึงต้องอาศัยอุปกรณ์สมดุลแรงแนวแกนท้ายชุดใบพัด 2 รูปแบบ</p>
+<ul><li><strong>Balance Drum:</strong> เป็นดรัมทรงกระบอกที่ใช้ความดันต่างด้านหน้าและด้านหลังของดรัมสร้างแรงต้านแรงผลักแนวแกนจากชุดใบพัด เพื่อลดภาระของ Thrust Bearing ให้อยู่ในขีดจำกัดที่รับได้</li><li><strong>Balance Disk:</strong> เป็นจานสมดุลที่สามารถปรับช่องว่างการไหลตามการเคลื่อนที่แนวแกนของโรเตอร์โดยอัตโนมัติ ทำให้สามารถสมดุลแรงผลักแนวแกนได้อย่างสมบูรณ์ในทุกช่วงอัตราการไหล โครงสร้างแบบนี้จึงเหมาะอย่างยิ่งสำหรับงานของเหลวสะอาด เช่น Boiler Feed Pumps ที่ต้องการการทำงานที่นุ่มนวลและปราศจากแรงแนวแกนตกค้าง</li></ul>
+<hr>
+<h2 id="h-3-การวิเคราะห์-rotordynamic-analysis-และการเปรียบเทียบ-diffu">3. การวิเคราะห์ Rotordynamic Analysis และการเปรียบเทียบ Diffuser Casing กับ Volute Casing</h2>
+<h3>3.1 กรอบการวิเคราะห์ Critical Speed, Rotor Stability และแรงกระตุ้น</h3>
+<p>ขอบเขตของการวิเคราะห์พลศาสตร์โรเตอร์ในปั๊ม Double-Case ขึ้นอยู่กับขนาด ความเร็วรอบ และกำลังขับ สำหรับปั๊มขนาดเล็กถึงขนาดกลางที่ทำงานที่ความเร็วรอบไม่เกิน 5,500 rpm การวิเคราะห์ความเร็ววิกฤตแบบแห้งและแบบเปียก (Dry and Wet Critical Speed Analyses) ร่วมกับการทดสอบเต็มสเกลเพื่อคุมระดับการสั่นสะเทือนถือว่าเพียงพอ อย่างไรก็ตาม สำหรับปั๊มความเร็วสูงและกำลังขับสูงในโรงไฟฟ้าแบบ Supercritical โรงกลั่นยุคใหม่ และระบบอัดน้ำแรงดันสูง การออกแบบต้องเพิ่มการวิเคราะห์ <strong>Rotor Stability Analysis</strong> และ <strong>Rotor Response Analysis</strong> เข้าไปด้วย นอกจากนี้ สำหรับระบบปั๊มขนาดใหญ่หรือความเร็วสูง โดยเฉพาะเครื่องที่ปรับความเร็วรอบได้ (Variable-Speed Units) ควรทำการวิเคราะห์ Modal Analysis และ Finite Element Dynamic Analysis เพื่อหลีกเลี่ยงการสั่นพ้องทั้งทางกลและทางของไหล (Mechanical and Acoustic Resonances)</p>
+<p>การวิเคราะห์การตอบสนองของโรเตอร์ต้องคำนวณทั้งแรงกระตุ้นทางกล (เช่น Dynamic Unbalance, Misalignment และ Shaft Bow) และแรงกระตุ้นทางไฮดรอลิกที่เกิดขึ้นบริเวณ Wear Rings, Long Annular Seals (เช่น Balance Drum หรือ Throttle Bushing) และตัวใบพัดเอง ในปั๊ม Double-Case ขนาดใหญ่ที่ผลิตด้วยความแม่นยำสูงจนแรงกระตุ้นทางกลมีค่าน้อยมาก แรงกระตุ้นทางไฮดรอลิกจะมีขนาดใหญ่กว่าและเป็นตัวแปรชี้ขาดเสถียรภาพของโรเตอร์</p>
+<h3>3.2 อิทธิพลของการจัดเรียงใบพัดและซีลวงแหวนต่อเสถียรภาพ</h3>
+<p>การจัดเรียงใบพัดแบบ Opposed Impellers ในปั๊มแบบ Volute ให้เสถียรภาพทาง Rotordynamic เหนือกว่าการจัดเรียงแบบ Inline Impellers ที่พบในปั๊มแบบ Diffuser อย่างชัดเจน สาเหตุสำคัญมาจาก <strong>Center Bushing</strong> ที่คั่นอยู่ระหว่างใบพัดสองกลุ่มในแบบ Opposed Impellers ซึ่งเกิดความดันต่างคร่อมบุชชิ่งและสร้างแรงหน่วงประคองเพลาตามปรากฏการณ์ <strong>Lomakin Effect</strong> อย่างรุนแรง</p>
+<p>ข้อมูลจากการวิเคราะห์เสถียรภาพของปั๊ม 8,000 rpm ที่ใช้แรงกระตุ้นใบพัดและสัมประสิทธิ์ซีลวงแหวนเหมือนกันทุกประการในตารางที่ 12-1 แสดงให้เห็นความแตกต่างของจุดเริ่มเกิดการสั่นพ้องความถี่ต่ำกว่ารอบหมุน (Subsynchronous Whirling - SSW) และความเร็ววิกฤตความไม่เสถียร (Unstable Threshold) ดังนี้</p>
+<div class="tblwrap"><table><thead><tr><th>สภาวะระยะคลอนและรูปแบบซีล</th><th>Opposed Impeller: Grooved Seals</th><th>Opposed Impeller: Smooth Seals</th><th>Inline Impeller: Grooved Seals</th><th>Inline Impeller: Smooth Seals</th></tr></thead><tbody><tr><td><strong>100% Design Clearance</strong></td><td>SSW: 8,000 rpm / Unstable: 9,000 rpm</td><td>SSW: 14,000 rpm / Unstable: 15,000 rpm</td><td>SSW: 5,500 rpm / Unstable: 6,500 rpm</td><td>SSW: 8,000 rpm / Unstable: 10,000 rpm</td></tr><tr><td><strong>200% Design Clearance</strong></td><td>ไม่มีข้อมูลเปรียบเทียบ</td><td>SSW: 9,250 rpm / Unstable: 10,000 rpm</td><td>ไม่มีข้อมูลเปรียบเทียบ</td><td>SSW: 6,600 rpm / Unstable: —</td></tr><tr><td><strong>300% Design Clearance</strong></td><td>ไม่มีข้อมูลเปรียบเทียบ</td><td>SSW: 7,700 rpm / Unstable: 8,500 rpm</td><td>ไม่มีข้อมูลเปรียบเทียบ</td><td>SSW: 5,500 rpm / Unstable: 6,300 rpm</td></tr><tr><td><strong>400% Design Clearance</strong></td><td>ไม่มีข้อมูลเปรียบเทียบ</td><td>SSW: 5,150 rpm / Unstable: 5,900 rpm</td><td>ไม่มีข้อมูลเปรียบเทียบ</td><td>SSW: 5,000 rpm / Unstable: —</td></tr><tr><td><strong>100% Design Clearance + Swirl Brakes</strong></td><td>SSW: 12,000 rpm / Unstable: 13,500 rpm</td><td>ไม่จำเป็นต้องติดตั้ง</td><td>SSW: 9,000 rpm / Unstable: 10,500 rpm</td><td>ไม่จำเป็นต้องติดตั้ง</td></tr></tbody></table></div>
+<p>จากข้อมูลในตารางที่ 12-1 ชี้ให้เห็นข้อเท็จจริงเชิงปฏิบัติ 3 ประการ ประการแรก ที่ระยะคลอนออกแบบ (100%) และใช้ซีลผิวเรียบ (Smooth Annular Seals) แบบ Opposed Impellers มีเสถียรภาพปราศจาก SSW ได้สูงถึง 14,000 rpm ขณะที่แบบ Inline เริ่มเกิด SSW ที่ 8,000 rpm ประการที่สอง การใช้ซีลแบบเซาะร่อง (Grooved Annular Seals) ทำให้เสถียรภาพลดลงเมื่อเทียบกับซีลผิวเรียบ แต่สามารถกู้คืนได้บางส่วนด้วยการติดตั้ง <strong>Swirl Brakes</strong> และประการที่สาม เมื่อซีลสึกหรอจนระยะคลอนขยายตัวเป็น 200% ถึง 400% ความได้เปรียบด้านเสถียรภาพของ Opposed Impellers จะลดลงตามลำดับจนความเร็ววิกฤตความไม่เสถียรลดลงมาใกล้เคียงกับแบบ Inline</p>
+<h3>3.3 การขยายตัวของใบพัดจากแรงเหวี่ยงหนีศูนย์กลาง (Impeller Growth)</h3>
+<p>ในปั๊มความเร็วรอบสูง แรงเหวี่ยงหนีศูนย์กลาง แรงดันของไหล และการสวมอัดร้อนบนเพลาทำให้ใบพัดเกิดการขยายตัวในแนวรัศมีอย่างมีนัยสำคัญ โดยเฉพาะการขยายตัวของเส้นผ่านศูนย์กลางซีลที่ตาใบพัด (Impeller Eye Seal Diameter) เมื่อความเร็วรอบเพิ่มขึ้น ระยะคลอนของ Annular Seal จะแคบลง ส่งผลให้การสูญเสียจากการรั่วไหล (Leakage Loss) คิดเป็นสัดส่วนต่อกำลังขับเข้าลดลงอย่างชัดเจน รวมถึงช่วยลด Mechanical Friction และ Disk Friction ไปพร้อมกัน ผลลัพธ์นี้เห็นเด่นชัดที่สุดในปั๊มที่มีค่า Specific Speed ต่ำ จากการทดสอบในโรงงานของปั๊มที่มีค่า <code>Ns = 1,010</code> พบว่าเมื่อเพิ่มความเร็วรอบจาก 2,950 rpm เป็น 7,000 rpm ประสิทธิภาพของปั๊มเพิ่มขึ้นถึง 6 จุด (จาก 49% เป็น 55%) ในขณะที่ช่วงความเร็วรอบต่ำกว่าอย่าง 1,800 rpm เทียบกับ 3,600 rpm แทบไม่พบความแตกต่างของประสิทธิภาพ</p>
+<h3>3.4 การเปรียบเทียบเชิงวิศวกรรมระหว่าง Diffuser Casing และ Volute Casing</h3>
+<p>แม้ทั้งโครงสร้าง Diffuser Casing (Inline Impellers) และ Volute Casing (Opposed Impellers) จะใช้งานในงานวิกฤตได้สำเร็จทั้งคู่ แต่มีความแตกต่างด้านการผลิต การบำรุงรักษา และพลศาสตร์โรเตอร์ที่ชัดเจนดังตารางเปรียบเทียบต่อไปนี้</p>
+<div class="tblwrap"><table><thead><tr><th>มิติเปรียบเทียบ</th><th>Diffuser Casing (Inline Impellers)</th><th>Volute Casing (Opposed Impellers)</th></tr></thead><tbody><tr><td><strong>ต้นทุนและการผลิต</strong></td><td>ต้นทุนต่ำกว่า ใช้ใบพัดและเรือนขั้นแบบเดียวกันต่อซ้อนกันได้ทุกขั้น หากเสียหายเปลี่ยนเฉพาะขั้นที่ชำรุดได้</td><td>ต้นทุนสูงกว่า ต้องมีแบบหล่อแยกทั้งใบพัดและ Volute แบบ Right-hand และ Left-hand สำหรับแต่ละจำนวนขั้น</td></tr><tr><td><strong>ความแม่นยำของทางไหล</strong></td><td>ส่วน Diffuser สามารถหล่อแบบ Investment-Cast หรือกลึงขึ้นรูปได้ จึงมีความขรุขระน้อยและแม่นยำกว่าการหล่อทราย</td><td>เรือน Volute ชั้นในมักผลิตด้วยการหล่อทราย (Sand-Cast)</td></tr><tr><td><strong>ขนาดและความกะทัดรัด</strong></td><td>กะทัดรัดกว่า เพลาสั้นกว่า และไม่มีท่อ Crossover ภายนอก ทำให้ขนาดเส้นผ่านศูนย์กลางเรือนชั้นในและ Barrel เล็กกว่า</td><td>ขนาดใหญ่และยาวกว่าเนื่องจากต้องมี Crossover ส่งถ่ายของเหลวระหว่างกลุ่มใบพัด</td></tr><tr><td><strong>การลดขั้นใบพัด (Destaging)</strong></td><td>ทำได้ง่ายมากเมื่อต้องการลดค่า Differential Head</td><td>ทำได้ซับซ้อนกว่าเนื่องจากโครงสร้างแบ่งกลุ่มซ้าย-ขวา</td></tr><tr><td><strong>เสถียรภาพ Rotordynamic</strong></td><td>ต่ำกว่าเมื่อเทียบที่สภาวะเดียวกัน อาจต้องพึ่งพา Swirl Brakes ในงานความเร็วสูงมาก</td><td>เสถียรกว่าอย่างมีนัยสำคัญ มักไม่ต้องการ Swirl Brakes ยกเว้นงานที่ผิดปกติอย่างยิ่ง</td></tr><tr><td><strong>Dynamic Balance</strong></td><td>ต้องถอดประกอบใบพัดสลับกับเรือน Diffuser ทำให้ไม่สามารถทำ Dynamic Balance โรเตอร์ในสภาพประกอบจริงครั้งเดียวได้</td><td>เรือนแบ่งครึ่งแนวนอน ทำให้ทำ Dynamic Balance ชุดโรเตอร์ที่ประกอบสมบูรณ์ในสภาพสุดท้ายได้จริง</td></tr><tr><td><strong>การชดเชยการตกท้องช้าง (Sag Bore)</strong></td><td>ทำได้ยากมากเนื่องจากมีบ่าสวมร่วมศูนย์ (Concentric Fits) จำนวนมาก</td><td>สามารถกลึงชดเชยระยะแอ่นตัวตามธรรมชาติของเพลาลงในเรือน Volute ครึ่งล่างได้ (Sag Bore) ทำให้ระยะคลอนร่วมศูนย์ขณะหมุนจริง โดยเฉพาะช่วง Hot-Standby บน Turning Gear</td></tr><tr><td><strong>การตรวจเช็กและเปลี่ยนโรเตอร์</strong></td><td>การประกอบหน้างานใช้เวลานาน มักต้องสำรอง Inner Case Assembly ทั้งชุดเพื่อความรวดเร็ว</td><td>วางโรเตอร์ในเรือนครึ่งล่างแล้วใช้ Feeler Gauge วัดระยะคลอนได้ทันที และเปลี่ยนเฉพาะ Spare Rotor ได้เร็วโดยไม่จำเป็นต้องสำรองเรือนชั้นใน</td></tr></tbody></table></div>
+<hr>
+<h2 id="h-4-เทคโนโลยี-hydraulic-power-recovery-turbines-hprt-จากปั๊มหม">4. เทคโนโลยี Hydraulic Power Recovery Turbines (HPRT) จากปั๊มหมุนกลับทาง</h2>
+<h3>4.1 หลักการกู้คืนพลังงานและพารามิเตอร์คัดเลือก</h3>
+<p>เมื่อของไหลความดันสูงไหลผ่านวาล์วลดความดัน (Throttling Valve) พลังงานไฮดรอลิกจำนวนมากจะสูญเสียไปโดยเปล่าประโยชน์ <strong>Hydraulic Power Recovery Turbine (HPRT)</strong> จึงถูกนำมาติดตั้งแทนที่หรือทำงานร่วมกับวาล์วลดความดันเพื่อแปรเปลี่ยนพลังงานส่วนเกินนี้ให้เป็นพลังงานกล (Brake Horsepower - BHP) สำหรับขับเคลื่อนอุปกรณ์อื่นหรือผลิตไฟฟ้า โดย Total Dynamic Head ที่ตกคร่อมเทอร์ไบน์คือผลรวมของหัวความดันจากความสูญเสียแรงเสียดทาน (Friction Losses), Absorbed Head, Shock Loss และ Outlet Loss (ซึ่งคำนวณจาก Velocity Head ของความเร็วทางออกสัมบูรณ์คูณสัมประสิทธิ์ความสูญเสียซึ่งมักใช้ค่าเท่ากับ 1) ส่วนกำลังงานขาออกสุทธิ (Turbine Output Power) คือพลังงานจาก Absorbed Head หักด้วยความสูญเสียจากการรั่วไหลภายใน (Internal Leakage), Disc Friction, แบริ่ง และซีลเพลา</p>
+<p>HPRT แบ่งออกเป็น 2 กลุ่มหลัก ได้แก่ <strong>Reaction Type</strong> (เช่น ปั๊มหมุนกลับทาง, Francis, Mixed Flow และ Axial Kaplan ที่ไหลเต็มท่อภายใต้ความดัน) และ <strong>Impulse Type</strong> (เช่น Pelton Wheel ที่ใช้หัวฉีดอิสระ เหมาะกับความดันต่างสูงมากและอัตราการไหลต่ำถึงปานกลาง) สำหรับเครื่องจักรแบบ Reaction ที่ใช้งานในกระบวนการอุตสาหกรรม มีพารามิเตอร์คัดเลือกหลัก 3 ประการ ดังนี้</p>
+<ol><li><strong>ความเร็วจำเพาะ (Specific Speed - <code>Ns</code>):</strong> เป็นปริมาณไร้มิติที่ใช้กำหนดชนิดของ Runner ที่เหมาะสมกับสภาวะการทำงาน โดยในนิยามเชิงกำลังของกังหันไฮดรอลิกจะเชื่อมโยงความเร็วรอบ <code>N</code> (rpm), กำลังขับที่พัฒนาได้ <code>BHP</code> (horsepower) และ Total Dynamic Head ที่ตกคร่อมกังหัน ณ จุดประสิทธิภาพสูงสุด <code>H</code> (ft) เข้าด้วยกัน ซึ่งมีความหมายเชิงกายภาพคือความเร็วรอบของกังหันจำลองที่มีขนาดพอเหมาะในการผลิตกำลังได้ 1 BHP ที่ความสูงน้ำตก 1 ft นอกจากนี้ ยังสามารถใช้ Specific Speed ในรูปแบบของปั๊มเพื่อคัดเลือกเรขาคณิตใบพัดสำหรับ Reverse-Running Pumps ได้เช่นเดียวกัน</li><li><strong>Net Positive Discharge Head (NPDH):</strong> ทำหน้าที่เช่นเดียวกับ NPSH ในปั๊มเพื่อป้องกันการเกิด Cavitation ที่ทางออกของกังหันแบบ Reaction (บางตำราเรียกว่า Total Required Exhaust Head - TREH และ Total Available Exhaust Head - TAEH) ข้อมูลการทดสอบยืนยันว่าค่า <strong>NPDHR (TREH)</strong> ในโหมดกังหันจะ<strong>ต่ำกว่า</strong>ค่า NPSHR ของเครื่องจักรตัวเดียวกันในโหมดปั๊มที่อัตราการไหลเดียวกัน ทั้งนี้ ระบบต้องมีค่า <code>NPDHA ≥ NPDHR</code> เสมอ (ยกเว้น Impulse HPRT ที่เป็น Free Jet จึงไม่เกิดปัญหานี้)</li><li><strong>กำลังขับและ Affinity Laws:</strong> กำลังขับทางกล (<code>BHP</code>) ที่ HPRT ผลิตได้คำนวณจากอัตราการไหล <code>Q</code> (gpm), Total Head <code>H</code> (ft), ความถ่วงจำเพาะของของเหลว <code>sp gr</code> และประสิทธิภาพรวมในโหมดกังหัน <code>Et</code> (Overall Efficiency) ในลักษณะเดียวกับการคำนวณกำลังของปั๊มแต่สลับให้ <code>Et</code> เป็นตัวคูณพลังงานขาออก เมื่อมีการเปลี่ยนแปลงความเร็วรอบ <code>N</code> สามารถใช้กฎ Affinity Laws ของปั๊มมาคาดการณ์การเปลี่ยนแปลงของอัตราการไหล เฮด และกำลังขับของ HPRT ได้ภายในขอบเขตที่เหมาะสม</li></ol>
+<h3>4.2 การประยุกต์ใช้ Reverse-Running Pump และผลกระทบเชิงกล</h3>
+<p>ปั๊มแรงเหวี่ยงแทบทุกชนิดไม่ว่าจะเป็นแบบ Single-Stage หรือ Multi-Stage แบบติดตั้งแนวนอนหรือแนวตั้ง สามารถนำมาหมุนกลับทางเพื่อใช้เป็น HPRT ได้ทันที โดยท่อจ่ายของปั๊ม (Discharge Nozzle) จะทำหน้าที่เป็นทางเข้าของกังหัน ท่อดูด (Suction Nozzle) จะกลายเป็นทางออก และใบพัดจะหมุนในทิศทางตรงข้ามเพื่อทำหน้าที่เป็น Runner ข้อได้เปรียบสำคัญคือต้นทุนการติดตั้งใกล้เคียงปั๊มทั่วไป อะไหล่หาได้ง่าย เดินเครื่องเงียบและนุ่มนวลกว่าการเป็นปั๊ม และมีประสิทธิภาพรวมเท่ากับหรือสูงกว่าตอนทำงานเป็นปั๊มเล็กน้อย</p>
+<p>อย่างไรก็ตาม วิศวกรต้องไม่นำค่าสมรรถนะของปั๊มมาใช้งานเป็น HPRT โดยตรงโดยไม่ปรับแก้เชิงกล เนื่องจากพฤติกรรมทางชลศาสตร์เปลี่ยนไปอย่างมาก ดังนี้</p>
+<ul><li><strong>การเลื่อนของจุด BEP และกำลังขับที่เพิ่มขึ้น:</strong> ที่ความเร็วรอบเท่ากัน อัตราการไหลและเฮดที่จุด BEP ในโหมดกังหันจะสูงกว่าโหมดปั๊มเสมอ ส่งผลให้กำลังขับ (BHP) ที่เพลาต้องรับสูงขึ้นตามไปด้วย ในบางค่า Specific Speed ความดันต่างและแรงแนวรัศมีที่กระทำต่อใบพัดอาจเพิ่มขึ้นสูงถึง <strong>2 เท่า</strong> ของโหมดปั๊ม</li><li><strong>การเสริมความแข็งแรงของเพลาและเรือนปั๊ม:</strong> เพลาของ Reverse-Running Pump มักต้องอัปเกรดเป็นขนาด Heavy-Duty Shaft เพื่อรองรับความเค้นบิดที่สูงขึ้น หากใช้กับงานความดันสูงหรืองานของเหลวที่มีความถ่วงจำเพาะต่ำและพลังงานสูง ต้องขยับไปใช้เรือนปั๊มแบบ <strong>Barrel-Type (Double-Case)</strong> แทนเรือนชั้นเดียว</li><li><strong>การจัดการแรงแนวรัศมีและแรงแนวแกน:</strong> แรงแนวรัศมีที่เพิ่มขึ้นอาจทำลายแบริ่งและทำให้เพลาโก่งตัวจน Wear Rings และ Mechanical Seals เสียหายได้ การเลือกใช้เรือนปั๊มแบบ <strong>Double-Volute</strong> จะช่วยสร้างสมดุลแรงแนวรัศมีและแก้ปัญหานี้ได้ ส่วนแรงแนวแกนที่เปลี่ยนทิศทางหรือขนาดอาจต้องปรับแก้ด้วยการเปลี่ยนขนาดเส้นผ่านศูนย์กลางของ Wear Ring หรืออุปกรณ์สมดุลแรง</li><li><strong>การปรับแต่งใบพัด:</strong> ต่างจากปั๊มที่นิยมกลึงลดขนาดใบพัด (Impeller Trim) เพื่อปรับสมรรถนะ สำหรับ HPRT จะไม่ทำการ Trim ใบพัดแต่จะเลือกขนาดที่ให้ระยะคลอนเหมาะสมที่สุด และนิยมเจียรแต่งขอบทางเข้าของครีบใบพัดให้เป็นรูป <strong>Bullet-Nose</strong> พร้อมลบมนขอบ Shroud เพื่อลดความปั่นป่วนและเพิ่มประสิทธิภาพ นอกจากนี้ยังต้องปฏิบัติตามข้อกำหนดมาตรฐานอย่าง API 610 ในด้านระยะคลอน ระบบหล่อลื่น ซีล และการตรวจสอบแบบไม่ทำลาย (NDE) เช่นเดียวกับปั๊ม</li></ul>
+<hr>
+<h2 id="h-5-การควบคุมสมรรถนะ-hprt-ด้วย-guide-vanes">5. การควบคุมสมรรถนะ HPRT ด้วย Guide Vanes</h2>
+<p>เมื่อระบบต้องการช่วงสมรรถนะที่ปั๊มหมุนกลับทางไม่สามารถครอบคลุมได้ หรือต้องการรองรับการเปลี่ยนแปลงอัตราการไหลของกระบวนการอย่างมีประสิทธิภาพ ผู้ผลิตจะออกแบบเครื่องจักรเฉพาะทางสำหรับเป็น HPRT โดยติดตั้งชุดครีบนำทางเข้า (Inlet Guide Vanes) ร่วมกับ Runner ที่ออกแบบมาโดยเฉพาะ</p>
+<h3>5.1 HPRT แบบ Fixed Guide Vanes และการจัดการไอแยกตัว</h3>
+<p>HPRT แบบเฉพาะทางที่นิยมใช้ชุดครีบนำแบบติดตั้งตายตัว (Fixed Guide Vanes) มักมีโครงสร้างเป็นเรือนแบบ Axial-Split Single-Volute Scroll Case ใช้ Runner แบบ Single-Stage Double-Eye Francis-Type และมีชุด Guide Vane ที่ถอดเปลี่ยนได้เพื่อควบคุมการไหลเข้าสู่ Runner โดยเรือนแบบ Axial-Split เป็นที่นิยมสำหรับงานส่วนใหญ่เพราะสะดวกต่อการบำรุงรักษาและตรวจสอบชุดหมุน แต่หากเป็นงานความดันสูง อุณหภูมิสูง หรือของเหลวความถ่วงจำเพาะต่ำ สามารถเลือกใช้เรือน Volute แบบ Radially Split และ/หรือ Centerline-Mounted ได้ (ส่วนงานความดันต่างสูงและอัตราไหลต่ำจะใช้แบบ Multi-Stage ที่ใบพัดเป็น Single-Eye หน้าแคบเพื่อลดระยะห่างแบริ่ง)</p>
+<p>ลักษณะทางชลศาสตร์ของ HPRT แบบ Fixed Guide Vanes จะทำงานเสมือน <strong>Fixed Orifice</strong> ภายใต้ระบบที่มีความดันต่างคงที่ โดยมีจุดเด่นในการออกแบบเฉพาะทางดังนี้</p>
+<ul><li><strong>เรขาคณิต Runner และพื้นที่ตาใบพัด:</strong> ตัว Runner มีจำนวนครีบและมุมครีบใหญ่กว่าใบพัดปั๊มทั่วไป ที่สำคัญคือพื้นที่ตาใบพัด (Eye Area) ด้านทางออกถูกออกแบบให้มีขนาดใหญ่เป็นพิเศษพร้อมมุมครีบที่คัดสรรมาเพื่อรองรับปริมาณไอหรือก๊าซที่อาจแยกตัวออกจากสารละลาย (Vapor Evolution / Gas Release) เมื่อความดันลดลงผ่านตัวเทอร์ไบน์</li><li><strong>การป้องกันแรงกระตุ้นจังหวะ (Torque Pulses):</strong> จำนวนหัวฉีดในชุด Guide Vane และจำนวนครีบของ Runner จะถูกเลือกให้สัมพันธ์กันอย่างเหมาะสมเพื่อป้องกันการเกิด In-Phase Torque Pulses</li><li><strong>สมดุลแรงและแบริ่ง:</strong> Runner แบบ Double-Eye มีสมดุลทั้งแนวรัศมีและแนวแกน แต่ยังคงต้องมี Thrust Bearing ที่ชุดแบริ่งด้านนอกเพื่อรับแรงแนวแกนชั่วขณะที่เกิดจากสภาวะผิดปกติ เช่น ปริมาณไอในตาใบพัดทั้งสองด้านไม่เท่ากัน สำหรับงานความเร็วรอบสูงจะใช้ Kingsbury Thrust Bearing ร่วมกับ Sleeve Radial Bearing</li><li><strong>การปรับตัวต่อการลดกำลังผลิต:</strong> แม้เส้นโค้งสมรรถนะจะคงที่ แต่สามารถรองรับการเปลี่ยนแปลงกำลังผลิตตามฤดูกาล (Plant Turn-Down) ได้ด้วยการถอดเปลี่ยนชุด Guide Vane เป็นขนาดอื่น</li></ul>
+<h3>5.2 HPRT แบบ Internally และ Externally Adjustable Guide Vanes</h3>
+<p>เพื่อเพิ่มความยืดหยุ่นให้ HPRT สามารถรักษาประสิทธิภาพสูงไว้ได้ในช่วงอัตราการไหลที่กว้างขึ้น จึงมีการพัฒนาชุดปรับมุมและพื้นที่หน้าตัดของ Guide Vane Assembly ซึ่งทำหน้าที่เสมือน <strong>Variable Orifice</strong> ในระบบความดันต่างคงที่ การลดพื้นที่หน้าตัดช่องไหลระหว่างครีบและผนังข้างจะช่วยเลื่อนจุดประสิทธิภาพสูงสุด (BEP) ลงมายังช่วงอัตราการไหลที่ต่ำลงได้</p>
+<p>การเปรียบเทียบทางเลือกในการปรับแต่ง Guide Vane ทั้ง 2 รูปแบบมีข้อพิจารณาเชิงปฏิบัติที่แตกต่างกัน ดังนี้</p>
+<ol><li><strong>แบบปรับภายใน (Internally Adjustable Guide Vanes):</strong> มีระดับความสูญเสียที่จุด 100% Capacity เทียบเท่ากับแบบ Fixed Guide Vanes เนื่องจากโครงสร้างทางกลยังคงความเรียบง่ายและปิดสนิท แต่มีข้อจำกัดคือต้องหยุดเครื่องและถอดประกอบ (Disassemble) ตัว HPRT เพื่อปรับมุมและล็อกตำแหน่งครีบใหม่ จึงเหมาะกับโรงงานที่ความถี่ในการเปลี่ยนแปลงอัตราการไหลไม่บ่อยนัก</li><li><strong>แบบปรับภายนอก (Externally Adjustable Guide Vanes):</strong> สามารถปรับเปลี่ยนมุมครีบและควบคุมอัตราการไหลได้ทันทีจากภายนอกขณะเครื่องกำลังทำงาน ทำให้ตอบสนองต่อความผันแปรของกระบวนการผลิตได้ตลอดเวลา อย่างไรก็ตาม ที่จุด 100% Capacity แบบปรับภายนอกจะมีประสิทธิภาพต่ำกว่าแบบ Fixed และแบบปรับภายในอยู่เล็กน้อย อันเป็นผลมาจากมุมครีบของ Runner ที่ถูกออกแบบคงที่ไว้สำหรับจุด 100% และโอกาสเกิดการรั่วไหลภายในที่เพิ่มขึ้นจากกลไกการปรับหมุนครีบจากภายนอก</li></ol>
+<blockquote><strong>ข้อสังเกตเชิงสมรรถนะเมื่อหรี่การไหล:</strong> ไม่ว่าจะใช้ Guide Vane แบบปรับภายในหรือภายนอก เนื่องจากครีบของตัว Runner เองมีมุมคงที่สำหรับอัตราไหล 100% เส้นเชื่อมจุด BEP ของแต่ละตำแหน่งเปิด Guide Vane จึงมีประสิทธิภาพลดลงเล็กน้อยเมื่อขยับไปทางอัตราไหลสูงกว่า 100% และลดลงมากกว่าเล็กน้อยเมื่อลดอัตราไหลลงต่ำกว่า 100% ซึ่งเป็นผลโดยตรงจากการลดลงของค่า Specific Speed ของกังหันที่สภาวะไหลต่ำ</blockquote>
+<h2 id="h-ภาพอธิบาย-12-หน้า">ภาพอธิบาย 12 หน้า</h2>
+<p>ภาพชุดนี้สรุปเนื้อหาบทความ «ปั๊ม Double-Case กับ HPRT» ทีละหน้า — เปิดดูประกอบกับตัวเลขในตารางด้านบนได้เลย</p>
+<figure class="fig"><img src="img/double-case-pumps-hprt/p01.jpg" alt="ภาพอธิบายหน้า 1: ปั๊ม Double-Case กับ HPRT" loading="lazy"><figcaption>ภาพอธิบายหน้า 1: ปั๊ม Double-Case กับ HPRT</figcaption></figure>
+<figure class="fig"><img src="img/double-case-pumps-hprt/p02.jpg" alt="ภาพอธิบายหน้า 2: ปั๊ม Double-Case กับ HPRT" loading="lazy"><figcaption>ภาพอธิบายหน้า 2: ปั๊ม Double-Case กับ HPRT</figcaption></figure>
+<figure class="fig"><img src="img/double-case-pumps-hprt/p03.jpg" alt="ภาพอธิบายหน้า 3: ปั๊ม Double-Case กับ HPRT" loading="lazy"><figcaption>ภาพอธิบายหน้า 3: ปั๊ม Double-Case กับ HPRT</figcaption></figure>
+<figure class="fig"><img src="img/double-case-pumps-hprt/p04.jpg" alt="ภาพอธิบายหน้า 4: ปั๊ม Double-Case กับ HPRT" loading="lazy"><figcaption>ภาพอธิบายหน้า 4: ปั๊ม Double-Case กับ HPRT</figcaption></figure>
+<figure class="fig"><img src="img/double-case-pumps-hprt/p05.jpg" alt="ภาพอธิบายหน้า 5: ปั๊ม Double-Case กับ HPRT" loading="lazy"><figcaption>ภาพอธิบายหน้า 5: ปั๊ม Double-Case กับ HPRT</figcaption></figure>
+<figure class="fig"><img src="img/double-case-pumps-hprt/p06.jpg" alt="ภาพอธิบายหน้า 6: ปั๊ม Double-Case กับ HPRT" loading="lazy"><figcaption>ภาพอธิบายหน้า 6: ปั๊ม Double-Case กับ HPRT</figcaption></figure>
+<figure class="fig"><img src="img/double-case-pumps-hprt/p07.jpg" alt="ภาพอธิบายหน้า 7: ปั๊ม Double-Case กับ HPRT" loading="lazy"><figcaption>ภาพอธิบายหน้า 7: ปั๊ม Double-Case กับ HPRT</figcaption></figure>
+<figure class="fig"><img src="img/double-case-pumps-hprt/p08.jpg" alt="ภาพอธิบายหน้า 8: ปั๊ม Double-Case กับ HPRT" loading="lazy"><figcaption>ภาพอธิบายหน้า 8: ปั๊ม Double-Case กับ HPRT</figcaption></figure>
+<figure class="fig"><img src="img/double-case-pumps-hprt/p09.jpg" alt="ภาพอธิบายหน้า 9: ปั๊ม Double-Case กับ HPRT" loading="lazy"><figcaption>ภาพอธิบายหน้า 9: ปั๊ม Double-Case กับ HPRT</figcaption></figure>
+<figure class="fig"><img src="img/double-case-pumps-hprt/p10.jpg" alt="ภาพอธิบายหน้า 10: ปั๊ม Double-Case กับ HPRT" loading="lazy"><figcaption>ภาพอธิบายหน้า 10: ปั๊ม Double-Case กับ HPRT</figcaption></figure>
+<figure class="fig"><img src="img/double-case-pumps-hprt/p11.jpg" alt="ภาพอธิบายหน้า 11: ปั๊ม Double-Case กับ HPRT" loading="lazy"><figcaption>ภาพอธิบายหน้า 11: ปั๊ม Double-Case กับ HPRT</figcaption></figure>
+<figure class="fig"><img src="img/double-case-pumps-hprt/p12.jpg" alt="ภาพอธิบายหน้า 12: ปั๊ม Double-Case กับ HPRT" loading="lazy"><figcaption>ภาพอธิบายหน้า 12: ปั๊ม Double-Case กับ HPRT</figcaption></figure>
+<h2 id="h-คำถามที่พบบ่อย">คำถามที่พบบ่อย</h2>
+<h3>ปั๊ม Double-Case ถูกนำมาใช้เมื่อใด เมื่อเทียบกับขีดจำกัดของปั๊มแบบเรือนเดี่ยว</h3>
+<p>ตามเกณฑ์ในบทที่ 12 ปั๊มหลายใบพัดแบบแบ่งครึ่งตามแนวนอนมีขีดจำกัดอุณหภูมิใช้งานที่ 400°F และอาจออกแบบรับความดันด้านจ่ายได้สูงถึง 4,000 psi แต่ผู้ใช้มักจำกัดต่ำกว่านั้น ส่วนปั๊มกระบวนการแบบแบ่งครึ่งตามแนวรัศมีทนอุณหภูมิได้ถึง 800°F แต่ถูกจำกัดความดันด้านจ่ายที่ 500 psi สำหรับรุ่น Single-Stage Double-Suction และ 1,000 psi สำหรับรุ่น Two-Stage ดังนั้นเมื่อระบบต้องการความดันหรืออุณหภูมิเหนือขอบเขตเหล่านี้ ปั๊มแบบ Double-Case จึงเป็นทางเลือกหลักที่จำเป็น</p>
+<h3>Inner Case Assembly กับ Outer Barrel แบ่งหน้าที่กันอย่างไร</h3>
+<p>สถาปัตยกรรม Double-Case แยกหน้าที่ทางชลศาสตร์และหน้าที่รับความดันออกจากกันผ่านเรือนปั๊ม 2 ชั้น โดย Inner Case Assembly ทำหน้าที่ขึ้นรูปทางเดินของไหลที่ซับซ้อนและไม่จำเป็นต้องรับความดันต่างภายนอกมากนัก จึงใช้โบลต์ยึดประกอบเพียงเล็กน้อย ส่วน Outer Barrel ถูกออกแบบเป็นภาชนะรับความดันแบบไม่มีไฟเผาตามมาตรฐานอุตสาหกรรมเพื่อทำหน้าที่เป็นขอบเขตความดันหลักของของไหลที่สูบ</p>
+<h3>Waterflood Pumps มีสมรรถนะและสภาวะการทำงานอย่างไร</h3>
+<p>Waterflood Pumps ใช้สูบอัดน้ำเข้าแหล่งน้ำมันที่อัตราไหลสูงสุด 5,000 gpm และสร้าง Differential Head ได้สูงถึง 11,000 ft รวมถึงความดันด้านจ่ายสูงถึง 8,000 psi เมื่อเดินเครื่องแบบ 2 ปั๊มต่ออนุกรมกัน บทความระบุว่าการใช้งานนี้อยู่ในกลุ่มงานหลักของปั๊มแบบ Double-Case ในอุตสาหกรรมหนัก</p>
+<figure class="poster"><a href="img/double-case-pumps-hprt.jpg" target="_blank" rel="noopener"><img src="img/double-case-pumps-hprt.jpg" alt="โปสเตอร์สรุป: ปั๊ม Double-Case กับ HPRT: รับแรงดัน 4,000 psi และกู้คืนพลังงานอย่างไร" loading="lazy"></a><figcaption>โปสเตอร์สรุปบทความ — คลิกเพื่อเปิดรูปเต็ม</figcaption></figure>
+<!-- /prose -->
+<div class="authorbox">
+<div class="av">ป</div>
+<div>
+<h4>ปฏิภาณ สุขเสงี่ยม</h4>
+<p>Product Manager — EPS, Siamraj Public Company Limited — เขียนจากงานเลือกปั๊มและแก้ปัญหาหน้างานจริง</p>
+</div></div>
+<div class="cta-art">
+<h3>ให้ทีมวิศวกรช่วยตรวจระบบคุณไหม</h3>
+<p>ส่งข้อมูลท่อดูด ระดับน้ำ และอัตราการไหลมาให้ทีมวิศวกร FlowCore ตรวจ NPSH กับจุดทำงานให้ — ตอบกลับภายในวันทำการ</p>
+<a class="btn-art" href="../index.html#contact">ขอใบเสนอราคา</a>
+<a class="alt" href="../selector.html">ลองเลือกปั๊มเอง</a>
+</div>
+<div class="tags"><span>Double-Case Pumps</span><span>Barrel-Type Pumps</span><span>HPRT</span><span>Rotordynamics</span><span>Inner Case</span><span>Outer Barrel</span><span>Hydraulic Power Recovery Turbine</span><span>เลือกปั๊ม &amp; Hydraulics</span></div>
+</article>
+<aside class="toc"><b>ในบทความนี้</b><a href="#h-1-สถาปัตยกรรม-barrel-type-double-case-pumps-สำหรับสภาวะความด">1. สถาปัตยกรรม Barrel-Type (Double-Case Pumps) สำหรับสภาวะความดันและอุณหภูมิสูง</a><a href="#h-2-กลไกการสมดุลแรงไฮดรอลิก-opposed-impellers-balance-drum-และ">2. กลไกการสมดุลแรงไฮดรอลิก: Opposed Impellers, Balance Drum และ Balance Disk</a><a href="#h-3-การวิเคราะห์-rotordynamic-analysis-และการเปรียบเทียบ-diffu">3. การวิเคราะห์ Rotordynamic Analysis และการเปรียบเทียบ Diffuser Casing กับ Volute Casing</a><a href="#h-4-เทคโนโลยี-hydraulic-power-recovery-turbines-hprt-จากปั๊มหม">4. เทคโนโลยี Hydraulic Power Recovery Turbines (HPRT) จากปั๊มหมุนกลับทาง</a><a href="#h-5-การควบคุมสมรรถนะ-hprt-ด้วย-guide-vanes">5. การควบคุมสมรรถนะ HPRT ด้วย Guide Vanes</a><a href="#h-ภาพอธิบาย-12-หน้า">ภาพอธิบาย 12 หน้า</a><a href="#h-คำถามที่พบบ่อย">คำถามที่พบบ่อย</a><div class="peers"><b>บทความในหมวดเดียวกัน</b><a href="pump-operating-efficiency.html">เพิ่มประสิทธิภาพปั๊มทั้งระบบ: จุดที่เสียไฟจริงและวิธีดึงกลับ</a><a href="hydraulic-selection-reliability.html">เลือกคุณสมบัติทางชลศาสตร์เพื่อยืดอายุปั๊ม: BEP, NPSH และสภาวะวิกฤต</a><a href="pump-system-lcc.html">LCC ของระบบปั๊ม: ทำไมปั๊มราคาถูกถึงแพงที่สุดเมื่อคิดทั้งอายุ</a><a href="pump-system-analysis-selection.html">วิเคราะห์ระบบท่อ 4 องค์ประกอบ ก่อนเลือก Centrifugal Pump ให้ตรง 7 ปัจจัย</a></div></aside>
+</div>
+<section class="related"><div class="wrap"><h2>บทความที่เกี่ยวข้อง</h2><div class="rel-grid"><a class="relcard" href="high-speed-pumps-inducer.html"><span>เลือกปั๊ม &amp; Hydraulics</span><b>ปั๊มความเร็วรอบสูง Partial Emission: มุมกรวย 10° กับ Inducer ลด NPSHR อย่างไร</b></a><a class="relcard" href="pipeline-waterflood-co2-pumps.html"><span>เลือกปั๊ม &amp; Hydraulics</span><b>เจาะ Pipeline Pumps 40,000 แรงม้า: 7 การสูญเสียที่กำหนดค่าไฟ $1,000/แรงม้า/ปี</b></a><a class="relcard" href="double-suction-side-suction-design.html"><span>เลือกปั๊ม &amp; Hydraulics</span><b>ออกแบบ Side-Suction Passage ปั๊ม Double-Suction ให้ NPSHR ต่ำ รับ 700–1,000 GPM</b></a></div></div></section>
+
+<footer>
+  <div class="wrap">
+    <div class="fbottom" style="border-top:1px solid var(--line);margin-top:40px;padding:22px 0;font-size:13px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px">
+      <span>© 2026 Siamraj Public Company Limited · FlowCore</span>
+      <span>ตัวเลขเส้นโค้งอ้างอิงจากผลทดสอบผู้ผลิต · ควรยืนยันด้วยโปรแกรมเลือกปั๊ม</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

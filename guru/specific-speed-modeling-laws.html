@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ถอดรหัส Specific Speed ที่ 1 GPM/1 ft: ใช้ Affinity Law เลือก Impeller อย่างไร | Pump Guru — FlowCore</title>
+<meta name="description" content="เจาะลึก Specific Speed (N_s) และ Suction Specific Speed (N_ss) ที่นิยามจาก 1 GPM และ 1 ft ต้องคำนวณ ณ BEP ด้วย Impeller Diameter สูงสุดและนับ Single Stage เท่านั้น พร้อมสมการ N_s=N√Q/H^(3/4), Affinity Law, Impeller Trim Correction และ Model Law เพื่อเทียบปั๊มและคาดการณ์สมรรถนะจากต้นแบบ">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+<style>
+.art-hero{padding:44px 0 8px;background:linear-gradient(180deg,#F4F7F9 0%,#fff 100%);border-bottom:1px solid var(--line)}
+.art-hero .eyebrow{display:inline-block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--aqua);font-weight:600;margin-bottom:12px}
+.art-hero h1{font-size:clamp(26px,3.4vw,40px);line-height:1.28;max-width:900px;color:var(--navy)}
+.art-meta{display:flex;flex-wrap:wrap;gap:18px;margin-top:18px;font-size:13px;color:var(--muted)}
+.art-meta .pill{background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-weight:600;color:var(--navy)}
+.crumb{font-size:13px;color:var(--muted);padding:16px 0 0}
+.crumb a{color:var(--blue)}
+.art-wrap{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:48px;padding:36px 0 64px;align-items:start}
+@media(max-width:900px){.art-wrap{grid-template-columns:1fr;gap:24px} aside.toc{display:none}}
+article.prose{min-width:0;max-width:760px;font-size:16.5px}
+article.prose h2{margin:38px 0 14px;font-size:clamp(20px,2.2vw,26px);line-height:1.35;color:var(--navy);scroll-margin-top:90px}
+article.prose h3{margin:26px 0 10px;font-size:18px;color:var(--navy)}
+article.prose p{margin:0 0 16px}
+article.prose>p:first-of-type{font-size:17.5px;background:#F4F7F9;border-left:3px solid var(--aqua);padding:16px 20px;border-radius:0 4px 4px 0}
+article.prose ul,article.prose ol{margin:0 0 18px 22px}
+article.prose li{margin-bottom:8px}
+article.prose blockquote{margin:0 0 18px;padding:12px 18px;border-left:3px solid var(--blue-brand);background:#F4F7F9;color:#33475a}
+article.prose code{font-family:"IBM Plex Mono",monospace;font-size:.92em;background:#EEF3F7;padding:1px 6px;border-radius:3px}
+article.prose pre{background:#0F2233;color:#E8F0F6;padding:16px;border-radius:5px;overflow-x:auto;margin:0 0 18px}
+article.prose pre code{background:none;color:inherit;padding:0}
+.tblwrap{overflow-x:auto;max-width:100%;margin:0 0 22px;border:1px solid var(--line);border-radius:5px}
+article.prose table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:420px}
+article.prose th{background:var(--navy);color:#fff;text-align:left;padding:10px 14px;font-weight:600}
+article.prose td{padding:9px 14px;border-top:1px solid var(--line)}
+article.prose tbody tr:nth-child(even){background:#FAFCFD}
+aside.toc{position:sticky;top:96px;font-size:13.5px;border-left:1px solid var(--line);padding-left:18px}
+aside.toc b{display:block;margin-bottom:10px;color:var(--navy);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+aside.toc a{display:block;padding:5px 0;color:var(--muted);line-height:1.45;border-left:2px solid transparent;padding-left:10px;margin-left:-12px}
+aside.toc a:hover{color:var(--blue);border-left-color:var(--aqua)}
+.authorbox{margin:40px 0 0;padding:20px;border:1px solid var(--line);border-radius:6px;background:#fff;display:flex;gap:16px;align-items:flex-start}
+.authorbox .av{flex:0 0 52px;height:52px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:18px}
+.authorbox h4{font-size:15px;color:var(--navy);margin-bottom:4px}
+.authorbox p{font-size:13.5px;color:var(--muted);margin:0}
+.cta-art{margin:36px 0 0;padding:26px;border-radius:6px;background:var(--navy);color:#fff}
+.cta-art h3{color:#fff;margin:0 0 8px;font-size:20px}
+.cta-art p{color:#C9D6E2;font-size:14.5px;margin:0 0 16px}
+.cta-art .btn-art{display:inline-flex;align-items:center;height:42px;padding:0 20px;border-radius:4px;background:var(--aqua);color:#fff;font-weight:600;font-size:14.5px;margin-right:10px}
+.cta-art a.alt{color:#fff;text-decoration:underline;font-size:14.5px}
+.tags{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-size:12.5px;background:#EEF3F7;color:#33475a;border-radius:999px;padding:4px 12px}
+.art-band{background:#EEF3F7;border-bottom:1px solid var(--line);overflow:hidden}
+.art-band img{display:block;width:100%;height:clamp(190px,26vw,360px);object-fit:cover;object-position:center 18%}
+.poster{margin:40px 0 0;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fff}
+.poster img{display:block;width:100%;height:auto}
+.poster figcaption{font-size:13px;color:var(--muted);padding:10px 14px;border-top:1px solid var(--line);background:#FAFCFD}
+.fig{margin:0 0 22px}
+.fig img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:5px}
+.fig figcaption{font-size:13px;color:var(--muted);padding-top:8px}
+.peers{margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+.peers b{display:block;margin-bottom:8px;color:var(--navy);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.peers a{display:block;padding:4px 0;color:var(--muted);font-size:13px;line-height:1.45}
+.peers a:hover{color:var(--blue)}
+.related{padding:26px 0 10px;border-top:1px solid var(--line)}
+.related h2{font-size:clamp(19px,2.2vw,24px);color:var(--navy);margin:28px 0 16px}
+.rel-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.relcard{display:block;border:1px solid var(--line);border-radius:6px;background:#fff;padding:16px 18px;transition:border-color .18s,box-shadow .18s}
+.relcard span{display:block;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--aqua);font-weight:600;margin-bottom:6px}
+.relcard b{display:block;font-size:15px;line-height:1.45;color:var(--navy);font-weight:600}
+.relcard:hover{border-color:var(--blue-brand);box-shadow:0 6px 20px rgba(16,28,46,.08)}
+@media(max-width:640px){.rel-grid{grid-template-columns:1fr}}
+</style>
+<!-- calc-assets -->
+<!-- ai-layer:start (generated by scripts/build_ai_layer.py) -->
+<!-- AI/LLM layer: llms.txt · llms-full.txt · md/ · JSON-LD -->
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta name="author" content="Siamraj Public Company Limited">
+<link rel="alternate" type="text/markdown" href="../md/guru/specific-speed-modeling-laws.md">
+<link rel="canonical" href="https://www.flowcore-waterpump.com/guru/specific-speed-modeling-laws.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="FlowCore — Siamraj PLC">
+<meta property="og:title" content="ถอดรหัส Specific Speed ที่ 1 GPM/1 ft: ใช้ Affinity Law เลือก Impeller อย่างไร | Pump Guru — FlowCore">
+<meta property="og:description" content="เจาะลึก Specific Speed (N_s) และ Suction Specific Speed (N_ss) ที่นิยามจาก 1 GPM และ 1 ft ต้องคำนวณ ณ BEP ด้วย Impeller Diameter สูงสุดและนับ Single Stage เท่านั้น พร้อมสมการ N_s=N√Q/H^(3/4), Affinity Law, Impeller Trim Correction และ Model Law เพื่อเทียบปั๊มและคาดการณ์สมรรถนะจากต้นแบบ">
+<meta property="og:url" content="https://www.flowcore-waterpump.com/guru/specific-speed-modeling-laws.html">
+<meta property="og:image" content="https://www.flowcore-waterpump.com/guru/img/specific-speed-modeling-laws.jpg">
+<meta name="twitter:image" content="https://www.flowcore-waterpump.com/guru/img/specific-speed-modeling-laws.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ถอดรหัส Specific Speed ที่ 1 GPM/1 ft: ใช้ Affinity Law เลือก Impeller อย่างไร | Pump Guru — FlowCore">
+<meta name="twitter:description" content="เจาะลึก Specific Speed (N_s) และ Suction Specific Speed (N_ss) ที่นิยามจาก 1 GPM และ 1 ft ต้องคำนวณ ณ BEP ด้วย Impeller Diameter สูงสุดและนับ Single Stage เท่านั้น พร้อมสมการ N_s=N√Q/H^(3/4), Affinity Law, Impeller Trim Correction และ Model Law เพื่อเทียบปั๊มและคาดการณ์สมรรถนะจากต้นแบบ">
+<link rel="alternate" type="application/rss+xml" title="Pump Guru — FlowCore" href="https://www.flowcore-waterpump.com/feed.xml">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://www.flowcore-waterpump.com/#organization",
+   "name": "Siamraj Public Company Limited",
+   "alternateName": "FlowCore",
+   "email": "pump@siamrajplc.com",
+   "telephone": "02 743 5010",
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "289/9 Moo 10, Old Rain Way Road, Samrong, Phrapradaeng, Samutprakarn 10130",
+    "addressLocality": "Samut Prakan",
+    "addressCountry": "TH"
+   },
+   "contactPoint": {
+    "@type": "ContactPoint",
+    "telephone": "+66 2743 5010",
+    "contactType": "customer service",
+    "areaServed": "TH",
+    "availableLanguage": [
+     "th",
+     "en"
+    ]
+   },
+   "sameAs": [
+    "https://www.siamrajpump.com/",
+    "https://www.siamrajplc.com/",
+    "https://line.me/R/ti/p/@922hjfkh"
+   ],
+   "url": "https://www.flowcore-waterpump.com/"
+  },
+  {
+   "@type": "BlogPosting",
+   "headline": "ถอดรหัส Specific Speed ที่ 1 GPM/1 ft: ใช้ Affinity Law เลือก Impeller อย่างไร",
+   "description": "เจาะลึก Specific Speed (N_s) และ Suction Specific Speed (N_ss) ที่นิยามจาก 1 GPM และ 1 ft ต้องคำนวณ ณ BEP ด้วย Impeller Diameter สูงสุดและนับ Single Stage เท่านั้น พร้อมสมการ N_s=N√Q/H^(3/4), Affinity Law, Impeller Trim Correction และ Model Law เพื่อเทียบปั๊มและคาดการณ์สมรรถนะจากต้นแบบ",
+   "inLanguage": "th-TH",
+   "datePublished": "2026-12-19",
+   "dateModified": "2026-12-19",
+   "author": {
+    "@type": "Person",
+    "name": "ปฏิภาณ สุขเสงี่ยม",
+    "jobTitle": "Product Manager — EPS, Siamraj Public Company Limited",
+    "worksFor": {
+     "@id": "https://www.flowcore-waterpump.com/#organization"
+    }
+   },
+   "publisher": {
+    "@id": "https://www.flowcore-waterpump.com/#organization"
+   },
+   "articleSection": "เลือกปั๊ม & Hydraulics",
+   "keywords": "คำนวณ Specific Speed และ Affinity Law เพื่อทำนายสมรรถนะปั๊มจากต้นแบบอย่างไร",
+   "isPartOf": {
+    "@id": "https://www.flowcore-waterpump.com/guru/#blog"
+   },
+   "audience": {
+    "@type": "Audience",
+    "audienceType": "Thai engineers and maintenance technicians",
+    "geographicArea": {
+     "@type": "Country",
+     "name": "Thailand"
+    }
+   },
+   "about": [
+    {
+     "@type": "Thing",
+     "name": "Centrifugal pump"
+    },
+    {
+     "@type": "Thing",
+     "name": "Net positive suction head"
+    }
+   ],
+   "image": [
+    "https://www.flowcore-waterpump.com/guru/img/specific-speed-modeling-laws.jpg"
+   ],
+   "@id": "https://www.flowcore-waterpump.com/guru/specific-speed-modeling-laws.html#article",
+   "url": "https://www.flowcore-waterpump.com/guru/specific-speed-modeling-laws.html",
+   "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://www.flowcore-waterpump.com/guru/specific-speed-modeling-laws.html"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "inLanguage": "th-TH",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Specific Speed (Ns) คืออะไร และต้องคำนวณภายใต้เงื่อนไขใด",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Ns หมายถึงความเร็วรอบ (RPM) ของปั๊มที่มีรูปทรงคล้ายคลึงกันทางเรขาคณิตซึ่งสามารถส่งน้ำได้อัตราการไหล 1 GPM ที่แรงดัน 1 ft และใช้สมการ Ns = (N √Q)/H^3/4. การคำนวณต้องทำ ณ จุดประสิทธิภาพสูงสุด (BEP) ด้วยขนาดเส้นผ่านศูนย์กลางใบพัดสูงสุด และคิดต่อหนึ่งขั้นใบพัดเท่านั้น. ค่า Ns ยังช่วยกำหนดขอบเขตประเภทปั๊ม เช่น ปั๊มสารละลายมักอยู่ในช่วง 600–1,800 และปั๊มแนวตั้งแบบ Bowl ครอบคลุมช่วง 1,500–15,000."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "การคำนวณ Ns กับ Nss สำหรับปั๊มแบบ Double-Suction ต่างกันอย่างไร",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "การคำนวณ Ns ให้ใช้อัตราการไหลเต็ม Q ทั้งสำหรับ Single-Suction และ Double-Suction Pump และห้ามนำค่า Ns ของ Double-Suction Pump ไปหารด้วย √2. ส่วน Nss ใช้สูตรเดียวกับ Ns แต่แทนค่า H ด้วย NPSHR และสำหรับ Double-Suction Pump ให้ใช้ครึ่งหนึ่งของอัตราการไหล คือ Qs = Q/2 เนื่องจากของเหลวไหลแยกเข้าสู่ตาใบพัดทั้งสองด้าน. ค่า Nss ที่สูงหมายถึงปั๊มต้องการ NPSHR ต่ำ หรือมีความสามารถด้านการดูดดี."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Affinity Law ใช้ปรับสมรรถนะปั๊มเมื่อเปลี่ยนความเร็วรอบหรือขนาดใบพัดอย่างไร",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Affinity Law ใช้คำนวณสมรรถนะใหม่เมื่อเปลี่ยนความเร็วรอบ N หรือขนาดเส้นผ่านศูนย์กลางใบพัด D ภายใต้สภาวะการไหลที่คล้ายคลึงกัน ซึ่งประสิทธิภาพของปั๊มยังคงที่โดยประมาณ. กรณีเปลี่ยนความเร็วรอบใช้ Q2 = Q1(N2/N1), H2 = H1(N2/N1)^2 และ bhp2 = bhp1(N2/N1)^3；กรณีเปลี่ยนขนาดใบพัดที่ความเร็วรอบคงที่ใช้ Q2 = Q1(D2/D1), H2 = H1(D2/D1)^2 และ bhp2 = bhp1(D2/D1)^3. ความสัมพันธ์แบบกำลังสามของกำลังเบรก (bhp) สะท้อนว่าการเพิ่มความเร็วรอบเพียงเล็กน้อยทำให้กำลังขับที่ต้องการเพิ่มขึ้นอย่างทวีคูณ."
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://www.flowcore-waterpump.com/index.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Pump Guru — ถอดรหัส Specific Speed ที่ 1 GPM/1 ft: ใช้ Affinity Law เลือก Impeller อย่างไร",
+     "item": "https://www.flowcore-waterpump.com/guru/specific-speed-modeling-laws.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<!-- ai-layer:end -->
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="../index.html"><img src="../flowcore-logo.png" alt="FlowCore"></a>
+    <nav class="nav-links">
+      <a href="../index.html#products">ผลิตภัณฑ์</a>
+      <a href="../selector.html">โปรแกรมเลือกปั๊ม</a>
+      <a href="../tdh.html">คำนวณ TDH</a>
+      <a href="index.html">Pump Guru</a>
+      <a href="calculators.html">เครื่องมือคำนวณ</a>
+      <a href="../index.html#contact">ติดต่อ</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-ghost" href="../index.html#contact">ขอใบเสนอราคา</a>
+      <a class="btn btn-primary" href="../selector.html">เลือกปั๊ม</a>
+    </div>
+  </div>
+</header>
+
+<div class="art-hero"><div class="wrap">
+<div class="crumb"><a href="../index.html">หน้าแรก</a> › <a href="index.html">Pump Guru</a> › <a href="index.html#c-sizing">เลือกปั๊ม &amp; Hydraulics</a></div>
+<span class="eyebrow" style="margin-top:18px">เลือกปั๊ม &amp; Hydraulics</span>
+<h1>ถอดรหัส Specific Speed ที่ 1 GPM/1 ft: ใช้ Affinity Law เลือก Impeller อย่างไร</h1>
+<div class="art-meta">
+<span class="pill">เลือกปั๊ม &amp; Hydraulics</span>
+<span>อ่านประมาณ 29 นาที</span>
+<span>โดย ปฏิภาณ สุขเสงี่ยม</span>
+<span>ปรับปรุง 2026-12-19</span>
+</div>
+</div></div>
+
+<div class="wrap art-wrap">
+<article class="prose">
+<p>การออกแบบ การประเมินสมรรถนะ และการคัดเลือกปั๊มหอยโข่งไม่อาจอาศัยเพียงข้อมูลอัตราการไหลและแรงดัน ณ จุดทำงานเดียวได้ แต่จำเป็นต้องอาศัยดัชนีไร้หน่วยและกฎความคล้ายคลึงทางชลศาสตร์เพื่อเชื่อมโยงรูปทรงเรขาคณิตของใบพัดเข้ากับสมรรถนะที่เกิดขึ้นจริง ตามแนวทางในบทที่ 2 (<em>Specific Speed and Modeling Laws</em>) ของตำรา <em>Centrifugal Pumps: Design &amp; Application</em> โดย Val S. Lobanoff และ Robert R. Ross ค่าความเร็วจำเพาะ (Specific Speed) และกฎการจำลองแบบทำหน้าที่เป็นภาษากลางที่ตอบโจทย์วิศวกรในสามบทบาทหลักแตกต่างกัน สำหรับ <strong>Pump Designer</strong> ความเข้าใจอย่างลึกซึ้งในฟังก์ชันของ Specific Speed เป็นเส้นทางเดียวสู่การออกแบบปั๊มที่ประสบความสำเร็จและกำหนดพารามิเตอร์ทางชลศาสตร์ได้ครบถ้วน สำหรับ <strong>Application และ Product Engineer</strong> ค่าดังกล่าวเป็นเครื่องมือประเมินและเปรียบเทียบสายผลิตภัณฑ์ปั๊ม (Pump Lines) ต่างๆ ส่วนสำหรับ <strong>ผู้ใช้งานในโรงงาน (User)</strong> ค่านี้ช่วยให้สามารถเปรียบเทียบปั๊มแต่ละรุ่นและคัดเลือกอุปกรณ์สูบจ่ายที่มีประสิทธิภาพสูงสุดและคุ้มค่าทางเศรษฐศาสตร์ที่สุด</p>
+<p>เอกสารฉบับนี้สังเคราะห์หลักการคำนวณ การอ่านกราฟ การปรับแก้ค่าในทางปฏิบัติ และการคาดการณ์สมรรถนะปั๊มจากต้นแบบ โดยเรียงลำดับจากนิยามพื้นฐานของความเร็วจำเพาะ กฎความคล้ายคลึง (Affinity Law) การประเมินประสิทธิภาพผ่าน Nomograph ข้อจำกัดและการปรับแก้เมื่อตัดแต่งใบพัด (Impeller Trim Correction) ไปจนถึงการใช้ Model Law และ Factoring Laws สำหรับปั๊มขนาดใหญ่และสายผลิตภัณฑ์ใหม่</p>
+<hr>
+<h2 id="h-1-นิยามและหลักการคำนวณ-specific-speed-ns-และ-suction-specifi">1. นิยามและหลักการคำนวณ Specific Speed (<code>Ns</code>) และ Suction Specific Speed (<code>Nss</code>)</h2>
+<p>ค่าความเร็วจำเพาะไม่ได้เป็นเพียงตัวเลขทางคณิตศาสตร์ที่ไร้ภาพจำ แต่เป็นดัชนีอ้างอิงที่อธิบายคุณลักษณะทางชลศาสตร์ของปั๊มได้อย่างชัดเจนว่าเป็นแบบ <strong>Radial</strong>, <strong>Semi-Axial (Francis Type)</strong> หรือ <strong>Propeller Type</strong> ในเชิงกายภาพ <strong>Pump Specific Speed (<code>Ns</code>)</strong> หมายถึงความเร็วรอบ (RPM) ของปั๊มที่มีรูปทรงคล้ายคลึงกันทางเรขาคณิตซึ่งสามารถส่งน้ำได้อัตราการไหล <code>1 GPM</code> ที่แรงดัน (Head) <code>1 ft</code> เพื่อเชื่อมโยงนิยามนี้ให้เห็นภาพเป็นรูปธรรมเทียบเท่ากับการใช้ GPM หรือ RPM วิศวกรจำเป็นต้องใช้ควบคู่กับ Affinity Law และ Model Law</p>
+<h3>1.1 เงื่อนไขมาตรฐานและสมการคำนวณ</h3>
+<p>การคำนวณค่า <code>Ns</code> และ <code>Nss</code> ในระบบหน่วยสหรัฐฯ (U.S. Units) ต้องยึดตามเงื่อนไขบังคับอย่างเคร่งครัด เพื่อป้องกันความคลาดเคลื่อนเมื่อนำไปเปรียบเทียบข้ามรุ่นหรือข้ามผู้ผลิต โดยต้องคำนวณ ณ <strong>จุดประสิทธิภาพสูงสุด (Best Efficiency Point: BEP)</strong> ด้วย <strong>ขนาดเส้นผ่านศูนย์กลางใบพัดสูงสุด (Maximum Impeller Diameter)</strong> และคิดคำนวณ <strong>ต่อหนึ่งขั้นใบพัด (Single Stage Only)</strong> เท่านั้น</p>
+<pre><code>Ns = (N √(Q))/H^3/4</code></pre>
+<pre><code>Nss = (N √(Qs))/NPSHR^3/4</code></pre>
+<p>โดยที่ <code>N</code> คือความเร็วรอบ (RPM), <code>Q</code> คืออัตราการไหลรวมที่ BEP (GPM), <code>H</code> คือ Total Head ต่อหนึ่งขั้นใบพัดที่ BEP (ft) และ <code>NPSHR</code> คือ Net Positive Suction Head Required (ft) ความแตกต่างที่สำคัญยิ่งในการคำนวณระหว่าง <code>Ns</code> กับ <code>Nss</code> คือวิธีป้อนค่าอัตราการไหลสำหรับปั๊มแบบดูดสองทาง (Double-Suction Pump) ดังนี้</p>
+<ul><li><strong>การคำนวณ <code>Ns</code></strong>: ให้ใช้ <strong>อัตราการไหลเต็ม (<code>Q</code>)</strong> ทั้งสำหรับ Single-Suction และ Double-Suction Pump (ในบทที่ 7 ย้ำชัดเจนว่าห้ามนำค่า <code>Ns</code> ที่คำนวณได้ของ Double-Suction Pump ไปหารด้วย <code>√(2)</code> เพราะจะทำให้ได้ตัวประกอบการออกแบบที่คลาดเคลื่อนและผลการทดสอบไม่พึงประสงค์)</li><li><strong>การคำนวณ <code>Nss</code></strong>: ให้ใช้สูตรเดียวกับ <code>Ns</code> แต่แทนค่า <code>H</code> ด้วย <code>NPSHR</code> และสำหรับ <strong>Double-Suction Pump</strong> ให้ใช้ <strong>ครึ่งหนึ่งของอัตราการไหล (<code>Qs = Q / 2</code>)</strong> เนื่องจากของเหลวไหลแยกเข้าสู่ตาใบพัด (Impeller Eye) ทั้งสองด้าน</li></ul>
+<p>ในด้านการประยุกต์ใช้จริง ค่า <code>Ns</code> ยังช่วยกำหนดขอบเขตประเภทปั๊มเฉพาะทาง เช่น ปั๊มสารละลาย (Slurry Pumps) ที่เน้นความต้านทานการสึกหรอมักออกแบบให้อยู่ในช่วง <code>Ns</code> ต่ำราว <code>600–1,800</code> ปั๊มแนวตั้งแบบ Bowl (Vertical Bowl Pumps) ครอบคลุมช่วง <code>1,500–15,000</code> โดยช่วงบนเป็นแบบ Axial Flow หรือ Propeller ส่วนปั๊มเรือนก้นหอยทรงกลม (Circular-Volute Casings) จะให้ประสิทธิภาพดีขึ้นเฉพาะเมื่อ <code>Ns &lt; 600</code> (หากสูงกว่า <code>600</code> ประสิทธิภาพจะเหลือราว <code>95%</code> ของ Conventional Volute) ขณะที่ <code>Nss</code> เป็นตัวชี้วัดสมรรถนะด้านการดูด โดยค่า <code>Nss</code> ที่สูงหมายถึงปั๊มต้องการ <code>NPSHR</code> ต่ำ หรือมีความสามารถด้านการดูดดี (เช่น ในปั๊มความเร็วรอบสูงแบบ Partial Emission ค่า <code>Ss</code> หรือ <code>Nss</code> มักอยู่ในช่วง <code>7,500–10,000</code>)</p>
+<h3>1.2 การแปลงหน่วย Specific Speed ระหว่างระบบ U.S. และ Metric</h3>
+<p>แม้ค่าความเร็วจำเพาะสามารถคำนวณได้ในระบบหน่วยใดๆ ที่สอดคล้องกัน แต่ในทางปฏิบัติวิศวกรมักต้องแปลงค่าระหว่างระบบ U.S. (GPM, ft) กับระบบ Metric หรือระบบอื่นๆ เพื่อเทียบกับกราฟมาตรฐาน ตารางด้านล่างสรุปตัวคูณแปลงหน่วยจาก Table 2-1 ของตำราอ้างอิง</p>
+<div class="tblwrap"><table><thead><tr><th>หน่วยอัตราการไหล (Capacity)</th><th>หน่วยแรงดันต่อขั้น (Head/Stage)</th><th>แปลงจาก U.S. เป็น Metric (คูณด้วย)</th><th>แปลงจาก Metric เป็น U.S. (คูณด้วย)</th></tr></thead><tbody><tr><td><code>ft^3/sec</code></td><td>Feet</td><td><code>0.0472</code></td><td><code>21.19</code></td></tr><tr><td><code>m^3/sec</code></td><td>Meters</td><td><code>0.0194</code></td><td><code>51.65</code></td></tr><tr><td><code>m^3/min</code></td><td>Meters</td><td><code>0.15</code></td><td><code>6.67</code></td></tr><tr><td><code>m^3/hr</code></td><td>Meters</td><td><code>1.1615</code></td><td><code>0.8609</code></td></tr></tbody></table></div>
+<hr>
+<h2 id="h-2-การประยุกต์ใช้-affinity-law-เมื่อเปลี่ยนความเร็วรอบหรือขนา">2. การประยุกต์ใช้ Affinity Law เมื่อเปลี่ยนความเร็วรอบหรือขนาดใบพัด</h2>
+<p><strong>Affinity Law</strong> เป็นกฎพื้นฐานที่ใช้คำนวณสมรรถนะใหม่ของปั๊มเมื่อมีการเปลี่ยนแปลงความเร็วรอบ (<code>N</code>) หรือขนาดเส้นผ่านศูนย์กลางใบพัด (<code>D</code>) กฎนี้ตั้งอยู่บนสมมติฐานว่าเกิด <strong>สภาวะการไหลที่คล้ายคลึงกัน (Similar Conditions of Flow)</strong> ซึ่งหมายความว่าประสิทธิภาพของปั๊มยังคงที่โดยประมาณ ภายใต้เงื่อนไขดังกล่าว อัตราการไหลจะแปรผันตรงกับอัตราส่วนของความเร็วรอบและ/หรือเส้นผ่านศูนย์กลาง ส่วน Head จะแปรผันตามกำลังสองของอัตราส่วนนั้น ทั้งนี้จุดสิ้นสุดของเส้นโค้งการไหล (Flow Cut-off Point) ยังคงถูกกำหนดโดยสภาวะการดูดของปั๊มเป็นสำคัญ</p>
+<p>ความสัมพันธ์สำหรับการคำนวณสมรรถนะใหม่ (Table 2-2) เมื่อเปลี่ยนตัวแปรจากสภาวะเริ่มต้น (<code>Q1, H1, bhp1, D1, N1</code>) ไปสู่สภาวะใหม่ (<code>Q2, H2, bhp2, D2, N2</code>) แสดงได้ดังนี้</p>
+<ul><li><strong>กรณีเปลี่ยนความเร็วรอบ (<code>N1 arrow N2</code>) โดยใช้ใบพัดขนาดเดิม</strong>:</li></ul>
+<pre><code>Q2 = Q1 (N2/N1), H2 = H1 (N2/N1)^2, bhp2 = bhp1 (N2/N1)^3</code></pre>
+<ul><li><strong>กรณีเปลี่ยนขนาดเส้นผ่านศูนย์กลางใบพัด (<code>D1 arrow D2</code>) ที่ความเร็วรอบคงที่</strong>:</li></ul>
+<pre><code>Q2 = Q1 (D2/D1), H2 = H1 (D2/D1)^2, bhp2 = bhp1 (D2/D1)^3</code></pre>
+<p>ความสัมพันธ์แบบกำลังสามของกำลังเบรก (<code>bhp</code>) สะท้อนผลกระทบเชิงต้นทุนพลังงานอย่างชัดเจน: การเพิ่มความเร็วรอบเพียงเล็กน้อยส่งผลให้กำลังขับที่ต้องการพุ่งสูงขึ้นอย่างทวีคูณ และจุดทำงานทุกจุดทั้งด้านซ้ายและด้านขวาของ BEP จะเลื่อนตำแหน่งไปตามความสัมพันธ์เดียวกัน</p>
+<h3>กรณีศึกษา: การเพิ่มความเร็วรอบจาก 3,550 RPM เป็น 4,000 RPM</h3>
+<p>เพื่อแสดงการประยุกต์ใช้ Affinity Law ตลอดทั้งเส้นโค้งสมรรถนะ (ไม่ใช่เพียงจุด BEP จุดเดียว) ตำราได้ยกตัวอย่างปั๊มที่ทำงานที่ <code>3,550 RPM</code> (Table 2-3) และต้องการเพิ่มความเร็วรอบเป็น <code>4,000 RPM</code> (Table 2-4) โดยขั้นตอนการทำงานเริ่มจากการอ่านและจัดทำตารางค่า <code>Q, H, Eff., bhp</code> ที่ <code>3,550 RPM</code> จากกราฟสมรรถนะ จากนั้นหาตัวประกอบการปรับแก้จากอัตราส่วนความเร็วรอบ (<code>4,000 / 3,550 ≈ 1.1268</code> สำหรับ <code>Q</code>, กำลังสอง <code>≈ 1.2696</code> สำหรับ <code>H</code> และกำลังสาม <code>≈ 1.4306</code> สำหรับ <code>bhp</code>) แล้วคำนวณทีละจุด ดังตารางเปรียบเทียบผลลัพธ์ด้านล่าง</p>
+<div class="tblwrap"><table><thead><tr><th><code>Q</code> @ 3,550 RPM (GPM)</th><th><code>H</code> @ 3,550 RPM (ft)</th><th><code>bhp</code> @ 3,550 RPM</th><th>Eff. (%)</th><th><code>Q</code> @ 4,000 RPM (GPM)</th><th><code>H</code> @ 4,000 RPM (ft)</th><th><code>bhp</code> @ 4,000 RPM</th></tr></thead><tbody><tr><td><code>0</code></td><td><code>350</code></td><td><code>25</code></td><td><code>0</code></td><td><code>0</code></td><td><code>445</code></td><td><code>37</code></td></tr><tr><td><code>100</code></td><td><code>349</code></td><td><code>31</code></td><td><code>28</code></td><td><code>113</code></td><td><code>443</code></td><td><code>45</code></td></tr><tr><td><code>200</code></td><td><code>345</code></td><td><code>36</code></td><td><code>48</code></td><td><code>226</code></td><td><code>438</code></td><td><code>52</code></td></tr><tr><td><code>300</code></td><td><code>337</code></td><td><code>42</code></td><td><code>52</code></td><td><code>337</code></td><td><code>427</code></td><td><code>60</code></td></tr><tr><td><code>400</code></td><td><code>325</code></td><td><code>46</code></td><td><code>70</code></td><td><code>452</code></td><td><code>412</code></td><td><code>66</code></td></tr><tr><td><code>500</code></td><td><code>300</code></td><td><code>51</code></td><td><code>74</code></td><td><code>565</code></td><td><code>381</code></td><td><code>73</code></td></tr><tr><td><code>600</code></td><td><code>260</code></td><td><code>54</code></td><td><code>73</code></td><td><code>678</code></td><td><code>330</code></td><td><code>77</code></td></tr><tr><td><code>650</code></td><td><code>235</code></td><td><code>53</code></td><td><code>72</code></td><td><code>732</code></td><td><code>298</code></td><td><code>76</code></td></tr></tbody></table></div>
+<p>จากตารางจะเห็นได้ว่าที่จุด BEP (<code>500 GPM</code>, <code>300 ft</code>, <code>51 bhp</code> ที่ <code>3,550 RPM</code>) เมื่อเร่งความเร็วรอบเป็น <code>4,000 RPM</code> (เพิ่มขึ้นราว <code>12.7%</code>) อัตราการไหลจะขยับเป็น <code>565 GPM</code> แรงดันเพิ่มเป็น <code>381 ft</code> (เพิ่มขึ้นราว <code>27%</code>) แต่กำลังเบรกพุ่งขึ้นถึง <code>73 bhp</code> (เพิ่มขึ้นราว <code>43%</code>) ขณะที่ค่าประสิทธิภาพของปั๊มยังคงเดิมที่ <code>74%</code></p>
+<hr>
+<h2 id="h-3-การอ่าน-specific-speed-charts-nomograph-และการประเมินประสิ">3. การอ่าน Specific Speed Charts (Nomograph) และการประเมินประสิทธิภาพ (Efficiency)</h2>
+<p>ในขั้นตอนการคัดเลือกหรือออกแบบเบื้องต้น วิศวกรสามารถหาค่า <code>Ns</code> และ <code>Nss</code> ได้อย่างรวดเร็วโดยไม่ต้องกดเครื่องคิดเลขซ้ำซ้อนผ่าน <strong>Specific Speed &amp; Suction Specific Speed Nomograph</strong> (Figure 2-2) และใช้ค่าที่ได้ไปประเมินประสิทธิภาพที่คาดหวัง (Expected Efficiency) ณ จุด BEP จากกราฟสถิติการทดสอบจริง</p>
+<h3>3.1 ขั้นตอนการอ่าน Nomograph</h3>
+<p>การอ่านค่าจาก Figure 2-2 ทำตามลำดับเส้นทางตั้งฉาก 4 ขั้นตอน โดยค่า Pump Specific Speed (<code>Ns</code>) ที่อ่านได้จะมีค่าเหมือนกันทั้งสำหรับโครงสร้างแบบ Single-Suction และ Double-Suction:</p>
+<ol><li><strong>หาตำแหน่ง Capacity (GPM)</strong>: เริ่มต้นที่แกนนอนด้านล่างของกราฟ ณ อัตราการไหลที่ต้องการ</li><li><strong>ลากขึ้นแนวดิ่งไปยัง Rotating Speed (RPM)</strong>: ลากเส้นตรงขึ้นในแนวดิ่งจนตัดกับเส้นความเร็วรอบที่ใช้งาน</li><li><strong>ลากแนวนอนไปยัง TDH หรือ NPSHR</strong>:</li><li>หากต้องการหา <strong>Pump Specific Speed (<code>Ns</code>)</strong> ให้ลากเส้นในแนวนอนจากจุดตัดความเร็วรอบไปยังเส้น Total Dynamic Head (TDH ต่อขั้น)</li><li>หากต้องการหา <strong>Suction Specific Speed (<code>Nss</code>)</strong> ให้ลากเส้นในแนวนอนจากจุดตัดความเร็วรอบไปยังเส้น NPSHR (และใช้ <code>Q/2</code> ในขั้นตอนแรกหากเป็น Double-Suction Pump)</li><li><strong>ลากขึ้นแนวดิ่งเพื่ออ่านค่า</strong>: จากจุดตัด TDH หรือ NPSHR ให้ลากเส้นตรงขึ้นในแนวดิ่งเพื่ออ่านค่า <code>Ns</code> หรือ <code>Nss</code> จากแกนด้านบน</li></ol>
+<h3>3.2 การประเมินประสิทธิภาพและกลไกการสูญเสียตามช่วง <code>Ns</code></h3>
+<p>ตำราได้จัดทำกราฟประเมินประสิทธิภาพที่ BEP จากผลการทดสอบปั๊มจริงและประสบการณ์หลายปี แยกตามโครงสร้างหลัก 3 ประเภท ได้แก่ <strong>Overhung Process Pumps</strong> (Figure 2-3), <strong>Single-Stage Double-Suction Pumps</strong> (Figure 2-4) และ <strong>Double-Volute Horizontally Split Multi-Stage Pumps</strong> (Figure 2-5) โดยพล็อตเป็นความสัมพันธ์ระหว่างประสิทธิภาพกับ <code>Ns</code> และอัตราการไหล (GPM)</p>
+<p>พฤติกรรมของเส้นโค้งประสิทธิภาพเทียบกับ <code>Ns</code> เผยให้เห็นแนวโน้มสำคัญ 3 ช่วง พร้อมเหตุผลทางกายภาพและชลศาสตร์ที่ชัดเจน:</p>
+<ul><li><strong>ช่วง <code>Ns</code> ต่ำ (ต่ำกว่า <code>2,000</code>)</strong>: ประสิทธิภาพเพิ่มขึ้นอย่างรวดเร็วตามค่า <code>Ns</code> ที่สูงขึ้นจนถึงระดับสูงสุดแถว <code>Ns ≈ 2,000</code> (และประสิทธิภาพจะตกลงอย่างมีนัยสำคัญเมื่อ <code>Ns &lt; 1,000</code>) สาเหตุหลักมาจาก <strong>การสูญเสียเชิงกล (Mechanical Losses)</strong> ซึ่งมีค่าค่อนข้างคงที่ตลอดช่วงความเร็วจำเพาะ จึงคิดเป็นสัดส่วนสูงของกำลังขับทั้งหมดในปั๊ม <code>Ns</code> ต่ำ รวมถึง <strong>แรงเสียดทานจานใบพัด (Disk Friction)</strong> ที่แปรผันตาม <code>D^5 N^3</code> ในขณะที่กำลังปั๊มแปรผันตาม <code>(DN)^3</code> ปั๊ม <code>Ns</code> ต่ำซึ่งมีใบพัดขนาดใหญ่และช่องทางการไหลแคบจึงสูญเสียพลังงานจาก Disk Friction สูงมาก</li><li><strong>ช่วง <code>Ns</code> กลาง (<code>2,000–3,500</code>)</strong>: ประสิทธิภาพคงตัวอยู่ในระดับสูงอย่างสม่ำเสมอ นับเป็นช่วงที่มีศักยภาพด้านประสิทธิภาพเชิงชลศาสตร์ดีที่สุด</li><li><strong>ช่วง <code>Ns</code> สูง (มากกว่า <code>3,500</code>)</strong>: ประสิทธิภาพเริ่มค่อยๆ ลดลง สาเหตุเกิดจาก <strong>Hydraulic Friction และ Shock Losses</strong> ในปั๊มที่มี <code>Ns</code> สูง (ซึ่งมี Head ต่ำ) คิดเป็นสัดส่วนที่สูงขึ้นเมื่อเทียบกับ Total Head ทั้งหมด</li></ul>
+<p>นอกจากอิทธิพลของ <code>Ns</code> แล้ว <strong>ผลกระทบจากขนาด (Scale / Size Effect)</strong> ยังทำให้กราฟประสิทธิภาพต้องแยกเส้นโค้งตามอัตราการไหล (GPM): ปั๊มขนาดเล็กจะมีประสิทธิภาพต่ำกว่าปั๊มขนาดใหญ่ที่มีรูปทรงคล้ายคลึงกันทางชลศาสตร์เสมอ เปรียบได้กับการไหลในท่อที่แรงเสียดทานผนังท่อแปรผันตามเส้นรอบวง (สัดส่วน <code>D</code>) ขณะที่อัตราการไหลแปรผันตามพื้นที่หน้าตัด (สัดส่วน <code>D^2</code>) ท่อหรือปั๊มขนาดเล็กจึงมีสัดส่วนการสูญเสียจากการเสียดทานต่อปริมาณการไหลสูงกว่า</p>
+<hr>
+<h2 id="h-4-การปรับแก้ค่าเมื่อตัดแต่งใบพัด-impeller-trim-correction">4. การปรับแก้ค่าเมื่อตัดแต่งใบพัด (Impeller Trim Correction)</h2>
+<p>แม้ Affinity Law จะระบุว่า <code>H2/H1 = (D2/D1)^2</code> แต่ผลการทดสอบจริงพิสูจน์แล้วว่า <strong>การคำนวณขนาดตัดแต่งใบพัดด้วย Affinity Law เพียงอย่างเดียวจะให้ขนาดใบพัดที่เล็กกว่าที่จำเป็นจริง</strong> ทำให้ปั๊มสร้าง Head ได้ต่ำกว่าเป้าหมาย ความคลาดเคลื่อนนี้จะยิ่งรุนแรงขึ้นเมื่อเปอร์เซ็นต์การตัดแต่งใบพัด (Impeller Cut) มากขึ้น จึงจำเป็นต้องใช้กราฟปรับแก้ <strong>Impeller Trim Correction (Figure 2-6)</strong> เข้ามาชดเชย</p>
+<h3>กรณีศึกษา: การตัดแต่งใบพัดขนาด 7 นิ้ว</h3>
+<p>สมมติว่าต้องการตัดแต่งใบพัดขนาดเดิม <code>7 in.</code> เพื่อลด Head จาก <code>135 ft</code> ลงเหลือ <code>90 ft</code> ขั้นตอนการคำนวณที่ถูกต้องตามตำราประกอบด้วย 2 ขั้นตอน:</p>
+<ol><li><strong>คำนวณเบื้องต้นด้วย Affinity Law</strong>:</li></ol>
+<pre><code>D2 = D1 √(H2/H1) = 7 × √(90/135) = 5.72 in.</code></pre>
+<p>คิดเป็นสัดส่วนร้อยละของเส้นผ่านศูนย์กลางเดิมที่คำนวณได้ <code>= 5.72 / 7 = 0.82</code> (<code>82%</code>)</p>
+<ol><li><strong>ปรับแก้ด้วย Impeller Trim Correction Chart (Figure 2-6)</strong>:</li></ol>
+<p>เมื่อนำค่าที่คำนวณได้ <code>0.82</code> ไปเทียบใน Figure 2-6 จะอ่านค่าสัดส่วนเส้นผ่านศูนย์กลางที่ต้องใช้จริงได้เท่ากับ <code>0.84</code> (<code>84%</code>) ดังนั้นขนาดเส้นผ่านศูนย์กลางที่ต้องกลึงตัดจริงคือ:</p>
+<pre><code>Dtrim = 7 × 0.84 = 5.88 in.</code></pre>
+<h3>ขีดจำกัดเชิงปฏิบัติในการตัดแต่งใบพัด</h3>
+<p>เพื่อรักษาเสถียรภาพทางชลศาสตร์และประสิทธิภาพของปั๊ม วิศวกรต้องยึดถือขีดจำกัดการตัดแต่งใบพัด 2 ประการอย่างเคร่งครัด:</p>
+<ul><li><strong>ขีดจำกัดทั่วไป (<code>80%</code> Minimum)</strong>: ควรหลีกเลี่ยงการตัดแต่งใบพัดให้เล็กกว่า <strong><code>80%</code> ของเส้นผ่านศูนย์กลางเดิม</strong> เนื่องจากการตัดมากเกินไปทำให้ประสิทธิภาพตกลงอย่างมากและอาจก่อให้เกิดความไม่เสถียรของสมรรถนะปั๊ม (Unstable Pump Performance)</li><li><strong>ขีดจำกัดสำหรับปั๊ม <code>Ns</code> สูง (<code>90%</code> Minimum)</strong>: สำหรับปั๊มที่มีค่า <code>Ns</code> สูงในช่วง <code>2,500–4,000</code> ต้องจำกัดการตัดแต่งใบพัดไว้ที่ <strong>ไม่ต่ำกว่า <code>90%</code> ของเส้นผ่านศูนย์กลางเดิม</strong> เพื่อป้องกันปัญหาทางชลศาสตร์อันเกิดจากระยะซ้อนทับของครีบใบพัด (Vane Overlap) ไม่เพียงพอ</li></ul>
+<hr>
+<h2 id="h-5-model-law-และ-factoring-laws-สำหรับการคาดการณ์สมรรถนะปั๊ม">5. Model Law และ Factoring Laws สำหรับการคาดการณ์สมรรถนะปั๊ม</h2>
+<p>นอกเหนือจาก Affinity Law ที่ใช้กับปั๊มตัวเดิมหรือการตัดใบพัด ตำรายังนำเสนอกฎความคล้ายคลึงอีก 2 ชุดสำหรับงานออกแบบและทดสอบปั๊มข้ามขนาด ได้แก่ <strong>Model Law</strong> และ <strong>Factoring Laws</strong> ซึ่งมีวัตถุประสงค์และเงื่อนไขการใช้งานแตกต่างกันอย่างชัดเจน</p>
+<h3>5.1 Model Law (กฎแบบจำลองสำหรับปั๊มขนาดใหญ่มาก)</h3>
+<p><strong>Model Law</strong> มักประยุกต์ใช้กับปั๊มขนาดใหญ่มาก เช่น ในงานโรงไฟฟ้าพลังน้ำ (Hydroelectric Applications) ซึ่งการสร้างต้นแบบขนาดเต็ม (Full-Size Prototype) เพื่อทดสอบมีค่าใช้จ่ายสูงเกินไป กฎนี้ระบุว่า:</p>
+<blockquote>ปั๊มสองตัวที่มีรูปทรงคล้ายคลึงกันทางเรขาคณิตและทำงานต้านแรงดัน (Head) เท่ากัน จะมีสภาวะการไหลคล้ายคลึงกัน (ความเร็วของไหลในทุกหน้าตัดเท่ากัน) เมื่อความเร็วรอบแปรผกผันกับขนาด และในกรณีนี้ อัตราการไหลจะแปรผันตามกำลังสองของขนาด</blockquote>
+<p>เหตุผลทางกายภาพคือ ความเร็วเชิงเส้นรอบวง (Peripheral Velocity <code>propto D · N</code>) จะเท่ากันเมื่อการเพิ่มขนาด <code>D</code> แปรผกผันกับการเพิ่ม <code>N</code> ส่งผลให้ Head (ซึ่งแปรผันตาม <code>(D · N)^2</code>) เท่ากัน และเมื่อความเร็วไหลเท่ากัน อัตราการไหลจึงแปรผันตามพื้นที่หน้าตัดหรือกำลังสองของมิติเชิงเส้น (<code>D^2</code>):</p>
+<pre><code>N1/N = D/D1, Q1/Q = (D1/D)^2</code></pre>
+<p>ในด้านประสิทธิภาพ ปั๊มขนาดใหญ่มักมีประสิทธิภาพสูงกว่าแบบจำลองเล็กน้อยเนื่องจากสัดส่วนความขรุขระผิวสัมพัทธ์ (Relative Surface Roughness) ต่ำกว่า โดยมีตัวชี้วัดปรับแก้ความสัมพันธ์ระหว่างประสิทธิภาพของแบบจำลอง (<code>η1</code>) กับต้นแบบ (<code>η</code>) ซึ่งใช้เลขชี้กำลัง <code>n</code> อยู่ระหว่าง <code>0</code> ถึง <code>0.26</code> ขึ้นอยู่กับความขรุขระผิวสัมพัทธ์ เพื่อให้ผลการทดสอบแบบจำลองเชื่อถือได้ การคัดเลือก Model Pump ต้องเป็นไปตาม <strong>เงื่อนไขสำคัญ 5 ประการ</strong> (ตัวอย่างรายละเอียดการคัดเลือกแบบจำลองศึกษาเพิ่มเติมได้จาก <em>Hydraulic Institute Standards, 14th Edition</em>):</p>
+<ol><li><strong>Head ของแบบจำลอง</strong>: โดยปกติควรเท่ากับ Head ของต้นแบบขนาดเต็ม (Prototype) อย่างไรก็ตาม มีการทดสอบที่ประสบความสำเร็จโดยใช้ Head ของแบบจำลองต่ำสุดถึง <code>80%</code> ของ Prototype Head</li><li><strong>ขนาดขั้นต่ำ</strong>: เส้นผ่านศูนย์กลางใบพัดของแบบจำลองควรมีขนาดอย่างน้อย <code>12 in.</code></li><li><strong>ความเร็วจำเพาะคงเดิม</strong>: ความเร็วรอบของแบบจำลองต้องกำหนดให้ค่า <code>Ns</code> คงที่เท่ากับของ Prototype</li><li><strong>ความคล้ายคลึงสมบูรณ์</strong>: Prototype และ Model Pump ต้องมีความคล้ายคลึงกันทั้งทางเรขาคณิต (Geometrically Similar) และทางจลนศาสตร์ของการไหล (Kinematically Similar)</li><li><strong>เงื่อนไขการดูด</strong>: ความต้องการด้านการดูดของแบบจำลองและต้นแบบต้องให้ค่า Thoma Cavitation Parameter (<code>σ= NPSHR / H</code>) เท่ากัน</li></ol>
+<h3>5.2 Factoring Laws (กฎการขยายหรือย่อขนาดเพื่อออกแบบสายผลิตภัณฑ์)</h3>
+<p>ในขณะที่ Model Law รักษา Head ให้เท่าเดิมและเปลี่ยนความเร็วรอบ <strong>Factoring Laws</strong> ใช้สำหรับออกแบบปั๊มรุ่นใหม่ที่มี <strong>Specific Speed (<code>Ns</code>) และความเร็วรอบ (RPM) เท่ากับแบบจำลองเดิม</strong> แต่ต้องการ <strong>ขยายหรือย่อขนาด (Scale Up/Down)</strong> โดยใช้ตัวประกอบขยายขนาด <code>f = D1 / Dm</code> (อัตราส่วนเส้นผ่านศูนย์กลางใบพัดใหม่ต่อใบพัดแบบจำลอง) ณ จุด BEP:</p>
+<pre><code>Q1/Qm = (D1/Dm)^3 = f^3, H1/Hm = (D1/Dm)^2 = f^2</code></pre>
+<p>ภายใต้กฎนี้ มิติเชิงเส้นทั้งหมด (Linear Dimensions) จะเปลี่ยนตามสัดส่วน <code>f</code> พื้นที่หน้าตัดและ Head เปลี่ยนตาม <code>f^2</code> และอัตราการไหลเปลี่ยนตาม <code>f^3</code> เพื่อให้การคาดการณ์แม่นยำ ปั๊มแบบจำลองควรเป็นปั๊มประเภทเดียวกันกับปั๊มใหม่ และมีค่า <code>Ns</code> เท่ากันหรืออยู่ในช่วงคลาดเคลื่อนไม่เกิน <strong><code>± 10%</code></strong> ของ <code>Ns</code> ปั๊มใหม่</p>
+<p>ตารางด้านล่างสรุปความแตกต่างเชิงโครงสร้างระหว่างกฎความคล้ายคลึงทั้ง 3 รูปแบบเพื่อให้วิศวกรเลือกใช้ได้ตรงกับวัตถุประสงค์</p>
+<div class="tblwrap"><table><thead><tr><th>กฎความคล้ายคลึง</th><th>วัตถุประสงค์หลัก</th><th>ตัวแปรที่คงที่ / ควบคุม</th><th>ความสัมพันธ์ของ <code>Q, H, N, D</code></th></tr></thead><tbody><tr><td><strong>Affinity Law</strong></td><td>ปรับจุดทำงานของปั๊มตัวเดิม (เปลี่ยนรอบหรือตัดใบพัด)</td><td>รูปทรงปั๊มเดิม, ประสิทธิภาพคงที่โดยประมาณ</td><td><code>Q propto N, D</code>; <code>H propto N^2, D^2</code>; <code>bhp propto N^3, D^3</code> (ต้องใช้ Trim Correction เมื่อตัด <code>D</code>)</td></tr><tr><td><strong>Model Law</strong></td><td>ทดสอบแบบจำลองขนาดย่อแทน Prototype ขนาดใหญ่มาก</td><td><code>H</code> เท่ากัน (หรือ <code>≥ 80%</code>), <code>Ns</code> เท่ากัน, <code>σ</code> เท่ากัน</td><td><code>N1/N = D/D1</code>; <code>Q1/Q = (D1/D)^2</code>; <code>D1 ≥ 12 in.</code></td></tr><tr><td><strong>Factoring Laws</strong></td><td>ออกแบบปั๊มรุ่นใหม่ขนาดต่างจาก Model เดิม</td><td><code>Ns</code> เท่ากัน (<code>± 10%</code>), ความเร็วรอบ (RPM) เท่ากัน</td><td>มิติเชิงเส้น <code>propto f</code>; <code>H</code> และพื้นที่ <code>propto f^2</code>; <code>Q propto f^3</code></td></tr></tbody></table></div>
+<hr>
+<h2 id="h-6-กรอบการตัดสินใจเชิงวิศวกรรม-การเชื่อมโยง-ns-และ-modeling-l">6. กรอบการตัดสินใจเชิงวิศวกรรม: การเชื่อมโยง <code>Ns</code> และ Modeling Laws สู่การปฏิบัติ</h2>
+<p>การประยุกต์ใช้หลักการในบทที่ 2 อย่างมีประสิทธิภาพต้องอาศัยการเชื่อมโยงเครื่องมือทั้งหมดเข้าด้วยกันเป็นลำดับขั้น เริ่มจากการคำนวณ <code>Ns</code> และ <code>Nss</code> ณ จุด BEP (โดยระมัดระวังการใช้ <code>Q</code> เต็มสำหรับ <code>Ns</code> และ <code>Q/2</code> สำหรับ <code>Nss</code> ใน Double-Suction Pump) เพื่อระบุประเภทใบพัดและประเมินศักยภาพด้านประสิทธิภาพเทียบกับช่วงเหมาะสม (<code>Ns ≈ 2,000–3,500</code>)</p>
+<p>เมื่อต้องปรับสมรรถนะปั๊มที่มีอยู่ การเลือกใช้ <strong>การปรับความเร็วรอบ</strong> ผ่าน Affinity Law จะช่วยรักษาประสิทธิภาพเดิมไว้ได้ตลอดย่านการทำงาน แต่ต้องตรวจสอบกำลังขับที่เพิ่มขึ้นแบบกำลังสามและขอบเขต NPSHA ของระบบเสมอ ส่วน <strong>การตัดแต่งใบพัด</strong> ต้องนำค่าจาก Affinity Law มาปรับแก้ผ่าน Impeller Trim Correction Chart และไม่ตัดต่ำกว่าขีดจำกัด <code>80%</code> (หรือ <code>90%</code> สำหรับ <code>Ns</code> ช่วง <code>2,500–4,000</code>) สุดท้าย ในระดับการพัฒนาผลิตภัณฑ์หรือโครงการขนาดใหญ่ วิศวกรสามารถใช้ <strong>Factoring Laws</strong> เพื่อขยายสายผลิตภัณฑ์ที่ความเร็วรอบเดิม หรือใช้ <strong>Model Law</strong> เพื่อทดสอบแบบจำลองขนาด <code>≥ 12 in.</code> ที่รักษาความคล้ายคลึงทางเรขาคณิต จลนศาสตร์ และค่า <code>σ</code> ก่อนลงทุนสร้างเครื่องจักรขนาดเต็มจริง</p>
+<h2 id="h-ภาพอธิบาย-12-หน้า">ภาพอธิบาย 12 หน้า</h2>
+<p>ภาพชุดนี้สรุปเนื้อหาบทความ «ถอดรหัส Specific Speed ที่ 1 GPM/1 ft» ทีละหน้า — เปิดดูประกอบกับตัวเลขในตารางด้านบนได้เลย</p>
+<figure class="fig"><img src="img/specific-speed-modeling-laws/p01.jpg" alt="ภาพอธิบายหน้า 1: ถอดรหัส Specific Speed ที่ 1 GPM/1 ft" loading="lazy"><figcaption>ภาพอธิบายหน้า 1: ถอดรหัส Specific Speed ที่ 1 GPM/1 ft</figcaption></figure>
+<figure class="fig"><img src="img/specific-speed-modeling-laws/p02.jpg" alt="ภาพอธิบายหน้า 2: ถอดรหัส Specific Speed ที่ 1 GPM/1 ft" loading="lazy"><figcaption>ภาพอธิบายหน้า 2: ถอดรหัส Specific Speed ที่ 1 GPM/1 ft</figcaption></figure>
+<figure class="fig"><img src="img/specific-speed-modeling-laws/p03.jpg" alt="ภาพอธิบายหน้า 3: ถอดรหัส Specific Speed ที่ 1 GPM/1 ft" loading="lazy"><figcaption>ภาพอธิบายหน้า 3: ถอดรหัส Specific Speed ที่ 1 GPM/1 ft</figcaption></figure>
+<figure class="fig"><img src="img/specific-speed-modeling-laws/p04.jpg" alt="ภาพอธิบายหน้า 4: ถอดรหัส Specific Speed ที่ 1 GPM/1 ft" loading="lazy"><figcaption>ภาพอธิบายหน้า 4: ถอดรหัส Specific Speed ที่ 1 GPM/1 ft</figcaption></figure>
+<figure class="fig"><img src="img/specific-speed-modeling-laws/p05.jpg" alt="ภาพอธิบายหน้า 5: ถอดรหัส Specific Speed ที่ 1 GPM/1 ft" loading="lazy"><figcaption>ภาพอธิบายหน้า 5: ถอดรหัส Specific Speed ที่ 1 GPM/1 ft</figcaption></figure>
+<figure class="fig"><img src="img/specific-speed-modeling-laws/p06.jpg" alt="ภาพอธิบายหน้า 6: ถอดรหัส Specific Speed ที่ 1 GPM/1 ft" loading="lazy"><figcaption>ภาพอธิบายหน้า 6: ถอดรหัส Specific Speed ที่ 1 GPM/1 ft</figcaption></figure>
+<figure class="fig"><img src="img/specific-speed-modeling-laws/p07.jpg" alt="ภาพอธิบายหน้า 7: ถอดรหัส Specific Speed ที่ 1 GPM/1 ft" loading="lazy"><figcaption>ภาพอธิบายหน้า 7: ถอดรหัส Specific Speed ที่ 1 GPM/1 ft</figcaption></figure>
+<figure class="fig"><img src="img/specific-speed-modeling-laws/p08.jpg" alt="ภาพอธิบายหน้า 8: ถอดรหัส Specific Speed ที่ 1 GPM/1 ft" loading="lazy"><figcaption>ภาพอธิบายหน้า 8: ถอดรหัส Specific Speed ที่ 1 GPM/1 ft</figcaption></figure>
+<figure class="fig"><img src="img/specific-speed-modeling-laws/p09.jpg" alt="ภาพอธิบายหน้า 9: ถอดรหัส Specific Speed ที่ 1 GPM/1 ft" loading="lazy"><figcaption>ภาพอธิบายหน้า 9: ถอดรหัส Specific Speed ที่ 1 GPM/1 ft</figcaption></figure>
+<figure class="fig"><img src="img/specific-speed-modeling-laws/p10.jpg" alt="ภาพอธิบายหน้า 10: ถอดรหัส Specific Speed ที่ 1 GPM/1 ft" loading="lazy"><figcaption>ภาพอธิบายหน้า 10: ถอดรหัส Specific Speed ที่ 1 GPM/1 ft</figcaption></figure>
+<figure class="fig"><img src="img/specific-speed-modeling-laws/p11.jpg" alt="ภาพอธิบายหน้า 11: ถอดรหัส Specific Speed ที่ 1 GPM/1 ft" loading="lazy"><figcaption>ภาพอธิบายหน้า 11: ถอดรหัส Specific Speed ที่ 1 GPM/1 ft</figcaption></figure>
+<figure class="fig"><img src="img/specific-speed-modeling-laws/p12.jpg" alt="ภาพอธิบายหน้า 12: ถอดรหัส Specific Speed ที่ 1 GPM/1 ft" loading="lazy"><figcaption>ภาพอธิบายหน้า 12: ถอดรหัส Specific Speed ที่ 1 GPM/1 ft</figcaption></figure>
+<h2 id="h-คำถามที่พบบ่อย">คำถามที่พบบ่อย</h2>
+<h3>Specific Speed (Ns) คืออะไร และต้องคำนวณภายใต้เงื่อนไขใด</h3>
+<p>Ns หมายถึงความเร็วรอบ (RPM) ของปั๊มที่มีรูปทรงคล้ายคลึงกันทางเรขาคณิตซึ่งสามารถส่งน้ำได้อัตราการไหล 1 GPM ที่แรงดัน 1 ft และใช้สมการ Ns = (N √Q)/H^3/4. การคำนวณต้องทำ ณ จุดประสิทธิภาพสูงสุด (BEP) ด้วยขนาดเส้นผ่านศูนย์กลางใบพัดสูงสุด และคิดต่อหนึ่งขั้นใบพัดเท่านั้น. ค่า Ns ยังช่วยกำหนดขอบเขตประเภทปั๊ม เช่น ปั๊มสารละลายมักอยู่ในช่วง 600–1,800 และปั๊มแนวตั้งแบบ Bowl ครอบคลุมช่วง 1,500–15,000.</p>
+<h3>การคำนวณ Ns กับ Nss สำหรับปั๊มแบบ Double-Suction ต่างกันอย่างไร</h3>
+<p>การคำนวณ Ns ให้ใช้อัตราการไหลเต็ม Q ทั้งสำหรับ Single-Suction และ Double-Suction Pump และห้ามนำค่า Ns ของ Double-Suction Pump ไปหารด้วย √2. ส่วน Nss ใช้สูตรเดียวกับ Ns แต่แทนค่า H ด้วย NPSHR และสำหรับ Double-Suction Pump ให้ใช้ครึ่งหนึ่งของอัตราการไหล คือ Qs = Q/2 เนื่องจากของเหลวไหลแยกเข้าสู่ตาใบพัดทั้งสองด้าน. ค่า Nss ที่สูงหมายถึงปั๊มต้องการ NPSHR ต่ำ หรือมีความสามารถด้านการดูดดี.</p>
+<h3>Affinity Law ใช้ปรับสมรรถนะปั๊มเมื่อเปลี่ยนความเร็วรอบหรือขนาดใบพัดอย่างไร</h3>
+<p>Affinity Law ใช้คำนวณสมรรถนะใหม่เมื่อเปลี่ยนความเร็วรอบ N หรือขนาดเส้นผ่านศูนย์กลางใบพัด D ภายใต้สภาวะการไหลที่คล้ายคลึงกัน ซึ่งประสิทธิภาพของปั๊มยังคงที่โดยประมาณ. กรณีเปลี่ยนความเร็วรอบใช้ Q2 = Q1(N2/N1), H2 = H1(N2/N1)^2 และ bhp2 = bhp1(N2/N1)^3；กรณีเปลี่ยนขนาดใบพัดที่ความเร็วรอบคงที่ใช้ Q2 = Q1(D2/D1), H2 = H1(D2/D1)^2 และ bhp2 = bhp1(D2/D1)^3. ความสัมพันธ์แบบกำลังสามของกำลังเบรก (bhp) สะท้อนว่าการเพิ่มความเร็วรอบเพียงเล็กน้อยทำให้กำลังขับที่ต้องการเพิ่มขึ้นอย่างทวีคูณ.</p>
+<figure class="poster"><a href="img/specific-speed-modeling-laws.jpg" target="_blank" rel="noopener"><img src="img/specific-speed-modeling-laws.jpg" alt="โปสเตอร์สรุป: ถอดรหัส Specific Speed ที่ 1 GPM/1 ft: ใช้ Affinity Law เลือก Impeller อย่างไร" loading="lazy"></a><figcaption>โปสเตอร์สรุปบทความ — คลิกเพื่อเปิดรูปเต็ม</figcaption></figure>
+<!-- /prose -->
+<div class="authorbox">
+<div class="av">ป</div>
+<div>
+<h4>ปฏิภาณ สุขเสงี่ยม</h4>
+<p>Product Manager — EPS, Siamraj Public Company Limited — เขียนจากงานเลือกปั๊มและแก้ปัญหาหน้างานจริง</p>
+</div></div>
+<div class="cta-art">
+<h3>ให้ทีมวิศวกรช่วยตรวจระบบคุณไหม</h3>
+<p>ส่งข้อมูลท่อดูด ระดับน้ำ และอัตราการไหลมาให้ทีมวิศวกร FlowCore ตรวจ NPSH กับจุดทำงานให้ — ตอบกลับภายในวันทำการ</p>
+<a class="btn-art" href="../index.html#contact">ขอใบเสนอราคา</a>
+<a class="alt" href="../selector.html">ลองเลือกปั๊มเอง</a>
+</div>
+<div class="tags"><span>Specific Speed</span><span>Suction Specific Speed</span><span>Affinity Law</span><span>Model Law</span><span>Impeller Trim</span><span>BEP</span><span>Centrifugal Pump</span><span>เลือกปั๊ม &amp; Hydraulics</span></div>
+</article>
+<aside class="toc"><b>ในบทความนี้</b><a href="#h-1-นิยามและหลักการคำนวณ-specific-speed-ns-และ-suction-specifi">1. นิยามและหลักการคำนวณ Specific Speed (<code>Ns</code>) และ Suction Specific Speed (<code>Nss</code>)</a><a href="#h-2-การประยุกต์ใช้-affinity-law-เมื่อเปลี่ยนความเร็วรอบหรือขนา">2. การประยุกต์ใช้ Affinity Law เมื่อเปลี่ยนความเร็วรอบหรือขนาดใบพัด</a><a href="#h-3-การอ่าน-specific-speed-charts-nomograph-และการประเมินประสิ">3. การอ่าน Specific Speed Charts (Nomograph) และการประเมินประสิทธิภาพ (Efficiency)</a><a href="#h-4-การปรับแก้ค่าเมื่อตัดแต่งใบพัด-impeller-trim-correction">4. การปรับแก้ค่าเมื่อตัดแต่งใบพัด (Impeller Trim Correction)</a><a href="#h-5-model-law-และ-factoring-laws-สำหรับการคาดการณ์สมรรถนะปั๊ม">5. Model Law และ Factoring Laws สำหรับการคาดการณ์สมรรถนะปั๊ม</a><a href="#h-6-กรอบการตัดสินใจเชิงวิศวกรรม-การเชื่อมโยง-ns-และ-modeling-l">6. กรอบการตัดสินใจเชิงวิศวกรรม: การเชื่อมโยง <code>Ns</code> และ Modeling Laws สู่การปฏิบัติ</a><a href="#h-ภาพอธิบาย-12-หน้า">ภาพอธิบาย 12 หน้า</a><a href="#h-คำถามที่พบบ่อย">คำถามที่พบบ่อย</a><div class="peers"><b>บทความในหมวดเดียวกัน</b><a href="pump-operating-efficiency.html">เพิ่มประสิทธิภาพปั๊มทั้งระบบ: จุดที่เสียไฟจริงและวิธีดึงกลับ</a><a href="hydraulic-selection-reliability.html">เลือกคุณสมบัติทางชลศาสตร์เพื่อยืดอายุปั๊ม: BEP, NPSH และสภาวะวิกฤต</a><a href="pump-system-lcc.html">LCC ของระบบปั๊ม: ทำไมปั๊มราคาถูกถึงแพงที่สุดเมื่อคิดทั้งอายุ</a><a href="pump-system-analysis-selection.html">วิเคราะห์ระบบท่อ 4 องค์ประกอบ ก่อนเลือก Centrifugal Pump ให้ตรง 7 ปัจจัย</a></div></aside>
+</div>
+<section class="related"><div class="wrap"><h2>บทความที่เกี่ยวข้อง</h2><div class="rel-grid"><a class="relcard" href="impeller-design-performance-chart.html"><span>เลือกปั๊ม &amp; Hydraulics</span><b>ออกแบบ Impeller สู่ Performance Chart ครอบคลุม Ns 400–3,600</b></a><a class="relcard" href="pump-system-analysis-selection.html"><span>เลือกปั๊ม &amp; Hydraulics</span><b>วิเคราะห์ระบบท่อ 4 องค์ประกอบ ก่อนเลือก Centrifugal Pump ให้ตรง 7 ปัจจัย</b></a><a class="relcard" href="pump-system-lcc.html"><span>เลือกปั๊ม &amp; Hydraulics</span><b>LCC ของระบบปั๊ม: ทำไมปั๊มราคาถูกถึงแพงที่สุดเมื่อคิดทั้งอายุ</b></a></div></div></section>
+
+<footer>
+  <div class="wrap">
+    <div class="fbottom" style="border-top:1px solid var(--line);margin-top:40px;padding:22px 0;font-size:13px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px">
+      <span>© 2026 Siamraj Public Company Limited · FlowCore</span>
+      <span>ตัวเลขเส้นโค้งอ้างอิงจากผลทดสอบผู้ผลิต · ควรยืนยันด้วยโปรแกรมเลือกปั๊ม</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

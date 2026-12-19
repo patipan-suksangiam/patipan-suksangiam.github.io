@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ปั๊มเคมี ANSI B73.1M 19 ขนาด อายุ Bearing 17,500 ชม. เลือกอย่างไร | Pump Guru — FlowCore</title>
+<meta name="description" content="ทำความรู้จักปั๊มเคมีตาม ANSI B73.1M และ B73.2M ครอบคลุม 19 ขนาด AA ถึง A120 และ 15 ขนาดแนวตั้ง 2015 ถึง 6040 ช่วยวางเลย์เอาต์ท่อ ลดอะไหล่คงคลัง และกำหนดอายุ Bearing ขั้นต่ำ 17,500 ชั่วโมง พร้อมเกณฑ์หน้าแปลน Class 150">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+<style>
+.art-hero{padding:44px 0 8px;background:linear-gradient(180deg,#F4F7F9 0%,#fff 100%);border-bottom:1px solid var(--line)}
+.art-hero .eyebrow{display:inline-block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--aqua);font-weight:600;margin-bottom:12px}
+.art-hero h1{font-size:clamp(26px,3.4vw,40px);line-height:1.28;max-width:900px;color:var(--navy)}
+.art-meta{display:flex;flex-wrap:wrap;gap:18px;margin-top:18px;font-size:13px;color:var(--muted)}
+.art-meta .pill{background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-weight:600;color:var(--navy)}
+.crumb{font-size:13px;color:var(--muted);padding:16px 0 0}
+.crumb a{color:var(--blue)}
+.art-wrap{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:48px;padding:36px 0 64px;align-items:start}
+@media(max-width:900px){.art-wrap{grid-template-columns:1fr;gap:24px} aside.toc{display:none}}
+article.prose{min-width:0;max-width:760px;font-size:16.5px}
+article.prose h2{margin:38px 0 14px;font-size:clamp(20px,2.2vw,26px);line-height:1.35;color:var(--navy);scroll-margin-top:90px}
+article.prose h3{margin:26px 0 10px;font-size:18px;color:var(--navy)}
+article.prose p{margin:0 0 16px}
+article.prose>p:first-of-type{font-size:17.5px;background:#F4F7F9;border-left:3px solid var(--aqua);padding:16px 20px;border-radius:0 4px 4px 0}
+article.prose ul,article.prose ol{margin:0 0 18px 22px}
+article.prose li{margin-bottom:8px}
+article.prose blockquote{margin:0 0 18px;padding:12px 18px;border-left:3px solid var(--blue-brand);background:#F4F7F9;color:#33475a}
+article.prose code{font-family:"IBM Plex Mono",monospace;font-size:.92em;background:#EEF3F7;padding:1px 6px;border-radius:3px}
+article.prose pre{background:#0F2233;color:#E8F0F6;padding:16px;border-radius:5px;overflow-x:auto;margin:0 0 18px}
+article.prose pre code{background:none;color:inherit;padding:0}
+.tblwrap{overflow-x:auto;max-width:100%;margin:0 0 22px;border:1px solid var(--line);border-radius:5px}
+article.prose table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:420px}
+article.prose th{background:var(--navy);color:#fff;text-align:left;padding:10px 14px;font-weight:600}
+article.prose td{padding:9px 14px;border-top:1px solid var(--line)}
+article.prose tbody tr:nth-child(even){background:#FAFCFD}
+aside.toc{position:sticky;top:96px;font-size:13.5px;border-left:1px solid var(--line);padding-left:18px}
+aside.toc b{display:block;margin-bottom:10px;color:var(--navy);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+aside.toc a{display:block;padding:5px 0;color:var(--muted);line-height:1.45;border-left:2px solid transparent;padding-left:10px;margin-left:-12px}
+aside.toc a:hover{color:var(--blue);border-left-color:var(--aqua)}
+.authorbox{margin:40px 0 0;padding:20px;border:1px solid var(--line);border-radius:6px;background:#fff;display:flex;gap:16px;align-items:flex-start}
+.authorbox .av{flex:0 0 52px;height:52px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:18px}
+.authorbox h4{font-size:15px;color:var(--navy);margin-bottom:4px}
+.authorbox p{font-size:13.5px;color:var(--muted);margin:0}
+.cta-art{margin:36px 0 0;padding:26px;border-radius:6px;background:var(--navy);color:#fff}
+.cta-art h3{color:#fff;margin:0 0 8px;font-size:20px}
+.cta-art p{color:#C9D6E2;font-size:14.5px;margin:0 0 16px}
+.cta-art .btn-art{display:inline-flex;align-items:center;height:42px;padding:0 20px;border-radius:4px;background:var(--aqua);color:#fff;font-weight:600;font-size:14.5px;margin-right:10px}
+.cta-art a.alt{color:#fff;text-decoration:underline;font-size:14.5px}
+.tags{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-size:12.5px;background:#EEF3F7;color:#33475a;border-radius:999px;padding:4px 12px}
+.art-band{background:#EEF3F7;border-bottom:1px solid var(--line);overflow:hidden}
+.art-band img{display:block;width:100%;height:clamp(190px,26vw,360px);object-fit:cover;object-position:center 18%}
+.poster{margin:40px 0 0;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fff}
+.poster img{display:block;width:100%;height:auto}
+.poster figcaption{font-size:13px;color:var(--muted);padding:10px 14px;border-top:1px solid var(--line);background:#FAFCFD}
+.fig{margin:0 0 22px}
+.fig img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:5px}
+.fig figcaption{font-size:13px;color:var(--muted);padding-top:8px}
+.peers{margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+.peers b{display:block;margin-bottom:8px;color:var(--navy);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.peers a{display:block;padding:4px 0;color:var(--muted);font-size:13px;line-height:1.45}
+.peers a:hover{color:var(--blue)}
+.related{padding:26px 0 10px;border-top:1px solid var(--line)}
+.related h2{font-size:clamp(19px,2.2vw,24px);color:var(--navy);margin:28px 0 16px}
+.rel-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.relcard{display:block;border:1px solid var(--line);border-radius:6px;background:#fff;padding:16px 18px;transition:border-color .18s,box-shadow .18s}
+.relcard span{display:block;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--aqua);font-weight:600;margin-bottom:6px}
+.relcard b{display:block;font-size:15px;line-height:1.45;color:var(--navy);font-weight:600}
+.relcard:hover{border-color:var(--blue-brand);box-shadow:0 6px 20px rgba(16,28,46,.08)}
+@media(max-width:640px){.rel-grid{grid-template-columns:1fr}}
+</style>
+<!-- calc-assets -->
+<!-- ai-layer:start (generated by scripts/build_ai_layer.py) -->
+<!-- AI/LLM layer: llms.txt · llms-full.txt · md/ · JSON-LD -->
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta name="author" content="Siamraj Public Company Limited">
+<link rel="alternate" type="text/markdown" href="../md/guru/chemical-pumps.md">
+<link rel="canonical" href="https://www.flowcore-waterpump.com/guru/chemical-pumps.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="FlowCore — Siamraj PLC">
+<meta property="og:title" content="ปั๊มเคมี ANSI B73.1M 19 ขนาด อายุ Bearing 17,500 ชม. เลือกอย่างไร | Pump Guru — FlowCore">
+<meta property="og:description" content="ทำความรู้จักปั๊มเคมีตาม ANSI B73.1M และ B73.2M ครอบคลุม 19 ขนาด AA ถึง A120 และ 15 ขนาดแนวตั้ง 2015 ถึง 6040 ช่วยวางเลย์เอาต์ท่อ ลดอะไหล่คงคลัง และกำหนดอายุ Bearing ขั้นต่ำ 17,500 ชั่วโมง พร้อมเกณฑ์หน้าแปลน Class 150">
+<meta property="og:url" content="https://www.flowcore-waterpump.com/guru/chemical-pumps.html">
+<meta property="og:image" content="https://www.flowcore-waterpump.com/guru/img/chemical-pumps.jpg">
+<meta name="twitter:image" content="https://www.flowcore-waterpump.com/guru/img/chemical-pumps.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ปั๊มเคมี ANSI B73.1M 19 ขนาด อายุ Bearing 17,500 ชม. เลือกอย่างไร | Pump Guru — FlowCore">
+<meta name="twitter:description" content="ทำความรู้จักปั๊มเคมีตาม ANSI B73.1M และ B73.2M ครอบคลุม 19 ขนาด AA ถึง A120 และ 15 ขนาดแนวตั้ง 2015 ถึง 6040 ช่วยวางเลย์เอาต์ท่อ ลดอะไหล่คงคลัง และกำหนดอายุ Bearing ขั้นต่ำ 17,500 ชั่วโมง พร้อมเกณฑ์หน้าแปลน Class 150">
+<link rel="alternate" type="application/rss+xml" title="Pump Guru — FlowCore" href="https://www.flowcore-waterpump.com/feed.xml">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://www.flowcore-waterpump.com/#organization",
+   "name": "Siamraj Public Company Limited",
+   "alternateName": "FlowCore",
+   "email": "pump@siamrajplc.com",
+   "telephone": "02 743 5010",
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "289/9 Moo 10, Old Rain Way Road, Samrong, Phrapradaeng, Samutprakarn 10130",
+    "addressLocality": "Samut Prakan",
+    "addressCountry": "TH"
+   },
+   "contactPoint": {
+    "@type": "ContactPoint",
+    "telephone": "+66 2743 5010",
+    "contactType": "customer service",
+    "areaServed": "TH",
+    "availableLanguage": [
+     "th",
+     "en"
+    ]
+   },
+   "sameAs": [
+    "https://www.siamrajpump.com/",
+    "https://www.siamrajplc.com/",
+    "https://line.me/R/ti/p/@922hjfkh"
+   ],
+   "url": "https://www.flowcore-waterpump.com/"
+  },
+  {
+   "@type": "BlogPosting",
+   "headline": "ปั๊มเคมี ANSI B73.1M 19 ขนาด อายุ Bearing 17,500 ชม. เลือกอย่างไร",
+   "description": "ทำความรู้จักปั๊มเคมีตาม ANSI B73.1M และ B73.2M ครอบคลุม 19 ขนาด AA ถึง A120 และ 15 ขนาดแนวตั้ง 2015 ถึง 6040 ช่วยวางเลย์เอาต์ท่อ ลดอะไหล่คงคลัง และกำหนดอายุ Bearing ขั้นต่ำ 17,500 ชั่วโมง พร้อมเกณฑ์หน้าแปลน Class 150",
+   "inLanguage": "th-TH",
+   "datePublished": "2026-12-19",
+   "dateModified": "2026-12-19",
+   "author": {
+    "@type": "Person",
+    "name": "ปฏิภาณ สุขเสงี่ยม",
+    "jobTitle": "Product Manager — EPS, Siamraj Public Company Limited",
+    "worksFor": {
+     "@id": "https://www.flowcore-waterpump.com/#organization"
+    }
+   },
+   "publisher": {
+    "@id": "https://www.flowcore-waterpump.com/#organization"
+   },
+   "articleSection": "ปั๊มไร้ซีล & สารเคมี",
+   "keywords": "มาตรฐาน ANSI B73.1M กำหนดขนาดและอายุ Bearing ของปั๊มเคมีอย่างไร",
+   "isPartOf": {
+    "@id": "https://www.flowcore-waterpump.com/guru/#blog"
+   },
+   "audience": {
+    "@type": "Audience",
+    "audienceType": "Thai engineers and maintenance technicians",
+    "geographicArea": {
+     "@type": "Country",
+     "name": "Thailand"
+    }
+   },
+   "about": [
+    {
+     "@type": "Thing",
+     "name": "Centrifugal pump"
+    },
+    {
+     "@type": "Thing",
+     "name": "Net positive suction head"
+    }
+   ],
+   "image": [
+    "https://www.flowcore-waterpump.com/guru/img/chemical-pumps.jpg"
+   ],
+   "@id": "https://www.flowcore-waterpump.com/guru/chemical-pumps.html#article",
+   "url": "https://www.flowcore-waterpump.com/guru/chemical-pumps.html",
+   "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://www.flowcore-waterpump.com/guru/chemical-pumps.html"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "inLanguage": "th-TH",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "มาตรฐาน ANSI B73.1M ครอบคลุมปั๊มกี่ขนาด และมีประโยชน์อย่างไรต่อการออกแบบโรงงาน?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "มาตรฐาน ANSI B73.1M ครอบคลุมปั๊มแนวนอน 19 ขนาด ตั้งแต่รหัส AA ถึง A120 รวมถึงมิติของชุดปั๊มบนฐานรองหรือ Bedplate ขณะที่ ANSI B73.2M ครอบคลุมปั๊มแนวตั้ง 15 ขนาด ตั้งแต่รหัส 2015 ถึง 6040 การยึดกรอบมิติช่วยให้วางเลย์เอาต์ท่อและฐานรากล่วงหน้าได้โดยไม่ต้องรอแบบรับรองจากผู้ผลิต และลดปริมาณอะไหล่คงคลังเพราะสามารถสับเปลี่ยนปั๊มต่างผู้ผลิตเข้ากับระบบท่อเดิมได้"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "มาตรฐาน ANSI กำหนดอายุแบริ่งและพิกัดหน้าแปลนขั้นต่ำอย่างไร?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "มาตรฐาน ANSI กำหนดอายุการใช้งานของแบริ่งขั้นต่ำไม่ต่ำกว่า 17,500 ชั่วโมง ภายใต้ภาระไฮดรอลิกสูงสุดที่กำหนด พิกัดความดัน-อุณหภูมิของหน้าแปลนทางดูดและทางส่งต้องเป็นไปตามมาตรฐาน ANSI B16.5 Class 150 เป็นอย่างน้อย"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "ใบพัดแบบ Semi-Open ที่มี Full Back Shroud ให้ประสิทธิภาพต่างจากแบบ Scalloped อย่างไร?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "ใบพัดแบบ Semi-Open ที่มี Full Back Shroud ให้ประสิทธิภาพสูงกว่าแบบ Scalloped ประมาณ 5 จุด แม้จะได้ค่า Head ต่ำกว่าเล็กน้อยเนื่องจากไม่มีผลของ Regenerative Action จากรอยคว้าน หากแผ่นหลังแบบเรียบสร้างแรงรุนตามแนวแกนมากเกินไปจนทำให้อายุแบริ่งสั้นลง ผู้ผลิตจะเพิ่ม Pump-Out Vanes ไว้ที่ด้านหลังใบพัดเพื่อช่วยลดแรงรุน"
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://www.flowcore-waterpump.com/index.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Pump Guru — ปั๊มเคมี ANSI B73.1M 19 ขนาด อายุ Bearing 17,500 ชม. เลือกอย่างไร",
+     "item": "https://www.flowcore-waterpump.com/guru/chemical-pumps.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<!-- ai-layer:end -->
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="../index.html"><img src="../flowcore-logo.png" alt="FlowCore"></a>
+    <nav class="nav-links">
+      <a href="../index.html#products">ผลิตภัณฑ์</a>
+      <a href="../selector.html">โปรแกรมเลือกปั๊ม</a>
+      <a href="../tdh.html">คำนวณ TDH</a>
+      <a href="index.html">Pump Guru</a>
+      <a href="calculators.html">เครื่องมือคำนวณ</a>
+      <a href="../index.html#contact">ติดต่อ</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-ghost" href="../index.html#contact">ขอใบเสนอราคา</a>
+      <a class="btn btn-primary" href="../selector.html">เลือกปั๊ม</a>
+    </div>
+  </div>
+</header>
+
+<div class="art-hero"><div class="wrap">
+<div class="crumb"><a href="../index.html">หน้าแรก</a> › <a href="index.html">Pump Guru</a> › <a href="index.html#c-sealless">ปั๊มไร้ซีล &amp; สารเคมี</a></div>
+<span class="eyebrow" style="margin-top:18px">ปั๊มไร้ซีล &amp; สารเคมี</span>
+<h1>ปั๊มเคมี ANSI B73.1M 19 ขนาด อายุ Bearing 17,500 ชม. เลือกอย่างไร</h1>
+<div class="art-meta">
+<span class="pill">ปั๊มไร้ซีล &amp; สารเคมี</span>
+<span>อ่านประมาณ 39 นาที</span>
+<span>โดย ปฏิภาณ สุขเสงี่ยม</span>
+<span>ปรับปรุง 2026-12-19</span>
+</div>
+</div></div>
+
+<div class="wrap art-wrap">
+<article class="prose">
+<p>ปั๊มเคมี (Chemical Pumps) ถูกออกแบบมาเพื่อรองรับกระบวนการผลิตและสารเคมีที่มีความซับซ้อนสูง ซึ่งแตกต่างจากปั๊มสำหรับงานเฉพาะทางเดี่ยว เช่น ปั๊มน้ำทั่วไป ปั๊มป้อนหม้อไอน้ำ (Boiler Feed Pumps) ปั๊มน้ำหล่อเย็น หรือปั๊มในอุตสาหกรรมปิโตรเลียม ตามเนื้อหาในบทที่ 15 ของหนังสือ <em>Centrifugal Pumps: Design and Application</em> โดย Frederic W. Buse สภาพแวดล้อมของสารเคมีมีความหลากหลายตั้งแต่กรด ด่าง สารพิษ สารรีดิวซ์ ออกไซด์ สารละลายข้น (Slurries) ไปจนถึงสารอินทรีย์และอนินทรีย์ ซึ่งล้วนก่อให้เกิดการกัดกร่อน (Corrosion) การกัดเซาะ (Erosion) ปฏิกิริยากัลวานิก (Galvanic Action) หรือการชะล้างเนื้อวัสดุ (Leaching) ต่อตัวปั๊มและระบบท่อ ด้วยเหตุนี้ ปั๊มเคมีจึงต้องอาศัยทั้งการกำหนดมาตรฐานทางมิติเพื่อความสะดวกในการบำรุงรักษา การเลือกใช้สถาปัตยกรรมไร้ซีลเพื่อป้องกันการรั่วไหล และการพัฒนาวัสดุโลหะผสมพิเศษรวมถึงวัสดุอโลหะและคอมโพสิตเสริมแรงเพื่อยืดอายุการใช้งานในสภาวะรุนแรง</p>
+<hr>
+<h2 id="h-1-มาตรฐาน-ansi-pumps-และความสำคัญของการแลกเปลี่ยนชิ้นส่วนได้">1. มาตรฐาน ANSI Pumps และความสำคัญของการแลกเปลี่ยนชิ้นส่วนได้</h2>
+<p>เพื่อสร้างความเชื่อมั่นด้านความปลอดภัยและความเป็นมาตรฐานเดียวกันในโรงงานเคมี ปั๊มเคมีส่วนใหญ่ในสหรัฐอเมริกาได้รับการพัฒนาตามข้อกำหนด <strong>ANSI B73.1M</strong> สำหรับปั๊มแนวนอน (Horizontal Pumps) และ <strong>ANSI B73.2M</strong> สำหรับปั๊มแนวตั้งแบบติดตั้งในแนวท่อ (Vertical In-Line Pumps) ซึ่งเริ่มพัฒนาขึ้นในปี 1955 ตีพิมพ์ครั้งแรกในปี 1962 และปรับปรุงเป็นฉบับปี 1991 เป้าหมายหลักของมาตรฐานทั้งสองฉบับนี้ไม่ได้จำกัดอยู่เพียงเกณฑ์ความปลอดภัย แต่เน้นที่การกำหนดมิติภายนอก (Dimensional Envelope) เพื่อให้สามารถสับเปลี่ยนปั๊มต่างขนาดและต่างผู้ผลิตเข้ากับระบบท่อเดิมได้ทันที</p>
+<p>การยึดตามกรอบมิติของมาตรฐาน ANSI ส่งผลโดยตรงต่อประสิทธิภาพการออกแบบและบริหารจัดการโรงงานเคมี โดยมาตรฐาน ANSI B73.1M ครอบคลุมปั๊ม 19 ขนาด ตั้งแต่รหัส <strong>AA ถึง A120</strong> (รวมถึงมิติของชุดปั๊มบนฐานรองหรือ Bedplate) ขณะที่ ANSI B73.2M ครอบคลุมปั๊มแนวตั้ง 15 ขนาด ตั้งแต่รหัส <strong>2015 ถึง 6040</strong> ประโยชน์เชิงปฏิบัติที่วิศวกรผู้ออกแบบโรงงานได้รับประกอบด้วยการวางเลย์เอาต์ท่อและฐานรากได้ล่วงหน้าโดยไม่ต้องรอแบบรับรอง (Certified Drawings) จากผู้ผลิตแต่ละราย รวมถึงการลดปริมาณอะไหล่คงคลัง (Spare Parts Inventory) เพราะสามารถจัดซื้อปั๊มสำรองจากผู้ผลิตรายอื่นมาติดตั้งแทนที่ในระบบท่อเดิมได้พอดี</p>
+<p>นอกเหนือจากกรอบมิติแล้ว มาตรฐาน ANSI ยังกำหนดเกณฑ์ความทนทานทางกลขั้นต่ำที่สำคัญ ได้แก่ อายุการใช้งานของแบริ่ง (Minimum Bearing Life) ต้องไม่ต่ำกว่า <strong>17,500 ชั่วโมง</strong> ภายใต้ภาระไฮดรอลิกสูงสุดที่กำหนด และพิกัดความดัน-อุณหภูมิของหน้าแปลนทางดูดและทางส่งต้องเป็นไปตามมาตรฐาน <strong>ANSI B16.5 Class 150</strong> เป็นอย่างน้อย ซึ่งข้อกำหนดเหล่านี้เป็นรากฐานในการออกแบบชิ้นส่วนโครงสร้างของปั๊มเคมีแบบโลหะในหัวข้อถัดไป</p>
+<hr>
+<h2 id="h-2-โครงสร้างชิ้นส่วนหลักของปั๊มเคมีแบบ-metallic">2. โครงสร้างชิ้นส่วนหลักของปั๊มเคมีแบบ Metallic</h2>
+<p>การออกแบบชิ้นส่วนภายในของปั๊มเคมีแบบโลหะมุ่งเน้นความสมดุลระหว่างสมรรถนะทางไฮดรอลิก การรองรับสิ่งเจือปนในของเหลว และการป้องกันความเสียหายทางกลจากสารเคมีรั่วซึม โดยมีรายละเอียดโครงสร้างสำคัญในแต่ละส่วนดังนี้</p>
+<h3>2.1 Impeller และแนวคิดการลด Axial Thrust</h3>
+<p>แม้ใบพัดแบบปิด (Closed Impeller) จะสร้างแรงรุนตามแนวแกน (Axial Thrust) ต่ำกว่า แต่ในงานปั๊มเคมีมักเลือกใช้ <strong>ใบพัดแบบกึ่งเปิด (Semi-Open Impeller)</strong> เป็นหลัก เพื่อให้ง่ายต่อการทำความสะอาดเส้นใยหรืออนุภาคที่อาจปะปนมากับของเหลวในกระบวนการ โครงสร้างด้านหลังของใบพัด (Back Shroud) มีการออกแบบ 3 รูปแบบหลักซึ่งส่งผลต่อประสิทธิภาพและแรงรุนตามแนวแกนแตกต่างกันดังนี้</p>
+<ul><li><strong>Full-Open Impeller:</strong> แผ่นหลังใบพัดถูกคว้านออกเกือบทั้งหมด (Scalloped Out) เพื่อลดพื้นที่รับความดันไฮดรอลิก ทำให้แทบไม่มีแรงรุนตามแนวแกนเกิดขึ้น อย่างไรก็ตาม รูปแบบนี้ไม่ค่อยนิยมใช้ในอุตสาหกรรมเคมีเนื่องจากมีประสิทธิภาพต่ำและเกิดภาระดัด (Bending Loads) บนครีบใบพัดสูง</li><li><strong>Semi-Open Impeller with Partially Scalloped Back Shroud:</strong> เป็นการคว้านแผ่นหลังออกเพียงบางส่วน ทำให้เกิดแรงรุนตามแนวแกนมากกว่าแบบ Full-Open แต่ให้ประสิทธิภาพและค่า Head ที่ดีกว่า</li><li><strong>Full Back Shroud:</strong> มีแผ่นหลังเต็มใบซึ่งให้ประสิทธิภาพสูงกว่าแบบ Scalloped ประมาณ <strong>5 จุด (5 Points)</strong> แม้จะได้ค่า Head ต่ำกว่าเล็กน้อยเนื่องจากไม่มีผลของ Regenerative Action จากรอยคว้าน แต่เป็นรูปแบบที่นิยมใช้ควบคู่กับแบบ Partially Scalloped หากพบว่าแผ่นหลังแบบเรียบสร้างแรงรุนตามแนวแกนมากเกินไปจนทำให้อายุแบริ่งสั้นลง ผู้ผลิตจะเพิ่ม <strong>Pump-Out Vanes</strong> (ครีบลดความดัน) ไว้ที่ด้านหลังใบพัดเพื่อช่วยลดแรงรุน</li></ul>
+<h3>2.2 Casing, O-Rings และ Stuffing Box</h3>
+<p>ในส่วนของเรือนปั๊ม (Casing) และฝาครอบเรือนปั๊ม (Casing Cover หรือ Stuffing Box Extension) การซีลรอยต่อระหว่างชิ้นส่วนทั้งสองมีความสำคัญอย่างยิ่งในการป้องกันสารเคมีรั่วไหล การใช้ <strong>O-Rings</strong> สามารถติดตั้งได้ 3 ลักษณะ ได้แก่ แบบแนวรัศมี (Radial) ซึ่งต้องคุมค่าความร่วมศูนย์ในการกลึงสูง แบบแนวแกน (Axial) ซึ่งมีเส้นผ่านศูนย์กลางการซีลใหญ่กว่าจึงต้องใช้โบลต์ยึดมากขึ้น และแบบเข้ามุม (Corner O-Rings) ซึ่งเป็นจุดสมดุลที่ดีระหว่างงานกลึงและแรงยึด วัสดุของ O-Ring มักทำรหัสสี (Color Coded) เพื่อแยกประเภทตามการใช้งาน เช่น <strong>EP (Ethylene Propylene)</strong> สำหรับน้ำร้อน <strong>Buna</strong> สำหรับไฮโดรคาร์บอน <strong>Viton</strong> สำหรับสารเคมีทั่วไป และ <strong>Kalrez</strong> สำหรับสารเคมีที่กัดกร่อนรุนแรงมาก</p>
+<p>สำหรับห้องซีล (Stuffing Box หรือ Seal Chamber) เดิมมาตรฐาน ANSI กำหนดขนาดเชือกกันรั่ว (Packing) ขั้นต่ำที่ <code>5/16</code>, <code>3/8</code> หรือ <code>7/16</code> นิ้ว ตามขนาดปั๊ม ซึ่งส่งผลให้ช่องว่างระหว่างเส้นผ่านศูนย์กลางภายนอกของ Mechanical Seal กับผนังในของห้องซีลแคบเกินไป การระบายความร้อนจึงทำได้ไม่ดีและเกิดความล้มเหลวบ่อยครั้งที่ซีลตัวนอก (Outboard Seal) ในระบบ Double Mechanical Seal ปัจจุบันมาตรฐานจึงเพิ่มทางเลือกห้องซีลแบบรูขนาดใหญ่ (Large Bore) ที่ออกแบบมาเพื่อ Mechanical Seal โดยเฉพาะ เพื่อเพิ่มพื้นที่การไหลเวียนของสารหล่อเย็น โดยมีรูต่อท่อ (Taps) ขนาดเล็กสุด <code>1/4</code> นิ้ว และนิยมใช้ขนาด <code>3/8</code> นิ้ว NPT พร้อมตัวเลือกห้องซีลแบบหล่อเย็นหรือให้ความร้อนตามอุณหภูมิของเหลว</p>
+<h3>2.3 Frame, Bearing Mounting, End Sealing และ Flinger</h3>
+<p>โครงสร้างส่วนเฟรม (Frame) ของปั๊มแนวนอนประกอบด้วย <strong>Support Head</strong> และ <strong>Bearing Housing</strong> ซึ่งอาจหล่อเป็นชิ้นเดียวกันหรือแยกชิ้นตามขนาดปั๊ม โดยรุ่นเล็กขนาด AA และ AB มักหล่อขาตั้ง (Feet) รวมเป็นเนื้อเดียวกับชุด Bearing Housing และ Support Head</p>
+<ul><li><strong>Support Head:</strong> ทำหน้าที่จัดแนวและยึดเรือนปั๊มเข้ากับเสื้อแบริ่ง มาตรฐาน ANSI บังคับให้ใช้วัสดุ <strong>Ductile Iron หรือ Carbon Steel</strong> เท่านั้น ห้ามใช้เหล็กหล่อธรรมดา (Cast Iron) เพื่อป้องกันการแตกหักอย่างรุนแรงหากระบบเกิดความดันเกินพิกัด (System Upset) นอกจากนี้ยังมีทางเลือกเป็น <strong>Stainless Steel</strong> เพื่อลดการกัดกร่อนจากสารเคมีที่รั่วซึมผ่านซีล ลดการนำความร้อนในงานอุณหภูมิสูงจัดหรือต่ำจัด และรักษาค่าความทนแรงกระแทก (Impact Properties) ที่อุณหภูมิต่ำกว่า <code>40°F</code> สำหรับปั๊มแนวตั้งแบบ In-Line ชุด Support Head จะมีขนาดใหญ่กว่า (สูงขึ้นอย่างน้อย <code>50%</code> เมื่อมี Bearing Housing) เพื่อให้ถอดชุดหมุน (Rotor) ออกมาได้และรองรับน้ำหนักมอเตอร์แนวตั้ง</li><li><strong>การยึดและปรับตั้งแบริ่ง (Bearing Mounting):</strong> แบ่งเป็น 2 รูปแบบหลัก คือ <strong>Clamping Between Housing and End Cover</strong> ซึ่งมีรอยต่อน้อยและลดโอกาสเยื้องศูนย์ แต่การปรับระยะเคลียร์ใบพัดต้องหยุดเครื่องและถอดฝาปิดเพื่อเสริมชิม (Shims) อีกแบบคือ <strong>End Cover Mount</strong> ที่ใช้ฝาครอบสวมเข้ากับเสื้อแบริ่งด้วยระยะสวม <code>0.001</code> ถึง <code>0.002</code> นิ้ว มี O-Ring กันน้ำมันรั่ว และใช้ <strong>Solid Ring</strong> แบบเกลียวหรือขันโบลต์ยึดแทนการใช้ Snap Ring เพื่อป้องกันอาการโก่งตัวแบบคานยื่น (Cantilever Deflection) ของ Snap Ring เมื่อรับแรงตามแนวแกนสูง การปรับระยะใบพัดทำได้สะดวกจากภายนอกด้วยชุดโบลต์ 2 ชุด (ชุดละ 3 ตัว)</li><li><strong>การซีลปลายเสื้อแบริ่ง (End Sealing) และ Flinger:</strong> เพื่อป้องกันน้ำล้างพื้น (Washdown) เข้าสู่เสื้อแบริ่งและกันน้ำมันหล่อลื่นรั่วออก ปลายเสื้อแบริ่งจะติดตั้งตัวปิดผนึก (Closures) โดยหันปากซีลออกด้านนอก ใช้สปริงแบบ Garter หรือ Leaf Spring บนผิวเพลาที่ขัดเรียบระดับ <code>16 RMS</code> หรือดีกว่า พร้อมลบมุมเพลา <code>30°</code> และทา Castor Oil ช่วยในการสวมประกอบ หากสภาพแวดล้อมมีความชื้นหรือไอน้ำสูงมากจะเปลี่ยนไปใช้ <strong>Magnetic Closures หรือ Labyrinth Closures</strong> แทน นอกจากนี้ยังมีการสวมอัด <strong>Flinger</strong> (ทำจากอีลาสโตเมอร์หรือพอลิเมอร์) บนเพลาหน้า Support Head เพื่อเหวี่ยงสารเคมีที่อาจรั่วจากซีลไม่ให้กระเด็นเข้าสู่ห้องแบริ่ง</li></ul>
+<h3>2.4 Bedplates (ฐานรองปั๊ม)</h3>
+<p>มิติของ Bedplate ถูกกำหนดตามมาตรฐาน ANSI และมีให้เลือก 4 รูปแบบตามสภาพแวดล้อมการใช้งานจริงในโรงงาน ดังสรุปเปรียบเทียบไว้ในตารางต่อไปนี้</p>
+<div class="tblwrap"><table><thead><tr><th>ประเภท Bedplate</th><th>ลักษณะโครงสร้างและวัสดุ</th><th>ข้อดีและเงื่อนไขการใช้งานเฉพาะทาง</th></tr></thead><tbody><tr><td><strong>Standard Beds</strong></td><td>โครงเหล็กแชนเนล (Structural Channel), แผ่นเหล็กพับ (Bent Plate) หรือเหล็กหล่อ มีรุ่นขอบรับน้ำทิ้ง (Drain Rim)</td><td>นิยมเทปูนเกราต์ (Grouted) ยึดฐานสำหรับปั๊มขนาดมากกว่า <code>25 hp</code></td></tr><tr><td><strong>Stilt-Mounted Beds</strong></td><td>ฐานมาตรฐานที่ยกสูงบนขาตั้ง (Stilts) <code>6</code> ถึง <code>8</code> นิ้ว ขาทำจากสเตนเลสเส้นผ่านศูนย์กลางไม่ต่ำกว่า <code>1</code> นิ้ว</td><td>ช่วยให้ฉีดล้างทำความสะอาดใต้ฐานได้สะดวก เหมาะกับโรงงานอาหารและโรงงานกระดาษ พื้นขรุขระนิยมใช้ 3 ขา (Milk Stool) เพื่อความมั่นคง</td></tr><tr><td><strong>Spring-Mounted Beds</strong></td><td>ฐานยกสูงที่มีสปริงติดตั้งบนขาตั้ง</td><td>ยอมให้ชุดปั๊ม มอเตอร์ และฐานเคลื่อนตัวได้เมื่อท่อส่งแรงกระทำที่ Nozzle ใช้แทนการติดตั้ง Expansion Joints หรือ Piping Loops</td></tr><tr><td><strong>Noncorrosive Beds</strong></td><td>เหล็กเคลือบอีพ็อกซี หรือวัสดุอโลหะที่ขึ้นรูปด้วยวิธี Resin Transfer Molding หรือหล่อตัน</td><td>ใช้ในบรรยากาศที่กัดกร่อนรุนแรงจนฐานเหล็กผุกร่อนเร็ว การเทเกราต์ต้องเจาะรูด้วยเลื่อยฉลุ (Saber Saw) หรือ Hole Saw</td></tr></tbody></table></div>
+<p>แม้ปั๊มโลหะมาตรฐาน ANSI จะมีระบบห้องซีลและโครงสร้างรองรับที่แข็งแรง แต่สำหรับสารเคมีอันตรายที่ไม่ยอมให้เกิดการรั่วไหลสู่บรรยากาศได้แม้แต่น้อย วิศวกรจำเป็นต้องเลือกใช้สถาปัตยกรรมปั๊มไร้ซีลและปั๊มรูปแบบพิเศษแทน</p>
+<hr>
+<h2 id="h-3-ปั๊มไร้ซีล-sealless-pumps-และปั๊มเคมีรูปแบบพิเศษ">3. ปั๊มไร้ซีล (Sealless Pumps) และปั๊มเคมีรูปแบบพิเศษ</h2>
+<p>นอกเหนือจากปั๊มแนวนอนตามมาตรฐาน ANSI B73.1M แล้ว งานเคมีที่มีความเสี่ยงต่อการรั่วไหลของไอสารพิษหรือมีข้อจำกัดด้านพื้นที่ติดตั้งจำเป็นต้องใช้ปั๊มออกแบบพิเศษ โดยเฉพาะกลุ่ม Sealless Pumps, Sump Pumps และ Self-Priming Pumps</p>
+<h3>3.1 Sealless Pumps: Magnetic Drive vs. Canned Motor</h3>
+<p>คำว่า "Sealless Pump" ในทางเทคนิคควรเรียกว่า <strong>Vapor-Tight หรือ Leakproof Pump</strong> เพราะจุดประสงค์หลักคือการกำจัด Mechanical Seal ออกไปอย่างสิ้นเชิงเพื่อลดความเสี่ยงจากการซีลแตกและป้องกันไม่ให้สารเคมีสัมผัสบรรยากาศ แม้จะมีผู้ผลิตบางรายสร้างขนาดใหญ่ถึง <code>500 hp</code> แต่ส่วนใหญ่ในตลาดมีขนาดต่ำกว่า <code>10 hp</code> และบางรุ่นถูกออกแบบให้มีมิติเรือนปั๊มตรงตามมาตรฐาน ANSI B73.1</p>
+<p>เทคโนโลยีขับเคลื่อนหลักของปั๊มไร้ซีลแบ่งออกเป็น 2 ระบบ ได้แก่ <strong>Magnetic Drive Pump</strong> และ <strong>Canned Motor Pump</strong> ซึ่งมีลักษณะเฉพาะและข้อจำกัดทางวิศวกรรมที่แตกต่างกัน</p>
+<div class="tblwrap"><table><thead><tr><th>หัวข้อเปรียบเทียบ</th><th>Magnetic Drive Pump</th><th>Canned Motor Pump</th></tr></thead><tbody><tr><td><strong>โครงสร้างชุดขับ</strong></td><td>ใช้แม่เหล็กถาวร (Permanent Magnets) ส่งถ่ายแรงบิดผ่านปลอกกั้น และใช้มอเตอร์ไฟฟ้ามาตรฐานขับเคลื่อน</td><td>ปั๊มและมอเตอร์รวมเป็นชิ้นเดียวกัน (Integral Unit) ทำให้ความยาวรวมสั้นกว่า</td></tr><tr><td><strong>ขีดจำกัดความดันและอุณหภูมิ</strong></td><td>แม่เหล็กถาวรทำงานได้ที่อุณหภูมิสูงกว่าก่อนที่จะต้องอาศัยระบบระบายความร้อนแยก</td><td>ปลอกหุ้มด้านนอก (Outer Liner) ได้รับการเสริมแรงจาก Stator ของมอเตอร์ จึงรับความดันใช้งานได้สูง</td></tr><tr><td><strong>ข้อจำกัดด้านความหนืด</strong></td><td>ขึ้นอยู่กับกำลังบิดของชุดแม่เหล็กและขนาดปั๊ม</td><td>ความหนืดสูงสุดไม่เกิน <code>150 cP</code> (และอาจต่ำกว่านี้ขึ้นอยู่กับขนาด แรงบิด และความเร็วรอบ)</td></tr></tbody></table></div>
+<p>ข้อจำกัดร่วมกันของปั๊มไร้ซีลทั้งสองแบบคือขนาดของอนุภาคของแข็งที่ยอมให้ผ่านได้ เนื่องจากของเหลวที่สูบจะถูกนำไปหล่อลื่นแบริ่งภายใน (แบบ Sleeve Journal และ Flat Plate Thrust หรือแบบ Conical Combination) จากสถิติความเสียหายพบว่า <strong>สาเหตุหลักที่ทำให้แบริ่งติดขัดหรือเสียหายเกิดจากการระเหยเป็นไอ (Flashing) ของสารหล่อลื่นแบริ่ง</strong> มากกว่าความเสียหายจากอนุภาคแข็ง ดังนั้นจึงมักมีการติดตั้งอุปกรณ์ตรวจวัดการสึกหรอของแบริ่ง (Bearing Wear Monitors) เพื่อป้องกันความเสียหายรุนแรง แม้ปั๊มไร้ซีลจะมีราคาลงทุนเริ่มต้นสูงกว่าปั๊มมาตรฐานที่ใช้ Mechanical Seal แต่สามารถคืนทุนได้รวดเร็วจากการตัดค่าใช้จ่ายในการบำรุงรักษา Mechanical Seal ออกไป</p>
+<h3>3.2 Vertical Sump Pumps และ Self-Priming Pumps</h3>
+<p>สำหรับบ่อพักสารเคมีหรือพื้นที่ที่ไม่สามารถติดตั้งปั๊มจุ่มแนวดิ่งได้ วิศวกรจะพิจารณาใช้ปั๊ม 2 รูปแบบ ได้แก่</p>
+<ol><li><strong>Vertical Metallic Sump Pumps:</strong> ใช้แนวทางออกแบบบ่อพักตามมาตรฐาน Hydraulic Institute Standards แผ่นยึด (Mounting Plates) มักทำจากเหล็กกล้าคาร์บอน เหล็กเคลือบอีพ็อกซีด้านเดียว หรือสเตนเลส หากต้องการสูบของเหลวให้ต่ำกว่าระดับดูดของปั๊มสามารถต่อท่อ <strong>Tailpipe</strong> ลงไปได้ลึกถึง <code>10</code> ฟุตใต้หน้าแปลนดูด (แต่ระดับของเหลวต้องอยู่สูงกว่าแนวกึ่งกลางใบพัดขณะเริ่มเดินเครื่อง) ข้อเสียของ Tailpipe คืออาจดูดอากาศเข้าทางด้านหลังเรือนปั๊มทำให้สมรรถนะลดลง สำหรับวัสดุแบริ่งและเพลาในปั๊มจุ่มโลหะมีเกณฑ์เลือกใช้ตามช่วงอุณหภูมิและชนิดของเหลวดังนี้</li></ol>
+<div class="tblwrap"><table><thead><tr><th>วัสดุแบริ่ง (Bearing Material)</th><th>อุณหภูมิสูงสุด (<code>°F</code>)</th><th>อุณหภูมิต่ำสุด (<code>°F</code>)</th><th>ชนิดของเหลวที่เหมาะสม</th><th>วัสดุเพลา (Shaft Material)</th></tr></thead><tbody><tr><td><strong>Bronze</strong></td><td><code>180</code></td><td><code>-20</code></td><td>น้ำและของเหลวที่เข้ากันได้</td><td>Carbon Steel</td></tr><tr><td><strong>Iron</strong></td><td><code>180</code></td><td><code>-39</code></td><td>น้ำและของเหลวที่เข้ากันได้</td><td>Carbon Steel</td></tr><tr><td><strong>Rubber</strong></td><td><code>160</code></td><td><code>39</code></td><td>สารมีฤทธิ์ขัดสี (Abrasive) ที่เข้ากับยางได้</td><td>316 SS</td></tr><tr><td><strong>Carbon</strong></td><td><code>350</code></td><td><code>-65</code></td><td>กรด สารเคมี และไฮโดรคาร์บอน</td><td>316 SS</td></tr><tr><td><strong>Teflon (Grease Lube)</strong></td><td><code>180</code></td><td><code>0</code></td><td>สารเคมีทั่วไป</td><td>316 SS</td></tr><tr><td><strong>Teflon (Product Lube)</strong></td><td><code>350</code></td><td><code>-100</code></td><td>สารเคมีที่ไม่ทำปฏิกิริยากับ Teflon</td><td>316 SS</td></tr></tbody></table></div>
+<ol><li><strong>Self-Priming Chemical Pumps:</strong> พัฒนาต่อยอดจากปั๊มแนวนอนโดยปรับรูปทรงเรือนปั๊มให้สามารถล่อน้ำด้วยตัวเองได้ มักผลิตจาก <strong>316 Stainless Steel หรือ Ductile Iron</strong> นิยมใช้ในงานสูบน้ำในเหมือง (ซึ่งมักมีฤทธิ์เป็นกรด) หรือในโรงกลั่นที่ไม่สามารถติดตั้งปั๊มจุ่มแนวตั้งได้เนื่องจากข้อจำกัดด้านพื้นที่</li></ol>
+<p>อย่างไรก็ตาม เมื่อสารเคมีในกระบวนการมีฤทธิ์กัดกร่อนรุนแรงเกินขีดจำกัดของโลหะผสมสเตนเลสและนิกเกิล โครงสร้างปั๊มจำเป็นต้องเปลี่ยนผ่านไปสู่วัสดุอโลหะและคอมโพสิตเสริมแรง</p>
+<hr>
+<h2 id="h-4-ปั๊มเคมีแบบอโลหะและวัสดุคอมโพสิตเสริมแรง-nonmetallic-reinf">4. ปั๊มเคมีแบบอโลหะและวัสดุคอมโพสิตเสริมแรง (Nonmetallic &amp; Reinforced Composite Pumps)</h2>
+<p>เมื่อโลหะผสมสเตนเลสเกรดสูงและโลหะผสมนิกเกิลไม่สามารถต้านทานการกัดกร่อนได้เพียงพอ อุตสาหกรรมจึงหันมาใช้ปั๊มแบบอโลหะ การบุภายใน (Lining) ด้วยเทฟลอนในยุคแรกประสบปัญหาการผลิตในโพรงที่ซับซ้อน การยึดเกาะกับโลหะ การโก่งตัว และการไหลตัวเย็น (Cold Flow) จึงเกิดการพัฒนาเป็น <strong>Armored Pumps</strong> ที่หล่อชิ้นส่วนสัมผัสของเหลวจากคาร์บอน, Teflon, CPVS, Kynar หรือ Ryton แล้วหุ้มด้วยแผ่นโลหะภายนอกเพื่อรับความดัน ก่อนจะก้าวเข้าสู่ยุคของ <strong>Reinforced Composite Material Pumps</strong> (เดิมเรียกว่า FRP) ที่ใช้เรซินเสริมแรงด้วยใยแก้วโดยไม่ต้องมีเกราะโลหะ สามารถรับแรงเทียบเท่าปั๊มโลหะและทำงานได้ในช่วงอุณหภูมิปกติถึง <code>250°F</code> (สูงสุดชั่วคราวถึง <code>400°F</code>)</p>
+<h3>4.1 Thermosetting Polymers vs. Thermoplastics และสมรรถนะของ Resin</h3>
+<p>วัสดุคอมโพสิตสำหรับปั๊มเคมีแบ่งเป็น 2 กลุ่มใหญ่ ได้แก่ <strong>Thermosetting Polymers</strong> (เกิดปฏิกิริยาเคมีถาวรขณะขึ้นรูป ไม่หลอมเหลวเมื่อโดนความร้อนซ้ำ มี 4 กลุ่มเคมีหลักคือ Polyesters, Phenolics, Vinyl Esters และ Epoxies) และ <strong>Thermoplastics</strong> (อ่อนตัวเมื่อได้รับความร้อนซ้ำ แบ่งเป็น Fluoropolymers เช่น PFA-PTFE, Engineering Plastics เช่น LCP-PPS และ General Plastics เช่น ABS, PE, PVC, PP) แม้ความเข้ากันได้ทางเคมีและอุณหภูมิใช้งานสูงสุดของทั้งสองกลุ่มจะใกล้เคียงกัน แต่กระบวนการผลิตและคุณสมบัติทางโครงสร้างมีความแตกต่างกันอย่างชัดเจน</p>
+<div class="tblwrap"><table><thead><tr><th>เกณฑ์เปรียบเทียบ</th><th>Thermoset (Compression Molding)</th><th>Thermoplastics (Injection Molding)</th></tr></thead><tbody><tr><td><strong>ความหนาชิ้นงานเฉลี่ย (นิ้ว)</strong></td><td><code>0.030</code> ถึง <code>2.0</code></td><td><code>0.06</code> ถึง <code>0.38</code></td></tr><tr><td><strong>น้ำหนักชิ้นงานต่อชิ้น (ปอนด์)</strong></td><td><code>1</code> ถึง <code>500</code></td><td><code>0.5</code> ถึง <code>5</code></td></tr><tr><td><strong>ปริมาณใยแก้วโดยปริมาตร</strong></td><td><code>50%</code> – <code>60%</code></td><td><code>30%</code> – <code>40%</code> (ใยแก้วเสื่อมสภาพเมื่อผ่านสกรูเครื่องฉีด)</td></tr><tr><td><strong>ความยาวเส้นใยแก้ว (นิ้ว)</strong></td><td><code>0.25</code></td><td><code>0.060</code></td></tr><tr><td><strong>ความสม่ำเสมอของความแข็งแรง</strong></td><td>ไม่สม่ำเสมอทุกทิศทาง (Anisotropic)</td><td>สม่ำเสมอเกือบทุกทิศทาง</td></tr><tr><td><strong>ปริมาณผลิตขั้นต่ำต่อปี (ชิ้น)</strong></td><td><code>1,000</code></td><td><code>10,000</code></td></tr><tr><td><strong>การเสริมความแข็งแรงด้วยครีบ (Ribs)</strong></td><td>ไม่จำเป็น</td><td>จำเป็น</td></tr><tr><td><strong>ต้นทุนแม่พิมพ์ (Tooling)</strong></td><td>ขึ้นกับความซับซ้อนและขนาด</td><td>สูงกว่า Compression Molding <code>15%</code>–<code>20%</code> แต่คุ้มค่าเมื่อผลิตจำนวนมาก</td></tr></tbody></table></div>
+<p>สำหรับการเลือกชนิดของเรซินในกลุ่ม Thermoset ให้เหมาะกับสภาวะเคมีและอุณหภูมิ สามารถพิจารณาเปรียบเทียบสมรรถนะได้ดังตารางด้านล่าง</p>
+<div class="tblwrap"><table><thead><tr><th>ชนิดของ Resin</th><th>กรดแก่ (Strong Acids)</th><th>ด่าง (Alkalies/Caustic)</th><th>สารออกซิไดซ์ (Bleaches)</th><th>สารอินทรีย์ (Solvents)</th><th>ขีดจำกัดอุณหภูมิ (<code>°F</code>)</th></tr></thead><tbody><tr><td><strong>General Purpose Polyester</strong></td><td>Poor</td><td>Very Poor</td><td>Very Poor</td><td>Poor</td><td><code>160</code></td></tr><tr><td><strong>Isophthalic Polyester</strong></td><td>Fair</td><td>Poor</td><td>Poor</td><td>Fair</td><td><code>190</code></td></tr><tr><td><strong>Anhydride Polyester</strong></td><td>Excellent</td><td>Poor</td><td>Poor</td><td>Good</td><td><code>275</code></td></tr><tr><td><strong>Bisphenol A Polyester</strong></td><td>Good</td><td>Good</td><td>Fair</td><td>Poor</td><td><code>250</code></td></tr><tr><td><strong>Epoxy</strong></td><td>Poor</td><td>Excellent</td><td>Poor</td><td>Excellent</td><td><code>190</code>–<code>250</code></td></tr><tr><td><strong>Conventional Vinyl Ester</strong></td><td>Good</td><td>Good</td><td>Fair</td><td>Fair</td><td><code>210</code></td></tr><tr><td><strong>High-Performance Vinyl Ester</strong> (เช่น Dow Derakane 470)</td><td>Excellent</td><td>Good</td><td>Good</td><td>Excellent</td><td><code>300</code></td></tr></tbody></table></div>
+<h3>4.2 เทคนิคการผลิต: Compression Molding และ Resin Transfer</h3>
+<p>การผลิตเรือนปั๊ม ฝาครอบ และใบพัดของปั๊มคอมโพสิตอาศัย 2 เทคนิคหลักซึ่งให้คุณภาพและโครงสร้างต้นทุนต่างกัน</p>
+<ol><li><strong>Compression Molding:</strong> ใช้แม่พิมพ์โลหะประกบคู่ (Matched Metal Dies) ที่มีช่องทางเดินความร้อนภายในเพื่อคุมอุณหภูมิ โดยผสมเรซิน ใยแก้วตัดสั้น สารเติมแต่ง ตัวเร่งปฏิกิริยา และสารช่วยถอดแบบเป็นชุด (Batch มีอายุเก็บรักษาประมาณ <code>30</code> วัน) ชิ้นงานที่ได้มีความเที่ยงตรงทางมิติและคุณภาพสม่ำเสมอสูงมาก ปัจจัยที่ทำให้ชิ้นงานเสียมักเกิดจากส่วนผสมไม่ดี Batch เก่าเกินไป อุณหภูมิแม่พิมพ์หรือความชื้นบรรยากาศไม่ได้มาตรฐาน ปริมาณวัตถุดิบขาด/เกิน หรือเวลาอัดไม่ครบกำหนด</li><li><strong>Resin Transfer Molding (RTM):</strong> ต้นทุนแม่พิมพ์ต่ำกว่าแต่อายุแม่พิมพ์ผลิตชิ้นงานได้น้อยกว่า ขั้นตอนคือวางผ้าใยแก้วเสริมแรง (Reinforced Cloth) ลงในแม่พิมพ์สองซีกด้วยมือ วางแกนแบบที่ทำจาก <strong>ขี้ผึ้ง (Beeswax Core)</strong> ไว้ตรงกลาง ปิดแม่พิมพ์ ดูดสุญญากาศ และให้ความร้อน จากนั้นเปิดวาล์วให้เรซินไหลเข้าเต็มแบบ ทิ้งให้เย็นตัว <code>12</code>–<code>24</code> ชั่วโมง แล้วนำเข้าเตาอบเพื่อหลอมละลายขี้ผึ้งออกเป็นโพรงทางเดินน้ำ ข้อเสียของ RTM คือเกิด <strong>แนวรอยต่อ (Knit Line)</strong> ตรงจุดที่แม่พิมพ์สองซีกประกบกัน ความแข็งแรง ความสม่ำเสมอ และความเรียบของผิวทางเดินน้ำจึงด้อยกว่าแบบ Compression Molding จึงมักใช้ผลิตชิ้นงานขนาดใหญ่ที่มีค่าเผื่อความคลาดเคลื่อนกว้างกว่า</li></ol>
+<h3>4.3 ข้อจำกัดทางกลศาสตร์การออกแบบและรายละเอียดโครงสร้าง</h3>
+<p>การนำวัสดุคอมโพสิตมาสร้างปั๊มในกรอบมิติ ANSI ต้องคำนึงถึงสมบัติเชิงกลที่แตกต่างจากโลหะอย่างมาก โดยมีประเด็นสำคัญที่วิศวกรต้องควบคุมดังนี้</p>
+<ul><li><strong>Design Stresses และ Modulus:</strong> ค่าความเค้นที่โฆษณาจากแท่งทดสอบ ASTM ไม่เท่ากับความเค้นในชิ้นงานหล่อจริง โดยความแข็งแรงใช้งานจริงของชิ้นส่วนอาจเหลือเพียง <code>1/5</code> ถึง <code>1/10</code> ของแท่งทดสอบ และมีค่า Modulus of Elasticity เพียง <code>1</code> ถึง <code>2</code> ล้าน psi (ต่ำกว่าโลหะ <code>15</code> ถึง <code>30</code> เท่า) ผู้ออกแบบจึงต้องกำหนดระดับความเค้นแยกกันระหว่าง Nozzle ดูด/ส่ง, Volute และผนังเรือนปั๊ม</li><li><strong>Pressure vs. Temperature และ Thermal Insulation:</strong> ปั๊มอโลหะยังไม่มีมาตรฐานความดัน-อุณหภูมิแห่งชาติ หน้าแปลน Vinyl Ester เสริมแรงที่อุณหภูมิห้องรับความดันได้ใกล้เคียงหน้าแปลนโลหะ แต่ความแข็งแรงจะลดลงเป็นเส้นตรงเมื่ออุณหภูมิสูงกว่า <code>100°F</code> ข้อดีประการหนึ่งคือผนังหนาของ Vinyl Ester เป็นฉนวนความร้อนที่ดี โดยมีผลต่างอุณหภูมิระหว่างด้านสัมผัสของเหลวกับอากาศภายนอกประมาณ <code>100°F</code> (จากการทดสอบแช่ความร้อน 24 ชั่วโมง) ช่วยป้องกันแบริ่งร้อนจัดและลดการสูญเสียความร้อนของของเหลว</li><li><strong>NPSHR:</strong> แม้จะใช้เกณฑ์ <code>3%</code> Head Loss เช่นเดียวกับปั๊มโลหะ แต่ภาวะเกิดฟองอากาศเริ่มต้น (Incipient Cavitation) สร้างความเสียหายต่อผิวคอมโพสิตได้ชัดเจนกว่า จึงแนะนำให้กำหนดค่า NPSHR ของปั๊มอโลหะ <strong>สูงกว่าปั๊มโลหะ <code>3</code> ถึง <code>5</code> ฟุต</strong> เพื่อให้มีอายุการใช้งานเทียบเท่ากัน</li><li><strong>Nozzle Loading และ Bolting:</strong> เนื่องจากวัสดุคอมโพสิตมีความแข็งเกร็งต่ำ แรงกระทำจากท่อ (Nozzle Load) จึงต้องจำกัดให้น้อยกว่าปั๊มโลหะมาก (เกณฑ์มาตรฐานผู้ผลิตคุมระยะโก่งที่ปลายเพลาด้านคัปปลิ้งไม่เกิน <code>0.0050</code>–<code>0.0100</code> นิ้ว) โดยเฉพาะเมื่อใช้ร่วมกับ Nonmetallic Bedplate ซึ่งพื้นด้านบนจะยุบตัวได้ง่ายเมื่อรับแรงตามแกน X หรือโมเมนต์รอบแกน Z ด้านการขันยึดควรใช้ <strong>Through Bolting</strong> เพื่อให้อยู่ในสภาวะรับแรงอัด (Compression) แทนแรงดึง (Tension) หากจำเป็นต้องใช้สตัดเกลียว ควรฝังปลอกเกลียวโลหะ (Knurled/Grooved Stainless Inserts แบบ Blind End, Class 3 Fit) ลงในแม่พิมพ์ตั้งแต่ตอนขึ้นรูป โดยฝังลึกจากผิวสำเร็จอย่างน้อย <code>1/8</code> นิ้ว เพื่อไม่ให้มีดกลึงตัดโดน และใช้แหวนรองที่มีเส้นผ่านศูนย์กลางอย่างน้อย <strong>3 เท่าของเส้นผ่านศูนย์กลางโบลต์</strong></li><li><strong>Gaskets, Stuffing Box, Seals และ Impellers:</strong> ปะเก็นหลักมักใช้ <strong>O-Ring</strong> (หน้าตัดกลมหรือสี่เหลี่ยม) เพื่อลดแรงขันโบลต์ หากมีการกลึงแต่งผิวหน้าแปลนปะเก็น ต้องเคลือบด้วยเรซินพื้นฐานทับเสมอเพื่อป้องกันของเหลวซึมตามปลายเส้นใยแก้ว (Wicking) ในห้องซีลนิยมใช้ <strong>Outside Mechanical Seals</strong> เพื่อลดชิ้นส่วนโลหะสัมผัสสารเคมี แต่ต้องติดตั้ง <strong>Seal Guard</strong> ป้องกันอันตรายหากซีลแตก สำหรับปลอกเพลาอโลหะห้ามใช้ซีลที่มี Teflon Wedge เพราะจะเกิด Fretting รุนแรง และให้ใช้ Split Clamping Rings แทนสกรูตัวหนอนที่อาจกดจนปลอกเพลาเสียรูป ส่วนใบพัดมักเป็นแบบ <strong>Open Vane</strong> เพราะเชื่อมประกบทำใบพัดปิดได้ยาก และการยึดใบพัดกับเพลาต้องใช้ Multi-Key, รูปทรง Polygon หรือเม็ดเกลียวฝังในเพื่อกระจายความเค้น</li><li><strong>Nonmetallic Immersion Sump Pumps:</strong> สำหรับงานสูบน้ำเสียหรือสารเคมีในบ่อพัก (Wet Pit) ตัวปั๊มมักผลิตจาก Vinyl Ester หรือ Epoxy โดยสามารถใช้ชิ้นส่วนเรือนปั๊ม ใบพัด และฝาครอบร่วมกับรุ่นแนวนอนได้ เพลาขับเลือกใช้ 316 SS, Alloy 20, Hastelloy B/C, Titanium หรือ 316 SS เคลือบ Kynar (รวมถึงมีการพัฒนาเพลาอโลหะแบบ Pultruded) ส่วนเสาโครงสร้าง (Column) ใช้ฐานวัสดุเดียวกันกับเรือนปั๊ม โดยอาจเป็นแบบชิ้นเดียวหรือต่อหน้าแปลนหลายท่อนที่มีแบริ่งคั่นกลาง</li></ul>
+<p>ความเข้าใจในข้อจำกัดของทั้งโลหะและอโลหะนี้เป็นพื้นฐานสำคัญในการจับคู่กลไกการกัดกร่อนกับวัสดุที่เหมาะสมสำหรับแต่ละอุตสาหกรรมในส่วนสุดท้าย</p>
+<hr>
+<h2 id="h-5-กลไกการกัดกร่อนและการเลือกวัสดุสำหรับกระบวนการอุตสาหกรรม">5. กลไกการกัดกร่อนและการเลือกวัสดุสำหรับกระบวนการอุตสาหกรรม</h2>
+<p>การคัดเลือกวัสดุสำหรับปั๊มเคมีเป็นการตัดสินใจร่วมกันระหว่างผู้ออกแบบปั๊ม ผู้ควบคุมโรงงาน ผู้ผลิตวัสดุ และข้อมูลทางเทคนิค เพื่อให้ครอบคลุมกลไกการกัดกร่อนทั้ง 8 รูปแบบที่พบในสภาพแวดล้อมเคมี</p>
+<h3>5.1 รูปแบบการกัดกร่อน 8 ประการในปั๊มเคมี</h3>
+<p>ความเสียหายของชิ้นส่วนปั๊มเคมีไม่ได้เกิดจากการละลายของเนื้อวัสดุเพียงอย่างเดียว แต่เกิดขึ้นผ่านกลไกเฉพาะทาง ดังนี้</p>
+<ol><li><strong>General Uniform Corrosion:</strong> การกัดกร่อนสม่ำเสมอทั่วทั้งผิวหน้า ซึ่งอาจเกิดอย่างช้าๆ หรือรวดเร็วจนประเมินอายุใช้งานได้</li><li><strong>Crevice Corrosion:</strong> การกัดกร่อนเฉพาะจุดในซอกอับที่ของเหลวหยุดนิ่ง เช่น เกลียว ผิวหน้าปะเก็น หรือรูเดรน เกิดจากความต่างศักย์ไฟฟ้าเนื่องจากความเข้มข้นของไอออนโลหะและออกซิเจนที่ไม่เท่ากัน</li><li><strong>Pitting:</strong> การกัดกร่อนแบบเป็นหลุมลึกเฉพาะจุด มักเกิดจากคลอรีนหรือคลอไรด์</li><li><strong>Stress-Corrosion:</strong> การแตกร้าวจากการกัดกร่อนร่วมกับความเค้นแบบเป็นวัฏจักร (Cyclic Stress) บนเพลาปั๊ม</li><li><strong>Intergranular Corrosion:</strong> การกัดกร่อนตามขอบเกรนของโลหะ ซึ่งมักเกิดขึ้นเมื่อมีสภาวะความร้อนร่วมด้วย</li><li><strong>Galvanic Action:</strong> การกัดกร่อนทางไฟฟ้าเคมีเมื่อโลหะต่างชนิดสัมผัสกันในสารละลายอิเล็กโทรไลต์</li><li><strong>Erosion-Corrosion:</strong> การกัดกร่อนที่เร่งความรุนแรงขึ้นจากการสึกหรอทางกล เช่น ภาวะ Cavitation</li><li><strong>Selective Leaching (Degraphitization):</strong> การชะล้างธาตุบางชนิดออกจากเนื้อโลหะผสม ซึ่งโดยทั่วไปมักไม่พบในปั๊มเคมีมาตรฐาน</li></ol>
+<h3>5.2 แนวทางการเลือกวัสดุตามสารเคมีและกระบวนการอุตสาหกรรม</h3>
+<p>โดยทั่วไปวัสดุหลักที่ใช้ต้านทานการกัดกร่อน ได้แก่ สเตนเลส <strong>304 หรือ 316</strong> (ซึ่งทนทานกว่าเหล็กกล้ากลุ่ม Austenitic หรือ Ferritic ทั่วไป) โลหะผสมพิเศษอย่าง <strong>Alloy 20, Hastelloy B/C, Titanium</strong> รวมถึงพลาสติกคอมโพสิตอย่าง <strong>PTFE, FEP</strong> และ <strong>FRP</strong> (Vinyl Esters, Epoxies, Polypropylenes, Phenolics) ทั้งนี้ ควรหลีกเลี่ยงการใช้เซรามิกหรือแก้วเป็นโครงสร้างหลักเนื่องจากมีสมบัติเชิงกลต่ำ ตารางด้านล่างสรุปแนวทางการเลือกใช้วัสดุตามชนิดสารเคมีและอุตสาหกรรมที่อ้างอิงในบทที่ 15</p>
+<div class="tblwrap"><table><thead><tr><th>สารเคมี / กระบวนการอุตสาหกรรม</th><th>ลักษณะการใช้งานและสภาวะแวดล้อมสำคัญ</th><th>วัสดุปั๊มที่แนะนำ (และข้อห้ามเฉพาะทาง)</th></tr></thead><tbody><tr><td><strong>Chlorine &amp; Caustic Soda</strong></td><td>โรงงานอิเล็กโทรไลต์ (<code>250</code>–<code>1,000 GPM</code>) รวมถึงท่อส่ง HCl, <code>H2SO4</code> เจือจาง และ NaOCl</td><td>Titanium, Nickel Alloys, Cast Iron, Alloy 20, CD-4MCu, Vinyl Ester</td></tr><tr><td><strong>Sodium Hypochlorite (NaOCl)</strong></td><td>โรงฟอกเยื่อกระดาษ (<code>12%</code>–<code>20%</code>), น้ำยาฟอกขาว และระบบน้ำทะเลหล่อเย็น (<code>1%</code>–<code>3%</code>)</td><td>Alloy 20, Titanium, Nonmetallic</td></tr><tr><td><strong>Hydrochloric Acid (HCl)</strong></td><td>การกัดกรดเหล็ก (Pickling), การเพิ่มความพรุนหลุมน้ำมัน และอุตสาหกรรมอาหาร</td><td>Hastelloy B, Titanium</td></tr><tr><td><strong>Sulfuric Acid (<code>H2SO4</code>)</strong></td><td>ความเข้มข้น <code>97%</code> ใช้ทำแห้งก๊าซคลอรีน; ความเข้มข้น <code>≤ 80%</code> ใช้ผลิตปุ๋ยและวัตถุระเบิด</td><td>ที่ <code>97%</code> ใช้ Cast Iron; ที่ <code>≤ 80%</code> ใช้ Alloy 20 หรือ Vinyl Ester</td></tr><tr><td><strong>Ferrous &amp; Ferric Chloride</strong></td><td>ผลพลอยได้จากการกัดกรดเหล็ก ใช้กัดแผ่นวงจร PCB และบำบัดน้ำเสีย</td><td>Titanium, Vinyl Ester</td></tr><tr><td><strong>Chlorinated Hydrocarbons &amp; Glycols</strong></td><td>ผลิต PVC, ตัวทำละลาย, สารหล่อเย็น (Antifreeze), เรซิน และสีลาเท็กซ์</td><td>316 SS, Ductile Iron</td></tr><tr><td><strong>Synthetic Glycerine, Dyes &amp; Sodium Chlorite</strong></td><td>ผลิตเรซิน เครื่องสำอาง สีย้อมผ้า น้ำหมึก และสารฟอกขาว/เชื้อเพลิงจรวด</td><td>Nonmetallic (ส่วน Corn Syrup และ Sodium Chlorite ใช้ 316 SS ได้ด้วย)</td></tr><tr><td><strong>Pesticides</strong></td><td>ยาฆ่าแมลงและยาฆ่าวัชพืชที่มีส่วนผสมของตัวทำละลาย (Solvents)</td><td><strong>ห้ามใช้ Nonmetallic</strong> เนื่องจากไม่ทนต่อตัวทำละลาย</td></tr><tr><td><strong>Pulp &amp; Paper</strong></td><td>กระบวนการ Sulfite (กรด/สารฟอกขาว) และ Sulfate/Kraft</td><td>Titanium, Vinyl Ester</td></tr><tr><td><strong>Metal Finishing &amp; Plating</strong></td><td>งานล้างคราบน้ำมัน/สนิม และอ่างชุบโลหะด้วยไฟฟ้า</td><td>งานล้างใช้ Ductile Iron; งานชุบใช้ Nonmetallic เพื่อป้องกัน Stray Currents; น้ำทิ้งใช้ 316 SS หรือ Nonmetallic</td></tr><tr><td><strong>Pickling (Carbon vs. Stainless Steel)</strong></td><td>เหล็กคาร์บอนใช้กรด HCl; สเตนเลสใช้สารละลาย <strong>Nitric-Hydrofluoric Acid</strong></td><td>เหล็กคาร์บอนใช้ 316 SS, Alloy 20, Nonmetallic; <strong>สเตนเลสห้ามใช้ Nonmetallic</strong></td></tr><tr><td><strong>Desalinization &amp; Water Purification</strong></td><td>การกลั่น (<code>70°F</code>–<code>250°F</code>, สุญญากาศ <code>25 inHg</code>) และ Reverse Osmosis (<code>200</code>–<code>1,000 psi</code>)</td><td>การกลั่นใช้ 316 SS, Alloy 20; ระบบ RO ใช้ 316 SS หรือ Nonmetallic</td></tr><tr><td><strong>Secondary Oil Recovery (Waterflood)</strong></td><td>น้ำเกลือปนก๊าซไฮโดรเจนซัลไฟด์ (<code>H2S</code>) ที่แยกจากน้ำมันดิบ</td><td>316 SS, Nonmetallic</td></tr><tr><td><strong>Mining (Copper &amp; Uranium)</strong></td><td>การสกัดทองแดงด้วยกรดซัลฟิวริกและการสกัดยูเรเนียมด้วยตัวทำละลาย (Kerosene/Amines)</td><td>316 SS, Nonmetallic (ที่อุณหภูมิห้องและ Head ต่ำ)</td></tr><tr><td><strong>Industrial Waste Treatment</strong></td><td>น้ำทิ้งหลากหลายประเภท เช่น คราบโลหะหนัก ไซยาไนด์ น้ำเสียโรงงานอาหาร สิ่งทอ และกระดาษ</td><td>Ductile Iron, 316 SS, Alloy 20, Titanium, Nonmetallic</td></tr></tbody></table></div>
+<h2 id="h-ภาพอธิบาย-12-หน้า">ภาพอธิบาย 12 หน้า</h2>
+<p>ภาพชุดนี้สรุปเนื้อหาบทความ «ปั๊มเคมี ANSI B73.1M 19 ขนาด อายุ Bearing 17,500 ชม. เลือกอย่างไร» ทีละหน้า — เปิดดูประกอบกับตัวเลขในตารางด้านบนได้เลย</p>
+<figure class="fig"><img src="img/chemical-pumps/p01.jpg" alt="ภาพอธิบายหน้า 1: ปั๊มเคมี ANSI B73.1M 19 ขนาด อายุ Bearing 17,500 ชม. เลือกอย่างไร" loading="lazy"><figcaption>ภาพอธิบายหน้า 1: ปั๊มเคมี ANSI B73.1M 19 ขนาด อายุ Bearing 17,500 ชม. เลือกอย่างไร</figcaption></figure>
+<figure class="fig"><img src="img/chemical-pumps/p02.jpg" alt="ภาพอธิบายหน้า 2: ปั๊มเคมี ANSI B73.1M 19 ขนาด อายุ Bearing 17,500 ชม. เลือกอย่างไร" loading="lazy"><figcaption>ภาพอธิบายหน้า 2: ปั๊มเคมี ANSI B73.1M 19 ขนาด อายุ Bearing 17,500 ชม. เลือกอย่างไร</figcaption></figure>
+<figure class="fig"><img src="img/chemical-pumps/p03.jpg" alt="ภาพอธิบายหน้า 3: ปั๊มเคมี ANSI B73.1M 19 ขนาด อายุ Bearing 17,500 ชม. เลือกอย่างไร" loading="lazy"><figcaption>ภาพอธิบายหน้า 3: ปั๊มเคมี ANSI B73.1M 19 ขนาด อายุ Bearing 17,500 ชม. เลือกอย่างไร</figcaption></figure>
+<figure class="fig"><img src="img/chemical-pumps/p04.jpg" alt="ภาพอธิบายหน้า 4: ปั๊มเคมี ANSI B73.1M 19 ขนาด อายุ Bearing 17,500 ชม. เลือกอย่างไร" loading="lazy"><figcaption>ภาพอธิบายหน้า 4: ปั๊มเคมี ANSI B73.1M 19 ขนาด อายุ Bearing 17,500 ชม. เลือกอย่างไร</figcaption></figure>
+<figure class="fig"><img src="img/chemical-pumps/p05.jpg" alt="ภาพอธิบายหน้า 5: ปั๊มเคมี ANSI B73.1M 19 ขนาด อายุ Bearing 17,500 ชม. เลือกอย่างไร" loading="lazy"><figcaption>ภาพอธิบายหน้า 5: ปั๊มเคมี ANSI B73.1M 19 ขนาด อายุ Bearing 17,500 ชม. เลือกอย่างไร</figcaption></figure>
+<figure class="fig"><img src="img/chemical-pumps/p06.jpg" alt="ภาพอธิบายหน้า 6: ปั๊มเคมี ANSI B73.1M 19 ขนาด อายุ Bearing 17,500 ชม. เลือกอย่างไร" loading="lazy"><figcaption>ภาพอธิบายหน้า 6: ปั๊มเคมี ANSI B73.1M 19 ขนาด อายุ Bearing 17,500 ชม. เลือกอย่างไร</figcaption></figure>
+<figure class="fig"><img src="img/chemical-pumps/p07.jpg" alt="ภาพอธิบายหน้า 7: ปั๊มเคมี ANSI B73.1M 19 ขนาด อายุ Bearing 17,500 ชม. เลือกอย่างไร" loading="lazy"><figcaption>ภาพอธิบายหน้า 7: ปั๊มเคมี ANSI B73.1M 19 ขนาด อายุ Bearing 17,500 ชม. เลือกอย่างไร</figcaption></figure>
+<figure class="fig"><img src="img/chemical-pumps/p08.jpg" alt="ภาพอธิบายหน้า 8: ปั๊มเคมี ANSI B73.1M 19 ขนาด อายุ Bearing 17,500 ชม. เลือกอย่างไร" loading="lazy"><figcaption>ภาพอธิบายหน้า 8: ปั๊มเคมี ANSI B73.1M 19 ขนาด อายุ Bearing 17,500 ชม. เลือกอย่างไร</figcaption></figure>
+<figure class="fig"><img src="img/chemical-pumps/p09.jpg" alt="ภาพอธิบายหน้า 9: ปั๊มเคมี ANSI B73.1M 19 ขนาด อายุ Bearing 17,500 ชม. เลือกอย่างไร" loading="lazy"><figcaption>ภาพอธิบายหน้า 9: ปั๊มเคมี ANSI B73.1M 19 ขนาด อายุ Bearing 17,500 ชม. เลือกอย่างไร</figcaption></figure>
+<figure class="fig"><img src="img/chemical-pumps/p10.jpg" alt="ภาพอธิบายหน้า 10: ปั๊มเคมี ANSI B73.1M 19 ขนาด อายุ Bearing 17,500 ชม. เลือกอย่างไร" loading="lazy"><figcaption>ภาพอธิบายหน้า 10: ปั๊มเคมี ANSI B73.1M 19 ขนาด อายุ Bearing 17,500 ชม. เลือกอย่างไร</figcaption></figure>
+<figure class="fig"><img src="img/chemical-pumps/p11.jpg" alt="ภาพอธิบายหน้า 11: ปั๊มเคมี ANSI B73.1M 19 ขนาด อายุ Bearing 17,500 ชม. เลือกอย่างไร" loading="lazy"><figcaption>ภาพอธิบายหน้า 11: ปั๊มเคมี ANSI B73.1M 19 ขนาด อายุ Bearing 17,500 ชม. เลือกอย่างไร</figcaption></figure>
+<figure class="fig"><img src="img/chemical-pumps/p12.jpg" alt="ภาพอธิบายหน้า 12: ปั๊มเคมี ANSI B73.1M 19 ขนาด อายุ Bearing 17,500 ชม. เลือกอย่างไร" loading="lazy"><figcaption>ภาพอธิบายหน้า 12: ปั๊มเคมี ANSI B73.1M 19 ขนาด อายุ Bearing 17,500 ชม. เลือกอย่างไร</figcaption></figure>
+<h2 id="h-คำถามที่พบบ่อย">คำถามที่พบบ่อย</h2>
+<h3>มาตรฐาน ANSI B73.1M ครอบคลุมปั๊มกี่ขนาด และมีประโยชน์อย่างไรต่อการออกแบบโรงงาน?</h3>
+<p>มาตรฐาน ANSI B73.1M ครอบคลุมปั๊มแนวนอน 19 ขนาด ตั้งแต่รหัส AA ถึง A120 รวมถึงมิติของชุดปั๊มบนฐานรองหรือ Bedplate ขณะที่ ANSI B73.2M ครอบคลุมปั๊มแนวตั้ง 15 ขนาด ตั้งแต่รหัส 2015 ถึง 6040 การยึดกรอบมิติช่วยให้วางเลย์เอาต์ท่อและฐานรากล่วงหน้าได้โดยไม่ต้องรอแบบรับรองจากผู้ผลิต และลดปริมาณอะไหล่คงคลังเพราะสามารถสับเปลี่ยนปั๊มต่างผู้ผลิตเข้ากับระบบท่อเดิมได้</p>
+<h3>มาตรฐาน ANSI กำหนดอายุแบริ่งและพิกัดหน้าแปลนขั้นต่ำอย่างไร?</h3>
+<p>มาตรฐาน ANSI กำหนดอายุการใช้งานของแบริ่งขั้นต่ำไม่ต่ำกว่า 17,500 ชั่วโมง ภายใต้ภาระไฮดรอลิกสูงสุดที่กำหนด พิกัดความดัน-อุณหภูมิของหน้าแปลนทางดูดและทางส่งต้องเป็นไปตามมาตรฐาน ANSI B16.5 Class 150 เป็นอย่างน้อย</p>
+<h3>ใบพัดแบบ Semi-Open ที่มี Full Back Shroud ให้ประสิทธิภาพต่างจากแบบ Scalloped อย่างไร?</h3>
+<p>ใบพัดแบบ Semi-Open ที่มี Full Back Shroud ให้ประสิทธิภาพสูงกว่าแบบ Scalloped ประมาณ 5 จุด แม้จะได้ค่า Head ต่ำกว่าเล็กน้อยเนื่องจากไม่มีผลของ Regenerative Action จากรอยคว้าน หากแผ่นหลังแบบเรียบสร้างแรงรุนตามแนวแกนมากเกินไปจนทำให้อายุแบริ่งสั้นลง ผู้ผลิตจะเพิ่ม Pump-Out Vanes ไว้ที่ด้านหลังใบพัดเพื่อช่วยลดแรงรุน</p>
+<figure class="poster"><a href="img/chemical-pumps.jpg" target="_blank" rel="noopener"><img src="img/chemical-pumps.jpg" alt="โปสเตอร์สรุป: ปั๊มเคมี ANSI B73.1M 19 ขนาด อายุ Bearing 17,500 ชม. เลือกอย่างไร" loading="lazy"></a><figcaption>โปสเตอร์สรุปบทความ — คลิกเพื่อเปิดรูปเต็ม</figcaption></figure>
+<!-- /prose -->
+<div class="authorbox">
+<div class="av">ป</div>
+<div>
+<h4>ปฏิภาณ สุขเสงี่ยม</h4>
+<p>Product Manager — EPS, Siamraj Public Company Limited — เขียนจากงานเลือกปั๊มและแก้ปัญหาหน้างานจริง</p>
+</div></div>
+<div class="cta-art">
+<h3>ให้ทีมวิศวกรช่วยตรวจระบบคุณไหม</h3>
+<p>ส่งข้อมูลท่อดูด ระดับน้ำ และอัตราการไหลมาให้ทีมวิศวกร FlowCore ตรวจ NPSH กับจุดทำงานให้ — ตอบกลับภายในวันทำการ</p>
+<a class="btn-art" href="../index.html#contact">ขอใบเสนอราคา</a>
+<a class="alt" href="../selector.html">ลองเลือกปั๊มเอง</a>
+</div>
+<div class="tags"><span>Chemical Pumps</span><span>ANSI B73.1M</span><span>ANSI B73.2M</span><span>Bearing Life</span><span>Dimensional Envelope</span><span>Spare Parts Inventory</span><span>Class 150</span><span>ปั๊มไร้ซีล &amp; สารเคมี</span></div>
+</article>
+<aside class="toc"><b>ในบทความนี้</b><a href="#h-1-มาตรฐาน-ansi-pumps-และความสำคัญของการแลกเปลี่ยนชิ้นส่วนได้">1. มาตรฐาน ANSI Pumps และความสำคัญของการแลกเปลี่ยนชิ้นส่วนได้</a><a href="#h-2-โครงสร้างชิ้นส่วนหลักของปั๊มเคมีแบบ-metallic">2. โครงสร้างชิ้นส่วนหลักของปั๊มเคมีแบบ Metallic</a><a href="#h-3-ปั๊มไร้ซีล-sealless-pumps-และปั๊มเคมีรูปแบบพิเศษ">3. ปั๊มไร้ซีล (Sealless Pumps) และปั๊มเคมีรูปแบบพิเศษ</a><a href="#h-4-ปั๊มเคมีแบบอโลหะและวัสดุคอมโพสิตเสริมแรง-nonmetallic-reinf">4. ปั๊มเคมีแบบอโลหะและวัสดุคอมโพสิตเสริมแรง (Nonmetallic &amp; Reinforced Composite Pumps)</a><a href="#h-5-กลไกการกัดกร่อนและการเลือกวัสดุสำหรับกระบวนการอุตสาหกรรม">5. กลไกการกัดกร่อนและการเลือกวัสดุสำหรับกระบวนการอุตสาหกรรม</a><a href="#h-ภาพอธิบาย-12-หน้า">ภาพอธิบาย 12 หน้า</a><a href="#h-คำถามที่พบบ่อย">คำถามที่พบบ่อย</a></aside>
+</div>
+<section class="related"><div class="wrap"><h2>บทความที่เกี่ยวข้อง</h2><div class="rel-grid"><a class="relcard" href="shaft-design-axial-thrust.html"><span>มาตรฐาน วัสดุ &amp; ซีล</span><b>ออกแบบ Shaft ปั๊มหอยโข่ง: 16 เช็กลิสต์คุม Axial Thrust ไม่ให้เพลาล้า</b></a><a class="relcard" href="vibration-alignment-bearing-lubrication.html"><span>อาการเสีย &amp; ซ่อมบำรุง</span><b>ลดเสียงปั๊มหอยโข่ง 100 dB: 8 กลไกการไหลและ 3 เสาหลักยืดอายุ</b></a><a class="relcard" href="double-case-pumps-hprt.html"><span>เลือกปั๊ม &amp; Hydraulics</span><b>ปั๊ม Double-Case กับ HPRT: รับแรงดัน 4,000 psi และกู้คืนพลังงานอย่างไร</b></a></div></div></section>
+
+<footer>
+  <div class="wrap">
+    <div class="fbottom" style="border-top:1px solid var(--line);margin-top:40px;padding:22px 0;font-size:13px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px">
+      <span>© 2026 Siamraj Public Company Limited · FlowCore</span>
+      <span>ตัวเลขเส้นโค้งอ้างอิงจากผลทดสอบผู้ผลิต · ควรยืนยันด้วยโปรแกรมเลือกปั๊ม</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ออกแบบ Volute Casing ให้ Radial Load เหลือ 16% และหล่อง่ายขึ้น | Pump Guru — FlowCore</title>
+<meta name="description" content="เจาะหลักออกแบบ Volute Casing และเรือนปั๊ม Multi-Stage: ขยาย Throat Area 10% เมื่อรองรับ High-Capacity Impeller, ใช้ Universal Volute Section ฐาน 10 ตารางนิ้ว และเลือก Double-Volute ที่ลด Radial Load เหลือ 16% พร้อมเกณฑ์หล่อขึ้นรูปจริง อ่านแล้วนำไปปรับแบบปั๊มได้ทันที">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+<style>
+.art-hero{padding:44px 0 8px;background:linear-gradient(180deg,#F4F7F9 0%,#fff 100%);border-bottom:1px solid var(--line)}
+.art-hero .eyebrow{display:inline-block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--aqua);font-weight:600;margin-bottom:12px}
+.art-hero h1{font-size:clamp(26px,3.4vw,40px);line-height:1.28;max-width:900px;color:var(--navy)}
+.art-meta{display:flex;flex-wrap:wrap;gap:18px;margin-top:18px;font-size:13px;color:var(--muted)}
+.art-meta .pill{background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-weight:600;color:var(--navy)}
+.crumb{font-size:13px;color:var(--muted);padding:16px 0 0}
+.crumb a{color:var(--blue)}
+.art-wrap{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:48px;padding:36px 0 64px;align-items:start}
+@media(max-width:900px){.art-wrap{grid-template-columns:1fr;gap:24px} aside.toc{display:none}}
+article.prose{min-width:0;max-width:760px;font-size:16.5px}
+article.prose h2{margin:38px 0 14px;font-size:clamp(20px,2.2vw,26px);line-height:1.35;color:var(--navy);scroll-margin-top:90px}
+article.prose h3{margin:26px 0 10px;font-size:18px;color:var(--navy)}
+article.prose p{margin:0 0 16px}
+article.prose>p:first-of-type{font-size:17.5px;background:#F4F7F9;border-left:3px solid var(--aqua);padding:16px 20px;border-radius:0 4px 4px 0}
+article.prose ul,article.prose ol{margin:0 0 18px 22px}
+article.prose li{margin-bottom:8px}
+article.prose blockquote{margin:0 0 18px;padding:12px 18px;border-left:3px solid var(--blue-brand);background:#F4F7F9;color:#33475a}
+article.prose code{font-family:"IBM Plex Mono",monospace;font-size:.92em;background:#EEF3F7;padding:1px 6px;border-radius:3px}
+article.prose pre{background:#0F2233;color:#E8F0F6;padding:16px;border-radius:5px;overflow-x:auto;margin:0 0 18px}
+article.prose pre code{background:none;color:inherit;padding:0}
+.tblwrap{overflow-x:auto;max-width:100%;margin:0 0 22px;border:1px solid var(--line);border-radius:5px}
+article.prose table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:420px}
+article.prose th{background:var(--navy);color:#fff;text-align:left;padding:10px 14px;font-weight:600}
+article.prose td{padding:9px 14px;border-top:1px solid var(--line)}
+article.prose tbody tr:nth-child(even){background:#FAFCFD}
+aside.toc{position:sticky;top:96px;font-size:13.5px;border-left:1px solid var(--line);padding-left:18px}
+aside.toc b{display:block;margin-bottom:10px;color:var(--navy);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+aside.toc a{display:block;padding:5px 0;color:var(--muted);line-height:1.45;border-left:2px solid transparent;padding-left:10px;margin-left:-12px}
+aside.toc a:hover{color:var(--blue);border-left-color:var(--aqua)}
+.authorbox{margin:40px 0 0;padding:20px;border:1px solid var(--line);border-radius:6px;background:#fff;display:flex;gap:16px;align-items:flex-start}
+.authorbox .av{flex:0 0 52px;height:52px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:18px}
+.authorbox h4{font-size:15px;color:var(--navy);margin-bottom:4px}
+.authorbox p{font-size:13.5px;color:var(--muted);margin:0}
+.cta-art{margin:36px 0 0;padding:26px;border-radius:6px;background:var(--navy);color:#fff}
+.cta-art h3{color:#fff;margin:0 0 8px;font-size:20px}
+.cta-art p{color:#C9D6E2;font-size:14.5px;margin:0 0 16px}
+.cta-art .btn-art{display:inline-flex;align-items:center;height:42px;padding:0 20px;border-radius:4px;background:var(--aqua);color:#fff;font-weight:600;font-size:14.5px;margin-right:10px}
+.cta-art a.alt{color:#fff;text-decoration:underline;font-size:14.5px}
+.tags{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-size:12.5px;background:#EEF3F7;color:#33475a;border-radius:999px;padding:4px 12px}
+.art-band{background:#EEF3F7;border-bottom:1px solid var(--line);overflow:hidden}
+.art-band img{display:block;width:100%;height:clamp(190px,26vw,360px);object-fit:cover;object-position:center 18%}
+.poster{margin:40px 0 0;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fff}
+.poster img{display:block;width:100%;height:auto}
+.poster figcaption{font-size:13px;color:var(--muted);padding:10px 14px;border-top:1px solid var(--line);background:#FAFCFD}
+.fig{margin:0 0 22px}
+.fig img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:5px}
+.fig figcaption{font-size:13px;color:var(--muted);padding-top:8px}
+.peers{margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+.peers b{display:block;margin-bottom:8px;color:var(--navy);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.peers a{display:block;padding:4px 0;color:var(--muted);font-size:13px;line-height:1.45}
+.peers a:hover{color:var(--blue)}
+.related{padding:26px 0 10px;border-top:1px solid var(--line)}
+.related h2{font-size:clamp(19px,2.2vw,24px);color:var(--navy);margin:28px 0 16px}
+.rel-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.relcard{display:block;border:1px solid var(--line);border-radius:6px;background:#fff;padding:16px 18px;transition:border-color .18s,box-shadow .18s}
+.relcard span{display:block;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--aqua);font-weight:600;margin-bottom:6px}
+.relcard b{display:block;font-size:15px;line-height:1.45;color:var(--navy);font-weight:600}
+.relcard:hover{border-color:var(--blue-brand);box-shadow:0 6px 20px rgba(16,28,46,.08)}
+@media(max-width:640px){.rel-grid{grid-template-columns:1fr}}
+</style>
+<!-- calc-assets -->
+<!-- ai-layer:start (generated by scripts/build_ai_layer.py) -->
+<!-- AI/LLM layer: llms.txt · llms-full.txt · md/ · JSON-LD -->
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta name="author" content="Siamraj Public Company Limited">
+<link rel="alternate" type="text/markdown" href="../md/guru/volute-multistage-casing-design.md">
+<link rel="canonical" href="https://www.flowcore-waterpump.com/guru/volute-multistage-casing-design.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="FlowCore — Siamraj PLC">
+<meta property="og:title" content="ออกแบบ Volute Casing ให้ Radial Load เหลือ 16% และหล่อง่ายขึ้น | Pump Guru — FlowCore">
+<meta property="og:description" content="เจาะหลักออกแบบ Volute Casing และเรือนปั๊ม Multi-Stage: ขยาย Throat Area 10% เมื่อรองรับ High-Capacity Impeller, ใช้ Universal Volute Section ฐาน 10 ตารางนิ้ว และเลือก Double-Volute ที่ลด Radial Load เหลือ 16% พร้อมเกณฑ์หล่อขึ้นรูปจริง อ่านแล้วนำไปปรับแบบปั๊มได้ทันที">
+<meta property="og:url" content="https://www.flowcore-waterpump.com/guru/volute-multistage-casing-design.html">
+<meta property="og:image" content="https://www.flowcore-waterpump.com/guru/img/volute-multistage-casing-design.jpg">
+<meta name="twitter:image" content="https://www.flowcore-waterpump.com/guru/img/volute-multistage-casing-design.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ออกแบบ Volute Casing ให้ Radial Load เหลือ 16% และหล่อง่ายขึ้น | Pump Guru — FlowCore">
+<meta name="twitter:description" content="เจาะหลักออกแบบ Volute Casing และเรือนปั๊ม Multi-Stage: ขยาย Throat Area 10% เมื่อรองรับ High-Capacity Impeller, ใช้ Universal Volute Section ฐาน 10 ตารางนิ้ว และเลือก Double-Volute ที่ลด Radial Load เหลือ 16% พร้อมเกณฑ์หล่อขึ้นรูปจริง อ่านแล้วนำไปปรับแบบปั๊มได้ทันที">
+<link rel="alternate" type="application/rss+xml" title="Pump Guru — FlowCore" href="https://www.flowcore-waterpump.com/feed.xml">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://www.flowcore-waterpump.com/#organization",
+   "name": "Siamraj Public Company Limited",
+   "alternateName": "FlowCore",
+   "email": "pump@siamrajplc.com",
+   "telephone": "02 743 5010",
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "289/9 Moo 10, Old Rain Way Road, Samrong, Phrapradaeng, Samutprakarn 10130",
+    "addressLocality": "Samut Prakan",
+    "addressCountry": "TH"
+   },
+   "contactPoint": {
+    "@type": "ContactPoint",
+    "telephone": "+66 2743 5010",
+    "contactType": "customer service",
+    "areaServed": "TH",
+    "availableLanguage": [
+     "th",
+     "en"
+    ]
+   },
+   "sameAs": [
+    "https://www.siamrajpump.com/",
+    "https://www.siamrajplc.com/",
+    "https://line.me/R/ti/p/@922hjfkh"
+   ],
+   "url": "https://www.flowcore-waterpump.com/"
+  },
+  {
+   "@type": "BlogPosting",
+   "headline": "ออกแบบ Volute Casing ให้ Radial Load เหลือ 16% และหล่อง่ายขึ้น",
+   "description": "เจาะหลักออกแบบ Volute Casing และเรือนปั๊ม Multi-Stage: ขยาย Throat Area 10% เมื่อรองรับ High-Capacity Impeller, ใช้ Universal Volute Section ฐาน 10 ตารางนิ้ว และเลือก Double-Volute ที่ลด Radial Load เหลือ 16% พร้อมเกณฑ์หล่อขึ้นรูปจริง อ่านแล้วนำไปปรับแบบปั๊มได้ทันที",
+   "inLanguage": "th-TH",
+   "datePublished": "2026-12-19",
+   "dateModified": "2026-12-19",
+   "author": {
+    "@type": "Person",
+    "name": "ปฏิภาณ สุขเสงี่ยม",
+    "jobTitle": "Product Manager — EPS, Siamraj Public Company Limited",
+    "worksFor": {
+     "@id": "https://www.flowcore-waterpump.com/#organization"
+    }
+   },
+   "publisher": {
+    "@id": "https://www.flowcore-waterpump.com/#organization"
+   },
+   "articleSection": "เลือกปั๊ม & Hydraulics",
+   "keywords": "ออกแบบ Volute Casing และ Multi-Stage Casing เพื่อคุม Radial Load และหล่อขึ้นรูปได้จริงอย่างไร",
+   "isPartOf": {
+    "@id": "https://www.flowcore-waterpump.com/guru/#blog"
+   },
+   "audience": {
+    "@type": "Audience",
+    "audienceType": "Thai engineers and maintenance technicians",
+    "geographicArea": {
+     "@type": "Country",
+     "name": "Thailand"
+    }
+   },
+   "about": [
+    {
+     "@type": "Thing",
+     "name": "Centrifugal pump"
+    },
+    {
+     "@type": "Thing",
+     "name": "Net positive suction head"
+    }
+   ],
+   "image": [
+    "https://www.flowcore-waterpump.com/guru/img/volute-multistage-casing-design.jpg"
+   ],
+   "@id": "https://www.flowcore-waterpump.com/guru/volute-multistage-casing-design.html#article",
+   "url": "https://www.flowcore-waterpump.com/guru/volute-multistage-casing-design.html",
+   "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://www.flowcore-waterpump.com/guru/volute-multistage-casing-design.html"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "inLanguage": "th-TH",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "Double-Volute ช่วยลด Radial Load ได้มากน้อยเพียงใดเมื่อเทียบกับ Single-Volute?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "เรือนปั๊มแบบ Double-Volute ช่วยลดแรงในแนวรัศมีลงเหลือประมาณ 16% ของ Single-Volute และหากใช้ Partial Splitter แบบสั้นจะลดลงได้ถึงระดับประมาณ 33% ของ Single-Volute ตามข้อมูลมาตรฐาน ANSI ในบทที่ 15 นอกจากนี้การออกแบบสมัยใหม่ยังขยายพื้นที่ด้านหลัง Splitter อย่างต่อเนื่องจนพื้นที่เท่ากันทั้งสองด้านของครีบแบ่ง"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Rectangular Double Volute เหมาะกับปั๊มลักษณะใด?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Rectangular Double Volute เหมาะกับปั๊มขนาดเล็กทั้งแบบ Single-Stage และ Multi-Stage ที่มีอัตราไหลต่ำ 500–600 GPM หรือมี Specific Speed ต่ำถึงปานกลางที่ Ns < 1,100 หน้าตัดเป็นทรงสี่เหลี่ยมผืนผ้าโดยใช้พื้นที่ Throat Area เท่ากับแบบมาตรฐานและยึดหลัก Constant Velocity ข้อดีคือช่วยลดต้นทุนแม่พิมพ์และเวลาการผลิตได้มาก โดยความสูญเสียทางชลศาสตร์ในช่วงความเร็วจำเพาะดังกล่าวยังต่ำมากจนไม่มีนัยสำคัญ"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Universal Volute Sections ช่วยออกแบบหน้าตัด Volute อย่างไร?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Universal Volute Sections เป็นชุดแบบมาตรฐานที่วางแบบไว้ล่วงหน้าบนพื้นที่ Throat Area มาตรฐานขนาด 10 ตารางนิ้ว จากนั้นนำมาคูณปรับสเกล (Factoring) ให้ตรงกับขนาดคอคอดที่ต้องการได้อย่างรวดเร็ว แนวทางนี้ช่วยลดขั้นตอนการลองผิดลองถูกในการร่างหน้าตัด Volute เพราะเมื่อปรับสเกลเข้าสู่พื้นที่คอคอดมาตรฐานเดียวกันแล้วรูปทรงจะมีลักษณะใกล้เคียงกันมาก"
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://www.flowcore-waterpump.com/index.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Pump Guru — ออกแบบ Volute Casing ให้ Radial Load เหลือ 16% และหล่อง่ายขึ้น",
+     "item": "https://www.flowcore-waterpump.com/guru/volute-multistage-casing-design.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<!-- ai-layer:end -->
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="../index.html"><img src="../flowcore-logo.png" alt="FlowCore"></a>
+    <nav class="nav-links">
+      <a href="../index.html#products">ผลิตภัณฑ์</a>
+      <a href="../selector.html">โปรแกรมเลือกปั๊ม</a>
+      <a href="../tdh.html">คำนวณ TDH</a>
+      <a href="index.html">Pump Guru</a>
+      <a href="calculators.html">เครื่องมือคำนวณ</a>
+      <a href="../index.html#contact">ติดต่อ</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-ghost" href="../index.html#contact">ขอใบเสนอราคา</a>
+      <a class="btn btn-primary" href="../selector.html">เลือกปั๊ม</a>
+    </div>
+  </div>
+</header>
+
+<div class="art-hero"><div class="wrap">
+<div class="crumb"><a href="../index.html">หน้าแรก</a> › <a href="index.html">Pump Guru</a> › <a href="index.html#c-sizing">เลือกปั๊ม &amp; Hydraulics</a></div>
+<span class="eyebrow" style="margin-top:18px">เลือกปั๊ม &amp; Hydraulics</span>
+<h1>ออกแบบ Volute Casing ให้ Radial Load เหลือ 16% และหล่อง่ายขึ้น</h1>
+<div class="art-meta">
+<span class="pill">เลือกปั๊ม &amp; Hydraulics</span>
+<span>อ่านประมาณ 35 นาที</span>
+<span>โดย ปฏิภาณ สุขเสงี่ยม</span>
+<span>ปรับปรุง 2026-12-19</span>
+</div>
+</div></div>
+
+<div class="wrap art-wrap">
+<article class="prose">
+<p>ในงานวิศวกรรมปั๊มหอยโข่ง แม้หลายฝ่ายมักกล่าวว่าเรือนปั๊ม (Pump Casing) มีประสิทธิภาพการทำงานสูง แต่ในความเป็นจริงทางชลศาสตร์ ความสูญเสียเชิงพลังงานและแรงเสียดทานที่เกิดขึ้นภายในเรือนปั๊มมีแต่จะลดทอนกำลังส่งออกสุทธิของปั๊มลงเท่านั้น ไม่สามารถสร้างพลังงานเพิ่มเติมให้กับของเหลวได้ ภารกิจหลักของวิศวกรผู้ออกแบบเรือนปั๊มจึงเป็นการควบคุมและลดความสูญเสียเหล่านี้ให้เหลือน้อยที่สุด ควบคู่ไปกับการบริหารจัดการแรงในแนวรัศมี (Radial Load) ความเสถียรของชุดหมุน และความเป็นไปได้ในกระบวนการหล่อขึ้นรูปจริงในโรงหล่อ เอกสารฉบับนี้สังเคราะห์หลักการออกแบบ Volute Casing และเรือนปั๊มหลายใบพัด (Multi-Stage Casing) โดยอ้างอิงจากบทที่ 5 และบทที่ 6 ของตำรา <em>Centrifugal Pumps: Design and Application</em> รวมถึงบริบทที่เกี่ยวข้องในบทอื่น ๆ เพื่อเป็นกรอบอ้างอิงเชิงปฏิบัติสำหรับวิศวกร</p>
+<hr>
+<h2 id="h-1-ประเภทของ-volute-casing-สมดุลระหว่างประสิทธิภาพชลศาสตร์-แร">1. ประเภทของ Volute Casing: สมดุลระหว่างประสิทธิภาพชลศาสตร์ แรงแนวรัศมี และความยากในการหล่อ</h2>
+<p>ตัวแปรที่มีอิทธิพลสูงสุดในการออกแบบเรือนปั๊มทุกประเภทคือ <strong>พื้นที่หน้าตัดคอคอด (Throat Area)</strong> ซึ่งทำงานร่วมกับรูปทรงเรขาคณิตบริเวณขอบนอกของใบพัด (Impeller Periphery) เพื่อกำหนดอัตราการไหลที่จุดประสิทธิภาพสูงสุด (Best Efficiency Point หรือ BEP) การออกแบบพื้นที่ส่วนนี้ต้องยึดหลักการรักษาความเร็วของของเหลวให้คงที่ (Constant Velocity) ตลอดหน้าตัด Volute และหากเรือนปั๊มหนึ่งต้องรองรับใบพัดหลายขนาด พื้นที่ Throat Area ควรถูกกำหนดขนาดสำหรับใบพัดมาตรฐานแล้วเพิ่มพื้นที่ขึ้นอีก 10% เพื่อรักษาประสิทธิภาพเมื่อใช้งานร่วมกับใบพัดกำลังสูง (High-Capacity Impeller)</p>
+<p>เพื่อลดขั้นตอนการลองผิดลองถูกในการร่างหน้าตัด Volute ซึ่งในทางปฏิบัติเมื่อปรับสเกลเข้าสู่พื้นที่คอคอดมาตรฐานเดียวกันแล้วจะมีรูปทรงใกล้เคียงกันมาก ผู้ออกแบบสามารถใช้ชุดแบบมาตรฐานที่เรียกว่า <strong>Universal Volute Sections</strong> ซึ่งถูกวางแบบไว้ล่วงหน้าบนพื้นที่ Throat Area มาตรฐานขนาด 10 ตารางนิ้ว จากนั้นจึงนำมาคูณปรับสเกล (Factoring) ให้ตรงกับขนาดคอคอดที่ต้องการได้อย่างรวดเร็ว โดยโครงสร้างของ Volute Casing สามารถจำแนกออกเป็นรูปแบบหลักตามลักษณะทางชลศาสตร์และการใช้งานได้ดังตารางเปรียบเทียบต่อไปนี้</p>
+<div class="tblwrap"><table><thead><tr><th>ประเภท Volute</th><th>โครงสร้างหลัก</th><th>การจัดการ Radial Load</th><th>ข้อได้เปรียบหลัก</th><th>ข้อจำกัดและการใช้งาน</th></tr></thead><tbody><tr><td><strong>Single-Volute</strong></td><td>ช่องก้นหอยเดี่ยวรอบใบพัด ออกแบบตามหลัก Constant Velocity</td><td>สูงสุดเมื่อเดินเครื่องนอกจุด BEP (โดยเฉพาะที่ Shutoff)</td><td>ประสิทธิภาพสูงสุดเมื่อเทียบกับแบบซับซ้อน หล่อง่าย ประหยัด</td><td>เหมาะกับปั๊มขนาดเล็ก <code>Ns</code> ต่ำ อัตราไหลต่ำ หรือปั๊มสารละลายและของแข็ง</td></tr><tr><td><strong>Double-Volute</strong></td><td>รวม Single-Volute 2 ชุดวางตรงข้ามกัน โดยมี Dividing Rib (Splitter) คั่นกลาง</td><td>ลดแรงในแนวรัศมีลงเหลือประมาณ 16% ของ Single-Volute (หรือ ~33% หากใช้ Partial Splitter)</td><td>ลดการโก่งตัวของเพลา ยืดอายุ Bearing, Seal และ Wear Ring</td><td>หล่อยากมากในปั๊มขนาดเล็กถึงกลาง ต้องใช้คอร์ยาวที่ไม่มีตัวรองรับ</td></tr><tr><td><strong>Rectangular Double Volute</strong></td><td>หน้าตัด Volute ทรงสี่เหลี่ยมผืนผ้าแบบ Double-Volute</td><td>ให้สมดุลแรงรัศมีเช่นเดียวกับ Double-Volute มาตรฐาน</td><td>ลดต้นทุนแม่พิมพ์ (Pattern) และเวลาผลิตอย่างมาก</td><td>จำกัดเฉพาะปั๊มอัตราไหลต่ำ (500–600 GPM) หรือ <code>Ns &lt; 1,100</code></td></tr><tr><td><strong>Triple-Volute</strong></td><td>ช่อง Volute 3 ชุดวางสมมาตรรอบใบพัด พื้นที่รวมเท่า Single-Volute</td><td>สมดุลแรงในแนวรัศมีรอบทิศทาง</td><td>ไม่พบข้อได้เปรียบที่คุ้มค่าในทางปฏิบัติ</td><td>หล่อยากมาก ทำความสะอาดแทบไม่ได้ ต้นทุนสูง ไม่คุ้มค่าเชิงพาณิชย์</td></tr><tr><td><strong>Quad-Volute</strong></td><td>ช่อง Volute 4 ครีบ (4-Vane) ลักษณะคล้าย Crossover ออกด้านข้าง</td><td>กระจายแรงรอบทิศทาง</td><td>ขนาดเรือนปั๊มโดยรวมเล็กลงมาก ประหยัดค่าวัสดุเมื่อเทียบกับ Double-Volute</td><td>ไม่มีข้อได้เปรียบทางชลศาสตร์ ใช้ในปั๊มขนาดใหญ่มาก เช่น Primary Nuclear Coolant Pumps (100,000 GPM, 10,000–15,000 HP)</td></tr><tr><td><strong>Circular-Volute</strong></td><td>ช่องก้นหอยทรงกลมสมมาตรรอบใบพัด</td><td>ความดันและความเร็วสม่ำเสมอเฉพาะที่ Zero Flow</td><td>เพิ่มประสิทธิภาพได้จริงเมื่อ <code>Ns &lt; 600</code> เนื่องจากผิวกลึงที่เรียบช่วยลดแรงเสียดทาน</td><td>หาก <code>Ns &gt; 600</code> ประสิทธิภาพจะลดลงเหลือ 95% ของแบบมาตรฐาน</td></tr></tbody></table></div>
+<h3>1.1 Single-Volute, Double-Volute (พร้อม Splitter) และ Rectangular Double Volute</h3>
+<p>เรือนปั๊มแบบ <strong>Single-Volute</strong> เป็นรูปแบบดั้งเดิมที่ให้ประสิทธิภาพทางชลศาสตร์สูงที่สุดเมื่อออกแบบด้วยหลัก Constant Velocity และมีโครงสร้างเปิดโล่งรอบใบพัดทำให้หล่อขึ้นรูปและทำความสะอาดได้ง่าย อย่างไรก็ตาม ความสมดุลของความดันรอบใบพัดจะเกิดขึ้นเฉพาะที่จุด BEP เท่านั้น เมื่อเดินเครื่องนอกจุด BEP ความไม่สมดุลของความดันจะก่อให้เกิดแรงในแนวรัศมี (Radial Load) กระทำต่อเพลา ทำให้เกิดการสึกหรอที่ Wearing Rings, Seals, Packing และ Bearings หรือรุนแรงถึงขั้นเพลาหักจากความล้า (Fatigue Failure) ด้วยเหตุนี้ ในปั๊มขนาดใหญ่จึงไม่ควรพิจารณาใช้ Single-Volute และควรเปลี่ยนมาใช้ <strong>Double-Volute</strong> แทน</p>
+<p>โครงสร้างแบบ Double-Volute เปรียบเสมือนการนำ Single-Volute สองชุดมาวางในลักษณะตรงข้ามกัน (Opposed Arrangement) โดยให้พื้นที่ Throat Area รวมของทั้งสองฝั่งเท่ากับพื้นที่ของ Single-Volute ที่เทียบเท่ากัน การจัดวางนี้ช่วยหักล้างแรงในแนวรัศมีได้อย่างมาก แต่ไม่ได้กำจัดให้เป็นศูนย์อย่างสมบูรณ์ ในการออกแบบยุคแรก พื้นที่ช่องทางไหลด้านหลังครีบแบ่ง (Dividing Rib หรือ Splitter) ถูกกำหนดให้มีขนาดคงที่ ซึ่งก่อให้เกิดปัญหาการหล่อที่ยากลำบากและทำให้เกิด Friction Loss สูงใน Volute ฝั่งหนึ่งจนความดันรอบใบพัดไม่สมดุล งานออกแบบสมัยใหม่จึงปรับให้พื้นที่ด้านหลัง Splitter ขยายตัวออกอย่างต่อเนื่อง (Expanding Area) ไปจนสิ้นสุดที่พื้นที่เท่ากันทั้งสองด้านของครีบแบ่ง</p>
+<p>นอกจากนี้ การทดสอบความยาวของ Splitter พบว่าไม่จำเป็นต้องลากครีบแบ่งไปจนถึงหน้าแปลนทางออก (Discharge Flange) จึงจะเกิดสมดุลดีที่สุด โดยค่า Radial Thrust ต่ำสุดเกิดขึ้นในชุดทดสอบที่ความยาวของ Splitter สั้นกว่าหน้าแปลนทางออก (Test 2) และแม้แต่การใช้ Partial Splitter แบบสั้น (Test 4) ก็ยังช่วยลดแรงในแนวรัศมีลงได้มากถึงระดับประมาณ 33% ของ Single-Volute (ตามข้อมูลมาตรฐาน ANSI ในบทที่ 15) ขณะที่ช่วยให้การหล่อและการนำคอร์ทรายออกจากแม่พิมพ์ทำได้ง่ายกว่า Full Double-Volute ซึ่งลดแรงได้เหลือประมาณ 16%</p>
+<p>สำหรับปั๊มขนาดเล็กทั้งแบบ Single-Stage และ Multi-Stage ที่มีอัตราไหลต่ำ (500–600 GPM) หรือมีค่า Specific Speed ต่ำถึงปานกลาง (<code>Ns &lt; 1,100</code>) ผู้ออกแบบควรพิจารณาใช้ <strong>Rectangular Double Volute</strong> ซึ่งออกแบบหน้าตัดเป็นทรงสี่เหลี่ยมผืนผ้าโดยใช้พื้นที่ Throat Area เท่ากับแบบมาตรฐานและยึดหลัก Constant Velocity ข้อดีของรูปแบบนี้เป็นเหตุผลทางเศรษฐศาสตร์ล้วน ๆ กล่าวคือหน้าตัดที่เรียบง่ายช่วยลดต้นทุนแม่พิมพ์ (Pattern) และระยะเวลาการผลิตได้อย่างมาก ขณะที่ความสูญเสียทางชลศาสตร์ในช่วงความเร็วจำเพาะดังกล่าวยังคงต่ำมากจนไม่มีนัยสำคัญ</p>
+<h3>1.2 Triple-Volute, Quad-Volute และ Circular-Volute</h3>
+<p>สำหรับเรือนปั๊มแบบหลายช่องทางอื่น ๆ ได้แก่ <strong>Triple-Volute</strong> ซึ่งจัดวาง 3 ช่องสมมาตรรอบใบพัด แม้จะมีพื้นที่คอคอดรวมเท่า Single-Volute แต่ความซับซ้อนในการหล่อและการที่ไม่สามารถเข้าถึงเพื่อทำความสะอาดผิวภายในได้ ทำให้ต้นทุนสูงเกินกว่าจะคุ้มค่าในเชิงพาณิชย์ ส่วน <strong>Quad-Volute</strong> แบบ 4 ครีบที่ถูกนำมาใช้กับปั๊มน้ำหล่อเย็นหลักในโรงไฟฟ้านิวเคลียร์ขนาด 100,000 GPM (กำลังขับ 10,000–15,000 HP) นั้น แม้จะไม่มีข้อได้เปรียบทางชลศาสตร์เหนือ Double-Volute แต่มีจุดเด่นสำคัญคือช่วยลดขนาดมิติภายนอกของเรือนปั๊มลงได้อย่างมาก ส่งผลให้ประหยัดต้นทุนค่าวัสดุได้อย่างมีนัยสำคัญ</p>
+<p>ในกรณีของ <strong>Circular-Volute</strong> การทดสอบของบริษัทผู้ผลิตปั๊มหลายแห่งยืนยันว่า รูปแบบนี้ให้ผลดีเฉพาะกับปั๊มขนาดเล็กที่มีเฮดสูงหรือมีค่า Specific Speed (<code>Ns</code>) ต่ำกว่า 600 เท่านั้น เนื่องจากประโยชน์จากการที่สามารถกลึงตกแต่งผิวภายใน (Machined Volute) ให้เรียบเนียนเพื่อลด Friction Loss มีน้ำหนักมากกว่าความสูญเสียจากความไม่สม่ำเสมอของความดันรอบใบพัด แต่หากนำไปใช้ที่ <code>Ns &gt; 600</code> ประสิทธิภาพจะตกลงเหลือเพียง 95% ของ Volute แบบมาตรฐาน ในเชิงเรขาคณิตของ Circular-Volute อัตราส่วนระหว่างเส้นผ่านศูนย์กลาง Volute (<code>D3</code>) ต่อเส้นผ่านศูนย์กลางใบพัด (<code>D2</code>) ต้องอยู่ระหว่าง 1.15 ถึง 1.2 ความกว้างของ Volute (<code>t</code>) ต้องรองรับใบพัดที่มีความกว้างสูงสุดได้ ส่วนเส้นผ่านศูนย์กลาง <code>D4</code> จะเป็นตัวกำหนดอัตราไหลที่จุด BEP นอกจากนี้ เส้นโค้งก้นหอยจาก Cutwater ไปยัง Throat ควรสร้างขึ้นจากรัศมีไม่เกิน 3 ค่า และควรเพิ่ม Cutwater Tongue เพื่อลดการไหลวนกลับ (Recirculation) ซึ่งสามารถช่วยลด Radial Load ลงได้สูงสุดถึง 20%</p>
+<hr>
+<h2 id="h-2-การควบคุม-radial-load-และข้อกำหนดด้านการผลิตในโรงหล่อ">2. การควบคุม Radial Load และข้อกำหนดด้านการผลิตในโรงหล่อ</h2>
+<p>การทำความเข้าใจขนาดและพฤติกรรมของ Radial Load เป็นจุดเชื่อมโยงสำคัญระหว่างการออกแบบทางชลศาสตร์กับความแข็งแรงทางกลของเพลาและแบริ่ง สำหรับปั๊ม Single-Volute เมื่อแรงดันรอบใบพัดเสียสมดุลขณะเดินเครื่องนอกจุด BEP ขนาดของแรงในแนวรัศมีจะคำนวณได้จากสมการ</p>
+<pre><code>P = (K · H · D2 · B2 · sp gr)/2.31</code></pre>
+<p>โดยที่ <code>P</code> คือแรงในแนวรัศมี (lbs), <code>H</code> คือเฮดของใบพัด (ft), <code>D2</code> คือเส้นผ่านศูนย์กลางใบพัด (in.), <code>B2</code> คือความกว้างรวมของใบพัดรวมแผ่นปิดหน้า-หลัง (Shrouds) ที่ <code>D2</code> (in.), <code>sp gr</code> คือความถ่วงจำเพาะของของเหลว และ <code>K</code> คือค่าคงที่จากการทดลอง ซึ่งมีค่าสูงสุดที่สภาวะปิดวาล์วทางออก (Shutoff) โดยแปรผันอยู่ระหว่าง 0.09 ถึง 0.38 ขึ้นอยู่กับค่า Specific Speed ผลกระทบของแรงนี้จะรุนแรงเป็นพิเศษในปั๊ม Single-Stage ที่มีใบพัดหน้ากว้าง (<code>B2</code> มาก) หรือปั๊มขนาดใหญ่</p>
+<p>ในด้านการผลิต เรือนปั๊มแบบ Double-Volute และ Multi-Stage Volute ถือเป็นชิ้นงานที่หล่อยากที่สุดประเภทหนึ่ง เนื่องจากพื้นที่หน้าตัดของช่องไหลมีขนาดเล็กแต่มีความยาวมาก ทำให้จำเป็นต้องใช้คอร์ทราย (Cores) ที่ยาวและไม่มีจุดรองรับตรงกลาง (Unsupported Cores) โดยเฉพาะในปั๊ม Multi-Stage ที่มีคอร์ซับซ้อนจำนวนมากรวมอยู่ในเรือนเดียวกัน เพื่อควบคุมคุณภาพการผลิตให้ได้สมรรถนะตามที่ออกแบบไว้ โรงหล่อและฝ่ายผลิตต้องยึดถือข้อกำหนดหลักต่อไปนี้</p>
+<ol><li><strong>การควบคุมความเรียบของผิวเรือนปั๊ม (Casing Surface Finish)</strong>: ความสูญเสียจากแรงเสียดทานเป็นความสูญเสียทางชลศาสตร์หลักในเรือนปั๊ม โรงหล่อจึงต้องใช้ทรายหล่อชนิดพิเศษ เช่น Green Sand หรือวัสดุเซรามิก (Ceramic Cores) เพื่อให้ผิวช่องทางไหลเรียบที่สุดตั้งแต่ขั้นตอนการหล่อ โดยค่าความหยาบผิวหลังหล่อ (As-Cast Surface Roughness) สำหรับ Multi-Stage Casing ต้องไม่หยาบกว่า 125 micro-inches เป็นอย่างน้อย</li><li><strong>การขัดแต่งด้วยมือและการปรับแต่ง Cutwater</strong>: แม้จะหล่อด้วยเทคนิคที่ดีที่สุด โดยเฉพาะในปั๊ม Multi-Stage จำเป็นต้องมีการขัดแต่งด้วยมือ (Hand Polishing) เพิ่มเติมในจุดที่ของเหลวมีความเร็วสูงและเครื่องมือเข้าถึงได้ ได้แก่ ผิว Volute รอบใบพัด และบริเวณคอคอด (Volute Throat) พร้อมทั้งต้องลับคมลิ้นตัดน้ำ (Cutwater Tongues) ทั้งสองฝั่งและจัดระยะห่างจากแนวศูนย์กลางแนวนอน (Horizontal Centerline) ให้เท่ากันทุก Stage</li><li><strong>การชดเชยการหดตัวและคอร์เคลื่อน (Casing Shrinkage and Core Shifts)</strong>: ความคลาดเคลื่อนเชิงมิติจากการหดตัวของโลหะหล่อหรือการเคลื่อนตัวของคอร์เป็นสิ่งที่เกิดขึ้นได้เสมอ แม้จะใช้โลหะชนิดเดียวกันและแม่พิมพ์ (Pattern) ชุดเดียวกันก็ตาม ผู้ออกแบบจึงต้องเผื่อพื้นที่ว่างในแนวแกนสำหรับระยะขยับตัวของชุดหมุน (Total End Float) ไว้ไม่น้อยกว่า 0.5 นิ้ว (1/2 in.) หรืออย่างน้อย 1/4 นิ้วต่อด้าน เพื่อป้องกันไม่ให้ใบพัดเสียดสีกับผนัง Volute</li></ol>
+<hr>
+<h2 id="h-3-สถาปัตยกรรม-multi-stage-casing-แบบ-horizontally-split-และ-">3. สถาปัตยกรรม Multi-Stage Casing แบบ Horizontally Split และ Opposed Impellers</h2>
+<p>สำหรับงานความดันสูงและอัตราไหลปานกลางถึงสูง สถาปัตยกรรมเรือนปั๊มหลายใบพัดที่ได้รับความนิยมอย่างแพร่หลายคือแบบ <strong>Horizontally Split, Opposed Impellers, Double-Volute</strong> โครงสร้างนี้ผสานความสามารถในการรับความดันใช้งานระดับ 3,000 ถึง 4,000 psi เข้ากับความสะดวกในการซ่อมบำรุง เพียงถอดฝาครอบเรือนปั๊มส่วนบนออกก็จะเห็นชุดหมุน (Rotating Element) ทั้งชุดเพื่อตรวจสอบหรือซ่อมแซมได้ทันที</p>
+<p>การจัดวางใบพัดในทิศทางตรงข้ามกัน (Opposed Impellers) ช่วยสร้างสมดุลแรงในแนวแกน (Axial Balance) ได้โดยธรรมชาติ ทำให้สามารถใช้ลูกปืนมาตรฐาน (Standard Ball Bearings) ได้ในงานส่วนใหญ่ ยกเว้นกรณีที่ขนาดเพลาใหญ่มากหรือความเร็วรอบสูงเกินไปจึงจะเปลี่ยนไปใช้ Kingsbury-type Thrust Bearings นอกจากนี้ ยังสามารถใช้ใบพัดขั้นแรกแบบ Double-Suction เป็นมาตรฐานเมื่อค่า NPSHA ของระบบต่ำ และด้วยโครงสร้างแหวนรองดุมใบพัดแบบผ่าครึ่งแนวนอน (Split Impeller Hub Case Rings) ทำให้สามารถตรวจสอบค่า Run-out ของเพลาและแหวนตลอดความยาว รวมถึงทำ Dynamic Balance ชุดหมุนที่ประกอบเสร็จสมบูรณ์แล้วได้ทั้งชุด รองรับความเร็วรอบใช้งานได้สูงกว่า 7,000 rpm</p>
+<h3>3.1 การจัดเรียง Stage (Stage Arrangements)</h3>
+<p>ในการออกแบบเรือนปั๊มหลายใบพัด ผู้ผลิตมีรูปแบบการจัดเรียงลำดับขั้นของใบพัด (Stage Arrangements) อยู่ 4 รูปแบบหลัก ซึ่งแต่ละแบบมีจุดเด่นด้านต้นทุนแม่พิมพ์ การสมดุลแรง และเส้นทางเดินน้ำแตกต่างกัน</p>
+<ul><li><strong>Arrangement 1</strong>: เน้นการใช้จำนวนแม่พิมพ์แยกชิ้นให้น้อยที่สุดเพื่อลดเงินลงทุนและต้นทุนการผลิต แต่การจัดเรียงแบบนี้ไม่ได้หักล้างแรงในแนวแกนด้วยตัวใบพัดเอง จึงจำเป็นต้องติดตั้ง Balancing Drum เพื่อลด Axial Thrust</li><li><strong>Arrangement 2</strong>: ออกแบบมาเฉพาะสำหรับปั๊มแบบสองชั้น (Barrel Pumps) ที่ใช้เรือนปั๊มชั้นในแบบ Double-Volute ผ่าครึ่งแนวนอน (Horizontally Split Inner Volute Casing)</li><li><strong>Arrangement 3</strong>: เป็นรูปแบบที่ได้รับความนิยมสูงสุดในกลุ่มปั๊ม Horizontally Split Multi-Stage Casing และถูกใช้งานอย่างแพร่หลายโดยผู้ผลิตชั้นนำ</li><li><strong>Arrangement 4</strong>: ใช้ Double-Volute ในชุดใบพัดอนุกรม (Series Stages) แต่ใช้ Staggered Volutes สำหรับสองใบพัดตรงกลาง ทำให้ได้ทั้งความสมดุลของแรงในแนวรัศมีและประสิทธิภาพทางออกที่ดี โดยใช้ท่อข้ามขนาดยาว (Long Crossover) เพียงชุดเดียว ช่วยลดทั้งค่าแม่พิมพ์และน้ำหนักของเรือนปั๊ม</li></ul>
+<h3>3.2 การเปรียบเทียบระหว่าง Volute Casing กับ Diffuser Casing ในงานความดันสูง</h3>
+<p>เมื่อพิจารณาเทียบกับเรือนปั๊มแบบ Diffuser Casing ที่จัดเรียงใบพัดไปในทิศทางเดียวกัน (Inline Impellers) ตามที่วิเคราะห์ไว้ในบทที่ 12 พบว่าแต่ละสถาปัตยกรรมมีข้อแลกเปลี่ยนเชิงวิศวกรรมที่ชัดเจน ดังสรุปไว้ในตารางต่อไปนี้</p>
+<div class="tblwrap"><table><thead><tr><th>มิติการเปรียบเทียบ</th><th>Volute Casing (Opposed Impellers, Horizontally Split)</th><th>Diffuser Casing (Inline Impellers, Stacked Inner Case)</th></tr></thead><tbody><tr><td><strong>เสถียรภาพโรเตอร์ (Rotordynamic Stability)</strong></td><td>เสถียรกว่ามาก โดยทั่วไปไม่จำเป็นต้องใช้ Swirl Brakes ยกเว้นงานพิเศษ</td><td>อ่อนไหวต่อแรงกระตุ้นทางชลศาสตร์มากกว่า อาจต้องพึ่งพาอุปกรณ์ช่วยเสถียรภาพ</td></tr><tr><td><strong>การทำ Dynamic Balance</strong></td><td>ทำ Dynamic Balance ชุดหมุนที่ประกอบสมบูรณ์ได้ทั้งชุดก่อนติดตั้ง</td><td>ประกอบซ้อนทีละชั้นภายในปลอกนอก (Barrel)</td></tr><tr><td><strong>ต้นทุนและความยืดหยุ่น</strong></td><td>ต้องใช้ใบพัดและ Volute ทั้งแบบซ้ายและขวา แก้ไขจำนวน Stage (Destaging) ซับซ้อนกว่า</td><td>ต้นทุนผลิตต่ำกว่า ชิ้นส่วนเหมือนกันทุก Stage ปรับลด Stage หรือเปลี่ยนเฉพาะท่อนที่เสียหายได้ง่าย</td></tr><tr><td><strong>ขนาดและความเรียบผิว</strong></td><td>ตัวเรือนใหญ่และยาวกว่าเนื่องจากต้องมีพื้นที่สำหรับ Crossover; ผิวงานหล่อทราย</td><td>กะทัดรัด เพลาสั้นกว่า; ช่องทางความเร็วสูงสามารถหล่อแบบ Investment-Cast หรือกลึงให้เรียบมากได้</td></tr></tbody></table></div>
+<h3>3.3 ข้อกำหนดด้านการขันโบลต์ (Bolting) และปะเก็นของเรือนปั๊มผ่าครึ่งแนวนอน</h3>
+<p>เรือนปั๊มแบบ Horizontally Split ต้องรับแรงดันภายในที่พยายามแยกฝาบนและฝาล่างออกจากกัน โดยมาตรฐานการทดสอบความดัน (Hydrotest) ของผู้ผลิตส่วนใหญ่จะอยู่ที่ 3,000 psi และสามารถออกแบบพิเศษให้รองรับ Hydrotest ได้สูงถึง 6,000 psi เพื่อป้องกันการรั่วไหลข้ามขั้น (Stage-to-Stage Bypassing) โบลต์ทุกตัวต้องถูกจัดวางให้ชิดกับขอบพื้นที่เปิดด้านใน (Open Area) มากที่สุด โดยเฉพาะบริเวณระหว่างสองใบพัดตรงกลางและบริเวณปลายด้านความดันสูง (High-Pressure End) ซึ่งเป็นจุดที่มีความต่างความดันสูงที่สุด ในบางกรณีอาจต้องออกแบบบ่าหนุน (Elevated Bosses) เพื่อให้ตำแหน่งโบลต์ขยับเข้าใกล้พื้นที่ความดันได้มากขึ้น</p>
+<p>นอกจากนี้ รอบรูสลักเกลียว (Stud) ทุกจุดบนผิวหน้าแปลนรอยต่อควรกลึงเซาะร่องลดระดับ (Relief) ลึกลงไป 1/16 นิ้ว เนื่องจากขณะขันแน่นโลหะรอบสตัดจะนูนตัวขึ้น ร่องนี้จะช่วยให้ปะเก็น (Gasket) วางตัวได้เรียบสนิท ลดพื้นที่รับแรงของปะเก็น และเพิ่มแรงกดต่อหน่วยพื้นที่ (Gasket Unit Pressure) ให้ซีลได้อย่างสมบูรณ์ สำหรับการคำนวณจำนวนโบลต์ที่ต้องใช้ สามารถประเมินได้จากสมการ</p>
+<pre><code>Number of bolts = (P × A)/(S × AR)</code></pre>
+<p>โดยที่ <code>P</code> คือความดันทดสอบ Hydrotest (psi), <code>A</code> คือพื้นที่รวมบริเวณรอยต่อผ่าครึ่งหักลบด้วยพื้นที่รวมของรูโบลต์ส่วนที่เซาะร่อง Relief (sq in.), <code>S</code> คือค่าความเค้นที่ยอมรับได้ของโบลต์ (psi) และ <code>AR</code> คือพื้นที่หน้าตัดรากเกลียวของโบลต์ (sq in.) ความสมบูรณ์ของเรือนปั๊มหลายใบพัดไม่ได้ขึ้นอยู่กับความแข็งแรงของผนังและโบลต์เพียงอย่างเดียว แต่ยังขึ้นอยู่กับประสิทธิภาพในการส่งผ่านของเหลวระหว่างขั้นผ่านช่องทาง Crossover อีกด้วย</p>
+<hr>
+<h2 id="h-4-การออกแบบ-crossover-การแยกการ-diffusion-ออกจากการเปลี่ยนทิ">4. การออกแบบ Crossover: การแยกการ Diffusion ออกจากการเปลี่ยนทิศทางไหล</h2>
+<p><strong>Crossover</strong> คือช่องทางไหลที่ทำหน้าที่ส่งผ่านของเหลวจากคอคอดของ Volute ในขั้นหนึ่งไปยังทางดูด (Suction) ของใบพัดขั้นถัดไป โดยแบ่งออกเป็น <strong>Short Crossover</strong> สำหรับส่งน้ำระหว่างขั้นที่อยู่ติดกัน (มีทั้งแบบ Left-hand และ Right-hand ตามการจัดเรียง Stage) และ <strong>Long Crossover</strong> สำหรับส่งน้ำข้ามระยะทางไกลจากปลายด้านหนึ่งไปยังอีกด้านหนึ่ง หรือจากกึ่งกลางปั๊มไปยังปลายปั๊ม</p>
+<p>ในการออกแบบช่องทางส่งผ่านนี้ Crossover ต้องทำหน้าที่หลัก 4 ประการให้สำเร็จด้วยความสูญเสียน้อยที่สุดและต้นทุนต่ำที่สุด ได้แก่ (1) แปลงพลังงานความเร็ว (Velocity Head) ที่บริเวณ Volute Throat ให้เป็นความดัน (Pressure) โดยเร็วที่สุดเพื่อลดความสูญเสียรวม (2) หักเลี้ยวทิศทางการไหล 180° จากทางออกของขั้นหนึ่งเข้าสู่ทางดูดของขั้นถัดไป (3) กระจายการไหลเข้าสู่ตาใบพัด (Impeller Eye) ขั้นถัดไปอย่างสม่ำเสมอ และ (4) ควบคุมต้นทุนการผลิตให้อยู่ในเกณฑ์เหมาะสม</p>
+<p>กฎเหล็กทางชลศาสตร์ของการออกแบบ Crossover คือ <strong>ห้ามทำการขยายพื้นที่เพื่อลดความเร็ว (Diffusion) พร้อมกับการหักเลี้ยว (Turning) ในเวลาเดียวกัน</strong> เนื่องจากการเลี้ยวจะทำให้เกิดความเร็วสูงที่ผนังด้านนอก ซึ่งจะขัดขวางกระบวนการแปลงความเร็วเป็นความดัน ในอดีตเมื่อกว่า 25 ปีก่อน มีการใช้เรือนปั๊มแบบ <strong>"Pretzel" Casing</strong> ที่ทำช่อง Crossover โค้งสูงทั้งในฝาบนและฝาล่างเพื่อความสมดุลแรงรัศมี แต่มีต้นทุนสูงมาก หล่อยาก และสร้างได้สูงสุดเพียง 8 ขั้นเท่านั้น</p>
+<h3>4.1 ผลการศึกษาเปรียบเทียบ Crossover 3 รูปแบบ</h3>
+<p>เพื่อหาจุดสมดุลระหว่างประสิทธิภาพการไหลและความสามารถในการหล่อขึ้นรูป บริษัทผู้ผลิตปั๊มได้ทำการทดสอบ Crossover 3 รูปแบบบนปั๊มขนาด 4 นิ้ว อัตราไหล 1,200 GPM ที่ความเร็วรอบ 3,550 RPM โดยขัดผิวช่องทางไหลให้เรียบระดับ 60–80 micro-inches และกำหนดมุมบาน (Divergence Angle) ของช่วงขยายไว้ที่ 7° จนถึงทางเข้าโค้งตัวยู ("U" Bend) จากนั้นคงพื้นที่หน้าตัดให้สม่ำเสมอจนถึงตาใบพัด พร้อมใส่ Splitter ป้องกันการหมุนวนล่วงหน้า (Prerotation)</p>
+<ul><li><strong>Configuration 1 และ 2</strong>: ออกแบบให้โค้งตัวยู ("U" Bend) หล่อแยกชิ้นเพื่อนำไปขัดผิวให้เรียบก่อนเชื่อมประกอบเข้ากับเรือนปั๊ม โดย Configuration 2 มีระยะยื่นในแนวรัศมีสั้นกว่า</li><li><strong>Configuration 3</strong>: หล่อขึ้นรูปเป็นชิ้นเดียวทั้งเรือนปั๊ม และขัดผิวโค้งตัวยูเฉพาะบริเวณที่เครื่องมือเข้าถึงได้</li></ul>
+<p>ผลการทดสอบในห้องปฏิบัติการพบว่า Configuration 1 ให้ประสิทธิภาพสูงสุดเหนือกว่า Configuration 3 อยู่ 4 จุดเปอร์เซ็นต์ (4 percentage points) แต่เมื่อนำเครื่องรุ่นพาณิชย์จริงมาทดสอบ ความแตกต่างลดลงเหลือเพียง 2 จุดเปอร์เซ็นต์ (2 percentage points) เนื่องจากคุณภาพผิวหล่อจริงและระยะเคลียร์แรนซ์ของ Wear Ring ในการใช้งานปกติ ความสูญเสียเพียง 2 จุดเปอร์เซ็นต์ของ Configuration 3 จึงถือว่ายอมรับได้ในเชิงพาณิชย์ และถูกนำไปใช้ผลิตปั๊มหลายใบพัดได้สูงสุดถึง 14 ขั้นอย่างแพร่หลาย เพราะรองรับได้ทั้งจำนวนขั้นคู่และคี่ รวมถึงหล่อในแบบ Double-Volute ได้ง่าย</p>
+<h3>4.2 Crossovers with Radial Diffusing Sections</h3>
+<p>Crossover แบบ <strong>Radial Diffusion</strong> มีช่วงขยายตัวที่วางตัวตามแนวเส้นรอบวงของ Volute ในระนาบเดียวกับแนวกึ่งกลางใบพัด โดยขยายพื้นที่ออกด้วยมุมบานรวม 7° จนกระทั่งพื้นที่หน้าตัดที่จุด "B" มีขนาดเท่ากับ <strong>4 เท่าของพื้นที่ Volute Throat</strong> ก่อนที่จะเข้าสู่โค้งตัวยู ("U" Bend) เพื่อวกกลับเข้าสู่ช่องทางดูด (Suction Channel) ซึ่งช่องทางดูดนี้ต้องมีขนาดรองรับใบพัดอัตราไหลสูงสุดที่ใช้ในปั๊มรุ่นนั้นได้</p>
+<p>หลังพ้นโค้งตัวยู พื้นที่หน้าตัดของช่องทางกลับควรคงที่ต่อเนื่อง และผลการทดสอบล่าสุดชี้ว่าการออกแบบให้ของเหลวเร่งความเร็วเล็กน้อยก่อนเข้าตาใบพัด (Accelerating into Impeller Eye) จะให้ประสิทธิภาพดีกว่าการชะลอความเร็ว ในทางทฤษฎีหน้าตัดของช่อง Crossover ควรเป็นวงกลมเพื่อลดแรงเสียดทาน แต่ในทางปฏิบัติทั้งหมดใช้หน้าตัดสี่เหลี่ยมผืนผ้า ช่องทางแบบนี้มีความสูญเสียเฮดรวมอยู่ที่ 86% ของ Inlet Velocity Head (แม้การเชื่อมใส่ Splitter ในโค้งตัวยูจะช่วยลดเหลือ 65% แต่ไม่นิยมทำเพราะต้นทุนสูง) สิ่งที่ขาดไม่ได้คือต้องติดตั้ง <strong>Anti-rotation Splitters</strong> จำนวน 2 ตัวที่แนวรอยต่อผ่าครึ่งเรือนปั๊ม (Casing Parting Split) บริเวณทางเข้าตาใบพัดเพื่อป้องกันการหมุนวนของน้ำ สำหรับ Long Crossover แบบนี้ ช่วงต้นจนถึงจุด "B" จะเหมือนกับ Short Crossover จากนั้นจึงลากช่องทางยาวพาดผ่านตัวปั๊ม โดยควรออกแบบให้มีช่องเปิด ("Window") ด้านบนเพื่อใช้ทำความสะอาดผิวภายในก่อนเชื่อมปิดด้วยแผ่นโลหะที่ขึ้นรูปให้พอดี</p>
+<h3>4.3 Crossovers with Diagonal Diffusing Sections</h3>
+<p>Crossover แบบ <strong>Diagonal Diffusion</strong> นำของเหลวจากคอคอด Volute ไหลทแยงมุมอ้อมไปตามแนวเส้นรอบวงของ Volute เพื่อเข้าสู่ทางดูดของใบพัดขั้นถัดไป จุดต่างสำคัญคือรูปแบบนี้ใช้โค้งรัศมียาวเพียงโค้งเดียว (Single Long-Radius Turn) แทนที่จะใช้โค้งหักศอกตัวยูอย่างในแบบ Radial ส่วนการกำหนดมุมขยายและอัตราการไล่ระดับพื้นที่ยังคงใช้หลักการเดียวกัน</p>
+<p>อย่างไรก็ตาม จากการทดสอบเปรียบเทียบพบว่าแบบ Diagonal มีประสิทธิภาพต่ำกว่าแบบ Radial อยู่ประมาณ <strong>1 จุดเปอร์เซ็นต์ (1 percentage point)</strong> เหตุผลหลักเกิดจากการที่ช่องทางไหลวางตัวในแนวทแยงมุม ทำให้ของเหลวที่ออกจาก Volute Throat เกิดการเคลื่อนที่เป็นเกลียว (Spiral Motion) และนำไปสู่การหมุนวนก่อนเข้าใบพัด (Prerotation) ซึ่งสร้างความสูญเสียทางชลศาสตร์มากกว่าความสูญเสียจากการไหลผ่านโค้งตัวยูในแบบ Radial</p>
+<hr>
+<h2 id="h-5-แนวทางปฏิบัติในการสร้างแบบหล่อ-pattern-และการควบคุมคุณภาพก">5. แนวทางปฏิบัติในการสร้างแบบหล่อ (Pattern) และการควบคุมคุณภาพการประกอบ</h2>
+<p>ความซับซ้อนของเรือนปั๊มหลายใบพัดที่มีทั้ง Double-Volute และ Crossover หลายชุดในชิ้นงานเดียว ทำให้ขั้นตอนการสร้างแบบหล่อ (Pattern) และการตรวจสอบคุณภาพ (Quality Control) มีความสำคัญไม่ยิ่งหย่อนไปกว่าการคำนวณทางชลศาสตร์ วิศวกรควรกำหนดมาตรฐานควบคุมในโรงงานและโรงหล่อตามลำดับขั้นตอนต่อไปนี้</p>
+<ol><li><strong>การออกแบบแบบหล่อแบบแยกส่วน (Sectional Pattern Equipment)</strong>: เพื่อให้ปรับเปลี่ยนจำนวนขั้น (Stages) ได้คล่องตัว แนวปฏิบัติมาตรฐานคือสร้างแบบหล่อ 4 ขั้นแรกด้วยไม้เนื้อแข็ง (Hard Wood) โดยแยกชิ้นอิสระในแต่ละขั้น สำหรับขั้นที่เพิ่มเติมขึ้นมาให้หล่อซ้ำด้วยวัสดุพลาสติก แล้วนำชิ้นส่วนพลาสติกมาประกอบลงบนแท่นยึด (Mounting Boards) แยกชุดตามจำนวนขั้นที่ต้องการ เพื่อเปิดโอกาสให้โรงหล่อสามารถผลิตเรือนปั๊มที่มีจำนวนขั้นต่างกันได้พร้อมกัน</li><li><strong>การจัดวางและตรวจสอบคอร์ในโรงหล่อ (Core Assembly &amp; Perpendicularity)</strong>: เนื่องจากชุดคอร์มีความซับซ้อนสูง (เช่น ปั๊ม 4 นิ้ว 12 ขั้น) คอร์ของ Volute แต่ละชุดต้องถูกประกอบให้ตั้งฉากกับแนวกึ่งกลางเพลาอย่างแม่นยำโดยใช้เกจเฉพาะทาง (Special Gauge) ตรวจสอบ เพื่อให้ชุดหมุนสามารถสวมลงในเรือนปั๊มได้โดยไม่ติดขัด</li><li><strong>การแก้ไขรอยต่อระหว่างฝาบนและฝาล่าง (Casing Mismatch)</strong>: ปัญหาช่องทางไหลระหว่างฝาบนและฝาล่างเหลื่อมกัน (Mismatch) ในแนวระนาบหรือแนวดิ่งเป็นเรื่องที่พบได้บ่อยและส่งผลเสียต่อสมรรถนะโดยตรง ต้องแก้ไขด้วยการตะไบแต่งด้วยมือโดยอ้างอิงจาก <strong>Template มาตรฐาน</strong> ซึ่งเป็นแม่แบบชุดเดียวกับที่โรงหล่อและฝ่ายกลึงใช้กำหนดตำแหน่งรูโบลต์</li><li><strong>การทดสอบสวมชุดหมุน (Volute Interference &amp; End Float Check)</strong>: เมื่อตกแต่งเรือนปั๊มเสร็จสิ้นตามข้อกำหนดคุณภาพแล้ว ต้องนำชุดหมุนที่ประกอบเสร็จสมบูรณ์มาวางลงในเรือนปั๊มเพื่อตรวจสอบการชนหรือเบียดกับผนัง Volute พร้อมตรวจวัดระยะ Total End Float ให้มีค่าไม่น้อยกว่า 1/2 นิ้ว (หรือ 1/4 นิ้วต่อด้าน) รวมถึงตรวจสอบว่าได้ติดตั้ง Splitters ที่ทางเข้าตาใบพัดครบทุกขั้น (โดยฝังที่แนว split หรือหล่อติดกับ casing hub rings) และ Volute สมมาตรรอบแนวแกนเพลา</li></ol>
+<h2 id="h-ภาพอธิบาย-13-หน้า">ภาพอธิบาย 13 หน้า</h2>
+<p>ภาพชุดนี้สรุปเนื้อหาบทความ «ออกแบบ Volute Casing ให้ Radial Load เหลือ 16% และหล่อง่ายขึ้น» ทีละหน้า — เปิดดูประกอบกับตัวเลขในตารางด้านบนได้เลย</p>
+<figure class="fig"><img src="img/volute-multistage-casing-design/p01.jpg" alt="ภาพอธิบายหน้า 1: ออกแบบ Volute Casing ให้ Radial Load เหลือ 16% และหล่อง่ายขึ้น" loading="lazy"><figcaption>ภาพอธิบายหน้า 1: ออกแบบ Volute Casing ให้ Radial Load เหลือ 16% และหล่อง่ายขึ้น</figcaption></figure>
+<figure class="fig"><img src="img/volute-multistage-casing-design/p02.jpg" alt="ภาพอธิบายหน้า 2: ออกแบบ Volute Casing ให้ Radial Load เหลือ 16% และหล่อง่ายขึ้น" loading="lazy"><figcaption>ภาพอธิบายหน้า 2: ออกแบบ Volute Casing ให้ Radial Load เหลือ 16% และหล่อง่ายขึ้น</figcaption></figure>
+<figure class="fig"><img src="img/volute-multistage-casing-design/p03.jpg" alt="ภาพอธิบายหน้า 3: ออกแบบ Volute Casing ให้ Radial Load เหลือ 16% และหล่อง่ายขึ้น" loading="lazy"><figcaption>ภาพอธิบายหน้า 3: ออกแบบ Volute Casing ให้ Radial Load เหลือ 16% และหล่อง่ายขึ้น</figcaption></figure>
+<figure class="fig"><img src="img/volute-multistage-casing-design/p04.jpg" alt="ภาพอธิบายหน้า 4: ออกแบบ Volute Casing ให้ Radial Load เหลือ 16% และหล่อง่ายขึ้น" loading="lazy"><figcaption>ภาพอธิบายหน้า 4: ออกแบบ Volute Casing ให้ Radial Load เหลือ 16% และหล่อง่ายขึ้น</figcaption></figure>
+<figure class="fig"><img src="img/volute-multistage-casing-design/p05.jpg" alt="ภาพอธิบายหน้า 5: ออกแบบ Volute Casing ให้ Radial Load เหลือ 16% และหล่อง่ายขึ้น" loading="lazy"><figcaption>ภาพอธิบายหน้า 5: ออกแบบ Volute Casing ให้ Radial Load เหลือ 16% และหล่อง่ายขึ้น</figcaption></figure>
+<figure class="fig"><img src="img/volute-multistage-casing-design/p06.jpg" alt="ภาพอธิบายหน้า 6: ออกแบบ Volute Casing ให้ Radial Load เหลือ 16% และหล่อง่ายขึ้น" loading="lazy"><figcaption>ภาพอธิบายหน้า 6: ออกแบบ Volute Casing ให้ Radial Load เหลือ 16% และหล่อง่ายขึ้น</figcaption></figure>
+<figure class="fig"><img src="img/volute-multistage-casing-design/p07.jpg" alt="ภาพอธิบายหน้า 7: ออกแบบ Volute Casing ให้ Radial Load เหลือ 16% และหล่อง่ายขึ้น" loading="lazy"><figcaption>ภาพอธิบายหน้า 7: ออกแบบ Volute Casing ให้ Radial Load เหลือ 16% และหล่อง่ายขึ้น</figcaption></figure>
+<figure class="fig"><img src="img/volute-multistage-casing-design/p08.jpg" alt="ภาพอธิบายหน้า 8: ออกแบบ Volute Casing ให้ Radial Load เหลือ 16% และหล่อง่ายขึ้น" loading="lazy"><figcaption>ภาพอธิบายหน้า 8: ออกแบบ Volute Casing ให้ Radial Load เหลือ 16% และหล่อง่ายขึ้น</figcaption></figure>
+<figure class="fig"><img src="img/volute-multistage-casing-design/p09.jpg" alt="ภาพอธิบายหน้า 9: ออกแบบ Volute Casing ให้ Radial Load เหลือ 16% และหล่อง่ายขึ้น" loading="lazy"><figcaption>ภาพอธิบายหน้า 9: ออกแบบ Volute Casing ให้ Radial Load เหลือ 16% และหล่อง่ายขึ้น</figcaption></figure>
+<figure class="fig"><img src="img/volute-multistage-casing-design/p10.jpg" alt="ภาพอธิบายหน้า 10: ออกแบบ Volute Casing ให้ Radial Load เหลือ 16% และหล่อง่ายขึ้น" loading="lazy"><figcaption>ภาพอธิบายหน้า 10: ออกแบบ Volute Casing ให้ Radial Load เหลือ 16% และหล่อง่ายขึ้น</figcaption></figure>
+<figure class="fig"><img src="img/volute-multistage-casing-design/p11.jpg" alt="ภาพอธิบายหน้า 11: ออกแบบ Volute Casing ให้ Radial Load เหลือ 16% และหล่อง่ายขึ้น" loading="lazy"><figcaption>ภาพอธิบายหน้า 11: ออกแบบ Volute Casing ให้ Radial Load เหลือ 16% และหล่อง่ายขึ้น</figcaption></figure>
+<figure class="fig"><img src="img/volute-multistage-casing-design/p12.jpg" alt="ภาพอธิบายหน้า 12: ออกแบบ Volute Casing ให้ Radial Load เหลือ 16% และหล่อง่ายขึ้น" loading="lazy"><figcaption>ภาพอธิบายหน้า 12: ออกแบบ Volute Casing ให้ Radial Load เหลือ 16% และหล่อง่ายขึ้น</figcaption></figure>
+<figure class="fig"><img src="img/volute-multistage-casing-design/p13.jpg" alt="ภาพอธิบายหน้า 13: ออกแบบ Volute Casing ให้ Radial Load เหลือ 16% และหล่อง่ายขึ้น" loading="lazy"><figcaption>ภาพอธิบายหน้า 13: ออกแบบ Volute Casing ให้ Radial Load เหลือ 16% และหล่อง่ายขึ้น</figcaption></figure>
+<h2 id="h-คำถามที่พบบ่อย">คำถามที่พบบ่อย</h2>
+<h3>Double-Volute ช่วยลด Radial Load ได้มากน้อยเพียงใดเมื่อเทียบกับ Single-Volute?</h3>
+<p>เรือนปั๊มแบบ Double-Volute ช่วยลดแรงในแนวรัศมีลงเหลือประมาณ 16% ของ Single-Volute และหากใช้ Partial Splitter แบบสั้นจะลดลงได้ถึงระดับประมาณ 33% ของ Single-Volute ตามข้อมูลมาตรฐาน ANSI ในบทที่ 15 นอกจากนี้การออกแบบสมัยใหม่ยังขยายพื้นที่ด้านหลัง Splitter อย่างต่อเนื่องจนพื้นที่เท่ากันทั้งสองด้านของครีบแบ่ง</p>
+<h3>Rectangular Double Volute เหมาะกับปั๊มลักษณะใด?</h3>
+<p>Rectangular Double Volute เหมาะกับปั๊มขนาดเล็กทั้งแบบ Single-Stage และ Multi-Stage ที่มีอัตราไหลต่ำ 500–600 GPM หรือมี Specific Speed ต่ำถึงปานกลางที่ Ns &lt; 1,100 หน้าตัดเป็นทรงสี่เหลี่ยมผืนผ้าโดยใช้พื้นที่ Throat Area เท่ากับแบบมาตรฐานและยึดหลัก Constant Velocity ข้อดีคือช่วยลดต้นทุนแม่พิมพ์และเวลาการผลิตได้มาก โดยความสูญเสียทางชลศาสตร์ในช่วงความเร็วจำเพาะดังกล่าวยังต่ำมากจนไม่มีนัยสำคัญ</p>
+<h3>Universal Volute Sections ช่วยออกแบบหน้าตัด Volute อย่างไร?</h3>
+<p>Universal Volute Sections เป็นชุดแบบมาตรฐานที่วางแบบไว้ล่วงหน้าบนพื้นที่ Throat Area มาตรฐานขนาด 10 ตารางนิ้ว จากนั้นนำมาคูณปรับสเกล (Factoring) ให้ตรงกับขนาดคอคอดที่ต้องการได้อย่างรวดเร็ว แนวทางนี้ช่วยลดขั้นตอนการลองผิดลองถูกในการร่างหน้าตัด Volute เพราะเมื่อปรับสเกลเข้าสู่พื้นที่คอคอดมาตรฐานเดียวกันแล้วรูปทรงจะมีลักษณะใกล้เคียงกันมาก</p>
+<figure class="poster"><a href="img/volute-multistage-casing-design.jpg" target="_blank" rel="noopener"><img src="img/volute-multistage-casing-design.jpg" alt="โปสเตอร์สรุป: ออกแบบ Volute Casing ให้ Radial Load เหลือ 16% และหล่อง่ายขึ้น" loading="lazy"></a><figcaption>โปสเตอร์สรุปบทความ — คลิกเพื่อเปิดรูปเต็ม</figcaption></figure>
+<!-- /prose -->
+<div class="authorbox">
+<div class="av">ป</div>
+<div>
+<h4>ปฏิภาณ สุขเสงี่ยม</h4>
+<p>Product Manager — EPS, Siamraj Public Company Limited — เขียนจากงานเลือกปั๊มและแก้ปัญหาหน้างานจริง</p>
+</div></div>
+<div class="cta-art">
+<h3>ให้ทีมวิศวกรช่วยตรวจระบบคุณไหม</h3>
+<p>ส่งข้อมูลท่อดูด ระดับน้ำ และอัตราการไหลมาให้ทีมวิศวกร FlowCore ตรวจ NPSH กับจุดทำงานให้ — ตอบกลับภายในวันทำการ</p>
+<a class="btn-art" href="../index.html#contact">ขอใบเสนอราคา</a>
+<a class="alt" href="../selector.html">ลองเลือกปั๊มเอง</a>
+</div>
+<div class="tags"><span>Volute Casing</span><span>Multi-Stage Casing</span><span>Radial Load</span><span>Throat Area</span><span>Double-Volute</span><span>Universal Volute Section</span><span>Pump Casting</span><span>เลือกปั๊ม &amp; Hydraulics</span></div>
+</article>
+<aside class="toc"><b>ในบทความนี้</b><a href="#h-1-ประเภทของ-volute-casing-สมดุลระหว่างประสิทธิภาพชลศาสตร์-แร">1. ประเภทของ Volute Casing: สมดุลระหว่างประสิทธิภาพชลศาสตร์ แรงแนวรัศมี และความยากในการหล่อ</a><a href="#h-2-การควบคุม-radial-load-และข้อกำหนดด้านการผลิตในโรงหล่อ">2. การควบคุม Radial Load และข้อกำหนดด้านการผลิตในโรงหล่อ</a><a href="#h-3-สถาปัตยกรรม-multi-stage-casing-แบบ-horizontally-split-และ-">3. สถาปัตยกรรม Multi-Stage Casing แบบ Horizontally Split และ Opposed Impellers</a><a href="#h-4-การออกแบบ-crossover-การแยกการ-diffusion-ออกจากการเปลี่ยนทิ">4. การออกแบบ Crossover: การแยกการ Diffusion ออกจากการเปลี่ยนทิศทางไหล</a><a href="#h-5-แนวทางปฏิบัติในการสร้างแบบหล่อ-pattern-และการควบคุมคุณภาพก">5. แนวทางปฏิบัติในการสร้างแบบหล่อ (Pattern) และการควบคุมคุณภาพการประกอบ</a><a href="#h-ภาพอธิบาย-13-หน้า">ภาพอธิบาย 13 หน้า</a><a href="#h-คำถามที่พบบ่อย">คำถามที่พบบ่อย</a><div class="peers"><b>บทความในหมวดเดียวกัน</b><a href="pump-operating-efficiency.html">เพิ่มประสิทธิภาพปั๊มทั้งระบบ: จุดที่เสียไฟจริงและวิธีดึงกลับ</a><a href="hydraulic-selection-reliability.html">เลือกคุณสมบัติทางชลศาสตร์เพื่อยืดอายุปั๊ม: BEP, NPSH และสภาวะวิกฤต</a><a href="pump-system-lcc.html">LCC ของระบบปั๊ม: ทำไมปั๊มราคาถูกถึงแพงที่สุดเมื่อคิดทั้งอายุ</a><a href="pump-system-analysis-selection.html">วิเคราะห์ระบบท่อ 4 องค์ประกอบ ก่อนเลือก Centrifugal Pump ให้ตรง 7 ปัจจัย</a></div></aside>
+</div>
+<section class="related"><div class="wrap"><h2>บทความที่เกี่ยวข้อง</h2><div class="rel-grid"><a class="relcard" href="double-suction-side-suction-design.html"><span>เลือกปั๊ม &amp; Hydraulics</span><b>ออกแบบ Side-Suction Passage ปั๊ม Double-Suction ให้ NPSHR ต่ำ รับ 700–1,000 GPM</b></a><a class="relcard" href="impeller-design-performance-chart.html"><span>เลือกปั๊ม &amp; Hydraulics</span><b>ออกแบบ Impeller สู่ Performance Chart ครอบคลุม Ns 400–3,600</b></a><a class="relcard" href="high-speed-pumps-inducer.html"><span>เลือกปั๊ม &amp; Hydraulics</span><b>ปั๊มความเร็วรอบสูง Partial Emission: มุมกรวย 10° กับ Inducer ลด NPSHR อย่างไร</b></a></div></div></section>
+
+<footer>
+  <div class="wrap">
+    <div class="fbottom" style="border-top:1px solid var(--line);margin-top:40px;padding:22px 0;font-size:13px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px">
+      <span>© 2026 Siamraj Public Company Limited · FlowCore</span>
+      <span>ตัวเลขเส้นโค้งอ้างอิงจากผลทดสอบผู้ผลิต · ควรยืนยันด้วยโปรแกรมเลือกปั๊ม</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

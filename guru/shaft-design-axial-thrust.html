@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ออกแบบ Shaft ปั๊มหอยโข่ง: 16 เช็กลิสต์คุม Axial Thrust ไม่ให้เพลาล้า | Pump Guru — FlowCore</title>
+<meta name="description" content="สรุปหลักออกแบบ Shaft ปั๊มหอยโข่งจากบทที่ 16: เพลารับ 4 ภาระหลัก (Tension, Compression, Bending, Torsion) จึงต้องคุม Fatigue, Shaft Deflection, Key Stress และ Rotor Dynamics พร้อมจัดการ Axial Thrust ด้วย Balancing Disk เพื่อให้ Rotor ทนรอบหมุนและลดความเสียหายซ้ำซาก">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+<style>
+.art-hero{padding:44px 0 8px;background:linear-gradient(180deg,#F4F7F9 0%,#fff 100%);border-bottom:1px solid var(--line)}
+.art-hero .eyebrow{display:inline-block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--aqua);font-weight:600;margin-bottom:12px}
+.art-hero h1{font-size:clamp(26px,3.4vw,40px);line-height:1.28;max-width:900px;color:var(--navy)}
+.art-meta{display:flex;flex-wrap:wrap;gap:18px;margin-top:18px;font-size:13px;color:var(--muted)}
+.art-meta .pill{background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-weight:600;color:var(--navy)}
+.crumb{font-size:13px;color:var(--muted);padding:16px 0 0}
+.crumb a{color:var(--blue)}
+.art-wrap{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:48px;padding:36px 0 64px;align-items:start}
+@media(max-width:900px){.art-wrap{grid-template-columns:1fr;gap:24px} aside.toc{display:none}}
+article.prose{min-width:0;max-width:760px;font-size:16.5px}
+article.prose h2{margin:38px 0 14px;font-size:clamp(20px,2.2vw,26px);line-height:1.35;color:var(--navy);scroll-margin-top:90px}
+article.prose h3{margin:26px 0 10px;font-size:18px;color:var(--navy)}
+article.prose p{margin:0 0 16px}
+article.prose>p:first-of-type{font-size:17.5px;background:#F4F7F9;border-left:3px solid var(--aqua);padding:16px 20px;border-radius:0 4px 4px 0}
+article.prose ul,article.prose ol{margin:0 0 18px 22px}
+article.prose li{margin-bottom:8px}
+article.prose blockquote{margin:0 0 18px;padding:12px 18px;border-left:3px solid var(--blue-brand);background:#F4F7F9;color:#33475a}
+article.prose code{font-family:"IBM Plex Mono",monospace;font-size:.92em;background:#EEF3F7;padding:1px 6px;border-radius:3px}
+article.prose pre{background:#0F2233;color:#E8F0F6;padding:16px;border-radius:5px;overflow-x:auto;margin:0 0 18px}
+article.prose pre code{background:none;color:inherit;padding:0}
+.tblwrap{overflow-x:auto;max-width:100%;margin:0 0 22px;border:1px solid var(--line);border-radius:5px}
+article.prose table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:420px}
+article.prose th{background:var(--navy);color:#fff;text-align:left;padding:10px 14px;font-weight:600}
+article.prose td{padding:9px 14px;border-top:1px solid var(--line)}
+article.prose tbody tr:nth-child(even){background:#FAFCFD}
+aside.toc{position:sticky;top:96px;font-size:13.5px;border-left:1px solid var(--line);padding-left:18px}
+aside.toc b{display:block;margin-bottom:10px;color:var(--navy);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+aside.toc a{display:block;padding:5px 0;color:var(--muted);line-height:1.45;border-left:2px solid transparent;padding-left:10px;margin-left:-12px}
+aside.toc a:hover{color:var(--blue);border-left-color:var(--aqua)}
+.authorbox{margin:40px 0 0;padding:20px;border:1px solid var(--line);border-radius:6px;background:#fff;display:flex;gap:16px;align-items:flex-start}
+.authorbox .av{flex:0 0 52px;height:52px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:18px}
+.authorbox h4{font-size:15px;color:var(--navy);margin-bottom:4px}
+.authorbox p{font-size:13.5px;color:var(--muted);margin:0}
+.cta-art{margin:36px 0 0;padding:26px;border-radius:6px;background:var(--navy);color:#fff}
+.cta-art h3{color:#fff;margin:0 0 8px;font-size:20px}
+.cta-art p{color:#C9D6E2;font-size:14.5px;margin:0 0 16px}
+.cta-art .btn-art{display:inline-flex;align-items:center;height:42px;padding:0 20px;border-radius:4px;background:var(--aqua);color:#fff;font-weight:600;font-size:14.5px;margin-right:10px}
+.cta-art a.alt{color:#fff;text-decoration:underline;font-size:14.5px}
+.tags{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-size:12.5px;background:#EEF3F7;color:#33475a;border-radius:999px;padding:4px 12px}
+.art-band{background:#EEF3F7;border-bottom:1px solid var(--line);overflow:hidden}
+.art-band img{display:block;width:100%;height:clamp(190px,26vw,360px);object-fit:cover;object-position:center 18%}
+.poster{margin:40px 0 0;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fff}
+.poster img{display:block;width:100%;height:auto}
+.poster figcaption{font-size:13px;color:var(--muted);padding:10px 14px;border-top:1px solid var(--line);background:#FAFCFD}
+.fig{margin:0 0 22px}
+.fig img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:5px}
+.fig figcaption{font-size:13px;color:var(--muted);padding-top:8px}
+.peers{margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+.peers b{display:block;margin-bottom:8px;color:var(--navy);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.peers a{display:block;padding:4px 0;color:var(--muted);font-size:13px;line-height:1.45}
+.peers a:hover{color:var(--blue)}
+.related{padding:26px 0 10px;border-top:1px solid var(--line)}
+.related h2{font-size:clamp(19px,2.2vw,24px);color:var(--navy);margin:28px 0 16px}
+.rel-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.relcard{display:block;border:1px solid var(--line);border-radius:6px;background:#fff;padding:16px 18px;transition:border-color .18s,box-shadow .18s}
+.relcard span{display:block;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--aqua);font-weight:600;margin-bottom:6px}
+.relcard b{display:block;font-size:15px;line-height:1.45;color:var(--navy);font-weight:600}
+.relcard:hover{border-color:var(--blue-brand);box-shadow:0 6px 20px rgba(16,28,46,.08)}
+@media(max-width:640px){.rel-grid{grid-template-columns:1fr}}
+</style>
+<!-- calc-assets -->
+<!-- ai-layer:start (generated by scripts/build_ai_layer.py) -->
+<!-- AI/LLM layer: llms.txt · llms-full.txt · md/ · JSON-LD -->
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta name="author" content="Siamraj Public Company Limited">
+<link rel="alternate" type="text/markdown" href="../md/guru/shaft-design-axial-thrust.md">
+<link rel="canonical" href="https://www.flowcore-waterpump.com/guru/shaft-design-axial-thrust.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="FlowCore — Siamraj PLC">
+<meta property="og:title" content="ออกแบบ Shaft ปั๊มหอยโข่ง: 16 เช็กลิสต์คุม Axial Thrust ไม่ให้เพลาล้า | Pump Guru — FlowCore">
+<meta property="og:description" content="สรุปหลักออกแบบ Shaft ปั๊มหอยโข่งจากบทที่ 16: เพลารับ 4 ภาระหลัก (Tension, Compression, Bending, Torsion) จึงต้องคุม Fatigue, Shaft Deflection, Key Stress และ Rotor Dynamics พร้อมจัดการ Axial Thrust ด้วย Balancing Disk เพื่อให้ Rotor ทนรอบหมุนและลดความเสียหายซ้ำซาก">
+<meta property="og:url" content="https://www.flowcore-waterpump.com/guru/shaft-design-axial-thrust.html">
+<meta property="og:image" content="https://www.flowcore-waterpump.com/guru/img/shaft-design-axial-thrust.jpg">
+<meta name="twitter:image" content="https://www.flowcore-waterpump.com/guru/img/shaft-design-axial-thrust.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ออกแบบ Shaft ปั๊มหอยโข่ง: 16 เช็กลิสต์คุม Axial Thrust ไม่ให้เพลาล้า | Pump Guru — FlowCore">
+<meta name="twitter:description" content="สรุปหลักออกแบบ Shaft ปั๊มหอยโข่งจากบทที่ 16: เพลารับ 4 ภาระหลัก (Tension, Compression, Bending, Torsion) จึงต้องคุม Fatigue, Shaft Deflection, Key Stress และ Rotor Dynamics พร้อมจัดการ Axial Thrust ด้วย Balancing Disk เพื่อให้ Rotor ทนรอบหมุนและลดความเสียหายซ้ำซาก">
+<link rel="alternate" type="application/rss+xml" title="Pump Guru — FlowCore" href="https://www.flowcore-waterpump.com/feed.xml">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://www.flowcore-waterpump.com/#organization",
+   "name": "Siamraj Public Company Limited",
+   "alternateName": "FlowCore",
+   "email": "pump@siamrajplc.com",
+   "telephone": "02 743 5010",
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "289/9 Moo 10, Old Rain Way Road, Samrong, Phrapradaeng, Samutprakarn 10130",
+    "addressLocality": "Samut Prakan",
+    "addressCountry": "TH"
+   },
+   "contactPoint": {
+    "@type": "ContactPoint",
+    "telephone": "+66 2743 5010",
+    "contactType": "customer service",
+    "areaServed": "TH",
+    "availableLanguage": [
+     "th",
+     "en"
+    ]
+   },
+   "sameAs": [
+    "https://www.siamrajpump.com/",
+    "https://www.siamrajplc.com/",
+    "https://line.me/R/ti/p/@922hjfkh"
+   ],
+   "url": "https://www.flowcore-waterpump.com/"
+  },
+  {
+   "@type": "BlogPosting",
+   "headline": "ออกแบบ Shaft ปั๊มหอยโข่ง: 16 เช็กลิสต์คุม Axial Thrust ไม่ให้เพลาล้า",
+   "description": "สรุปหลักออกแบบ Shaft ปั๊มหอยโข่งจากบทที่ 16: เพลารับ 4 ภาระหลัก (Tension, Compression, Bending, Torsion) จึงต้องคุม Fatigue, Shaft Deflection, Key Stress และ Rotor Dynamics พร้อมจัดการ Axial Thrust ด้วย Balancing Disk เพื่อให้ Rotor ทนรอบหมุนและลดความเสียหายซ้ำซาก",
+   "inLanguage": "th-TH",
+   "datePublished": "2026-12-19",
+   "dateModified": "2026-12-19",
+   "author": {
+    "@type": "Person",
+    "name": "ปฏิภาณ สุขเสงี่ยม",
+    "jobTitle": "Product Manager — EPS, Siamraj Public Company Limited",
+    "worksFor": {
+     "@id": "https://www.flowcore-waterpump.com/#organization"
+    }
+   },
+   "publisher": {
+    "@id": "https://www.flowcore-waterpump.com/#organization"
+   },
+   "articleSection": "มาตรฐาน วัสดุ & ซีล",
+   "keywords": "ออกแบบ Shaft ปั๊มหอยโข่งให้รับ Axial Thrust ได้อย่างไร",
+   "isPartOf": {
+    "@id": "https://www.flowcore-waterpump.com/guru/#blog"
+   },
+   "audience": {
+    "@type": "Audience",
+    "audienceType": "Thai engineers and maintenance technicians",
+    "geographicArea": {
+     "@type": "Country",
+     "name": "Thailand"
+    }
+   },
+   "about": [
+    {
+     "@type": "Thing",
+     "name": "Centrifugal pump"
+    },
+    {
+     "@type": "Thing",
+     "name": "Net positive suction head"
+    }
+   ],
+   "image": [
+    "https://www.flowcore-waterpump.com/guru/img/shaft-design-axial-thrust.jpg"
+   ],
+   "@id": "https://www.flowcore-waterpump.com/guru/shaft-design-axial-thrust.html#article",
+   "url": "https://www.flowcore-waterpump.com/guru/shaft-design-axial-thrust.html",
+   "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://www.flowcore-waterpump.com/guru/shaft-design-axial-thrust.html"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "inLanguage": "th-TH",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "ทำไมเพลาปั๊มจึงมักเสียหายจากความล้า แม้แรงบิดสูงสุดยังไม่เกินค่าที่ออกแบบไว้?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "เพราะเพลาระหว่างทำงานรับแรงดึง แรงอัด แรงดัด และแรงบิดที่เปลี่ยนแปลงเป็นวัฏจักร บทที่ 16 จึงระบุว่าความเสียหายจริงของเพลาเกือบทั้งหมดเป็นความเสียหายจากความล้า ดังนั้นข้อพิจารณาอันดับแรกคือจำกัดความเค้นให้พอเพียงต่ออายุการใช้งานด้านความล้า แม้วิธีพื้นฐานจะจำกัดความเค้นบิดสูงสุดไว้ที่ 4,000 ถึง 8,500 psi ก็ยังต้องประเมินความล้าเพิ่มเมื่อภาระรวมและจำนวนวัฏจักรสำคัญ"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "วิธีกำหนดขนาดเพลาจากความเค้นบิดสูงสุดมีข้อจำกัดอะไร และใช้ค่าความเค้นจำกัดในช่วงใด?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "วิธีนี้ใช้เพียงความเค้นบิดจากการส่งถ่ายกำลังของเครื่องต้นกำลัง โดยไม่คำนึงถึงตัวประกอบความเข้มข้นของความเค้น ความเค้นรวมจากแรงแนวรัศมีและแนวแกน หรือความเค้นชั่วครู่ขณะเริ่มเดินและสภาวะนอกจุดออกแบบ ค่าความเค้นจำกัดเชิงกึ่งประจักษ์โดยทั่วไปอยู่ในช่วง 4,000 ถึง 8,500 psi ขึ้นอยู่กับวัสดุเพลา อุณหภูมิ รูปทรงร่องลิ่ม การเปลี่ยนขนาดเส้นผ่านศูนย์กลาง และประเภทงาน"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "ตัวอย่างในบทที่ 16 แสดงการคำนวณขนาดเพลาปั๊ม 4 ใบพัดอย่างไร?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "ตัวอย่างปั๊ม 4 ใบพัดที่ 3,560 RPM มีกำลังม้าสูงสุดที่ปลายกราฟ 850 bhp ใช้วัสดุเหล็ก 4140 ที่ค่าความเค้นจำกัด 6,500 psi ผลการคำนวณเมื่อปัดขึ้นเป็นขั้นละ 1/8 in. ได้เส้นผ่านศูนย์กลางเพลาที่ข้อต่อ 2.375 in. นอกจากนี้ยังมีตัวอย่างปั๊ม 2 ใบพัดที่เพลาข้อต่อ 2-5/8 in. กำลังม้าสูงสุด 900 hp ที่ 3,560 RPM และค่าจำกัด 7,000 psi ซึ่งใช้กฎความคล้ายประเมินความเร็วรอบสูงสุด"
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://www.flowcore-waterpump.com/index.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Pump Guru — ออกแบบ Shaft ปั๊มหอยโข่ง: 16 เช็กลิสต์คุม Axial Thrust ไม่ให้เพลาล้า",
+     "item": "https://www.flowcore-waterpump.com/guru/shaft-design-axial-thrust.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<!-- ai-layer:end -->
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="../index.html"><img src="../flowcore-logo.png" alt="FlowCore"></a>
+    <nav class="nav-links">
+      <a href="../index.html#products">ผลิตภัณฑ์</a>
+      <a href="../selector.html">โปรแกรมเลือกปั๊ม</a>
+      <a href="../tdh.html">คำนวณ TDH</a>
+      <a href="index.html">Pump Guru</a>
+      <a href="calculators.html">เครื่องมือคำนวณ</a>
+      <a href="../index.html#contact">ติดต่อ</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-ghost" href="../index.html#contact">ขอใบเสนอราคา</a>
+      <a class="btn btn-primary" href="../selector.html">เลือกปั๊ม</a>
+    </div>
+  </div>
+</header>
+
+<div class="art-hero"><div class="wrap">
+<div class="crumb"><a href="../index.html">หน้าแรก</a> › <a href="index.html">Pump Guru</a> › <a href="index.html#c-standard">มาตรฐาน วัสดุ &amp; ซีล</a></div>
+<span class="eyebrow" style="margin-top:18px">มาตรฐาน วัสดุ &amp; ซีล</span>
+<h1>ออกแบบ Shaft ปั๊มหอยโข่ง: 16 เช็กลิสต์คุม Axial Thrust ไม่ให้เพลาล้า</h1>
+<div class="art-meta">
+<span class="pill">มาตรฐาน วัสดุ &amp; ซีล</span>
+<span>อ่านประมาณ 38 นาที</span>
+<span>โดย ปฏิภาณ สุขเสงี่ยม</span>
+<span>ปรับปรุง 2026-12-19</span>
+</div>
+</div></div>
+
+<div class="wrap art-wrap">
+<article class="prose">
+<p>ชุดโรเตอร์ของปั๊มหอยโข่ง (Pump Rotor Assembly) ประกอบด้วยเพลา (Shaft) ใบพัด (Impellers) ปลอกเพลา (Sleeves) ตลับลูกปืนหรือผิวรองรับแบริ่ง จานสมดุลแรง (Balancing Disks) น็อตยึดเพลา และซีลกันรั่ว ซึ่งทั้งหมดหมุนร่วมกันเป็นหน่วยเดียว โดยมีเพลาเป็นชิ้นส่วนหลักที่ทำหน้าที่ส่งถ่ายพลังงานจากเครื่องต้นกำลัง (Driver) ไปยังใบพัดและส่งต่อให้ของเหลวที่ถูกสูบ บทที่ 16 ของหนังสือ <em>Centrifugal Pumps: Design and Application</em> ชี้ให้เห็นว่าการออกแบบเพลาไม่ได้จบลงเพียงการคำนวณความแข็งแรงต่อแรงบิด แต่เป็นโจทย์ทางกลศาสตร์ที่ต้องประเมินร่วมกันทั้งความล้า การโก่งตัว ความเค้นของลิ่ม และแรงตามแนวแกน (Axial Thrust) เพื่อให้ชุดโรเตอร์ทำงานได้อย่างเชื่อถือได้ตลอดอายุการใช้งาน</p>
+<hr>
+<h2 id="h-1-ภาพรวมภาระทางกลและเกณฑ์ความเสียหายของเพลาปั๊ม">1. ภาพรวมภาระทางกลและเกณฑ์ความเสียหายของเพลาปั๊ม</h2>
+<p>ระหว่างการทำงาน เพลาปั๊มต้องรับภาระผสมผสานทั้งแรงดึง (Tension) แรงอัด (Compression) แรงดัด (Bending) และแรงบิด (Torsion) เนื่องจากภาระเหล่านี้มีลักษณะเปลี่ยนแปลงเป็นวัฏจักร (Cyclic) ความเสียหายของเพลาที่เกิดขึ้นจริงจึงเกือบทั้งหมดเป็น <strong>ความเสียหายจากความล้า (Fatigue Failure)</strong> ด้วยเหตุนี้ ข้อพิจารณาอันดับแรกในการกำหนดขนาดเพลาคือการจำกัดระดับความเค้นให้อยู่ในขอบเขตที่ให้อายุการใช้งานด้านความล้าอย่างเพียงพอ</p>
+<p>ความละเอียดของการวิเคราะห์ความเค้นขึ้นอยู่กับลักษณะการใช้งานของปั๊ม ตั้งแต่การประเมินความเค้นเฉือนจากแรงบิดอย่างง่าย ณ จุดที่เส้นผ่านศูนย์กลางเพลาเล็กที่สุด ไปจนถึงการวิเคราะห์ความล้าแบบครอบคลุมที่พิจารณาภาระรวม จำนวนวัฏจักร และตัวประกอบความเข้มข้นของความเค้น (Stress Concentration Factors) นอกจากนี้ นักออกแบบยังต้องประเมินปัจจัยสำคัญอื่นร่วมด้วย ได้แก่</p>
+<ul><li><strong>การโก่งตัวของเพลา (Shaft Deflection)</strong> เพื่อป้องกันการเสียดสีและการติดตาย (Galling) ของชิ้นส่วนที่หมุนผ่านช่องแคบอย่างแหวนกันสึก (Wear Rings) และปลอกเพลา (Sleeves)</li><li><strong>ความเค้นของลิ่ม (Key Stress)</strong> ณ จุดส่งถ่ายแรงบิดระหว่างเพลา ข้อต่อ (Coupling) และใบพัด</li><li><strong>พิกัดความเผื่อการสวมอัด (Fits for Mounted Components)</strong> เพื่อให้ชิ้นส่วนบนโรเตอร์ยึดแน่นและไม่เกิดการรั่วซึมหรือการกัดเซาะ</li><li><strong>พลศาสตร์ของโรเตอร์ (Rotor Dynamics)</strong> เพื่อหลีกเลี่ยงความเร็ววิกฤต (Critical Speeds) และการสั่นสะเทือนรุนแรง</li></ul>
+<p>เครื่องมือที่ใช้ในการวิเคราะห์มีตั้งแต่การคำนวณด้วยมือเบื้องต้นไปจนถึงโปรแกรมไฟไนต์เอลิเมนต์ (Finite Element Computer Programs) ซึ่งในงานวิกฤตสูงจำเป็นต้องผ่านการวิเคราะห์เชิงลึกก่อนสรุปแบบขั้นสุดท้าย</p>
+<hr>
+<h2 id="h-2-การกำหนดขนาดเพลาจากความเค้นบิดสูงสุด-shaft-sizing-based-on">2. การกำหนดขนาดเพลาจากความเค้นบิดสูงสุด (Shaft Sizing Based on Peak Torsional Stress)</h2>
+<p>วิธีพื้นฐานที่สะดวกและรวดเร็วที่สุดในการกำหนดขนาดเพลาเริ่มต้น คือการจำกัดความเค้นบิดสูงสุด (Peak Torsional Stress) ให้อยู่ไม่เกินค่าจำกัดเชิงกึ่งประจักษ์ (Semi-Empirical Limiting Stress) วิธีการนี้ใช้เพียงค่าความเค้นบิดจากการส่งถ่ายกำลังของเครื่องต้นกำลัง โดยไม่คำนวณผลของตัวประกอบความเข้มข้นของความเค้น ความเค้นรวมจากแรงแนวรัศมีและแนวแกน หรือความเค้นชั่วครู่ขณะเริ่มเดินเครื่องและสภาวะนอกจุดออกแบบ (Off-Design Conditions)</p>
+<p>เนื่องจากวิธีนี้พิจารณาภาระเพียงชนิดเดียว ค่าความเค้นจำกัดจึงถูกกำหนดไว้ต่ำเป็นพิเศษ โดยทั่วไปอยู่ในช่วง <strong><code>4,000 psi</code> ถึง <code>8,500 psi</code></strong> ขึ้นอยู่กับวัสดุเพลา อุณหภูมิใช้งาน การควบคุมรูปทรงของร่องลิ่ม (Keyway Geometry) การเปลี่ยนผ่านขนาดเส้นผ่านศูนย์กลาง (Diameter Transitions) และประเภทของงาน (หมายเหตุ: สมการที่ 16-1 สำหรับคำนวณความเค้นบิดสูงสุดในเอกสารต้นฉบับถูกฝังเป็นภาพ จึงไม่สามารถดึงรูปสมการเชิงสัญลักษณ์ออกมาแสดงโดยตรงได้ แต่ตัวแปรและขั้นตอนการประยุกต์ใช้ปรากฏครบถ้วนในส่วนสัญลักษณ์และตัวอย่างคำนวณ) ทั้งนี้ นักออกแบบต้องคำนึงถึงข้อแลกเปลี่ยนเชิงไฮดรอลิกด้วย ดังที่บทที่ 2 ระบุว่าในปั๊มหลายใบพัดที่มีจำนวนมากกว่า 6 ขั้น หรือหมุนที่ความเร็วสูงกว่า <code>3,560 RPM</code> ความต้องการกำลังม้าที่สูงขึ้นอาจบังคับให้ต้องขยายขนาดเส้นผ่านศูนย์กลางเพลา ซึ่งจะส่งผลลบต่อสมรรถนะและทำให้ประสิทธิภาพ (Efficiency) ของปั๊มลดลง</p>
+<p>การกำหนดตำแหน่งหน้าตัดวิกฤตและภาระแรงบิดสำหรับการคำนวณต้องยึดหลักปฏิบัติทางวิศวกรรมอย่างเคร่งครัด ดังสรุปในตารางต่อไปนี้</p>
+<div class="tblwrap"><table><thead><tr><th>ประเด็นการออกแบบ</th><th>แนวทางปฏิบัติและข้อกำหนดจากบทที่ 16</th></tr></thead><tbody><tr><td><strong>การคำนวณแรงบิด (<code>T</code>)</strong></td><td>คำนวณจากกำลังม้าใช้งานสูงสุดที่คาดการณ์ไว้ (Maximum Anticipated Operating Horsepower) เช่น กำลังม้าที่ปลายกราฟ (End of the Curve)</td></tr><tr><td><strong>ข้อควรระวังสำหรับของเหลวความถ่วงจำเพาะต่ำ</strong></td><td>ปั๊มที่สูบของเหลวความถ่วงจำเพาะต่ำ (Low Specific Gravity) เมื่อนำไปทดสอบสมรรถนะในโรงงานด้วยน้ำ (Shop Performance Testing) อาจเกิดภาระเกินพิกัดเพลา (Overloading) จึงอาจต้องทดสอบที่ความเร็วรอบลดลง</td></tr><tr><td><strong>ตำแหน่งเส้นผ่านศูนย์กลางวิกฤต (ปั๊มทั่วไป)</strong></td><td>เพลาส่วนใหญ่จะมีขนาดโตขึ้นเข้าหาช่วงกลางเพลาเพื่อรองรับการสวมใบพัด ดังนั้น <strong>เส้นผ่านศูนย์กลางที่ข้อต่อ (Coupling Diameter)</strong> จึงมักเป็นส่วนที่เล็กที่สุดที่รับแรงบิด</td></tr><tr><td><strong>ตำแหน่งเส้นผ่านศูนย์กลางวิกฤต (Single-Stage Overhung)</strong></td><td>ในปั๊มแบบ Overhung ใบพัดเดี่ยว เส้นผ่านศูนย์กลางที่เล็กที่สุดมักอยู่ <strong>ใต้ใบพัด (Under the Impeller)</strong> จึงต้องใช้ขนาด ณ จุดนี้ในการคำนวณความเค้น</td></tr><tr><td><strong>การควบคุมร่องบากและร่องแหวน (Reliefs &amp; Grooves)</strong></td><td>ร่องบากและร่องแหวนทั้งหมดบนเพลาต้องมีขนาดเส้นผ่านศูนย์กลาง <strong>ไม่เล็กกว่า</strong> เส้นผ่านศูนย์กลางวิกฤตที่ใช้อ้างอิง</td></tr></tbody></table></div>
+<p>ตัวอย่างการประยุกต์ใช้ในบทที่ 16 แสดงให้เห็นสองกรณีหลัก กรณีแรกคือการหาขนาดเพลาต่ำสุดที่ข้อต่อของปั๊ม 4 ใบพัด (4-stage) ที่ความเร็วรอบ <code>3,560 RPM</code> ซึ่งมีกำลังม้าสูงสุดที่ปลายกราฟ <code>850 bhp</code> โดยใช้วัสดุเหล็ก 4140 ที่ค่าความเค้นจำกัด <code>6,500 psi</code> ผลลัพธ์จากการคำนวณเมื่อปัดขึ้นเป็นขั้นละ <code>1/8 in.</code> จะได้เส้นผ่านศูนย์กลางเพลาที่ข้อต่อเท่ากับ <strong><code>2.375 in.</code></strong> ส่วนกรณีที่สองเป็นการย้อนกลับเพื่อหาความเร็วรอบใช้งานสูงสุดของปั๊ม 2 ใบพัดที่มีเส้นผ่านศูนย์กลางเพลาที่ข้อต่อ <code>2-5/8 in.</code> กำลังม้าสูงสุด <code>900 hp</code> ที่ <code>3,560 RPM</code> และค่าความเค้นจำกัด <code>7,000 psi</code> โดยอาศัยกฎความคล้าย (Pump Affinity Laws) จากบทที่ 2 เพื่อประเมินขีดจำกัดความเร็วรอบ</p>
+<hr>
+<h2 id="h-3-การกำหนดขนาดเพลาด้วยการประเมินความล้า-shaft-sizing-based-o">3. การกำหนดขนาดเพลาด้วยการประเมินความล้า (Shaft Sizing Based on Fatigue Evaluation)</h2>
+<p>เพลาปั๊มที่รับความเค้นสลับทิศทาง (Reversing Stress) หรือความเค้นแปรผัน (Fluctuating Stress) สามารถวิบัติได้แม้ความเค้นสูงสุดที่เกิดขึ้นจริงจะต่ำกว่าค่าความต้านแรงคราก (Yield Strength, <code>Sy</code>) ของวัสดุมาก แหล่งกำเนิดของความเค้นสลับในเพลาปั๊มประกอบด้วย น้ำหนักสถิตและแรงแนวรัศมีของใบพัด พัลส์ความดัน (Pressure Pulses) ขณะครีบใบพัดหมุนผ่านครีบ Diffuser หรือลิ้น Cutwater วัฏจักรการเดิน-หยุดเครื่อง (Start-Stop Cycles) ความผิดปกติของการไหลจากปฏิสัมพันธ์ระหว่างปั๊ม-เครื่องต้นกำลัง-ระบบท่อ รวมถึงความแปรผันของแรงบิดจากเครื่องต้นกำลัง</p>
+<h3>3.1 เกณฑ์ความล้าและขอบเขตอายุการใช้งาน</h3>
+<p>การวิเคราะห์ความล้าเริ่มต้นจากการระบุปริมาณภาระสลับ (Alternating Loads) และภาระคงที่ (Steady-State Loads) พร้อมกำหนดจำนวนวัฏจักรอายุการใช้งานออกแบบ (Design Life) ซึ่งโดยทั่วไปมักออกแบบให้มีอายุการใช้งานแบบ <strong>ไม่จำกัดวัฏจักร (Infinite Life)</strong> แต่อาจกำหนดเป็นจำนวนจำกัด เช่น <code>500</code> หรือ <code>1,000</code> วัฏจักรสำหรับภาระการเดิน-หยุดเครื่องในบางงาน</p>
+<p>เมื่อได้ค่าความเค้นแล้ว บทที่ 16 แนะนำให้ใช้ <strong>ทฤษฎีความเค้นเฉือนสูงสุด (Maximum-Shear-Stress Theory) ร่วมกับแผนภาพโซเดอร์เบิร์ก (Soderberg Diagram)</strong> ตามแนวทางของ Peterson, Shigley และ Roark เพื่อประเมินระดับความเค้นที่ยอมรับได้สำหรับอายุการใช้งานไม่จำกัด (สมการที่ 16-2 ในต้นฉบับถูกฝังเป็นภาพ จึงไม่ปรากฏรูปสมการในข้อความที่สืบค้นได้) โดยมีองค์ประกอบตัวแปรหลักที่ใช้ในการประเมิน ณ ตำแหน่งที่มีความเค้นสูงสุด ดังนี้</p>
+<ul><li><strong><code>τa</code> และ <code>σa</code></strong>: องค์ประกอบความเค้นสลับ (Alternating Stress Components) จากแรงบิดและแรงดัด</li><li><strong><code>τm</code> และ <code>σm</code></strong>: องค์ประกอบความเค้นเฉลี่ยหรือความเค้นคงที่ (Mean Stress Components)</li><li><strong><code>Se</code></strong>: ขีดจำกัดความทนทานต่อความล้า (Fatigue Endurance Limit) ของชิ้นส่วนเพลา ซึ่งปรับแก้จากขีดจำกัดความทนทานของชิ้นงานทดสอบหมุนดัด (<code>S'e</code>) ด้วยตัวประกอบอุณหภูมิ ขนาด ผิวสำเร็จ (<code>Ka</code>) ความเชื่อถือได้ (<code>Kc</code>) และความเข้มข้นของความเค้น (<code>Ke</code> หรือ <code>Kt</code>)</li><li><strong><code>Sy</code></strong>: ความต้านแรงครากของวัสดุ ณ อุณหภูมิใช้งาน (โดยทั่วไปจะใส่ตัวประกอบความปลอดภัยเพิ่มเติมให้ทั้ง <code>Se</code> และ <code>Sy</code> เพื่อรองรับภาระที่ไม่คาดคิด)</li></ul>
+<p>นอกจากนี้ สำหรับการประเมินความเชื่อถือได้ระยะยาวด้านแรงบิด บทที่ 18 ยังอ้างอิงมาตรฐาน <strong>Military Standard 167</strong> ซึ่งกำหนดขีดจำกัดความทนทานต่อความเค้นบิดที่ยอมรับได้ไว้ที่ <code>4,000 psi</code> (Zero-Peak) หรือ <code>8,000 psi</code> (Peak-Peak) สำหรับวัสดุเพลาที่มีค่าความต้านแรงดึงสูงสุด (Ultimate Tensile Strength) <code>100,000 psi</code> หรือโดยทั่วไปคิดเป็นค่าความต้านแรงดึงสูงสุดหารด้วย <code>25</code></p>
+<blockquote><strong>เกณฑ์การจำแนกภาระอายุจำกัด (Finite-Life Loads):</strong> ก่อนจัดกลุ่มภาระใดเป็นภาระอายุจำกัด นักออกแบบต้องทบทวนโหมดการทำงานและสภาวะผิดปกติทั้งหมดของระบบ หากเหตุการณ์ชั่วครู่ (เช่น Start-Stop หรือสภาวะ Flow/Speed/Temperature Transients) เกิดขึ้นน้อยกว่า <strong><code>1,000</code> วัฏจักร</strong> สามารถพิจารณาเป็นภาระสถิต (Static Load) ที่ไม่มีผลต่ออายุความล้าได้ ตราบใดที่ความเค้นยังคงต่ำกว่า <code>Sy</code> แต่หากเกิดขึ้นมากกว่า <strong><code>1,000</code> วัฏจักร แต่น้อยกว่า <code>10^7</code> วัฏจักร</strong> นักออกแบบสามารถเลือกใช้การวิเคราะห์ความเสียหายสะสมจากความล้า (Cumulative Fatigue Damage Analysis) ได้</blockquote>
+<h3>3.2 ตัวอย่างการคำนวณและบทเรียนจากความเสียหายจริง</h3>
+<p>ในตัวอย่างการประเมินความล้าของบทที่ 16 ตำแหน่งวิกฤตอยู่ที่ร่องแหวนล็อกใบพัด (Impeller-Locating Ring Groove) ของเพลาเหล็ก 4140 (<code>Sy = 80,000 psi</code>, <code>S'e = 52,500 psi</code>) ซึ่งรับแรงบิดคงที่ <code>28,000 in.-lb</code> แรงดึงตามแนวแกนคงที่จาก Axial Thrust <code>20,000 lb</code> และโมเมนต์ดัดสลับจากแรงไฮดรอลิกแนวรัศมี <code>10,700 in.-lb</code> การปรับแก้ค่า <code>Se</code> ใช้ความเชื่อถือได้ 99% (<code>Kc = 0.814</code>) ผิวสำเร็จแบบเจียระไน (<code>Ka = 0.9</code>) และตัวประกอบความเข้มข้นของความเค้น <code>Kt</code> จาก Peterson ณ รัศมีร่องแหวนล็อก จากนั้นนำความเค้นดัดสลับ ความเค้นบิดคงที่ และความเค้นดึงตามแนวแกนเข้าสมการเกณฑ์ Soderberg เพื่อยืนยันว่าความเค้น ณ ตำแหน่งดังกล่าวอยู่ในเกณฑ์ปลอดภัย</p>
+<p>ความสำคัญของการหลีกเลี่ยงมุมหักฉับพลันและการประเมินภาระไฮดรอลิกในสภาวะชั่วครู่ยังได้รับการตอกย้ำในบทที่ 18 ของหนังสือเล่มเดียวกัน ซึ่งรายงานกรณีศึกษาปั๊มน้ำความดันสูงแบบ Single-Stage Overhung ที่เกิดความเสียหายจาก <strong>ความล้าจากการดัด (Bending Fatigue Failure)</strong> ซ้ำซาก ลักษณะรอยแตกปรากฏรอยริ้วความล้า (Beach Marks) พาดตรงข้ามหน้าตัดเพลา <strong>ตรงมุมหักฉับพลันบริเวณจุดเปลี่ยนขนาดเส้นผ่านศูนย์กลาง (Sharp Corner at Change in Diameter)</strong> แม้ปั๊มจะใช้เรือนแบบ Double-Volute เพื่อสมดุลแรงแนวรัศมีแล้วก็ตาม แต่การตรวจวัดด้วย Proximity Probe พบว่าในบางช่วงของการเริ่มเดินเครื่องและการหมุนเวียนน้ำ (Recycle) ใบพัดถูกแรงไฮดรอลิกดันขึ้นปะทะเรือนปั๊ม ทำให้เกิดการเคลื่อนตัวต่างระดับถึง <code>6 mils</code> ในระยะสั้นๆ ตามแนวเพลาและสร้างโมเมนต์ดัดมหาศาลขณะเพลาหมุน การปรับปรุงขั้นตอนการเริ่มเดินเครื่องจึงช่วยขจัดภาระไฮดรอลิกที่ทำให้เพลาหักได้</p>
+<hr>
+<h2 id="h-4-การวิเคราะห์การโก่งตัวของเพลา-shaft-deflection">4. การวิเคราะห์การโก่งตัวของเพลา (Shaft Deflection)</h2>
+<p>การคำนวณการโก่งตัวของเพลา (Shaft Deflection) มีจุดประสงค์หลักเพื่อใช้เป็น <strong>มาตรวัดความแข็งเกร็งเชิงเปรียบเทียบ (Relative Measure of Shaft Stiffness)</strong> ในปั๊มแบบ Single-Stage Overhung และใช้ประเมินความเสี่ยงของการเสียดสีติดตาย (Galling) บริเวณแหวนกันสึก (Wear Rings) หรือปลอกเพลา (Sleeves) ในปั๊มแบบ Horizontal Multi-Stage ช่วงเริ่มเดินเครื่องหรือช่วงหมุนชะลอตัวหยุด (Coastdown)</p>
+<p>สำหรับปั๊มแบบ Single-Stage Overhung การวิเคราะห์จะจำลองภาระที่กระทำต่อเพลาว่าประกอบด้วยน้ำหนักของใบพัดรวมกับแรงผลักแนวรัศมีแบบพลวัตจากระบบไฮดรอลิก (<code>W</code>) เพื่อหาค่าการโก่งตัว (<code>Y</code>) ณ ตำแหน่งใดๆ ระหว่างใบพัดกับแบริ่งแนวรัศมี (สมการการโก่งตัวในบทที่ 16 ถูกฝังเป็นภาพ จึงไม่สามารถแสดงรูปสมการเชิงสัญลักษณ์ได้) ตัวแปรหลักที่กำหนดในส่วนสัญลักษณ์มีดังนี้</p>
+<div class="tblwrap"><table><thead><tr><th>สัญลักษณ์</th><th>ความหมายและหน่วย</th></tr></thead><tbody><tr><td><strong><code>W</code></strong></td><td>น้ำหนักใบพัดรวมกับแรงผลักแนวรัศมี (<code>lb</code>)</td></tr><tr><td><strong><code>E</code></strong></td><td>โมดูลัสความยืดหยุ่นของเพลา (<code>psi</code>)</td></tr><tr><td><strong><code>I</code></strong></td><td>โมเมนต์ความเฉื่อยของหน้าตัดเพลา (<code>in.^4</code>)</td></tr><tr><td><strong><code>A2</code></strong></td><td>ระยะจากเส้นกึ่งกลางใบพัดถึงเส้นกึ่งกลางแบริ่งตัวใน (<code>in.</code>)</td></tr><tr><td><strong><code>B</code></strong></td><td>ระยะห่างระหว่างศูนย์กลางแบริ่งทั้งสองตัว หรือ Bearing Span (<code>in.</code>)</td></tr><tr><td><strong><code>X</code></strong></td><td>ระยะจากเส้นกึ่งกลางใบพัดถึงตำแหน่งที่ต้องการคำนวณการโก่งตัว (<code>in.</code>)</td></tr></tbody></table></div>
+<blockquote><strong>ข้อควรทราบเชิงวิศวกรรม:</strong> สมการคำนวณการโก่งตัวสำหรับปั๊ม Overhung <strong>ไม่นำแรงพยุงจากความแข็งเกร็งไฮโดรสแตติก (Hydrostatic Stiffness)</strong> ที่เกิดขึ้นบริเวณแหวนกันสึกของใบพัดและปลอกลดความดัน (Throttle Bushing) มาคิดรวมด้วย ดังนั้น ค่าการโก่งตัวที่คำนวณได้จึงเป็น <strong>ค่าที่อนุรักษ์นิยม (Conservative)</strong> ซึ่งสูงกว่าค่าที่เกิดขึ้นจริง และเหมาะสำหรับใช้เปรียบเทียบความแข็งเกร็งระหว่างแบบต่างๆ มากกว่าใช้เป็นค่าเคลื่อนตัวสัมบูรณ์</blockquote>
+<p>ในส่วนของปั๊มแบบ <strong>Horizontal Multi-Stage</strong> การคำนวณการโก่งตัวจะซับซ้อนกว่ามาก เนื่องจากต้องคิดรวมทั้งน้ำหนักแบบกระจายตัวของเพลา (Distributed Weight) และน้ำหนักแบบรวมจุดของใบพัดหลายตัว (Concentrated Weight) ซึ่งบทที่ 16 แนะนำให้ใช้วิธีประมาณค่าตามแนวทางของ Stepanoff</p>
+<hr>
+<h2 id="h-5-การวิเคราะห์ความเค้นของลิ่มส่งกำลัง-key-stress-analysis">5. การวิเคราะห์ความเค้นของลิ่มส่งกำลัง (Key Stress Analysis)</h2>
+<p>ในปั๊มหอยโข่งส่วนใหญ่ แรงบิดจากเครื่องต้นกำลังจะถูกส่งถ่ายข้ามรอยต่อสำคัญ ได้แก่ เพลาเครื่องต้นกำลังสู่ข้อต่อครึ่งฝั่งขับ ข้อต่อครึ่งฝั่งปั๊มสู่เพลาปั๊ม และเพลาปั๊มสู่ใบพัด ผ่านแรงเฉือนที่กระทำต่อลิ่ม (Key) แนวปฏิบัติมาตรฐานตาม <strong>ANSI B17.1</strong> คือการใช้ <strong>ลิ่มสี่เหลี่ยมจัตุรัส (Square Key)</strong> ที่มีความสูงและความกว้าง (<code>Wj</code>) เท่ากับ <strong>หนึ่งส่วนสี่ของเส้นผ่านศูนย์กลางเพลา (<code>D/4</code>)</strong> ส่วนความยาวใช้งานของลิ่ม (<code>L</code>) จะกำหนดจากความต้องการด้านความแข็งแรงและความยาวของดุม (Hub Length)</p>
+<p>การประเมินความแข็งแรงของลิ่มต้องตรวจสอบทั้ง <strong>ความเค้นกดอัด (Bearing/Compressive Stress)</strong> และ <strong>ความเค้นเฉือน (Shear Stress)</strong> ภายใต้สมมติฐานว่าแรงถูกกระจายอย่างสม่ำเสมอตลอดความยาวของลิ่ม โดยพื้นที่รับแรงเฉือนของลิ่มคือ <code>A1 = Wj × L</code></p>
+<p>บทที่ 16 ยกตัวอย่างการออกแบบลิ่มข้อต่อสำหรับเพลาเหล็ก 4140 ขนาดเส้นผ่านศูนย์กลางที่ข้อต่อ <code>2-7/8 in.</code> ส่งกำลังสูงสุด <code>1,580 hp</code> ที่ <code>3,560 RPM</code> โดยใช้ลิ่มสเตนเลส 316 (<code>Sy = 30,000 psi</code>) เนื่องจากสมบัติเชิงกลของลิ่มต่ำกว่าเพลา จึงสามารถตรวจสอบความแข็งแรงเฉพาะตัวลิ่มได้ ขั้นตอนการออกแบบเป็นดังนี้</p>
+<ol><li><strong>เลือกหน้าตัดลิ่ม</strong>: ใช้กฎ <code>D/4</code> สำหรับเพลา <code>2-7/8 in.</code> จะได้ลิ่มสี่เหลี่ยมจัตุรัสขนาด <code>3/4 in.</code></li><li><strong>กำหนดความเค้นเฉือนออกแบบ</strong>: ใช้ค่าความเค้นเฉือนครากเท่ากับ <code>0.5 × Sy = 15,000 psi</code> และเมื่อหารด้วยตัวประกอบความปลอดภัย <code>1.5</code> จะได้ความเค้นเฉือนออกแบบเท่ากับ <strong><code>10,000 psi</code></strong></li><li><strong>คำนวณความยาวลิ่ม</strong>: หาแรงบิดและแรงกระทำที่ขอบเพลา จากนั้นคำนวณความยาวใช้งาน <code>L</code> ที่ทำให้ความเค้นเฉือนบนพื้นที่ <code>Wj × L</code> ไม่เกิน <code>10,000 psi</code> (หมายเหตุ: ตัวเลขผลลัพธ์ความยาวสุดท้ายในข้อความที่ดึงมาเกิดความคลาดเคลื่อนจากการอ่านอักขระในต้นฉบับ จึงไม่ระบุตัวเลขที่คลุมเครือ)</li></ol>
+<p>นอกจากความแข็งแรงต่อแรงเฉือนแล้ว ในปั๊มหลายใบพัดที่ร่องลิ่มต้องคร่อมความดันต่างมากกว่าหนึ่งขั้น (Multi-Stage Differential Pressure) บทที่ 6 ได้ระบุข้อควรระวังเพิ่มเติมว่า <strong>ร่องลิ่มจะเกิดการกัดเซาะอย่างรวดเร็ว (Rapid Erosion)</strong> จากการรั่วไหลของของเหลวความดันสูง จึงต้องเชื่อมดุมใบพัดคู่กลางของปั๊มแบบ Opposed-Impeller เข้าด้วยกัน และทำปลายร่องลิ่มให้ตันในร่องหลบ (Terminated Blind in a Relief) พร้อมทำบ่าสวมอัดร้อน (Shrink-Fit Land) ระหว่างรูใบพัดกับเพลาที่ด้านความดันสูงเพื่อซีลกันรั่ว ซึ่งเป็นหลักการเดียวกับที่ใช้ใต้ปลอก Throttle Bushing และ Balance Drum</p>
+<hr>
+<h2 id="h-6-กลศาสตร์ของแรง-axial-thrust-สมมติฐานการคำนวณ-และการตรวจวัด">6. กลศาสตร์ของแรง Axial Thrust สมมติฐานการคำนวณ และการตรวจวัดจริง</h2>
+<p>แรงตามแนวแกน (Axial Thrust) ในปั๊มหอยโข่งเกิดจากความดันภายในเรือนปั๊มที่กระทำต่อพื้นที่หน้าตัดต่างๆ ของชุดโรเตอร์ที่สัมผัสกับของเหลว แม้แรงเหล่านี้จะสามารถคำนวณได้ แต่ค่าที่ได้ควรถือเป็นเพียง <strong>ค่าประมาณการ (Approximation)</strong> เท่านั้น เนื่องจากได้รับอิทธิพลจากตัวแปรจำนวนมาก ได้แก่ ตำแหน่งของใบพัดเทียบกับผนังที่อยู่กับที่ ความสมมาตรของแผ่นประกบใบพัด (Impeller Shroud Symmetry) ความหยาบผิวของผนัง ระยะห่างช่องว่างแหวนกันสึก (Wear Ring Clearance) และรูปทรงของรูสมดุล (Balance Hole Geometry)</p>
+<h3>6.1 สมมติฐานมาตรฐานในการคำนวณ</h3>
+<p>เพื่อให้ง่ายต่อการคำนวณเชิงปฏิบัติ บทที่ 16 กำหนดสมมติฐานพื้นฐานสำหรับวิธีคำนวณทั้งหมดไว้ดังนี้</p>
+<ul><li>ปั๊มแบบชั้นเดียวหรือหลายชั้นมีระยะคลอนตามแนวแกน (End Play) ข้างละ <code>1/4 in.</code></li><li>เส้นกึ่งกลางใบพัดวางอยู่ตรงกึ่งกลางของ Volute ภายในพิกัดที่เหมาะสม (เช่น <code>± 1/32 in.</code>)</li><li>รูปทรงใบพัดมีความสมมาตร และความดันบนแผ่นประกบหน้า-หลัง (Front and Back Shrouds) เท่ากันและคงที่จากเส้นผ่านศูนย์กลางนอกใบพัดลงมาถึงเส้นผ่านศูนย์กลางแหวนกันสึก</li><li>ละเว้นการลดลงของความดันแบบพาราโบลา และสมมติให้ความดันเฉลี่ยที่กระทำบนแผ่นประกบใบพัดเท่ากับ <strong><code>3/4 PD</code></strong> (เมื่อ <code>PD</code> คือความดันต่างของปั๊มในหน่วย <code>psi</code>)</li></ul>
+<p>สำหรับแรงผลักที่เกิดจากการเปลี่ยนแปลงโมเมนตัมของของเหลว (<code>Fx</code>) ส่วนสัญลักษณ์ของบทที่ 16 ระบุสมการพื้นฐานไว้ดังนี้</p>
+<pre><code>Fx = (Q^2 × sp gr)/(A × 722 E)</code></pre>
+<p>โดยที่ <code>Q</code> คืออัตราการไหล (<code>GPM</code>), <code>sp gr</code> คือความถ่วงจำเพาะ, <code>A</code> คือพื้นที่หน้าตัด (<code>sq in.</code>), และความเร็วเชิงเส้นรอบวงคำนวณจาก <code>U = (D × RPM)/229</code> (<code>ft/sec</code>)</p>
+<h3>6.2 การตรวจวัดแรง Axial Thrust ในงานวิกฤต</h3>
+<p>สำหรับงานวิกฤตสูง บทที่ 16 แนะนำให้รวม <strong>การทดสอบแรงตามแนวแกน (Thrust Test)</strong> ไว้ในขั้นตอนการทดสอบสมรรถนะปั๊ม โดยติดตั้งอุปกรณ์วัดแรงที่ใช้ <strong>Load Cell ทั้งฝั่ง Inboard และ Outboard</strong> บนเรือนแบริ่งที่มีอยู่เดิม ร่วมกับการเจาะรูวัดความดัน (Pressure Sensing Holes) ผ่านเรือนปั๊มและฝาครอบ เพื่อบันทึกค่าความดันจริงที่กระทำต่อส่วนต่างๆ ของโรเตอร์ หากพบว่าแรงที่วัดได้สูงเกินเกณฑ์ยอมรับได้ วิศวกรสามารถวิเคราะห์และปรับแก้ขนาดเส้นผ่านศูนย์กลางภายในเพื่อลดแรงให้อยู่ในระดับปลอดภัย กระบวนการนี้ยังใช้ได้ดีสำหรับการวินิจฉัยปัญหาภาคสนามเมื่อตลับลูกปืนกันรุนเสียหายซ้ำซาก</p>
+<hr>
+<h2 id="h-7-การจัดการสมดุลแรง-axial-thrust-ใน-double-suction-single-st">7. การจัดการสมดุลแรง Axial Thrust ใน Double-Suction Single-Stage Pumps</h2>
+<p>ในทางทฤษฎี ปั๊มแบบดูดสองทางชั้นเดียว (Double-Suction Single-Stage Pumps) ที่ใช้ใบพัดดูดสองทางจะอยู่ในสภาวะ <strong>สมดุลตามแนวแกนโดยสมบูรณ์</strong> อันเนื่องมาจากโครงสร้างทางกลที่สมมาตรทั้งสองด้าน หากการไหลเข้าสู่ใบพัดทั้งสองฝั่งมีความสมมาตรด้วย ก็ไม่จำเป็นต้องใช้ตลับลูกปืนรับแรงตามแนวแกน (Thrust Bearings)</p>
+<p>อย่างไรก็ตาม ในทางปฏิบัติ <strong>ความคลาดเคลื่อนเล็กน้อยจากการผลิตและการหล่อขึ้นรูป (Minor Mechanical or Casting Variations)</strong> รวมถึงความไม่สม่ำเสมอของการไหลเข้า (ซึ่งบทที่ 8 ชี้ว่าอาจเกิดจากข้องอท่อดูดที่วางขนานกับเพลาใกล้หน้าปั๊ม) ย่อมก่อให้เกิดความไม่สมดุลขึ้นได้เสมอ ผู้ผลิตจึงต้องติดตั้ง <strong>ตลับลูกปืนกันรุนขนาดเล็ก (Small Capacity Thrust Bearings)</strong> ไว้เป็นมาตรฐาน</p>
+<blockquote><strong>ความเสี่ยงจากการเยื้องศูนย์:</strong> หากความสมมาตรของปั๊มถูกละเมิดโดยการเลื่อนตำแหน่งใบพัดออกจากจุดกึ่งกลางของ Volute ความดันที่เกิดขึ้นเหนือแหวนกันสึกของใบพัดทั้งสองฝั่งจะไม่เท่ากัน ส่งผลให้เกิดแรง Axial Thrust ขนาดใหญ่ขึ้นทันที โดยขนาดของแรงจะแปรผันตรงกับระยะเยื้องตามแนวแกน (Axial Displacement)</blockquote>
+<hr>
+<h2 id="h-8-การคำนวณและจัดการแรง-axial-thrust-ใน-single-suction-single">8. การคำนวณและจัดการแรง Axial Thrust ใน Single-Suction Single-Stage Overhung Pumps</h2>
+<p>ใบพัดดูดทางเดียว (Single-Suction Impeller) ทั้งแบบปิดและแบบกึ่งเปิดมีรูปทรงเรขาคณิตสองด้านไม่เหมือนกัน จึงก่อให้เกิดแรง Axial Thrust สูงมาก การคำนวณและจัดการแรงจึงขึ้นอยู่กับรูปแบบโครงสร้างของใบพัดและกลไกสมดุลแรง ซึ่งบทที่ 16 จำแนกออกเป็น 4 รูปแบบหลักดังตารางเปรียบเทียบต่อไปนี้</p>
+<div class="tblwrap"><table><thead><tr><th>รูปแบบใบพัด Overhung</th><th>กลไกการสมดุลแรง</th><th>ตำแหน่งแรงไม่สมดุลหลัก</th><th>ข้อดีและข้อจำกัดสำคัญ</th></tr></thead><tbody><tr><td><strong>1. Closed Impeller + แหวน 2 ด้าน + รูสมดุล</strong></td><td>รูสมดุลระบายของเหลวรั่วกลับด้านดูด เพื่อลดความดันหลังใบพัด</td><td>พื้นที่เหนือ/หลังรูสมดุล (ความดันจริงอยู่ที่ 2%–10% ของ <code>PD</code>)</td><td>สมดุลได้ดีที่สุดหากพื้นที่รูสมดุล <code>≥ 8×</code> พื้นที่ช่องว่างแหวนกันสึก อาจต้องใส่แหวนชุบแข็งที่ฝาครอบหลังกันการกัดเซาะ</td></tr><tr><td><strong>2. Closed Impeller + แหวนหน้าอย่างเดียว</strong></td><td>สมดุลตามธรรมชาติตั้งแต่ OD ลงมาถึงเส้นผ่านศูนย์กลางแหวนด้านดูด</td><td>พื้นที่วงแหวนระหว่างเส้นผ่านศูนย์กลางแหวนดูดกับปลอกเพลา</td><td>โครงสร้างไม่ซับซ้อน แต่เกิดแรงไม่สมดุลคงเหลือบนพื้นที่ระหว่างแหวนดูดถึงปลอกเพลา</td></tr><tr><td><strong>3. Closed Impeller + แหวนหน้า + ครีบสมดุลหลัง</strong></td><td>ครีบหล่อติดหลัง Shroud หมุนของเหลวให้เกิดแรงเหวี่ยงลดความดันหลังใบพัด</td><td>พื้นที่ด้านหลังใบพัด (ไวต่อระยะห่างระหว่างครีบกับฝาครอบ)</td><td>ต้องคุมช่องว่าง <code>≤ 0.015 in.</code> ไม่แม่นยำเท่าแหวนหลัง และมีประสิทธิภาพต่ำกว่าแบบมีแหวนหลัง</td></tr><tr><td><strong>4. Semi-Open Impellers (มี/ไม่มีครีบหลัง)</strong></td><td>อาศัยการคุมช่องว่างหน้าครีบและครีบสมดุลหลัง (ถ้ามี)</td><td>ขึ้นกับความดันหน้า-หลังและช่องว่างระหว่างครีบกับผนัง</td><td>มักสร้างปัญหาและประสิทธิภาพต่ำ ช่องว่างหน้า-หลังส่งผลโดยตรงต่อ Head และต้องคุมละเอียดขณะประกอบ</td></tr></tbody></table></div>
+<p><em>(หมายเหตุ: สมการคำนวณเฉพาะของแต่ละรูปแบบในรูปที่ 16-5 ถึง 16-9 ถูกฝังเป็นภาพในเอกสารต้นฉบับ จึงไม่สามารถแสดงสมการเชิงตัวเลขได้ แต่หลักการและเงื่อนไขทางกลศาสตร์ทั้งหมดได้ถูกสรุปไว้ครบถ้วนข้างต้น)</em></p>
+<h3>รายละเอียดเชิงลึกของแต่ละทางเลือกการออกแบบ</h3>
+<ol><li><strong>Closed Impeller ที่มีแหวนกันสึกทั้งสองด้านและรูสมดุล (Balance Holes):</strong> แม้การคำนวณอย่างง่ายมักสมมติให้ความดันด้านหลังรูสมดุลเท่ากับความดันดูด (<code>Ps</code>) แต่การทดสอบในปั๊มกระบวนการขนาดเล็กพิสูจน์ว่าความดันจริงสูงกว่าความดันดูด โดยมีค่าระหว่าง <strong><code>2%</code> ถึง <code>10%</code> ของความดันต่างปั๊ม (<code>PD</code>)</strong> ขึ้นอยู่กับรูปทรงของรูสมดุล วิธีคำนวณในบทที่ 16 กำหนดให้ขนาดรูสมดุลต้องกว้างขวางเพียงพอ โดย <strong>พื้นที่รวมของรูสมดุลต้องไม่น้อยกว่า <code>8</code> เท่าของพื้นที่ช่องว่างระหว่างแหวนกันสึก</strong> นอกจากนี้ หากการพุ่งผ่านของของเหลวรั่วหลังแหวนด้านหลัง (Jetting Action) กัดเซาะฝาครอบหลัง มักจำเป็นต้องติดตั้งแหวนชุบแข็ง (Hardened Ring) บนฝาครอบปั๊ม</li><li><strong>Closed Impeller ที่มีแหวนด้านหน้าเพียงด้านเดียว:</strong> หากทุกส่วนสมมาตร แรงบน Shroud หน้าและหลังจะหักล้างกันตั้งแต่เส้นผ่านศูนย์กลางนอกจนถึงเส้นผ่านศูนย์กลางแหวนกันสึกด้านดูด ส่วนที่ต่ำกว่าเส้นผ่านศูนย์กลางนี้ลงไปจะเกิดแรงไม่สมดุลกระทำบนพื้นที่วงแหวนระหว่างแหวนด้านดูดกับปลอกเพลา</li><li><strong>Closed Impeller ที่มีแหวนด้านหน้าและครีบสมดุลด้านหลัง (Back Balancing Ribs):</strong> เมื่อไม่ต้องการออกแบบแหวนด้านหลัง สามารถหล่อครีบติดกับแผ่นประกบหลังได้ โดยต้องคุมช่องว่างระหว่างครีบกับฝาครอบให้มีค่า <strong>สูงสุดไม่เกิน <code>0.015 in.</code></strong> เพื่อให้ของเหลวหมุนตามด้วยความเร็วเชิงมุมใกล้เคียงใบพัดและลดความดันหลังใบพัด วิธีนี้ไม่แม่นยำนัก เพราะหากช่องว่างขยายตัวจากความสึกหรอ ความดันหลัง Shroud จะพุ่งสูงขึ้นทันทีและเพิ่มภาระให้ตลับลูกปืน อีกทั้งประสิทธิภาพยังต่ำกว่าแบบมีแหวนหลัง</li><li><strong>Semi-Open Impellers:</strong> ทั้งแบบมีและไม่มีครีบหลังมักสร้างปัญหาในภาคสนาม ช่องว่างระหว่างปลายครีบเปิดกับ Liner ต้องคุมอย่างเข้มงวดตอนประกอบเพราะกระทบต่อ Head ที่ปั๊มสร้างได้โดยตรง และปัญหาจะทวีคูณเมื่อเพิ่มครีบหลังเพราะต้องคุมช่องว่างให้แม่นยำทั้งสองด้านของใบพัด</li></ol>
+<hr>
+<h2 id="h-9-การจัดการสมดุลแรง-axial-thrust-ใน-multi-stage-pumps-และระบ">9. การจัดการสมดุลแรง Axial Thrust ใน Multi-Stage Pumps และระบบท่อระบายความดัน</h2>
+<p>ในปั๊มหลายใบพัด (Multi-Stage Pumps) แรงตามแนวแกนมีความวิกฤตสูงขึ้นมากเนื่องจากความดันสะสมที่สูงและแรงผลักรวมจากหลายขั้น การจัดวางใบพัดแบ่งออกเป็น 2 สถาปัตยกรรมหลักตามชนิดของเรือนปั๊ม ดังนี้</p>
+<div class="tblwrap"><table><thead><tr><th>คุณลักษณะ</th><th>Back-to-Back Impellers (Volute-Type)</th><th>Stacked / Inline Impellers (Diffuser-Type)</th></tr></thead><tbody><tr><td><strong>การจัดวางใบพัด</strong></td><td>หันใบพัดชนหลังกัน (Opposed)</td><td>เรียงใบพัดหันหน้าไปทิศทางเดียวกันทั้งหมด</td></tr><tr><td><strong>กลไกลดความดันและสมดุล</strong></td><td>แบ่งลดความดันครึ่งหนึ่งของ Head รวมที่ 2 จุด คือ <strong>Center Bushing</strong> และ <strong>Throttle Bushing</strong> ใน Stuffing Box ความดันสูง</td><td>พื้นที่หลังใบพัดตัวสุดท้ายรับความดันขาออกเต็มพิกัด จึงต้องลดความดันผ่าน <strong>Balance Drum</strong></td></tr><tr><td><strong>ผลกระทบจากการสึกหรอ</strong></td><td>การสึกหรอปกติของแหวนหรือ Bushing <strong>ไม่กระทบ</strong> ต่อสมดุลแรงตามแนวแกน</td><td>การสึกหรอของ Balance Drum <strong>ส่งผลโดยตรง</strong> ให้แรง Axial Thrust เพิ่มขึ้น</td></tr><tr><td><strong>การปรับสมดุลจำนวนขั้นคี่-คู่</strong></td><td>ขั้นคู่: ใช้ปลอกกลางเท่าปลอก Stuffing Box ทั้ง 2 ฝั่ง; ขั้นคี่: ปรับเฉพาะขนาดเส้นผ่านศูนย์กลางปลอกกลาง</td><td>ปรับขนาดเส้นผ่านศูนย์กลางของ Balance Drum ให้เหมาะสมกับแรงรวมทุกขั้น</td></tr><tr><td><strong>ข้อแนะนำด้านตลับลูกปืนและตรวจวัด</strong></td><td>ออกแบบให้เหลือแรงไม่สมดุลเล็กน้อย (<strong>อย่างน้อย <code>100 lb</code></strong>) ไปทางเดียว เพื่อกดแบริ่งเบาๆ ป้องกันโรเตอร์ลอยแกว่ง</td><td>ต้องเผื่อพิกัดตลับลูกปืนรับแรงสึกหรอ และควรพิจารณาติดตั้ง <strong>Load Cell ถาวร</strong> ในงานวิกฤตหรือมีการกัดกร่อนสูง</td></tr></tbody></table></div>
+<h3>ความสำคัญของท่อระบายความดัน (Bleed-Off / Balance Lines)</h3>
+<p>ทั้งในระบบที่ใช้ Balance Drum (แบบ Stacked) และด้านความดันต่ำของ Throttle Bushing (แบบ Back-to-Back) จะต้องเดินท่อระบายความดันกลับไปยังด้านดูด (Suction) การทำเช่นนี้มีประโยชน์สองต่อ คือช่วยรักษาสมดุลแรงตามแนวแกน และทำให้ <strong>Mechanical Seal ทั้งฝั่ง Inboard และ Outboard รับความดันเพียงระดับ Suction Pressure เท่านั้น</strong></p>
+<p>ท่อ Bleed-Off Line ต้องมีขนาดใหญ่เพียงพอที่จะระบายน้ำรั่วกลับด้านดูดได้โดย <strong>ไม่เกิดความดันสะสม (Pressure Build-Up)</strong> ภายใน Stuffing Box เพราะความดันที่ค้างอยู่จะทำลายสมดุลแรงตามแนวแกนทันที หากตรวจพบหรือสงสัยว่ามีความดันสะสม ต้องขยายขนาดท่อหรือเพิ่มจำนวนท่อระบาย (ดังที่บทที่ 16 แสดงในรูปที่ 16-10 สำหรับปั๊ม 2 ใบพัดที่ใช้ท่อสมดุล 1 เส้นเทียบกับ 2 เส้น) หลักการนี้ยังใช้ได้กับรูสมดุลในปั๊ม Overhung ด้วยเช่นกัน ทั้งนี้ นักออกแบบต้องตระหนักอยู่เสมอว่า <strong>ขนาดและทิศทางของแรง Axial Thrust ไม่ได้คงที่ตลอดช่วงอัตราการไหลของปั๊ม</strong> แต่จะเปลี่ยนแปลงไปตามจุดทำงาน</p>
+<hr>
+<h2 id="h-10-สรุปกรอบการตัดสินใจเชิงวิศวกรรมสำหรับ-shaft-และ-axial-thr">10. สรุปกรอบการตัดสินใจเชิงวิศวกรรมสำหรับ Shaft และ Axial Thrust</h2>
+<p>การออกแบบเพลาและสมดุลแรงตามแนวแกนในปั๊มหอยโข่งเป็นกระบวนการที่ต้องบูรณาการร่วมกันตั้งแต่การประเมินภาระไฮดรอลิกไปจนถึงรายละเอียดทางกล เพื่อลดความเสี่ยงของความล้มเหลวจากความล้าและการติดขัดของโรเตอร์ วิศวกรควรตรวจสอบความครบถ้วนตามกรอบปฏิบัติต่อไปนี้</p>
+<ol><li><strong>เลือกวิธีคำนวณขนาดเพลาให้สอดคล้องกับความวิกฤตของงาน:</strong> ใช้เกณฑ์ Peak Torsional Stress (<code>4,000–8,500 psi</code>) สำหรับการประเมินเบื้องต้น ณ จุดที่เล็กที่สุดที่รับแรงบิด และยกระดับสู่การวิเคราะห์ความล้าด้วย Soderberg Diagram เมื่อมีภาระดัดและภาระสลับสูง โดยตรวจสอบไม่ให้ร่องบากหรือร่องแหวนล็อกมีขนาดเล็กกว่าเพลาที่ข้อต่อ (หรือใต้ใบพัดสำหรับ Overhung)</li><li><strong>ควบคุมการโก่งตัวและจุดรวมความเค้น:</strong> ตรวจสอบ Shaft Deflection เพื่อป้องกันการเสียดสีที่ Wear Ring ช่วงเริ่มเดิน-หยุดเครื่อง และหลีกเลี่ยงมุมหักฉับพลันบริเวณจุดเปลี่ยนขนาดเพลาเพื่อป้องกันรอยแตกจากความล้าจากการดัด</li><li><strong>ออกแบบลิ่มและร่องลิ่มให้ทนทานทั้งแรงเฉือนและการกัดเซาะ:</strong> ใช้ขนาดลิ่มตามสัดส่วน <code>D/4</code> (ANSI B17.1) ตรวจสอบแรงเฉือนด้วย Safety Factor ที่เหมาะสม และใช้มาตรการซีลร่องลิ่มในปั๊มหลายใบพัดที่คร่อมความดันต่างสูง</li><li><strong>เลือกกลไกสมดุลแรง Axial Thrust และออกแบบระบบ Bleed-Off ให้เหมาะสม:</strong> ควบคุมตำแหน่งใบพัดให้อยู่กึ่งกลาง Volute ในปั๊ม Double-Suction ใช้รูสมดุลขนาด <code>≥ 8×</code> พื้นที่ช่องว่างแหวนในปั๊ม Overhung และเลือกใช้ระบบ Back-to-Back (เหลือแรงกดตลับลูกปืนอย่างน้อย <code>100 lb</code>) หรือ Balance Drum พร้อมท่อระบายที่เพียงพอในปั๊ม Multi-Stage รวมถึงกำหนดการทดสอบด้วย Load Cell ในงานวิกฤตสูง</li></ol>
+<h2 id="h-ภาพอธิบาย-12-หน้า">ภาพอธิบาย 12 หน้า</h2>
+<p>ภาพชุดนี้สรุปเนื้อหาบทความ «ออกแบบ Shaft ปั๊มหอยโข่ง» ทีละหน้า — เปิดดูประกอบกับตัวเลขในตารางด้านบนได้เลย</p>
+<figure class="fig"><img src="img/shaft-design-axial-thrust/p01.jpg" alt="ภาพอธิบายหน้า 1: ออกแบบ Shaft ปั๊มหอยโข่ง" loading="lazy"><figcaption>ภาพอธิบายหน้า 1: ออกแบบ Shaft ปั๊มหอยโข่ง</figcaption></figure>
+<figure class="fig"><img src="img/shaft-design-axial-thrust/p02.jpg" alt="ภาพอธิบายหน้า 2: ออกแบบ Shaft ปั๊มหอยโข่ง" loading="lazy"><figcaption>ภาพอธิบายหน้า 2: ออกแบบ Shaft ปั๊มหอยโข่ง</figcaption></figure>
+<figure class="fig"><img src="img/shaft-design-axial-thrust/p03.jpg" alt="ภาพอธิบายหน้า 3: ออกแบบ Shaft ปั๊มหอยโข่ง" loading="lazy"><figcaption>ภาพอธิบายหน้า 3: ออกแบบ Shaft ปั๊มหอยโข่ง</figcaption></figure>
+<figure class="fig"><img src="img/shaft-design-axial-thrust/p04.jpg" alt="ภาพอธิบายหน้า 4: ออกแบบ Shaft ปั๊มหอยโข่ง" loading="lazy"><figcaption>ภาพอธิบายหน้า 4: ออกแบบ Shaft ปั๊มหอยโข่ง</figcaption></figure>
+<figure class="fig"><img src="img/shaft-design-axial-thrust/p05.jpg" alt="ภาพอธิบายหน้า 5: ออกแบบ Shaft ปั๊มหอยโข่ง" loading="lazy"><figcaption>ภาพอธิบายหน้า 5: ออกแบบ Shaft ปั๊มหอยโข่ง</figcaption></figure>
+<figure class="fig"><img src="img/shaft-design-axial-thrust/p06.jpg" alt="ภาพอธิบายหน้า 6: ออกแบบ Shaft ปั๊มหอยโข่ง" loading="lazy"><figcaption>ภาพอธิบายหน้า 6: ออกแบบ Shaft ปั๊มหอยโข่ง</figcaption></figure>
+<figure class="fig"><img src="img/shaft-design-axial-thrust/p07.jpg" alt="ภาพอธิบายหน้า 7: ออกแบบ Shaft ปั๊มหอยโข่ง" loading="lazy"><figcaption>ภาพอธิบายหน้า 7: ออกแบบ Shaft ปั๊มหอยโข่ง</figcaption></figure>
+<figure class="fig"><img src="img/shaft-design-axial-thrust/p08.jpg" alt="ภาพอธิบายหน้า 8: ออกแบบ Shaft ปั๊มหอยโข่ง" loading="lazy"><figcaption>ภาพอธิบายหน้า 8: ออกแบบ Shaft ปั๊มหอยโข่ง</figcaption></figure>
+<figure class="fig"><img src="img/shaft-design-axial-thrust/p09.jpg" alt="ภาพอธิบายหน้า 9: ออกแบบ Shaft ปั๊มหอยโข่ง" loading="lazy"><figcaption>ภาพอธิบายหน้า 9: ออกแบบ Shaft ปั๊มหอยโข่ง</figcaption></figure>
+<figure class="fig"><img src="img/shaft-design-axial-thrust/p10.jpg" alt="ภาพอธิบายหน้า 10: ออกแบบ Shaft ปั๊มหอยโข่ง" loading="lazy"><figcaption>ภาพอธิบายหน้า 10: ออกแบบ Shaft ปั๊มหอยโข่ง</figcaption></figure>
+<figure class="fig"><img src="img/shaft-design-axial-thrust/p11.jpg" alt="ภาพอธิบายหน้า 11: ออกแบบ Shaft ปั๊มหอยโข่ง" loading="lazy"><figcaption>ภาพอธิบายหน้า 11: ออกแบบ Shaft ปั๊มหอยโข่ง</figcaption></figure>
+<figure class="fig"><img src="img/shaft-design-axial-thrust/p12.jpg" alt="ภาพอธิบายหน้า 12: ออกแบบ Shaft ปั๊มหอยโข่ง" loading="lazy"><figcaption>ภาพอธิบายหน้า 12: ออกแบบ Shaft ปั๊มหอยโข่ง</figcaption></figure>
+<h2 id="h-คำถามที่พบบ่อย">คำถามที่พบบ่อย</h2>
+<h3>ทำไมเพลาปั๊มจึงมักเสียหายจากความล้า แม้แรงบิดสูงสุดยังไม่เกินค่าที่ออกแบบไว้?</h3>
+<p>เพราะเพลาระหว่างทำงานรับแรงดึง แรงอัด แรงดัด และแรงบิดที่เปลี่ยนแปลงเป็นวัฏจักร บทที่ 16 จึงระบุว่าความเสียหายจริงของเพลาเกือบทั้งหมดเป็นความเสียหายจากความล้า ดังนั้นข้อพิจารณาอันดับแรกคือจำกัดความเค้นให้พอเพียงต่ออายุการใช้งานด้านความล้า แม้วิธีพื้นฐานจะจำกัดความเค้นบิดสูงสุดไว้ที่ 4,000 ถึง 8,500 psi ก็ยังต้องประเมินความล้าเพิ่มเมื่อภาระรวมและจำนวนวัฏจักรสำคัญ</p>
+<h3>วิธีกำหนดขนาดเพลาจากความเค้นบิดสูงสุดมีข้อจำกัดอะไร และใช้ค่าความเค้นจำกัดในช่วงใด?</h3>
+<p>วิธีนี้ใช้เพียงความเค้นบิดจากการส่งถ่ายกำลังของเครื่องต้นกำลัง โดยไม่คำนึงถึงตัวประกอบความเข้มข้นของความเค้น ความเค้นรวมจากแรงแนวรัศมีและแนวแกน หรือความเค้นชั่วครู่ขณะเริ่มเดินและสภาวะนอกจุดออกแบบ ค่าความเค้นจำกัดเชิงกึ่งประจักษ์โดยทั่วไปอยู่ในช่วง 4,000 ถึง 8,500 psi ขึ้นอยู่กับวัสดุเพลา อุณหภูมิ รูปทรงร่องลิ่ม การเปลี่ยนขนาดเส้นผ่านศูนย์กลาง และประเภทงาน</p>
+<h3>ตัวอย่างในบทที่ 16 แสดงการคำนวณขนาดเพลาปั๊ม 4 ใบพัดอย่างไร?</h3>
+<p>ตัวอย่างปั๊ม 4 ใบพัดที่ 3,560 RPM มีกำลังม้าสูงสุดที่ปลายกราฟ 850 bhp ใช้วัสดุเหล็ก 4140 ที่ค่าความเค้นจำกัด 6,500 psi ผลการคำนวณเมื่อปัดขึ้นเป็นขั้นละ 1/8 in. ได้เส้นผ่านศูนย์กลางเพลาที่ข้อต่อ 2.375 in. นอกจากนี้ยังมีตัวอย่างปั๊ม 2 ใบพัดที่เพลาข้อต่อ 2-5/8 in. กำลังม้าสูงสุด 900 hp ที่ 3,560 RPM และค่าจำกัด 7,000 psi ซึ่งใช้กฎความคล้ายประเมินความเร็วรอบสูงสุด</p>
+<figure class="poster"><a href="img/shaft-design-axial-thrust.jpg" target="_blank" rel="noopener"><img src="img/shaft-design-axial-thrust.jpg" alt="โปสเตอร์สรุป: ออกแบบ Shaft ปั๊มหอยโข่ง: 16 เช็กลิสต์คุม Axial Thrust ไม่ให้เพลาล้า" loading="lazy"></a><figcaption>โปสเตอร์สรุปบทความ — คลิกเพื่อเปิดรูปเต็ม</figcaption></figure>
+<!-- /prose -->
+<div class="authorbox">
+<div class="av">ป</div>
+<div>
+<h4>ปฏิภาณ สุขเสงี่ยม</h4>
+<p>Product Manager — EPS, Siamraj Public Company Limited — เขียนจากงานเลือกปั๊มและแก้ปัญหาหน้างานจริง</p>
+</div></div>
+<div class="cta-art">
+<h3>ให้ทีมวิศวกรช่วยตรวจระบบคุณไหม</h3>
+<p>ส่งข้อมูลท่อดูด ระดับน้ำ และอัตราการไหลมาให้ทีมวิศวกร FlowCore ตรวจ NPSH กับจุดทำงานให้ — ตอบกลับภายในวันทำการ</p>
+<a class="btn-art" href="../index.html#contact">ขอใบเสนอราคา</a>
+<a class="alt" href="../selector.html">ลองเลือกปั๊มเอง</a>
+</div>
+<div class="tags"><span>Shaft Design</span><span>Axial Thrust</span><span>Centrifugal Pump</span><span>Fatigue Failure</span><span>Rotor Dynamics</span><span>Balancing Disk</span><span>Key Stress</span><span>มาตรฐาน วัสดุ &amp; ซีล</span></div>
+</article>
+<aside class="toc"><b>ในบทความนี้</b><a href="#h-1-ภาพรวมภาระทางกลและเกณฑ์ความเสียหายของเพลาปั๊ม">1. ภาพรวมภาระทางกลและเกณฑ์ความเสียหายของเพลาปั๊ม</a><a href="#h-2-การกำหนดขนาดเพลาจากความเค้นบิดสูงสุด-shaft-sizing-based-on">2. การกำหนดขนาดเพลาจากความเค้นบิดสูงสุด (Shaft Sizing Based on Peak Torsional Stress)</a><a href="#h-3-การกำหนดขนาดเพลาด้วยการประเมินความล้า-shaft-sizing-based-o">3. การกำหนดขนาดเพลาด้วยการประเมินความล้า (Shaft Sizing Based on Fatigue Evaluation)</a><a href="#h-4-การวิเคราะห์การโก่งตัวของเพลา-shaft-deflection">4. การวิเคราะห์การโก่งตัวของเพลา (Shaft Deflection)</a><a href="#h-5-การวิเคราะห์ความเค้นของลิ่มส่งกำลัง-key-stress-analysis">5. การวิเคราะห์ความเค้นของลิ่มส่งกำลัง (Key Stress Analysis)</a><a href="#h-6-กลศาสตร์ของแรง-axial-thrust-สมมติฐานการคำนวณ-และการตรวจวัด">6. กลศาสตร์ของแรง Axial Thrust สมมติฐานการคำนวณ และการตรวจวัดจริง</a><a href="#h-7-การจัดการสมดุลแรง-axial-thrust-ใน-double-suction-single-st">7. การจัดการสมดุลแรง Axial Thrust ใน Double-Suction Single-Stage Pumps</a><a href="#h-8-การคำนวณและจัดการแรง-axial-thrust-ใน-single-suction-single">8. การคำนวณและจัดการแรง Axial Thrust ใน Single-Suction Single-Stage Overhung Pumps</a><a href="#h-9-การจัดการสมดุลแรง-axial-thrust-ใน-multi-stage-pumps-และระบ">9. การจัดการสมดุลแรง Axial Thrust ใน Multi-Stage Pumps และระบบท่อระบายความดัน</a><a href="#h-10-สรุปกรอบการตัดสินใจเชิงวิศวกรรมสำหรับ-shaft-และ-axial-thr">10. สรุปกรอบการตัดสินใจเชิงวิศวกรรมสำหรับ Shaft และ Axial Thrust</a><a href="#h-ภาพอธิบาย-12-หน้า">ภาพอธิบาย 12 หน้า</a><a href="#h-คำถามที่พบบ่อย">คำถามที่พบบ่อย</a><div class="peers"><b>บทความในหมวดเดียวกัน</b><a href="mechanical-seal-api-plans.html">Mechanical Seal รั่วเพราะอะไร: API Plan 11/13/32/52/53/62 และภาพอธิบาย 12 หน้า</a><a href="mechanical-seal-selection-application.html">เลือก Mechanical Seal ให้ Centrifugal Pump: ชนิด Seal วัสดุ Seal Face และ API Plan 23/32/52</a><a href="pump-types-materials-reliability.html">ชนิดปั๊มและวัสดุตามงานเฉพาะทาง: API 610 vs ANSI B73.1 และ LCC ที่ CapEx ไม่ใช่ตัวตัดสิน</a><a href="pump-specification-procurement.html">จัดทำสเปกและจัดซื้อ Centrifugal Pump: เอกสารที่ต้องคุมและเกณฑ์ตรวจรับ</a></div></aside>
+</div>
+<section class="related"><div class="wrap"><h2>บทความที่เกี่ยวข้อง</h2><div class="rel-grid"><a class="relcard" href="mechanical-seals-reliability.html"><span>มาตรฐาน วัสดุ &amp; ซีล</span><b>Mechanical Seal รั่วก่อนกำหนด: เช็กลิสต์ 3 จุดซีลและสาเหตุ Premature Failure</b></a><a class="relcard" href="slurry-pumps.html"><span>มาตรฐาน วัสดุ &amp; ซีล</span><b>ออกแบบ Slurry Pump: ลดความเร็วเพลาเพื่อคุม Wear Rate ตาม V^2.5–4 ได้เท่าไร</b></a><a class="relcard" href="fire-pump-systems-design-and-specifications.html"><span>มาตรฐาน วัสดุ &amp; ซีล</span><b>ออกแบบ Fire Pump Systems ให้เดินจนพังได้อย่างไร: เช็ก 150% Flow และ 140% Shut-off Head</b></a></div></div></section>
+
+<footer>
+  <div class="wrap">
+    <div class="fbottom" style="border-top:1px solid var(--line);margin-top:40px;padding:22px 0;font-size:13px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px">
+      <span>© 2026 Siamraj Public Company Limited · FlowCore</span>
+      <span>ตัวเลขเส้นโค้งอ้างอิงจากผลทดสอบผู้ผลิต · ควรยืนยันด้วยโปรแกรมเลือกปั๊ม</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

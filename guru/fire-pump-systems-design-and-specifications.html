@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ออกแบบ Fire Pump Systems ให้เดินจนพังได้อย่างไร: เช็ก 150% Flow และ 140% Shut-off Head | Pump Guru — FlowCore</title>
+<meta name="description" content="สรุปหลักออกแบบ Fire Pump Systems ตาม NFPA 20: ต้องจ่าย 65% ของ Rated Discharge Pressure ที่ 150% Flow, Shut-off Head ไม่เกิน 140% ของ Design Head และครอบคลุมพิกัด 25–5,000 gpm พร้อมแนวทางเลือก Pump, Driver, Controller ที่ Listed โดย UL/FM/CSA">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+<style>
+.art-hero{padding:44px 0 8px;background:linear-gradient(180deg,#F4F7F9 0%,#fff 100%);border-bottom:1px solid var(--line)}
+.art-hero .eyebrow{display:inline-block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--aqua);font-weight:600;margin-bottom:12px}
+.art-hero h1{font-size:clamp(26px,3.4vw,40px);line-height:1.28;max-width:900px;color:var(--navy)}
+.art-meta{display:flex;flex-wrap:wrap;gap:18px;margin-top:18px;font-size:13px;color:var(--muted)}
+.art-meta .pill{background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-weight:600;color:var(--navy)}
+.crumb{font-size:13px;color:var(--muted);padding:16px 0 0}
+.crumb a{color:var(--blue)}
+.art-wrap{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:48px;padding:36px 0 64px;align-items:start}
+@media(max-width:900px){.art-wrap{grid-template-columns:1fr;gap:24px} aside.toc{display:none}}
+article.prose{min-width:0;max-width:760px;font-size:16.5px}
+article.prose h2{margin:38px 0 14px;font-size:clamp(20px,2.2vw,26px);line-height:1.35;color:var(--navy);scroll-margin-top:90px}
+article.prose h3{margin:26px 0 10px;font-size:18px;color:var(--navy)}
+article.prose p{margin:0 0 16px}
+article.prose>p:first-of-type{font-size:17.5px;background:#F4F7F9;border-left:3px solid var(--aqua);padding:16px 20px;border-radius:0 4px 4px 0}
+article.prose ul,article.prose ol{margin:0 0 18px 22px}
+article.prose li{margin-bottom:8px}
+article.prose blockquote{margin:0 0 18px;padding:12px 18px;border-left:3px solid var(--blue-brand);background:#F4F7F9;color:#33475a}
+article.prose code{font-family:"IBM Plex Mono",monospace;font-size:.92em;background:#EEF3F7;padding:1px 6px;border-radius:3px}
+article.prose pre{background:#0F2233;color:#E8F0F6;padding:16px;border-radius:5px;overflow-x:auto;margin:0 0 18px}
+article.prose pre code{background:none;color:inherit;padding:0}
+.tblwrap{overflow-x:auto;max-width:100%;margin:0 0 22px;border:1px solid var(--line);border-radius:5px}
+article.prose table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:420px}
+article.prose th{background:var(--navy);color:#fff;text-align:left;padding:10px 14px;font-weight:600}
+article.prose td{padding:9px 14px;border-top:1px solid var(--line)}
+article.prose tbody tr:nth-child(even){background:#FAFCFD}
+aside.toc{position:sticky;top:96px;font-size:13.5px;border-left:1px solid var(--line);padding-left:18px}
+aside.toc b{display:block;margin-bottom:10px;color:var(--navy);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+aside.toc a{display:block;padding:5px 0;color:var(--muted);line-height:1.45;border-left:2px solid transparent;padding-left:10px;margin-left:-12px}
+aside.toc a:hover{color:var(--blue);border-left-color:var(--aqua)}
+.authorbox{margin:40px 0 0;padding:20px;border:1px solid var(--line);border-radius:6px;background:#fff;display:flex;gap:16px;align-items:flex-start}
+.authorbox .av{flex:0 0 52px;height:52px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:18px}
+.authorbox h4{font-size:15px;color:var(--navy);margin-bottom:4px}
+.authorbox p{font-size:13.5px;color:var(--muted);margin:0}
+.cta-art{margin:36px 0 0;padding:26px;border-radius:6px;background:var(--navy);color:#fff}
+.cta-art h3{color:#fff;margin:0 0 8px;font-size:20px}
+.cta-art p{color:#C9D6E2;font-size:14.5px;margin:0 0 16px}
+.cta-art .btn-art{display:inline-flex;align-items:center;height:42px;padding:0 20px;border-radius:4px;background:var(--aqua);color:#fff;font-weight:600;font-size:14.5px;margin-right:10px}
+.cta-art a.alt{color:#fff;text-decoration:underline;font-size:14.5px}
+.tags{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-size:12.5px;background:#EEF3F7;color:#33475a;border-radius:999px;padding:4px 12px}
+.art-band{background:#EEF3F7;border-bottom:1px solid var(--line);overflow:hidden}
+.art-band img{display:block;width:100%;height:clamp(190px,26vw,360px);object-fit:cover;object-position:center 18%}
+.poster{margin:40px 0 0;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fff}
+.poster img{display:block;width:100%;height:auto}
+.poster figcaption{font-size:13px;color:var(--muted);padding:10px 14px;border-top:1px solid var(--line);background:#FAFCFD}
+.fig{margin:0 0 22px}
+.fig img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:5px}
+.fig figcaption{font-size:13px;color:var(--muted);padding-top:8px}
+.peers{margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+.peers b{display:block;margin-bottom:8px;color:var(--navy);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.peers a{display:block;padding:4px 0;color:var(--muted);font-size:13px;line-height:1.45}
+.peers a:hover{color:var(--blue)}
+.related{padding:26px 0 10px;border-top:1px solid var(--line)}
+.related h2{font-size:clamp(19px,2.2vw,24px);color:var(--navy);margin:28px 0 16px}
+.rel-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.relcard{display:block;border:1px solid var(--line);border-radius:6px;background:#fff;padding:16px 18px;transition:border-color .18s,box-shadow .18s}
+.relcard span{display:block;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--aqua);font-weight:600;margin-bottom:6px}
+.relcard b{display:block;font-size:15px;line-height:1.45;color:var(--navy);font-weight:600}
+.relcard:hover{border-color:var(--blue-brand);box-shadow:0 6px 20px rgba(16,28,46,.08)}
+@media(max-width:640px){.rel-grid{grid-template-columns:1fr}}
+</style>
+<!-- calc-assets -->
+<!-- ai-layer:start (generated by scripts/build_ai_layer.py) -->
+<!-- AI/LLM layer: llms.txt · llms-full.txt · md/ · JSON-LD -->
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta name="author" content="Siamraj Public Company Limited">
+<link rel="alternate" type="text/markdown" href="../md/guru/fire-pump-systems-design-and-specifications.md">
+<link rel="canonical" href="https://www.flowcore-waterpump.com/guru/fire-pump-systems-design-and-specifications.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="FlowCore — Siamraj PLC">
+<meta property="og:title" content="ออกแบบ Fire Pump Systems ให้เดินจนพังได้อย่างไร: เช็ก 150% Flow และ 140% Shut-off Head | Pump Guru — FlowCore">
+<meta property="og:description" content="สรุปหลักออกแบบ Fire Pump Systems ตาม NFPA 20: ต้องจ่าย 65% ของ Rated Discharge Pressure ที่ 150% Flow, Shut-off Head ไม่เกิน 140% ของ Design Head และครอบคลุมพิกัด 25–5,000 gpm พร้อมแนวทางเลือก Pump, Driver, Controller ที่ Listed โดย UL/FM/CSA">
+<meta property="og:url" content="https://www.flowcore-waterpump.com/guru/fire-pump-systems-design-and-specifications.html">
+<meta property="og:image" content="https://www.flowcore-waterpump.com/guru/img/fire-pump-systems-design-and-specifications.jpg">
+<meta name="twitter:image" content="https://www.flowcore-waterpump.com/guru/img/fire-pump-systems-design-and-specifications.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ออกแบบ Fire Pump Systems ให้เดินจนพังได้อย่างไร: เช็ก 150% Flow และ 140% Shut-off Head | Pump Guru — FlowCore">
+<meta name="twitter:description" content="สรุปหลักออกแบบ Fire Pump Systems ตาม NFPA 20: ต้องจ่าย 65% ของ Rated Discharge Pressure ที่ 150% Flow, Shut-off Head ไม่เกิน 140% ของ Design Head และครอบคลุมพิกัด 25–5,000 gpm พร้อมแนวทางเลือก Pump, Driver, Controller ที่ Listed โดย UL/FM/CSA">
+<link rel="alternate" type="application/rss+xml" title="Pump Guru — FlowCore" href="https://www.flowcore-waterpump.com/feed.xml">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://www.flowcore-waterpump.com/#organization",
+   "name": "Siamraj Public Company Limited",
+   "alternateName": "FlowCore",
+   "email": "pump@siamrajplc.com",
+   "telephone": "02 743 5010",
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "289/9 Moo 10, Old Rain Way Road, Samrong, Phrapradaeng, Samutprakarn 10130",
+    "addressLocality": "Samut Prakan",
+    "addressCountry": "TH"
+   },
+   "contactPoint": {
+    "@type": "ContactPoint",
+    "telephone": "+66 2743 5010",
+    "contactType": "customer service",
+    "areaServed": "TH",
+    "availableLanguage": [
+     "th",
+     "en"
+    ]
+   },
+   "sameAs": [
+    "https://www.siamrajpump.com/",
+    "https://www.siamrajplc.com/",
+    "https://line.me/R/ti/p/@922hjfkh"
+   ],
+   "url": "https://www.flowcore-waterpump.com/"
+  },
+  {
+   "@type": "BlogPosting",
+   "headline": "ออกแบบ Fire Pump Systems ให้เดินจนพังได้อย่างไร: เช็ก 150% Flow และ 140% Shut-off Head",
+   "description": "สรุปหลักออกแบบ Fire Pump Systems ตาม NFPA 20: ต้องจ่าย 65% ของ Rated Discharge Pressure ที่ 150% Flow, Shut-off Head ไม่เกิน 140% ของ Design Head และครอบคลุมพิกัด 25–5,000 gpm พร้อมแนวทางเลือก Pump, Driver, Controller ที่ Listed โดย UL/FM/CSA",
+   "inLanguage": "th-TH",
+   "datePublished": "2026-12-19",
+   "dateModified": "2026-12-19",
+   "author": {
+    "@type": "Person",
+    "name": "ปฏิภาณ สุขเสงี่ยม",
+    "jobTitle": "Product Manager — EPS, Siamraj Public Company Limited",
+    "worksFor": {
+     "@id": "https://www.flowcore-waterpump.com/#organization"
+    }
+   },
+   "publisher": {
+    "@id": "https://www.flowcore-waterpump.com/#organization"
+   },
+   "articleSection": "มาตรฐาน วัสดุ & ซีล",
+   "keywords": "ออกแบบ Fire Pump Systems ให้ทำงานจนพังได้อย่างไร",
+   "isPartOf": {
+    "@id": "https://www.flowcore-waterpump.com/guru/#blog"
+   },
+   "audience": {
+    "@type": "Audience",
+    "audienceType": "Thai engineers and maintenance technicians",
+    "geographicArea": {
+     "@type": "Country",
+     "name": "Thailand"
+    }
+   },
+   "about": [
+    {
+     "@type": "Thing",
+     "name": "Centrifugal pump"
+    },
+    {
+     "@type": "Thing",
+     "name": "Net positive suction head"
+    }
+   ],
+   "image": [
+    "https://www.flowcore-waterpump.com/guru/img/fire-pump-systems-design-and-specifications.jpg"
+   ],
+   "@id": "https://www.flowcore-waterpump.com/guru/fire-pump-systems-design-and-specifications.html#article",
+   "url": "https://www.flowcore-waterpump.com/guru/fire-pump-systems-design-and-specifications.html",
+   "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://www.flowcore-waterpump.com/guru/fire-pump-systems-design-and-specifications.html"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "inLanguage": "th-TH",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "ปั๊มดับเพลิงต้องผ่านเกณฑ์ 150% Flow อย่างไร",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "ปั๊มดับเพลิงต้องส่ง Rated Discharge Pressure ได้ไม่น้อยกว่า 65% ที่อัตราไหล 150% ของ Rated Flow ตัวอย่างเช่น ปั๊มขนาด 1,500 gpm ที่ 150 psig ต้องจ่ายน้ำได้ที่ 2,250 gpm ด้วยแรงดันไม่ต่ำกว่า 97.5 psig"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Shut-off Head ต้องไม่เกินเท่าไร และเพื่ออะไร",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Shut-off Head ต้องไม่เกิน 140% ของ Design Head เกณฑ์นี้ใช้กำหนดพิกัดแรงดันของระบบท่อและอุปกรณ์ดับเพลิง และเป็นส่วนหนึ่งของ NFPA 20 Acceptance สำหรับปั๊มดับเพลิง"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Diesel Engine ต้องทดสอบเดินเครื่องและสตาร์ทอย่างไร",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Diesel Engine ควรเดินเครื่องทดสอบสัปดาห์ละ 1 ครั้ง ครั้งละ 30 นาที จนกว่าจะเกิดเหตุฉุกเฉินจริง และถังน้ำมันมาตรฐานออกแบบให้เดินเครื่องต่อเนื่องได้ 8 ชั่วโมง หากเครื่องยนต์ไม่สามารถสตาร์ทติดภายใน 3–5 วินาทีแรก โอกาสที่จะสตาร์ทติดแทบเป็นศูนย์ จึงต้องตรวจสอบจังหวะสตาร์ทระหว่างการทดสอบรายสัปดาห์อย่างใกล้ชิด"
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://www.flowcore-waterpump.com/index.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Pump Guru — ออกแบบ Fire Pump Systems ให้เดินจนพังได้อย่างไร: เช็ก 150% Flow และ 140% Shut-off Head",
+     "item": "https://www.flowcore-waterpump.com/guru/fire-pump-systems-design-and-specifications.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<!-- ai-layer:end -->
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="../index.html"><img src="../flowcore-logo.png" alt="FlowCore"></a>
+    <nav class="nav-links">
+      <a href="../index.html#products">ผลิตภัณฑ์</a>
+      <a href="../selector.html">โปรแกรมเลือกปั๊ม</a>
+      <a href="../tdh.html">คำนวณ TDH</a>
+      <a href="index.html">Pump Guru</a>
+      <a href="calculators.html">เครื่องมือคำนวณ</a>
+      <a href="../index.html#contact">ติดต่อ</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-ghost" href="../index.html#contact">ขอใบเสนอราคา</a>
+      <a class="btn btn-primary" href="../selector.html">เลือกปั๊ม</a>
+    </div>
+  </div>
+</header>
+
+<div class="art-hero"><div class="wrap">
+<div class="crumb"><a href="../index.html">หน้าแรก</a> › <a href="index.html">Pump Guru</a> › <a href="index.html#c-standard">มาตรฐาน วัสดุ &amp; ซีล</a></div>
+<span class="eyebrow" style="margin-top:18px">มาตรฐาน วัสดุ &amp; ซีล</span>
+<h1>ออกแบบ Fire Pump Systems ให้เดินจนพังได้อย่างไร: เช็ก 150% Flow และ 140% Shut-off Head</h1>
+<div class="art-meta">
+<span class="pill">มาตรฐาน วัสดุ &amp; ซีล</span>
+<span>อ่านประมาณ 17 นาที</span>
+<span>โดย ปฏิภาณ สุขเสงี่ยม</span>
+<span>ปรับปรุง 2026-12-19</span>
+</div>
+</div></div>
+
+<div class="wrap art-wrap">
+<article class="prose">
+<blockquote><strong>แหล่งอ้างอิง:</strong> สรุปจากบทความ <em>Fire Pump Systems - Design and Specifications</em> ในเอกสาร <strong>CENTRIFUGAL PUMPS HANDBOOK.pdf</strong> (หน้า 251–255)</blockquote>
+<blockquote><strong>ข้อแนะนำการใช้งานคำศัพท์เฉพาะ:</strong> เอกสารฉบับนี้ใช้คำศัพท์เฉพาะทางวิศวกรรมและชื่ออุปกรณ์เป็นภาษาอังกฤษแบบทับศัพท์ (เช่น <em>Listed</em>, <em>Shut-off Head</em>, <em>Diesel Engine</em>, <em>Right Angle Gear</em>, <em>Controller</em>, <em>Z-Purge</em>, <em>NEMA 7</em>, <em>Hydrotest</em>, <em>MAWP</em>) เพื่อความถูกต้องในการสื่อสารและจัดทำ <strong>Specifications</strong> ตามมาตรฐานสากล</blockquote>
+<hr>
+<h2 id="h-1-ภาพรวมและปรัชญาการออกแบบ-fire-pump-systems">1. ภาพรวมและปรัชญาการออกแบบ Fire Pump Systems</h2>
+<p>การออกแบบและจัดทำ <strong>Specifications</strong> สำหรับ <strong>Fire Pump Systems</strong> มีปรัชญาที่แตกต่างจาก <strong>Process Pumps</strong> ในโรงงานอุตสาหกรรมอย่างสิ้นเชิง:</p>
+<ul><li><strong>Process Units:</strong> ออกแบบให้ระบบปกป้องตัวเองเป็นหลัก โดยติดตั้ง <strong>Shutdowns</strong> และ <strong>Monitors</strong> ต่างๆ เพื่อหยุดเครื่องทันทีเมื่อมีความผิดปกติ (เช่น อุณหภูมิสูง, การสั่นสะเทือนเกินค่า)</li><li><strong>Fire Pump Systems:</strong> ออกแบบเพื่อ <strong>ปกป้องชีวิตและทรัพย์สิน (Protect Life and Property)</strong> โดยต้องทำงานได้อย่างเชื่อถือได้ภายใต้สภาวะวิกฤตที่สุดเป็นเวลาต่อเนื่องหลายชั่วโมง <strong>แม้จะต้องเดินเครื่องจนพัง (Operate to Destruction)</strong> ก็ตาม — เช่น หากเกิดเพลิงไหม้ไปแล้ว 3 ชั่วโมง ระดับ <strong>Vibration</strong> ของ <strong>Diesel Engine</strong> จะไม่สำคัญอีกต่อไป ตราบใดที่ <strong>Pump</strong> ยังคงส่งน้ำดับเพลิงได้อย่างเพียงพอ</li><li><strong>Simpler is Usually Better:</strong> ความเรียบง่ายและตรงไปตรงมาคือหัวใจสำคัญของการออกแบบระบบ <strong>Fire Water</strong> เพื่อให้มั่นใจว่าระบบจะทำงานได้จริงเมื่อเกิดเหตุฉุกเฉิน</li></ul>
+<hr>
+<h2 id="h-2-pumps-ข้อกำหนดและสมรรถนะของปั๊มดับเพลิง">2. Pumps (ข้อกำหนดและสมรรถนะของปั๊มดับเพลิง)</h2>
+<p>ระบบ <strong>Fire Pump</strong> พื้นฐานประกอบด้วย <strong>Pump</strong>, <strong>Driver</strong> และ <strong>Controller</strong> ที่ได้รับการรับรอง (<strong>Listed</strong>) จากสถาบันอิสระ เช่น <strong>UL (Underwriters Laboratories)</strong>, <strong>FM (Factory Mutual)</strong> หรือ <strong>CSA (Canadian Standards Association)</strong></p>
+<h3>2.1 พิกัดและสมรรถนะทางชลศาสตร์ (NFPA 20 Acceptance)</h3>
+<ul><li><strong>Rated Capacity:</strong> ปั๊มดับเพลิงมีพิกัดเป็นขั้นๆ ตั้งแต่ <strong>25 gpm ถึง 5,000 gpm</strong> (ปั๊ม 1 ตัวสามารถรับรองได้มากกว่า 1 Operating Point แต่ต้องผ่านเกณฑ์ทั้งหมดทุกจุด)</li><li><strong>Overload Point (150% Flow):</strong> ต้องส่งแรงดันจ่าย (<strong>Rated Discharge Pressure</strong>) ได้ <strong>ไม่น้อยกว่า 65%</strong> ที่อัตราไหล <strong>150% ของ Rated Flow</strong></li><li><em>ตัวอย่าง:</em> ปั๊มขนาด 1,500 gpm ที่ 150 psig ต้องจ่ายน้ำได้ที่ 2,250 gpm ด้วยแรงดันไม่ต่ำกว่า 97.5 psig</li><li><strong>Shut-off Head:</strong> แรงดันที่จุดปิดวาล์ว (<strong>Shut-off Head</strong>) ต้อง <strong>ไม่เกิน 140% ของ Design Head</strong> เพื่อใช้กำหนดพิกัดแรงดันของระบบท่อ (<strong>Piping System</strong>) และอุปกรณ์ดับเพลิง</li></ul>
+<h3>2.2 ประเภทปั๊มและมาตรฐานการผลิต</h3>
+<ul><li><strong>รูปแบบที่ได้รับการรับรอง:</strong> มีทั้งแบบ <strong>Horizontal Centrifugal</strong> (End-Suction, Split-Case), <strong>Vertical In-Line</strong> และ <strong>Vertical Shaft Turbine Pumps</strong> (มักใช้ร่วมกับ <strong>Right Angle Gear</strong> เมื่อขับด้วยเครื่องยนต์ดีเซล)</li><li><strong>ข้อสังเกตสำคัญ:</strong> <strong>Listed Fire Pumps</strong> <strong>ไม่ได้ออกแบบและผลิตตามมาตรฐาน API 610</strong> แต่ผลิตตามข้อกำหนดเฉพาะของ <strong>NFPA 20</strong> และ <strong>UL/FM</strong></li></ul>
+<h3>2.3 Materials of Construction</h3>
+<p>การเลือกวัสดุขึ้นอยู่กับชนิดของน้ำดับเพลิง (น้ำจืด, น้ำกร่อย, น้ำทะเล) และอายุการใช้งานที่คาดหวัง:</p>
+<ul><li><strong>งานทั่วไปบนบก (Land-based Fresh Water):</strong> นิยมใช้ <strong>Cast Iron Case</strong> คู่กับ <strong>Bronze Impellers</strong> และชิ้นส่วนสึกหรอที่เป็น Bronze (อย่างไรก็ตาม ต้องคำนึงถึงอัตราการกัดกร่อนของ Casing แม้ในน้ำจืด)</li><li><strong>งานที่มีการกัดกร่อนสูง / น้ำทะเล / Offshore:</strong></li><li><strong>Vertical Pumps:</strong> มีทางเลือกโลหะวิทยาหลากหลายกว่ามาก เช่น <strong>Zinc-Free Bronze</strong>, <strong>Nickel-Aluminum Bronze</strong> และ <strong>Higher Alloys</strong> (Carbon Steel พบน้อยมากในปั๊มแนวตั้ง)</li><li><strong>Horizontal Pumps:</strong> เริ่มจาก Bronze Casing ขยับไปสู่ <strong>Carbon Steel</strong>, <strong>Austenitic Steels (300 Series Stainless Steel)</strong> และ <strong>Alloy 20</strong> สำหรับงานกัดกร่อนรุนแรงหรือโครงการที่ต้องการอายุการใช้งานยาวนานเป็นพิเศษ</li></ul>
+<h3>2.4 การดัดแปลงอุปกรณ์และความสำคัญของ "Labeling"</h3>
+<ul><li>หากผู้ใช้ต้องการอัปเกรดวัสดุ ระบบควบคุม หรืออุปกรณ์เสริมเพิ่มเติมจนอาจทำให้หลุดจากการรับรอง (<strong>Void the Label</strong>) ในทางปฏิบัติมักเป็นเพียงประเด็นด้านการตีความหากอุปกรณ์ตั้งต้นเป็น <strong>Listed Equipment</strong> และการเปลี่ยนแปลงนั้นเป็นการยกระดับด้านวัสดุ การควบคุม หรือ <strong>Reliability</strong> ให้สูงขึ้น ทั้งนี้ความเข้มงวดของ <strong>Labeling</strong> ขึ้นอยู่กับพื้นที่ตั้ง หน่วยงานราชการ และบริษัทประกันภัย (<strong>Insurance Carriers</strong>)</li></ul>
+<hr>
+<h2 id="h-3-drivers-เครื่องยนต์และมอเตอร์ต้นกำลัง">3. Drivers (เครื่องยนต์และมอเตอร์ต้นกำลัง)</h2>
+<p>แม้ <strong>Pump</strong> จะเป็นหัวใจทางกล แต่ <strong>Driver</strong> มักเป็นส่วนที่ต้องใส่ใจในการกำหนด <strong>Specifications</strong> และออกแบบมากที่สุด</p>
+<h3>3.1 Diesel Engine Drives (นิยมใช้มากที่สุด)</h3>
+<ul><li>เหตุผลหลักที่นิยมใช้ <strong>Diesel Engine</strong> เพราะกำลังขับมักสูงเกินกว่าที่ระบบ <strong>UPS (Uninterruptible Power Source)</strong> จะรองรับได้ และต้องจัดทำสเปกอย่างละเอียดโดยวิศวกรผู้รับผิดชอบ</li><li><strong>รูปแบบการใช้งาน:</strong> เดินเครื่องทดสอบเพียง <strong>สัปดาห์ละ 1 ครั้ง ครั้งละ 30 นาที</strong> จนกว่าจะเกิดเหตุฉุกเฉินจริง ซึ่งระบบถังน้ำมันมาตรฐานออกแบบให้เดินเครื่องต่อเนื่องได้ <strong>8 ชั่วโมง</strong> (ในแบบ Vertical มักใช้ <strong>Elevated Fuel Tank</strong> พร้อม <strong>Containment Reservoir</strong>)</li><li><strong>Starting Systems (ระบบสตาร์ท):</strong></li><li>ระบบพื้นฐานใช้ <strong>Dual Sets of Batteries</strong></li><li>ระบบทางเลือกหรือระบบสำรอง: <strong>Pneumatic System</strong> (Compressed Air พร้อมขวด <strong>Nitrogen Back-up</strong>) และ <strong>Hydraulic Starting System</strong></li><li>เครื่องยนต์ขนาดใหญ่กว่า <strong>200 hp</strong> มักมีช่องสตาร์ท 2 ช่อง เพื่อติดตั้งระบบสตาร์ท 2 รูปแบบคู่กัน</li><li><strong>กฎ 3–5 วินาที:</strong> ผู้ใช้งานที่มีประสบการณ์เห็นตรงกันว่า <strong>หากเครื่องยนต์ไม่สามารถสตาร์ทติดภายใน 3–5 วินาทีแรก โอกาสที่จะสตาร์ทติดแทบจะเป็นศูนย์</strong> ดังนั้นต้องตรวจสอบจังหวะสตาร์ทระหว่างการทดสอบรายสัปดาห์อย่างใกล้ชิด และแก้ไขความผิดปกติทันที</li></ul>
+<h3>3.2 Electric Motor Drives</h3>
+<ul><li>พบได้น้อยกว่า <strong>Diesel Engine</strong> โดยมักใช้ในกรณีที่ <strong>Firewater Pump</strong> ถูกใช้งานร่วมกับการสูบน้ำทั่วไป (<strong>Water Lift</strong>) หรือ <strong>Washdown Services</strong></li><li>มีจำหน่ายในรุ่น <strong>UL / FM / CSA Listed</strong> ทั้งแบบ <strong>Horizontal</strong> และ <strong>Vertical</strong></li><li>ข้อกำหนด <strong>NFPA 20 (ฉบับปรับปรุง มกราคม 1998)</strong> กำหนดให้ <strong>Fire Pump Motors ต้องเป็น UL Listed</strong></li></ul>
+<hr>
+<h2 id="h-4-controllers-และ-nec-area-classification">4. Controllers และ NEC Area Classification</h2>
+<p><strong>Controllers</strong> เป็นอุปกรณ์หลักชิ้นสุดท้ายที่ได้รับการรับรองจากสถาบันมาตรฐาน และมาพร้อมตัวเลือกเสริม รวมถึง <strong>Remote System Contacts</strong> สำหรับเชื่อมโยงกับปั๊มและอุปกรณ์อื่นๆ</p>
+<h3>ความท้าทายด้าน Hazardous Area Classification (NEC)</h3>
+<p>โดยปกติ <strong>Standard Drivers และ Standard Controllers ไม่ได้ถูกออกแบบมาสำหรับพื้นที่อันตรายตามมาตรฐาน NEC (National Electrical Code)</strong> และเซ็นเซอร์ควบคุมของ <strong>Diesel Engine</strong> รวมถึงระบบ <strong>Battery Start</strong> ก็ไม่ได้ออกแบบสำหรับพื้นที่อันตรายเช่นกัน</p>
+<p>แนวทางออกแบบเมื่อต้องติดตั้งในพื้นที่ <strong>Class 1, Division I หรือ II</strong>:</p>
+<ol><li><strong>Z-Purge System:</strong> เป็นวิธีที่คุ้มค่าที่สุดในการผ่านเกณฑ์ <strong>Division I / II</strong> โดยอาจเพิ่มต้นทุนของ Controller ขึ้นสูงสุดประมาณ <strong>50%</strong></li><li><strong>Custom Electric Controllers:</strong> ใช้ตู้ <strong>Hermetically Sealed</strong> หรือ <strong>NEMA 7 Enclosures</strong> สำหรับอุปกรณ์ที่อาจเกิดประกายไฟทั้งหมด (เช่น สวิตช์ <strong>NEMA 7</strong> ในตู้ <strong>316SS</strong> พร้อมระบบ Purge ที่ตู้ชาร์จและกล่องแบตเตอรี่) แต่วิธีนี้มีราคาสูงมาก</li><li><strong>Pneumatic Engine Controllers + Air Start:</strong> ไม่มีอุปกรณ์ไฟฟ้า จึงถือว่ามีคุณสมบัติ <strong>Explosion-Proof</strong> โดยธรรมชาติ แม้จะไม่มีจำหน่ายในรูปแบบ <strong>UL/FM Listed</strong> เชิงพาณิชย์ก็ตาม</li><li><strong>PLC Logic Controllers:</strong> มีจำหน่ายทั้งแบบมาตรฐานทั่วไป (ไม่เป็น UL/FM Listed) หรือแบบ <strong>Pneumatic Controls</strong> ที่สั่งทำพิเศษ</li><li><strong>Electric Motors:</strong> ต้องระบุ <strong>Area Classification</strong> ให้ตรงตามพื้นที่ติดตั้งด้วย</li></ol>
+<hr>
+<h2 id="h-5-instrumentation-เครื่องมือวัดและระบบควบคุม">5. Instrumentation (เครื่องมือวัดและระบบควบคุม)</h2>
+<ul><li><strong>Fire Pump Systems ไม่ใช่ Process Systems:</strong> เครื่องมือวัดขั้นสูงอย่าง <strong>Transmitters</strong> หรือ <strong>"Smart" Devices</strong> ที่ใช้ในกระบวนการผลิต จึงไม่ค่อยพบในระบบดับเพลิง</li><li><strong>เกณฑ์การพิจารณา:</strong> หากมีการนำอุปกรณ์วัดอัจฉริยะมาใช้ ต้องทบทวนวัตถุประสงค์และหน้าที่อย่างรอบคอบว่าให้ข้อมูลที่เป็นประโยชน์จริงโดยไม่สร้างความซับซ้อนเกินจำเป็น</li><li><strong>หลีกเลี่ยงความซับซ้อน:</strong> เนื่องจากสภาวะที่เกิดขึ้นจริงในเหตุเพลิงไหม้นั้นคาดเดาได้ยากมาก ระบบควบคุมจึงต้อง <strong>เรียบง่ายและตรงไปตรงมาที่สุด (Simple and Straightforward)</strong> เพื่อไม่ให้ตกเป็นเหยื่อของผลลัพธ์ที่ไม่พึงประสงค์ (<strong>Law of Unintended Consequences</strong>)</li></ul>
+<hr>
+<h2 id="h-6-มาตรฐานอุตสาหกรรม-industry-standards">6. มาตรฐานอุตสาหกรรม (Industry Standards)</h2>
+<p>มาตรฐานหลักสำหรับ <strong>Fire Pump Systems</strong> มาจาก 2 องค์กรใหญ่ที่มีบทบาทเสริมกัน ไม่ได้ขัดแย้งกัน:</p>
+<h3>6.1 National Fire Protection Association — NFPA 20</h3>
+<p><em>Standard for the Installation of Centrifugal Fire Pumps</em></p>
+<ul><li><strong>บทบาท:</strong> เป็นคู่มือปฏิบัติ (<strong>"How-to" Manual</strong>) ที่ครอบคลุมข้อกำหนดด้านการออกแบบและติดตั้งทั้งระดับอุปกรณ์และทั้งระบบ (ไม่ทำหน้าที่รับรองหรือตรวจประเมิน)</li><li><strong>ขอบเขต:</strong> ครอบคลุม <strong>Vertical Shaft Turbine Pumps</strong>, <strong>Horizontal (End-Suction &amp; Split-Case)</strong>, <strong>Vertical In-Line Pumps</strong>, <strong>Motors</strong>, <strong>Right Angle Gears</strong>, <strong>Diesel Engine Drives</strong> รวมถึงอุปกรณ์ประกอบ เช่น <strong>Fuel Supply</strong>, <strong>Exhaust System</strong>, <strong>Control System</strong>, ตารางขนาดท่อขั้นต่ำ (<strong>Minimum Pipe Sizing</strong>), การทดสอบสมรรถนะ และการทดสอบตามวาระ (<strong>Periodic Testing</strong>)</li><li><strong>ข้อควรระวังในการเขียน Spec เพิ่มเติม:</strong> เนื่องจาก <strong>NFPA 20</strong> มีรายละเอียดครบถ้วนในตัวเองอยู่แล้ว การเขียนข้อกำหนดเสริมแบบ <strong>Stand-alone</strong> หรือ <strong>Ancillary</strong> ที่ขัดแย้งกับ <strong>NFPA 20</strong> มักส่งผลให้ <strong>มาตรฐานของระบบลดต่ำลง</strong></li></ul>
+<h3>6.2 Underwriters Laboratories — UL Standards</h3>
+<ul><li><strong>บทบาท:</strong> ตรวจประเมินและรับรองจากบุคคลที่สาม (<strong>Third-Party Evaluation</strong>) โดยเน้นด้าน <strong>Performance</strong>, <strong>Construction Design</strong> และ <strong>Materials of Construction</strong> รวมถึงมีการสุ่มตรวจโรงงานผู้ผลิตแบบไม่แจ้งล่วงหน้า (<strong>Unannounced Surveillance Visits</strong>)</li><li><strong>มาตรฐานหลัก 3 ฉบับ:</strong></li></ul>
+<div class="tblwrap"><table><thead><tr><th>มาตรฐาน</th><th>อุปกรณ์ที่ครอบคลุม</th><th>เกณฑ์การทดสอบและรับรองที่สำคัญ</th></tr></thead><tbody><tr><td><strong>UL 448</strong></td><td><strong>Centrifugal Fire Pumps</strong></td><td>ทดสอบ <strong>TDH</strong>, <strong>Capacity</strong>, <strong>Efficiency/Power</strong>, ความแข็งแรงและการทนกัดกร่อนของวัสดุ; ทำ <strong>Hydrotest ที่ 2 เท่า (200%) ของ MAWP</strong> (สูงกว่ามาตรฐานปั๊มทั่วไปที่ทำ 150%) และทดสอบสมรรถนะการไหล + Hydrostatic Integrity ในทุกเครื่องที่ติดเครื่องหมาย UL</td></tr><tr><td><strong>UL 1247</strong></td><td><strong>Diesel Engines</strong></td><td>ทดสอบต่อเนื่องบน <strong>Dynamometer</strong>, ตรวจสอบ <strong>Speed Control</strong> และ <strong>Overspeed Shutdown</strong>, ทดสอบการสตาร์ททั้งสภาวะร้อนและเย็น (<strong>Hot &amp; Cold Start</strong>) รวมถึงทดสอบ Dynamometer ในทุกเครื่องก่อนส่งมอบ</td></tr><tr><td><strong>UL 218</strong></td><td><strong>Engine &amp; Motor Controllers</strong></td><td>บริหารงานโดยฝ่าย <strong>Industrial Controls</strong> เน้นความปลอดภัยจากอัคคีภัย/ไฟฟ้าดูด ควบคู่กับความมั่นใจในการสตาร์ทเครื่องฉุกเฉิน</td></tr></tbody></table></div>
+<h3>6.3 แนวโน้มมาตรฐานสากล (IBC / NWIP)</h3>
+<p>มีการจัดทำร่างข้อกำหนดระดับสากลเพื่อผนวกรวมข้อกำหนดของ <strong>NFPA 20</strong> และ <strong>UL 218</strong> เข้าด้วยกัน ภายใต้ <strong>IBC (International Building Code / New Work Item Proposal - NWIP)</strong> เพื่อรองรับตลาดต่างประเทศสำหรับผู้ผลิต</p>
+<hr>
+<h2 id="h-7-สรุปแนวทางสำคัญสำหรับผู้ออกแบบและจัดทำ-specifications">7. สรุปแนวทางสำคัญสำหรับผู้ออกแบบและจัดทำ Specifications</h2>
+<ol><li><strong>ยึด NFPA 20 เป็นแกนหลัก</strong> และใช้ร่วมกับอุปกรณ์ที่ผ่านการรับรอง <strong>UL 448 / UL 1247 / UL 218</strong> (หรือ <strong>FM / CSA Listed</strong>) โดยหลีกเลี่ยงการเพิ่ม Spec อื่นที่อาจขัดแย้งกับ <strong>NFPA 20</strong></li><li><strong>ตรวจสอบ Area Classification (NEC)</strong> ล่วงหน้าเสมอ หากต้องติดตั้งในพื้นที่ <strong>Division I / II</strong> ต้องระบุ <strong>Z-Purge</strong>, <strong>NEMA 7</strong> หรือระบบ <strong>Pneumatic / Air Start</strong> ให้ชัดเจนตั้งแต่ขั้นตอนจัดซื้อ</li><li><strong>ออกแบบระบบสตาร์ทและเชื้อเพลิงของ Diesel Engine ให้พร้อมรบ</strong> (ถังน้ำมันสำรอง <strong>8 ชั่วโมง</strong>, ระบบสตาร์ทสำรอง และตรวจสอบการติดเครื่องภายใน <strong>3–5 วินาที</strong> ทุกสัปดาห์)</li><li><strong>เลือกวัสดุให้เหมาะกับคุณภาพน้ำ</strong> (เช่น ใช้ Bronze หรือ High Alloys เมื่อเป็นน้ำกร่อย/น้ำทะเล โดยเฉพาะใน <strong>Vertical Pumps</strong>)</li><li><strong>ตัดความซับซ้อนของระบบควบคุมและ Instrumentation</strong> เพื่อไม่ให้เกิดการสั่งหยุดเครื่องโดยไม่จำเป็นขณะเกิดเหตุเพลิงไหม้จริง</li></ol>
+<h2 id="h-คำถามที่พบบ่อย">คำถามที่พบบ่อย</h2>
+<h3>ปั๊มดับเพลิงต้องผ่านเกณฑ์ 150% Flow อย่างไร</h3>
+<p>ปั๊มดับเพลิงต้องส่ง Rated Discharge Pressure ได้ไม่น้อยกว่า 65% ที่อัตราไหล 150% ของ Rated Flow ตัวอย่างเช่น ปั๊มขนาด 1,500 gpm ที่ 150 psig ต้องจ่ายน้ำได้ที่ 2,250 gpm ด้วยแรงดันไม่ต่ำกว่า 97.5 psig</p>
+<h3>Shut-off Head ต้องไม่เกินเท่าไร และเพื่ออะไร</h3>
+<p>Shut-off Head ต้องไม่เกิน 140% ของ Design Head เกณฑ์นี้ใช้กำหนดพิกัดแรงดันของระบบท่อและอุปกรณ์ดับเพลิง และเป็นส่วนหนึ่งของ NFPA 20 Acceptance สำหรับปั๊มดับเพลิง</p>
+<h3>Diesel Engine ต้องทดสอบเดินเครื่องและสตาร์ทอย่างไร</h3>
+<p>Diesel Engine ควรเดินเครื่องทดสอบสัปดาห์ละ 1 ครั้ง ครั้งละ 30 นาที จนกว่าจะเกิดเหตุฉุกเฉินจริง และถังน้ำมันมาตรฐานออกแบบให้เดินเครื่องต่อเนื่องได้ 8 ชั่วโมง หากเครื่องยนต์ไม่สามารถสตาร์ทติดภายใน 3–5 วินาทีแรก โอกาสที่จะสตาร์ทติดแทบเป็นศูนย์ จึงต้องตรวจสอบจังหวะสตาร์ทระหว่างการทดสอบรายสัปดาห์อย่างใกล้ชิด</p>
+<figure class="poster"><a href="img/fire-pump-systems-design-and-specifications.jpg" target="_blank" rel="noopener"><img src="img/fire-pump-systems-design-and-specifications.jpg" alt="โปสเตอร์สรุป: ออกแบบ Fire Pump Systems ให้เดินจนพังได้อย่างไร: เช็ก 150% Flow และ 140% Shut-off Head" loading="lazy"></a><figcaption>โปสเตอร์สรุปบทความ — คลิกเพื่อเปิดรูปเต็ม</figcaption></figure>
+<!-- /prose -->
+<div class="authorbox">
+<div class="av">ป</div>
+<div>
+<h4>ปฏิภาณ สุขเสงี่ยม</h4>
+<p>Product Manager — EPS, Siamraj Public Company Limited — เขียนจากงานเลือกปั๊มและแก้ปัญหาหน้างานจริง</p>
+</div></div>
+<div class="cta-art">
+<h3>ให้ทีมวิศวกรช่วยตรวจระบบคุณไหม</h3>
+<p>ส่งข้อมูลท่อดูด ระดับน้ำ และอัตราการไหลมาให้ทีมวิศวกร FlowCore ตรวจ NPSH กับจุดทำงานให้ — ตอบกลับภายในวันทำการ</p>
+<a class="btn-art" href="../index.html#contact">ขอใบเสนอราคา</a>
+<a class="alt" href="../selector.html">ลองเลือกปั๊มเอง</a>
+</div>
+<div class="tags"><span>Fire Pump Systems</span><span>NFPA 20</span><span>Shut-off Head</span><span>150% Flow</span><span>Diesel Engine</span><span>Controller</span><span>UL/FM</span><span>มาตรฐาน วัสดุ &amp; ซีล</span></div>
+</article>
+<aside class="toc"><b>ในบทความนี้</b><a href="#h-1-ภาพรวมและปรัชญาการออกแบบ-fire-pump-systems">1. ภาพรวมและปรัชญาการออกแบบ Fire Pump Systems</a><a href="#h-2-pumps-ข้อกำหนดและสมรรถนะของปั๊มดับเพลิง">2. Pumps (ข้อกำหนดและสมรรถนะของปั๊มดับเพลิง)</a><a href="#h-3-drivers-เครื่องยนต์และมอเตอร์ต้นกำลัง">3. Drivers (เครื่องยนต์และมอเตอร์ต้นกำลัง)</a><a href="#h-4-controllers-และ-nec-area-classification">4. Controllers และ NEC Area Classification</a><a href="#h-5-instrumentation-เครื่องมือวัดและระบบควบคุม">5. Instrumentation (เครื่องมือวัดและระบบควบคุม)</a><a href="#h-6-มาตรฐานอุตสาหกรรม-industry-standards">6. มาตรฐานอุตสาหกรรม (Industry Standards)</a><a href="#h-7-สรุปแนวทางสำคัญสำหรับผู้ออกแบบและจัดทำ-specifications">7. สรุปแนวทางสำคัญสำหรับผู้ออกแบบและจัดทำ Specifications</a><a href="#h-คำถามที่พบบ่อย">คำถามที่พบบ่อย</a><div class="peers"><b>บทความในหมวดเดียวกัน</b><a href="mechanical-seal-api-plans.html">Mechanical Seal รั่วเพราะอะไร: API Plan 11/13/32/52/53/62 และภาพอธิบาย 12 หน้า</a><a href="mechanical-seal-selection-application.html">เลือก Mechanical Seal ให้ Centrifugal Pump: ชนิด Seal วัสดุ Seal Face และ API Plan 23/32/52</a><a href="pump-types-materials-reliability.html">ชนิดปั๊มและวัสดุตามงานเฉพาะทาง: API 610 vs ANSI B73.1 และ LCC ที่ CapEx ไม่ใช่ตัวตัดสิน</a><a href="pump-specification-procurement.html">จัดทำสเปกและจัดซื้อ Centrifugal Pump: เอกสารที่ต้องคุมและเกณฑ์ตรวจรับ</a></div></aside>
+</div>
+<section class="related"><div class="wrap"><h2>บทความที่เกี่ยวข้อง</h2><div class="rel-grid"><a class="relcard" href="mechanical-seals-reliability.html"><span>มาตรฐาน วัสดุ &amp; ซีล</span><b>Mechanical Seal รั่วก่อนกำหนด: เช็กลิสต์ 3 จุดซีลและสาเหตุ Premature Failure</b></a><a class="relcard" href="pump-pressure-ratings-and-oversizing.html"><span>มาตรฐาน วัสดุ &amp; ซีล</span><b>แรงดัน MAWP Casing ปั๊มถึง 14,000 psig: เลือก Radially หรือ Axially Split อย่างไรไม่ให้ Oversizing</b></a><a class="relcard" href="pump-nomenclature-basics-and-comparison.html"><span>มาตรฐาน วัสดุ &amp; ซีล</span><b>อ่าน Nomenclature ปั๊มให้ขาดใน 4 บท: Head, Cavitation และ Centrifugal vs PD Pump</b></a></div></div></section>
+
+<footer>
+  <div class="wrap">
+    <div class="fbottom" style="border-top:1px solid var(--line);margin-top:40px;padding:22px 0;font-size:13px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px">
+      <span>© 2026 Siamraj Public Company Limited · FlowCore</span>
+      <span>ตัวเลขเส้นโค้งอ้างอิงจากผลทดสอบผู้ผลิต · ควรยืนยันด้วยโปรแกรมเลือกปั๊ม</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

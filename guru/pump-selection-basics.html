@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>เลือก Pump เบื้องต้นจาก 3 Design Parameters ก่อนกำหนด Operating Point อย่างไร | Pump Guru — FlowCore</title>
+<meta name="description" content="สรุปหลักการเลือก Pump จากชุดบทความ Selecting a Pump 5 ตอน เริ่มจาก Systems Analysis, Liquid Properties และ Process Variables สู่ 3 Design Parameters เพื่อกำหนด Type, Suction Pressure, Efficiency และคาดการณ์ Operating Point จริงในระบบ">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+<style>
+.art-hero{padding:44px 0 8px;background:linear-gradient(180deg,#F4F7F9 0%,#fff 100%);border-bottom:1px solid var(--line)}
+.art-hero .eyebrow{display:inline-block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--aqua);font-weight:600;margin-bottom:12px}
+.art-hero h1{font-size:clamp(26px,3.4vw,40px);line-height:1.28;max-width:900px;color:var(--navy)}
+.art-meta{display:flex;flex-wrap:wrap;gap:18px;margin-top:18px;font-size:13px;color:var(--muted)}
+.art-meta .pill{background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-weight:600;color:var(--navy)}
+.crumb{font-size:13px;color:var(--muted);padding:16px 0 0}
+.crumb a{color:var(--blue)}
+.art-wrap{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:48px;padding:36px 0 64px;align-items:start}
+@media(max-width:900px){.art-wrap{grid-template-columns:1fr;gap:24px} aside.toc{display:none}}
+article.prose{min-width:0;max-width:760px;font-size:16.5px}
+article.prose h2{margin:38px 0 14px;font-size:clamp(20px,2.2vw,26px);line-height:1.35;color:var(--navy);scroll-margin-top:90px}
+article.prose h3{margin:26px 0 10px;font-size:18px;color:var(--navy)}
+article.prose p{margin:0 0 16px}
+article.prose>p:first-of-type{font-size:17.5px;background:#F4F7F9;border-left:3px solid var(--aqua);padding:16px 20px;border-radius:0 4px 4px 0}
+article.prose ul,article.prose ol{margin:0 0 18px 22px}
+article.prose li{margin-bottom:8px}
+article.prose blockquote{margin:0 0 18px;padding:12px 18px;border-left:3px solid var(--blue-brand);background:#F4F7F9;color:#33475a}
+article.prose code{font-family:"IBM Plex Mono",monospace;font-size:.92em;background:#EEF3F7;padding:1px 6px;border-radius:3px}
+article.prose pre{background:#0F2233;color:#E8F0F6;padding:16px;border-radius:5px;overflow-x:auto;margin:0 0 18px}
+article.prose pre code{background:none;color:inherit;padding:0}
+.tblwrap{overflow-x:auto;max-width:100%;margin:0 0 22px;border:1px solid var(--line);border-radius:5px}
+article.prose table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:420px}
+article.prose th{background:var(--navy);color:#fff;text-align:left;padding:10px 14px;font-weight:600}
+article.prose td{padding:9px 14px;border-top:1px solid var(--line)}
+article.prose tbody tr:nth-child(even){background:#FAFCFD}
+aside.toc{position:sticky;top:96px;font-size:13.5px;border-left:1px solid var(--line);padding-left:18px}
+aside.toc b{display:block;margin-bottom:10px;color:var(--navy);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+aside.toc a{display:block;padding:5px 0;color:var(--muted);line-height:1.45;border-left:2px solid transparent;padding-left:10px;margin-left:-12px}
+aside.toc a:hover{color:var(--blue);border-left-color:var(--aqua)}
+.authorbox{margin:40px 0 0;padding:20px;border:1px solid var(--line);border-radius:6px;background:#fff;display:flex;gap:16px;align-items:flex-start}
+.authorbox .av{flex:0 0 52px;height:52px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:18px}
+.authorbox h4{font-size:15px;color:var(--navy);margin-bottom:4px}
+.authorbox p{font-size:13.5px;color:var(--muted);margin:0}
+.cta-art{margin:36px 0 0;padding:26px;border-radius:6px;background:var(--navy);color:#fff}
+.cta-art h3{color:#fff;margin:0 0 8px;font-size:20px}
+.cta-art p{color:#C9D6E2;font-size:14.5px;margin:0 0 16px}
+.cta-art .btn-art{display:inline-flex;align-items:center;height:42px;padding:0 20px;border-radius:4px;background:var(--aqua);color:#fff;font-weight:600;font-size:14.5px;margin-right:10px}
+.cta-art a.alt{color:#fff;text-decoration:underline;font-size:14.5px}
+.tags{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-size:12.5px;background:#EEF3F7;color:#33475a;border-radius:999px;padding:4px 12px}
+.art-band{background:#EEF3F7;border-bottom:1px solid var(--line);overflow:hidden}
+.art-band img{display:block;width:100%;height:clamp(190px,26vw,360px);object-fit:cover;object-position:center 18%}
+.poster{margin:40px 0 0;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fff}
+.poster img{display:block;width:100%;height:auto}
+.poster figcaption{font-size:13px;color:var(--muted);padding:10px 14px;border-top:1px solid var(--line);background:#FAFCFD}
+.fig{margin:0 0 22px}
+.fig img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:5px}
+.fig figcaption{font-size:13px;color:var(--muted);padding-top:8px}
+.peers{margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+.peers b{display:block;margin-bottom:8px;color:var(--navy);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.peers a{display:block;padding:4px 0;color:var(--muted);font-size:13px;line-height:1.45}
+.peers a:hover{color:var(--blue)}
+.related{padding:26px 0 10px;border-top:1px solid var(--line)}
+.related h2{font-size:clamp(19px,2.2vw,24px);color:var(--navy);margin:28px 0 16px}
+.rel-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.relcard{display:block;border:1px solid var(--line);border-radius:6px;background:#fff;padding:16px 18px;transition:border-color .18s,box-shadow .18s}
+.relcard span{display:block;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--aqua);font-weight:600;margin-bottom:6px}
+.relcard b{display:block;font-size:15px;line-height:1.45;color:var(--navy);font-weight:600}
+.relcard:hover{border-color:var(--blue-brand);box-shadow:0 6px 20px rgba(16,28,46,.08)}
+@media(max-width:640px){.rel-grid{grid-template-columns:1fr}}
+</style>
+<!-- calc-assets -->
+<!-- ai-layer:start (generated by scripts/build_ai_layer.py) -->
+<!-- AI/LLM layer: llms.txt · llms-full.txt · md/ · JSON-LD -->
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta name="author" content="Siamraj Public Company Limited">
+<link rel="alternate" type="text/markdown" href="../md/guru/pump-selection-basics.md">
+<link rel="canonical" href="https://www.flowcore-waterpump.com/guru/pump-selection-basics.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="FlowCore — Siamraj PLC">
+<meta property="og:title" content="เลือก Pump เบื้องต้นจาก 3 Design Parameters ก่อนกำหนด Operating Point อย่างไร | Pump Guru — FlowCore">
+<meta property="og:description" content="สรุปหลักการเลือก Pump จากชุดบทความ Selecting a Pump 5 ตอน เริ่มจาก Systems Analysis, Liquid Properties และ Process Variables สู่ 3 Design Parameters เพื่อกำหนด Type, Suction Pressure, Efficiency และคาดการณ์ Operating Point จริงในระบบ">
+<meta property="og:url" content="https://www.flowcore-waterpump.com/guru/pump-selection-basics.html">
+<meta property="og:image" content="https://www.flowcore-waterpump.com/guru/img/pump-selection-basics.jpg">
+<meta name="twitter:image" content="https://www.flowcore-waterpump.com/guru/img/pump-selection-basics.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="เลือก Pump เบื้องต้นจาก 3 Design Parameters ก่อนกำหนด Operating Point อย่างไร | Pump Guru — FlowCore">
+<meta name="twitter:description" content="สรุปหลักการเลือก Pump จากชุดบทความ Selecting a Pump 5 ตอน เริ่มจาก Systems Analysis, Liquid Properties และ Process Variables สู่ 3 Design Parameters เพื่อกำหนด Type, Suction Pressure, Efficiency และคาดการณ์ Operating Point จริงในระบบ">
+<link rel="alternate" type="application/rss+xml" title="Pump Guru — FlowCore" href="https://www.flowcore-waterpump.com/feed.xml">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://www.flowcore-waterpump.com/#organization",
+   "name": "Siamraj Public Company Limited",
+   "alternateName": "FlowCore",
+   "email": "pump@siamrajplc.com",
+   "telephone": "02 743 5010",
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "289/9 Moo 10, Old Rain Way Road, Samrong, Phrapradaeng, Samutprakarn 10130",
+    "addressLocality": "Samut Prakan",
+    "addressCountry": "TH"
+   },
+   "contactPoint": {
+    "@type": "ContactPoint",
+    "telephone": "+66 2743 5010",
+    "contactType": "customer service",
+    "areaServed": "TH",
+    "availableLanguage": [
+     "th",
+     "en"
+    ]
+   },
+   "sameAs": [
+    "https://www.siamrajpump.com/",
+    "https://www.siamrajplc.com/",
+    "https://line.me/R/ti/p/@922hjfkh"
+   ],
+   "url": "https://www.flowcore-waterpump.com/"
+  },
+  {
+   "@type": "BlogPosting",
+   "headline": "เลือก Pump เบื้องต้นจาก 3 Design Parameters ก่อนกำหนด Operating Point อย่างไร",
+   "description": "สรุปหลักการเลือก Pump จากชุดบทความ Selecting a Pump 5 ตอน เริ่มจาก Systems Analysis, Liquid Properties และ Process Variables สู่ 3 Design Parameters เพื่อกำหนด Type, Suction Pressure, Efficiency และคาดการณ์ Operating Point จริงในระบบ",
+   "inLanguage": "th-TH",
+   "datePublished": "2026-12-19",
+   "dateModified": "2026-12-19",
+   "author": {
+    "@type": "Person",
+    "name": "ปฏิภาณ สุขเสงี่ยม",
+    "jobTitle": "Product Manager — EPS, Siamraj Public Company Limited",
+    "worksFor": {
+     "@id": "https://www.flowcore-waterpump.com/#organization"
+    }
+   },
+   "publisher": {
+    "@id": "https://www.flowcore-waterpump.com/#organization"
+   },
+   "articleSection": "เลือกปั๊ม & Hydraulics",
+   "keywords": "เลือก Pump เบื้องต้นต้องเริ่มจาก Systems Analysis และ 3 Design Parameters อย่างไร",
+   "isPartOf": {
+    "@id": "https://www.flowcore-waterpump.com/guru/#blog"
+   },
+   "audience": {
+    "@type": "Audience",
+    "audienceType": "Thai engineers and maintenance technicians",
+    "geographicArea": {
+     "@type": "Country",
+     "name": "Thailand"
+    }
+   },
+   "about": [
+    {
+     "@type": "Thing",
+     "name": "Centrifugal pump"
+    },
+    {
+     "@type": "Thing",
+     "name": "Net positive suction head"
+    }
+   ],
+   "image": [
+    "https://www.flowcore-waterpump.com/guru/img/pump-selection-basics.jpg"
+   ],
+   "@id": "https://www.flowcore-waterpump.com/guru/pump-selection-basics.html#article",
+   "url": "https://www.flowcore-waterpump.com/guru/pump-selection-basics.html",
+   "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://www.flowcore-waterpump.com/guru/pump-selection-basics.html"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "inLanguage": "th-TH",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "การเลือก Pump เบื้องต้นต้องเริ่มจาก 3 Design Parameters ด้านใดบ้าง?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "เริ่มจาก 3 ด้าน คือ Hydraulic Design, Mechanical Design และ Materials Design โดย Hydraulic Design กำหนด Capacity, Suction & Discharge Pressure, Static Head, NPSHA เหนือ Vapor Pressure และ Differential Pressure. Mechanical Design กำหนดค่า MTBF, อายุแบริ่ง L-10 Bearing Life Hours, ลักษณะการใช้งาน, ความเร็วรอบ, Casing Design Pressure และ Hydrostatic Test Pressure. Materials Design พิจารณาการสึกหรอจาก Abrasive/Erosive Wear และ Corrosion Allowance."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "ควรเลือก Positive Displacement Pump หรือ Centrifugal Pump เมื่อใด?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "เลือก Positive Displacement (PD) Pump เมื่อต้องการ Low Flow กับของเหลวใสที่มีความหนืดสูงที่ High Pressure และต้องการอัตราการไหลคงที่แม้แรงดันปลายทางเปลี่ยนแปลง เช่น Injection Pump. เลือก Centrifugal Pump เมื่อต้องการ High Flow กับของเหลวใสที่มีความหนืดต่ำที่แรงดันปานกลาง. สำหรับ Newtonian Liquids บทความแนะนำขีดจำกัดความหนืดสูงสุดสำหรับ Centrifugal Pump ไว้ที่ประมาณ 5,000 SSU."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "NPSHA กับ NPSHR ต่างกันอย่างไร?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "NPSHA คือแรงดันที่ระบบมีให้ ณ หน้าแปลนด้านดูดของปั๊ม ซึ่งผู้ออกแบบระบบเป็นผู้คำนวณและจัดเตรียม. NPSHR คือแรงดันต่ำสุดที่ปั๊มต้องใช้ โดยหัวใจสำคัญคือการทำความเข้าใจ NPSH สำหรับ Centrifugal Pump และ Rotary Pump. ใน 3 Design Parameters ด้าน Hydraulic Design ต้องระบุ NPSHA เหนือ Vapor Pressure ด้วย."
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://www.flowcore-waterpump.com/index.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Pump Guru — เลือก Pump เบื้องต้นจาก 3 Design Parameters ก่อนกำหนด Operating Point อย่างไร",
+     "item": "https://www.flowcore-waterpump.com/guru/pump-selection-basics.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<!-- ai-layer:end -->
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="../index.html"><img src="../flowcore-logo.png" alt="FlowCore"></a>
+    <nav class="nav-links">
+      <a href="../index.html#products">ผลิตภัณฑ์</a>
+      <a href="../selector.html">โปรแกรมเลือกปั๊ม</a>
+      <a href="../tdh.html">คำนวณ TDH</a>
+      <a href="index.html">Pump Guru</a>
+      <a href="calculators.html">เครื่องมือคำนวณ</a>
+      <a href="../index.html#contact">ติดต่อ</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-ghost" href="../index.html#contact">ขอใบเสนอราคา</a>
+      <a class="btn btn-primary" href="../selector.html">เลือกปั๊ม</a>
+    </div>
+  </div>
+</header>
+
+<div class="art-hero"><div class="wrap">
+<div class="crumb"><a href="../index.html">หน้าแรก</a> › <a href="index.html">Pump Guru</a> › <a href="index.html#c-sizing">เลือกปั๊ม &amp; Hydraulics</a></div>
+<span class="eyebrow" style="margin-top:18px">เลือกปั๊ม &amp; Hydraulics</span>
+<h1>เลือก Pump เบื้องต้นจาก 3 Design Parameters ก่อนกำหนด Operating Point อย่างไร</h1>
+<div class="art-meta">
+<span class="pill">เลือกปั๊ม &amp; Hydraulics</span>
+<span>อ่านประมาณ 24 นาที</span>
+<span>โดย ปฏิภาณ สุขเสงี่ยม</span>
+<span>ปรับปรุง 2026-12-19</span>
+</div>
+</div></div>
+
+<div class="wrap art-wrap">
+<article class="prose">
+<blockquote><strong>ข้อแนะนำการใช้งานและคำศัพท์เฉพาะ:</strong> เอกสารฉบับนี้คงคำศัพท์เฉพาะทางวิศวกรรมและชื่ออุปกรณ์เป็นภาษาอังกฤษแบบทับศัพท์ (เช่น <em>Centrifugal Pump</em>, <em>Positive Displacement (PD) Pump</em>, <em>Suction Pressure</em>, <em>NPSHA / NPSHR</em>, <em>Specific Speed</em>, <em>Best Efficiency Point (BEP)</em>, <em>Wire to Water Efficiency (WWE)</em>, <em>System Resistance Curve</em>) เพื่อให้สอดคล้องกับมาตรฐานงานวิศวกรรมและคู่มือต้นฉบับ</blockquote>
+<p>เอกสารฉบับนี้สรุปเนื้อหาจากชุดบทความ <strong>Selecting a Pump</strong> ทั้ง 5 ตอน (หน้า 52–54 และ 60–63) ในคู่มือ <em>Pump &amp; System Troubleshooting.pdf</em> โดย J. Robert Krebs, P.E. เพื่อเป็นแนวทางเชิงระบบตั้งแต่การวิเคราะห์ข้อมูลเริ่มต้น การเลือกประเภทปั๊ม การคำนวณด้านดูด การประเมินประสิทธิภาพ ไปจนถึงการคาดการณ์จุดทำงานจริงในระบบ</p>
+<hr>
+<h2 id="h-ตอนที่-1-จุดเริ่มต้นที่ถูกต้องนำไปสู่ผลลัพธ์ที่สมบูรณ์-the-r">ตอนที่ 1: จุดเริ่มต้นที่ถูกต้องนำไปสู่ผลลัพธ์ที่สมบูรณ์ (The Right Start Leads to the Right Finish)</h2>
+<p>การเลือกปั๊มที่เหมาะสมต้องเริ่มจาก <strong>Systems Analysis</strong> อย่างละเอียดก่อนเสมอ เพราะการออกแบบระบบที่ผิดพลาดจะนำไปสู่การเลือกปั๊มที่ไม่เหมาะสมและปัญหาในการเดินเครื่อง</p>
+<h3>1.1 การวิเคราะห์ระบบและสภาพแวดล้อม (System &amp; Environmental Considerations)</h3>
+<ul><li><strong>บทบาทและตำแหน่งของปั๊ม (Location &amp; Function):</strong> พิจารณาว่าติดตั้งปั๊มในตำแหน่งใดของระบบ ใช้เพื่อถ่ายเทของเหลว (<strong>Transfer</strong>) หรือหมุนเวียน (<strong>Circulate</strong>) และเดินเครื่องแบบต่อเนื่อง (<strong>Continuous</strong>) หรือเป็นช่วงๆ (<strong>Intermittent</strong>)</li><li><strong>สภาพแวดล้อมหน้างาน (Site &amp; Environment):</strong></li><li>พื้นที่ติดตั้งแบบชั่วคราวหรือถาวร, ภายในอาคาร (สะอาด ระบายอากาศดี ควบคุมอุณหภูมิ) หรือกลางแจ้ง (สภาพอากาศแปรปรวน)</li><li>พื้นที่อันตราย (<strong>Hazardous Area</strong> ทั้งด้านไฟฟ้า เครื่องกล หรือไอระเหย) และความเสี่ยงจากน้ำท่วมพื้นที่ (<strong>Flood Plain Areas</strong>)</li><li>ข้อจำกัดด้านน้ำหนัก พื้นที่ติดตั้ง รวมถึงระดับเสียง (<strong>Noise</strong>) และความสั่นสะเทือน (<strong>Vibration</strong>)</li><li>ระบบท่อพิเศษสำหรับงานสูบน้ำเสียหรือสถานีเพิ่มแรงดัน เพื่อป้องกันการสะสมของตะกอน/ผลึก และเปิดทางให้ก๊าซหรือไอระเหยระบายออกได้</li></ul>
+<h3>1.2 การประเมินตัวแปรกระบวนการและคุณสมบัติของเหลว</h3>
+<ul><li><strong>Liquid Properties:</strong> ชื่อสารเคมี, เปอร์เซ็นต์และช่วงขนาดของของแข็ง (<strong>Solids</strong>), <strong>Viscosity</strong>, <strong>Specific Gravity (S.G.)</strong>, <strong>Temperatures</strong>, <strong>Vapor Pressure</strong>, และค่า <strong>pH</strong></li><li><strong>Process Variables:</strong> ความต้องการ <strong>NPSH</strong>, โอกาสเกิดอากาศหรือก๊าซปนเปื้อน (<strong>Entrained Air or Gas</strong>), แรงดันและอุณหภูมิที่ต้นทางและปลายทางพร้อมช่วงความแปรปรวน, และรูปแบบอัตราการไหล (คงที่ แปรผัน หรือเป็นช่วง)</li></ul>
+<h3>1.3 กรอบข้อกำหนดการออกแบบปั๊ม 3 ด้าน (Three Design Parameters)</h3>
+<p>ระบบที่ออกแบบไว้จะกำหนดข้อกำหนดให้กับตัวปั๊มใน 3 มิติหลัก พร้อมชุดขับเคลื่อนและการควบคุม:</p>
+<div class="tblwrap"><table><thead><tr><th>ด้านการออกแบบ (Design Area)</th><th>รายการที่ต้องกำหนดใน Specification</th></tr></thead><tbody><tr><td><strong>Hydraulic Design</strong></td><td>Capacity (Min/Max), Suction &amp; Discharge Pressure, Static Head (Suction/Discharge), NPSHA เหนือ Vapor Pressure, Design (Rated) Capacity และ Differential Pressure</td></tr><tr><td><strong>Mechanical Design</strong></td><td>ค่า MTBF ที่คาดหวัง, อายุแบริ่ง (<strong>L-10 Bearing Life Hours</strong>), ลักษณะการใช้งาน (Intermittent/Continuous), ความเร็วรอบ (Constant/Variable Speed), Casing Design Pressure และ Hydrostatic Test Pressure</td></tr><tr><td><strong>Materials Design</strong></td><td>การพิจารณาการสึกหรอจาก Abrasive / Erosive Wear, ค่าเผื่อการกัดกร่อน (<strong>Corrosion Allowance</strong>) และความเสี่ยงจากอันตรายหากอุปกรณ์ชำรุด</td></tr><tr><td><strong>Drive and Control</strong></td><td>Electric Motor หรือ Engine, Air/Hydraulic Power, ระบบควบคุมความเร็ว, การควบคุม Flow หรือ Pressure, รวมถึง Valves, Sensors และ Actuators</td></tr></tbody></table></div>
+<hr>
+<h2 id="h-ตอนที่-2-ควรเลือกใช้-pump-ประเภทใด-what-type-should-it-be">ตอนที่ 2: ควรเลือกใช้ Pump ประเภทใด? (What Type Should It Be?)</h2>
+<p>เมื่อกำหนดเกณฑ์ทาง Hydraulic, Mechanical และ Materials จากการออกแบบระบบแล้ว ขั้นตอนถัดไปคือการตัดสินใจเลือกหลักการทำงานระหว่าง <strong>Positive Displacement (PD) Pump</strong> หรือ <strong>Kinetic (Centrifugal) Pump</strong></p>
+<h3>2.1 เกณฑ์เปรียบเทียบการเลือกประเภท Pump</h3>
+<ul><li><strong>เลือก Positive Displacement (PD) Pump เมื่อ:</strong></li><li>ต้องการอัตราการไหลต่ำ (Low Flow) กับของเหลวใสที่มีความหนืดสูง (Highly Viscous) ที่แรงดันสูง (High Pressure)</li><li>ต้องการอัตราการไหลคงที่แม้แรงดันในท่อปลายทางจะเปลี่ยนแปลงตลอดเวลา (เช่น <strong>Injection Pump</strong> สำหรับจ่ายสารผสมเข้าสู่ท่อที่มีแรงดันแปรผัน)</li><li>ของเหลวมีความหนืดสูงมาก เนื่องจาก PD Pump ทนทานต่อความหนืดได้ดี และ Hydraulic Efficiency (ขึ้นอยู่กับชนิดของ PD Pump) ได้รับผลกระทบจากความหนืดที่เพิ่มขึ้นไม่มากนักที่แรงดันปานกลาง</li><li><strong>เลือก Centrifugal Pump เมื่อ:</strong></li><li>ต้องการอัตราการไหลสูง (High Flow) กับของเหลวใสที่มีความหนืดต่ำ (Low Viscosity) ที่แรงดันปานกลาง (Modest Pressure)</li><li>สำหรับงาน Low Viscosity / Clear Liquid ทั่วไป ปั๊มมาตรฐานในท้องตลาดที่นิยมใช้คือ <strong>Single-Stage End Suction</strong>, <strong>Axially Split (Double Suction)</strong> และ <strong>Vertical Turbine Pump</strong> (ซึ่งใช้งานได้ทั้งแบบ Single-Stage และ Multi-Stage ในช่วง Flow และ Head ที่ใกล้เคียงกัน)</li><li><strong>พื้นที่ทับซ้อน (High Pressure / Low Flow):</strong> ในบางช่วงที่แรงดันสูงและอัตราการไหลต่ำซึ่งปกติมักใช้ PD Pump อาจพิจารณาปั๊มแรงเหวี่ยงชนิดพิเศษได้ เช่น <strong>High-Speed Centrifugal Pump</strong> หรือ <strong>Regenerative Turbine Pump</strong></li></ul>
+<h3>2.2 ปัจจัยเพิ่มเติมที่มีผลต่อการเลือกประเภท Pump</h3>
+<ul><li><strong>ลักษณะการไหล:</strong> การไหลแบบเป็นจังหวะ (<strong>Pulsed Flow</strong>) เทียบกับการไหลต่อเนื่อง (<strong>Continuous Flow</strong>)</li><li><strong>จำนวนใบพัด:</strong> <strong>Single-Stage</strong> เทียบกับ <strong>Multi-Stage Centrifugal Pump</strong></li><li><strong>ลักษณะของเหลว:</strong> ของเหลวใส (<strong>Clear Liquids</strong>) เทียบกับของเหลวที่มีตะกอนหรือของแข็งปะปน (<strong>Slurry / Solids-Bearing Liquids</strong>)</li><li><strong>ข้อจำกัดด้าน Viscosity:</strong></li><li>สำหรับของเหลวแบบ <strong>Newtonian Liquids</strong> ผู้เขียนบทความแนะนำขีดจำกัดความหนืดสูงสุดสำหรับการใช้งาน Centrifugal Pump ไว้ที่ประมาณ <strong>5,000 SSU</strong> (หากความหนืดสูงขึ้นจะส่งผลกระทบชัดเจนต่อ Capacity-Head Performance และทำให้ Hydraulic Efficiency ลดลงอย่างมาก)</li><li>สำหรับของเหลวแบบ <strong>Non-Newtonian Liquids</strong> ถือเป็นกรณีพิเศษที่ต้องพิจารณาแยกต่างหาก</li></ul>
+<hr>
+<h2 id="h-ตอนที่-3-suction-pressure-และปริศนา-npsh-selecting-a-pump-su">ตอนที่ 3: Suction Pressure และปริศนา NPSH (Selecting a Pump — Suction Pressure)</h2>
+<p>ปัญหาส่วนใหญ่ของปั๊มเกิดขึ้นที่ฝั่งดูด (<strong>Suction Side</strong>) ทั้งจากการวางแนวท่อ การกำหนดขนาด และแรงดันด้านดูด โดยหัวใจสำคัญคือการทำความเข้าใจ <strong>NPSH (Net Positive Suction Head)</strong> สำหรับ Centrifugal Pump และ Rotary Pump (ส่วน Reciprocating PD Pump จะมีวิธีวิเคราะห์เฉพาะที่ต่างออกไป)</p>
+<h3>3.1 ความแตกต่างระหว่าง NPSHA และ NPSHR</h3>
+<ul><li><strong>NPSHA (Available):</strong> แรงดันที่ระบบมีให้ ณ หน้าแปลนด้านดูดของปั๊ม ซึ่งผู้ออกแบบระบบเป็นผู้คำนวณและจัดเตรียม</li><li><strong>NPSHR (Required):</strong> แรงดันต่ำสุดที่ปั๊มต้องการเพื่อป้องกัน Cavitation ณ อัตราการไหลที่คาดการณ์ ซึ่งผู้ผลิตปั๊มเป็นผู้ระบุบน Performance Curve</li><li><strong>กฎเหล็ก:</strong> ระบบต้องมีค่า <strong>NPSHA &gt; NPSHR</strong> เสมอ</li><li><strong>พฤติกรรมของ NPSHR:</strong></li><li>เพิ่มขึ้นตามอัตราการไหล (<strong>Flow Rate</strong>) ในช่วงใช้งานของ Centrifugal Pump</li><li>ลดลงเล็กน้อยเมื่อเพิ่มขนาดเส้นผ่านศูนย์กลางปากทางเข้าใบพัด (<strong>Impeller Eye Diameter</strong>)</li><li>เพิ่มขึ้นตามความเร็วรอบการทำงาน (<strong>Operating Speed, rpm</strong>)</li></ul>
+<h3>3.2 สูตรคำนวณ NPSHA</h3>
+<pre><code>NPSHA = hp - hvp ± h - hf (หน่วย: ft)</code></pre>
+<p>โดยที่:</p>
+<ul><li><code>hp</code> = แรงดันสัมบูรณ์บนผิวของเหลวในถังต้นทาง</li><li><code>hvp</code> = <strong>Vapor Pressure</strong> ของของเหลว ณ อุณหภูมิใช้งาน</li><li><code>+h</code> = ระดับของเหลวสูงกว่าจุดศูนย์กลางปั๊ม (<strong>Flooded Suction</strong>)</li><li><code>-h</code> = ระดับของเหลวต่ำกว่าจุดศูนย์กลางปั๊ม (<strong>Suction Lift</strong>)</li><li><code>hf</code> = <strong>Friction Loss</strong> ในท่อด้านดูด ณ อัตราการไหลนั้นๆ</li></ul>
+<h3>3.3 การใช้ Suction Specific Speed (<code>Ss</code>) และทางเลือกในการลด NPSHR</h3>
+<ul><li><strong>Suction Specific Speed (<code>Ss</code>):</strong> ใช้รูปแบบสมการเดียวกับ Specific Speed โดยแทนค่า System Head ด้วย NPSH</li><li>ตามมาตรฐาน <strong>Hydraulic Institute (HI) Standards</strong> (14th ed., p. 107) ใช้ค่า <code>Ss = 8,500</code> (หน่วยอังกฤษ) เป็นเกณฑ์อ้างอิงที่ออกแบบได้จริงสำหรับ Radial และ Mixed Flow Impellers เชิงพาณิชย์ (แม้บางผู้ผลิตจะทำ High <code>Ss</code> หรือ "Low NPSH Impellers" ได้สูงกว่านี้)</li><li><strong>การเลือก Double Suction Pump:</strong> กราฟมาตรฐานของ HI อ้างอิงจาก <strong>Single Suction Impeller</strong> หากเปลี่ยนมาใช้ <strong>Double Suction Pump</strong> จะสามารถรับอัตราการไหลได้เพิ่มขึ้นเป็น <strong>2 เท่า</strong> ที่ค่า NPSHR เท่าเดิม (เช่น Single Suction 2,000 gpm ที่ 1,800 rpm ต้องการ NPSHR 20 ft; แต่แบบ Double Suction จะทำได้ถึง 4,000 gpm ที่ 20 ft เท่ากัน)</li><li><strong>ตัวอย่างการแก้ปัญหา NPSHA ต่ำด้วยการลดความเร็วรอบ:</strong></li><li><em>โจทย์:</em> น้ำที่ 2,000 gpm, Total Head 150 ft และมี <strong>NPSHA = 24 ft</strong></li><li><em>ที่ 3,600 rpm:</em> ปั๊ม Single Suction ต้องการ NPSHR มากกว่า 50 ft และ Double Suction (คิดที่ครึ่งหนึ่งคือ 1,000 gpm ต่อข้าง) ยังต้องการมากกว่า 30 ft ซึ่งเกินกว่า 24 ft ที่มี</li><li><em>ทางออก:</em> ลดความเร็วรอบลงเหลือ <strong>1,800 rpm</strong> จะช่วยลด NPSHR ลงเหลือประมาณ <strong>20 ft</strong> ทำให้ระบบทำงานได้โดยไม่เกิด Cavitation</li></ul>
+<hr>
+<h2 id="h-ตอนที่-4-นิยามของ-efficiency-ก่อนเลือก-pump-selecting-a-pump">ตอนที่ 4: นิยามของ Efficiency ก่อนเลือก Pump (Selecting a Pump? Define Efficiency First!)</h2>
+<p>การเลือกปั๊มที่ประหยัดพลังงานต้องมอง <strong>Overall Efficiency</strong> ของทั้งชุดปั๊มและชุดขับเคลื่อน (<strong>Driver</strong>) ร่วมกัน ไม่ใช่ดูเพียงประสิทธิภาพของตัวปั๊มอย่างเดียว</p>
+<h3>4.1 โครงสร้างกำลังงานและ Wire to Water Efficiency (WWE)</h3>
+<ul><li><strong>Driver Efficiency (<code>ED</code>):</strong> <code>ED = PO/PI</code> (กำลังงานขาออกจาก Driver หารด้วยกำลังงานขาเข้า Driver; <code>1 HP = 0.746 kW</code>)</li><li><strong>Coupling / Transmission Losses:</strong> อุปกรณ์ส่งกำลังระหว่าง Driver กับปั๊ม เช่น Gear Drive, Belt Drive หรือ Coupling บางชนิดมีการสูญเสียพลังงานที่ต้องนำมาหักลบ (หากต่อตรงจะสูญเสียน้อยมาก)</li><li><strong>Pump Efficiency (<code>EP</code>):</strong> <code>EP = HHP/PIP</code> (กำลังงานชลศาสตร์ที่ปั๊มสร้างได้ หารด้วยกำลังงานที่ส่งเข้าเพลาปั๊ม) โดย:</li></ul>
+<pre><code>HHP = (Q × (P2 - P1))/1714 (Q = GPM, P = PSI)</code></pre>
+<ul><li><strong>Overall Efficiency:</strong> <code>Overall Efficiency = HHP/PI = ED × EP</code></li><li><em>ตัวอย่าง:</em> หากปั๊มมีประสิทธิภาพ 80% และ Driver มีประสิทธิภาพ 70% ประสิทธิภาพรวมของระบบจะอยู่ที่ <strong><code>0.80 × 0.70 = 56%</code></strong> (บ่อยครั้งที่วิศวกรมักมองข้าม Driver Efficiency)</li><li><strong>Wire to Water Efficiency (WWE):</strong> เมื่อใช้มอเตอร์ไฟฟ้าเป็น Driver ค่าประสิทธิภาพรวมคือ HHP จากปั๊มหารด้วยกำลังไฟฟ้าที่วัดได้จริงเข้ามอเตอร์ (แปลงหน่วย kW เป็น HP)</li></ul>
+<h3>4.2 ผลกระทบของ Viscosity ต่อ Efficiency</h3>
+<ul><li>ค่าประสิทธิภาพที่ผู้ผลิตระบุในแคตตาล็อกอ้างอิงจากการทดสอบด้วยน้ำที่สภาวะ <strong>STP (Standard Temperature and Pressure)</strong></li><li><strong>Centrifugal Pump:</strong> ความหนืดที่เพิ่มขึ้นจะลดทั้ง Head, Capacity และ Efficiency อย่างมาก โดยทั่วไปใช้งานกับของเหลวหนืดเป็นประจำได้ถึงประมาณ <strong>3,000 SSU</strong> (หรือประมาณ <strong>600 cSt</strong>) และสามารถใช้แนวทางของ Hydraulic Institute ในการประมาณค่าการเสื่อมสมรรถนะได้</li><li><strong>Rotary Pump (Gear, Screw, Circumferential Piston):</strong> แม้ประสิทธิภาพรวมจะลดลงเมื่อความหนืดเพิ่มขึ้น แต่เนื่องจากของเหลวที่หนืดขึ้นช่วยลด <strong>Slip</strong> ภายในปั๊ม อัตราการไหลและแรงดันที่ได้จึงได้รับผลกระทบน้อยมาก โดยทั่วไป Rotary Pump มีประสิทธิภาพสูงถึง <strong>70%–80%</strong> ในของเหลวความหนืดต่ำ และปรับใช้กับของเหลวหนืดสูงได้ดี</li></ul>
+<h3>4.3 การประมาณค่า Pump Efficiency จาก Specific Speed (<code>Ns</code>)</h3>
+<p>สำหรับ Centrifugal Pump ขั้นเดียว (หรือ First Stage) เมื่อสูบของเหลวความหนืดต่ำ (เช่น น้ำ) สามารถใช้ค่า <strong>Specific Speed (<code>Ns</code>)</strong> ร่วมกับกราฟความสัมพันธ์ของ Worthington เพื่อประเมินประสิทธิภาพและรูปทรงใบพัดเบื้องต้นได้:</p>
+<pre><code>Ns = (RPM × √(GPM))/H^3/4</code></pre>
+<ul><li><strong>ช่วง <code>Ns</code> และรูปทรงใบพัด (Impeller Design):</strong></li><li><strong>Radial-Vane:</strong> <code>Ns ≈ 500–1,500</code> (ประสิทธิภาพเพิ่มขึ้นชัดเจนเมื่ออัตราการไหลสูงขึ้น)</li><li><strong>Francis-Vane:</strong> <code>Ns ≈ 1,500–4,000</code></li><li><strong>Mixed Flow:</strong> <code>Ns ≈ 4,000–10,000</code></li><li><strong>Axial Flow:</strong> <code>Ns ≈ 10,000–15,000</code></li><li><strong>ตัวอย่างการคำนวณ (Total Head = 100 ft):</strong></li><li>อัตราการไหล <strong>200 gpm</strong> ที่ <strong>3,500 rpm</strong> <code>arrow Ns = 1,565</code> (ใบพัดแบบ <strong>Radial-Vane</strong>) คาดการณ์ประสิทธิภาพ <code>≈</code> <strong>70%</strong></li><li>อัตราการไหล <strong>2,000 gpm</strong> ที่ <strong>1,750 rpm</strong> <code>arrow Ns ≈ 2,500</code> (ใบพัดแบบ <strong>Francis-Vane</strong>) คาดการณ์ประสิทธิภาพ <code>≥</code> <strong>80%</strong></li></ul>
+<hr>
+<h2 id="h-ตอนที่-5-ปั๊มจะทำงานในจุดที่ต้องการหรือไม่-will-it-operate-w">ตอนที่ 5: ปั๊มจะทำงานในจุดที่ต้องการหรือไม่? (Will it Operate Where You Want it to?)</h2>
+<p>หลักการพื้นฐานที่สุดคือ <strong>Centrifugal Pump จะทำงาน ณ จุดตัดระหว่าง Pump Performance Curve กับ System Resistance Curve จริงเท่านั้น</strong> ซึ่งในความเป็นจริง จุดทำงานมักคลาดเคลื่อนจากที่คำนวณไว้เสมอ</p>
+<h3>5.1 สาเหตุที่จุดทำงานจริงต่างจากการคำนวณ</h3>
+<ol><li><strong>ความดันต้นทางและปลายทางเปลี่ยนไป:</strong> แรงดันในถังต้นทางและถังปลายทางอาจแตกต่างจากค่าออกแบบ</li><li><strong>ความเร็วรอบมอเตอร์แปรผันเล็กน้อย:</strong> กราฟทดสอบปั๊มมักอ้างอิงความเร็วรอบคงที่ แต่ความเร็วรอบมอเตอร์จริงจะเปลี่ยนเล็กน้อยตามภาระ Horsepower ที่เพิ่มขึ้น</li><li><strong>ความเสียดทานในท่อ (Pipe Friction Losses) เปลี่ยนตามอายุท่อ:</strong> ท่อใหม่กับท่อเก่าที่ใช้งานมาหลายปีมีค่าความต้านทานต่างกันมาก</li></ol>
+<h3>5.2 การวิเคราะห์กราฟระบบ 3 เส้น (Curve A, B และ C)</h3>
+<p>ในการออกแบบระบบเปิดเพื่อสูบส่งเข้าถังความดัน ผู้เขียนบทความยกตัวอย่างการสร้าง System Head Curves 3 เส้นบนกราฟปั๊ม (Model 6312-3D, 1,750 rpm):</p>
+<ul><li><strong>Curve A (Worst Case / Design Point):</strong> Static Head สูงสุด + ค่าความต้านทานของ <strong>ท่อเก่า (Aged Pipe ~14–17 ปี)</strong> ตัดกับเส้นใบพัดขนาดใหญ่สุดที่ Design Flow &amp; Head</li><li><strong>Curve B (New Pipe / Min Static):</strong> Static Head ต่ำสุด + ค่าความต้านทานของ <strong>ท่อใหม่ (New Pipe)</strong></li><li><strong>Curve C (Aged Pipe / Min Static):</strong> Static Head ต่ำสุด + ค่าความต้านทานของ <strong>ท่อเก่า (Aged Pipe)</strong></li><li><strong>จุดทำงานจริง:</strong> เมื่อเริ่มเดินเครื่องด้วยท่อใหม่ ปั๊มจะวิ่งไปทำงานที่จุดตัดบน <strong>Curve B</strong> (ด้านขวาของกราฟ) และเมื่อท่อเริ่มเก่าขึ้น แรงต้านทานจะเพิ่มขึ้น ทำให้จุดทำงานค่อยๆ เลื่อนไปทางซ้ายอยู่ระหว่าง Curve C และ Curve A (Head สูงขึ้น Flow ลดลง)</li></ul>
+<h3>5.3 ความเสี่ยงเมื่อคำนวณ Head เผื่อมากเกินไป (Overstated Head)</h3>
+<p>หากระบบจริงมีความต้านทานต่ำกว่าที่คำนวณไว้ ปั๊มจะเลื่อนไปทำงานทางขวาของกราฟ (เช่น วิ่งไปที่ Curve B แทน Curve A) ซึ่งก่อให้เกิดปัญหาใหญ่ 2 ประการแม้ในปั๊มขนาดเล็ก:</p>
+<ol><li><strong>ปัญหาด้าน NPSHA:</strong> เมื่อ Flow เพิ่มขึ้น ค่า <strong>NPSHR</strong> ของปั๊มจะพุ่งสูงขึ้นตาม ทำให้ <strong>NPSHA</strong> ที่มีอยู่อาจไม่เพียงพอและเกิด Cavitation</li><li><strong>ปัญหา Motor Overload (BHP):</strong> สำหรับปั๊มที่มี Low-to-Medium Specific Speed ค่า <strong>Brake Horsepower (BHP)</strong> จะเพิ่มขึ้นตามอัตราการไหล หาก Flow ไหลออกทางขวามากเกินไป มอเตอร์อาจรับภาระเกินพิกัด (Overload)</li></ol>
+<h3>5.4 แนวทางควบคุมความเสี่ยงในการออกแบบและเลือก Motor</h3>
+<ol><li>ตรวจสอบระดับความสูง (<strong>Elevations</strong>) ของปั๊มและแนวท่อทั้งหมดให้ถูกต้องแม่นยำ</li><li>คำนวณ System Resistance โดยใช้ <strong>ทั้งค่าท่อใหม่ (New Pipe) และท่อเก่า (Aged Pipe)</strong> ซึ่งต้องสะท้อนอายุการใช้งานจริงที่คาดหวังของระบบ</li><li>การเลือกปั๊มและขนาดมอเตอร์ (<strong>Motor/Driver Sizing</strong>) ต้องครอบคลุมช่วงการทำงานตลอดอายุการใช้งานจริงของระบบทั้งฝั่งท่อใหม่และท่อเก่า</li></ol>
+<blockquote><strong>ประเด็นเพิ่มเติมสำหรับการศึกษาต่อ (Operating Range Questions):</strong> ผู้เขียนทิ้งท้ายคำถามสำคัญ 4 ข้อที่ควรวิเคราะห์เพิ่มเติมในการอ่าน Performance Curve ได้แก่: 1. เส้น Minimum / Maximum Flow Rate บนกราฟมีความหมายอย่างไร? 2. การหาค่า NPSHR ที่เปลี่ยนไปตาม Flow ทำอย่างไร? 3. มอเตอร์จะเกิด Overload เมื่อใด? 4. ค่าประมาณการของฟังก์ชันต่างๆ จากผู้ผลิต (เช่น NPSHR และ Efficiency) มีความแม่นยำเพียงใด?</blockquote>
+<h2 id="h-ภาพอธิบาย-12-หน้า">ภาพอธิบาย 12 หน้า</h2>
+<p>ภาพชุดนี้สรุปเนื้อหาบทความ «เลือก Pump เบื้องต้นจาก 3 Design Parameters ก่อนกำหนด Operating Point » ทีละหน้า — เปิดดูประกอบกับตัวเลขในตารางด้านบนได้เลย</p>
+<figure class="fig"><img src="img/pump-selection-basics/p01.jpg" alt="ภาพอธิบายหน้า 1: เลือก Pump เบื้องต้นจาก 3 Design Parameters ก่อนกำหนด Operating Point " loading="lazy"><figcaption>ภาพอธิบายหน้า 1: เลือก Pump เบื้องต้นจาก 3 Design Parameters ก่อนกำหนด Operating Point </figcaption></figure>
+<figure class="fig"><img src="img/pump-selection-basics/p02.jpg" alt="ภาพอธิบายหน้า 2: เลือก Pump เบื้องต้นจาก 3 Design Parameters ก่อนกำหนด Operating Point " loading="lazy"><figcaption>ภาพอธิบายหน้า 2: เลือก Pump เบื้องต้นจาก 3 Design Parameters ก่อนกำหนด Operating Point </figcaption></figure>
+<figure class="fig"><img src="img/pump-selection-basics/p03.jpg" alt="ภาพอธิบายหน้า 3: เลือก Pump เบื้องต้นจาก 3 Design Parameters ก่อนกำหนด Operating Point " loading="lazy"><figcaption>ภาพอธิบายหน้า 3: เลือก Pump เบื้องต้นจาก 3 Design Parameters ก่อนกำหนด Operating Point </figcaption></figure>
+<figure class="fig"><img src="img/pump-selection-basics/p04.jpg" alt="ภาพอธิบายหน้า 4: เลือก Pump เบื้องต้นจาก 3 Design Parameters ก่อนกำหนด Operating Point " loading="lazy"><figcaption>ภาพอธิบายหน้า 4: เลือก Pump เบื้องต้นจาก 3 Design Parameters ก่อนกำหนด Operating Point </figcaption></figure>
+<figure class="fig"><img src="img/pump-selection-basics/p05.jpg" alt="ภาพอธิบายหน้า 5: เลือก Pump เบื้องต้นจาก 3 Design Parameters ก่อนกำหนด Operating Point " loading="lazy"><figcaption>ภาพอธิบายหน้า 5: เลือก Pump เบื้องต้นจาก 3 Design Parameters ก่อนกำหนด Operating Point </figcaption></figure>
+<figure class="fig"><img src="img/pump-selection-basics/p06.jpg" alt="ภาพอธิบายหน้า 6: เลือก Pump เบื้องต้นจาก 3 Design Parameters ก่อนกำหนด Operating Point " loading="lazy"><figcaption>ภาพอธิบายหน้า 6: เลือก Pump เบื้องต้นจาก 3 Design Parameters ก่อนกำหนด Operating Point </figcaption></figure>
+<figure class="fig"><img src="img/pump-selection-basics/p07.jpg" alt="ภาพอธิบายหน้า 7: เลือก Pump เบื้องต้นจาก 3 Design Parameters ก่อนกำหนด Operating Point " loading="lazy"><figcaption>ภาพอธิบายหน้า 7: เลือก Pump เบื้องต้นจาก 3 Design Parameters ก่อนกำหนด Operating Point </figcaption></figure>
+<figure class="fig"><img src="img/pump-selection-basics/p08.jpg" alt="ภาพอธิบายหน้า 8: เลือก Pump เบื้องต้นจาก 3 Design Parameters ก่อนกำหนด Operating Point " loading="lazy"><figcaption>ภาพอธิบายหน้า 8: เลือก Pump เบื้องต้นจาก 3 Design Parameters ก่อนกำหนด Operating Point </figcaption></figure>
+<figure class="fig"><img src="img/pump-selection-basics/p09.jpg" alt="ภาพอธิบายหน้า 9: เลือก Pump เบื้องต้นจาก 3 Design Parameters ก่อนกำหนด Operating Point " loading="lazy"><figcaption>ภาพอธิบายหน้า 9: เลือก Pump เบื้องต้นจาก 3 Design Parameters ก่อนกำหนด Operating Point </figcaption></figure>
+<figure class="fig"><img src="img/pump-selection-basics/p10.jpg" alt="ภาพอธิบายหน้า 10: เลือก Pump เบื้องต้นจาก 3 Design Parameters ก่อนกำหนด Operating Point " loading="lazy"><figcaption>ภาพอธิบายหน้า 10: เลือก Pump เบื้องต้นจาก 3 Design Parameters ก่อนกำหนด Operating Point </figcaption></figure>
+<figure class="fig"><img src="img/pump-selection-basics/p11.jpg" alt="ภาพอธิบายหน้า 11: เลือก Pump เบื้องต้นจาก 3 Design Parameters ก่อนกำหนด Operating Point " loading="lazy"><figcaption>ภาพอธิบายหน้า 11: เลือก Pump เบื้องต้นจาก 3 Design Parameters ก่อนกำหนด Operating Point </figcaption></figure>
+<figure class="fig"><img src="img/pump-selection-basics/p12.jpg" alt="ภาพอธิบายหน้า 12: เลือก Pump เบื้องต้นจาก 3 Design Parameters ก่อนกำหนด Operating Point " loading="lazy"><figcaption>ภาพอธิบายหน้า 12: เลือก Pump เบื้องต้นจาก 3 Design Parameters ก่อนกำหนด Operating Point </figcaption></figure>
+<h2 id="h-คำถามที่พบบ่อย">คำถามที่พบบ่อย</h2>
+<h3>การเลือก Pump เบื้องต้นต้องเริ่มจาก 3 Design Parameters ด้านใดบ้าง?</h3>
+<p>เริ่มจาก 3 ด้าน คือ Hydraulic Design, Mechanical Design และ Materials Design โดย Hydraulic Design กำหนด Capacity, Suction &amp; Discharge Pressure, Static Head, NPSHA เหนือ Vapor Pressure และ Differential Pressure. Mechanical Design กำหนดค่า MTBF, อายุแบริ่ง L-10 Bearing Life Hours, ลักษณะการใช้งาน, ความเร็วรอบ, Casing Design Pressure และ Hydrostatic Test Pressure. Materials Design พิจารณาการสึกหรอจาก Abrasive/Erosive Wear และ Corrosion Allowance.</p>
+<h3>ควรเลือก Positive Displacement Pump หรือ Centrifugal Pump เมื่อใด?</h3>
+<p>เลือก Positive Displacement (PD) Pump เมื่อต้องการ Low Flow กับของเหลวใสที่มีความหนืดสูงที่ High Pressure และต้องการอัตราการไหลคงที่แม้แรงดันปลายทางเปลี่ยนแปลง เช่น Injection Pump. เลือก Centrifugal Pump เมื่อต้องการ High Flow กับของเหลวใสที่มีความหนืดต่ำที่แรงดันปานกลาง. สำหรับ Newtonian Liquids บทความแนะนำขีดจำกัดความหนืดสูงสุดสำหรับ Centrifugal Pump ไว้ที่ประมาณ 5,000 SSU.</p>
+<h3>NPSHA กับ NPSHR ต่างกันอย่างไร?</h3>
+<p>NPSHA คือแรงดันที่ระบบมีให้ ณ หน้าแปลนด้านดูดของปั๊ม ซึ่งผู้ออกแบบระบบเป็นผู้คำนวณและจัดเตรียม. NPSHR คือแรงดันต่ำสุดที่ปั๊มต้องใช้ โดยหัวใจสำคัญคือการทำความเข้าใจ NPSH สำหรับ Centrifugal Pump และ Rotary Pump. ใน 3 Design Parameters ด้าน Hydraulic Design ต้องระบุ NPSHA เหนือ Vapor Pressure ด้วย.</p>
+<figure class="poster"><a href="img/pump-selection-basics.jpg" target="_blank" rel="noopener"><img src="img/pump-selection-basics.jpg" alt="โปสเตอร์สรุป: เลือก Pump เบื้องต้นจาก 3 Design Parameters ก่อนกำหนด Operating Point อย่างไร" loading="lazy"></a><figcaption>โปสเตอร์สรุปบทความ — คลิกเพื่อเปิดรูปเต็ม</figcaption></figure>
+<!-- /prose -->
+<div class="authorbox">
+<div class="av">ป</div>
+<div>
+<h4>ปฏิภาณ สุขเสงี่ยม</h4>
+<p>Product Manager — EPS, Siamraj Public Company Limited — เขียนจากงานเลือกปั๊มและแก้ปัญหาหน้างานจริง</p>
+</div></div>
+<div class="cta-art">
+<h3>ให้ทีมวิศวกรช่วยตรวจระบบคุณไหม</h3>
+<p>ส่งข้อมูลท่อดูด ระดับน้ำ และอัตราการไหลมาให้ทีมวิศวกร FlowCore ตรวจ NPSH กับจุดทำงานให้ — ตอบกลับภายในวันทำการ</p>
+<a class="btn-art" href="../index.html#contact">ขอใบเสนอราคา</a>
+<a class="alt" href="../selector.html">ลองเลือกปั๊มเอง</a>
+</div>
+<div class="tags"><span>Pump Selection</span><span>Systems Analysis</span><span>Design Parameters</span><span>Suction Pressure</span><span>Operating Point</span><span>Efficiency</span><span>เลือกปั๊ม &amp; Hydraulics</span></div>
+</article>
+<aside class="toc"><b>ในบทความนี้</b><a href="#h-ตอนที่-1-จุดเริ่มต้นที่ถูกต้องนำไปสู่ผลลัพธ์ที่สมบูรณ์-the-r">ตอนที่ 1: จุดเริ่มต้นที่ถูกต้องนำไปสู่ผลลัพธ์ที่สมบูรณ์ (The Right Start Leads to the Right Finish)</a><a href="#h-ตอนที่-2-ควรเลือกใช้-pump-ประเภทใด-what-type-should-it-be">ตอนที่ 2: ควรเลือกใช้ Pump ประเภทใด? (What Type Should It Be?)</a><a href="#h-ตอนที่-3-suction-pressure-และปริศนา-npsh-selecting-a-pump-su">ตอนที่ 3: Suction Pressure และปริศนา NPSH (Selecting a Pump — Suction Pressure)</a><a href="#h-ตอนที่-4-นิยามของ-efficiency-ก่อนเลือก-pump-selecting-a-pump">ตอนที่ 4: นิยามของ Efficiency ก่อนเลือก Pump (Selecting a Pump? Define Efficiency First!)</a><a href="#h-ตอนที่-5-ปั๊มจะทำงานในจุดที่ต้องการหรือไม่-will-it-operate-w">ตอนที่ 5: ปั๊มจะทำงานในจุดที่ต้องการหรือไม่? (Will it Operate Where You Want it to?)</a><a href="#h-ภาพอธิบาย-12-หน้า">ภาพอธิบาย 12 หน้า</a><a href="#h-คำถามที่พบบ่อย">คำถามที่พบบ่อย</a><div class="peers"><b>บทความในหมวดเดียวกัน</b><a href="pump-operating-efficiency.html">เพิ่มประสิทธิภาพปั๊มทั้งระบบ: จุดที่เสียไฟจริงและวิธีดึงกลับ</a><a href="hydraulic-selection-reliability.html">เลือกคุณสมบัติทางชลศาสตร์เพื่อยืดอายุปั๊ม: BEP, NPSH และสภาวะวิกฤต</a><a href="pump-system-lcc.html">LCC ของระบบปั๊ม: ทำไมปั๊มราคาถูกถึงแพงที่สุดเมื่อคิดทั้งอายุ</a><a href="pump-system-analysis-selection.html">วิเคราะห์ระบบท่อ 4 องค์ประกอบ ก่อนเลือก Centrifugal Pump ให้ตรง 7 ปัจจัย</a></div></aside>
+</div>
+<section class="related"><div class="wrap"><h2>บทความที่เกี่ยวข้อง</h2><div class="rel-grid"><a class="relcard" href="pump-performance-curve-and-efficiency.html"><span>เลือกปั๊ม &amp; Hydraulics</span><b>อ่าน Performance Curve vs System Curve: 4 ปัจจัยขยับกราฟและจุดทำงานปั๊ม</b></a><a class="relcard" href="pump-sizing-complex-systems.html"><span>เลือกปั๊ม &amp; Hydraulics</span><b>คำนวณ Discharge Pressure ระบบปั๊ม 2 ต้นทางส่ง 1 ปลายทางอย่างไร</b></a><a class="relcard" href="pump-lifecycle-cost-what-does-it-cost.html"><span>เลือกปั๊ม &amp; Hydraulics</span><b>เจาะ Lifecycle Cost ของ Pump: ทำไม Lowest Bidder แพงกว่าเมื่อมี 20 รุ่นจาก 5 ผู้ผลิต</b></a></div></div></section>
+
+<footer>
+  <div class="wrap">
+    <div class="fbottom" style="border-top:1px solid var(--line);margin-top:40px;padding:22px 0;font-size:13px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px">
+      <span>© 2026 Siamraj Public Company Limited · FlowCore</span>
+      <span>ตัวเลขเส้นโค้งอ้างอิงจากผลทดสอบผู้ผลิต · ควรยืนยันด้วยโปรแกรมเลือกปั๊ม</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

@@ -10,19 +10,19 @@
 
 เริ่มจากบทความที่อัปเดตล่าสุด — หรือเลือกตามหมวดหมู่ที่สนใจจากปุ่มด้านบน
 
-### ชนิดปั๊มและวัสดุตามงานเฉพาะทาง: API 610 vs ANSI B73.1 และ LCC ที่ CapEx ไม่ใช่ตัวตัดสิน
+### ออกแบบ Volute Casing ให้ Radial Load เหลือ 16% และหล่อง่ายขึ้น
 
-CapEx เป็นแค่ 10–15% ของ LCC แต่ OpEx กิน 40–50% และค่าซ่อมกับ Downtime กินอีก 30–40% บทความนี้เทียบ API 610 กับ ANSI B73.1 ใน 7 ประเด็น ตารางปั๊มเฉพาะทาง Mag Drive Canned Slurry VTP พร้อมค่า Critical Speed 15–25% และภาพอธิบาย 12 หน้า
+เจาะหลักออกแบบ Volute Casing และเรือนปั๊ม Multi-Stage: ขยาย Throat Area 10% เมื่อรองรับ High-Capacity Impeller, ใช้ Universal Volute Section ฐาน 10 ตารางนิ้ว และเลือก Double-Volute ที่ลด Radial Load เหลือ 16% พร้อมเกณฑ์หล่อขึ้นรูปจริง อ่านแล้วนำไปปรับแบบปั๊มได้ทันที
 
-### LCC ของระบบปั๊ม: ทำไมปั๊มราคาถูกถึงแพงที่สุดเมื่อคิดทั้งอายุ
+### ลดเสียงปั๊มหอยโข่ง 100 dB: 8 กลไกการไหลและ 3 เสาหลักยืดอายุ
 
-ปั๊มที่ MTBF เพียง 1.1–3.9 ปี กินค่าซ่อมนอกแผนและค่าพลังงานจนราคาซื้อกลายเป็นก้อนเล็กที่สุดของ LCC · Mechanical Seal เป็นสาเหตุ 70% ของเหตุปั๊มขัดข้อง และการยืด MTBF จาก 12 เป็น 18 เดือน ประหยัดค่าซ่อมได้ $2,500 ต่อปีต่อเครื่อง
+เจาะกลไกเสียงและการสั่นสะเทือนในปั๊มหอยโข่งเมื่อทำงานนอก BEP จากรายงาน EPRI CS-1445 พบ 8 รูปแบบการไหลทุติยภูมิและเสียงเกิน 100 dB พร้อมกรอบเชื่อม 3 เสาหลัก ทั้ง Alignment และการหล่อลื่น Rolling Element Bearing เพื่อวินิจฉัยและออกแบบเชิงปฏิบัติ
 
-### จัดทำสเปกและจัดซื้อ Centrifugal Pump: เอกสารที่ต้องคุมและเกณฑ์ตรวจรับ
+### ปั๊มแนวตั้ง Vertical Pump เลือก Well/Wet Pit/Can อย่างไรให้รับ NPSHA และหัวส่ง 1,000 psi
 
-สเปกที่เขียนไม่ครบทำให้ MTBF อยู่ที่ 1.1 ถึง 3.9 ปี ไม่ใช่ 8.6 ปี บทความนี้ยกโครงสร้าง Specification Package ค่าที่ต้องระบุใน API 610 Data Sheet เช่น เสียงไม่เกิน 85 dBA และการสั่นสะเทือนไม่เกิน 0.15 in/sec รวมถึงเกณฑ์ตรวจหน้าแปลน .001 นิ้วต่อฟุต ก่อนออก PO
+ปั๊มแนวตั้ง Radially Split Bowl รองรับ Specific Speed สูงถึง 15,000 ทำงานถึง 3,600 rpm เลือกแบบ Well, Wet Pit หรือ Barrel/Can ตาม NPSHA ความลึกบ่อ และแรงดันส่งเกิน 1,000 psi รองรับของเหลว Cryogenic ถึงโลหะหลอมเหลว พร้อมข้อควรระวังฐานรากและระบบท่อ
 
-## เลือกปั๊ม & Hydraulics 3 บทความ
+## เลือกปั๊ม & Hydraulics 15 บทความ
 
 อ่านเส้นโค้ง หาจุดทำงาน และเลือกขนาดให้พอดี — ไม่เผื่อจนกินไฟ
 
@@ -38,7 +38,55 @@ CapEx เป็นแค่ 10–15% ของ LCC แต่ OpEx กิน 40�
 
 ปั๊มที่ MTBF เพียง 1.1–3.9 ปี กินค่าซ่อมนอกแผนและค่าพลังงานจนราคาซื้อกลายเป็นก้อนเล็กที่สุดของ LCC · Mechanical Seal เป็นสาเหตุ 70% ของเหตุปั๊มขัดข้อง และการยืด MTBF จาก 12 เป็น 18 เดือน ประหยัดค่าซ่อมได้ $2,500 ต่อปีต่อเครื่อง
 
-## NPSH & Cavitation 1 บทความ
+### วิเคราะห์ระบบท่อ 4 องค์ประกอบ ก่อนเลือก Centrifugal Pump ให้ตรง 7 ปัจจัย
+
+ก่อนเปิดแค็ตตาล็อกเลือก Centrifugal Pump ต้องวิเคราะห์ระบบท่อ 4 องค์ประกอบ ทั้งโครงสร้างท่อ ระดับความสูง แรงดันจ่ายเข้าและแรงดันปลายทาง แล้วสรุปเป็น Pump Data Sheet ที่มีปัจจัยชี้ขาด 7 ประการ เช่น Capacity, Differential Head, NPSHA และ Curve Shape เพื่อให้ผู้ผลิตเลือกปั๊มตรงระบบ ลดความเสี่ยง Cavitation
+
+### ถอดรหัส Specific Speed ที่ 1 GPM/1 ft: ใช้ Affinity Law เลือก Impeller อย่างไร
+
+เจาะลึก Specific Speed (N_s) และ Suction Specific Speed (N_ss) ที่นิยามจาก 1 GPM และ 1 ft ต้องคำนวณ ณ BEP ด้วย Impeller Diameter สูงสุดและนับ Single Stage เท่านั้น พร้อมสมการ N_s=N√Q/H^(3/4), Affinity Law, Impeller Trim Correction และ Model Law เพื่อเทียบปั๊มและคาดการณ์สมรรถนะจากต้นแบบ
+
+### ออกแบบ Impeller สู่ Performance Chart ครอบคลุม Ns 400–3,600
+
+เจาะหลักการออกแบบ Impeller และจัดทำ Performance Chart ให้ครอบคลุม Ns 400 ถึง 3,600 พร้อมกติกาสำคัญของ Double-Suction ที่ห้ามหาร Ns ด้วย √2 และการแบ่งอัตราการไหลกับ Eye Area เป็น 2 ส่วนเท่า ๆ กัน เพื่อวางกลุ่มผลิตภัณฑ์ปั๊มไม่ให้ซ้ำซ้อนและขยายรุ่นได้แม่นยำ
+
+### ออกแบบ Volute Casing ให้ Radial Load เหลือ 16% และหล่อง่ายขึ้น
+
+เจาะหลักออกแบบ Volute Casing และเรือนปั๊ม Multi-Stage: ขยาย Throat Area 10% เมื่อรองรับ High-Capacity Impeller, ใช้ Universal Volute Section ฐาน 10 ตารางนิ้ว และเลือก Double-Volute ที่ลด Radial Load เหลือ 16% พร้อมเกณฑ์หล่อขึ้นรูปจริง อ่านแล้วนำไปปรับแบบปั๊มได้ทันที
+
+### ออกแบบ Side-Suction Passage ปั๊ม Double-Suction ให้ NPSHR ต่ำ รับ 700–1,000 GPM
+
+ปั๊ม Double-Suction Single-Stage เหมาะกับอัตราการไหลสูงกว่า 700–1,000 GPM แต่ Side-Suction Passage ที่ออกแบบไม่ดีทำให้ NPSHR สูงและเกิด Cavitation บทความนี้สรุปหลักออกแบบเรือนปั๊ม Double-Volute ใบพัด Double-Suction และท่อดูดด้านข้างตามบทที่ 7 พร้อมจุดตรวจสมดุลแกนในบทที่ 16
+
+### ปั๊มความเร็วรอบสูง Partial Emission: มุมกรวย 10° กับ Inducer ลด NPSHR อย่างไร
+
+เจาะหลักการปั๊มความเร็วรอบสูงแบบ Partial Emission ที่ใช้ใบพัดเปิดกับ Conical Diffuser มุมกรวย 10° และทางออก 1 ช่อง สร้าง Head สูงใน Single-Stage พร้อมบทบาท Inducer ต่อ NPSHR เสถียรภาพสมรรถนะ และพลศาสตร์เพลาที่ความเร็วสูง ช่วยให้วิศวกรประเมินการออกแบบและความเสี่ยงได้จริง
+
+### ปั๊ม Double-Case กับ HPRT: รับแรงดัน 4,000 psi และกู้คืนพลังงานอย่างไร
+
+เจาะหลักการออกแบบ Double-Case Pumps (Barrel-Type) ที่แยก Inner Case กับ Outer Barrel เพื่อรับแรงดันสูงถึง 4,000 psi และอุณหภูมิ 800°F พร้อมเปรียบเทียบข้อจำกัดปั๊ม Single-Case ที่ 400°F/500 psi และอธิบายการประยุกต์ใช้ HPRT กู้คืนพลังงานจากของไหลความดันสูง
+
+### เจาะ Pipeline Pumps 40,000 แรงม้า: 7 การสูญเสียที่กำหนดค่าไฟ $1,000/แรงม้า/ปี
+
+บทความนี้ชี้จุดตัดสินสมรรถนะ Pipeline Pumps ในระบบท่อส่ง Waterflood และ CO2 Pumps ตั้งแต่ Hydraulic Gradient, System Head Curve ไปจนถึง Specific Speed โดยยกตัวอย่างสถานีกำลังขับ 40,000 แรงม้าและเกณฑ์มูลค่าพลังงาน $1,000 ต่อแรงม้าต่อปี พร้อมแจกแจงการสูญเสีย 7 ประการ เพื่อเลือกปั๊มและวางแผนขยายกำลังได้คุ้มค่า
+
+### เจาะ Lifecycle Cost ของ Pump: ทำไม Lowest Bidder แพงกว่าเมื่อมี 20 รุ่นจาก 5 ผู้ผลิต
+
+เจาะกับดัก Up-front Cost ของ Pump ที่ทำให้โรงไฟฟ้ามี Boiler Feed Pump ถึง 20 รุ่นจาก 5 ผู้ผลิต และต้องสต็อกอะไหล่ OEM เพิ่ม พร้อมกรณีศึกษา 100% Capacity Main-Shaft-Driven Pump ที่ไม่มี Redundancy เรียนรู้วิธีคิด Lifecycle Cost เพื่อลด Downtime และค่าใช้จ่ายแฝง
+
+### อ่าน Performance Curve vs System Curve: 4 ปัจจัยขยับกราฟและจุดทำงานปั๊ม
+
+อธิบายวิธีอ่าน Performance Curve คู่กับ System Curve ตั้งแต่ Static Head, Friction Head และ Velocity Head Losses ไปจนถึง Operating Point ที่ 1,800 rpm พร้อม 4 ปัจจัยที่ทำให้ Pump Curve เปลี่ยน และ 2 ปัจจัยหลักที่ขยับ System Curve เพื่อช่วยหาสาเหตุ Efficiency ตกและเลือกจุดทำงานให้ใกล้ BEP
+
+### เลือก Pump เบื้องต้นจาก 3 Design Parameters ก่อนกำหนด Operating Point อย่างไร
+
+สรุปหลักการเลือก Pump จากชุดบทความ Selecting a Pump 5 ตอน เริ่มจาก Systems Analysis, Liquid Properties และ Process Variables สู่ 3 Design Parameters เพื่อกำหนด Type, Suction Pressure, Efficiency และคาดการณ์ Operating Point จริงในระบบ
+
+### คำนวณ Discharge Pressure ระบบปั๊ม 2 ต้นทางส่ง 1 ปลายทางอย่างไร
+
+สรุปวิธี Pump Sizing ระบบComplex: Open Transfer 2 ต้นทางส่ง 1 ปลายทาง และ Closed Circulating คำนวณ Discharge Pressure กับ Operating Head Range ด้วยมือ แปลงเป็น ft of liquid หรือ psi เทียบ Datum ที่ Shaft Centerline ก่อนตรวจด้วย Expert Pipe Network Program ช่วยตรวจสมมติฐานและผลซอฟต์แวร์
+
+## NPSH & Cavitation 2 บทความ
 
 คาวิเทชัน NPSHa/NPSHr และระยะเผื่อที่ต้องมีก่อนปั๊มเข้าระบบ
 
@@ -46,7 +94,11 @@ CapEx เป็นแค่ 10–15% ของ LCC แต่ OpEx กิน 40�
 
 ฟองไอเกิดที่จุดความดันต่ำสุดก่อนเข้า Impeller (จุด D) แล้วยุบตัวที่จุด E กัดโลหะจนเป็นหลุม เพิ่มรอบ 2 เท่าดันพลังงานความเร็วที่ทางเข้าเป็น 4 เท่า บทความนี้รวมสมการ NPSHA ตัวเลขที่ต้องจำ ตารางชนิด Cavitation และภาพอธิบาย 12 หน้า
 
-## อาการเสีย & ซ่อมบำรุง 6 บทความ
+### คำนวณ NPSH อย่างไรให้รอด 3 กับดัก Safety Margin ที่ทำให้ปั๊ม oversized
+
+สรุปบทที่ 8 เรื่อง NPSH: แยก 3 สถานการณ์ฝั่งดูด และ 3 เสาหลักกำหนด NPSHA/NPSHR พร้อมชี้กับดัก Safety Margin ซ้อนหลายชั้นที่ทำให้ Impeller Eye โตเกินจนปั๊ม oversized ประสิทธิภาพลด ต้นทุนพุ่ง อ่านแล้วเข้าใจว่าการเผื่อมากไม่ใช่ปลอดภัยเสมอ
+
+## อาการเสีย & ซ่อมบำรุง 7 บทความ
 
 สั่น ซีลรั่ว ลมค้าง ตลับลูกปืนพัง — หาสาเหตุก่อนรื้อ
 
@@ -74,7 +126,11 @@ Oil Mist ผสมน้ำมัน 1 ส่วนกับอากาศส�
 
 Mechanical Seal กับ Bearing กินงบซ่อมปั๊มถึง 70–80% และปั๊ม Bad Actor เพียง 7% ของโรงงานก็กินงบถึง 60% บทความนี้เทียบอัปเกรดตั้งแต่ Tapered Bore Seal Chamber ถึง Wear Ring Vespel CR-6100 พร้อมตารางคืนทุนจาก Cost Avoidance
 
-## การติดตั้ง & ระบบท่อ 2 บทความ
+### ลดเสียงปั๊มหอยโข่ง 100 dB: 8 กลไกการไหลและ 3 เสาหลักยืดอายุ
+
+เจาะกลไกเสียงและการสั่นสะเทือนในปั๊มหอยโข่งเมื่อทำงานนอก BEP จากรายงาน EPRI CS-1445 พบ 8 รูปแบบการไหลทุติยภูมิและเสียงเกิน 100 dB พร้อมกรอบเชื่อม 3 เสาหลัก ทั้ง Alignment และการหล่อลื่น Rolling Element Bearing เพื่อวินิจฉัยและออกแบบเชิงปฏิบัติ
+
+## การติดตั้ง & ระบบท่อ 6 บทความ
 
 ท่อดูด ท่อส่ง การวางแนว และการรับน้ำหนักท่อ
 
@@ -86,7 +142,23 @@ Mechanical Seal กับ Bearing กินงบซ่อมปั๊มถึ�
 
 ปั๊มกลุ่ม Bad actors เพียง 7% กินงบซ่อมถึง 60% และค่าซ่อมต่อครั้งสูงถึง $5,600–$10,287 บทความนี้รวมตารางเลือก Coupling, พิกัด Shaft Fit ISO k5/j6 คู่ C3 Clearance, เกณฑ์ Laser Alignment 0.04 mils และ Pipe Strain ไม่เกิน 0.002 นิ้ว พร้อมภาพอธิบาย 12 หน้า
 
-## มาตรฐาน วัสดุ & ซีล 4 บทความ
+### Pumping Downhill: 2 กับดัก Siphon Effect และ Air Pocket ที่ต้องระวังก่อนเดินปั๊ม
+
+สรุปจากคู่มือหน้า 50–51 และ 44–45 ว่าการสูบน้ำลงเนินทำให้ Static Head กลายเป็น Negative Static Head หลังเริ่มเดินปั๊ม ต้องจัดการ Siphon Effect, Backflow และ Air Pocket ด้วย ARV/VARV และเลือก Isolation Valve แทน Check Valve ทั่วไปอย่างไร พร้อมแนวป้องกัน Water Hammer และท่อยุบตัว
+
+### วาง Inlet Piping 5 กฎ ลด Air Pocket ในปั๊มหอยโข่ง
+
+สรุปจาก 2 บทความใน Pump Handbook Series เจาะกฎ 5 ข้อของ Inlet Piping ตั้งแต่ Eccentric Reducer แบบ Flat Side Up ถึง Reducing Wide Sweep Elbow พร้อมข้อแนะนำ Vertical Pump Intakes หน้า 115 เพื่อลด Air Pocket, Uneven Flow และ Submerged Vortex ก่อนออกแบบท่อดูด
+
+### ต่อ Pump แบบ Parallel หรือ Series: ทำไม 1+1 ไม่เท่ากับ 2
+
+สรุปหลักการทำงานของ Pump แบบ Parallel และ Series จากการรวม Head-Capacity Curve กับ System Curve ไปถึงจุดทำงานจริง อธิบายทำไม 1+1 ไม่เท่ากับ 2 เมื่อต่อขนาน พร้อมตัวอย่างระบบที่ต้องการ 900 gpm และข้อควรระวัง Runout, NPSHR, Stuffing Box ช่วยเลือกวิธีต่อปั๊มให้ได้ Flow และ Head ตามต้องการ
+
+### ออกแบบท่อปั๊มให้ Friction Loss 2–5 ft/100 ft รับ Water Hammer 50 psi ได้อย่างไร
+
+สรุปหลักออกแบบระบบปั๊มและแนวท่อ: ควบคุม Friction Loss 2–5 ft ต่อท่อ 100 ft, ความเร็วไหล 5–10 ft/sec และคาด Pressure Surge จาก Water Hammer ประมาณ 50 psi ต่อการตัดความเร็ว 1 ft/sec พร้อมวิธีลด Pipe Strain และผลกระทบงานก่อสร้างต่อ Baseplate และการวาง Eccentric Reducer ด้านดูด
+
+## มาตรฐาน วัสดุ & ซีล 11 บทความ
 
 วัสดุ ซีล หน้าแปลน และเกณฑ์การถ่วงสมดุล
 
@@ -105,3 +177,39 @@ CapEx เป็นแค่ 10–15% ของ LCC แต่ OpEx กิน 40�
 ### จัดทำสเปกและจัดซื้อ Centrifugal Pump: เอกสารที่ต้องคุมและเกณฑ์ตรวจรับ
 
 สเปกที่เขียนไม่ครบทำให้ MTBF อยู่ที่ 1.1 ถึง 3.9 ปี ไม่ใช่ 8.6 ปี บทความนี้ยกโครงสร้าง Specification Package ค่าที่ต้องระบุใน API 610 Data Sheet เช่น เสียงไม่เกิน 85 dBA และการสั่นสะเทือนไม่เกิน 0.15 in/sec รวมถึงเกณฑ์ตรวจหน้าแปลน .001 นิ้วต่อฟุต ก่อนออก PO
+
+### ปั๊มแนวตั้ง Vertical Pump เลือก Well/Wet Pit/Can อย่างไรให้รับ NPSHA และหัวส่ง 1,000 psi
+
+ปั๊มแนวตั้ง Radially Split Bowl รองรับ Specific Speed สูงถึง 15,000 ทำงานถึง 3,600 rpm เลือกแบบ Well, Wet Pit หรือ Barrel/Can ตาม NPSHA ความลึกบ่อ และแรงดันส่งเกิน 1,000 psi รองรับของเหลว Cryogenic ถึงโลหะหลอมเหลว พร้อมข้อควรระวังฐานรากและระบบท่อ
+
+### ออกแบบ Slurry Pump: ลดความเร็วเพลาเพื่อคุม Wear Rate ตาม V^2.5–4 ได้เท่าไร
+
+ปั๊มสารละลายต้องแลกประสิทธิภาพกับความทนการสึกหรอ บทความนี้อธิบายกลไก Erosion Wear, การเลือก High Chrome Iron ที่มี Chromium Carbide แข็งถึง 1800 Knoop, ความสัมพันธ์ Wear Rate ∝ V^m โดย m = 2.5–4 และแนวทางลดความเร็วเพลากับออกแบบ Liquid End ให้ถอดเปลี่ยนได้ตามหลัก Chapter 13
+
+### ออกแบบ Shaft ปั๊มหอยโข่ง: 16 เช็กลิสต์คุม Axial Thrust ไม่ให้เพลาล้า
+
+สรุปหลักออกแบบ Shaft ปั๊มหอยโข่งจากบทที่ 16: เพลารับ 4 ภาระหลัก (Tension, Compression, Bending, Torsion) จึงต้องคุม Fatigue, Shaft Deflection, Key Stress และ Rotor Dynamics พร้อมจัดการ Axial Thrust ด้วย Balancing Disk เพื่อให้ Rotor ทนรอบหมุนและลดความเสียหายซ้ำซาก
+
+### Mechanical Seal รั่วก่อนกำหนด: เช็กลิสต์ 3 จุดซีลและสาเหตุ Premature Failure
+
+เจาะหลักการ Mechanical Seal จากคู่มือ Centrifugal Pumps บทที่ 17 และ 21: ทำไมซีลเสียก่อนอายุการใช้งานจริง พร้อมเช็กลิสต์ 3 จุดกันรั่วหลักและจุดซีลเพิ่มเติมเมื่อติดตั้งบน Shaft Sleeve รวมถึงแนวคิดเลือกวัสดุและวิเคราะห์ความเสียหายเพื่อยืดอายุซีล
+
+### ออกแบบ Fire Pump Systems ให้เดินจนพังได้อย่างไร: เช็ก 150% Flow และ 140% Shut-off Head
+
+สรุปหลักออกแบบ Fire Pump Systems ตาม NFPA 20: ต้องจ่าย 65% ของ Rated Discharge Pressure ที่ 150% Flow, Shut-off Head ไม่เกิน 140% ของ Design Head และครอบคลุมพิกัด 25–5,000 gpm พร้อมแนวทางเลือก Pump, Driver, Controller ที่ Listed โดย UL/FM/CSA
+
+### แรงดัน MAWP Casing ปั๊มถึง 14,000 psig: เลือก Radially หรือ Axially Split อย่างไรไม่ให้ Oversizing
+
+เข้าใจ MAWP และ Pressure Rating ของ Casing ปั๊ม พร้อมผลกระทบจาก Oversizing: อุณหภูมิ 450°F ทำให้ความแข็งแรงโลหะลดลง, Radially Split รองรับได้ถึง 14,000 psig ส่วน Axially Split ตาม API-610 8th Ed. จำกัดที่ 1,450 psig จึงต้องเลือก Casing Joint และขนาดปั๊มให้เหมาะกับ Service
+
+### อ่าน Nomenclature ปั๊มให้ขาดใน 4 บท: Head, Cavitation และ Centrifugal vs PD Pump
+
+สรุป Nomenclature ปั๊มจาก 4 บทความหลัก อธิบาย Vapor Pressure, Cavitation, Head และ Static Head พร้อมสูตรแปลงความดันเป็น Head ด้วยตัวคูณ 2.31 และเทียบ Centrifugal Pump กับ Positive Displacement (PD) Pump ให้เห็นภาพในระบบท่อ อ่านแล้วเลือกคำศัพท์และตีความอาการผิดปกติได้ถูกต้อง
+
+## ปั๊มไร้ซีล & สารเคมี 1 บทความ
+
+ปั๊มไร้ซีล canned motor / mag drive ในงานสารเคมีอันตราย
+
+### ปั๊มเคมี ANSI B73.1M 19 ขนาด อายุ Bearing 17,500 ชม. เลือกอย่างไร
+
+ทำความรู้จักปั๊มเคมีตาม ANSI B73.1M และ B73.2M ครอบคลุม 19 ขนาด AA ถึง A120 และ 15 ขนาดแนวตั้ง 2015 ถึง 6040 ช่วยวางเลย์เอาต์ท่อ ลดอะไหล่คงคลัง และกำหนดอายุ Bearing ขั้นต่ำ 17,500 ชั่วโมง พร้อมเกณฑ์หน้าแปลน Class 150

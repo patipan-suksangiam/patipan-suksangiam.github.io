@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>แรงดัน MAWP Casing ปั๊มถึง 14,000 psig: เลือก Radially หรือ Axially Split อย่างไรไม่ให้ Oversizing | Pump Guru — FlowCore</title>
+<meta name="description" content="เข้าใจ MAWP และ Pressure Rating ของ Casing ปั๊ม พร้อมผลกระทบจาก Oversizing: อุณหภูมิ 450°F ทำให้ความแข็งแรงโลหะลดลง, Radially Split รองรับได้ถึง 14,000 psig ส่วน Axially Split ตาม API-610 8th Ed. จำกัดที่ 1,450 psig จึงต้องเลือก Casing Joint และขนาดปั๊มให้เหมาะกับ Service">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+<style>
+.art-hero{padding:44px 0 8px;background:linear-gradient(180deg,#F4F7F9 0%,#fff 100%);border-bottom:1px solid var(--line)}
+.art-hero .eyebrow{display:inline-block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--aqua);font-weight:600;margin-bottom:12px}
+.art-hero h1{font-size:clamp(26px,3.4vw,40px);line-height:1.28;max-width:900px;color:var(--navy)}
+.art-meta{display:flex;flex-wrap:wrap;gap:18px;margin-top:18px;font-size:13px;color:var(--muted)}
+.art-meta .pill{background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-weight:600;color:var(--navy)}
+.crumb{font-size:13px;color:var(--muted);padding:16px 0 0}
+.crumb a{color:var(--blue)}
+.art-wrap{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:48px;padding:36px 0 64px;align-items:start}
+@media(max-width:900px){.art-wrap{grid-template-columns:1fr;gap:24px} aside.toc{display:none}}
+article.prose{min-width:0;max-width:760px;font-size:16.5px}
+article.prose h2{margin:38px 0 14px;font-size:clamp(20px,2.2vw,26px);line-height:1.35;color:var(--navy);scroll-margin-top:90px}
+article.prose h3{margin:26px 0 10px;font-size:18px;color:var(--navy)}
+article.prose p{margin:0 0 16px}
+article.prose>p:first-of-type{font-size:17.5px;background:#F4F7F9;border-left:3px solid var(--aqua);padding:16px 20px;border-radius:0 4px 4px 0}
+article.prose ul,article.prose ol{margin:0 0 18px 22px}
+article.prose li{margin-bottom:8px}
+article.prose blockquote{margin:0 0 18px;padding:12px 18px;border-left:3px solid var(--blue-brand);background:#F4F7F9;color:#33475a}
+article.prose code{font-family:"IBM Plex Mono",monospace;font-size:.92em;background:#EEF3F7;padding:1px 6px;border-radius:3px}
+article.prose pre{background:#0F2233;color:#E8F0F6;padding:16px;border-radius:5px;overflow-x:auto;margin:0 0 18px}
+article.prose pre code{background:none;color:inherit;padding:0}
+.tblwrap{overflow-x:auto;max-width:100%;margin:0 0 22px;border:1px solid var(--line);border-radius:5px}
+article.prose table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:420px}
+article.prose th{background:var(--navy);color:#fff;text-align:left;padding:10px 14px;font-weight:600}
+article.prose td{padding:9px 14px;border-top:1px solid var(--line)}
+article.prose tbody tr:nth-child(even){background:#FAFCFD}
+aside.toc{position:sticky;top:96px;font-size:13.5px;border-left:1px solid var(--line);padding-left:18px}
+aside.toc b{display:block;margin-bottom:10px;color:var(--navy);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+aside.toc a{display:block;padding:5px 0;color:var(--muted);line-height:1.45;border-left:2px solid transparent;padding-left:10px;margin-left:-12px}
+aside.toc a:hover{color:var(--blue);border-left-color:var(--aqua)}
+.authorbox{margin:40px 0 0;padding:20px;border:1px solid var(--line);border-radius:6px;background:#fff;display:flex;gap:16px;align-items:flex-start}
+.authorbox .av{flex:0 0 52px;height:52px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:18px}
+.authorbox h4{font-size:15px;color:var(--navy);margin-bottom:4px}
+.authorbox p{font-size:13.5px;color:var(--muted);margin:0}
+.cta-art{margin:36px 0 0;padding:26px;border-radius:6px;background:var(--navy);color:#fff}
+.cta-art h3{color:#fff;margin:0 0 8px;font-size:20px}
+.cta-art p{color:#C9D6E2;font-size:14.5px;margin:0 0 16px}
+.cta-art .btn-art{display:inline-flex;align-items:center;height:42px;padding:0 20px;border-radius:4px;background:var(--aqua);color:#fff;font-weight:600;font-size:14.5px;margin-right:10px}
+.cta-art a.alt{color:#fff;text-decoration:underline;font-size:14.5px}
+.tags{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-size:12.5px;background:#EEF3F7;color:#33475a;border-radius:999px;padding:4px 12px}
+.art-band{background:#EEF3F7;border-bottom:1px solid var(--line);overflow:hidden}
+.art-band img{display:block;width:100%;height:clamp(190px,26vw,360px);object-fit:cover;object-position:center 18%}
+.poster{margin:40px 0 0;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fff}
+.poster img{display:block;width:100%;height:auto}
+.poster figcaption{font-size:13px;color:var(--muted);padding:10px 14px;border-top:1px solid var(--line);background:#FAFCFD}
+.fig{margin:0 0 22px}
+.fig img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:5px}
+.fig figcaption{font-size:13px;color:var(--muted);padding-top:8px}
+.peers{margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+.peers b{display:block;margin-bottom:8px;color:var(--navy);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.peers a{display:block;padding:4px 0;color:var(--muted);font-size:13px;line-height:1.45}
+.peers a:hover{color:var(--blue)}
+.related{padding:26px 0 10px;border-top:1px solid var(--line)}
+.related h2{font-size:clamp(19px,2.2vw,24px);color:var(--navy);margin:28px 0 16px}
+.rel-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.relcard{display:block;border:1px solid var(--line);border-radius:6px;background:#fff;padding:16px 18px;transition:border-color .18s,box-shadow .18s}
+.relcard span{display:block;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--aqua);font-weight:600;margin-bottom:6px}
+.relcard b{display:block;font-size:15px;line-height:1.45;color:var(--navy);font-weight:600}
+.relcard:hover{border-color:var(--blue-brand);box-shadow:0 6px 20px rgba(16,28,46,.08)}
+@media(max-width:640px){.rel-grid{grid-template-columns:1fr}}
+</style>
+<!-- calc-assets -->
+<!-- ai-layer:start (generated by scripts/build_ai_layer.py) -->
+<!-- AI/LLM layer: llms.txt · llms-full.txt · md/ · JSON-LD -->
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta name="author" content="Siamraj Public Company Limited">
+<link rel="alternate" type="text/markdown" href="../md/guru/pump-pressure-ratings-and-oversizing.md">
+<link rel="canonical" href="https://www.flowcore-waterpump.com/guru/pump-pressure-ratings-and-oversizing.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="FlowCore — Siamraj PLC">
+<meta property="og:title" content="แรงดัน MAWP Casing ปั๊มถึง 14,000 psig: เลือก Radially หรือ Axially Split อย่างไรไม่ให้ Oversizing | Pump Guru — FlowCore">
+<meta property="og:description" content="เข้าใจ MAWP และ Pressure Rating ของ Casing ปั๊ม พร้อมผลกระทบจาก Oversizing: อุณหภูมิ 450°F ทำให้ความแข็งแรงโลหะลดลง, Radially Split รองรับได้ถึง 14,000 psig ส่วน Axially Split ตาม API-610 8th Ed. จำกัดที่ 1,450 psig จึงต้องเลือก Casing Joint และขนาดปั๊มให้เหมาะกับ Service">
+<meta property="og:url" content="https://www.flowcore-waterpump.com/guru/pump-pressure-ratings-and-oversizing.html">
+<meta property="og:image" content="https://www.flowcore-waterpump.com/guru/img/pump-pressure-ratings-and-oversizing.jpg">
+<meta name="twitter:image" content="https://www.flowcore-waterpump.com/guru/img/pump-pressure-ratings-and-oversizing.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="แรงดัน MAWP Casing ปั๊มถึง 14,000 psig: เลือก Radially หรือ Axially Split อย่างไรไม่ให้ Oversizing | Pump Guru — FlowCore">
+<meta name="twitter:description" content="เข้าใจ MAWP และ Pressure Rating ของ Casing ปั๊ม พร้อมผลกระทบจาก Oversizing: อุณหภูมิ 450°F ทำให้ความแข็งแรงโลหะลดลง, Radially Split รองรับได้ถึง 14,000 psig ส่วน Axially Split ตาม API-610 8th Ed. จำกัดที่ 1,450 psig จึงต้องเลือก Casing Joint และขนาดปั๊มให้เหมาะกับ Service">
+<link rel="alternate" type="application/rss+xml" title="Pump Guru — FlowCore" href="https://www.flowcore-waterpump.com/feed.xml">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://www.flowcore-waterpump.com/#organization",
+   "name": "Siamraj Public Company Limited",
+   "alternateName": "FlowCore",
+   "email": "pump@siamrajplc.com",
+   "telephone": "02 743 5010",
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "289/9 Moo 10, Old Rain Way Road, Samrong, Phrapradaeng, Samutprakarn 10130",
+    "addressLocality": "Samut Prakan",
+    "addressCountry": "TH"
+   },
+   "contactPoint": {
+    "@type": "ContactPoint",
+    "telephone": "+66 2743 5010",
+    "contactType": "customer service",
+    "areaServed": "TH",
+    "availableLanguage": [
+     "th",
+     "en"
+    ]
+   },
+   "sameAs": [
+    "https://www.siamrajpump.com/",
+    "https://www.siamrajplc.com/",
+    "https://line.me/R/ti/p/@922hjfkh"
+   ],
+   "url": "https://www.flowcore-waterpump.com/"
+  },
+  {
+   "@type": "BlogPosting",
+   "headline": "แรงดัน MAWP Casing ปั๊มถึง 14,000 psig: เลือก Radially หรือ Axially Split อย่างไรไม่ให้ Oversizing",
+   "description": "เข้าใจ MAWP และ Pressure Rating ของ Casing ปั๊ม พร้อมผลกระทบจาก Oversizing: อุณหภูมิ 450°F ทำให้ความแข็งแรงโลหะลดลง, Radially Split รองรับได้ถึง 14,000 psig ส่วน Axially Split ตาม API-610 8th Ed. จำกัดที่ 1,450 psig จึงต้องเลือก Casing Joint และขนาดปั๊มให้เหมาะกับ Service",
+   "inLanguage": "th-TH",
+   "datePublished": "2026-12-19",
+   "dateModified": "2026-12-19",
+   "author": {
+    "@type": "Person",
+    "name": "ปฏิภาณ สุขเสงี่ยม",
+    "jobTitle": "Product Manager — EPS, Siamraj Public Company Limited",
+    "worksFor": {
+     "@id": "https://www.flowcore-waterpump.com/#organization"
+    }
+   },
+   "publisher": {
+    "@id": "https://www.flowcore-waterpump.com/#organization"
+   },
+   "articleSection": "มาตรฐาน วัสดุ & ซีล",
+   "keywords": "Pressure Rating ของ Casing ปั๊มถูกจำกัดด้วยอุณหภูมิและรูปแบบรอยต่ออย่างไร",
+   "isPartOf": {
+    "@id": "https://www.flowcore-waterpump.com/guru/#blog"
+   },
+   "audience": {
+    "@type": "Audience",
+    "audienceType": "Thai engineers and maintenance technicians",
+    "geographicArea": {
+     "@type": "Country",
+     "name": "Thailand"
+    }
+   },
+   "about": [
+    {
+     "@type": "Thing",
+     "name": "Centrifugal pump"
+    },
+    {
+     "@type": "Thing",
+     "name": "Net positive suction head"
+    }
+   ],
+   "image": [
+    "https://www.flowcore-waterpump.com/guru/img/pump-pressure-ratings-and-oversizing.jpg"
+   ],
+   "@id": "https://www.flowcore-waterpump.com/guru/pump-pressure-ratings-and-oversizing.html#article",
+   "url": "https://www.flowcore-waterpump.com/guru/pump-pressure-ratings-and-oversizing.html",
+   "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://www.flowcore-waterpump.com/guru/pump-pressure-ratings-and-oversizing.html"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "inLanguage": "th-TH",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "MAWP คืออะไร และอุณหภูมิใช้งานมีผลต่อ Pressure Rating ของ Casing อย่างไร?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "MAWP คือแรงดันสูงสุดที่ Casing ของ Pump สามารถกักเก็บได้อย่างปลอดภัย ณ อุณหภูมิใช้งานที่กำหนด และอุณหภูมิส่งผลโดยตรงต่อ Pressure Rating เพราะความแข็งแรงและความแข็งเกร็งของโลหะ Casing ลดลงเมื่ออุณหภูมิสูงขึ้น บทความระบุว่าการปรับแก้ MAWP ตามอุณหภูมิสามารถแปลงจาก Design Temperature ปกติ 100°F (40°C) ไปยัง Service Temperature ได้ด้วยอัตราส่วนความเค้นที่ยอมรับได้ σT/σ0"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "ควรเลือก Radially Split หรือ Axially Split เมื่อแรงดันสูง และมีเกณฑ์ตัวเลขอะไรบ้าง?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "บทความระบุว่า Radially Split Casing รองรับแรงดันได้สูงมาก โดยมีตัวอย่างที่ออกแบบถึง 14,000 psig ขณะที่ Axially Split ถูกจำกัดด้านแรงดันและความคุ้มค่าทางเศรษฐศาสตร์ โดย API-610 (7th Ed.) แนะนำให้เปลี่ยนไปใช้ Radially Split สำหรับงาน Hydrocarbon เมื่อ Discharge Pressure > 1,000 psig (70 bar), อุณหภูมิ > 450°F (235°C) หรือ Specific Gravity < 0.7 และ API-610 (8th Ed.) ขยายขีดจำกัดแรงดันเป็น 1,450 psig (100 bar) ทั้งนี้งาน Water Injection และ Boiler Feed ใช้ได้ถึง 2,500–2,750 psig (175–190 bar)"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Hydrostatic Test Pressure ของ Casing คำนวณอย่างไร และ Dual-Pressure Casing มีข้อควรระวังอะไร?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "บทความระบุว่า Hydrostatic Test Pressure คำนวณจาก Phydro = 1.5 × Pdesign โดย Pdesign คือ MAWP ของแบบมาตรฐานหรือ Minimum Design Pressure (MDP) ของ Casing ที่ออกแบบเฉพาะ ใน Dual-Pressure Casing เช่น Barrel Pump มักแบ่งเป็นโซน A ที่ Suction Pressure + 75 psi และโซน B ที่ Maximum Discharge Pressure และหากผู้ปฏิบัติงานปิด Suction Block Valve ก่อนเปิด Drain แรงดันด้าน Discharge อาจรั่วไหลย้อนมาอัดจน Suction Piping หรือ Suction Casing แตกเสียหายได้ จึงควรติดตั้ง Burst Disc หรือ Relief Valve ป้องกันไว้"
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://www.flowcore-waterpump.com/index.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Pump Guru — แรงดัน MAWP Casing ปั๊มถึง 14,000 psig: เลือก Radially หรือ Axially Split อย่างไรไม่ให้ Oversizing",
+     "item": "https://www.flowcore-waterpump.com/guru/pump-pressure-ratings-and-oversizing.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<!-- ai-layer:end -->
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="../index.html"><img src="../flowcore-logo.png" alt="FlowCore"></a>
+    <nav class="nav-links">
+      <a href="../index.html#products">ผลิตภัณฑ์</a>
+      <a href="../selector.html">โปรแกรมเลือกปั๊ม</a>
+      <a href="../tdh.html">คำนวณ TDH</a>
+      <a href="index.html">Pump Guru</a>
+      <a href="calculators.html">เครื่องมือคำนวณ</a>
+      <a href="../index.html#contact">ติดต่อ</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-ghost" href="../index.html#contact">ขอใบเสนอราคา</a>
+      <a class="btn btn-primary" href="../selector.html">เลือกปั๊ม</a>
+    </div>
+  </div>
+</header>
+
+<div class="art-hero"><div class="wrap">
+<div class="crumb"><a href="../index.html">หน้าแรก</a> › <a href="index.html">Pump Guru</a> › <a href="index.html#c-standard">มาตรฐาน วัสดุ &amp; ซีล</a></div>
+<span class="eyebrow" style="margin-top:18px">มาตรฐาน วัสดุ &amp; ซีล</span>
+<h1>แรงดัน MAWP Casing ปั๊มถึง 14,000 psig: เลือก Radially หรือ Axially Split อย่างไรไม่ให้ Oversizing</h1>
+<div class="art-meta">
+<span class="pill">มาตรฐาน วัสดุ &amp; ซีล</span>
+<span>อ่านประมาณ 17 นาที</span>
+<span>โดย ปฏิภาณ สุขเสงี่ยม</span>
+<span>ปรับปรุง 2026-12-19</span>
+</div>
+</div></div>
+
+<div class="wrap art-wrap">
+<article class="prose">
+<blockquote><strong>ข้อแนะนำการใช้งานและคำศัพท์เฉพาะ:</strong> เอกสารฉบับนี้จัดทำขึ้นโดยใช้ <strong>คำศัพท์เฉพาะทางวิศวกรรมแบบทับศัพท์ภาษาอังกฤษ</strong> (เช่น <em>MAWP</em>, <em>Mechanical Seal</em>, <em>Centrifugal Pump</em>, <em>Impeller</em>, <em>BEP</em>, <em>Cavitation</em>, <em>NPSHA</em>, <em>NPSHR</em>, <em>Radial Load</em>, <em>VFD</em>) เพื่อให้สอดคล้องกับมาตรฐานสากลและคู่มืออ้างอิงต้นฉบับ</blockquote>
+<p>สรุปเนื้อหาจากบทความ <em>Pump Ratings Vital When Pressure's On</em> (โดย J. T. "Terry" McGuire) และ <em>Effects of Oversizing</em> (โดย Igor J. Karassik) พร้อมข้อมูลเสริมที่เกี่ยวข้องจากชุดคู่มือ <strong>CENTRIFUGAL PUMPS HANDBOOK.pdf</strong> และ <strong>Pump &amp; System Troubleshooting.pdf</strong></p>
+<hr>
+<h2 id="h-ส่วนที่-1-pump-pressure-ratings-pump-ratings-vital-when-pres">ส่วนที่ 1: Pump Pressure Ratings <em>(Pump Ratings Vital When Pressure's On)</em></h2>
+<h3>1.1 นิยามของ MAWP และอิทธิพลของอุณหภูมิ</h3>
+<ul><li><strong>MAWP (Maximum Allowable Working Pressure)</strong> คือ แรงดันสูงสุดที่ Casing ของ Pump สามารถกักเก็บได้อย่างปลอดภัย ณ อุณหภูมิใช้งานที่กำหนด (Service Temperature)</li><li><strong>ผลกระทบจากอุณหภูมิ:</strong> อุณหภูมิส่งผลโดยตรงต่อ Pressure Rating ของ Casing เนื่องจากความแข็งแรง (Strength) และความแข็งเกร็ง (Stiffness) ของโลหะที่ใช้ทำ Casing จะแปรผันลดลงเมื่ออุณหภูมิสูงขึ้น</li></ul>
+<h3>1.2 รูปแบบรอยต่อของ Casing (Casing Joints)</h3>
+<p>Casing ของ Pump จำเป็นต้องมีรอยต่อเพื่อให้สามารถประกอบและถอดซ่อมบำรุงได้ โดยมี 2 รูปแบบหลัก:</p>
+<div class="tblwrap"><table><thead><tr><th>คุณลักษณะ</th><th>Radially Split Casing</th><th>Axially Split Casing</th></tr></thead><tbody><tr><td><strong>แนวการตัดแบ่ง</strong></td><td>ตั้งฉากกับแนวแกนเพลา (Shaft Axis)</td><td>ขนานกับแนวแกนเพลา (Horizontal Split)</td></tr><tr><td><strong>ลักษณะซีลรอยต่อ</strong></td><td>ใช้ Metallic Spiral-Wound Confined Gasket (มีความน่าเชื่อถือสูงในการกักเก็บแรงดัน)</td><td>ใช้ Unconfined Gasket (มีโอกาส Blow Out ได้ง่ายกว่าหากเกิด Thermal Shock)</td></tr><tr><td><strong>การใช้งานหลัก</strong></td><td>Small Overhung Pumps, Medium/Large Vertical Pumps และ High Pressure Pumps</td><td>Horizontal Single-Stage Double Suction Pumps และ Multistage Pumps (เพื่อลดต้นทุนและซ่อมบำรุงง่าย)</td></tr><tr><td><strong>ขีดจำกัดแรงดัน (Pressure Rating)</strong></td><td>รองรับแรงดันได้สูงมาก (มีตัวอย่างที่ออกแบบได้ถึง <strong>14,000 psig</strong>)</td><td>ถูกจำกัดด้านแรงดันและความคุ้มค่าทางเศรษฐศาสตร์:&lt;br&gt;• <strong>API-610 (7th Ed.)</strong> แนะนำให้เปลี่ยนไปใช้ Radially Split สำหรับงาน Hydrocarbon เมื่อ: Discharge Pressure <strong>&gt; 1,000 psig (70 bar)</strong>, อุณหภูมิ <strong>&gt; 450°F (235°C)</strong>, หรือ Specific Gravity <strong>&lt; 0.7</strong>&lt;br&gt;• <strong>API-610 (8th Ed.)</strong> ขยายขีดจำกัดแรงดันเป็น <strong>1,450 psig (100 bar)</strong>&lt;br&gt;• งาน Water Injection และ Boiler Feed ใช้ได้ถึง <strong>2,500–2,750 psig (175–190 bar)</strong></td></tr><tr><td><strong>ข้อดี / ข้อควรระวัง</strong></td><td>มี High-Pressure Seal เพียงจุดเดียว สามารถถอดซ่อมได้โดยไม่ต้องถอดท่อ Suction/Discharge หรือย้าย Driver&lt;br&gt;<em>(หมายเหตุ: แบบ Ring Section / Segmental Ring ที่มีน็อตยึดหลายท่อนไม่เป็นไปตามมาตรฐาน API-610)</em></td><td>ซ่อมบำรุงชิ้นส่วนหมุนภายในได้ง่าย แต่การบำรุงรักษา Split Joint Gasket ที่แรงดันสูงทำได้ยาก</td></tr></tbody></table></div>
+<h3>1.3 การกำหนดค่า MAWP และการคำนวณ Maximum Discharge Pressure</h3>
+<ul><li><strong>เกณฑ์ความเค้นที่ยอมรับได้ (Allowable Stress):</strong></li><li>พิจารณาจากค่า Allowable Stress (เว้นแต่การโก่งตัวหรือ Strain ที่ผิวซีลจะกำหนดขีดจำกัดที่ต่ำกว่า) ตามมาตรฐาน <strong>ASME Section VIII, Division 1</strong> (ต้องคูณ Casting Integrity Factor = <strong>0.8</strong> เว้นแต่มีการตรวจสอบ Volumetric NDE)</li><li>หากใช้วิธีการวิเคราะห์ที่แม่นยำกว่า เช่น <strong>Finite Element Analysis (FEA)</strong> ที่ผ่านการทวนสอบแล้ว สามารถใช้ Allowable Stress จาก <strong>ASME Section VIII, Division 2</strong> ได้</li><li><strong>การคำนวณ Maximum Allowable Discharge Pressure (<code>Pd,max</code>):</strong></li><li><strong>Fixed Speed Centrifugal Pump (ตาม API-610):</strong> ผลรวมของ Maximum Suction Pressure (<code>Ps,max</code>) บวกกับ Maximum Differential Pressure ที่จุด <strong>Shutoff</strong> (รวมค่า Tolerance และความเร็วรอบสูงสุดที่เป็นไปได้)</li><li><strong>Variable Speed Centrifugal Pump (เช่น Boiler Feed Pump):</strong> ใช้สมการ <code>Pd,max = Ps,max + PCMR</code> (โดย <code>PCMR</code> คือ Differential Pressure ที่ Continuous Maximum Rating) ทั้งนี้ หากเกิด Driver Overspeed ขณะ Pump ถูก Block-in จะถือเป็นเหตุการณ์ชั่วคราว (Momentary Excursion) ที่เข้าไปใช้ Margin ของ Hydrotest Pressure</li><li><strong>Positive Displacement (PD) Pump:</strong> แตกต่างจาก Centrifugal Pump เพราะ PD Pump สามารถสร้างแรงดันได้เท่ากับแรงต้านทานในระบบไปจนถึงขีดจำกัดทางกลของ Pump หรือ Driver ดังนั้น <strong>กฎเหล็ก (Cardinal Rule)</strong> คือต้องติดตั้ง <strong>Full-Capacity Pressure Relief Valve</strong> ที่ด้าน Discharge ก่อนถึงวาล์วหรือสิ่งกีดขวางใดๆ โดย Accumulation Pressure ของ Relief Valve ไม่ควรเกิน ~20% ของ Set Pressure</li></ul>
+<h3>1.4 การปรับแก้ตามอุณหภูมิ, Hydrostatic Test และ Dual-Pressure Casings</h3>
+<ul><li><strong>การปรับแก้ MAWP ตามอุณหภูมิ:</strong> สำหรับ Casing ที่มีแบบมาตรฐานอยู่แล้ว จะแปลงค่า MAWP จาก Design Temperature (ปกติคือ 100°F หรือ 40°C) ไปยัง Service Temperature (<code>T</code>) ด้วยอัตราส่วนความเค้นที่ยอมรับได้ (<code>σT / σ0</code>) โดยปกติจะใช้ Normal Operating Temperature เป็น Service Temperature</li><li><strong>Hydrostatic Test Pressure (<code>Phydro</code>):</strong> ทดสอบที่แรงดัน:</li></ul>
+<pre><code>Phydro = 1.5 × Pdesign</code></pre>
+<p><em>(โดย <code>Pdesign</code> คือ MAWP ของแบบมาตรฐาน หรือ Minimum Design Pressure - MDP ของ Casing ที่ออกแบบเฉพาะ)</em></p>
+<ul><li><strong>ข้อควรระวังใน Dual-Pressure Casings (เช่น Barrel Pump):</strong></li><li>Casing มักแบ่งเป็น 2 โซนแรงดัน คือ <strong>โซน A (Suction Pressure + 75 psi)</strong> และ <strong>โซน B (Maximum Discharge Pressure)</strong></li><li><strong>อันตรายจากการปิดวาล์วผิดลำดับ:</strong> ใน Pump ที่ใช้ Mechanical Seal หากผู้ปฏิบัติงานปิด Suction Block Valve ก่อนเปิด Drain อาจทำให้แรงดันด้าน Discharge รั่วไหลย้อนผ่าน Discharge Valve มาอัดจน <strong>Suction Piping หรือ Suction Casing แตกเสียหาย (Rupture)</strong> ได้ จึงควรติดตั้ง <strong>Burst Disc</strong> หรือ <strong>Relief Valve</strong> ป้องกันไว้</li></ul>
+<h3>1.5 Checklist 6 ข้อสำหรับประเมิน Pump Pressure Ratings</h3>
+<ol><li>รูปแบบ Casing Joint ที่เลือกเหมาะสมกับ Pressure, Temperature และ Specific Gravity ของของเหลวหรือไม่?</li><li>Maximum Discharge Pressure ที่คำนวณตามมาตรฐานอุตสาหกรรมมีค่าน้อยกว่า Casing MAWP ที่ Service Temperature หรือไม่?</li><li>มีข้อกำหนด Pressure Rating ขั้นต่ำตามมาตรฐานหรือ Code สำหรับ Pump ประเภทนั้นๆ หรือไม่?</li><li>Flanges และ Nozzles ของ Casing มี Pressure Rating อย่างน้อยเท่ากับโซนของ Casing ที่เชื่อมต่ออยู่หรือไม่?</li><li>ค่า Minimum Design Pressure (MDP) ของ Casing ถูกกำหนดจากแรงดันที่เกิดขึ้นระหว่าง Shop Testing ด้วยน้ำหรือไม่?</li><li>Specification ของผู้ซื้อกำหนดให้ทุกโซนของ Multistage Pump Casing ต้องมี MAWP มากกว่าหรือเท่ากับ Maximum Discharge Pressure หรือไม่?</li></ol>
+<hr>
+<h2 id="h-ส่วนที่-2-ผลกระทบจากการ-oversizing-effects-of-oversizing">ส่วนที่ 2: ผลกระทบจากการ Oversizing <em>(Effects of Oversizing)</em></h2>
+<h3>2.1 สาเหตุของการ Oversizing</h3>
+<ul><li><strong>แบบตั้งใจ (Intentional Oversizing):</strong> การใส่ Design Safety Factors หรือ "Fudge Factors" เกินความจำเป็นทั้งในด้าน Capacity (Flow) และ Total Head, การเผื่อขนาดไว้สำหรับการขยายกำลังการผลิตในอนาคต หรือการนำ Pump เดิมที่มีอยู่มาใช้งานโดยไม่คำนึงถึงขนาดที่เหมาะสม</li><li><strong>แบบไม่ตั้งใจ (Unintentional Oversizing):</strong> ความผิดพลาดในการคำนวณ Friction Loss หรือการเปลี่ยนแปลงของระบบท่อและ Process เมื่อเวลาผ่านไป</li></ul>
+<h3>2.2 การสูญเสียพลังงานและกรณีศึกษาเปรียบเทียบ (Igor J. Karassik)</h3>
+<p>ผู้ใช้งานมักให้ความสำคัญกับ Efficiency ที่ต่างกันเพียง 1% ระหว่าง Pump สองรุ่น แต่มักมองข้ามการสูญเสียพลังงานมหาศาลที่เกิดจากการกำหนดสภาวะออกแบบแบบ Oversizing</p>
+<ul><li><strong>กลไกการสูญเสียพลังงาน:</strong> เมื่อใช้ <strong>Constant Speed Motor</strong> การลด Flow จากขนาด Pump ที่ใหญ่เกินไปต้องทำโดยการ <strong>Throttling</strong> วาล์วด้าน Discharge (ทำให้เกิดการสูญเสียพลังงานที่วาล์ว) หรือหากปล่อยให้ทำงานแบบ <strong>Unthrottled</strong> ปั๊มจะวิ่งออกไปทางขวา (Runout) จนตัดกับ System-Head Curve</li></ul>
+<p><strong>กรณีศึกษา:</strong> ระบบต้องการ Flow สูงสุด <strong>2,700 gpm</strong> แต่วิศวกรออกแบบเผื่อไว้มากเป็น 3,000 gpm @ 200 ft Total Head โดยเลือก <strong>Impeller ขนาด 14-3/4"</strong> (ต้องใช้ Motor <strong>200 hp</strong>) เทียบกับการลดขนาด Impeller เป็น <strong>14"</strong> (ให้ Flow 2,820 gpm เผื่อ ~4% บน Curve A และใช้ Motor เพียง <strong>150 hp</strong>) และ <strong>13-3/4"</strong>:</p>
+<div class="tblwrap"><table><thead><tr><th>สภาวะการทำงาน (Operating Condition)</th><th>Impeller 14-3/4" (Oversized)</th><th>Impeller 14" (เหมาะสม)</th><th>Impeller 13-3/4"</th><th>พลังงานที่ประหยัดได้ (Savings)</th></tr></thead><tbody><tr><td><strong>Table 1: Throttled ที่ 2,700 gpm</strong> <em>(Curve B vs. C)</em></td><td>165 bhp <em>(Motor 200 hp)</em></td><td>145 bhp <em>(Motor 150 hp)</em></td><td>—</td><td><strong>20 hp (12.1%)</strong> + ลดต้นทุน Motor</td></tr><tr><td><strong>Table 2: Unthrottled บน Curve A</strong> <em>(ท่อเก่าอายุ 15 ปี)</em></td><td>3,150 gpm / 177 bhp</td><td>2,820 gpm / 148 bhp</td><td>—</td><td><strong>29 hp (16.4%)</strong></td></tr><tr><td><strong>Table 3: Unthrottled บน Curve D</strong> <em>(ท่อใหม่ Friction 0.613×)</em></td><td>3,600 gpm / 187.5 bhp</td><td>3,230 gpm / 156.5 bhp</td><td>3,100 gpm / 147 bhp</td><td>• 14": <strong>31 hp (16.5%)</strong>&lt;br&gt;• 13-3/4": <strong>40.5 hp (21.6%)</strong></td></tr></tbody></table></div>
+<p><em>(หมายเหตุ: การคำนวณ System Curve มักอ้างอิงท่อเก่าอายุ 15 ปี แต่เมื่อเริ่มเดินเครื่องจริงด้วยท่อใหม่ที่มี Friction Loss เพียง 0.613 เท่าของท่อเก่า ปั๊ม Oversized จะกินไฟพุ่งขึ้นเป็น 187.5 bhp และเกิด Runout ถึง 3,600 gpm)</em></p>
+<h3>2.3 ผลกระทบทางชลศาสตร์และทางกล (Off-Design Operation)</h3>
+<p>การเลือก Pump ใหญ่เกินไปทำให้ Pump ต้องทำงานห่างจาก <strong>BEP (Best Efficiency Point)</strong> ซึ่งส่งผลเสียรุนแรงดังนี้:</p>
+<ol><li><strong>การทำงานทางซ้ายของ BEP / ใกล้ Shutoff (เมื่อถูก Throttle หรือ Process ใช้น้ำน้อย):</strong></li><li><strong>Suction &amp; Discharge Recirculation:</strong> เกิดกระแสน้ำไหลวนย้อนกลับภายใน Impeller และหลัง Impeller Side-plates ทำให้เกิดการสั่นสะเทือนแนวแกน (Axial Vibration) และความเสียหายจาก Erosion-Corrosion</li><li><strong>Radial Load สูงสุด:</strong> แรงกระทำในแนวรัศมีบน Impeller จะสูงที่สุดที่จุด Shutoff และลดลงจนต่ำสุดที่ BEP ทำให้เกิด <strong>Shaft Deflection</strong> และทำลาย <strong>Bearings</strong> และ <strong>Mechanical Seals</strong> เร็วกว่ากำหนด (ลด MTBPM / MTBF)</li><li><strong>Hydraulic Temperature Rise:</strong> เมื่อ Flow ต่ำมาก ความร้อนจากการสูญเสียพลังงานจะสะสมในของเหลว ทำให้อุณหภูมิสูงขึ้นอย่างรวดเร็ว เสี่ยงต่อการเกิด <strong>Flashing / Vaporization</strong> ใน Seal Chamber</li><li><strong>ผลกระทบต่อ Sealless Pumps:</strong> การลด Flow ทำให้ความสามารถในการระบายความร้อนและหล่อลื่น Bearing/Motor ภายในลดลง และสำหรับของเหลวอย่าง Polymer อาจเกิดการจับตัวเป็นก้อนอุดตันช่องทางไหลภายใน</li><li><strong>การทำงานทางขวาของ BEP (Runout) เมื่อระบบท่อใหม่มี Friction ต่ำกว่าที่คำนวณ:</strong></li><li><strong>Cavitation จาก NPSHR พุ่งสูง:</strong> ค่า <strong>NPSHR</strong> ของ Centrifugal Pump จะเพิ่มขึ้นแบบฟังก์ชันยกกำลัง (Power Function ระดับ 1.5–2.0) ตามอัตราการไหล ทำให้ <strong>NPSHR สูงเกิน NPSHA</strong> และเกิด <strong>Cavitation</strong> ได้ง่าย (Pump Oversizing เป็นสาเหตุอันดับ 1 ของ Cavitation)</li><li><strong>Motor Overload:</strong> สำหรับ Pump ที่มี Specific Speed ต่ำถึงปานกลาง ค่า <strong>Brake Horsepower (BHP)</strong> จะเพิ่มขึ้นตามอัตราการไหล หากระบบมีความต้านทานต่ำกว่าที่คำนวณไว้ Motor อาจเกิด Overload ได้</li></ol>
+<h3>2.4 แนวทางการป้องกันและแก้ไขปัญหา Oversizing</h3>
+<ul><li><strong>กำหนด Margin อย่างสมเหตุสมผล:</strong> เลือกขนาด Pump ให้ใกล้เคียง BEP หรืออยู่ทางซ้ายของ BEP เล็กน้อย (เช่น เผื่อ Capacity ประมาณ 4–5% แทนการใส่ Fudge Factor ซ้ำซ้อน) และตรวจสอบการทำงานทั้งกรณีท่อเก่าและท่อใหม่</li><li><strong>Impeller Trimming:</strong> หากติดตั้ง Pump ที่ Oversized ไปแล้ว การกลึงลดขนาดเส้นผ่านศูนย์กลาง Impeller เป็นวิธีที่มีประสิทธิภาพในการลด Head, Flow และการใช้พลังงาน</li><li><strong>ใช้ Variable Speed Drive (VFD / ASD):</strong> ปรับความเร็วรอบให้สอดคล้องกับความต้องการจริงของระบบ แทนการใช้ Control Valve แบบ Throttling เพื่อประหยัดพลังงานและรักษาตำแหน่งการทำงานให้อยู่ใกล้แนว BEP เสมอ</li></ul>
+<h2 id="h-คำถามที่พบบ่อย">คำถามที่พบบ่อย</h2>
+<h3>MAWP คืออะไร และอุณหภูมิใช้งานมีผลต่อ Pressure Rating ของ Casing อย่างไร?</h3>
+<p>MAWP คือแรงดันสูงสุดที่ Casing ของ Pump สามารถกักเก็บได้อย่างปลอดภัย ณ อุณหภูมิใช้งานที่กำหนด และอุณหภูมิส่งผลโดยตรงต่อ Pressure Rating เพราะความแข็งแรงและความแข็งเกร็งของโลหะ Casing ลดลงเมื่ออุณหภูมิสูงขึ้น บทความระบุว่าการปรับแก้ MAWP ตามอุณหภูมิสามารถแปลงจาก Design Temperature ปกติ 100°F (40°C) ไปยัง Service Temperature ได้ด้วยอัตราส่วนความเค้นที่ยอมรับได้ σT/σ0</p>
+<h3>ควรเลือก Radially Split หรือ Axially Split เมื่อแรงดันสูง และมีเกณฑ์ตัวเลขอะไรบ้าง?</h3>
+<p>บทความระบุว่า Radially Split Casing รองรับแรงดันได้สูงมาก โดยมีตัวอย่างที่ออกแบบถึง 14,000 psig ขณะที่ Axially Split ถูกจำกัดด้านแรงดันและความคุ้มค่าทางเศรษฐศาสตร์ โดย API-610 (7th Ed.) แนะนำให้เปลี่ยนไปใช้ Radially Split สำหรับงาน Hydrocarbon เมื่อ Discharge Pressure &gt; 1,000 psig (70 bar), อุณหภูมิ &gt; 450°F (235°C) หรือ Specific Gravity &lt; 0.7 และ API-610 (8th Ed.) ขยายขีดจำกัดแรงดันเป็น 1,450 psig (100 bar) ทั้งนี้งาน Water Injection และ Boiler Feed ใช้ได้ถึง 2,500–2,750 psig (175–190 bar)</p>
+<h3>Hydrostatic Test Pressure ของ Casing คำนวณอย่างไร และ Dual-Pressure Casing มีข้อควรระวังอะไร?</h3>
+<p>บทความระบุว่า Hydrostatic Test Pressure คำนวณจาก Phydro = 1.5 × Pdesign โดย Pdesign คือ MAWP ของแบบมาตรฐานหรือ Minimum Design Pressure (MDP) ของ Casing ที่ออกแบบเฉพาะ ใน Dual-Pressure Casing เช่น Barrel Pump มักแบ่งเป็นโซน A ที่ Suction Pressure + 75 psi และโซน B ที่ Maximum Discharge Pressure และหากผู้ปฏิบัติงานปิด Suction Block Valve ก่อนเปิด Drain แรงดันด้าน Discharge อาจรั่วไหลย้อนมาอัดจน Suction Piping หรือ Suction Casing แตกเสียหายได้ จึงควรติดตั้ง Burst Disc หรือ Relief Valve ป้องกันไว้</p>
+<figure class="poster"><a href="img/pump-pressure-ratings-and-oversizing.jpg" target="_blank" rel="noopener"><img src="img/pump-pressure-ratings-and-oversizing.jpg" alt="โปสเตอร์สรุป: แรงดัน MAWP Casing ปั๊มถึง 14,000 psig: เลือก Radially หรือ Axially Split อย่างไรไม่ให้ Oversizing" loading="lazy"></a><figcaption>โปสเตอร์สรุปบทความ — คลิกเพื่อเปิดรูปเต็ม</figcaption></figure>
+<!-- /prose -->
+<div class="authorbox">
+<div class="av">ป</div>
+<div>
+<h4>ปฏิภาณ สุขเสงี่ยม</h4>
+<p>Product Manager — EPS, Siamraj Public Company Limited — เขียนจากงานเลือกปั๊มและแก้ปัญหาหน้างานจริง</p>
+</div></div>
+<div class="cta-art">
+<h3>ให้ทีมวิศวกรช่วยตรวจระบบคุณไหม</h3>
+<p>ส่งข้อมูลท่อดูด ระดับน้ำ และอัตราการไหลมาให้ทีมวิศวกร FlowCore ตรวจ NPSH กับจุดทำงานให้ — ตอบกลับภายในวันทำการ</p>
+<a class="btn-art" href="../index.html#contact">ขอใบเสนอราคา</a>
+<a class="alt" href="../selector.html">ลองเลือกปั๊มเอง</a>
+</div>
+<div class="tags"><span>MAWP</span><span>Pressure Rating</span><span>Casing Joint</span><span>Radially Split</span><span>Axially Split</span><span>Oversizing</span><span>API-610</span><span>มาตรฐาน วัสดุ &amp; ซีล</span></div>
+</article>
+<aside class="toc"><b>ในบทความนี้</b><a href="#h-ส่วนที่-1-pump-pressure-ratings-pump-ratings-vital-when-pres">ส่วนที่ 1: Pump Pressure Ratings <em>(Pump Ratings Vital When Pressure's On)</em></a><a href="#h-ส่วนที่-2-ผลกระทบจากการ-oversizing-effects-of-oversizing">ส่วนที่ 2: ผลกระทบจากการ Oversizing <em>(Effects of Oversizing)</em></a><a href="#h-คำถามที่พบบ่อย">คำถามที่พบบ่อย</a><div class="peers"><b>บทความในหมวดเดียวกัน</b><a href="mechanical-seal-api-plans.html">Mechanical Seal รั่วเพราะอะไร: API Plan 11/13/32/52/53/62 และภาพอธิบาย 12 หน้า</a><a href="mechanical-seal-selection-application.html">เลือก Mechanical Seal ให้ Centrifugal Pump: ชนิด Seal วัสดุ Seal Face และ API Plan 23/32/52</a><a href="pump-types-materials-reliability.html">ชนิดปั๊มและวัสดุตามงานเฉพาะทาง: API 610 vs ANSI B73.1 และ LCC ที่ CapEx ไม่ใช่ตัวตัดสิน</a><a href="pump-specification-procurement.html">จัดทำสเปกและจัดซื้อ Centrifugal Pump: เอกสารที่ต้องคุมและเกณฑ์ตรวจรับ</a></div></aside>
+</div>
+<section class="related"><div class="wrap"><h2>บทความที่เกี่ยวข้อง</h2><div class="rel-grid"><a class="relcard" href="fire-pump-systems-design-and-specifications.html"><span>มาตรฐาน วัสดุ &amp; ซีล</span><b>ออกแบบ Fire Pump Systems ให้เดินจนพังได้อย่างไร: เช็ก 150% Flow และ 140% Shut-off Head</b></a><a class="relcard" href="pump-nomenclature-basics-and-comparison.html"><span>มาตรฐาน วัสดุ &amp; ซีล</span><b>อ่าน Nomenclature ปั๊มให้ขาดใน 4 บท: Head, Cavitation และ Centrifugal vs PD Pump</b></a><a class="relcard" href="mechanical-seal-api-plans.html"><span>มาตรฐาน วัสดุ &amp; ซีล</span><b>Mechanical Seal รั่วเพราะอะไร: API Plan 11/13/32/52/53/62 และภาพอธิบาย 12 หน้า</b></a></div></div></section>
+
+<footer>
+  <div class="wrap">
+    <div class="fbottom" style="border-top:1px solid var(--line);margin-top:40px;padding:22px 0;font-size:13px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px">
+      <span>© 2026 Siamraj Public Company Limited · FlowCore</span>
+      <span>ตัวเลขเส้นโค้งอ้างอิงจากผลทดสอบผู้ผลิต · ควรยืนยันด้วยโปรแกรมเลือกปั๊ม</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

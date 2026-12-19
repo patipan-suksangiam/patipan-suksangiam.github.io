@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>วาง Inlet Piping 5 กฎ ลด Air Pocket ในปั๊มหอยโข่ง | Pump Guru — FlowCore</title>
+<meta name="description" content="สรุปจาก 2 บทความใน Pump Handbook Series เจาะกฎ 5 ข้อของ Inlet Piping ตั้งแต่ Eccentric Reducer แบบ Flat Side Up ถึง Reducing Wide Sweep Elbow พร้อมข้อแนะนำ Vertical Pump Intakes หน้า 115 เพื่อลด Air Pocket, Uneven Flow และ Submerged Vortex ก่อนออกแบบท่อดูด">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+<style>
+.art-hero{padding:44px 0 8px;background:linear-gradient(180deg,#F4F7F9 0%,#fff 100%);border-bottom:1px solid var(--line)}
+.art-hero .eyebrow{display:inline-block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--aqua);font-weight:600;margin-bottom:12px}
+.art-hero h1{font-size:clamp(26px,3.4vw,40px);line-height:1.28;max-width:900px;color:var(--navy)}
+.art-meta{display:flex;flex-wrap:wrap;gap:18px;margin-top:18px;font-size:13px;color:var(--muted)}
+.art-meta .pill{background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-weight:600;color:var(--navy)}
+.crumb{font-size:13px;color:var(--muted);padding:16px 0 0}
+.crumb a{color:var(--blue)}
+.art-wrap{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:48px;padding:36px 0 64px;align-items:start}
+@media(max-width:900px){.art-wrap{grid-template-columns:1fr;gap:24px} aside.toc{display:none}}
+article.prose{min-width:0;max-width:760px;font-size:16.5px}
+article.prose h2{margin:38px 0 14px;font-size:clamp(20px,2.2vw,26px);line-height:1.35;color:var(--navy);scroll-margin-top:90px}
+article.prose h3{margin:26px 0 10px;font-size:18px;color:var(--navy)}
+article.prose p{margin:0 0 16px}
+article.prose>p:first-of-type{font-size:17.5px;background:#F4F7F9;border-left:3px solid var(--aqua);padding:16px 20px;border-radius:0 4px 4px 0}
+article.prose ul,article.prose ol{margin:0 0 18px 22px}
+article.prose li{margin-bottom:8px}
+article.prose blockquote{margin:0 0 18px;padding:12px 18px;border-left:3px solid var(--blue-brand);background:#F4F7F9;color:#33475a}
+article.prose code{font-family:"IBM Plex Mono",monospace;font-size:.92em;background:#EEF3F7;padding:1px 6px;border-radius:3px}
+article.prose pre{background:#0F2233;color:#E8F0F6;padding:16px;border-radius:5px;overflow-x:auto;margin:0 0 18px}
+article.prose pre code{background:none;color:inherit;padding:0}
+.tblwrap{overflow-x:auto;max-width:100%;margin:0 0 22px;border:1px solid var(--line);border-radius:5px}
+article.prose table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:420px}
+article.prose th{background:var(--navy);color:#fff;text-align:left;padding:10px 14px;font-weight:600}
+article.prose td{padding:9px 14px;border-top:1px solid var(--line)}
+article.prose tbody tr:nth-child(even){background:#FAFCFD}
+aside.toc{position:sticky;top:96px;font-size:13.5px;border-left:1px solid var(--line);padding-left:18px}
+aside.toc b{display:block;margin-bottom:10px;color:var(--navy);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+aside.toc a{display:block;padding:5px 0;color:var(--muted);line-height:1.45;border-left:2px solid transparent;padding-left:10px;margin-left:-12px}
+aside.toc a:hover{color:var(--blue);border-left-color:var(--aqua)}
+.authorbox{margin:40px 0 0;padding:20px;border:1px solid var(--line);border-radius:6px;background:#fff;display:flex;gap:16px;align-items:flex-start}
+.authorbox .av{flex:0 0 52px;height:52px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:18px}
+.authorbox h4{font-size:15px;color:var(--navy);margin-bottom:4px}
+.authorbox p{font-size:13.5px;color:var(--muted);margin:0}
+.cta-art{margin:36px 0 0;padding:26px;border-radius:6px;background:var(--navy);color:#fff}
+.cta-art h3{color:#fff;margin:0 0 8px;font-size:20px}
+.cta-art p{color:#C9D6E2;font-size:14.5px;margin:0 0 16px}
+.cta-art .btn-art{display:inline-flex;align-items:center;height:42px;padding:0 20px;border-radius:4px;background:var(--aqua);color:#fff;font-weight:600;font-size:14.5px;margin-right:10px}
+.cta-art a.alt{color:#fff;text-decoration:underline;font-size:14.5px}
+.tags{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-size:12.5px;background:#EEF3F7;color:#33475a;border-radius:999px;padding:4px 12px}
+.art-band{background:#EEF3F7;border-bottom:1px solid var(--line);overflow:hidden}
+.art-band img{display:block;width:100%;height:clamp(190px,26vw,360px);object-fit:cover;object-position:center 18%}
+.poster{margin:40px 0 0;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fff}
+.poster img{display:block;width:100%;height:auto}
+.poster figcaption{font-size:13px;color:var(--muted);padding:10px 14px;border-top:1px solid var(--line);background:#FAFCFD}
+.fig{margin:0 0 22px}
+.fig img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:5px}
+.fig figcaption{font-size:13px;color:var(--muted);padding-top:8px}
+.peers{margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+.peers b{display:block;margin-bottom:8px;color:var(--navy);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.peers a{display:block;padding:4px 0;color:var(--muted);font-size:13px;line-height:1.45}
+.peers a:hover{color:var(--blue)}
+.related{padding:26px 0 10px;border-top:1px solid var(--line)}
+.related h2{font-size:clamp(19px,2.2vw,24px);color:var(--navy);margin:28px 0 16px}
+.rel-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.relcard{display:block;border:1px solid var(--line);border-radius:6px;background:#fff;padding:16px 18px;transition:border-color .18s,box-shadow .18s}
+.relcard span{display:block;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--aqua);font-weight:600;margin-bottom:6px}
+.relcard b{display:block;font-size:15px;line-height:1.45;color:var(--navy);font-weight:600}
+.relcard:hover{border-color:var(--blue-brand);box-shadow:0 6px 20px rgba(16,28,46,.08)}
+@media(max-width:640px){.rel-grid{grid-template-columns:1fr}}
+</style>
+<!-- calc-assets -->
+<!-- ai-layer:start (generated by scripts/build_ai_layer.py) -->
+<!-- AI/LLM layer: llms.txt · llms-full.txt · md/ · JSON-LD -->
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta name="author" content="Siamraj Public Company Limited">
+<link rel="alternate" type="text/markdown" href="../md/guru/pump-inlet-piping-and-vertical-intakes.md">
+<link rel="canonical" href="https://www.flowcore-waterpump.com/guru/pump-inlet-piping-and-vertical-intakes.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="FlowCore — Siamraj PLC">
+<meta property="og:title" content="วาง Inlet Piping 5 กฎ ลด Air Pocket ในปั๊มหอยโข่ง | Pump Guru — FlowCore">
+<meta property="og:description" content="สรุปจาก 2 บทความใน Pump Handbook Series เจาะกฎ 5 ข้อของ Inlet Piping ตั้งแต่ Eccentric Reducer แบบ Flat Side Up ถึง Reducing Wide Sweep Elbow พร้อมข้อแนะนำ Vertical Pump Intakes หน้า 115 เพื่อลด Air Pocket, Uneven Flow และ Submerged Vortex ก่อนออกแบบท่อดูด">
+<meta property="og:url" content="https://www.flowcore-waterpump.com/guru/pump-inlet-piping-and-vertical-intakes.html">
+<meta property="og:image" content="https://www.flowcore-waterpump.com/guru/img/pump-inlet-piping-and-vertical-intakes.jpg">
+<meta name="twitter:image" content="https://www.flowcore-waterpump.com/guru/img/pump-inlet-piping-and-vertical-intakes.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="วาง Inlet Piping 5 กฎ ลด Air Pocket ในปั๊มหอยโข่ง | Pump Guru — FlowCore">
+<meta name="twitter:description" content="สรุปจาก 2 บทความใน Pump Handbook Series เจาะกฎ 5 ข้อของ Inlet Piping ตั้งแต่ Eccentric Reducer แบบ Flat Side Up ถึง Reducing Wide Sweep Elbow พร้อมข้อแนะนำ Vertical Pump Intakes หน้า 115 เพื่อลด Air Pocket, Uneven Flow และ Submerged Vortex ก่อนออกแบบท่อดูด">
+<link rel="alternate" type="application/rss+xml" title="Pump Guru — FlowCore" href="https://www.flowcore-waterpump.com/feed.xml">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://www.flowcore-waterpump.com/#organization",
+   "name": "Siamraj Public Company Limited",
+   "alternateName": "FlowCore",
+   "email": "pump@siamrajplc.com",
+   "telephone": "02 743 5010",
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "289/9 Moo 10, Old Rain Way Road, Samrong, Phrapradaeng, Samutprakarn 10130",
+    "addressLocality": "Samut Prakan",
+    "addressCountry": "TH"
+   },
+   "contactPoint": {
+    "@type": "ContactPoint",
+    "telephone": "+66 2743 5010",
+    "contactType": "customer service",
+    "areaServed": "TH",
+    "availableLanguage": [
+     "th",
+     "en"
+    ]
+   },
+   "sameAs": [
+    "https://www.siamrajpump.com/",
+    "https://www.siamrajplc.com/",
+    "https://line.me/R/ti/p/@922hjfkh"
+   ],
+   "url": "https://www.flowcore-waterpump.com/"
+  },
+  {
+   "@type": "BlogPosting",
+   "headline": "วาง Inlet Piping 5 กฎ ลด Air Pocket ในปั๊มหอยโข่ง",
+   "description": "สรุปจาก 2 บทความใน Pump Handbook Series เจาะกฎ 5 ข้อของ Inlet Piping ตั้งแต่ Eccentric Reducer แบบ Flat Side Up ถึง Reducing Wide Sweep Elbow พร้อมข้อแนะนำ Vertical Pump Intakes หน้า 115 เพื่อลด Air Pocket, Uneven Flow และ Submerged Vortex ก่อนออกแบบท่อดูด",
+   "inLanguage": "th-TH",
+   "datePublished": "2026-12-19",
+   "dateModified": "2026-12-19",
+   "author": {
+    "@type": "Person",
+    "name": "ปฏิภาณ สุขเสงี่ยม",
+    "jobTitle": "Product Manager — EPS, Siamraj Public Company Limited",
+    "worksFor": {
+     "@id": "https://www.flowcore-waterpump.com/#organization"
+    }
+   },
+   "publisher": {
+    "@id": "https://www.flowcore-waterpump.com/#organization"
+   },
+   "articleSection": "การติดตั้ง & ระบบท่อ",
+   "keywords": "ออกแบบ Inlet Piping ด้านดูดปั๊มเพื่อลด Air Pocket ได้อย่างไร",
+   "isPartOf": {
+    "@id": "https://www.flowcore-waterpump.com/guru/#blog"
+   },
+   "audience": {
+    "@type": "Audience",
+    "audienceType": "Thai engineers and maintenance technicians",
+    "geographicArea": {
+     "@type": "Country",
+     "name": "Thailand"
+    }
+   },
+   "about": [
+    {
+     "@type": "Thing",
+     "name": "Centrifugal pump"
+    },
+    {
+     "@type": "Thing",
+     "name": "Net positive suction head"
+    }
+   ],
+   "image": [
+    "https://www.flowcore-waterpump.com/guru/img/pump-inlet-piping-and-vertical-intakes.jpg"
+   ],
+   "@id": "https://www.flowcore-waterpump.com/guru/pump-inlet-piping-and-vertical-intakes.html#article",
+   "url": "https://www.flowcore-waterpump.com/guru/pump-inlet-piping-and-vertical-intakes.html",
+   "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://www.flowcore-waterpump.com/guru/pump-inlet-piping-and-vertical-intakes.html"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "inLanguage": "th-TH",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "กฎ 5 ข้อของ Inlet Piping มีเป้าหมายและข้อกำหนดสำคัญอย่างไร",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "เป้าหมายคือส่งของเหลวเข้าสู่ Impeller Eye แบบ Smooth Parallel Flow of Uniform Velocity และกฎ 5 ข้อ ได้แก่ จัดให้มี NPSHA เพียงพอกว่า NPSHR, ลด Friction Loss โดยใช้ท่อดูดใหญ่กว่า Suction Nozzle 1–2 ขนาดและคุมความเร็วไม่เกิน 5–10 ft/s, ไม่ต่อ Elbow เข้ากับ Suction Flange โดยตรง และควรมี Straight Run อย่างน้อย 5 Pipe Diameters (แนะนำ 7 Pipe Diameters), กำจัดไอหรือฟองอากาศและ High Spots ในท่อดูด, และจัดแนวท่อให้ถูกต้องเพื่อป้องกัน Pipe Strain การละเมิดกฎข้อใดข้อหนึ่งจะทำให้ Pump Reliability ลดลงโดยตรง"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "ควรติดตั้ง Eccentric Reducer ในท่อดูดแนวนอนอย่างไร และเพราะเหตุใด",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "สำหรับ Horizontal Suction Piping ต้องติดตั้ง Eccentric Reducer แบบ Flat Side Up (Straight Side Uppermost) เพื่อป้องกันการเกิดโพรงอากาศสะสม Concentric Reducer หรือ Inverted Eccentric Reducer (Flat Side Down) ในท่อแนวนอนจะเกิด Air Pocket บริเวณด้านบนของท่อเหมือนกันทั้งคู่ เสี่ยงต่ออาการคล้าย Cavitation และ Flow Obstruction หากมี Two Elbows in Series ที่ต่างระนาบกัน 90° ควรเว้น Straight Run ระหว่าง Elbow อย่างน้อย 10 Pipe Diameters และวาง Reducer ไว้ Downstream ของ Elbow ตัวที่สองเพื่อลด Swirl"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "ข้อแนะนำเรื่อง Submergence และ Sump Layout สำหรับ Vertical Pump Intakes มีตัวเลขสำคัญอะไรบ้าง",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "คู่มือกำหนด Maximum Bell Entrance Velocity = 6 ft/s และแนะนำ Submergence S ≥ 1.25D สำหรับ Storm Water & Flood Control Pumps โดยต้องมี Vortex Suppressor Beam ร่วมด้วย ส่วน Continuous Service Pumps แนะนำ S ≥ 1.75D และ Dimensionless Flow Ratio ไม่ควรเกิน 0.40 หาก Submergence ต่ำกว่าเกณฑ์ให้ขยาย Bell Diameter D โดยตัวอย่างเพื่อให้สอดคล้องกับ 1.25D ควรลด Average Entrance Velocity ลงเหลือประมาณ 3.3 ft/s; สัดส่วนอื่น เช่น Approach Velocity ประมาณ 1 ft/sec, Floor Clearance 0.5D และ Vortex Suppressor Beam ขนาด 0.5D วางห่างจากแนวกึ่งกลางปั๊ม 1.5D และสูงจากขอบล่าง Bell 1.0D"
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://www.flowcore-waterpump.com/index.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Pump Guru — วาง Inlet Piping 5 กฎ ลด Air Pocket ในปั๊มหอยโข่ง",
+     "item": "https://www.flowcore-waterpump.com/guru/pump-inlet-piping-and-vertical-intakes.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<!-- ai-layer:end -->
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="../index.html"><img src="../flowcore-logo.png" alt="FlowCore"></a>
+    <nav class="nav-links">
+      <a href="../index.html#products">ผลิตภัณฑ์</a>
+      <a href="../selector.html">โปรแกรมเลือกปั๊ม</a>
+      <a href="../tdh.html">คำนวณ TDH</a>
+      <a href="index.html">Pump Guru</a>
+      <a href="calculators.html">เครื่องมือคำนวณ</a>
+      <a href="../index.html#contact">ติดต่อ</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-ghost" href="../index.html#contact">ขอใบเสนอราคา</a>
+      <a class="btn btn-primary" href="../selector.html">เลือกปั๊ม</a>
+    </div>
+  </div>
+</header>
+
+<div class="art-hero"><div class="wrap">
+<div class="crumb"><a href="../index.html">หน้าแรก</a> › <a href="index.html">Pump Guru</a> › <a href="index.html#c-install">การติดตั้ง &amp; ระบบท่อ</a></div>
+<span class="eyebrow" style="margin-top:18px">การติดตั้ง &amp; ระบบท่อ</span>
+<h1>วาง Inlet Piping 5 กฎ ลด Air Pocket ในปั๊มหอยโข่ง</h1>
+<div class="art-meta">
+<span class="pill">การติดตั้ง &amp; ระบบท่อ</span>
+<span>อ่านประมาณ 14 นาที</span>
+<span>โดย ปฏิภาณ สุขเสงี่ยม</span>
+<span>ปรับปรุง 2026-12-19</span>
+</div>
+</div></div>
+
+<div class="wrap art-wrap">
+<article class="prose">
+<blockquote><strong>ข้อแนะนำการใช้งานและคำศัพท์เฉพาะ</strong> เอกสารฉบับนี้คงคำศัพท์เฉพาะทางวิศวกรรมและชื่ออุปกรณ์เป็นภาษาอังกฤษแบบทับศัพท์ (เช่น <em>Inlet Piping</em>, <em>Eccentric Reducer</em>, <em>NPSH</em>, <em>Impeller Eye</em>, <em>Vertical Turbine Pump</em>, <em>Submergence</em>, <em>Submerged Vortex</em>) เพื่อให้สื่อความหมายทางเทคนิคได้ตรงตามมาตรฐานสากลและคู่มือต้นฉบับ</blockquote>
+<p>สรุปเนื้อหาจากเอกสารชุด <strong>Pump Handbook Series</strong> ใน 2 บทความหลัก:</p>
+<ol><li><em>Inlet Piping Configuration and Motor Efficiency</em> — <em>Pump &amp; System Troubleshooting.pdf</em> (หน้า 1) ร่วมกับหลักปฏิบัติการวางท่อด้านดูดในชุดคู่มือ</li><li><em>Recommendations For Vertical Pump Intakes</em> — <em>CENTRIFUGAL PUMPS HANDBOOK.pdf</em> (หน้า 115)</li></ol>
+<hr>
+<h2 id="h-ส่วนที่-1-การจัดวาง-inlet-piping-inlet-piping-configuration">ส่วนที่ 1: การจัดวาง Inlet Piping (Inlet Piping Configuration)</h2>
+<h3>1.1 หลักการพื้นฐาน: ตำแหน่งถังจ่ายไม่เปลี่ยนกฎของ Inlet Piping</h3>
+<p>ไม่ว่าปั๊มจะรับของเหลวจาก <strong>Elevated Tank</strong> (ด้านบน), <strong>Sump</strong> (ด้านล่าง) หรือ <strong>Side Suction</strong> (ด้านข้าง) ตำแหน่งทางกายภาพของปั๊มเมื่อเทียบกับแหล่งจ่าย <strong>ไม่ได้ทำให้กฎการออกแบบ Inlet Piping เปลี่ยนไป</strong></p>
+<ul><li><strong>เป้าหมายสูงสุดของการวาง Suction Piping:</strong> ต้องส่งของเหลวเข้าสู่ <strong>Impeller Eye</strong> ในลักษณะ <strong>Smooth Parallel Flow of Uniform Velocity</strong> (การไหลที่เรียบ ขนานกัน และมีความเร็วสม่ำเสมอ)</li></ul>
+<h3>1.2 การเลือกใช้ Reducer และ Elbow ด้าน Suction</h3>
+<p>จากข้อถกเถียงเรื่องการติดตั้ง Reducer เมื่อรับของเหลวจาก Elevated Tank เทียบกับ Sump หรือ Side Suction สามารถสรุปพฤติกรรมการไหลได้ดังนี้:</p>
+<div class="tblwrap"><table><thead><tr><th>รูปแบบการติดตั้ง</th><th>ผลกระทบต่อการไหลและปัญหาที่เกิด</th></tr></thead><tbody><tr><td><strong>Concentric Reducer</strong> หรือ <strong>Inverted Eccentric Reducer (Flat Side Down)</strong> ในท่อแนวนอน <em>(Fig. A)</em></td><td>เกิด <strong>Air Pocket</strong> สะสมบริเวณด้านบนของท่อเหมือนกันทั้งคู่ เสี่ยงต่อการเกิดอาการคล้าย Cavitation และ Flow Obstruction</td></tr><tr><td><strong>Elbow</strong> ในท่อแนวนอนหรือแนวดิ่งใกล้ด้านดูด <em>(Fig. B)</em></td><td>สร้าง <strong>Uneven Flow Pattern</strong> (ความเร็วไหลด้านนอกโค้งสูงกว่าด้านใน) และอาจเกิด <strong>Air Pocket</strong></td></tr><tr><td><strong>Vertical Line</strong> วิ่งลงผ่าน Elbow เข้าสู่ <strong>Inverted Eccentric Reducer</strong> <em>(Fig. C)</em></td><td><strong>ไม่ได้ช่วยแก้ปัญหา</strong> ยังคงเกิดทั้งการไหลไม่สม่ำเสมอและ <strong>Air Pocket</strong></td></tr><tr><td><strong>Reducing, Wide Sweep Elbow</strong> <em>(Fig. D)</em></td><td><strong>ทางออกกรณีพื้นที่จำกัดมาก (Severe Space Restriction):</strong> หากจำเป็นต้องวาง Elbow และ Reducer ติดกันใกล้ <strong>Pump Suction</strong> ให้รวมสองชิ้นเข้าด้วยกันเป็น Reducing, Wide Sweep Elbow</td></tr></tbody></table></div>
+<blockquote><strong>ข้อกำหนดมาตรฐานสำหรับ Horizontal Suction Piping:</strong> เมื่อท่อด้านดูดวิ่งระดับขึ้นหรือเข้าสู่ปั๊มในแนวนอน <strong>Eccentric Reducer</strong> ต้องติดตั้งแบบ <strong>Flat Side Up (Straight Side Uppermost)</strong> เพื่อป้องกันการเกิดโพรงอากาศสะสม</blockquote>
+<h3>1.3 กฎ 5 ข้อของการออกแบบ Inlet Piping (The Five Rules)</h3>
+<p>เหตุผลเดียวที่ยอมรับได้ในการลดหย่อนความสมบูรณ์ของ Inlet Piping คือ <strong>Severe Space Restriction</strong> เท่านั้น และการละเมิดกฎข้อใดข้อหนึ่งจะทำให้ <strong>Pump Reliability</strong> ลดลงโดยตรง:</p>
+<ol><li><strong>Provide Sufficient NPSH:</strong> จัดเตรียมค่า <strong>NPSHA</strong> ให้เพียงพอเหนือกว่า <strong>NPSHR</strong> ของปั๊มตลอดช่วงการทำงาน</li><li><strong>Minimize Friction Loss:</strong> ลดการสูญเสียแรงดันจากความเสียดทานในท่อดูดให้น้อยที่สุด (โดยทั่วไปใช้ท่อดูดขนาดใหญ่กว่า <strong>Suction Nozzle</strong> ของปั๊ม 1–2 ขนาด และคุมความเร็วไหลไม่เกิน 5–10 ft/s)</li><li><strong>No Elbows on the Suction Flange:</strong> หลีกเลี่ยงการต่อ Elbow เข้ากับหน้าแปลนด้านดูดโดยตรง</li><li>ควรมีช่วงท่อตรง (<strong>Straight Run</strong>) ก่อนเข้า Suction Flange <strong>อย่างน้อยที่สุด 5 Pipe Diameters</strong> และแนะนำที่ <strong>7 Pipe Diameters</strong> (หรือ 5–10 เท่าของเส้นผ่านศูนย์กลางท่อ)</li><li>กรณีมี <strong>Two Elbows in Series</strong> ที่วางต่างระนาบกัน 90° (ที่ความเร็วไหลปกติ 7–8 ft/s) ควรเว้นระยะท่อตรงคั่นระหว่าง Elbow ทั้งสองอย่างน้อย <strong>10 Pipe Diameters</strong> และวาง Reducer ไว้ด้าน <strong>Downstream</strong> ของ Elbow ตัวที่สองเพื่อลด <strong>Swirl</strong></li><li>สำหรับ <strong>Double Suction Pump:</strong> Elbow ตัวสุดท้ายก่อนเข้าปั๊มต้องวางในระนาบตั้งฉาก (<strong>Normal / Right Angles</strong>) กับแกน <strong>Pump Shaft</strong> ห้ามวางขนานกับแกนเพลา เพราะจะทำให้ของเหลวเข้า Impeller สองข้างไม่เท่ากัน จนเกิด <strong>Noise</strong>, <strong>Vibration</strong>, การสึกหรอข้างเดียว และ <strong>Thrust Bearing Failure</strong></li><li><strong>Eliminate Vapor from the Suction Line:</strong> กำจัดไอหรือฟองอากาศออกจากท่อดูด ห้ามมีจุดสูงสุด (<strong>High Spots</strong>) ที่กักเก็บอากาศ หลีกเลี่ยงอุปกรณ์สร้างความปั่นป่วน (เช่น <strong>Globe Valve</strong>) และติดตั้ง <strong>Suction Strainer</strong> เฉพาะเมื่อจำเป็นหรือย้ายไปฝั่ง Discharge เพื่อไม่ให้เกิด Pressure Drop สูงเมื่ออุดตัน</li><li><strong>Ensure Correct Piping Alignment:</strong> จัดแนวท่อเข้ากับหน้าแปลนปั๊มให้ถูกต้อง เพื่อไม่ให้เกิด <strong>Pipe Strain</strong> ที่ทำให้เพลาเยื้องศูนย์และสร้างภาระเกินต่อ <strong>Pump Casing</strong> และ <strong>Nozzle</strong></li></ol>
+<hr>
+<h2 id="h-ส่วนที่-2-ข้อแนะนำสำหรับ-vertical-pump-intakes">ส่วนที่ 2: ข้อแนะนำสำหรับ Vertical Pump Intakes</h2>
+<p>การวางตำแหน่งและออกแบบบ่อสูบ (<strong>Sump Layout</strong>) สำหรับ <strong>Vertical Turbine Pump</strong>, <strong>Mixed Flow Pump</strong> และ <strong>Axial Flow Pump</strong> มีผลโดยตรงต่อสมรรถนะและอายุการใช้งานของปั๊ม</p>
+<h3>2.1 เกณฑ์การออกแบบ Sump และระยะจม (Submergence)</h3>
+<p>เกณฑ์มาตรฐานในคู่มืออ้างอิงจาก <strong>Maximum Bell Entrance Velocity = 6 ft/s</strong> (ต้องปรับสัดส่วนตามขนาด <strong>Pump Bell Diameter, \\(D\\)</strong> ของผู้ผลิตแต่ละราย) และแนวทางของ <strong>U.S. Army Corps of Engineers Design Guide</strong>:</p>
+<ul><li><strong>ระยะจมที่แนะนำ (Recommended Submergence, \\(S\\)):</strong></li><li><strong>Storm Water &amp; Flood Control Pumps:</strong> แนะนำ \\(S \ge 1.25D\\) โดยต้องติดตั้ง <strong>Vortex Suppressor Beam</strong> ร่วมด้วย</li><li><strong>Continuous Service Pumps:</strong> แนะนำให้เพิ่มระยะจมเป็น <strong>\\(S \ge 1.75D\\)</strong></li><li><strong>Dimensionless Flow Ratio:</strong> อัตราการไหลไร้มิติผ่านปั๊มแต่ละตัวไม่ควรเกิน <strong>0.40</strong></li><li><strong>การแก้ปัญหาเมื่อ Submergence ต่ำกว่าเกณฑ์:</strong> ต้อง <strong>ขยายขนาด Bell Diameter (\\(D\\))</strong> ให้ใหญ่ขึ้น</li><li>ตัวอย่าง: เพื่อให้สอดคล้องกับระยะจม \\(1.25D\\) ควรขยายขนาด Bell เพื่อลด <strong>Average Entrance Velocity</strong> ลงเหลือประมาณ <strong>3.3 ft/s</strong> ซึ่งมีต้นทุนเพิ่มขึ้นต่ำมากเมื่อเทียบกับความเสถียรและอายุการใช้งานที่ได้</li><li><strong>สัดส่วนระยะเคลียร์แลนซ์หลักใน Sump Layout:</strong></li><li><strong>Approach Velocity</strong> ในรางเข้าบ่อสูบ: แนะนำให้ต่ำประมาณ <strong>1 ft/sec</strong></li><li><strong>Floor Clearance</strong> (ระยะห่างจากขอบล่างของ Suction Bell ถึงพื้นบ่อ): <strong>\\(0.5D\\)</strong></li><li><strong>Vortex Suppressor Beam:</strong> ขนาดหน้าตัด <strong>\\(0.5D\\)</strong> วางห่างจากแนวกึ่งกลางปั๊ม <strong>\\(1.5D\\)</strong> และอยู่สูงจากขอบล่างของ Bell <strong>\\(1.0D\\)</strong> (ใต้ระดับ <strong>Minimum Water Level</strong> ที่ระยะ \\(S = 1.25D\\))</li><li><strong>รูปทรงผนังบ่อสูบ (Pump Bay &amp; Divider Walls):</strong> ใช้ผนังกั้นช่องสูบ (<strong>Divider Walls</strong>) และปรับมุมทางเข้าด้วย <strong>Curved (Wing) Wall</strong> (รัศมี \\(R = 2D\\)) หรือ <strong>45° Wing Wall</strong> (มุม \\(135^\circ\\)) เพื่อจัดระเบียบการไหลเข้าสู่ Pump Bay</li></ul>
+<h3>2.2 การเกิด Vortex และแนวทางแก้ไข (Vortices)</h3>
+<p>หลักการสำคัญคือ <strong>Vortex ใช้พลังงานน้อยมากในการก่อตัว ดังนั้นจึงใช้พลังงานน้อยมากในการกำจัดเช่นกัน</strong></p>
+<ul><li><strong>ลักษณะของ Submerged Vortices:</strong></li><li>เกิดจากมวลน้ำที่หมุนวน (<strong>Swirling Masses of Water</strong>) อยู่ข้างๆ หรือใต้ตัวปั๊ม โดยปลายน้ำวนจะแตะกับ <strong>Floor</strong> และ/หรือ <strong>Wall</strong> ของ Intake</li><li>มักเกิดขึ้นแบบ <strong>ไม่ต่อเนื่อง (Not Continuous)</strong></li><li><strong>ข้อควรระวังในการวินิจฉัย:</strong> <strong>Submerged Vortex</strong> จะสร้างเสียงดังคล้ายกับการเกิด <strong>Cavitation</strong> จากปัญหา <strong>NPSH</strong> ไม่พอ แต่จุดสังเกตที่ต่างกันคือ <strong>เสียงของ Vortex จะดังมาๆ หายๆ (Comes and Goes)</strong> ตามจังหวะที่น้ำวนก่อตัวและสลายตัว</li><li><strong>4 มาตรการลดการเกิด Submerged Vortex:</strong></li><li>ติดตั้ง <strong>Cone</strong> ไว้ใต้ <strong>Suction Bell</strong> (<em>Place a cone under the bell</em>)</li><li>ติดตั้งแผ่นกั้นแยกกระแสน้ำ (<strong>Splitters</strong>) (<em>Employ splitters</em>)</li><li>ก่อเติม/ลบมุมฉากอับภายในบ่อดูด (<em>Fill-in intake corners</em>)</li><li>ใช้ตะแกรงกระจายการไหล (<strong>Diffuser Screens</strong>) (<em>Use diffuser screens</em>)</li></ul>
+<h3>2.3 ผลกระทบจาก High Velocity และความเร็วรอบปั๊ม</h3>
+<ul><li>ความเร็วไหลเข้าที่สูงเกินไปทั้งใน <strong>Intake</strong> และที่ <strong>Suction Bell</strong> เป็นสาเหตุโดยตรงที่ทำให้ <strong>อายุการใช้งานของปั๊มลดลง</strong></li><li>สำหรับค่า <strong>Head</strong> และ <strong>Capacity</strong> เดียวกัน ปั๊มในยุคใหม่มักถูกออกแบบให้ทำงานที่ความเร็วรอบสูงเป็นประมาณ <strong>2 เท่า</strong> เมื่อเทียบกับปั๊มก่อนทศวรรษ 1960 ส่งผลให้ความถี่ในการซ่อมบำรุงเพิ่มขึ้นอย่างมาก</li><li><strong>ข้อแนะนำเชิงเศรษฐศาสตร์:</strong> สำหรับ <strong>Continuous Service Pumps</strong> การเลือกปั๊มที่มีความเร็วรอบต่ำลงแม้จะมีราคาจัดซื้อเริ่มต้นสูงกว่า แต่ค่าซ่อมบำรุงที่ลดลงในระยะยาวจะคุ้มค่าเกินส่วนต่างราคาปั๊มอย่างชัดเจน</li></ul>
+<h3>2.4 กรณีพิเศษ: Vertical Turbine Pump ที่รับน้ำจากท่อด้านข้าง</h3>
+<p>หากติดตั้ง <strong>Vertical Turbine Pump</strong> โดยต่อท่อดูดแนวนอนเข้าด้านข้างของห้องดูด น้ำที่เลี้ยว 90° ขึ้นสู่ First Stage Impeller จะมี <strong>Streamlines</strong> เบียดตัวไปที่รัศมีด้านนอก ทำให้เกิด <strong>Uneven Loading</strong> ที่ใบพัดขั้นแรก เกิด <strong>Vibration</strong> และสึกหรอก่อนเวลาอันควร:</p>
+<ul><li><strong>แนวทางแก้ไขตอนออกแบบ:</strong> ยก <strong>Pump Suction</strong> ขึ้นอีก <strong>2 Bowl Diameters</strong> เพื่อให้การไหลตั้งตรงก่อนเข้าใบพัด และขยายขนาดท่อดูดเพื่อลด <strong>Approach Velocity</strong> ลงเหลือประมาณ <strong>1 ft/s</strong></li><li><strong>แนวทางแก้ไขหลังติดตั้งไปแล้ว:</strong> ติดตั้ง <strong>Parallel Turning Vanes</strong> ภายในห้องดูดเพื่อช่วยบังคับทิศทางและกระจายการไหลเข้าสู่ First Stage Impeller ให้สม่ำเสมอ</li></ul>
+<h2 id="h-คำถามที่พบบ่อย">คำถามที่พบบ่อย</h2>
+<h3>กฎ 5 ข้อของ Inlet Piping มีเป้าหมายและข้อกำหนดสำคัญอย่างไร</h3>
+<p>เป้าหมายคือส่งของเหลวเข้าสู่ Impeller Eye แบบ Smooth Parallel Flow of Uniform Velocity และกฎ 5 ข้อ ได้แก่ จัดให้มี NPSHA เพียงพอกว่า NPSHR, ลด Friction Loss โดยใช้ท่อดูดใหญ่กว่า Suction Nozzle 1–2 ขนาดและคุมความเร็วไม่เกิน 5–10 ft/s, ไม่ต่อ Elbow เข้ากับ Suction Flange โดยตรง และควรมี Straight Run อย่างน้อย 5 Pipe Diameters (แนะนำ 7 Pipe Diameters), กำจัดไอหรือฟองอากาศและ High Spots ในท่อดูด, และจัดแนวท่อให้ถูกต้องเพื่อป้องกัน Pipe Strain การละเมิดกฎข้อใดข้อหนึ่งจะทำให้ Pump Reliability ลดลงโดยตรง</p>
+<h3>ควรติดตั้ง Eccentric Reducer ในท่อดูดแนวนอนอย่างไร และเพราะเหตุใด</h3>
+<p>สำหรับ Horizontal Suction Piping ต้องติดตั้ง Eccentric Reducer แบบ Flat Side Up (Straight Side Uppermost) เพื่อป้องกันการเกิดโพรงอากาศสะสม Concentric Reducer หรือ Inverted Eccentric Reducer (Flat Side Down) ในท่อแนวนอนจะเกิด Air Pocket บริเวณด้านบนของท่อเหมือนกันทั้งคู่ เสี่ยงต่ออาการคล้าย Cavitation และ Flow Obstruction หากมี Two Elbows in Series ที่ต่างระนาบกัน 90° ควรเว้น Straight Run ระหว่าง Elbow อย่างน้อย 10 Pipe Diameters และวาง Reducer ไว้ Downstream ของ Elbow ตัวที่สองเพื่อลด Swirl</p>
+<h3>ข้อแนะนำเรื่อง Submergence และ Sump Layout สำหรับ Vertical Pump Intakes มีตัวเลขสำคัญอะไรบ้าง</h3>
+<p>คู่มือกำหนด Maximum Bell Entrance Velocity = 6 ft/s และแนะนำ Submergence S ≥ 1.25D สำหรับ Storm Water &amp; Flood Control Pumps โดยต้องมี Vortex Suppressor Beam ร่วมด้วย ส่วน Continuous Service Pumps แนะนำ S ≥ 1.75D และ Dimensionless Flow Ratio ไม่ควรเกิน 0.40 หาก Submergence ต่ำกว่าเกณฑ์ให้ขยาย Bell Diameter D โดยตัวอย่างเพื่อให้สอดคล้องกับ 1.25D ควรลด Average Entrance Velocity ลงเหลือประมาณ 3.3 ft/s; สัดส่วนอื่น เช่น Approach Velocity ประมาณ 1 ft/sec, Floor Clearance 0.5D และ Vortex Suppressor Beam ขนาด 0.5D วางห่างจากแนวกึ่งกลางปั๊ม 1.5D และสูงจากขอบล่าง Bell 1.0D</p>
+<figure class="poster"><a href="img/pump-inlet-piping-and-vertical-intakes.jpg" target="_blank" rel="noopener"><img src="img/pump-inlet-piping-and-vertical-intakes.jpg" alt="โปสเตอร์สรุป: วาง Inlet Piping 5 กฎ ลด Air Pocket ในปั๊มหอยโข่ง" loading="lazy"></a><figcaption>โปสเตอร์สรุปบทความ — คลิกเพื่อเปิดรูปเต็ม</figcaption></figure>
+<!-- /prose -->
+<div class="authorbox">
+<div class="av">ป</div>
+<div>
+<h4>ปฏิภาณ สุขเสงี่ยม</h4>
+<p>Product Manager — EPS, Siamraj Public Company Limited — เขียนจากงานเลือกปั๊มและแก้ปัญหาหน้างานจริง</p>
+</div></div>
+<div class="cta-art">
+<h3>ให้ทีมวิศวกรช่วยตรวจระบบคุณไหม</h3>
+<p>ส่งข้อมูลท่อดูด ระดับน้ำ และอัตราการไหลมาให้ทีมวิศวกร FlowCore ตรวจ NPSH กับจุดทำงานให้ — ตอบกลับภายในวันทำการ</p>
+<a class="btn-art" href="../index.html#contact">ขอใบเสนอราคา</a>
+<a class="alt" href="../selector.html">ลองเลือกปั๊มเอง</a>
+</div>
+<div class="tags"><span>Inlet Piping</span><span>Eccentric Reducer</span><span>Air Pocket</span><span>Vertical Pump Intake</span><span>Submerged Vortex</span><span>NPSH</span><span>Suction Piping</span><span>การติดตั้ง &amp; ระบบท่อ</span></div>
+</article>
+<aside class="toc"><b>ในบทความนี้</b><a href="#h-ส่วนที่-1-การจัดวาง-inlet-piping-inlet-piping-configuration">ส่วนที่ 1: การจัดวาง Inlet Piping (Inlet Piping Configuration)</a><a href="#h-ส่วนที่-2-ข้อแนะนำสำหรับ-vertical-pump-intakes">ส่วนที่ 2: ข้อแนะนำสำหรับ Vertical Pump Intakes</a><a href="#h-คำถามที่พบบ่อย">คำถามที่พบบ่อย</a><div class="peers"><b>บทความในหมวดเดียวกัน</b><a href="pump-installation-alignment.html">ติดตั้ง Centrifugal Pump ให้อยู่ตัว: ฐานรองรับ ท่อ และการตั้งศูนย์เพลา</a><a href="coupling-shaft-fit-balancing.html">Coupling, Shaft Fit และ Dynamic Balancing: จุดที่ทำให้ปั๊มสั่นและพังซ้ำ</a><a href="pump-downhill-and-venting.html">Pumping Downhill: 2 กับดัก Siphon Effect และ Air Pocket ที่ต้องระวังก่อนเดินปั๊ม</a><a href="pump-parallel-and-series.html">ต่อ Pump แบบ Parallel หรือ Series: ทำไม 1+1 ไม่เท่ากับ 2</a></div></aside>
+</div>
+<section class="related"><div class="wrap"><h2>บทความที่เกี่ยวข้อง</h2><div class="rel-grid"><a class="relcard" href="pump-downhill-and-venting.html"><span>การติดตั้ง &amp; ระบบท่อ</span><b>Pumping Downhill: 2 กับดัก Siphon Effect และ Air Pocket ที่ต้องระวังก่อนเดินปั๊ม</b></a><a class="relcard" href="pump-parallel-and-series.html"><span>การติดตั้ง &amp; ระบบท่อ</span><b>ต่อ Pump แบบ Parallel หรือ Series: ทำไม 1+1 ไม่เท่ากับ 2</b></a><a class="relcard" href="coupling-shaft-fit-balancing.html"><span>การติดตั้ง &amp; ระบบท่อ</span><b>Coupling, Shaft Fit และ Dynamic Balancing: จุดที่ทำให้ปั๊มสั่นและพังซ้ำ</b></a></div></div></section>
+
+<footer>
+  <div class="wrap">
+    <div class="fbottom" style="border-top:1px solid var(--line);margin-top:40px;padding:22px 0;font-size:13px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px">
+      <span>© 2026 Siamraj Public Company Limited · FlowCore</span>
+      <span>ตัวเลขเส้นโค้งอ้างอิงจากผลทดสอบผู้ผลิต · ควรยืนยันด้วยโปรแกรมเลือกปั๊ม</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

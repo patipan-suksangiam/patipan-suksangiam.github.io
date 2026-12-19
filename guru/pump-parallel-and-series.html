@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ต่อ Pump แบบ Parallel หรือ Series: ทำไม 1+1 ไม่เท่ากับ 2 | Pump Guru — FlowCore</title>
+<meta name="description" content="สรุปหลักการทำงานของ Pump แบบ Parallel และ Series จากการรวม Head-Capacity Curve กับ System Curve ไปถึงจุดทำงานจริง อธิบายทำไม 1+1 ไม่เท่ากับ 2 เมื่อต่อขนาน พร้อมตัวอย่างระบบที่ต้องการ 900 gpm และข้อควรระวัง Runout, NPSHR, Stuffing Box ช่วยเลือกวิธีต่อปั๊มให้ได้ Flow และ Head ตามต้องการ">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+<style>
+.art-hero{padding:44px 0 8px;background:linear-gradient(180deg,#F4F7F9 0%,#fff 100%);border-bottom:1px solid var(--line)}
+.art-hero .eyebrow{display:inline-block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--aqua);font-weight:600;margin-bottom:12px}
+.art-hero h1{font-size:clamp(26px,3.4vw,40px);line-height:1.28;max-width:900px;color:var(--navy)}
+.art-meta{display:flex;flex-wrap:wrap;gap:18px;margin-top:18px;font-size:13px;color:var(--muted)}
+.art-meta .pill{background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-weight:600;color:var(--navy)}
+.crumb{font-size:13px;color:var(--muted);padding:16px 0 0}
+.crumb a{color:var(--blue)}
+.art-wrap{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:48px;padding:36px 0 64px;align-items:start}
+@media(max-width:900px){.art-wrap{grid-template-columns:1fr;gap:24px} aside.toc{display:none}}
+article.prose{min-width:0;max-width:760px;font-size:16.5px}
+article.prose h2{margin:38px 0 14px;font-size:clamp(20px,2.2vw,26px);line-height:1.35;color:var(--navy);scroll-margin-top:90px}
+article.prose h3{margin:26px 0 10px;font-size:18px;color:var(--navy)}
+article.prose p{margin:0 0 16px}
+article.prose>p:first-of-type{font-size:17.5px;background:#F4F7F9;border-left:3px solid var(--aqua);padding:16px 20px;border-radius:0 4px 4px 0}
+article.prose ul,article.prose ol{margin:0 0 18px 22px}
+article.prose li{margin-bottom:8px}
+article.prose blockquote{margin:0 0 18px;padding:12px 18px;border-left:3px solid var(--blue-brand);background:#F4F7F9;color:#33475a}
+article.prose code{font-family:"IBM Plex Mono",monospace;font-size:.92em;background:#EEF3F7;padding:1px 6px;border-radius:3px}
+article.prose pre{background:#0F2233;color:#E8F0F6;padding:16px;border-radius:5px;overflow-x:auto;margin:0 0 18px}
+article.prose pre code{background:none;color:inherit;padding:0}
+.tblwrap{overflow-x:auto;max-width:100%;margin:0 0 22px;border:1px solid var(--line);border-radius:5px}
+article.prose table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:420px}
+article.prose th{background:var(--navy);color:#fff;text-align:left;padding:10px 14px;font-weight:600}
+article.prose td{padding:9px 14px;border-top:1px solid var(--line)}
+article.prose tbody tr:nth-child(even){background:#FAFCFD}
+aside.toc{position:sticky;top:96px;font-size:13.5px;border-left:1px solid var(--line);padding-left:18px}
+aside.toc b{display:block;margin-bottom:10px;color:var(--navy);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+aside.toc a{display:block;padding:5px 0;color:var(--muted);line-height:1.45;border-left:2px solid transparent;padding-left:10px;margin-left:-12px}
+aside.toc a:hover{color:var(--blue);border-left-color:var(--aqua)}
+.authorbox{margin:40px 0 0;padding:20px;border:1px solid var(--line);border-radius:6px;background:#fff;display:flex;gap:16px;align-items:flex-start}
+.authorbox .av{flex:0 0 52px;height:52px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:18px}
+.authorbox h4{font-size:15px;color:var(--navy);margin-bottom:4px}
+.authorbox p{font-size:13.5px;color:var(--muted);margin:0}
+.cta-art{margin:36px 0 0;padding:26px;border-radius:6px;background:var(--navy);color:#fff}
+.cta-art h3{color:#fff;margin:0 0 8px;font-size:20px}
+.cta-art p{color:#C9D6E2;font-size:14.5px;margin:0 0 16px}
+.cta-art .btn-art{display:inline-flex;align-items:center;height:42px;padding:0 20px;border-radius:4px;background:var(--aqua);color:#fff;font-weight:600;font-size:14.5px;margin-right:10px}
+.cta-art a.alt{color:#fff;text-decoration:underline;font-size:14.5px}
+.tags{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-size:12.5px;background:#EEF3F7;color:#33475a;border-radius:999px;padding:4px 12px}
+.art-band{background:#EEF3F7;border-bottom:1px solid var(--line);overflow:hidden}
+.art-band img{display:block;width:100%;height:clamp(190px,26vw,360px);object-fit:cover;object-position:center 18%}
+.poster{margin:40px 0 0;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fff}
+.poster img{display:block;width:100%;height:auto}
+.poster figcaption{font-size:13px;color:var(--muted);padding:10px 14px;border-top:1px solid var(--line);background:#FAFCFD}
+.fig{margin:0 0 22px}
+.fig img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:5px}
+.fig figcaption{font-size:13px;color:var(--muted);padding-top:8px}
+.peers{margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+.peers b{display:block;margin-bottom:8px;color:var(--navy);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.peers a{display:block;padding:4px 0;color:var(--muted);font-size:13px;line-height:1.45}
+.peers a:hover{color:var(--blue)}
+.related{padding:26px 0 10px;border-top:1px solid var(--line)}
+.related h2{font-size:clamp(19px,2.2vw,24px);color:var(--navy);margin:28px 0 16px}
+.rel-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.relcard{display:block;border:1px solid var(--line);border-radius:6px;background:#fff;padding:16px 18px;transition:border-color .18s,box-shadow .18s}
+.relcard span{display:block;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--aqua);font-weight:600;margin-bottom:6px}
+.relcard b{display:block;font-size:15px;line-height:1.45;color:var(--navy);font-weight:600}
+.relcard:hover{border-color:var(--blue-brand);box-shadow:0 6px 20px rgba(16,28,46,.08)}
+@media(max-width:640px){.rel-grid{grid-template-columns:1fr}}
+</style>
+<!-- calc-assets -->
+<!-- ai-layer:start (generated by scripts/build_ai_layer.py) -->
+<!-- AI/LLM layer: llms.txt · llms-full.txt · md/ · JSON-LD -->
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta name="author" content="Siamraj Public Company Limited">
+<link rel="alternate" type="text/markdown" href="../md/guru/pump-parallel-and-series.md">
+<link rel="canonical" href="https://www.flowcore-waterpump.com/guru/pump-parallel-and-series.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="FlowCore — Siamraj PLC">
+<meta property="og:title" content="ต่อ Pump แบบ Parallel หรือ Series: ทำไม 1+1 ไม่เท่ากับ 2 | Pump Guru — FlowCore">
+<meta property="og:description" content="สรุปหลักการทำงานของ Pump แบบ Parallel และ Series จากการรวม Head-Capacity Curve กับ System Curve ไปถึงจุดทำงานจริง อธิบายทำไม 1+1 ไม่เท่ากับ 2 เมื่อต่อขนาน พร้อมตัวอย่างระบบที่ต้องการ 900 gpm และข้อควรระวัง Runout, NPSHR, Stuffing Box ช่วยเลือกวิธีต่อปั๊มให้ได้ Flow และ Head ตามต้องการ">
+<meta property="og:url" content="https://www.flowcore-waterpump.com/guru/pump-parallel-and-series.html">
+<meta property="og:image" content="https://www.flowcore-waterpump.com/guru/img/pump-parallel-and-series.jpg">
+<meta name="twitter:image" content="https://www.flowcore-waterpump.com/guru/img/pump-parallel-and-series.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ต่อ Pump แบบ Parallel หรือ Series: ทำไม 1+1 ไม่เท่ากับ 2 | Pump Guru — FlowCore">
+<meta name="twitter:description" content="สรุปหลักการทำงานของ Pump แบบ Parallel และ Series จากการรวม Head-Capacity Curve กับ System Curve ไปถึงจุดทำงานจริง อธิบายทำไม 1+1 ไม่เท่ากับ 2 เมื่อต่อขนาน พร้อมตัวอย่างระบบที่ต้องการ 900 gpm และข้อควรระวัง Runout, NPSHR, Stuffing Box ช่วยเลือกวิธีต่อปั๊มให้ได้ Flow และ Head ตามต้องการ">
+<link rel="alternate" type="application/rss+xml" title="Pump Guru — FlowCore" href="https://www.flowcore-waterpump.com/feed.xml">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://www.flowcore-waterpump.com/#organization",
+   "name": "Siamraj Public Company Limited",
+   "alternateName": "FlowCore",
+   "email": "pump@siamrajplc.com",
+   "telephone": "02 743 5010",
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "289/9 Moo 10, Old Rain Way Road, Samrong, Phrapradaeng, Samutprakarn 10130",
+    "addressLocality": "Samut Prakan",
+    "addressCountry": "TH"
+   },
+   "contactPoint": {
+    "@type": "ContactPoint",
+    "telephone": "+66 2743 5010",
+    "contactType": "customer service",
+    "areaServed": "TH",
+    "availableLanguage": [
+     "th",
+     "en"
+    ]
+   },
+   "sameAs": [
+    "https://www.siamrajpump.com/",
+    "https://www.siamrajplc.com/",
+    "https://line.me/R/ti/p/@922hjfkh"
+   ],
+   "url": "https://www.flowcore-waterpump.com/"
+  },
+  {
+   "@type": "BlogPosting",
+   "headline": "ต่อ Pump แบบ Parallel หรือ Series: ทำไม 1+1 ไม่เท่ากับ 2",
+   "description": "สรุปหลักการทำงานของ Pump แบบ Parallel และ Series จากการรวม Head-Capacity Curve กับ System Curve ไปถึงจุดทำงานจริง อธิบายทำไม 1+1 ไม่เท่ากับ 2 เมื่อต่อขนาน พร้อมตัวอย่างระบบที่ต้องการ 900 gpm และข้อควรระวัง Runout, NPSHR, Stuffing Box ช่วยเลือกวิธีต่อปั๊มให้ได้ Flow และ Head ตามต้องการ",
+   "inLanguage": "th-TH",
+   "datePublished": "2026-12-19",
+   "dateModified": "2026-12-19",
+   "author": {
+    "@type": "Person",
+    "name": "ปฏิภาณ สุขเสงี่ยม",
+    "jobTitle": "Product Manager — EPS, Siamraj Public Company Limited",
+    "worksFor": {
+     "@id": "https://www.flowcore-waterpump.com/#organization"
+    }
+   },
+   "publisher": {
+    "@id": "https://www.flowcore-waterpump.com/#organization"
+   },
+   "articleSection": "การติดตั้ง & ระบบท่อ",
+   "keywords": "ต่อ Pump แบบ Parallel และ Series ต่างกันอย่างไร",
+   "isPartOf": {
+    "@id": "https://www.flowcore-waterpump.com/guru/#blog"
+   },
+   "audience": {
+    "@type": "Audience",
+    "audienceType": "Thai engineers and maintenance technicians",
+    "geographicArea": {
+     "@type": "Country",
+     "name": "Thailand"
+    }
+   },
+   "about": [
+    {
+     "@type": "Thing",
+     "name": "Centrifugal pump"
+    },
+    {
+     "@type": "Thing",
+     "name": "Net positive suction head"
+    }
+   ],
+   "image": [
+    "https://www.flowcore-waterpump.com/guru/img/pump-parallel-and-series.jpg"
+   ],
+   "@id": "https://www.flowcore-waterpump.com/guru/pump-parallel-and-series.html#article",
+   "url": "https://www.flowcore-waterpump.com/guru/pump-parallel-and-series.html",
+   "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://www.flowcore-waterpump.com/guru/pump-parallel-and-series.html"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "inLanguage": "th-TH",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "ทำไมการต่อ Pump แบบ Parallel 1+1 จึงไม่เท่ากับ 2 ในระบบที่ต้องการ 900 gpm ที่ Constant Head 82 ft",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "ในระบบที่ต้องการ 900 gpm ที่ Constant Head 82 ft เมื่อใช้ปั๊ม 1 ตัว (450 gpm @ 68 ft) และเพิ่มปั๊มขนาดเท่ากันอีกตัวต่อ Parallel ในท่อเดิม จุดตัดของ Combined Curve (1 + 2) กับ System Curve จะอยู่ที่ 790 gpm @ 78 ft จึงไม่ถึง 900 gpm. สาเหตุคือเมื่อ Flow ในท่อร่วมด้านส่งเพิ่มขึ้น Fluid Velocity สูงขึ้น ทำให้ Friction Losses เพิ่มขึ้น และจุดทำงานเลื่อนไปที่ Total Head สูงขึ้น จนปั๊มแต่ละตัวจ่าย Flow ได้น้อยลงกว่าตอนเดินตัวเดียว."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "กรณีใช้ Pump ต่างขนาดต่อแบบ Parallel ต้องเริ่มเดินเครื่องอย่างไร และมีจุดตัดวิกฤตใดที่ห้าม Throttle ต่ำกว่า",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "ในตัวอย่างการเลือกปั๊มต่างขนาด Pump 1 (450 gpm @ 68 ft) เดินคู่กับ Pump 2 (645 gpm @ TDH 72 ft) เพื่อให้ได้รวม 900 gpm @ 82 ft นั้น Pump 2 เป็น Commanding Pump จึงต้อง Start Pump 2 ก่อนจนได้ Full Flow แล้วจึง Start Pump 1. หาก Start Pump 1 ก่อน ระบบจะถูกดันกลับและจ่ายได้เพียง ~650 gpm @ 72 ft และห้าม Throttle ต่ำกว่าจุดตัดวิกฤต 525 gpm ที่ Point A มิฉะนั้น Pump 1 จะ Back off เหลือเพียง Pump 2 จ่ายน้ำตัวเดียว."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Minimum Flow และ Runout ของ Centrifugal Pump มีค่าประมาณเท่าใด และส่งผลต่อ NPSHR อย่างไร",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "โดยทั่วไป Low Head / Low Capacity Pump มี Minimum Flow อยู่ที่ 20–25% ของ BEP ส่วน Large Multi-Staged Pump อาจสูงถึง 65% ของ BEP. เมื่อเดินเครื่องตัวเดียว System Resistance ที่จุดนั้นจะต่ำลงมาก ทำให้ Pump เดี่ยวอาจไหลเลยไปถึงจุด Runout ซึ่งปกติอยู่ที่ 10–15% Beyond BEP. ที่ Flow สูงขึ้น NPSHR จะพุ่งขึ้นแบบยกกำลัง (1.5–2.0 degree ของ Flow) จนอาจเกิน NPSHA ทำให้เกิด Cavitation, Noise, Vibration และ Curve ยุบตัว."
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://www.flowcore-waterpump.com/index.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Pump Guru — ต่อ Pump แบบ Parallel หรือ Series: ทำไม 1+1 ไม่เท่ากับ 2",
+     "item": "https://www.flowcore-waterpump.com/guru/pump-parallel-and-series.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<!-- ai-layer:end -->
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="../index.html"><img src="../flowcore-logo.png" alt="FlowCore"></a>
+    <nav class="nav-links">
+      <a href="../index.html#products">ผลิตภัณฑ์</a>
+      <a href="../selector.html">โปรแกรมเลือกปั๊ม</a>
+      <a href="../tdh.html">คำนวณ TDH</a>
+      <a href="index.html">Pump Guru</a>
+      <a href="calculators.html">เครื่องมือคำนวณ</a>
+      <a href="../index.html#contact">ติดต่อ</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-ghost" href="../index.html#contact">ขอใบเสนอราคา</a>
+      <a class="btn btn-primary" href="../selector.html">เลือกปั๊ม</a>
+    </div>
+  </div>
+</header>
+
+<div class="art-hero"><div class="wrap">
+<div class="crumb"><a href="../index.html">หน้าแรก</a> › <a href="index.html">Pump Guru</a> › <a href="index.html#c-install">การติดตั้ง &amp; ระบบท่อ</a></div>
+<span class="eyebrow" style="margin-top:18px">การติดตั้ง &amp; ระบบท่อ</span>
+<h1>ต่อ Pump แบบ Parallel หรือ Series: ทำไม 1+1 ไม่เท่ากับ 2</h1>
+<div class="art-meta">
+<span class="pill">การติดตั้ง &amp; ระบบท่อ</span>
+<span>อ่านประมาณ 17 นาที</span>
+<span>โดย ปฏิภาณ สุขเสงี่ยม</span>
+<span>ปรับปรุง 2026-12-19</span>
+</div>
+</div></div>
+
+<div class="wrap art-wrap">
+<article class="prose">
+<blockquote><strong>ข้อแนะนำการใช้งานและคำศัพท์เฉพาะ:</strong> เอกสารนี้จัดทำขึ้นโดยคงคำศัพท์เฉพาะทางวิศวกรรมและชื่ออุปกรณ์เป็นภาษาอังกฤษแบบทับศัพท์ (เช่น <em>Parallel Operation</em>, <em>Series Operation</em>, <em>System Curve</em>, <em>Head-Capacity Curve</em>, <em>BEP</em>, <em>NPSHR</em>, <em>NPSHA</em>, <em>Runout</em>, <em>TDH</em>, <em>Stuffing Box</em>, <em>Mechanical Seal</em>, <em>Vertical Turbine Pump</em>) เพื่อความถูกต้องในการสื่อสารทางเทคนิคและสอดคล้องกับมาตรฐานในคู่มือต้นฉบับ</blockquote>
+<p>สรุปและเรียบเรียงจากบทความ 3 เรื่องในชุด <strong>Pump Handbook Series</strong>:</p>
+<ol><li><em>Centrifugal Pumps Operating in Parallel</em> (โดย Uno Wahren — <em>CENTRIFUGAL PUMPS HANDBOOK.pdf</em>)</li><li><em>Pumps in Parallel - When One Is Not Enough</em> (โดย Robert Krebs — <em>Pump &amp; System Troubleshooting.pdf</em>)</li><li><em>Pumps in Series - For More Pressure</em> (โดย Robert Krebs — <em>Pump &amp; System Troubleshooting.pdf</em>)</li></ol>
+<hr>
+<h2 id="h-1-ภาพรวมความแตกต่างระหว่าง-parallel-และ-series-operation">1. ภาพรวมความแตกต่างระหว่าง Parallel และ Series Operation</h2>
+<div class="tblwrap"><table><thead><tr><th>หัวข้อเปรียบเทียบ</th><th>Parallel Operation (ต่อขนาน)</th><th>Series Operation (ต่ออนุกรม)</th></tr></thead><tbody><tr><td><strong>วัตถุประสงค์หลัก</strong></td><td>เพิ่ม <strong>Flow Rate (Capacity)</strong> และเพิ่มความยืดหยุ่น / <strong>Back-up</strong></td><td>เพิ่ม <strong>Head (Pressure)</strong> ในกรณีที่ Pump ตัวเดียวทำแรงดันไม่ถึง</td></tr><tr><td><strong>หลักการรวม Curve</strong></td><td>รวม <strong>Capacity (Flow)</strong> ของแต่ละ Pump ที่ <strong>Head (Pressure) เดียวกัน</strong></td><td>รวม <strong>Head (Pressure)</strong> ของแต่ละ Pump ที่ <strong>Flow Rate เดียวกัน</strong></td></tr><tr><td><strong>จุดทำงาน (Operating Point)</strong></td><td>จุดตัดระหว่าง <strong>Combined Curve</strong> กับ <strong>System Curve</strong> จะขยับไปทางขวาและสูงขึ้น</td><td>Head รวมเพิ่มขึ้นที่ Flow เดียวกัน เพื่อเอาชนะ Static Head และ Friction Loss ที่สูงมาก</td></tr><tr><td><strong>ข้อควรระวังสำคัญ</strong></td><td>1 + 1 ไม่เท่ากับ 2 เสมอไป, ระวัง <strong>Runout</strong> เมื่อเดินเครื่องตัวเดียว, ระวังปั๊มเล็ก <strong>Back off</strong></td><td>ตัวที่ 2 ต้องรับ <strong>Suction &amp; Discharge Pressure</strong> สูงขึ้น (โดยเฉพาะที่ <strong>Stuffing Box</strong>), ระวัง <strong>NPSHR</strong> ระหว่างสถานี</td></tr></tbody></table></div>
+<hr>
+<h2 id="h-2-การทำงานของ-pump-แบบ-parallel-centrifugal-pumps-operating-">2. การทำงานของ Pump แบบ Parallel (<em>Centrifugal Pumps Operating in Parallel</em> &amp; <em>Pumps in Parallel</em>)</h2>
+<h3>2.1 กฎทอง: ทำไม "1 + 1 ไม่ได้เท่ากับ 2"</h3>
+<p>เมื่อผู้ใช้งานต้องการเพิ่ม Flow Rate เป็น 2 เท่า มักเข้าใจผิดว่าเพียงซื้อ Pump ขนาดเท่ากันอีกตัวมาต่อ <strong>Parallel</strong> เข้ากับ <strong>Discharge Piping</strong> เดิมก็จะทำให้ Flow เพิ่มขึ้นเป็น 2 เท่า แต่ในความเป็นจริง <strong>Flow รวมจะไม่เพิ่มเป็นสองเท่า</strong> เนื่องจาก:</p>
+<ul><li>เมื่อ Flow ในท่อร่วมด้านส่งเพิ่มขึ้น <strong>Fluid Velocity</strong> จะสูงขึ้น ส่งผลให้ <strong>Friction Losses</strong> ในระบบท่อเพิ่มขึ้นตามไปด้วย</li><li>จุดตัดระหว่าง <strong>Combined Head-Capacity Curve (Pump 1 + 2)</strong> กับ <strong>System Curve</strong> จะเลื่อนไปอยู่ที่ <strong>Total Head สูงขึ้น</strong></li><li>เมื่อไล่ย้อนจาก Head ใหม่กลับมาที่ <strong>Single Pump Curve</strong> จะพบว่า Pump แต่ละตัวจ่าย Flow ได้น้อยลงกว่าตอนที่เดินเครื่องเพียงตัวเดียว</li></ul>
+<blockquote><strong>ตัวอย่างการคำนวณจากคู่มือ:</strong> <em> ระบบต้องการ <strong>900 gpm</strong> ที่ <strong>Constant Head 82 ft</strong> (Flooded Suction) </em> เมื่อใช้ Pump 1 ตัว (450 gpm @ 68 ft) เพียงตัวเดียว และเพิ่ม Pump ตัวที่ 2 ขนาดเท่ากันเข้ามาในท่อเดิม <strong>Combined Curve (1 + 2)</strong> จะไปตัดกับ <strong>System Curve</strong> ที่ <strong>790 gpm @ 78 ft</strong> (ไม่ถึง 900 gpm)</blockquote>
+<h3>2.2 เหตุผลในการใช้ Parallel Operation</h3>
+<ul><li><strong>Reliability &amp; Back-up:</strong> ป้องกันการหยุดชะงักของกระบวนการใน Critical Services หาก Pump หลักเสีย</li><li><strong>50% Sparing:</strong> มาตรฐานโครงการมักกำหนดให้ใช้ Pump 1–2 ตัวจ่ายโหลดทั้งหมด และมี Pump สำรองอีก 1 ตัวเป็น Spare เพื่อความยืดหยุ่นในการทำ Maintenance</li><li><strong>Fluctuating Flow Demands:</strong> รองรับความต้องการ Flow ที่เปลี่ยนแปลงตามช่วงเวลาได้ดีกว่า หรือใช้ร่วมกับ <strong>Variable Speed Drive (VSD)</strong></li></ul>
+<h3>2.3 ทางเลือกเมื่อต้องการเพิ่ม Flow ให้ได้ตามเป้า (กรณี 790 gpm ไม่พอ)</h3>
+<ol><li><strong>ขยายขนาดท่อ (Increase Discharge Piping Size):</strong> เช่น เปลี่ยนจากท่อ 6" เป็น 8" เพื่อลด Friction Loss — <em>แต่มักไม่คุ้มค่าทางเศรษฐศาสตร์สำหรับท่อยาวๆ หรือต้องเปลี่ยน Valves และ Fittings</em></li><li><strong>เพิ่ม Pump ตัวที่ 3 แบบ Parallel:</strong> ช่วยเพิ่ม Flow ได้ แต่มีต้นทุนอุปกรณ์และค่า Maintenance สูงขึ้น</li><li><strong>เปลี่ยนขนาด Impeller ให้ใหญ่ขึ้น (Larger Impeller Diameter):</strong> คำนวณผ่าน <strong>Affinity Laws</strong> สำหรับ Constant Speed Pump:</li></ol>
+<pre><code>D1/D2 = Q1/Q2 = √(H1)/√(H2)</code></pre>
+<p><em>(ตัวอย่าง: ขยาย Impeller จาก 6" เป็น 6.3" O.D. ได้ Flow เพิ่มจาก 450 gpm @ 68 ft เป็น 472 gpm @ 75 ft — แต่เมื่อเดินคู่กันก็อาจยังไม่ถึง 900 gpm และบางดีไซน์ไม่ตรงตาม Affinity Laws เป๊ะ ต้องปรึกษาผู้ผลิต)</em></p>
+<ol><li><strong>เพิ่มความเร็วรอบ (Increase Pump Speed):</strong> เช่น เพิ่มจาก 3,560 rpm เป็น 4,200 rpm จะได้ Flow เพิ่มจาก 450 gpm เป็น 530 gpm และ Head เพิ่มจาก 160 ft เป็น 223 ft — <em>ข้อเสียคือ <strong>NPSHR</strong> สูงขึ้น, เสี่ยง <strong>Internal Recirculation</strong>, <strong>Shaft &amp; Bearings</strong> อาจรับ Torque และ Loads ที่สูงขึ้นไม่ไหว, และอาจต้องใช้ Gear Train หรือ Driver ขนาดใหญ่ขึ้น</em></li></ol>
+<h3>2.4 การใช้ Dissimilar Pumps (Pump ต่างขนาด) ในแบบ Parallel</h3>
+<p>การนำ Pump ต่างขนาดมาเดินคู่กันต้องระวังลำดับการเดินเครื่องและขอบเขตการทำงานอย่างมาก:</p>
+<ul><li><strong>กรณี Pump เล็กถูกบีบ:</strong> หาก <strong>System Resistance</strong> สูงกว่า <strong>Shutoff Head</strong> ของ Pump ตัวเล็ก Pump ตัวเล็กจะไม่สามารถดันของเหลวเข้าระบบได้เลย และอาจถูกบังคับให้ทำงานต่ำกว่า <strong>Minimum Allowable Flow</strong></li><li><strong>ตัวอย่างการเลือก Pump ต่างขนาด:</strong> Pump 1 (450 gpm @ 68 ft) เดินคู่กับ Pump 2 (645 gpm @ TDH 72 ft) เพื่อให้ได้รวม 900 gpm @ 82 ft</li><li><strong>Pump 2</strong> จะเป็น <strong>Commanding Pump</strong> ดังนั้น <strong>ต้อง Start Pump 2 ก่อน</strong> จนได้ Full Flow แล้วจึง Start Pump 1 (หาก Start Pump 1 ก่อน ระบบจะถูกดันกลับและจ่ายได้เพียง ~650 gpm @ 72 ft)</li><li><strong>ห้าม Throttle ต่ำกว่าจุดตัดวิกฤต</strong> (ในตัวอย่างคือ <strong>525 gpm</strong> ที่ Point A) มิฉะนั้น Pump 1 จะ <strong>Back off</strong> (หยุดจ่ายน้ำเข้าระบบ) เหลือเพียง Pump 2 จ่ายน้ำตัวเดียว</li><li><strong>การใช้ประโยชน์จากความต่างขนาด + VSD:</strong> สามารถเลือก Pump ตัวเล็กให้รับภาระ Flow ส่วนใหญ่ด้วย Horsepower ที่ต่ำกว่า หรือใช้ <strong>VSD</strong> กับ Pump อีกตัวเพื่อประหยัดพลังงาน</li></ul>
+<h3>2.5 อันตรายจาก Minimum Flow, Runout และท่อสาขาไม่สมดุล</h3>
+<ul><li><strong>Minimum Flow:</strong> ห้ามเดิน Centrifugal Pump ใกล้ Zero Flow โดยทั่วไป Low Head / Low Capacity Pump มี Minimum Flow อยู่ที่ <strong>20–25% ของ BEP</strong> ส่วน Large Multi-Staged Pump อาจสูงถึง <strong>65% ของ BEP</strong></li><li><strong>Runout Condition (เมื่อเดินเครื่องตัวเดียว):</strong> Pump 2 ตัวที่ทำงานร่วมกันอาจอยู่ในย่านปลอดภัย แต่เมื่อเดินเพียงตัวเดียว <strong>System Resistance</strong> ที่จุดนั้นจะต่ำลงมาก ทำให้ Pump เดี่ยวอาจไหลเลยไปถึงจุด <strong>Runout</strong> (ปกติอยู่ที่ <strong>10–15% Beyond BEP</strong>)</li><li>ที่ Flow สูงขึ้น <strong>NPSHR</strong> จะพุ่งขึ้นแบบยกกำลัง (<strong>1.5–2.0 degree</strong> ของ Flow) จนอาจเกิน <strong>NPSHA</strong> ทำให้เกิด <strong>Cavitation</strong>, <strong>Noise</strong>, <strong>Vibration</strong> และ Curve ยุบตัวเสียหายรุนแรง</li><li>แนวทางที่ดีควรสเปกให้ Pump สามารถทำงานได้อย่างปลอดภัยที่ <strong>120% of Rated Flow</strong></li><li><strong>ผลกระทบเมื่อท่อสาขาขนาดไม่เท่ากัน:</strong> หากท่อด้านส่งของ Pump 1 (Pipe 1) เล็กกว่า Pipe 2 มาก จุดที่ Pressure เท่ากันจะเหลือเพียงจุดบรรจบที่ท่อร่วม (Line 3) เท่านั้น ท่อ 1 ที่มี Friction Loss สูงกว่าจะทำให้ Discharge Pressure ของ Pump 1 เพิ่มขึ้นและ Flow ลดลง ส่วน Pump 2 จะยังคงจ่าย Flow ตาม System Curve อย่างอิสระ</li></ul>
+<h3>2.6 Positive Displacement (PD) Pumps ในแบบ Parallel</h3>
+<ul><li>ใช้กฎเดียวกันคือ <strong>บวก Flow ของแต่ละ Pump ที่ Pressure เดียวกัน</strong></li><li>Flow Rate ของ PD Pump จะค่อนข้างคงที่ตาม Pressure (อาจลดลงบ้างจาก <strong>Slippage / Bypass Flow</strong> ซึ่งเพิ่มขึ้นเมื่อ Pressure สูงขึ้น และลดลงเมื่อ <strong>Viscosity</strong> สูงขึ้น)</li><li><strong>ข้อกำหนดสำคัญ:</strong> PD Pumps ที่นำมาต่อ Parallel กันต้องมี <strong>Maximum Design Pressures</strong> ใกล้เคียงกัน และหากมี <strong>Internal / Adjustable Pressure Relief Valves</strong> ต้องปรับตั้งค่าแรงดันเปิดให้ถูกต้องตรงกัน</li></ul>
+<h3>2.7 แนวทางปฏิบัติ (Guidelines) สำหรับ Pumps in Parallel</h3>
+<ol><li>ใช้ Pumps in Parallel เป็น <strong>Back-up</strong> ใน Critical Services</li><li>ใช้ 2 ตัวขึ้นไปเพื่อรองรับ <strong>Fluctuating Flow Demands</strong> หรือพิจารณาใช้ <strong>Variable Speed Control (VSD)</strong></li><li>ตรวจสอบจุดทำงานของ Pump ทั้งตอนเดินเครื่อง <strong>ตัวเดียว (Individually)</strong> และ <strong>พร้อมกัน (In Parallel)</strong> เพื่อยืนยันว่ามี Reserve เพียงพอและไม่หลุดย่านทำงาน</li><li>ในระบบที่ใช้หลายตัว แม้ Pump ตัวใหญ่ที่สุดจะหยุดซ่อม (<strong>Out of Service</strong>) ตัวที่เหลือต้องยังสามารถจ่าย <strong>Maximum Flow</strong> ได้</li><li>สำหรับ Pump ที่เหมือนกัน ควรติดตั้ง <strong>Elapsed Hour Meters</strong> และสลับเดินเครื่อง (<strong>Alternation</strong>) อย่างสม่ำเสมอเพื่อเฉลี่ยอายุการใช้งาน (<strong>Service Life</strong>)</li><li><strong>การคำนวณ System Resistance อย่างแม่นยำ</strong> ตลอดช่วง Flow Range คือขั้นตอนที่สำคัญที่สุด</li></ol>
+<hr>
+<h2 id="h-3-การทำงานของ-pump-แบบ-series-pumps-in-series-for-more-press">3. การทำงานของ Pump แบบ Series (<em>Pumps in Series - For More Pressure</em>)</h2>
+<h3>3.1 เมื่อไรควรใช้ Series Operation</h3>
+<p>โดยปกติหาก Single-Stage Centrifugal Pump ทำ Pressure ไม่ถึงที่ Design Flow มักเลือกใช้ <strong>Two-Stage</strong> หรือ <strong>Multi-Stage Pump</strong> (เช่น End Suction, Double Suction, Vertical Turbine, Regenerative Turbine) ซึ่งมี Impeller หลายใบพัดอยู่บน Drive Shaft เดียวกัน</p>
+<p>อย่างไรก็ตาม Pump บางประเภทมีผลิตเฉพาะแบบ <strong>Single-Stage</strong> เช่น:</p>
+<ul><li><strong>Non-clog Pumps</strong> สำหรับงานของเหลวที่มี Solids</li><li><strong>Slurry Pumps</strong></li><li><strong>Rubber-Lined Pumps</strong></li></ul>
+<p>สำหรับ Pump กลุ่มนี้ หากต้องการ Head หรือ Pressure สูงขึ้น จำเป็นต้องนำ Pump 2 ตัวขึ้นไปมาต่อ <strong>Series</strong> กัน</p>
+<h3>3.2 การต่อ Series ในสถานีสูบน้ำเดียวกัน (Same Pump Station)</h3>
+<ul><li><strong>หลักการ:</strong> ต่อ <strong>Discharge</strong> ของ Pump 1 เข้า <strong>Suction</strong> ของ Pump 2 โดยตรง แล้วจึงจ่ายออกสู่ระบบ</li><li><strong>การรวม Curve:</strong> นำ <strong>Head (หรือ Pressure)</strong> ของแต่ละ Pump มาบวกกันที่ <strong>Flow Rate เดียวกัน</strong> เพื่อสร้าง <strong>Composite Performance Curve</strong> (หาก Pump เหมือนกันทั้งสองตัว แต่ละตัวจะสร้าง Pressure เท่ากัน)</li><li><strong>ข้อกำหนดทางกลและท่อ:</strong></li><li><strong>Pump 2</strong> ต้องถูกออกแบบให้รองรับ <strong>Higher Suction Pressure และ Higher Discharge Pressure</strong></li><li>แรงดันที่ <strong>Stuffing Box</strong> (Mechanical Seal หรือ Packing) ของ Pump 2 จะสูงกว่าปกติมากเนื่องจาก Suction Pressure ที่รับเข้ามาสูงขึ้น</li><li><strong>Inter-connecting Piping</strong> ระหว่าง Pump 1 กับ Pump 2 ควรเดินเป็น <strong>ท่อตรง</strong> และมีขนาด <strong>ไม่เล็กกว่าท่อ Suction ของ Pump</strong></li></ul>
+<h3>3.3 การต่อ Series แบบแยกสถานีสูบน้ำ (Separated Pump Stations: PS1 &amp; PS2)</h3>
+<p>การต่ออนุกรมข้ามสถานีสูบน้ำมีความซับซ้อนและเสี่ยงต่อปัญหา Maintenance สูงกว่า:</p>
+<ul><li><strong>การควบคุมแรงดัน:</strong> ต้องคำนวณ Total Head ของแต่ละสถานีที่ Design Flow อย่างแม่นยำ โดย <strong>PS1</strong> ต้องส่งแรงดันให้เพียงพอที่จะพาของเหลวไปถึง Suction ของ <strong>PS2</strong> พร้อมเหลือแรงดันมากพอสำหรับ <strong>NPSHR ของ PS2</strong> จากนั้น <strong>PS2</strong> จึงทำหน้าที่ส่งต่อไปยังปลายทาง</li><li><strong>ตำแหน่งสถานี:</strong> ตามอุดมคติ ควรวางตำแหน่ง <strong>PS2</strong> ให้ <strong>Total Head ของ PS1 และ PS2 เท่ากัน</strong></li><li><strong>การใช้ Surge Tower / Standpipe:</strong> หาก PS2 อยู่ห่างจาก PS1 การติดตั้ง <strong>Surge Tower</strong> หรือ <strong>Standpipe</strong> ที่ด้าน Suction ของ PS2 จะช่วยแยกปัญหาให้กลายเป็นระบบอิสระ 2 ระบบ ออกแบบและควบคุมได้ง่ายขึ้นมาก</li><li><strong>กรณีส่งตรงเข้า Suction (ไม่มี Storage):</strong> เช่น ระบบท่อส่งน้ำดิบระยะทาง 16 ไมล์ สูงกว่า 500 ft ที่ต้องตั้ง Booster Pump Stations 3 แห่งเพื่อจำกัด Pipe Design Pressure โดยส่งตรงจาก Discharge สถานีหนึ่งเข้า Suction สถานีถัดไป กรณีนี้ต้องคำนวณ <strong>Surge Pressure Effects</strong>, <strong>Starting Considerations</strong> และใช้ระบบ <strong>Control Valves + Sensing Systems</strong> อย่างรัดกุม</li><li><strong>ข้อแนะนำการเลือก Pump สำหรับ Separated Stations:</strong></li><li>ควรใช้ <strong>Impeller Design แบบเดียวกัน</strong> ในทั้ง PS1 และ PS2 (แม้ Impeller Diameter หรือ Rotating Speed อาจต่างกันได้) เพื่อให้ <strong>Curve Shape</strong> มีคุณลักษณะเหมือนกัน ลดปัญหาการควบคุม</li><li>หากลักษณะงานเอื้ออำนวย <strong>Vertical Turbine Pump</strong> ถือเป็นตัวเลือกที่ยืดหยุ่นและเหมาะสมมากสำหรับการใช้งานแบบ Series ข้ามสถานี</li></ul>
+<h2 id="h-คำถามที่พบบ่อย">คำถามที่พบบ่อย</h2>
+<h3>ทำไมการต่อ Pump แบบ Parallel 1+1 จึงไม่เท่ากับ 2 ในระบบที่ต้องการ 900 gpm ที่ Constant Head 82 ft</h3>
+<p>ในระบบที่ต้องการ 900 gpm ที่ Constant Head 82 ft เมื่อใช้ปั๊ม 1 ตัว (450 gpm @ 68 ft) และเพิ่มปั๊มขนาดเท่ากันอีกตัวต่อ Parallel ในท่อเดิม จุดตัดของ Combined Curve (1 + 2) กับ System Curve จะอยู่ที่ 790 gpm @ 78 ft จึงไม่ถึง 900 gpm. สาเหตุคือเมื่อ Flow ในท่อร่วมด้านส่งเพิ่มขึ้น Fluid Velocity สูงขึ้น ทำให้ Friction Losses เพิ่มขึ้น และจุดทำงานเลื่อนไปที่ Total Head สูงขึ้น จนปั๊มแต่ละตัวจ่าย Flow ได้น้อยลงกว่าตอนเดินตัวเดียว.</p>
+<h3>กรณีใช้ Pump ต่างขนาดต่อแบบ Parallel ต้องเริ่มเดินเครื่องอย่างไร และมีจุดตัดวิกฤตใดที่ห้าม Throttle ต่ำกว่า</h3>
+<p>ในตัวอย่างการเลือกปั๊มต่างขนาด Pump 1 (450 gpm @ 68 ft) เดินคู่กับ Pump 2 (645 gpm @ TDH 72 ft) เพื่อให้ได้รวม 900 gpm @ 82 ft นั้น Pump 2 เป็น Commanding Pump จึงต้อง Start Pump 2 ก่อนจนได้ Full Flow แล้วจึง Start Pump 1. หาก Start Pump 1 ก่อน ระบบจะถูกดันกลับและจ่ายได้เพียง ~650 gpm @ 72 ft และห้าม Throttle ต่ำกว่าจุดตัดวิกฤต 525 gpm ที่ Point A มิฉะนั้น Pump 1 จะ Back off เหลือเพียง Pump 2 จ่ายน้ำตัวเดียว.</p>
+<h3>Minimum Flow และ Runout ของ Centrifugal Pump มีค่าประมาณเท่าใด และส่งผลต่อ NPSHR อย่างไร</h3>
+<p>โดยทั่วไป Low Head / Low Capacity Pump มี Minimum Flow อยู่ที่ 20–25% ของ BEP ส่วน Large Multi-Staged Pump อาจสูงถึง 65% ของ BEP. เมื่อเดินเครื่องตัวเดียว System Resistance ที่จุดนั้นจะต่ำลงมาก ทำให้ Pump เดี่ยวอาจไหลเลยไปถึงจุด Runout ซึ่งปกติอยู่ที่ 10–15% Beyond BEP. ที่ Flow สูงขึ้น NPSHR จะพุ่งขึ้นแบบยกกำลัง (1.5–2.0 degree ของ Flow) จนอาจเกิน NPSHA ทำให้เกิด Cavitation, Noise, Vibration และ Curve ยุบตัว.</p>
+<figure class="poster"><a href="img/pump-parallel-and-series.jpg" target="_blank" rel="noopener"><img src="img/pump-parallel-and-series.jpg" alt="โปสเตอร์สรุป: ต่อ Pump แบบ Parallel หรือ Series: ทำไม 1+1 ไม่เท่ากับ 2" loading="lazy"></a><figcaption>โปสเตอร์สรุปบทความ — คลิกเพื่อเปิดรูปเต็ม</figcaption></figure>
+<!-- /prose -->
+<div class="authorbox">
+<div class="av">ป</div>
+<div>
+<h4>ปฏิภาณ สุขเสงี่ยม</h4>
+<p>Product Manager — EPS, Siamraj Public Company Limited — เขียนจากงานเลือกปั๊มและแก้ปัญหาหน้างานจริง</p>
+</div></div>
+<div class="cta-art">
+<h3>ให้ทีมวิศวกรช่วยตรวจระบบคุณไหม</h3>
+<p>ส่งข้อมูลท่อดูด ระดับน้ำ และอัตราการไหลมาให้ทีมวิศวกร FlowCore ตรวจ NPSH กับจุดทำงานให้ — ตอบกลับภายในวันทำการ</p>
+<a class="btn-art" href="../index.html#contact">ขอใบเสนอราคา</a>
+<a class="alt" href="../selector.html">ลองเลือกปั๊มเอง</a>
+</div>
+<div class="tags"><span>Parallel Operation</span><span>Series Operation</span><span>System Curve</span><span>Head-Capacity Curve</span><span>NPSHR</span><span>Runout</span><span>Centrifugal Pump</span><span>การติดตั้ง &amp; ระบบท่อ</span></div>
+</article>
+<aside class="toc"><b>ในบทความนี้</b><a href="#h-1-ภาพรวมความแตกต่างระหว่าง-parallel-และ-series-operation">1. ภาพรวมความแตกต่างระหว่าง Parallel และ Series Operation</a><a href="#h-2-การทำงานของ-pump-แบบ-parallel-centrifugal-pumps-operating-">2. การทำงานของ Pump แบบ Parallel (<em>Centrifugal Pumps Operating in Parallel</em> &amp; <em>Pumps in Parallel</em>)</a><a href="#h-3-การทำงานของ-pump-แบบ-series-pumps-in-series-for-more-press">3. การทำงานของ Pump แบบ Series (<em>Pumps in Series - For More Pressure</em>)</a><a href="#h-คำถามที่พบบ่อย">คำถามที่พบบ่อย</a><div class="peers"><b>บทความในหมวดเดียวกัน</b><a href="pump-installation-alignment.html">ติดตั้ง Centrifugal Pump ให้อยู่ตัว: ฐานรองรับ ท่อ และการตั้งศูนย์เพลา</a><a href="coupling-shaft-fit-balancing.html">Coupling, Shaft Fit และ Dynamic Balancing: จุดที่ทำให้ปั๊มสั่นและพังซ้ำ</a><a href="pump-downhill-and-venting.html">Pumping Downhill: 2 กับดัก Siphon Effect และ Air Pocket ที่ต้องระวังก่อนเดินปั๊ม</a><a href="pump-inlet-piping-and-vertical-intakes.html">วาง Inlet Piping 5 กฎ ลด Air Pocket ในปั๊มหอยโข่ง</a></div></aside>
+</div>
+<section class="related"><div class="wrap"><h2>บทความที่เกี่ยวข้อง</h2><div class="rel-grid"><a class="relcard" href="pump-inlet-piping-and-vertical-intakes.html"><span>การติดตั้ง &amp; ระบบท่อ</span><b>วาง Inlet Piping 5 กฎ ลด Air Pocket ในปั๊มหอยโข่ง</b></a><a class="relcard" href="pump-system-design-piping-and-construction.html"><span>การติดตั้ง &amp; ระบบท่อ</span><b>ออกแบบท่อปั๊มให้ Friction Loss 2–5 ft/100 ft รับ Water Hammer 50 psi ได้อย่างไร</b></a><a class="relcard" href="pump-downhill-and-venting.html"><span>การติดตั้ง &amp; ระบบท่อ</span><b>Pumping Downhill: 2 กับดัก Siphon Effect และ Air Pocket ที่ต้องระวังก่อนเดินปั๊ม</b></a></div></div></section>
+
+<footer>
+  <div class="wrap">
+    <div class="fbottom" style="border-top:1px solid var(--line);margin-top:40px;padding:22px 0;font-size:13px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px">
+      <span>© 2026 Siamraj Public Company Limited · FlowCore</span>
+      <span>ตัวเลขเส้นโค้งอ้างอิงจากผลทดสอบผู้ผลิต · ควรยืนยันด้วยโปรแกรมเลือกปั๊ม</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

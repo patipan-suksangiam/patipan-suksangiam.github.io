@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ออกแบบ Side-Suction Passage ปั๊ม Double-Suction ให้ NPSHR ต่ำ รับ 700–1,000 GPM | Pump Guru — FlowCore</title>
+<meta name="description" content="ปั๊ม Double-Suction Single-Stage เหมาะกับอัตราการไหลสูงกว่า 700–1,000 GPM แต่ Side-Suction Passage ที่ออกแบบไม่ดีทำให้ NPSHR สูงและเกิด Cavitation บทความนี้สรุปหลักออกแบบเรือนปั๊ม Double-Volute ใบพัด Double-Suction และท่อดูดด้านข้างตามบทที่ 7 พร้อมจุดตรวจสมดุลแกนในบทที่ 16">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+<style>
+.art-hero{padding:44px 0 8px;background:linear-gradient(180deg,#F4F7F9 0%,#fff 100%);border-bottom:1px solid var(--line)}
+.art-hero .eyebrow{display:inline-block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--aqua);font-weight:600;margin-bottom:12px}
+.art-hero h1{font-size:clamp(26px,3.4vw,40px);line-height:1.28;max-width:900px;color:var(--navy)}
+.art-meta{display:flex;flex-wrap:wrap;gap:18px;margin-top:18px;font-size:13px;color:var(--muted)}
+.art-meta .pill{background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-weight:600;color:var(--navy)}
+.crumb{font-size:13px;color:var(--muted);padding:16px 0 0}
+.crumb a{color:var(--blue)}
+.art-wrap{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:48px;padding:36px 0 64px;align-items:start}
+@media(max-width:900px){.art-wrap{grid-template-columns:1fr;gap:24px} aside.toc{display:none}}
+article.prose{min-width:0;max-width:760px;font-size:16.5px}
+article.prose h2{margin:38px 0 14px;font-size:clamp(20px,2.2vw,26px);line-height:1.35;color:var(--navy);scroll-margin-top:90px}
+article.prose h3{margin:26px 0 10px;font-size:18px;color:var(--navy)}
+article.prose p{margin:0 0 16px}
+article.prose>p:first-of-type{font-size:17.5px;background:#F4F7F9;border-left:3px solid var(--aqua);padding:16px 20px;border-radius:0 4px 4px 0}
+article.prose ul,article.prose ol{margin:0 0 18px 22px}
+article.prose li{margin-bottom:8px}
+article.prose blockquote{margin:0 0 18px;padding:12px 18px;border-left:3px solid var(--blue-brand);background:#F4F7F9;color:#33475a}
+article.prose code{font-family:"IBM Plex Mono",monospace;font-size:.92em;background:#EEF3F7;padding:1px 6px;border-radius:3px}
+article.prose pre{background:#0F2233;color:#E8F0F6;padding:16px;border-radius:5px;overflow-x:auto;margin:0 0 18px}
+article.prose pre code{background:none;color:inherit;padding:0}
+.tblwrap{overflow-x:auto;max-width:100%;margin:0 0 22px;border:1px solid var(--line);border-radius:5px}
+article.prose table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:420px}
+article.prose th{background:var(--navy);color:#fff;text-align:left;padding:10px 14px;font-weight:600}
+article.prose td{padding:9px 14px;border-top:1px solid var(--line)}
+article.prose tbody tr:nth-child(even){background:#FAFCFD}
+aside.toc{position:sticky;top:96px;font-size:13.5px;border-left:1px solid var(--line);padding-left:18px}
+aside.toc b{display:block;margin-bottom:10px;color:var(--navy);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+aside.toc a{display:block;padding:5px 0;color:var(--muted);line-height:1.45;border-left:2px solid transparent;padding-left:10px;margin-left:-12px}
+aside.toc a:hover{color:var(--blue);border-left-color:var(--aqua)}
+.authorbox{margin:40px 0 0;padding:20px;border:1px solid var(--line);border-radius:6px;background:#fff;display:flex;gap:16px;align-items:flex-start}
+.authorbox .av{flex:0 0 52px;height:52px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:18px}
+.authorbox h4{font-size:15px;color:var(--navy);margin-bottom:4px}
+.authorbox p{font-size:13.5px;color:var(--muted);margin:0}
+.cta-art{margin:36px 0 0;padding:26px;border-radius:6px;background:var(--navy);color:#fff}
+.cta-art h3{color:#fff;margin:0 0 8px;font-size:20px}
+.cta-art p{color:#C9D6E2;font-size:14.5px;margin:0 0 16px}
+.cta-art .btn-art{display:inline-flex;align-items:center;height:42px;padding:0 20px;border-radius:4px;background:var(--aqua);color:#fff;font-weight:600;font-size:14.5px;margin-right:10px}
+.cta-art a.alt{color:#fff;text-decoration:underline;font-size:14.5px}
+.tags{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-size:12.5px;background:#EEF3F7;color:#33475a;border-radius:999px;padding:4px 12px}
+.art-band{background:#EEF3F7;border-bottom:1px solid var(--line);overflow:hidden}
+.art-band img{display:block;width:100%;height:clamp(190px,26vw,360px);object-fit:cover;object-position:center 18%}
+.poster{margin:40px 0 0;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fff}
+.poster img{display:block;width:100%;height:auto}
+.poster figcaption{font-size:13px;color:var(--muted);padding:10px 14px;border-top:1px solid var(--line);background:#FAFCFD}
+.fig{margin:0 0 22px}
+.fig img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:5px}
+.fig figcaption{font-size:13px;color:var(--muted);padding-top:8px}
+.peers{margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+.peers b{display:block;margin-bottom:8px;color:var(--navy);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.peers a{display:block;padding:4px 0;color:var(--muted);font-size:13px;line-height:1.45}
+.peers a:hover{color:var(--blue)}
+.related{padding:26px 0 10px;border-top:1px solid var(--line)}
+.related h2{font-size:clamp(19px,2.2vw,24px);color:var(--navy);margin:28px 0 16px}
+.rel-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.relcard{display:block;border:1px solid var(--line);border-radius:6px;background:#fff;padding:16px 18px;transition:border-color .18s,box-shadow .18s}
+.relcard span{display:block;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--aqua);font-weight:600;margin-bottom:6px}
+.relcard b{display:block;font-size:15px;line-height:1.45;color:var(--navy);font-weight:600}
+.relcard:hover{border-color:var(--blue-brand);box-shadow:0 6px 20px rgba(16,28,46,.08)}
+@media(max-width:640px){.rel-grid{grid-template-columns:1fr}}
+</style>
+<!-- calc-assets -->
+<!-- ai-layer:start (generated by scripts/build_ai_layer.py) -->
+<!-- AI/LLM layer: llms.txt · llms-full.txt · md/ · JSON-LD -->
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta name="author" content="Siamraj Public Company Limited">
+<link rel="alternate" type="text/markdown" href="../md/guru/double-suction-side-suction-design.md">
+<link rel="canonical" href="https://www.flowcore-waterpump.com/guru/double-suction-side-suction-design.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="FlowCore — Siamraj PLC">
+<meta property="og:title" content="ออกแบบ Side-Suction Passage ปั๊ม Double-Suction ให้ NPSHR ต่ำ รับ 700–1,000 GPM | Pump Guru — FlowCore">
+<meta property="og:description" content="ปั๊ม Double-Suction Single-Stage เหมาะกับอัตราการไหลสูงกว่า 700–1,000 GPM แต่ Side-Suction Passage ที่ออกแบบไม่ดีทำให้ NPSHR สูงและเกิด Cavitation บทความนี้สรุปหลักออกแบบเรือนปั๊ม Double-Volute ใบพัด Double-Suction และท่อดูดด้านข้างตามบทที่ 7 พร้อมจุดตรวจสมดุลแกนในบทที่ 16">
+<meta property="og:url" content="https://www.flowcore-waterpump.com/guru/double-suction-side-suction-design.html">
+<meta property="og:image" content="https://www.flowcore-waterpump.com/guru/img/double-suction-side-suction-design.jpg">
+<meta name="twitter:image" content="https://www.flowcore-waterpump.com/guru/img/double-suction-side-suction-design.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ออกแบบ Side-Suction Passage ปั๊ม Double-Suction ให้ NPSHR ต่ำ รับ 700–1,000 GPM | Pump Guru — FlowCore">
+<meta name="twitter:description" content="ปั๊ม Double-Suction Single-Stage เหมาะกับอัตราการไหลสูงกว่า 700–1,000 GPM แต่ Side-Suction Passage ที่ออกแบบไม่ดีทำให้ NPSHR สูงและเกิด Cavitation บทความนี้สรุปหลักออกแบบเรือนปั๊ม Double-Volute ใบพัด Double-Suction และท่อดูดด้านข้างตามบทที่ 7 พร้อมจุดตรวจสมดุลแกนในบทที่ 16">
+<link rel="alternate" type="application/rss+xml" title="Pump Guru — FlowCore" href="https://www.flowcore-waterpump.com/feed.xml">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://www.flowcore-waterpump.com/#organization",
+   "name": "Siamraj Public Company Limited",
+   "alternateName": "FlowCore",
+   "email": "pump@siamrajplc.com",
+   "telephone": "02 743 5010",
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "289/9 Moo 10, Old Rain Way Road, Samrong, Phrapradaeng, Samutprakarn 10130",
+    "addressLocality": "Samut Prakan",
+    "addressCountry": "TH"
+   },
+   "contactPoint": {
+    "@type": "ContactPoint",
+    "telephone": "+66 2743 5010",
+    "contactType": "customer service",
+    "areaServed": "TH",
+    "availableLanguage": [
+     "th",
+     "en"
+    ]
+   },
+   "sameAs": [
+    "https://www.siamrajpump.com/",
+    "https://www.siamrajplc.com/",
+    "https://line.me/R/ti/p/@922hjfkh"
+   ],
+   "url": "https://www.flowcore-waterpump.com/"
+  },
+  {
+   "@type": "BlogPosting",
+   "headline": "ออกแบบ Side-Suction Passage ปั๊ม Double-Suction ให้ NPSHR ต่ำ รับ 700–1,000 GPM",
+   "description": "ปั๊ม Double-Suction Single-Stage เหมาะกับอัตราการไหลสูงกว่า 700–1,000 GPM แต่ Side-Suction Passage ที่ออกแบบไม่ดีทำให้ NPSHR สูงและเกิด Cavitation บทความนี้สรุปหลักออกแบบเรือนปั๊ม Double-Volute ใบพัด Double-Suction และท่อดูดด้านข้างตามบทที่ 7 พร้อมจุดตรวจสมดุลแกนในบทที่ 16",
+   "inLanguage": "th-TH",
+   "datePublished": "2026-12-19",
+   "dateModified": "2026-12-19",
+   "author": {
+    "@type": "Person",
+    "name": "ปฏิภาณ สุขเสงี่ยม",
+    "jobTitle": "Product Manager — EPS, Siamraj Public Company Limited",
+    "worksFor": {
+     "@id": "https://www.flowcore-waterpump.com/#organization"
+    }
+   },
+   "publisher": {
+    "@id": "https://www.flowcore-waterpump.com/#organization"
+   },
+   "articleSection": "เลือกปั๊ม & Hydraulics",
+   "keywords": "ออกแบบ Side-Suction Passage และ Double-Suction Impeller เพื่อลด NPSHR และป้องกัน Cavitation อย่างไร",
+   "isPartOf": {
+    "@id": "https://www.flowcore-waterpump.com/guru/#blog"
+   },
+   "audience": {
+    "@type": "Audience",
+    "audienceType": "Thai engineers and maintenance technicians",
+    "geographicArea": {
+     "@type": "Country",
+     "name": "Thailand"
+    }
+   },
+   "about": [
+    {
+     "@type": "Thing",
+     "name": "Centrifugal pump"
+    },
+    {
+     "@type": "Thing",
+     "name": "Net positive suction head"
+    }
+   ],
+   "image": [
+    "https://www.flowcore-waterpump.com/guru/img/double-suction-side-suction-design.jpg"
+   ],
+   "@id": "https://www.flowcore-waterpump.com/guru/double-suction-side-suction-design.html#article",
+   "url": "https://www.flowcore-waterpump.com/guru/double-suction-side-suction-design.html",
+   "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://www.flowcore-waterpump.com/guru/double-suction-side-suction-design.html"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "inLanguage": "th-TH",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "ค่า Specific Speed (Ns) ของปั๊ม Double-Suction ต้องคำนวณอย่างไร",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "ให้ใช้อัตราการไหลรวมทั้งหมด (Full Capacity ในหน่วย GPM) ในการคำนวณค่า Ns และห้ามนำค่า Ns ที่คำนวณได้ไปหารด้วย √(2) เพราะจะทำให้ได้ตัวประกอบการออกแบบที่ผิดพลาดและนำไปสู่ผลการทดสอบที่ไม่พึงประสงค์ ส่วนการพิจารณาฝั่งทางดูดและการคำนวณค่า Suction Specific Speed (Nss) ให้แบ่งอัตราการไหลขาเข้าและพื้นที่ตาใบพัดออกเป็นครึ่งหนึ่ง (Q/2) สำหรับแต่ละด้านของแนวศูนย์กลางใบพัด"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "ใบพัด Double-Suction ควรออกแบบและเลือกจำนวนครีบอย่างไร",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "ให้มองโครงสร้าง Double-Suction Impeller เสมือนใบพัด Single-Suction 2 ชุดวางประกบหลังชนกัน (Back-to-Back) และใช้วิธีคำนวณเส้นผ่านศูนย์กลาง ความกว้างทางออก จำนวนครีบ และมุมครีบเช่นเดียวกับการออกแบบใบพัด Single-Suction การแบ่งทางเข้าเป็น 2 ด้านทำให้พื้นที่ตาใบพัดรวมใหญ่ขึ้นและความเร็วของเหลวขาเข้าลดลง ซึ่งช่วยลดค่า NPSHR ลงได้อย่างมีนัยสำคัญ นอกจากนี้ในเรือนปั๊มแบบ Double-Volute ต้องยึดหลักความสมมาตรของใบพัดและหลีกเลี่ยงการใช้จำนวนครีบใบพัดที่เป็นเลขคู่"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Splitter หรือ Baffle ในห้องดูดด้านข้างต้องติดตั้งทำมุมเท่าใด และมีหน้าที่อย่างไร",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "ต้องหมุน Splitter ทำมุม 30° ถึง 45° จากแนวศูนย์กลางท่อดูด (Suction Centerline) ไปในทิศทางเดียวกับการหมุนของปั๊ม เพื่อเหนี่ยวนำให้ของเหลวมีการหมุนล่วงหน้า (Prerotation) ในระดับที่เหมาะสม Splitter ทำหน้าที่กำหนดตำแหน่งหน้าตัดแนวรัศมีที่ไม่มีการไหล (Radial Section of Zero Flow) และจากจุดนี้พื้นที่หน้าตัดของช่องทางการไหลจะค่อยๆ ขยายใหญ่ขึ้นอย่างต่อเนื่องทั้งสองทิศทางที่แยกออกจากตัว Splitter"
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://www.flowcore-waterpump.com/index.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Pump Guru — ออกแบบ Side-Suction Passage ปั๊ม Double-Suction ให้ NPSHR ต่ำ รับ 700–1,000 GPM",
+     "item": "https://www.flowcore-waterpump.com/guru/double-suction-side-suction-design.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<!-- ai-layer:end -->
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="../index.html"><img src="../flowcore-logo.png" alt="FlowCore"></a>
+    <nav class="nav-links">
+      <a href="../index.html#products">ผลิตภัณฑ์</a>
+      <a href="../selector.html">โปรแกรมเลือกปั๊ม</a>
+      <a href="../tdh.html">คำนวณ TDH</a>
+      <a href="index.html">Pump Guru</a>
+      <a href="calculators.html">เครื่องมือคำนวณ</a>
+      <a href="../index.html#contact">ติดต่อ</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-ghost" href="../index.html#contact">ขอใบเสนอราคา</a>
+      <a class="btn btn-primary" href="../selector.html">เลือกปั๊ม</a>
+    </div>
+  </div>
+</header>
+
+<div class="art-hero"><div class="wrap">
+<div class="crumb"><a href="../index.html">หน้าแรก</a> › <a href="index.html">Pump Guru</a> › <a href="index.html#c-sizing">เลือกปั๊ม &amp; Hydraulics</a></div>
+<span class="eyebrow" style="margin-top:18px">เลือกปั๊ม &amp; Hydraulics</span>
+<h1>ออกแบบ Side-Suction Passage ปั๊ม Double-Suction ให้ NPSHR ต่ำ รับ 700–1,000 GPM</h1>
+<div class="art-meta">
+<span class="pill">เลือกปั๊ม &amp; Hydraulics</span>
+<span>อ่านประมาณ 26 นาที</span>
+<span>โดย ปฏิภาณ สุขเสงี่ยม</span>
+<span>ปรับปรุง 2026-12-19</span>
+</div>
+</div></div>
+
+<div class="wrap art-wrap">
+<article class="prose">
+<p>ปั๊มหอยโข่งแบบดูดสองทางชั้นเดียว (Double-Suction Single-Stage Pump) เป็นหนึ่งในเครื่องจักรกลของไหลที่ถูกใช้งานอย่างแพร่หลายที่สุดในภาคอุตสาหกรรม ครอบคลุมตั้งแต่งานระบบอาคารทั่วไป (Light Duty Building Trade Pumps) ไปจนถึงปั๊มอัดฉีดในระบบท่อส่งขนาดใหญ่ (Heavy Duty Pipeline Injection Pumps) ความนิยมดังกล่าวเกิดจากโครงสร้างที่เรียบง่ายและต้นทุนเริ่มต้นที่ค่อนข้างต่ำ ควบคู่กับสมรรถนะทางไฮดรอลิกที่โดดเด่นเมื่อทำงานที่อัตราการไหลสูงกว่าช่วง 700–1,000 GPM อย่างไรก็ตาม จุดอ่อนสำคัญที่มักทำให้ปั๊มประเภทนี้เกิดปัญหาในภาคสนามคือการออกแบบทางเดินของเหลวจากหน้าแปลนท่อดูดไปยังตาใบพัด (Side-Suction Passage) ซึ่งมักถูกลดทอนความสำคัญลงด้วยเหตุผลด้านต้นทุนการผลิต เอกสารฉบับนี้เรียบเรียงหลักการออกแบบเรือนปั๊ม ใบพัด และขั้นตอนการวางเลย์เอาต์ท่อดูดด้านข้างอย่างเป็นระบบตามแนวทางในบทที่ 7 ของหนังสือ <em>Centrifugal Pumps: Design and Application (2nd Edition)</em> เพื่อเป็นกรอบอ้างอิงสำหรับการออกแบบให้ได้ค่า NPSHR ต่ำที่สุดและเดินเครื่องได้อย่างเสถียร</p>
+<hr>
+<h2 id="h-1-หลักการพื้นฐานและความได้เปรียบทางไฮดรอลิกของ-double-suctio">1. หลักการพื้นฐานและความได้เปรียบทางไฮดรอลิกของ Double-Suction Pump</h2>
+<p>เหตุผลเชิงวิศวกรรมที่ทำให้ปั๊มแบบ Double-Suction สามารถรองรับสภาวะการทำงานที่หนักหน่วงได้ดีกว่าปั๊มแบบ Single-Suction อยู่ที่การออกแบบสมดุลของแรงทั้งสองแกนและการจัดการความเร็วขาเข้า ปั๊ม Double-Suction สมัยใหม่ทั้งหมดถูกออกแบบให้ใช้เรือนปั๊มแบบ <strong>Double-Volute Casing</strong> เพื่อรักษาสมดุลของแรงในแนวรัศมี (Hydraulic Radial Balance) ตลอดช่วงการทำงานของกราฟ Head-Capacity และเมื่อใช้ร่วมกับใบพัดแบบ Double-Suction ตัวปั๊มจะอยู่ในสภาวะสมดุลในแนวแกน (Axial Balance) ตามทฤษฎี</p>
+<blockquote>ในทางปฏิบัติ แม้ใบพัด Double-Suction จะมีความสมมาตรทางเรขาคณิตจนไม่จำเป็นต้องใช้ตลับลูกปืนกันรุนในเชิงทฤษฎี แต่ความคลาดเคลื่อนเล็กน้อยจากการหล่อหรือการประกอบเชิงกลยังคงก่อให้เกิดความไม่สมดุลในแนวแกนได้ ดังนั้นผู้ผลิตจึงยังคงติดตั้งตลับลูกปืนกันรุนขนาดเล็กไว้เสมอ และหากความสมมาตรถูกละเมิดจากการเยื้องศูนย์ใบพัดออกจากกึ่งกลาง Volute ความดันเหนือแหวนกันสึกทั้งสองด้านจะไม่เท่ากัน ส่งผลให้เกิดแรงรุนในแนวแกนสูงขึ้นแปรผันตรงกับระยะเยื้องศูนย์นั้น (ตามรายละเอียดในบทที่ 16)</blockquote>
+<p>ในสภาพการใช้งานจริง ปั๊ม Double-Suction มักต้องเผชิญกับเงื่อนไขที่ท้าทาย เช่น การทำงานภายใต้สภาวะ Suction Lift การเดินเครื่องแบบเปิดสุดโดยไม่มีวาล์วหรี่ด้านจ่าย (Wide Open without Discharge Valve) การรองรับอัตราการไหลที่แปรผัน รวมถึงการสูบของเหลวที่มีก๊าซหรืออากาศปนเปื้อน (Entrained Air) โดยยังคงต้องเดินเครื่องได้อย่างเงียบเชียบและปราศจากโพรงอากาศ (Cavitation) ด้วยเหตุนี้ การออกแบบทางดูดจึงไม่อาจละเลยรายละเอียดทางไฮดรอลิกหรือลดทอนความประณีตเพื่อประหยัดต้นทุนได้ ซึ่งหลักการสมดุลเหล่านี้จะถูกนำไปต่อยอดโดยตรงในการกำหนดมิติของเรือนปั๊มและใบพัดในขั้นตอนถัดไป</p>
+<hr>
+<h2 id="h-2-โครงสร้าง-pump-casing-และหลักการออกแบบ-double-suction-impe">2. โครงสร้าง Pump Casing และหลักการออกแบบ Double-Suction Impeller</h2>
+<p>การออกแบบชิ้นส่วนหลักของปั๊ม Double-Suction อาศัยรากฐานการคำนวณเดียวกับปั๊ม Single-Suction แต่มีกฎเกณฑ์เฉพาะด้านการแบ่งอัตราการไหลและการประเมินค่าความเร็วจำเพาะที่ต้องแยกแยะอย่างชัดเจน เพื่อป้องกันความคลาดเคลื่อนในการทดสอบสมรรถนะ</p>
+<h3>2.1 การออกแบบ Pump Casing และกฎ Specific Speed (<code>Ns</code>)</h3>
+<p>เรือนปั๊มแบบ Double-Suction Double-Volute ถูกออกแบบด้วยวิธีการเดียวกับเรือนปั๊มแบบ Single-Suction ตามหลักการในบทที่ 5 โดยประเด็นสำคัญที่สุดที่นักออกแบบต้องระมัดระวังคือการใช้ค่าความเร็วจำเพาะของปั๊ม (<strong>Specific Speed, <code>Ns</code></strong>) ซึ่งต้องใช้ค่าเดียวกับปั๊ม Single-Suction</p>
+<ul><li><strong>กฎการคำนวณ <code>Ns</code> ของปั๊ม</strong>: ให้ใช้อัตราการไหลรวมทั้งหมด (Full Capacity ในหน่วย GPM) ในการคำนวณค่า <code>Ns</code> <strong>ห้ามนำค่า <code>Ns</code> ที่คำนวณได้ไปหารด้วย <code>√(2)</code></strong> เนื่องจากประสบการณ์ชี้ชัดว่าการหารด้วย <code>√(2)</code> จะให้ตัวประกอบการออกแบบที่ผิดพลาดและนำไปสู่ผลการทดสอบที่ไม่พึงประสงค์</li><li><strong>กฎการคำนวณฝั่งทางดูดและ <code>Nss</code></strong>: ในทางกลับกัน เมื่อพิจารณาฝั่งทางดูดของใบพัดและการคำนวณค่า Suction Specific Speed (<code>Nss</code>) ให้แบ่งอัตราการไหลขาเข้า (Inlet Flow) และพื้นที่ตาใบพัด (Eye Area) ออกเป็นครึ่งหนึ่ง (<code>Q/2</code>) สำหรับแต่ละด้านของแนวศูนย์กลางใบพัด (ตามหลักเกณฑ์ในบทที่ 2 และบทที่ 3)</li></ul>
+<h3>2.2 การออกแบบ Double-Suction Impeller แบบ Back-to-Back</h3>
+<p>วิธีคำนวณเส้นผ่านศูนย์กลางใบพัด ความกว้างทางออก (<code>b2</code>) จำนวนครีบ (Vanes) และมุมครีบของใบพัด Double-Suction ใช้วิธีเดียวกับการออกแบบใบพัด Single-Suction ในบทที่ 3 ทุกประการ โดยให้มองโครงสร้างของ Double-Suction Impeller เสมือนเป็น <strong>ใบพัด Single-Suction สองชุดวางประกบหลังชนกัน (Back-to-Back)</strong></p>
+<p>การแบ่งทางเข้าเป็นสองด้านส่งผลให้พื้นที่ตาใบพัดรวมมีขนาดใหญ่ขึ้นและความเร็วของเหลวขาเข้าลดลง ซึ่งเป็นกลไกหลักที่ช่วยลดค่า NPSHR ลงได้อย่างมีนัยสำคัญ นอกจากนี้ ในการออกแบบใบพัดเพื่อใช้งานร่วมกับเรือนปั๊มแบบ Double-Volute นักออกแบบต้องยึดหลักความสมมาตรของใบพัดเทียบกับแนวกึ่งกลางเพื่อลดแรงกระทำทั้งแนวแกนและแนวรัศมี รวมถึง <strong>หลีกเลี่ยงการใช้จำนวนครีบใบพัดที่เป็นเลขคู่</strong> ในเรือนปั๊มแบบ Double-Volute (ตามข้อแนะนำในบทที่ 3) เมื่อได้โครงสร้างใบพัดและเรือน Volute แล้ว องค์ประกอบถัดไปที่กำหนดความสำเร็จของปั๊มคือการจัดวางเรือนทางดูดด้านข้างเพื่อส่งของเหลวเข้าสู่ตาใบพัดทั้งสองฝั่งอย่างสม่ำเสมอ</p>
+<hr>
+<h2 id="h-3-การจัดวาง-side-suction-prerotation-และเกณฑ์-area-progressi">3. การจัดวาง Side-Suction, Prerotation และเกณฑ์ Area Progression</h2>
+<p>เนื่องจากแนวโน้มในอุตสาหกรรมปัจจุบันมุ่งลดค่า NPSHA ของระบบลง การควบคุมรูปทรงเรขาคณิตของทางดูดด้านข้าง (Side Suction) จากหน้าแปลนท่อดูดไปจนถึงตาใบพัดจึงเป็นหัวใจสำคัญของการรักษาสมรรถนะด้าน Cavitation</p>
+<h3>3.1 บทบาทของ Baffle (Splitter) และการสร้าง Prerotation</h3>
+<p>จากประสบการณ์การออกแบบทางดูดด้านข้าง พบว่าการเหนี่ยวนำให้ของเหลวที่ไหลเข้ามามีการหมุนล่วงหน้า (<strong>Prerotation</strong>) ในระดับที่เหมาะสมเป็นสิ่งที่พึงประสงค์ เพื่อให้บรรลุสภาวะดังกล่าว ผู้ออกแบบต้องติดตั้งแผ่นกั้นหรือตัวแบ่งการไหล (<strong>Baffle หรือ Splitter</strong>) ภายในห้องดูด</p>
+<ul><li><strong>มุมติดตั้ง Splitter</strong>: ต้องหมุน Splitter ทำมุม <strong><code>30°</code> ถึง <code>45°</code></strong> จากแนวศูนย์กลางท่อดูด (Suction Centerline) ไปในทิศทางเดียวกับการหมุนของปั๊ม</li><li><strong>หน้าที่ทางไฮดรอลิก</strong>: Splitter ทำหน้าที่กำหนดตำแหน่งหน้าตัดแนวรัศมีที่ไม่มีการไหล (Radial Section of Zero Flow) จากจุดนี้ พื้นที่หน้าตัดของช่องทางการไหลจะค่อยๆ ขยายใหญ่ขึ้นอย่างต่อเนื่องทั้งสองทิศทางที่แยกออกจากตัว Splitter</li></ul>
+<h3>3.2 ข้อมูลตั้งต้นและเกณฑ์สัดส่วนทางเรขาคณิต (Tables 7-1, 7-2 และ Figure 7-4)</h3>
+<p>ก่อนเริ่มวางเลย์เอาต์ของ Side Suction ที่เยื้องออกไปด้านข้าง ผู้ออกแบบจำเป็นต้องเตรียมแบบและข้อมูลพื้นฐานให้ครบทั้ง 4 รายการ ได้แก่ (1) แบบเลย์เอาต์ของ Volute (2) แบบเลย์เอาต์ของ Impeller (3) ขนาดเส้นผ่านศูนย์กลางเพลาหรือปลอกเพลา (Sleeve) บริเวณใบพัด และ (4) ขนาดของท่อดูด (Suction Nozzle Size)</p>
+<p>กระบวนการวางเลย์เอาต์แบ่งออกเป็น 2 ระยะหลัก ระยะแรกคือการร่างภาพด้านข้าง (End View) และภาพตัดขวางตามแนวแกน (Profile) โดยอ้างอิงสัดส่วนเชิงเส้นจากเส้นผ่านศูนย์กลางตาใบพัด (<code>D1</code>) และสัดส่วนพื้นที่หน้าตัดเทียบกับหน้าตัด A-B ดังสรุปในตารางต่อไปนี้</p>
+<div class="tblwrap"><table><thead><tr><th>หน้าตัด (Section)</th><th>ระยะเชิงเส้นโดยประมาณ (Table 7-1)</th><th>พื้นที่หน้าตัดตั้งฉากกับการไหล (Table 7-2)</th></tr></thead><tbody><tr><td>Section 1</td><td><code>D1 × 0.84</code></td><td>—</td></tr><tr><td>Section 2</td><td><code>D1 × 0.90</code></td><td>—</td></tr><tr><td>Section 3</td><td><code>D1 × 0.95</code></td><td><code>0.125 × (Area at A-B)</code></td></tr><tr><td>Section 4</td><td><code>D1 × 1.06</code></td><td><code>0.25 × (Area at A-B)</code></td></tr><tr><td>Section 5</td><td><code>D1 × 1.17</code></td><td><code>0.375 × (Area at A-B)</code></td></tr><tr><td>Section 6</td><td><code>D1 × 1.30</code></td><td><code>0.50 × (Area at A-B)</code></td></tr><tr><td>Section 7</td><td><code>D1 × 1.65</code></td><td>—</td></tr><tr><td>Section A-B</td><td><code>D1 × 1.8 ถึง 2.0</code></td><td>พื้นที่อ้างอิงหลัก (ดูเกณฑ์ Area Progression)</td></tr></tbody></table></div>
+<p>นอกเหนือจากสัดส่วนของหน้าตัดย่อยรอบตาใบพัดแล้ว การไล่ระดับพื้นที่หน้าตัดทั้งหมดจากหน้าแปลนท่อดูดไปยังตาใบพัด (<strong>Area Progression</strong>) ต้องเป็นไปตามกรอบมาตรฐานใน Figure 7-4 เพื่อให้สามารถใช้ใบพัดที่มีค่า Suction Specific Speed แตกต่างกันร่วมกับเรือนทางดูดชุดเดียวกันได้ โดยกำหนดค่าดัชนีพื้นที่เทียบกับตาใบพัดเป็น 100 ดังนี้</p>
+<div class="tblwrap"><table><thead><tr><th>ตำแหน่ง (Location)</th><th>ดัชนีพื้นที่หน้าตัด (Area Index)</th><th>ลักษณะการเปลี่ยนแปลงของกระแสไหล</th></tr></thead><tbody><tr><td>หน้าแปลนท่อดูด (Suction Flange)</td><td>132 ถึง 169</td><td>พื้นที่ใหญ่ที่สุด ความเร็วต่ำสุด</td></tr><tr><td>หน้าตัด A-B (Section A-B)</td><td>120 ถึง 140</td><td>พื้นที่ลดลงอย่างค่อยเป็นค่อยไป</td></tr><tr><td>ตาใบพัด (Impeller Eye)</td><td>100 (ค่าฐาน)</td><td>พื้นที่แคบลง ความเร็วเพิ่มขึ้นอย่างสม่ำเสมอ</td></tr></tbody></table></div>
+<p>หลักการสำคัญของ Area Progression ตามที่อธิบายเสริมในบทที่ 8 คือ ท่อดูดที่ออกแบบมาดีต้องมีพื้นที่หน้าตัดลดลงอย่างนุ่มนวลจากหน้าแปลนไปยังตาใบพัด เพื่อให้ความเร็วของเหลวเพิ่มขึ้นอย่างต่อเนื่องโดยไม่เกิดการแยกตัวของกระแสไหล (Flow Separation) หรือความปั่นป่วน (Turbulence) นอกจากนี้ อัตราส่วนพื้นที่หน้าตัดจริงที่ <strong>Section A-B</strong> ยังถูกนำไปใช้เป็นเกณฑ์หลักในการประมาณค่าสัมประสิทธิ์การสูญเสีย <code>K1</code> สำหรับการทำนายค่า NPSHR อีกด้วย เมื่อทราบเกณฑ์สัดส่วนทั้งหมดนี้แล้ว ขั้นตอนต่อไปคือการถ่ายทอดตัวเลขเหล่านั้นลงสู่แบบเขียนทางวิศวกรรม</p>
+<hr>
+<h2 id="h-4-ขั้นตอนการเขียนแบบ-suction-nozzle-layout-end-view-และ-prof">4. ขั้นตอนการเขียนแบบ Suction Nozzle Layout (End View และ Profile)</h2>
+<p>เมื่อกำหนดกรอบสัดส่วนเบื้องต้นแล้ว ผู้ออกแบบต้องดำเนินการเขียนแบบร่าง End View และ Profile ควบคู่กัน จากนั้นจึงตรวจสอบพื้นที่จริงและตำแหน่งหน้าแปลนเพื่อจัดทำแบบสุดท้าย</p>
+<h3>4.1 การเขียนแบบ Suction Layout — End View (8 ขั้นตอน)</h3>
+<p>การเขียนแบบด้าน End View (อ้างอิงตามแนวทาง Figure 7-2) มุ่งกำหนดแนวเส้นทางการไหลในระนาบตั้งฉากกับเพลาและระยะวางหน้าแปลนท่อดูด โดยมีลำดับขั้นตอนดังนี้</p>
+<ol><li>เขียนวงกลมขนาดเส้นผ่านศูนย์กลางตาใบพัด <code>D1</code> โดยมีจุดศูนย์กลางที่จุด <code>O</code></li><li>กำหนดตำแหน่งของหน้าตัด Section 1 ถึง Section 7 รอบวงกลมตามระยะจาก Table 7-1</li><li>กำหนดตำแหน่งหน้าตัด A-B ให้ตั้งฉากกับทิศทางการไหล ที่ระยะห่างประมาณ <code>Ds</code> จากจุด <code>O</code> และใช้ความยาวของ A-B ตาม Table 7-1</li><li>กำหนดพิกัดตำแหน่งหน้าแปลน <code>L</code> และ <code>S</code> พร้อมทำเครื่องหมายขนาดเส้นผ่านศูนย์กลางท่อดูด โดยระยะ <code>L</code> ควรมียาวเพียงพอสำหรับการไล่ระดับพื้นที่หน้าตัด (Area Progression) อย่างนุ่มนวลและมีระยะเผื่อด้านหลังสลักเกลียวหน้าแปลน (Flange Bolting) ซึ่งเป็นจุดวิกฤตในปั๊มแบบ Horizontally Split ที่สลักเกลียวท่อดูดอาจชนกับหน้าแปลนรอยต่อกลางเรือนปั๊ม (Parting Flange) ได้</li><li>ลากเส้นเชื่อมต่อจุดทั้งหมดด้วยมือเปล่า (Freehand) ให้เป็นแนวโค้งต่อเนื่อง</li><li>กำหนดตำแหน่งหน้าตัด C-D ณ ตำแหน่งที่เหมาะสมระหว่างหน้าตัด A-B และหน้าแปลนท่อดูด</li><li>วางแนวเส้นโลหะของเรือน Volute (Volute Metal Line)</li><li>ลากเส้นคอร์ด (Chords) <code>P1, P2,</code> และ <code>P3</code> ไปยังจุดกึ่งกลางของหน้าตัด A-B, C-D และหน้าแปลนท่อดูดตามลำดับ</li></ol>
+<h3>4.2 การเขียนแบบ Suction Layout — Profile และหน้าตัด (13 ขั้นตอน)</h3>
+<p>ภาพ Profile (อ้างอิงตามแนวทาง Figure 7-3) ทำหน้าที่ตรวจสอบการขวางทางไหลของเรือน Volute และสร้างรูปทรงหน้าตัดจริงในแบบ 3 มิติ (Surface of Revolution) เพื่อนำไปคำนวณพื้นที่หน้าตัด</p>
+<ol><li>วางรูปทรงของใบพัด (Impeller Shape) รวมถึงเพลาและปลอกเพลา (Shaft and Sleeve)</li><li>วางรูปทรงและแนวเส้นโลหะของ Volute ณ จุดตัดของคอร์ด <code>P3</code></li><li>เขียนรูปทรง Volute ด้วยเส้นประ ณ ตำแหน่ง <code>X</code> เพื่อสังเกตสภาวะการกีดขวางทางไหลสูงสุด (Maximum Blockage)</li><li>ลากแนวเส้นโลหะให้โค้งอ้อมส่วนของ Volute เข้าสู่ตาใบพัด โดยยังคงรักษาความหนาโลหะขั้นต่ำ (Minimum Metal Thickness) ไว้ได้</li><li>ถ่ายระยะความยาวคอร์ด <code>P1, P2,</code> และ <code>P3</code> มาวางลงบนแบบ Profile</li><li>กำหนดตำแหน่งและขนาดเส้นผ่านศูนย์กลางของท่อดูด</li><li>ประมาณความกว้างของแนว <code>A'-B'</code> และ <code>C'-D'</code> ให้สอดคล้องกับเกณฑ์ Area Progression จาก Figure 7-4</li><li>เชื่อมต่อจุดขอบผนังด้านนอกด้วยเส้นโค้งที่กว้างและนุ่มนวลเข้าสู่ตาใบพัด</li><li>วางตำแหน่งของ Section 1 ถึง Section 7 ลงในแบบ Profile</li><li>พัฒนาหน้าตัด A-B และ C-D ในลักษณะพื้นผิวจากการหมุน (Surfaces of Revolution ตาม Figure 7-5) โดยแบ่งหน้าตัดออกเป็นช่วงย่อย (เช่น <code>PA</code> และ <code>PB</code>) ถ่ายระยะคอร์ดเหล่านี้จาก End View มายัง Profile แล้ววัดระยะ <code>P'-A'</code> และ <code>P'-B'</code> เพื่อนำไปสร้างรูปหน้าตัดจริง</li><li>ทำซ้ำขั้นตอนที่ 10 สำหรับหน้าตัด C-D และหน้าตัดอื่นใดที่จำเป็นต้องตรวจสอบ</li><li>ปิดขอบรูปหน้าตัดด้วยรัศมีโค้ง (Radii) ที่เหมาะสม โดยต้องเผื่อรัศมีให้กว้างพอสำหรับความสามารถในการหล่อ (Castability) และมีการเปลี่ยนผ่านหน้าตัดที่ราบรื่นในมุมมอง End View</li><li>ตรวจสอบค่าพื้นที่หน้าตัดทั้งหมด และปรับแก้แบบ End View และ/หรือ Profile หากจำเป็น เพื่อให้เป็นไปตามเกณฑ์ Area Progression ใน Figure 7-4</li></ol>
+<h3>4.3 ตัวอย่างการคำนวณหน้าตัดทางดูด (Worked Example)</h3>
+<p>เพื่อแสดงให้เห็นการประยุกต์ใช้สัดส่วนใน Table 7-2 และ Figure 7-4 ในทางปฏิบัติ บทที่ 7 ได้ยกตัวอย่างการออกแบบปั๊ม Double-Suction ที่มีขนาดตาใบพัด <code>D1 = 5.5 in.</code>, ขนาดเพลา <code>= 3 in.</code>, และท่อดูดขนาด <code>8 in.</code> ซึ่งมีค่าพื้นที่หน้าตัดในแต่ละตำแหน่งดังนี้</p>
+<div class="tblwrap"><table><thead><tr><th>ตำแหน่ง / หน้าตัด</th><th>พื้นที่หน้าตัด (<code>in.^2</code>)</th><th>สัดส่วนอ้างอิงเทียบกับเกณฑ์</th></tr></thead><tbody><tr><td>ตาใบพัดรวม (Total Eye Area)</td><td><code>32 in.^2</code></td><td>ค่าฐาน (<code>100%</code>)</td></tr><tr><td>หน้าตัด A-B (Area at A-B)</td><td><code>39 in.^2</code></td><td><code>121.9%</code> ของตาใบพัด (อยู่ในช่วง <code>120--140%</code>)</td></tr><tr><td>หน้าแปลนท่อดูด <code>8 in.</code> (Suction Nozzle)</td><td><code>50 in.^2</code></td><td><code>156.25%</code> ของตาใบพัด (อยู่ในช่วง <code>132--169%</code>)</td></tr><tr><td>Section #6</td><td><code>19.5 in.^2</code></td><td><code>0.5 × 39 in.^2</code></td></tr><tr><td>Section #5</td><td><code>14.6 in.^2</code></td><td><code>0.375 × 39 in.^2</code></td></tr><tr><td>Section #4</td><td><code>9.75 in.^2</code></td><td><code>0.25 × 39 in.^2</code></td></tr><tr><td>Section #3</td><td><code>4.9 in.^2</code></td><td><code>0.125 × 39 in.^2</code></td></tr></tbody></table></div>
+<p>จากตัวอย่างข้างต้น จะเห็นได้ว่าพื้นที่หน้าตัดลดลงอย่างต่อเนื่องจาก <code>50 in.^2</code> ที่หน้าแปลนท่อดูด มาเป็น <code>39 in.^2</code> ที่หน้าตัด A-B ก่อนเข้าสู่ตาใบพัดรวม <code>32 in.^2</code> และพื้นที่ย่อยรอบตาใบพัดตั้งแต่ Section #6 จนถึง #3 ลดลงเป็นลำดับเชิงเส้นอย่างแม่นยำตามสัดส่วนของพื้นที่ A-B ผลลัพธ์จากเลย์เอาต์ที่แม่นยำนี้เองที่ทำให้ปั๊ม Double-Suction สามารถขยายขีดความสามารถไปสู่การใช้งานอุตสาหกรรมขั้นสูงได้หลากหลายรูปแบบ</p>
+<hr>
+<h2 id="h-5-ความได้เปรียบด้าน-npshr-การประยุกต์ใช้งาน-และข้อควรระวังภา">5. ความได้เปรียบด้าน NPSHR, การประยุกต์ใช้งาน และข้อควรระวังภาคสนาม</h2>
+<p>การผสมผสานระหว่างเรือนปั๊ม Double-Suction ที่ออกแบบทางดูดอย่างถูกต้องกับใบพัดแบบ Double-Suction มอบข้อได้เปรียบเชิงโครงสร้างที่สำคัญเหนือปั๊ม Single-Suction ซึ่งเปิดโอกาสให้นำไปประยุกต์ใช้ในงานวิศวกรรมเฉพาะทางหลากหลายรูปแบบ</p>
+<h3>5.1 การลดค่า NPSHR และรูปแบบปั๊มที่ประยุกต์ใช้ Double-Suction</h3>
+<p>ปั๊ม Double-Suction มีความได้เปรียบด้าน NPSH โดยธรรมชาติเหนือกว่าปั๊ม Single-Suction โดยทั่วไปสามารถ <strong>ลดค่า NPSHR ลงได้ถึง 40% ถึง 50%</strong> คุณสมบัตินี้ทำให้แนวคิด Double-Suction ไม่ได้จำกัดอยู่เพียงปั๊มชั้นเดียวแบบ Horizontally Split เท่านั้น แต่ยังถูกนำไปประยุกต์ใช้ในปั๊มหอยโข่งประเภทอื่นอีก 6 รูปแบบหลัก ได้แก่</p>
+<ol><li><strong>ปั๊มชั้นเดียวแบบ Vertically Split Casing</strong>: เหมาะสำหรับงานอุณหภูมิสูงและความดันปานกลาง</li><li><strong>ใบพัดขั้นแรก (First Stage) ในปั๊ม Multi-Stage แบบ Horizontally Split Double-Volute</strong>: ใช้เมื่อระบบมีค่า NPSHA ต่ำ</li><li><strong>ใบพัดขั้นแรกในปั๊ม Multi-Stage แบบ Barrel-Type (Double-Case)</strong>: รองรับความดันสูงมากและอุณหภูมิสูงถึง <code>800 °F</code></li><li><strong>ปั๊มกระบวนการผลิตแบบ Overhung API Process Single-Stage</strong>: เพื่อลดความต้องการ NPSH ในกระบวนการกลั่นและเคมี</li><li><strong>ปั๊มแนวตั้งแบบ Can-Type (Vertical Pumps)</strong>: ใช้เป็นแบบชั้นเดียวหรือขั้นแรกของปั๊มหลายชั้น เพื่อช่วยลดความยาวของถังครอบ (Can Length)</li><li><strong>ปั๊มเสริมแรงดันแบบ Vertical In-Line Booster Pumps</strong>: สำหรับระบบท่อส่งที่ต้องการความประหยัดพื้นที่ติดตั้ง</li></ol>
+<h3>5.2 การปรับปรุงทางดูดด้วย Plate Inserts และการจัดวางท่อดูด (Suction Piping)</h3>
+<p>แม้การออกแบบเรือนหล่อทางดูดในโรงงานจะทำตามเกณฑ์ข้างต้นแล้ว แต่ในงานปรับปรุงสมรรถนะหรือการติดตั้งจริงยังมีปัจจัยเสริมที่ส่งผลต่อค่า NPSHR โดยตรงตามที่ระบุไว้ในบทที่ 8:</p>
+<ul><li><strong>การใช้ Plate Inserts ในท่อดูด Double-Suction</strong>: สำหรับเรือนปั๊มเดิมที่มีการไหลแยกตัวหรือปั่นป่วนในห้องดูด สามารถติดตั้งแผ่นแทรก (Plate Inserts) เพื่อปรับแนวการไหล (อ้างอิง Figures 8-13 ถึง 8-17) ซึ่งช่วยลด Flow Separation เพิ่มเสถียรภาพการไหล ทำให้ความเร็วเพิ่มขึ้นอย่างต่อเนื่อง และลดความปั่นป่วน ส่งผลให้ค่า NPSHR ดีขึ้นอย่างเห็นได้ชัด</li><li><strong>การจัดวางท่อดูด (Suction Piping)</strong>: ใบพัดขั้นแรกแบบ Double-Suction มีความอ่อนไหวสูงต่อการไหลเข้าที่ไม่สม่ำเสมอ หากจำเป็นต้องติดตั้งข้องอ (Elbows) ใกล้กับตัวปั๊ม ต้องจัดวางทิศทางของข้องอให้แบ่งการไหลเข้าสู่ตาใบพัดทั้งสองข้างอย่างเท่าเทียมกัน <strong>ห้ามติดตั้งข้องอในแนวขนานกับเพลาปั๊มก่อนเข้าตัวปั๊มโดยตรง</strong> เพราะจะเหนี่ยวนำให้เกิดการไหลแบบหมุนวน (Spiral Flow) และการกระจายตัวของของเหลวเข้าสู่ตาใบพัดทั้งสองข้างไม่เท่ากัน ซึ่งนำไปสู่การสั่นสะเทือนรุนแรง แรงรุนในแนวแกนสูง เสียงดัง และความเสียหายจาก Cavitation ในที่สุด</li></ul>
+<h2 id="h-ภาพอธิบาย-12-หน้า">ภาพอธิบาย 12 หน้า</h2>
+<p>ภาพชุดนี้สรุปเนื้อหาบทความ «ออกแบบ Side-Suction Passage ปั๊ม Double-Suction ให้ NPSHR ต่ำ รับ 700–» ทีละหน้า — เปิดดูประกอบกับตัวเลขในตารางด้านบนได้เลย</p>
+<figure class="fig"><img src="img/double-suction-side-suction-design/p01.jpg" alt="ภาพอธิบายหน้า 1: ออกแบบ Side-Suction Passage ปั๊ม Double-Suction ให้ NPSHR ต่ำ รับ 700–" loading="lazy"><figcaption>ภาพอธิบายหน้า 1: ออกแบบ Side-Suction Passage ปั๊ม Double-Suction ให้ NPSHR ต่ำ รับ 700–</figcaption></figure>
+<figure class="fig"><img src="img/double-suction-side-suction-design/p02.jpg" alt="ภาพอธิบายหน้า 2: ออกแบบ Side-Suction Passage ปั๊ม Double-Suction ให้ NPSHR ต่ำ รับ 700–" loading="lazy"><figcaption>ภาพอธิบายหน้า 2: ออกแบบ Side-Suction Passage ปั๊ม Double-Suction ให้ NPSHR ต่ำ รับ 700–</figcaption></figure>
+<figure class="fig"><img src="img/double-suction-side-suction-design/p03.jpg" alt="ภาพอธิบายหน้า 3: ออกแบบ Side-Suction Passage ปั๊ม Double-Suction ให้ NPSHR ต่ำ รับ 700–" loading="lazy"><figcaption>ภาพอธิบายหน้า 3: ออกแบบ Side-Suction Passage ปั๊ม Double-Suction ให้ NPSHR ต่ำ รับ 700–</figcaption></figure>
+<figure class="fig"><img src="img/double-suction-side-suction-design/p04.jpg" alt="ภาพอธิบายหน้า 4: ออกแบบ Side-Suction Passage ปั๊ม Double-Suction ให้ NPSHR ต่ำ รับ 700–" loading="lazy"><figcaption>ภาพอธิบายหน้า 4: ออกแบบ Side-Suction Passage ปั๊ม Double-Suction ให้ NPSHR ต่ำ รับ 700–</figcaption></figure>
+<figure class="fig"><img src="img/double-suction-side-suction-design/p05.jpg" alt="ภาพอธิบายหน้า 5: ออกแบบ Side-Suction Passage ปั๊ม Double-Suction ให้ NPSHR ต่ำ รับ 700–" loading="lazy"><figcaption>ภาพอธิบายหน้า 5: ออกแบบ Side-Suction Passage ปั๊ม Double-Suction ให้ NPSHR ต่ำ รับ 700–</figcaption></figure>
+<figure class="fig"><img src="img/double-suction-side-suction-design/p06.jpg" alt="ภาพอธิบายหน้า 6: ออกแบบ Side-Suction Passage ปั๊ม Double-Suction ให้ NPSHR ต่ำ รับ 700–" loading="lazy"><figcaption>ภาพอธิบายหน้า 6: ออกแบบ Side-Suction Passage ปั๊ม Double-Suction ให้ NPSHR ต่ำ รับ 700–</figcaption></figure>
+<figure class="fig"><img src="img/double-suction-side-suction-design/p07.jpg" alt="ภาพอธิบายหน้า 7: ออกแบบ Side-Suction Passage ปั๊ม Double-Suction ให้ NPSHR ต่ำ รับ 700–" loading="lazy"><figcaption>ภาพอธิบายหน้า 7: ออกแบบ Side-Suction Passage ปั๊ม Double-Suction ให้ NPSHR ต่ำ รับ 700–</figcaption></figure>
+<figure class="fig"><img src="img/double-suction-side-suction-design/p08.jpg" alt="ภาพอธิบายหน้า 8: ออกแบบ Side-Suction Passage ปั๊ม Double-Suction ให้ NPSHR ต่ำ รับ 700–" loading="lazy"><figcaption>ภาพอธิบายหน้า 8: ออกแบบ Side-Suction Passage ปั๊ม Double-Suction ให้ NPSHR ต่ำ รับ 700–</figcaption></figure>
+<figure class="fig"><img src="img/double-suction-side-suction-design/p09.jpg" alt="ภาพอธิบายหน้า 9: ออกแบบ Side-Suction Passage ปั๊ม Double-Suction ให้ NPSHR ต่ำ รับ 700–" loading="lazy"><figcaption>ภาพอธิบายหน้า 9: ออกแบบ Side-Suction Passage ปั๊ม Double-Suction ให้ NPSHR ต่ำ รับ 700–</figcaption></figure>
+<figure class="fig"><img src="img/double-suction-side-suction-design/p10.jpg" alt="ภาพอธิบายหน้า 10: ออกแบบ Side-Suction Passage ปั๊ม Double-Suction ให้ NPSHR ต่ำ รับ 700–" loading="lazy"><figcaption>ภาพอธิบายหน้า 10: ออกแบบ Side-Suction Passage ปั๊ม Double-Suction ให้ NPSHR ต่ำ รับ 700–</figcaption></figure>
+<figure class="fig"><img src="img/double-suction-side-suction-design/p11.jpg" alt="ภาพอธิบายหน้า 11: ออกแบบ Side-Suction Passage ปั๊ม Double-Suction ให้ NPSHR ต่ำ รับ 700–" loading="lazy"><figcaption>ภาพอธิบายหน้า 11: ออกแบบ Side-Suction Passage ปั๊ม Double-Suction ให้ NPSHR ต่ำ รับ 700–</figcaption></figure>
+<figure class="fig"><img src="img/double-suction-side-suction-design/p12.jpg" alt="ภาพอธิบายหน้า 12: ออกแบบ Side-Suction Passage ปั๊ม Double-Suction ให้ NPSHR ต่ำ รับ 700–" loading="lazy"><figcaption>ภาพอธิบายหน้า 12: ออกแบบ Side-Suction Passage ปั๊ม Double-Suction ให้ NPSHR ต่ำ รับ 700–</figcaption></figure>
+<h2 id="h-คำถามที่พบบ่อย">คำถามที่พบบ่อย</h2>
+<h3>ค่า Specific Speed (Ns) ของปั๊ม Double-Suction ต้องคำนวณอย่างไร</h3>
+<p>ให้ใช้อัตราการไหลรวมทั้งหมด (Full Capacity ในหน่วย GPM) ในการคำนวณค่า Ns และห้ามนำค่า Ns ที่คำนวณได้ไปหารด้วย √(2) เพราะจะทำให้ได้ตัวประกอบการออกแบบที่ผิดพลาดและนำไปสู่ผลการทดสอบที่ไม่พึงประสงค์ ส่วนการพิจารณาฝั่งทางดูดและการคำนวณค่า Suction Specific Speed (Nss) ให้แบ่งอัตราการไหลขาเข้าและพื้นที่ตาใบพัดออกเป็นครึ่งหนึ่ง (Q/2) สำหรับแต่ละด้านของแนวศูนย์กลางใบพัด</p>
+<h3>ใบพัด Double-Suction ควรออกแบบและเลือกจำนวนครีบอย่างไร</h3>
+<p>ให้มองโครงสร้าง Double-Suction Impeller เสมือนใบพัด Single-Suction 2 ชุดวางประกบหลังชนกัน (Back-to-Back) และใช้วิธีคำนวณเส้นผ่านศูนย์กลาง ความกว้างทางออก จำนวนครีบ และมุมครีบเช่นเดียวกับการออกแบบใบพัด Single-Suction การแบ่งทางเข้าเป็น 2 ด้านทำให้พื้นที่ตาใบพัดรวมใหญ่ขึ้นและความเร็วของเหลวขาเข้าลดลง ซึ่งช่วยลดค่า NPSHR ลงได้อย่างมีนัยสำคัญ นอกจากนี้ในเรือนปั๊มแบบ Double-Volute ต้องยึดหลักความสมมาตรของใบพัดและหลีกเลี่ยงการใช้จำนวนครีบใบพัดที่เป็นเลขคู่</p>
+<h3>Splitter หรือ Baffle ในห้องดูดด้านข้างต้องติดตั้งทำมุมเท่าใด และมีหน้าที่อย่างไร</h3>
+<p>ต้องหมุน Splitter ทำมุม 30° ถึง 45° จากแนวศูนย์กลางท่อดูด (Suction Centerline) ไปในทิศทางเดียวกับการหมุนของปั๊ม เพื่อเหนี่ยวนำให้ของเหลวมีการหมุนล่วงหน้า (Prerotation) ในระดับที่เหมาะสม Splitter ทำหน้าที่กำหนดตำแหน่งหน้าตัดแนวรัศมีที่ไม่มีการไหล (Radial Section of Zero Flow) และจากจุดนี้พื้นที่หน้าตัดของช่องทางการไหลจะค่อยๆ ขยายใหญ่ขึ้นอย่างต่อเนื่องทั้งสองทิศทางที่แยกออกจากตัว Splitter</p>
+<figure class="poster"><a href="img/double-suction-side-suction-design.jpg" target="_blank" rel="noopener"><img src="img/double-suction-side-suction-design.jpg" alt="โปสเตอร์สรุป: ออกแบบ Side-Suction Passage ปั๊ม Double-Suction ให้ NPSHR ต่ำ รับ 700–1,000 GPM" loading="lazy"></a><figcaption>โปสเตอร์สรุปบทความ — คลิกเพื่อเปิดรูปเต็ม</figcaption></figure>
+<!-- /prose -->
+<div class="authorbox">
+<div class="av">ป</div>
+<div>
+<h4>ปฏิภาณ สุขเสงี่ยม</h4>
+<p>Product Manager — EPS, Siamraj Public Company Limited — เขียนจากงานเลือกปั๊มและแก้ปัญหาหน้างานจริง</p>
+</div></div>
+<div class="cta-art">
+<h3>ให้ทีมวิศวกรช่วยตรวจระบบคุณไหม</h3>
+<p>ส่งข้อมูลท่อดูด ระดับน้ำ และอัตราการไหลมาให้ทีมวิศวกร FlowCore ตรวจ NPSH กับจุดทำงานให้ — ตอบกลับภายในวันทำการ</p>
+<a class="btn-art" href="../index.html#contact">ขอใบเสนอราคา</a>
+<a class="alt" href="../selector.html">ลองเลือกปั๊มเอง</a>
+</div>
+<div class="tags"><span>Double-Suction Pump</span><span>Side-Suction Passage</span><span>NPSHR</span><span>Cavitation</span><span>Double-Volute Casing</span><span>Impeller</span><span>Suction Piping</span><span>เลือกปั๊ม &amp; Hydraulics</span></div>
+</article>
+<aside class="toc"><b>ในบทความนี้</b><a href="#h-1-หลักการพื้นฐานและความได้เปรียบทางไฮดรอลิกของ-double-suctio">1. หลักการพื้นฐานและความได้เปรียบทางไฮดรอลิกของ Double-Suction Pump</a><a href="#h-2-โครงสร้าง-pump-casing-และหลักการออกแบบ-double-suction-impe">2. โครงสร้าง Pump Casing และหลักการออกแบบ Double-Suction Impeller</a><a href="#h-3-การจัดวาง-side-suction-prerotation-และเกณฑ์-area-progressi">3. การจัดวาง Side-Suction, Prerotation และเกณฑ์ Area Progression</a><a href="#h-4-ขั้นตอนการเขียนแบบ-suction-nozzle-layout-end-view-และ-prof">4. ขั้นตอนการเขียนแบบ Suction Nozzle Layout (End View และ Profile)</a><a href="#h-5-ความได้เปรียบด้าน-npshr-การประยุกต์ใช้งาน-และข้อควรระวังภา">5. ความได้เปรียบด้าน NPSHR, การประยุกต์ใช้งาน และข้อควรระวังภาคสนาม</a><a href="#h-ภาพอธิบาย-12-หน้า">ภาพอธิบาย 12 หน้า</a><a href="#h-คำถามที่พบบ่อย">คำถามที่พบบ่อย</a><div class="peers"><b>บทความในหมวดเดียวกัน</b><a href="pump-operating-efficiency.html">เพิ่มประสิทธิภาพปั๊มทั้งระบบ: จุดที่เสียไฟจริงและวิธีดึงกลับ</a><a href="hydraulic-selection-reliability.html">เลือกคุณสมบัติทางชลศาสตร์เพื่อยืดอายุปั๊ม: BEP, NPSH และสภาวะวิกฤต</a><a href="pump-system-lcc.html">LCC ของระบบปั๊ม: ทำไมปั๊มราคาถูกถึงแพงที่สุดเมื่อคิดทั้งอายุ</a><a href="pump-system-analysis-selection.html">วิเคราะห์ระบบท่อ 4 องค์ประกอบ ก่อนเลือก Centrifugal Pump ให้ตรง 7 ปัจจัย</a></div></aside>
+</div>
+<section class="related"><div class="wrap"><h2>บทความที่เกี่ยวข้อง</h2><div class="rel-grid"><a class="relcard" href="high-speed-pumps-inducer.html"><span>เลือกปั๊ม &amp; Hydraulics</span><b>ปั๊มความเร็วรอบสูง Partial Emission: มุมกรวย 10° กับ Inducer ลด NPSHR อย่างไร</b></a><a class="relcard" href="volute-multistage-casing-design.html"><span>เลือกปั๊ม &amp; Hydraulics</span><b>ออกแบบ Volute Casing ให้ Radial Load เหลือ 16% และหล่อง่ายขึ้น</b></a><a class="relcard" href="double-case-pumps-hprt.html"><span>เลือกปั๊ม &amp; Hydraulics</span><b>ปั๊ม Double-Case กับ HPRT: รับแรงดัน 4,000 psi และกู้คืนพลังงานอย่างไร</b></a></div></div></section>
+
+<footer>
+  <div class="wrap">
+    <div class="fbottom" style="border-top:1px solid var(--line);margin-top:40px;padding:22px 0;font-size:13px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px">
+      <span>© 2026 Siamraj Public Company Limited · FlowCore</span>
+      <span>ตัวเลขเส้นโค้งอ้างอิงจากผลทดสอบผู้ผลิต · ควรยืนยันด้วยโปรแกรมเลือกปั๊ม</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

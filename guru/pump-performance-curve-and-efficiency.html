@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>อ่าน Performance Curve vs System Curve: 4 ปัจจัยขยับกราฟและจุดทำงานปั๊ม | Pump Guru — FlowCore</title>
+<meta name="description" content="อธิบายวิธีอ่าน Performance Curve คู่กับ System Curve ตั้งแต่ Static Head, Friction Head และ Velocity Head Losses ไปจนถึง Operating Point ที่ 1,800 rpm พร้อม 4 ปัจจัยที่ทำให้ Pump Curve เปลี่ยน และ 2 ปัจจัยหลักที่ขยับ System Curve เพื่อช่วยหาสาเหตุ Efficiency ตกและเลือกจุดทำงานให้ใกล้ BEP">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+<style>
+.art-hero{padding:44px 0 8px;background:linear-gradient(180deg,#F4F7F9 0%,#fff 100%);border-bottom:1px solid var(--line)}
+.art-hero .eyebrow{display:inline-block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--aqua);font-weight:600;margin-bottom:12px}
+.art-hero h1{font-size:clamp(26px,3.4vw,40px);line-height:1.28;max-width:900px;color:var(--navy)}
+.art-meta{display:flex;flex-wrap:wrap;gap:18px;margin-top:18px;font-size:13px;color:var(--muted)}
+.art-meta .pill{background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-weight:600;color:var(--navy)}
+.crumb{font-size:13px;color:var(--muted);padding:16px 0 0}
+.crumb a{color:var(--blue)}
+.art-wrap{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:48px;padding:36px 0 64px;align-items:start}
+@media(max-width:900px){.art-wrap{grid-template-columns:1fr;gap:24px} aside.toc{display:none}}
+article.prose{min-width:0;max-width:760px;font-size:16.5px}
+article.prose h2{margin:38px 0 14px;font-size:clamp(20px,2.2vw,26px);line-height:1.35;color:var(--navy);scroll-margin-top:90px}
+article.prose h3{margin:26px 0 10px;font-size:18px;color:var(--navy)}
+article.prose p{margin:0 0 16px}
+article.prose>p:first-of-type{font-size:17.5px;background:#F4F7F9;border-left:3px solid var(--aqua);padding:16px 20px;border-radius:0 4px 4px 0}
+article.prose ul,article.prose ol{margin:0 0 18px 22px}
+article.prose li{margin-bottom:8px}
+article.prose blockquote{margin:0 0 18px;padding:12px 18px;border-left:3px solid var(--blue-brand);background:#F4F7F9;color:#33475a}
+article.prose code{font-family:"IBM Plex Mono",monospace;font-size:.92em;background:#EEF3F7;padding:1px 6px;border-radius:3px}
+article.prose pre{background:#0F2233;color:#E8F0F6;padding:16px;border-radius:5px;overflow-x:auto;margin:0 0 18px}
+article.prose pre code{background:none;color:inherit;padding:0}
+.tblwrap{overflow-x:auto;max-width:100%;margin:0 0 22px;border:1px solid var(--line);border-radius:5px}
+article.prose table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:420px}
+article.prose th{background:var(--navy);color:#fff;text-align:left;padding:10px 14px;font-weight:600}
+article.prose td{padding:9px 14px;border-top:1px solid var(--line)}
+article.prose tbody tr:nth-child(even){background:#FAFCFD}
+aside.toc{position:sticky;top:96px;font-size:13.5px;border-left:1px solid var(--line);padding-left:18px}
+aside.toc b{display:block;margin-bottom:10px;color:var(--navy);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+aside.toc a{display:block;padding:5px 0;color:var(--muted);line-height:1.45;border-left:2px solid transparent;padding-left:10px;margin-left:-12px}
+aside.toc a:hover{color:var(--blue);border-left-color:var(--aqua)}
+.authorbox{margin:40px 0 0;padding:20px;border:1px solid var(--line);border-radius:6px;background:#fff;display:flex;gap:16px;align-items:flex-start}
+.authorbox .av{flex:0 0 52px;height:52px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:18px}
+.authorbox h4{font-size:15px;color:var(--navy);margin-bottom:4px}
+.authorbox p{font-size:13.5px;color:var(--muted);margin:0}
+.cta-art{margin:36px 0 0;padding:26px;border-radius:6px;background:var(--navy);color:#fff}
+.cta-art h3{color:#fff;margin:0 0 8px;font-size:20px}
+.cta-art p{color:#C9D6E2;font-size:14.5px;margin:0 0 16px}
+.cta-art .btn-art{display:inline-flex;align-items:center;height:42px;padding:0 20px;border-radius:4px;background:var(--aqua);color:#fff;font-weight:600;font-size:14.5px;margin-right:10px}
+.cta-art a.alt{color:#fff;text-decoration:underline;font-size:14.5px}
+.tags{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-size:12.5px;background:#EEF3F7;color:#33475a;border-radius:999px;padding:4px 12px}
+.art-band{background:#EEF3F7;border-bottom:1px solid var(--line);overflow:hidden}
+.art-band img{display:block;width:100%;height:clamp(190px,26vw,360px);object-fit:cover;object-position:center 18%}
+.poster{margin:40px 0 0;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fff}
+.poster img{display:block;width:100%;height:auto}
+.poster figcaption{font-size:13px;color:var(--muted);padding:10px 14px;border-top:1px solid var(--line);background:#FAFCFD}
+.fig{margin:0 0 22px}
+.fig img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:5px}
+.fig figcaption{font-size:13px;color:var(--muted);padding-top:8px}
+.peers{margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+.peers b{display:block;margin-bottom:8px;color:var(--navy);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.peers a{display:block;padding:4px 0;color:var(--muted);font-size:13px;line-height:1.45}
+.peers a:hover{color:var(--blue)}
+.related{padding:26px 0 10px;border-top:1px solid var(--line)}
+.related h2{font-size:clamp(19px,2.2vw,24px);color:var(--navy);margin:28px 0 16px}
+.rel-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.relcard{display:block;border:1px solid var(--line);border-radius:6px;background:#fff;padding:16px 18px;transition:border-color .18s,box-shadow .18s}
+.relcard span{display:block;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--aqua);font-weight:600;margin-bottom:6px}
+.relcard b{display:block;font-size:15px;line-height:1.45;color:var(--navy);font-weight:600}
+.relcard:hover{border-color:var(--blue-brand);box-shadow:0 6px 20px rgba(16,28,46,.08)}
+@media(max-width:640px){.rel-grid{grid-template-columns:1fr}}
+</style>
+<!-- calc-assets -->
+<!-- ai-layer:start (generated by scripts/build_ai_layer.py) -->
+<!-- AI/LLM layer: llms.txt · llms-full.txt · md/ · JSON-LD -->
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta name="author" content="Siamraj Public Company Limited">
+<link rel="alternate" type="text/markdown" href="../md/guru/pump-performance-curve-and-efficiency.md">
+<link rel="canonical" href="https://www.flowcore-waterpump.com/guru/pump-performance-curve-and-efficiency.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="FlowCore — Siamraj PLC">
+<meta property="og:title" content="อ่าน Performance Curve vs System Curve: 4 ปัจจัยขยับกราฟและจุดทำงานปั๊ม | Pump Guru — FlowCore">
+<meta property="og:description" content="อธิบายวิธีอ่าน Performance Curve คู่กับ System Curve ตั้งแต่ Static Head, Friction Head และ Velocity Head Losses ไปจนถึง Operating Point ที่ 1,800 rpm พร้อม 4 ปัจจัยที่ทำให้ Pump Curve เปลี่ยน และ 2 ปัจจัยหลักที่ขยับ System Curve เพื่อช่วยหาสาเหตุ Efficiency ตกและเลือกจุดทำงานให้ใกล้ BEP">
+<meta property="og:url" content="https://www.flowcore-waterpump.com/guru/pump-performance-curve-and-efficiency.html">
+<meta property="og:image" content="https://www.flowcore-waterpump.com/guru/img/pump-performance-curve-and-efficiency.jpg">
+<meta name="twitter:image" content="https://www.flowcore-waterpump.com/guru/img/pump-performance-curve-and-efficiency.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="อ่าน Performance Curve vs System Curve: 4 ปัจจัยขยับกราฟและจุดทำงานปั๊ม | Pump Guru — FlowCore">
+<meta name="twitter:description" content="อธิบายวิธีอ่าน Performance Curve คู่กับ System Curve ตั้งแต่ Static Head, Friction Head และ Velocity Head Losses ไปจนถึง Operating Point ที่ 1,800 rpm พร้อม 4 ปัจจัยที่ทำให้ Pump Curve เปลี่ยน และ 2 ปัจจัยหลักที่ขยับ System Curve เพื่อช่วยหาสาเหตุ Efficiency ตกและเลือกจุดทำงานให้ใกล้ BEP">
+<link rel="alternate" type="application/rss+xml" title="Pump Guru — FlowCore" href="https://www.flowcore-waterpump.com/feed.xml">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://www.flowcore-waterpump.com/#organization",
+   "name": "Siamraj Public Company Limited",
+   "alternateName": "FlowCore",
+   "email": "pump@siamrajplc.com",
+   "telephone": "02 743 5010",
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "289/9 Moo 10, Old Rain Way Road, Samrong, Phrapradaeng, Samutprakarn 10130",
+    "addressLocality": "Samut Prakan",
+    "addressCountry": "TH"
+   },
+   "contactPoint": {
+    "@type": "ContactPoint",
+    "telephone": "+66 2743 5010",
+    "contactType": "customer service",
+    "areaServed": "TH",
+    "availableLanguage": [
+     "th",
+     "en"
+    ]
+   },
+   "sameAs": [
+    "https://www.siamrajpump.com/",
+    "https://www.siamrajplc.com/",
+    "https://line.me/R/ti/p/@922hjfkh"
+   ],
+   "url": "https://www.flowcore-waterpump.com/"
+  },
+  {
+   "@type": "BlogPosting",
+   "headline": "อ่าน Performance Curve vs System Curve: 4 ปัจจัยขยับกราฟและจุดทำงานปั๊ม",
+   "description": "อธิบายวิธีอ่าน Performance Curve คู่กับ System Curve ตั้งแต่ Static Head, Friction Head และ Velocity Head Losses ไปจนถึง Operating Point ที่ 1,800 rpm พร้อม 4 ปัจจัยที่ทำให้ Pump Curve เปลี่ยน และ 2 ปัจจัยหลักที่ขยับ System Curve เพื่อช่วยหาสาเหตุ Efficiency ตกและเลือกจุดทำงานให้ใกล้ BEP",
+   "inLanguage": "th-TH",
+   "datePublished": "2026-12-19",
+   "dateModified": "2026-12-19",
+   "author": {
+    "@type": "Person",
+    "name": "ปฏิภาณ สุขเสงี่ยม",
+    "jobTitle": "Product Manager — EPS, Siamraj Public Company Limited",
+    "worksFor": {
+     "@id": "https://www.flowcore-waterpump.com/#organization"
+    }
+   },
+   "publisher": {
+    "@id": "https://www.flowcore-waterpump.com/#organization"
+   },
+   "articleSection": "เลือกปั๊ม & Hydraulics",
+   "keywords": "จุดทำงานของปั๊มเปลี่ยนเมื่อ System Curve ขยับอย่างไร",
+   "isPartOf": {
+    "@id": "https://www.flowcore-waterpump.com/guru/#blog"
+   },
+   "audience": {
+    "@type": "Audience",
+    "audienceType": "Thai engineers and maintenance technicians",
+    "geographicArea": {
+     "@type": "Country",
+     "name": "Thailand"
+    }
+   },
+   "about": [
+    {
+     "@type": "Thing",
+     "name": "Centrifugal pump"
+    },
+    {
+     "@type": "Thing",
+     "name": "Net positive suction head"
+    }
+   ],
+   "image": [
+    "https://www.flowcore-waterpump.com/guru/img/pump-performance-curve-and-efficiency.jpg"
+   ],
+   "@id": "https://www.flowcore-waterpump.com/guru/pump-performance-curve-and-efficiency.html#article",
+   "url": "https://www.flowcore-waterpump.com/guru/pump-performance-curve-and-efficiency.html",
+   "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://www.flowcore-waterpump.com/guru/pump-performance-curve-and-efficiency.html"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "inLanguage": "th-TH",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "จุดทำงานของปั๊มคืออะไร และเกิดจากอะไร",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "จุดทำงานคือจุดตัดระหว่าง Pump H-Q Curve กับ System Head Curve เช่น จุด A1 ที่ 1,800 rpm และปั๊มจะสูบส่งได้ก็ต่อเมื่อสร้าง Head ได้สูงกว่า Static Head (hs) ของระบบ. System Curve เปลี่ยนแปลงหลักจาก 2 ปัจจัย ได้แก่ Static Head เปลี่ยน หรือ Friction Head เปลี่ยน. หาก Static Head เปลี่ยน เช่น ระดับน้ำใน Suction Tank ลดลงขณะสูบถ่าย จะทำให้ System Curve ขยับสูงขึ้นและอัตราไหลลดลง."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "ทำไม Performance Curve ของปั๊มจึงเปลี่ยนแปลงได้",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "เอกสารระบุว่า Pump Curve เปลี่ยนได้จาก 4 ปัจจัยเท่านั้น ได้แก่ การสึกหรอของ Impeller การเปลี่ยนความเร็วรอบ การเปลี่ยนเส้นผ่านศูนย์กลาง Impeller และการเปลี่ยนความหนืดของของเหลว. เมื่อเปลี่ยนความเร็วรอบ N ต้องใช้ Affinity Laws โดย Q1/Q2 = N1/N2, H1/H2 = (N1/N2)^2 และ HP1/HP2 = (N1/N2)^3. ต้องตรวจสอบ Natural Frequency, Mechanical & Driver Capacity และ NPSH Margin ด้วย."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "BEP สำคัญอย่างไร และการเดินปั๊มห่างจาก BEP มีผลอย่างไร",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "BEP คือจุดที่อัตราส่วน Hydraulic Power ต่อ Input Power สูงสุด และควรเลือกปั๊มให้ BEP อยู่ใกล้เคียงกับ System Head Curve มากที่สุด. การเดินปั๊มขนาดใหญ่กำลังสูงห่างจาก BEP มากเกินไปจะทำให้เกิดความเสียหายต่อปั๊ม การสึกหรอรุนแรง และระดับ Vibration สูง โดยความเสี่ยงจะลดลงเมื่อลดความเร็วรอบ. ในปั๊มแบบ Open Impeller/Partial Emission หากความหยาบผิวของ Backing Plate เพิ่มจาก 62 micro-inch RMS เป็น 250 micro-inch RMS อาจทำให้ Hydraulic Efficiency ตกลงได้ถึง 10 จุด."
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://www.flowcore-waterpump.com/index.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Pump Guru — อ่าน Performance Curve vs System Curve: 4 ปัจจัยขยับกราฟและจุดทำงานปั๊ม",
+     "item": "https://www.flowcore-waterpump.com/guru/pump-performance-curve-and-efficiency.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<!-- ai-layer:end -->
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="../index.html"><img src="../flowcore-logo.png" alt="FlowCore"></a>
+    <nav class="nav-links">
+      <a href="../index.html#products">ผลิตภัณฑ์</a>
+      <a href="../selector.html">โปรแกรมเลือกปั๊ม</a>
+      <a href="../tdh.html">คำนวณ TDH</a>
+      <a href="index.html">Pump Guru</a>
+      <a href="calculators.html">เครื่องมือคำนวณ</a>
+      <a href="../index.html#contact">ติดต่อ</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-ghost" href="../index.html#contact">ขอใบเสนอราคา</a>
+      <a class="btn btn-primary" href="../selector.html">เลือกปั๊ม</a>
+    </div>
+  </div>
+</header>
+
+<div class="art-hero"><div class="wrap">
+<div class="crumb"><a href="../index.html">หน้าแรก</a> › <a href="index.html">Pump Guru</a> › <a href="index.html#c-sizing">เลือกปั๊ม &amp; Hydraulics</a></div>
+<span class="eyebrow" style="margin-top:18px">เลือกปั๊ม &amp; Hydraulics</span>
+<h1>อ่าน Performance Curve vs System Curve: 4 ปัจจัยขยับกราฟและจุดทำงานปั๊ม</h1>
+<div class="art-meta">
+<span class="pill">เลือกปั๊ม &amp; Hydraulics</span>
+<span>อ่านประมาณ 17 นาที</span>
+<span>โดย ปฏิภาณ สุขเสงี่ยม</span>
+<span>ปรับปรุง 2026-12-19</span>
+</div>
+</div></div>
+
+<div class="wrap art-wrap">
+<article class="prose">
+<blockquote><strong>ข้อแนะนำการใช้งานคำศัพท์เฉพาะ:</strong> เอกสารนี้คงคำศัพท์เฉพาะทางวิศวกรรมและชื่ออุปกรณ์เป็นภาษาอังกฤษแบบทับศัพท์ (เช่น <em>Performance Curve</em>, <em>System Curve</em>, <em>Best Efficiency Point (BEP)</em>, <em>Static Head</em>, <em>Friction Loss</em>, <em>Specific Speed</em>, <em>Impeller</em>, <em>VFD</em>) เพื่อความถูกต้องในการสื่อสารและใช้อ้างอิงร่วมกับคู่มือต้นฉบับ</blockquote>
+<p>สรุปเนื้อหาจากชุดบทความ <strong>Performance Curve vs. System Curve</strong> (<em>Pump &amp; System Troubleshooting.pdf</em>, หน้า 64–66), <strong>Centrifugal Pump Efficiency</strong> (<em>CENTRIFUGAL PUMPS HANDBOOK.pdf</em>, หน้า 30–31), และ <strong>Tips on Pump Efficiency</strong> (<em>CENTRIFUGAL PUMPS HANDBOOK.pdf</em>, หน้า 39–41)</p>
+<hr>
+<h2 id="h-1-performance-curve-vs-system-curve">1. Performance Curve vs. System Curve</h2>
+<h3>1.1 องค์ประกอบของกราฟทั้งสองเส้น</h3>
+<ul><li><strong>Pump Head-Capacity (H-Q) Curve:</strong> กราฟจากผู้ผลิตที่แสดงพลังงาน (<strong>Head</strong> ในหน่วยฟุต) ที่ปั๊มสามารถส่งจ่ายได้ ณ <strong>Flow Rate</strong> และ <strong>Shaft Speed</strong> ต่าง ๆ มักแสดงร่วมกับกราฟ <strong>Efficiency</strong>, <strong>Brake Horsepower (BHP)</strong> และ <strong>NPSHR</strong></li><li><strong>System Head Curve:</strong> กราฟแสดงพลังงานที่ระบบต้องการเพื่อเอาชนะแรงต้านทานทั้งหมดในระบบท่อ ณ อัตราไหลต่าง ๆ ประกอบด้วย 3 ส่วนหลัก ได้แก่</li><li><strong>Static Pressure / Static Head (\(h_s\)):</strong> ความแตกต่างของระดับความสูง (Elevation) หรือแรงดันสถิตที่ปั๊มต้องเอาชนะก่อนที่ของไหลจะเริ่มเคลื่อนที่ (ค่าคงที่ต่ออัตราไหลในระบบที่มีระดับน้ำคงที่ หากไม่มีความต่างระดับ \(h_s = 0\))</li><li><strong>Friction Head:</strong> การสูญเสียจากความเสียดทานในท่อ วาล์ว และข้อต่อต่าง ๆ ซึ่งแปรผันตามกำลังสองของอัตราไหล (\(Q^2\))</li><li><strong>Velocity Head Losses:</strong> การสูญเสียเมื่อหน้าตัดการไหลเปลี่ยนแปลงอย่างฉับพลัน (โดยทั่วไปมีค่าน้อยมากและมักถูกละไว้ในการคำนวณเบื้องต้น)</li></ul>
+<h3>1.2 Operating Point และการเปลี่ยนแปลงของกราฟ</h3>
+<ul><li><strong>Operating Point:</strong> จุดตัดระหว่าง <strong>Pump H-Q Curve</strong> กับ <strong>System Head Curve</strong> คือจุดทำงานจริงของปั๊ม (เช่น จุด \(A_1\) ที่ 1,800 rpm) ทั้งนี้ ปั๊มจะสูบส่งได้ก็ต่อเมื่อสร้าง <strong>Head</strong> ได้สูงกว่า <strong>Static Head (\(h_s\))</strong> ของระบบ</li><li><strong>สาเหตุที่ทำให้ Pump Curve เปลี่ยนแปลง:</strong> เกิดขึ้นได้จาก 4 ปัจจัยเท่านั้น ได้แก่</li><li>การสึกหรอของ <strong>Impeller</strong> (<em>Wear of the impeller</em>)</li><li>การเปลี่ยนแปลงความเร็วรอบ (<em>Change in rotational speed</em>)</li><li>การเปลี่ยนขนาดเส้นผ่านศูนย์กลาง <strong>Impeller</strong> (<em>Change in impeller diameter</em>)</li><li>การเปลี่ยนแปลงความหนืดของของเหลว (<em>Change in liquid viscosity</em>)</li><li><strong>สาเหตุที่ทำให้ System Curve เปลี่ยนแปลง:</strong> หากสภาพการทำงานเปลี่ยนอย่างฉับพลัน มักเกิดจาก <strong>System Curve</strong> ขยับตัว ซึ่งเกิดจาก 2 ปัจจัยหลักคือ</li><li><strong>Static Head เปลี่ยน:</strong> เช่น ระดับน้ำในถัง <strong>Suction Tank</strong> ลดลงเรื่อย ๆ ขณะสูบถ่าย (<em>Variable Static Head</em>) ทำให้ <strong>System Curve</strong> ทั้งเส้นขยับตัวสูงขึ้น ส่งผลให้อัตราไหลลดลง</li><li><strong>Friction Head เปลี่ยน:</strong> เช่น การปรับเปิด-ปิดวาล์ว หรือการอุดตันของตะแกรงกรอง (<strong>Strainer</strong>) ทำให้ความชันของ <strong>System Curve</strong> เปลี่ยนไป</li></ul>
+<h3>1.3 Best Efficiency Point (BEP) และ Affinity Laws</h3>
+<ul><li><strong>Best Efficiency Point (BEP):</strong> จุดที่อัตราส่วนระหว่าง <strong>Hydraulic Power</strong> ต่อ <strong>Input Power</strong> มีค่าสูงสุด ควรเลือกปั๊มให้ <strong>BEP</strong> อยู่ใกล้เคียงกับ <strong>System Head Curve</strong> มากที่สุด</li><li>การเดินปั๊มขนาดใหญ่กำลังสูงห่างจาก <strong>BEP</strong> มากเกินไป จะทำให้เกิดความเสียหายต่อปั๊ม การสึกหรอรุนแรง และระดับ <strong>Vibration</strong> สูง (ความเสี่ยงจะลดลงเมื่อลดความเร็วรอบ)</li><li><strong>Affinity Laws (การคำนวณเมื่อเปลี่ยนความเร็วรอบ \(N\)):</strong></li></ul>
+<pre><code>Q1/Q2 = N1/N2, H1/H2 = (N1/N2)^2, HP1/HP2 = (N1/N2)^3</code></pre>
+<ul><li><strong>การคำนวณจุดใหม่บน System Curve (กรณี Static Head คงที่):</strong> เมื่อทราบจุดทำงานหนึ่ง \((q_1, h_1)\) และ \(h_s\) คงที่ สามารถหา Head ของระบบ ณ อัตราไหล \(q_2\) ได้จาก:</li></ul>
+<pre><code>h2 = (q2/q1)^2 × (h1 - hs) + hs</code></pre>
+<h3>1.4 ข้อควรระวังเมื่อปรับเปลี่ยนความเร็วรอบ (Variable Speed)</h3>
+<ol><li><strong>Natural Frequency:</strong> ความเร็วรอบบางช่วงอาจไปตรงกับความถี่ธรรมชาติจนเกิด <strong>Vibration</strong> สูง (พบบ่อยใน <strong>Vertical Pump Units</strong>)</li><li><strong>Mechanical &amp; Driver Capacity:</strong> หากเพิ่มความเร็วรอบ ต้องตรวจสอบว่าโครงสร้างปั๊มรับภาระได้ และมอเตอร์มีกำลัง (<strong>Horsepower</strong>) เพียงพอ เนื่องจากกำลังงานเพิ่มขึ้นตามกำลังสามของอัตราส่วนความเร็วรอบ</li><li><strong>NPSH Margin:</strong> ค่า <strong>NPSHR</strong> ของปั๊มจะเพิ่มขึ้นตามกำลังสองของความเร็วรอบเช่นเดียวกับ <strong>Head</strong> จึงต้องตรวจสอบว่า <strong>NPSHA</strong> ของระบบยังเพียงพอ</li></ol>
+<hr>
+<h2 id="h-2-centrifugal-pump-efficiency">2. Centrifugal Pump Efficiency</h2>
+<h3>2.1 สมการกำลังงานและ Specific Speed (\(N_s\))</h3>
+<p>ในระบบหน่วยสหรัฐฯ กำลังงานที่ปั๊มใช้คำนวณได้จาก:</p>
+<pre><code>HP = (H × Q × S.G.)/(3960 × η)</code></pre>
+<p>โดยที่ \(H\) = Total Dynamic Head (feet), \(Q\) = Flow Rate (gpm), \(S.G.\) = Specific Gravity และ \(\eta\) = Pump Efficiency (ทศนิยม)</p>
+<ul><li><strong>Specific Speed (\(N_s\)):</strong> เป็นตัวแปรที่เชื่อมโยงสมรรถนะของปั๊มเข้ากับรูปทรงของ <strong>Impeller</strong> (ตั้งแต่ <strong>Radial Flow</strong> ที่ \(N_s\) ต่ำ ไปจนถึง <strong>Axial Flow</strong> ที่ \(N_s\) สูง)</li></ul>
+<pre><code>Ns = (N × Q^0.5)/H^0.75</code></pre>
+<ul><li>โดยทั่วไป ปั๊มที่มีขนาดใหญ่ขึ้นและมีจุดทำงานใกล้ <strong>BEP</strong> จะให้ <strong>Hydraulic Efficiency</strong> สูงกว่า และใช้พลังงานน้อยที่สุด</li></ul>
+<h3>2.2 การสูญเสียประสิทธิภาพ 3 ด้านหลัก (Efficiency Losses)</h3>
+<ol><li><strong>Hydraulic Losses:</strong></li><li>เกิดจาก <strong>Boundary Layer Effects</strong>, ความปั่นป่วนของ <strong>Velocity Profile</strong>, และ <strong>Flow Separation</strong> (เกิดขึ้นเมื่อเดินปั๊มห่างจาก <strong>BEP</strong> ทำให้มุมปะทะของของไหลไม่สอดคล้องกับมุมใบพัด)</li><li><strong>การลดการสูญเสีย:</strong> ทำให้ช่องทางไหลเรียบ สม่ำเสมอ และสะอาด เช่น การเจียรแต่งผิว (<strong>Mechanical Grinding &amp; Polishing</strong>) หรือใช้เทคนิคการหล่อสมัยใหม่ (<em>Shell Molds</em>, <em>Ceramic Cores</em>)</li><li><strong>Mechanical Losses:</strong></li><li>เกิดจาก <strong>Viscous Disc Friction</strong> (แรงต้านระหว่างของไหลที่หมุนไปกับ <strong>Impeller</strong> กับผนังห้องปั๊ม ซึ่งจะเพิ่มขึ้นหากระยะห่างด้านข้างมากเกินไป หรือผิวผนังหยาบ), ความสูญเสียที่ <strong>Bearing</strong>, <strong>Mechanical Seal / Packing</strong>, และอุปกรณ์หมุนเวียนภายใน (<strong>Auxiliary Impellers / Pumping Rings</strong>)</li><li>ในปั๊มแบบ <strong>Open Impeller / Partial Emission</strong> หากความหยาบผิวของ <strong>Backing Plate</strong> เพิ่มจาก 62 micro-inch RMS เป็น 250 micro-inch RMS อาจทำให้ <strong>Hydraulic Efficiency</strong> ตกลงได้ถึง 10 จุด</li><li><strong>Internal Leakage:</strong></li><li>การไหลย้อนกลับจากด้าน <strong>Discharge</strong> มายัง <strong>Suction</strong> ผ่านระยะ <strong>Clearances</strong> ระหว่างชิ้นส่วนหมุนกับชิ้นส่วนอยู่กับที่ (เช่น <strong>Wear Rings</strong>) รวมถึงการดึงน้ำออกเพื่อ <strong>Thrust Balancing</strong>, หล่อลื่น <strong>Bearing</strong>, หรือหล่อเย็น <strong>Seal</strong></li><li>การลด <strong>Clearances</strong> ช่วยลดการรั่วไหลได้ แต่ต้องเลือกวัสดุคู่สัมผัสให้เหมาะสมเพื่อไม่ให้เกิดปัญหาการติดขัดหรือสึกหรอ</li></ol>
+<h3>2.3 Overall Efficiency และ Wire-to-Water Efficiency (WWE)</h3>
+<ul><li><strong>Overall Efficiency</strong> คือผลคูณของ <strong>Pump Efficiency (\(E_P\))</strong> และ <strong>Driver Efficiency (\(E_D\))</strong></li><li>สำหรับปั๊มที่ขับด้วยมอเตอร์ไฟฟ้า จะเรียกว่า <strong>Wire-to-Water Efficiency (WWE)</strong> ซึ่งคำนวณจาก <strong>Hydraulic Horsepower (HHP)</strong> หารด้วยกำลังไฟฟ้าที่วัดได้เข้ามอเตอร์ (kW แปลงเป็น HP)</li><li><strong>Premium Efficiency Motors</strong> มีประสิทธิภาพขั้นต่ำสูงขึ้นตามขนาดแรงม้า (ตั้งแต่ ~87–88% ที่ 5 HP จนถึง 94.5–95.4% ที่ 100–200+ HP) ทั้งนี้ มอเตอร์ประสิทธิภาพสูงมี <strong>Slip</strong> ต่ำลง ทำให้รอบหมุนจริงสูงขึ้นเล็กน้อย (เช่น 1,780 rpm แทน 1,725 rpm) ซึ่งส่งผลให้ปั๊มกินกำลังเพิ่มขึ้นตามกฎกำลังสามของความเร็วรอบ</li></ul>
+<hr>
+<h2 id="h-3-tips-on-pump-efficiency-แนวทางปรับลดอัตราไหลและประหยัดพลัง">3. Tips on Pump Efficiency: แนวทางปรับลดอัตราไหลและประหยัดพลังงาน</h2>
+<p>เมื่อระบบความต้องการน้ำลดลงกว่าค่าออกแบบเดิม มี <strong>3 แนวทางหลัก</strong> สำหรับปรับลดกำลังการผลิตของปั๊ม:</p>
+<h3>3.1 การเปรียบเทียบ 3 วิธีในการลด Capacity</h3>
+<div class="tblwrap"><table><thead><tr><th>วิธีปรับลดอัตราไหล</th><th>หลักการทำงาน</th><th>ข้อดี / ประสิทธิภาพ</th><th>ข้อควรระวัง</th></tr></thead><tbody><tr><td><strong>1. Adjustable-Speed Drives (VFD / ASD)</strong></td><td>ลดความเร็วรอบของมอเตอร์ไฟฟ้า (AC/DC Solid-State Drives)</td><td>ประหยัดพลังงานสูงสุด (ลดได้ <strong>50%–80%</strong> ที่ 60% flow/head เทียบกับการหรี่วาล์ว) ลดความร้อนสะสมในของไหล และอาจตัด <strong>Throttling / Bypass Valve</strong> ออกได้</td><td>ต้นทุนเริ่มต้นสูง ควรประเมินความคุ้มค่าทางเศรษฐศาสตร์สำหรับปั๊มเก่า และระวังเรื่อง <strong>Natural Frequency</strong></td></tr><tr><td><strong>2. Impeller Trimming</strong></td><td>กลึงลดขนาดเส้นผ่านศูนย์กลาง <strong>Impeller</strong> ลงถาวร</td><td>ประหยัดพลังงานมากกว่าการหรี่วาล์ว เหมาะกับระบบที่อัตราไหลลดลงแบบถาวร</td><td>สำหรับปั๊มพลังงานสูง (&gt;200 HP, &gt;650 ft/stage) ควรกลึงเฉพาะใบพัดแบบเฉียง (<strong>Oblique Cut</strong>) เพื่อรักษาความแข็งแรงของ <strong>Shroud</strong> และคงระยะ <strong>Gap "A"</strong> (~0.050") กับ <strong>Gap "B"</strong> (6%–10%) เพื่อลดแรงสั่นสะเทือน <strong>Vane-Passing Frequency</strong> ได้ 80–85%</td></tr><tr><td><strong>3. Discharge Throttling</strong></td><td>หรี่วาล์วด้านจ่ายเพื่อเพิ่ม <strong>Friction Loss</strong> เทียมให้ <strong>System Curve</strong> สูงขึ้น</td><td>ทำได้ทันทีโดยไม่ต้องดัดแปลงปั๊มหรือติดตั้ง <strong>VFD</strong></td><td>สิ้นเปลืองพลังงาน (ส่วนต่าง Head ระหว่างจุดหลังวาล์วกับก่อนวาล์วสูญเสียเป็นความร้อนและเสียง) เปรียบเสมือนเปิดฮีตเตอร์เต็มที่แล้วเปิดหน้าต่างระบายความร้อน</td></tr></tbody></table></div>
+<blockquote><strong>คำเตือนสำคัญ:</strong> <strong>ห้ามหรี่วาล์วด้าน Suction เด็ดขาด</strong> (<em>Throttling the Pump Suction</em> หรือการเดินเครื่อง <em>Operating in the "Break"</em>) เพราะจะทำให้เกิด <strong>Cavitation</strong>, ประสิทธิภาพตกต่ำอย่างรุนแรง และทำลายชิ้นส่วนภายในปั๊ม</blockquote>
+<h3>3.2 แนวทางปฏิบัติเพิ่มเติมเพื่อรักษาประสิทธิภาพ</h3>
+<ul><li><strong>ตรวจสอบ Operating Point บน Curve:</strong> ใช้เกจวัดแรงดัน <strong>Suction / Discharge</strong> เพื่อหาค่า <strong>Differential Head</strong> เทียบกับกราฟ (หาก <strong>Low Flow / High Head</strong> แสดงว่าเดินเครื่องถอยหลังมากเกินไป เสี่ยงต่อ <strong>Bearing</strong> และ <strong>Seal</strong>; หาก <strong>High Flow / Low Head</strong> แสดงว่าเดินเครื่อง <strong>Runout</strong> เสี่ยงต่อ <strong>Cavitation</strong>)</li><li><strong>ประมาณค่า Flow จากกระแสไฟฟ้ามอเตอร์:</strong> ในจุดที่ไม่มี <strong>Flow Meter</strong> สามารถวัด <strong>Motor Amperage Draw</strong> เพื่อคำนวณย้อนกลับหาค่า <strong>Horsepower</strong> และนำไปเทียบจุดตัดบน <strong>Performance Curve</strong> (ภายใต้เงื่อนไขว่า <strong>Specific Gravity</strong> ใกล้เคียงกับกราฟ)</li><li><strong>ฟื้นฟูผิวสัมผัสภายใน (Surface Reconditioning):</strong> การกลึงปาดผิวบาง ๆ (<em>Skin Cuts</em> 0.005–0.010 นิ้ว) บน <strong>Backing Plate</strong> และผนังห้องปั๊มเพื่อคืนค่าความเรียบระดับ ~62 micro-inch RMS ช่วยกู้คืน <strong>Hydraulic Efficiency</strong> ที่สูญเสียไปจากการกัดกร่อนหรือความหยาบของผิวได้</li></ul>
+<h2 id="h-ภาพอธิบาย-12-หน้า">ภาพอธิบาย 12 หน้า</h2>
+<p>ภาพชุดนี้สรุปเนื้อหาบทความ «อ่าน Performance Curve vs System Curve» ทีละหน้า — เปิดดูประกอบกับตัวเลขในตารางด้านบนได้เลย</p>
+<figure class="fig"><img src="img/pump-performance-curve-and-efficiency/p01.jpg" alt="ภาพอธิบายหน้า 1: อ่าน Performance Curve vs System Curve" loading="lazy"><figcaption>ภาพอธิบายหน้า 1: อ่าน Performance Curve vs System Curve</figcaption></figure>
+<figure class="fig"><img src="img/pump-performance-curve-and-efficiency/p02.jpg" alt="ภาพอธิบายหน้า 2: อ่าน Performance Curve vs System Curve" loading="lazy"><figcaption>ภาพอธิบายหน้า 2: อ่าน Performance Curve vs System Curve</figcaption></figure>
+<figure class="fig"><img src="img/pump-performance-curve-and-efficiency/p03.jpg" alt="ภาพอธิบายหน้า 3: อ่าน Performance Curve vs System Curve" loading="lazy"><figcaption>ภาพอธิบายหน้า 3: อ่าน Performance Curve vs System Curve</figcaption></figure>
+<figure class="fig"><img src="img/pump-performance-curve-and-efficiency/p04.jpg" alt="ภาพอธิบายหน้า 4: อ่าน Performance Curve vs System Curve" loading="lazy"><figcaption>ภาพอธิบายหน้า 4: อ่าน Performance Curve vs System Curve</figcaption></figure>
+<figure class="fig"><img src="img/pump-performance-curve-and-efficiency/p05.jpg" alt="ภาพอธิบายหน้า 5: อ่าน Performance Curve vs System Curve" loading="lazy"><figcaption>ภาพอธิบายหน้า 5: อ่าน Performance Curve vs System Curve</figcaption></figure>
+<figure class="fig"><img src="img/pump-performance-curve-and-efficiency/p06.jpg" alt="ภาพอธิบายหน้า 6: อ่าน Performance Curve vs System Curve" loading="lazy"><figcaption>ภาพอธิบายหน้า 6: อ่าน Performance Curve vs System Curve</figcaption></figure>
+<figure class="fig"><img src="img/pump-performance-curve-and-efficiency/p07.jpg" alt="ภาพอธิบายหน้า 7: อ่าน Performance Curve vs System Curve" loading="lazy"><figcaption>ภาพอธิบายหน้า 7: อ่าน Performance Curve vs System Curve</figcaption></figure>
+<figure class="fig"><img src="img/pump-performance-curve-and-efficiency/p08.jpg" alt="ภาพอธิบายหน้า 8: อ่าน Performance Curve vs System Curve" loading="lazy"><figcaption>ภาพอธิบายหน้า 8: อ่าน Performance Curve vs System Curve</figcaption></figure>
+<figure class="fig"><img src="img/pump-performance-curve-and-efficiency/p09.jpg" alt="ภาพอธิบายหน้า 9: อ่าน Performance Curve vs System Curve" loading="lazy"><figcaption>ภาพอธิบายหน้า 9: อ่าน Performance Curve vs System Curve</figcaption></figure>
+<figure class="fig"><img src="img/pump-performance-curve-and-efficiency/p10.jpg" alt="ภาพอธิบายหน้า 10: อ่าน Performance Curve vs System Curve" loading="lazy"><figcaption>ภาพอธิบายหน้า 10: อ่าน Performance Curve vs System Curve</figcaption></figure>
+<figure class="fig"><img src="img/pump-performance-curve-and-efficiency/p11.jpg" alt="ภาพอธิบายหน้า 11: อ่าน Performance Curve vs System Curve" loading="lazy"><figcaption>ภาพอธิบายหน้า 11: อ่าน Performance Curve vs System Curve</figcaption></figure>
+<figure class="fig"><img src="img/pump-performance-curve-and-efficiency/p12.jpg" alt="ภาพอธิบายหน้า 12: อ่าน Performance Curve vs System Curve" loading="lazy"><figcaption>ภาพอธิบายหน้า 12: อ่าน Performance Curve vs System Curve</figcaption></figure>
+<h2 id="h-คำถามที่พบบ่อย">คำถามที่พบบ่อย</h2>
+<h3>จุดทำงานของปั๊มคืออะไร และเกิดจากอะไร</h3>
+<p>จุดทำงานคือจุดตัดระหว่าง Pump H-Q Curve กับ System Head Curve เช่น จุด A1 ที่ 1,800 rpm และปั๊มจะสูบส่งได้ก็ต่อเมื่อสร้าง Head ได้สูงกว่า Static Head (hs) ของระบบ. System Curve เปลี่ยนแปลงหลักจาก 2 ปัจจัย ได้แก่ Static Head เปลี่ยน หรือ Friction Head เปลี่ยน. หาก Static Head เปลี่ยน เช่น ระดับน้ำใน Suction Tank ลดลงขณะสูบถ่าย จะทำให้ System Curve ขยับสูงขึ้นและอัตราไหลลดลง.</p>
+<h3>ทำไม Performance Curve ของปั๊มจึงเปลี่ยนแปลงได้</h3>
+<p>เอกสารระบุว่า Pump Curve เปลี่ยนได้จาก 4 ปัจจัยเท่านั้น ได้แก่ การสึกหรอของ Impeller การเปลี่ยนความเร็วรอบ การเปลี่ยนเส้นผ่านศูนย์กลาง Impeller และการเปลี่ยนความหนืดของของเหลว. เมื่อเปลี่ยนความเร็วรอบ N ต้องใช้ Affinity Laws โดย Q1/Q2 = N1/N2, H1/H2 = (N1/N2)^2 และ HP1/HP2 = (N1/N2)^3. ต้องตรวจสอบ Natural Frequency, Mechanical &amp; Driver Capacity และ NPSH Margin ด้วย.</p>
+<h3>BEP สำคัญอย่างไร และการเดินปั๊มห่างจาก BEP มีผลอย่างไร</h3>
+<p>BEP คือจุดที่อัตราส่วน Hydraulic Power ต่อ Input Power สูงสุด และควรเลือกปั๊มให้ BEP อยู่ใกล้เคียงกับ System Head Curve มากที่สุด. การเดินปั๊มขนาดใหญ่กำลังสูงห่างจาก BEP มากเกินไปจะทำให้เกิดความเสียหายต่อปั๊ม การสึกหรอรุนแรง และระดับ Vibration สูง โดยความเสี่ยงจะลดลงเมื่อลดความเร็วรอบ. ในปั๊มแบบ Open Impeller/Partial Emission หากความหยาบผิวของ Backing Plate เพิ่มจาก 62 micro-inch RMS เป็น 250 micro-inch RMS อาจทำให้ Hydraulic Efficiency ตกลงได้ถึง 10 จุด.</p>
+<figure class="poster"><a href="img/pump-performance-curve-and-efficiency.jpg" target="_blank" rel="noopener"><img src="img/pump-performance-curve-and-efficiency.jpg" alt="โปสเตอร์สรุป: อ่าน Performance Curve vs System Curve: 4 ปัจจัยขยับกราฟและจุดทำงานปั๊ม" loading="lazy"></a><figcaption>โปสเตอร์สรุปบทความ — คลิกเพื่อเปิดรูปเต็ม</figcaption></figure>
+<!-- /prose -->
+<div class="authorbox">
+<div class="av">ป</div>
+<div>
+<h4>ปฏิภาณ สุขเสงี่ยม</h4>
+<p>Product Manager — EPS, Siamraj Public Company Limited — เขียนจากงานเลือกปั๊มและแก้ปัญหาหน้างานจริง</p>
+</div></div>
+<div class="cta-art">
+<h3>ให้ทีมวิศวกรช่วยตรวจระบบคุณไหม</h3>
+<p>ส่งข้อมูลท่อดูด ระดับน้ำ และอัตราการไหลมาให้ทีมวิศวกร FlowCore ตรวจ NPSH กับจุดทำงานให้ — ตอบกลับภายในวันทำการ</p>
+<a class="btn-art" href="../index.html#contact">ขอใบเสนอราคา</a>
+<a class="alt" href="../selector.html">ลองเลือกปั๊มเอง</a>
+</div>
+<div class="tags"><span>performance curve</span><span>system curve</span><span>BEP</span><span>efficiency</span><span>static head</span><span>friction loss</span><span>operating point</span><span>เลือกปั๊ม &amp; Hydraulics</span></div>
+</article>
+<aside class="toc"><b>ในบทความนี้</b><a href="#h-1-performance-curve-vs-system-curve">1. Performance Curve vs. System Curve</a><a href="#h-2-centrifugal-pump-efficiency">2. Centrifugal Pump Efficiency</a><a href="#h-3-tips-on-pump-efficiency-แนวทางปรับลดอัตราไหลและประหยัดพลัง">3. Tips on Pump Efficiency: แนวทางปรับลดอัตราไหลและประหยัดพลังงาน</a><a href="#h-ภาพอธิบาย-12-หน้า">ภาพอธิบาย 12 หน้า</a><a href="#h-คำถามที่พบบ่อย">คำถามที่พบบ่อย</a><div class="peers"><b>บทความในหมวดเดียวกัน</b><a href="pump-operating-efficiency.html">เพิ่มประสิทธิภาพปั๊มทั้งระบบ: จุดที่เสียไฟจริงและวิธีดึงกลับ</a><a href="hydraulic-selection-reliability.html">เลือกคุณสมบัติทางชลศาสตร์เพื่อยืดอายุปั๊ม: BEP, NPSH และสภาวะวิกฤต</a><a href="pump-system-lcc.html">LCC ของระบบปั๊ม: ทำไมปั๊มราคาถูกถึงแพงที่สุดเมื่อคิดทั้งอายุ</a><a href="pump-system-analysis-selection.html">วิเคราะห์ระบบท่อ 4 องค์ประกอบ ก่อนเลือก Centrifugal Pump ให้ตรง 7 ปัจจัย</a></div></aside>
+</div>
+<section class="related"><div class="wrap"><h2>บทความที่เกี่ยวข้อง</h2><div class="rel-grid"><a class="relcard" href="pump-lifecycle-cost-what-does-it-cost.html"><span>เลือกปั๊ม &amp; Hydraulics</span><b>เจาะ Lifecycle Cost ของ Pump: ทำไม Lowest Bidder แพงกว่าเมื่อมี 20 รุ่นจาก 5 ผู้ผลิต</b></a><a class="relcard" href="pump-selection-basics.html"><span>เลือกปั๊ม &amp; Hydraulics</span><b>เลือก Pump เบื้องต้นจาก 3 Design Parameters ก่อนกำหนด Operating Point อย่างไร</b></a><a class="relcard" href="pipeline-waterflood-co2-pumps.html"><span>เลือกปั๊ม &amp; Hydraulics</span><b>เจาะ Pipeline Pumps 40,000 แรงม้า: 7 การสูญเสียที่กำหนดค่าไฟ $1,000/แรงม้า/ปี</b></a></div></div></section>
+
+<footer>
+  <div class="wrap">
+    <div class="fbottom" style="border-top:1px solid var(--line);margin-top:40px;padding:22px 0;font-size:13px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px">
+      <span>© 2026 Siamraj Public Company Limited · FlowCore</span>
+      <span>ตัวเลขเส้นโค้งอ้างอิงจากผลทดสอบผู้ผลิต · ควรยืนยันด้วยโปรแกรมเลือกปั๊ม</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

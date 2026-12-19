@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>วิเคราะห์ระบบท่อ 4 องค์ประกอบ ก่อนเลือก Centrifugal Pump ให้ตรง 7 ปัจจัย | Pump Guru — FlowCore</title>
+<meta name="description" content="ก่อนเปิดแค็ตตาล็อกเลือก Centrifugal Pump ต้องวิเคราะห์ระบบท่อ 4 องค์ประกอบ ทั้งโครงสร้างท่อ ระดับความสูง แรงดันจ่ายเข้าและแรงดันปลายทาง แล้วสรุปเป็น Pump Data Sheet ที่มีปัจจัยชี้ขาด 7 ประการ เช่น Capacity, Differential Head, NPSHA และ Curve Shape เพื่อให้ผู้ผลิตเลือกปั๊มตรงระบบ ลดความเสี่ยง Cavitation">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+<style>
+.art-hero{padding:44px 0 8px;background:linear-gradient(180deg,#F4F7F9 0%,#fff 100%);border-bottom:1px solid var(--line)}
+.art-hero .eyebrow{display:inline-block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--aqua);font-weight:600;margin-bottom:12px}
+.art-hero h1{font-size:clamp(26px,3.4vw,40px);line-height:1.28;max-width:900px;color:var(--navy)}
+.art-meta{display:flex;flex-wrap:wrap;gap:18px;margin-top:18px;font-size:13px;color:var(--muted)}
+.art-meta .pill{background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-weight:600;color:var(--navy)}
+.crumb{font-size:13px;color:var(--muted);padding:16px 0 0}
+.crumb a{color:var(--blue)}
+.art-wrap{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:48px;padding:36px 0 64px;align-items:start}
+@media(max-width:900px){.art-wrap{grid-template-columns:1fr;gap:24px} aside.toc{display:none}}
+article.prose{min-width:0;max-width:760px;font-size:16.5px}
+article.prose h2{margin:38px 0 14px;font-size:clamp(20px,2.2vw,26px);line-height:1.35;color:var(--navy);scroll-margin-top:90px}
+article.prose h3{margin:26px 0 10px;font-size:18px;color:var(--navy)}
+article.prose p{margin:0 0 16px}
+article.prose>p:first-of-type{font-size:17.5px;background:#F4F7F9;border-left:3px solid var(--aqua);padding:16px 20px;border-radius:0 4px 4px 0}
+article.prose ul,article.prose ol{margin:0 0 18px 22px}
+article.prose li{margin-bottom:8px}
+article.prose blockquote{margin:0 0 18px;padding:12px 18px;border-left:3px solid var(--blue-brand);background:#F4F7F9;color:#33475a}
+article.prose code{font-family:"IBM Plex Mono",monospace;font-size:.92em;background:#EEF3F7;padding:1px 6px;border-radius:3px}
+article.prose pre{background:#0F2233;color:#E8F0F6;padding:16px;border-radius:5px;overflow-x:auto;margin:0 0 18px}
+article.prose pre code{background:none;color:inherit;padding:0}
+.tblwrap{overflow-x:auto;max-width:100%;margin:0 0 22px;border:1px solid var(--line);border-radius:5px}
+article.prose table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:420px}
+article.prose th{background:var(--navy);color:#fff;text-align:left;padding:10px 14px;font-weight:600}
+article.prose td{padding:9px 14px;border-top:1px solid var(--line)}
+article.prose tbody tr:nth-child(even){background:#FAFCFD}
+aside.toc{position:sticky;top:96px;font-size:13.5px;border-left:1px solid var(--line);padding-left:18px}
+aside.toc b{display:block;margin-bottom:10px;color:var(--navy);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+aside.toc a{display:block;padding:5px 0;color:var(--muted);line-height:1.45;border-left:2px solid transparent;padding-left:10px;margin-left:-12px}
+aside.toc a:hover{color:var(--blue);border-left-color:var(--aqua)}
+.authorbox{margin:40px 0 0;padding:20px;border:1px solid var(--line);border-radius:6px;background:#fff;display:flex;gap:16px;align-items:flex-start}
+.authorbox .av{flex:0 0 52px;height:52px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:18px}
+.authorbox h4{font-size:15px;color:var(--navy);margin-bottom:4px}
+.authorbox p{font-size:13.5px;color:var(--muted);margin:0}
+.cta-art{margin:36px 0 0;padding:26px;border-radius:6px;background:var(--navy);color:#fff}
+.cta-art h3{color:#fff;margin:0 0 8px;font-size:20px}
+.cta-art p{color:#C9D6E2;font-size:14.5px;margin:0 0 16px}
+.cta-art .btn-art{display:inline-flex;align-items:center;height:42px;padding:0 20px;border-radius:4px;background:var(--aqua);color:#fff;font-weight:600;font-size:14.5px;margin-right:10px}
+.cta-art a.alt{color:#fff;text-decoration:underline;font-size:14.5px}
+.tags{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-size:12.5px;background:#EEF3F7;color:#33475a;border-radius:999px;padding:4px 12px}
+.art-band{background:#EEF3F7;border-bottom:1px solid var(--line);overflow:hidden}
+.art-band img{display:block;width:100%;height:clamp(190px,26vw,360px);object-fit:cover;object-position:center 18%}
+.poster{margin:40px 0 0;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fff}
+.poster img{display:block;width:100%;height:auto}
+.poster figcaption{font-size:13px;color:var(--muted);padding:10px 14px;border-top:1px solid var(--line);background:#FAFCFD}
+.fig{margin:0 0 22px}
+.fig img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:5px}
+.fig figcaption{font-size:13px;color:var(--muted);padding-top:8px}
+.peers{margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+.peers b{display:block;margin-bottom:8px;color:var(--navy);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.peers a{display:block;padding:4px 0;color:var(--muted);font-size:13px;line-height:1.45}
+.peers a:hover{color:var(--blue)}
+.related{padding:26px 0 10px;border-top:1px solid var(--line)}
+.related h2{font-size:clamp(19px,2.2vw,24px);color:var(--navy);margin:28px 0 16px}
+.rel-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.relcard{display:block;border:1px solid var(--line);border-radius:6px;background:#fff;padding:16px 18px;transition:border-color .18s,box-shadow .18s}
+.relcard span{display:block;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--aqua);font-weight:600;margin-bottom:6px}
+.relcard b{display:block;font-size:15px;line-height:1.45;color:var(--navy);font-weight:600}
+.relcard:hover{border-color:var(--blue-brand);box-shadow:0 6px 20px rgba(16,28,46,.08)}
+@media(max-width:640px){.rel-grid{grid-template-columns:1fr}}
+</style>
+<!-- calc-assets -->
+<!-- ai-layer:start (generated by scripts/build_ai_layer.py) -->
+<!-- AI/LLM layer: llms.txt · llms-full.txt · md/ · JSON-LD -->
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta name="author" content="Siamraj Public Company Limited">
+<link rel="alternate" type="text/markdown" href="../md/guru/pump-system-analysis-selection.md">
+<link rel="canonical" href="https://www.flowcore-waterpump.com/guru/pump-system-analysis-selection.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="FlowCore — Siamraj PLC">
+<meta property="og:title" content="วิเคราะห์ระบบท่อ 4 องค์ประกอบ ก่อนเลือก Centrifugal Pump ให้ตรง 7 ปัจจัย | Pump Guru — FlowCore">
+<meta property="og:description" content="ก่อนเปิดแค็ตตาล็อกเลือก Centrifugal Pump ต้องวิเคราะห์ระบบท่อ 4 องค์ประกอบ ทั้งโครงสร้างท่อ ระดับความสูง แรงดันจ่ายเข้าและแรงดันปลายทาง แล้วสรุปเป็น Pump Data Sheet ที่มีปัจจัยชี้ขาด 7 ประการ เช่น Capacity, Differential Head, NPSHA และ Curve Shape เพื่อให้ผู้ผลิตเลือกปั๊มตรงระบบ ลดความเสี่ยง Cavitation">
+<meta property="og:url" content="https://www.flowcore-waterpump.com/guru/pump-system-analysis-selection.html">
+<meta property="og:image" content="https://www.flowcore-waterpump.com/guru/img/pump-system-analysis-selection.jpg">
+<meta name="twitter:image" content="https://www.flowcore-waterpump.com/guru/img/pump-system-analysis-selection.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="วิเคราะห์ระบบท่อ 4 องค์ประกอบ ก่อนเลือก Centrifugal Pump ให้ตรง 7 ปัจจัย | Pump Guru — FlowCore">
+<meta name="twitter:description" content="ก่อนเปิดแค็ตตาล็อกเลือก Centrifugal Pump ต้องวิเคราะห์ระบบท่อ 4 องค์ประกอบ ทั้งโครงสร้างท่อ ระดับความสูง แรงดันจ่ายเข้าและแรงดันปลายทาง แล้วสรุปเป็น Pump Data Sheet ที่มีปัจจัยชี้ขาด 7 ประการ เช่น Capacity, Differential Head, NPSHA และ Curve Shape เพื่อให้ผู้ผลิตเลือกปั๊มตรงระบบ ลดความเสี่ยง Cavitation">
+<link rel="alternate" type="application/rss+xml" title="Pump Guru — FlowCore" href="https://www.flowcore-waterpump.com/feed.xml">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://www.flowcore-waterpump.com/#organization",
+   "name": "Siamraj Public Company Limited",
+   "alternateName": "FlowCore",
+   "email": "pump@siamrajplc.com",
+   "telephone": "02 743 5010",
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "289/9 Moo 10, Old Rain Way Road, Samrong, Phrapradaeng, Samutprakarn 10130",
+    "addressLocality": "Samut Prakan",
+    "addressCountry": "TH"
+   },
+   "contactPoint": {
+    "@type": "ContactPoint",
+    "telephone": "+66 2743 5010",
+    "contactType": "customer service",
+    "areaServed": "TH",
+    "availableLanguage": [
+     "th",
+     "en"
+    ]
+   },
+   "sameAs": [
+    "https://www.siamrajpump.com/",
+    "https://www.siamrajplc.com/",
+    "https://line.me/R/ti/p/@922hjfkh"
+   ],
+   "url": "https://www.flowcore-waterpump.com/"
+  },
+  {
+   "@type": "BlogPosting",
+   "headline": "วิเคราะห์ระบบท่อ 4 องค์ประกอบ ก่อนเลือก Centrifugal Pump ให้ตรง 7 ปัจจัย",
+   "description": "ก่อนเปิดแค็ตตาล็อกเลือก Centrifugal Pump ต้องวิเคราะห์ระบบท่อ 4 องค์ประกอบ ทั้งโครงสร้างท่อ ระดับความสูง แรงดันจ่ายเข้าและแรงดันปลายทาง แล้วสรุปเป็น Pump Data Sheet ที่มีปัจจัยชี้ขาด 7 ประการ เช่น Capacity, Differential Head, NPSHA และ Curve Shape เพื่อให้ผู้ผลิตเลือกปั๊มตรงระบบ ลดความเสี่ยง Cavitation",
+   "inLanguage": "th-TH",
+   "datePublished": "2026-12-19",
+   "dateModified": "2026-12-19",
+   "author": {
+    "@type": "Person",
+    "name": "ปฏิภาณ สุขเสงี่ยม",
+    "jobTitle": "Product Manager — EPS, Siamraj Public Company Limited",
+    "worksFor": {
+     "@id": "https://www.flowcore-waterpump.com/#organization"
+    }
+   },
+   "publisher": {
+    "@id": "https://www.flowcore-waterpump.com/#organization"
+   },
+   "articleSection": "เลือกปั๊ม & Hydraulics",
+   "keywords": "วิเคราะห์ระบบท่อ 4 องค์ประกอบก่อนเลือก Centrifugal Pump อย่างไร",
+   "isPartOf": {
+    "@id": "https://www.flowcore-waterpump.com/guru/#blog"
+   },
+   "audience": {
+    "@type": "Audience",
+    "audienceType": "Thai engineers and maintenance technicians",
+    "geographicArea": {
+     "@type": "Country",
+     "name": "Thailand"
+    }
+   },
+   "about": [
+    {
+     "@type": "Thing",
+     "name": "Centrifugal pump"
+    },
+    {
+     "@type": "Thing",
+     "name": "Net positive suction head"
+    }
+   ],
+   "image": [
+    "https://www.flowcore-waterpump.com/guru/img/pump-system-analysis-selection.jpg"
+   ],
+   "@id": "https://www.flowcore-waterpump.com/guru/pump-system-analysis-selection.html#article",
+   "url": "https://www.flowcore-waterpump.com/guru/pump-system-analysis-selection.html",
+   "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://www.flowcore-waterpump.com/guru/pump-system-analysis-selection.html"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "inLanguage": "th-TH",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "ก่อนเลือก Centrifugal Pump ต้องวิเคราะห์ระบบท่อองค์ประกอบหลักกี่ประการ และมีปัจจัยชี้ขาดบน Pump Data Sheet กี่ประการ?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "ต้องประเมินองค์ประกอบหลักของระบบ 4 ประการ ได้แก่ โครงสร้างการจัดวางระบบท่อ การเปลี่ยนแปลงระดับความสูงตลอดแนวท่อ แรงดันด้านจ่ายที่ป้อนเข้าสู่ปั๊ม และแรงดันที่ต้องการ ณ จุดปลายทาง. ข้อมูลจากการวิเคราะห์ระบบจะถูกกลั่นกรองลงใน Pump Data Sheet โดยมีปัจจัยหลัก 7 ประการ ได้แก่ ช่วงอัตราการไหล ค่า Differential Head ที่ต้องการ ค่า NPSHA ลักษณะกราฟ H-Q ความเร็วรอบของปั๊ม คุณสมบัติของของเหลว และรูปแบบโครงสร้าง."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "ค่า NPSHA ตามบทความนิยามอย่างไร และมีความสำคัญอย่างไร?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "บทความให้นิยาม NPSHA ว่าเป็นค่า Total Suction Head ในหน่วยฟุตของของเหลวสัมบูรณ์ที่วัด ณ หน้าแปลนทางดูดและอ้างอิงกับระดับอ้างอิง แล้วลบออกด้วยค่าความดันไอของของเหลวในหน่วยฟุตสัมบูรณ์. ค่า NPSHA มีความสำคัญต่อความน่าเชื่อถือในการทำงานของปั๊ม เพื่อป้องกันไม่ให้ของเหลวระเหยกลายเป็นไอภายในบริเวณทางดูดจนเกิดความเสียหายต่อใบพัด."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "กราฟ H-Q แบบ Continuously Rising กับ Unstable (Hooked) ต่างกันอย่างไร?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "กราฟแบบ Continuously Rising มีเฮดเพิ่มขึ้นอย่างต่อเนื่องเมื่ออัตราการไหลลดลงจนถึงจุดปิดวาล์วหรือ Zero Flow/Shutoff. ส่วนกราฟแบบ Unstable หรือ Hooked มีจุดเฮดสูงสุดอยู่ที่อัตราการไหลค่าหนึ่งที่มากกว่าศูนย์ ไม่ได้อยู่ที่อัตราการไหลเป็นศูนย์ และช่วงระหว่างจุดปิดวาล์วถึงยอดกราฟมีลักษณะหักลง."
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://www.flowcore-waterpump.com/index.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Pump Guru — วิเคราะห์ระบบท่อ 4 องค์ประกอบ ก่อนเลือก Centrifugal Pump ให้ตรง 7 ปัจจัย",
+     "item": "https://www.flowcore-waterpump.com/guru/pump-system-analysis-selection.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<!-- ai-layer:end -->
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="../index.html"><img src="../flowcore-logo.png" alt="FlowCore"></a>
+    <nav class="nav-links">
+      <a href="../index.html#products">ผลิตภัณฑ์</a>
+      <a href="../selector.html">โปรแกรมเลือกปั๊ม</a>
+      <a href="../tdh.html">คำนวณ TDH</a>
+      <a href="index.html">Pump Guru</a>
+      <a href="calculators.html">เครื่องมือคำนวณ</a>
+      <a href="../index.html#contact">ติดต่อ</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-ghost" href="../index.html#contact">ขอใบเสนอราคา</a>
+      <a class="btn btn-primary" href="../selector.html">เลือกปั๊ม</a>
+    </div>
+  </div>
+</header>
+
+<div class="art-hero"><div class="wrap">
+<div class="crumb"><a href="../index.html">หน้าแรก</a> › <a href="index.html">Pump Guru</a> › <a href="index.html#c-sizing">เลือกปั๊ม &amp; Hydraulics</a></div>
+<span class="eyebrow" style="margin-top:18px">เลือกปั๊ม &amp; Hydraulics</span>
+<h1>วิเคราะห์ระบบท่อ 4 องค์ประกอบ ก่อนเลือก Centrifugal Pump ให้ตรง 7 ปัจจัย</h1>
+<div class="art-meta">
+<span class="pill">เลือกปั๊ม &amp; Hydraulics</span>
+<span>อ่านประมาณ 25 นาที</span>
+<span>โดย ปฏิภาณ สุขเสงี่ยม</span>
+<span>ปรับปรุง 2026-12-19</span>
+</div>
+</div></div>
+
+<div class="wrap art-wrap">
+<article class="prose">
+<p>การคัดเลือกปั๊มหอยโข่ง (Centrifugal Pump) ให้ทำงานได้อย่างมีประสิทธิภาพและเชื่อถือได้ตลอดอายุการใช้งาน ไม่สามารถเริ่มต้นจากการเปิดแค็ตตาล็อกเพื่อเลือกขนาดปั๊มได้โดยตรง แต่ต้องเริ่มจากการทำความเข้าใจคุณลักษณะของระบบท่อและกระบวนการทั้งหมดก่อน ตามหลักการในบทที่ 1 (Introduction) ของหนังสือ <em>Centrifugal Pumps: Design &amp; Application</em> (ฉบับพิมพ์ครั้งที่ 2) ไม่ว่าจะเป็นระบบท่อหมุนเวียนอย่างง่าย (Simple Recirculation Line) หรือระบบท่อส่งขนาดใหญ่ที่ซับซ้อน (Complex Pipeline) เป้าหมายพื้นฐานล้วนเหมือนกันคือการเคลื่อนย้ายของเหลวจากจุดหนึ่งไปยังอีกจุดหนึ่งอย่างสม่ำเสมอและปลอดภัย เนื่องจากสมรรถนะของปั๊มต้องสอดคล้องกับคุณลักษณะของระบบอย่างพอดี การวิเคราะห์ระบบโดยรวมจึงเป็นจุดตั้งต้นที่ขาดไม่ได้ เพื่อแปลงความต้องการของกระบวนการให้กลายเป็นข้อมูลจำเพาะทางวิศวกรรมสำหรับใช้สื่อสารกับผู้ผลิตปั๊ม</p>
+<hr>
+<h2 id="h-1-การวิเคราะห์ระบบท่อ-จุดตั้งต้นของผู้ใช้งานสู่การจัดทำ-pump">1. การวิเคราะห์ระบบท่อ: จุดตั้งต้นของผู้ใช้งานสู่การจัดทำ Pump Data Sheet</h2>
+<p>การกำหนดเงื่อนไขการทำงานของปั๊มถือเป็น <strong>ความรับผิดชอบโดยตรงของผู้ใช้งาน (User)</strong> เพราะผู้ใช้งานย่อมเข้าใจโครงสร้างและข้อจำกัดของระบบท่อในโรงงานได้ดีที่สุด ก่อนจะส่งต่อข้อมูลดังกล่าวให้ผู้ผลิตปั๊มในรูปแบบของ <strong>Pump Data Sheet</strong> และข้อกำหนดทางเทคนิค (Specification) ผู้ใช้งานต้องประเมินองค์ประกอบหลักของระบบ 4 ประการ ได้แก่ โครงสร้างการจัดวางระบบท่อ (System Configuration) การเปลี่ยนแปลงระดับความสูงตลอดแนวท่อ (Changes in Elevation) แรงดันด้านจ่ายที่ป้อนเข้าสู่ปั๊ม (Pressure Supply to the Pump) และแรงดันที่ต้องการ ณ จุดปลายทาง (Pressure Required at the Terminal)</p>
+<p>ข้อมูลจากการวิเคราะห์ระบบทั้ง 4 ด้านนี้จะถูกกลั่นกรองลงใน Pump Data Sheet เพื่อใช้เป็นตัวแปรชี้ขาดในการคัดเลือกปั๊ม โดยมีปัจจัยหลัก 7 ประการที่ผู้ผลิตใช้พิจารณา ดังสรุปในตารางต่อไปนี้</p>
+<div class="tblwrap"><table><thead><tr><th>ปัจจัยชี้ขาดบน Pump Data Sheet</th><th>บทบาทในการวิเคราะห์และคัดเลือกปั๊ม</th></tr></thead><tbody><tr><td><strong>1. ช่วงอัตราการไหล (Capacity Range)</strong></td><td>กำหนดปริมาณของเหลวที่ต้องสูบจ่ายในช่วงการทำงานปกติ ช่วงต่ำสุด และช่วงสูงสุดของระบบ</td></tr><tr><td><strong>2. ค่า Differential Head ที่ต้องการ</strong></td><td>ระบุพลังงานรวมที่ปั๊มต้องสร้างขึ้นเพื่อเอาชนะความสูงสถิตและความสูญเสียในท่อ</td></tr><tr><td><strong>3. ค่า NPSHA</strong></td><td>ระบุพลังงานดูดสุทธิที่มีอยู่จริงในระบบ เพื่อป้องกันการเกิด Cavitation ที่ใบพัด</td></tr><tr><td><strong>4. ลักษณะกราฟ H-Q (Curve Shape)</strong></td><td>กำหนดเสถียรภาพของแรงดันเทียบกับอัตราการไหลให้เหมาะกับการเดินเครื่องเดี่ยวหรือขนาน</td></tr><tr><td><strong>5. ความเร็วรอบของปั๊ม (Pump Speed)</strong></td><td>เชื่อมโยงระหว่างความถี่ไฟฟ้าหรือต้นกำลังที่มีอยู่ กับข้อจำกัดด้าน NPSHA และประสิทธิภาพ</td></tr><tr><td><strong>6. คุณสมบัติของของเหลว (Liquid Characteristics)</strong></td><td>กำหนดความเข้ากันได้ของวัสดุ ความหนืด ความถ่วงจำเพาะ และความต้องการกำลังขับ</td></tr><tr><td><strong>7. รูปแบบโครงสร้าง (Construction)</strong></td><td>กำหนดทิศทางเพลา การแบ่งตัวเรือน (Split) เพื่อความน่าเชื่อถือ การบำรุงรักษา และพื้นที่ติดตั้ง</td></tr></tbody></table></div>
+<p>การระบุข้อมูลทั้ง 7 ประการอย่างครบถ้วนและแม่นยำบน Pump Data Sheet ช่วยลดความคลาดเคลื่อนระหว่างความต้องการจริงของระบบกับสมรรถนะของปั๊มที่ผู้ผลิตเสนอ และเป็นฐานข้อมูลสำคัญสำหรับขั้นตอนการคำนวณเฮดและพลังงานดูดในลำดับถัดไป</p>
+<hr>
+<h2 id="h-2-การหาค่า-differential-head-และ-npsha-เพื่อกำหนดเงื่อนไขทาง">2. การหาค่า Differential Head และ NPSHA เพื่อกำหนดเงื่อนไขทางชลศาสตร์</h2>
+<p>หลังจากกำหนดขอบเขตของระบบแล้ว ขั้นตอนถัดมาคือการแปลงสภาพทางกายภาพของท่อและสภาวะของเหลวให้เป็นตัวเลขทางชลศาสตร์หลักสองค่า ได้แก่ ค่าเฮดแตกต่างที่ปั๊มต้องสร้าง (Differential Head Required) และค่าพลังงานดูดสุทธิที่มีอยู่ในระบบ (Net Positive Suction Head Available: NPSHA)</p>
+<h3>2.1 การกำหนดค่า Differential Head ด้วย System Head Curve</h3>
+<p>ค่าเฮดที่ปั๊มต้องสร้างขึ้นไม่ได้เป็นค่าคงที่ค่าเดียว แต่แปรผันตามอัตราการไหลของของเหลวในท่อ จึงต้องหาจาก <strong>กราฟความต้านทานของระบบ (System Head Curve)</strong> (Figure 1-1 และ Figure 1-2) ซึ่งเป็นกราฟที่พล็อตความสัมพันธ์ระหว่างอัตราการไหลกับผลรวมขององค์ประกอบหลักสองส่วน ได้แก่</p>
+<ol><li><strong>เฮดสถิตทั้งหมด (Total Static Head):</strong> พลังงานที่ต้องใช้เพื่อเอาชนะความแตกต่างของระดับความสูงและความแตกต่างของแรงดันระหว่างต้นทางกับปลายทาง</li><li><strong>ความสูญเสียจากความเสียดทาน (Friction Losses):</strong> พลังงานที่สูญเสียไปจากการไหลของของเหลวผ่านท่อ วาล์ว และข้อต่อต่างๆ ซึ่งจะเพิ่มขึ้นตามอัตราการไหล</li></ol>
+<p>เมื่อนำกราฟความต้านทานของระบบมาพิจารณา วิศวกรสามารถอ่านค่า Differential Head ที่ปั๊มหนึ่งตัวหรือหลายตัวต้องสร้างได้โดยตรง ณ อัตราการไหลที่ต้องการ ทำให้เห็นจุดตัดการทำงานที่แท้จริงของระบบ</p>
+<h3>2.2 นิยามและความสำคัญของ NPSHA</h3>
+<p>ค่า <strong>Net Positive Suction Head Available (NPSHA)</strong> เป็นตัวแปรที่มีความสำคัญอย่างยิ่งต่อความน่าเชื่อถือในการทำงานของปั๊ม เพื่อป้องกันไม่ให้ของเหลวระเหยกลายเป็นไอภายในบริเวณทางดูดจนเกิดความเสียหายต่อใบพัด ในบทที่ 1 ได้ให้นิยามเชิงวิศวกรรมของ NPSHA ไว้อย่างชัดเจนดังนี้</p>
+<blockquote><strong>NPSHA</strong> คือ ค่า Total Suction Head ในหน่วยฟุตของของเหลวสัมบูรณ์ (Feet of Liquid Absolute) ที่วัด ณ หน้าแปลนทางดูด (Suction Nozzle) และอ้างอิงกับระดับอ้างอิง (Datum) แล้วลบออกด้วยค่าความดันไอของของเหลว (Vapor Pressure) ในหน่วยฟุตสัมบูรณ์</blockquote>
+<p>การคำนวณค่า Differential Head และ NPSHA ที่แม่นยำจะกลายเป็นเงื่อนไขตั้งต้นในการพิจารณาว่า ควรเลือกรูปทรงของกราฟสมรรถนะปั๊มแบบใดจึงจะทำงานร่วมกับระบบได้อย่างมีเสถียรภาพ</p>
+<hr>
+<h2 id="h-3-ลักษณะของกราฟ-head-capacity-curve-continuously-rising-เทีย">3. ลักษณะของกราฟ Head-Capacity Curve: Continuously Rising เทียบกับ Unstable (Hooked) Curves</h2>
+<p>รูปทรงของกราฟความสัมพันธ์ระหว่างเฮดกับอัตราการไหล (Head-Capacity Curve หรือ H-Q Curve) เป็นประเด็นที่มักเกิดข้อกำหนดที่เข้มงวดเกินความจำเป็นในเอกสารจัดซื้อ การเข้าใจความแตกต่างทางชลศาสตร์ระหว่างกราฟสองรูปแบบหลักช่วยให้วิศวกรประเมินข้อดีข้อเสียได้ตรงตามสภาพการใช้งานจริง</p>
+<ol><li><strong>กราฟแบบเพิ่มขึ้นอย่างต่อเนื่อง (Continuously Rising Curve):</strong> (Figure 1-3) เป็นลักษณะกราฟที่เฮดจะเพิ่มขึ้นอย่างต่อเนื่องเมื่ออัตราการไหลลดลงจนถึงจุดปิดวาล์ว (Zero Flow / Shutoff) ข้อกำหนดทางวิศวกรรมส่วนใหญ่มักระบุให้ใช้กราฟแบบนี้ โดยกำหนดเปอร์เซ็นต์การเพิ่มขึ้นของเฮดจากจุดประสิทธิภาพสูงสุด (Best Efficiency Point: BEP) ไปยังจุดปิดวาล์วตามขีดจำกัดและรูปแบบการเดินเครื่องของระบบ</li><li><strong>กราฟแบบไม่เสถียรหรือแบบโค้งงอ (Unstable or Hooked Curve):</strong> (Figure 1-4) เป็นกราฟที่จุดเฮดสูงสุดไม่ได้อยู่ที่อัตราการไหลเป็นศูนย์ แต่อยู่ที่อัตราการไหลค่าหนึ่งที่มากกว่าศูนย์ ทำให้ช่วงระหว่างจุดปิดวาล์วถึงยอดกราฟมีลักษณะหักลง</li></ol>
+<div class="tblwrap"><table><thead><tr><th>มิติเปรียบเทียบ</th><th>Continuously Rising Curve</th><th>Unstable / Hooked Curve</th></tr></thead><tbody><tr><td><strong>ตำแหน่งเฮดสูงสุด</strong></td><td>อยู่ที่จุด Shutoff (อัตราการไหลเป็นศูนย์)</td><td>อยู่ที่อัตราการไหลค่าหนึ่งที่มากกว่าศูนย์</td></tr><tr><td><strong>การเดินเครื่องแบบขนาน (Parallel)</strong></td><td>ปลอดภัย นำปั๊มตัวที่สองเข้าระบบได้ง่าย และแบ่งภาระการไหลได้ดี</td><td>เสี่ยงสูง เฮดที่จุดศูนย์อาจต่ำกว่าระบบจนนำปั๊มตัวที่สองเข้าระบบไม่ได้ หรือจ่ายน้ำไม่เท่ากัน</td></tr><tr><td><strong>ศักยภาพด้านเฮดและประสิทธิภาพ</strong></td><td>ต่ำกว่าเมื่อเทียบกับแบบ Unstable ในพิกัดเดียวกัน</td><td><strong>สร้างเฮดได้สูงกว่าและมีประสิทธิภาพสูงกว่า</strong></td></tr><tr><td><strong>ความสัมพันธ์กับ Specific Speed</strong></td><td>พบได้ชัดเจนขึ้นเมื่อค่า Specific Speed เพิ่มขึ้น</td><td>มักจำกัดอยู่ในช่วง <strong>Specific Speed ต่ำ</strong> เท่านั้น</td></tr></tbody></table></div>
+<p>เหตุผลสำคัญที่ทำให้กราฟแบบ Unstable ไม่เป็นที่ต้องการในระบบที่ต้องเดินปั๊มหลายตัวแบบขนาน (Parallel Operation) มีอยู่สองประการ ประการแรก ค่าเฮดที่อัตราการไหลเป็นศูนย์ (Zero Flow Head) อาจต่ำกว่าค่า System Head ทำให้ไม่สามารถนำปั๊มตัวที่สองเข้าสู่ระบบ (Bring Online) ได้ ประการที่สอง ปั๊มที่เดินขนานกันอาจจ่ายอัตราการไหลไม่เท่ากัน โดยแรงดันด้านจ่ายของปั๊มตัวหนึ่งจะไปเป็นตัวกำหนดอัตราการไหลของปั๊มอีกตัวหนึ่ง</p>
+<p>อย่างไรก็ตาม หนังสือ <em>Centrifugal Pumps: Design &amp; Application</em> ชี้ให้เห็นว่า แม้ข้อกังวลเรื่องการเดินเครื่องแบบขนานจะเป็นเหตุผลที่สมเหตุสมผล แต่การที่ข้อกำหนดจำนวนมาก <strong>ห้ามใช้กราฟแบบ Unstable ในทุกกรณี</strong> ถือเป็นเรื่องที่น่าเสียดาย เพราะในงานที่ไม่ได้เดินปั๊มขนานกัน กราฟแบบ Unstable สามารถใช้งานได้อย่างสมบูรณ์แบบ และที่สำคัญคือ <strong>ปั๊มที่มีกราฟแบบ Unstable จะให้ค่าเฮดที่สูงกว่าและมีประสิทธิภาพดีกว่าปั๊มแบบ Continuously Rising</strong> ทั้งนี้ แนวโน้มความไม่เสถียรของกราฟมักจำกัดอยู่เฉพาะในกลุ่มปั๊มที่มีค่า <strong>Specific Speed ต่ำ</strong> เท่านั้น และเมื่อค่า Specific Speed เพิ่มสูงขึ้น กราฟ H-Q จะมีความเสถียรขึ้นเองโดยธรรมชาติ</p>
+<hr>
+<h2 id="h-4-อิทธิพลของความเร็วรอบและคุณสมบัติของของเหลวต่อสมรรถนะและกำ">4. อิทธิพลของความเร็วรอบและคุณสมบัติของของเหลวต่อสมรรถนะและกำลังขับ</h2>
+<p>เมื่อกำหนดเงื่อนไขทางชลศาสตร์ของระบบได้แล้ว ปัจจัยด้านความเร็วรอบและคุณสมบัติทางกายภาพ-เคมีของของเหลวจะเข้ามามีบทบาทโดยตรงต่อการเลือกวัสดุ ขนาดปั๊ม แรงดันที่เกิดขึ้นจริง กำลังม้าที่ต้องใช้ (Horsepower) รวมถึงขั้นตอนการทดสอบในโรงงาน</p>
+<h3>4.1 ความเร็วรอบของปั๊ม (Pump Speed)</h3>
+<p>ผู้ใช้งานอาจเป็นผู้เสนอความเร็วรอบที่ต้องการบน Pump Data Sheet เพื่อให้สอดคล้องกับความถี่ของระบบไฟฟ้าหรือความเร็วรอบของต้นกำลัง (Driver) ที่มีอยู่ อย่างไรก็ตาม <strong>ผู้ผลิตปั๊มยังคงเป็นผู้รับผิดชอบขั้นสุดท้าย</strong> ในการตรวจสอบและยืนยันว่าความเร็วรอบที่ต้องการนั้นมีความเข้ากันได้กับค่า NPSHA ของระบบ และสามารถคัดเลือกปั๊มที่มีประสิทธิภาพเหมาะสมที่สุดได้จริง</p>
+<h3>4.2 คุณสมบัติของของเหลวและการเลือกวัสดุ (Liquid Characteristics)</h3>
+<p>อายุการใช้งานของปั๊มขึ้นอยู่กับความเข้ากันได้ระหว่างวัสดุตัวปั๊มกับของเหลวที่สูบ เนื่องจากผู้ใช้งานมีความคุ้นเคยกับของเหลวในกระบวนการของตนมากที่สุด จึงมักเป็นผู้ระบุชนิดวัสดุให้ผู้ผลิต แต่ในกรณีที่ต้องให้ผู้ผลิตเป็นผู้คัดเลือกวัสดุให้ ผู้ใช้งานจำเป็นต้องส่งมอบข้อมูลของเหลวอย่างครบถ้วน เพราะของเหลวในอุตสาหกรรมมีตั้งแต่ของเหลวใสสะอาดไปจนถึงของเหลวที่มีก๊าซ ไอระเหย หรือของแข็งปะปน ข้อมูลที่ขาดไม่ได้ประกอบด้วย อุณหภูมิ ความถ่วงจำเพาะ (Specific Gravity) ค่าความเป็นกรด-ด่าง (pH Level) ปริมาณของแข็ง (Solid Content) ปริมาณอากาศที่แทรกตัวหรือก๊าซที่ละลายอยู่ (Entrained Air / Dissolved Gas) และสภาพการกัดกร่อน (Corrosiveness) โดยผู้ผลิตจะนำข้อมูลเหล่านี้มาพิจารณาร่วมกับความเค้นขณะใช้งาน (Operating Stresses) รวมถึงผลกระทบจากการกัดกร่อนทางเคมี (Corrosion) การกัดเซาะ (Erosion) และการเสียดสี (Abrasion)</p>
+<h3>4.3 อิทธิพลของความหนืด (Viscosity)</h3>
+<p>เมื่อของเหลวไหลผ่านภายในปั๊ม ความหนืดจะเพิ่มความสูญเสียทางอุทกพลศาสตร์ (Hydrodynamic Losses) โดยตรง การเพิ่มขึ้นของความหนืดส่งผลให้ <strong>เฮดที่ปั๊มสร้างได้ลดลง ประสิทธิภาพลดลง และกำลังขับที่ปั๊มดูดซับ (Power Absorbed) เพิ่มสูงขึ้น</strong> (Figure 1-5)</p>
+<p>ในทางปฏิบัติ ปั๊มหอยโข่งถูกนำไปใช้งานอย่างแพร่หลายกับของเหลวที่มีความหนืดต่ำกว่า <strong>3,000 SSU</strong> และมีการประยุกต์ใช้ได้สูงถึง <strong>15,000 SSU</strong> แต่ข้อเท็จจริงสำคัญที่วิศวกรต้องตระหนักคือ <strong>ขนาดของช่องทางการไหลภายในปั๊มมีผลอย่างมากต่อความสูญเสียจากความหนืด</strong> ปั๊มที่มีขนาดเล็กจะได้รับผลกระทบจากความหนืดรุนแรงกว่าปั๊มขนาดใหญ่ เมื่อขนาดกายภาพของปั๊มใหญ่ขึ้น ขีดจำกัดความหนืดสูงสุดที่ปั๊มรองรับได้จะเพิ่มขึ้นตามไปด้วย (Figure 1-6)</p>
+<ul><li>ปั๊มที่มีขนาดหัวจ่าย (Discharge Nozzle) <strong>3 นิ้ว</strong> สามารถรองรับความหนืดได้ประมาณ <strong>500 SSU</strong></li><li>ปั๊มที่มีขนาดหัวจ่าย <strong>6 นิ้ว</strong> สามารถรองรับความหนืดได้ถึง <strong>1,700 SSU</strong></li></ul>
+<p>แม้ปั๊มหอยโข่งจะสามารถสูบของเหลวที่มีความหนืดสูงกว่าเกณฑ์ดังกล่าวได้ แต่จะต้องเผชิญกับความสูญเสียด้านสมรรถนะที่เพิ่มขึ้นอย่างรวดเร็ว หากความหนืดสูงเกินไปสำหรับปั๊มขนาดเดิม จำเป็นต้องขยับไปใช้ปั๊มที่มีขนาดใหญ่ขึ้น ทั้งนี้ วิธีการคำนวณและคาดการณ์สมรรถนะของปั๊มเมื่อใช้งานกับของเหลวหนืดได้ถูกกำหนดไว้อย่างชัดเจนในมาตรฐานของ <strong>Hydraulic Institute Standards</strong></p>
+<h3>4.4 อิทธิพลของความถ่วงจำเพาะ (Specific Gravity)</h3>
+<p>สำหรับของเหลวที่ไม่มีความหนืด (Nonviscous Liquid) ปั๊มหอยโข่งจะสร้างค่า <strong>Head</strong> ได้เท่าเดิมโดยไม่ได้รับผลกระทบจากความถ่วงจำเพาะ (Specific Gravity: sp gr) ของของเหลว แต่ค่า <strong>ความดันแตกต่าง (Differential Pressure)</strong> จะเปลี่ยนแปลงแปรผันตรงกับความถ่วงจำเพาะ ตามความสัมพันธ์</p>
+<pre><code>Differential pressure (psi) = (Differential head (ft) × sp gr)/2.31</code></pre>
+<p>ตัวอย่างเปรียบเทียบใน Figure 1-7 แสดงให้เห็นอย่างชัดเจนว่า เมื่อปั๊มสร้างเฮดเท่ากัน ของเหลวที่มีความถ่วงจำเพาะต่างกันจะให้แรงดันด้านจ่ายต่างกันอย่างมาก</p>
+<div class="tblwrap"><table><thead><tr><th>ชนิดของเหลว</th><th>ความถ่วงจำเพาะ (Specific Gravity)</th><th>แรงดันด้านจ่าย (Differential Pressure)</th></tr></thead><tbody><tr><td><strong>อีเทน (Ethane)</strong></td><td>0.50</td><td>216 psi</td></tr><tr><td><strong>น้ำมันดิบ (Crude Oil)</strong></td><td>0.85</td><td>368 psi</td></tr><tr><td><strong>น้ำ (Water)</strong></td><td>1.00</td><td>433 psi</td></tr></tbody></table></div>
+<p>นอกจากแรงดันแล้ว <strong>กำลังม้าที่ปั๊มดูดซับ (Horsepower Absorbed)</strong> ยังแปรผันตรงกับความถ่วงจำเพาะเช่นเดียวกัน (Figure 1-8) ประเด็นนี้ส่งผลกระทบเชิงปฏิบัติอย่างสำคัญต่อการทดสอบปั๊มในโรงงานผู้ผลิต (Factory Testing) กล่าวคือ หากปั๊มถูกจัดซื้อเพื่อสูบสารไฮโดรคาร์บอนที่มีความถ่วงจำเพาะ <strong>0.5</strong> มอเตอร์ที่จัดหามาสำหรับใช้งานจริง (Contract Motor) จะถูกเลือกขนาดให้มีค่าเผื่อ (Margin) เหนือกำลังม้าสูงสุดที่ปลายกราฟ (End of Curve Horsepower) ของไฮโดรคาร์บอนนั้น แต่เมื่อนำปั๊มดังกล่าวมาทดสอบสมรรถนะที่โรงงานด้วยน้ำสะอาดที่มีความถ่วงจำเพาะ <strong>1.0</strong> กำลังม้าที่ปั๊มดูดซับจะพุ่งสูงขึ้นเป็น <strong>2 เท่า</strong> ของการใช้งานจริงในสนาม จึงไม่สามารถใช้ Contract Motor ในการทดสอบที่โรงงานได้ และจำเป็นต้องใช้มอเตอร์ทดสอบมาตรฐานของผู้ผลิต (Standard Test Motor) แทน</p>
+<hr>
+<h2 id="h-5-รูปแบบโครงสร้าง-construction-และกระบวนการคัดเลือกปั๊ม-pump">5. รูปแบบโครงสร้าง (Construction) และกระบวนการคัดเลือกปั๊ม (Pump Selection)</h2>
+<p>หลังจากวิเคราะห์ระบบและคุณสมบัติของของเหลวจนครบถ้วนแล้ว ขั้นตอนสุดท้ายก่อนการสั่งซื้อคือการกำหนดรูปแบบโครงสร้างทางกลของปั๊มและการค้นหาจุดทำงานที่เหมาะสมจากฐานข้อมูลสมรรถนะของผู้ผลิต</p>
+<h3>5.1 การกำหนดรูปแบบโครงสร้าง (Construction)</h3>
+<p>รูปแบบโครงสร้างของปั๊มมักถูกระบุไว้ใน Pump Data Sheet โดยใช้คำจำกัดความทั่วไป เช่น ปั๊มแนวนอน (<strong>Horizontal</strong>), ปั๊มแนวตั้ง (<strong>Vertical</strong>), ตัวเรือนแยกแนวรัศมี (<strong>Radial Split</strong>) และตัวเรือนแยกแนวแกน (<strong>Axial Split</strong>) การตัดสินใจเลือกรูปแบบโครงสร้างสำหรับงานส่วนใหญ่พิจารณาจากปัจจัยหลัก 4 ประการ ได้แก่</p>
+<ol><li><strong>ความน่าเชื่อถือในการทำงาน (Reliability)</strong></li><li><strong>ความสะดวกในการบำรุงรักษา (Ease of Maintenance)</strong></li><li><strong>พื้นที่ติดตั้งที่มีอยู่ (Available Real Estate)</strong></li><li><strong>พารามิเตอร์การทำงานของระบบ (Operating Parameters)</strong></li></ol>
+<p>แม้ผู้ใช้งานจะระบุความต้องการเบื้องต้นไว้ใน Data Sheet แต่ <strong>ผู้ผลิตปั๊มยังคงเป็นผู้รับผิดชอบขั้นสุดท้าย</strong> ในการคัดเลือกรูปแบบโครงสร้างที่เหมาะสมและปลอดภัยที่สุดสำหรับเงื่อนไขการทำงานนั้น</p>
+<h3>5.2 กระบวนการคัดเลือกปั๊ม (Pump Selection Process)</h3>
+<p>เมื่อข้อมูลทั้งหมดบน Pump Data Sheet พร้อมสมบูรณ์ กระบวนการคัดเลือกปั๊มจะดำเนินการตามลำดับขั้นตอนต่อไปนี้</p>
+<ol><li><strong>คัดแยกหมวดหมู่โครงสร้างจาก Sales Book:</strong> ผู้ผลิตจะนำข้อมูลจาก Data Sheet ไปเทียบกับคู่มือการขาย (<strong>Sales Book</strong>) ซึ่งมักแบ่งออกเป็นหมวดหมู่ตามรูปแบบโครงสร้างของปั๊มแต่ละประเภท</li><li><strong>ตรวจสอบขอบเขตด้วย Performance Maps:</strong> ใช้แผนภาพสมรรถนะรวม (<strong>Performance Maps</strong>) เพื่อดูช่วงอัตราการไหล (Capacity) และเฮด (Head) ที่มีจำหน่ายในรุ่นมาตรฐาน</li><li><strong>ประเมินจุดทำงานจากกราฟเฉพาะรุ่น (Individual Performance Curves):</strong> เมื่อพบช่วงที่ต้องการแล้ว จะตรวจสอบรายละเอียดจากกราฟสมรรถนะของปั๊มแต่ละรุ่นเพื่อดูค่า <strong>ประสิทธิภาพ (Efficiency)</strong> และค่า <strong>NPSHR</strong> เทียบกับเงื่อนไขของระบบ</li><li><strong>ตัดสินใจกรณีอยู่ในเกณฑ์หรือนอกเกณฑ์มาตรฐาน:</strong></li><li><strong>กรณีอยู่ในช่วงสมรรถนะของ Sales Book:</strong> กระบวนการคัดเลือกจะทำได้ค่อนข้างง่ายและรวดเร็ว สามารถเลือกปั๊มมาตรฐานที่สอดคล้องกับเงื่อนไขได้ทันที</li><li><strong>กรณีอยู่นอกช่วงสมรรถนะที่มีอยู่ (Outside Existing Range):</strong> การคัดเลือกจะไม่สามารถทำแบบมาตรฐานได้อีกต่อไป และจะกลายเป็น <strong>ความรับผิดชอบของผู้ออกแบบปั๊ม (Pump Designer)</strong> ในการออกแบบหรือดัดแปลงให้ตอบโจทย์ระบบเฉพาะทางนั้นๆ</li></ol>
+<hr>
+<h2 id="h-6-กรอบความรับผิดชอบร่วมระหว่างผู้ใช้งานและผู้ผลิตในการคัดเลื">6. กรอบความรับผิดชอบร่วมระหว่างผู้ใช้งานและผู้ผลิตในการคัดเลือกปั๊ม</h2>
+<p>การคัดเลือกปั๊มหอยโข่งที่ประสบความสำเร็จต้องอาศัยการแบ่งความรับผิดชอบที่ชัดเจนระหว่าง <strong>ผู้ใช้งาน (User)</strong> ซึ่งต้องวิเคราะห์ระบบท่อ เฮดสถิต ความสูญเสีย ค่า NPSHA และคุณสมบัติของของเหลวให้ครบถ้วนบน Pump Data Sheet กับ <strong>ผู้ผลิตและผู้ออกแบบปั๊ม (Manufacturer / Pump Designer)</strong> ซึ่งต้องรับผิดชอบในการยืนยันความเร็วรอบที่สอดคล้องกับ NPSHA เลือกรูปแบบโครงสร้างที่เหมาะสม ปรับแก้ผลกระทบจากความหนืดและความถ่วงจำเพาะ รวมถึงวางแผนการทดสอบในโรงงานอย่างถูกต้อง เพื่อป้องกันปัญหา Cavitation ความไม่เสถียรในการเดินเครื่องแบบขนาน หรือกำลังขับไม่เพียงพอเมื่อนำปั๊มไปติดตั้งใช้งานจริง</p>
+<h2 id="h-ภาพอธิบาย-12-หน้า">ภาพอธิบาย 12 หน้า</h2>
+<p>ภาพชุดนี้สรุปเนื้อหาบทความ «วิเคราะห์ระบบท่อ 4 องค์ประกอบ ก่อนเลือก Centrifugal Pump ให้ตรง 7 ปัจจ» ทีละหน้า — เปิดดูประกอบกับตัวเลขในตารางด้านบนได้เลย</p>
+<figure class="fig"><img src="img/pump-system-analysis-selection/p01.jpg" alt="ภาพอธิบายหน้า 1: วิเคราะห์ระบบท่อ 4 องค์ประกอบ ก่อนเลือก Centrifugal Pump ให้ตรง 7 ปัจจ" loading="lazy"><figcaption>ภาพอธิบายหน้า 1: วิเคราะห์ระบบท่อ 4 องค์ประกอบ ก่อนเลือก Centrifugal Pump ให้ตรง 7 ปัจจ</figcaption></figure>
+<figure class="fig"><img src="img/pump-system-analysis-selection/p02.jpg" alt="ภาพอธิบายหน้า 2: วิเคราะห์ระบบท่อ 4 องค์ประกอบ ก่อนเลือก Centrifugal Pump ให้ตรง 7 ปัจจ" loading="lazy"><figcaption>ภาพอธิบายหน้า 2: วิเคราะห์ระบบท่อ 4 องค์ประกอบ ก่อนเลือก Centrifugal Pump ให้ตรง 7 ปัจจ</figcaption></figure>
+<figure class="fig"><img src="img/pump-system-analysis-selection/p03.jpg" alt="ภาพอธิบายหน้า 3: วิเคราะห์ระบบท่อ 4 องค์ประกอบ ก่อนเลือก Centrifugal Pump ให้ตรง 7 ปัจจ" loading="lazy"><figcaption>ภาพอธิบายหน้า 3: วิเคราะห์ระบบท่อ 4 องค์ประกอบ ก่อนเลือก Centrifugal Pump ให้ตรง 7 ปัจจ</figcaption></figure>
+<figure class="fig"><img src="img/pump-system-analysis-selection/p04.jpg" alt="ภาพอธิบายหน้า 4: วิเคราะห์ระบบท่อ 4 องค์ประกอบ ก่อนเลือก Centrifugal Pump ให้ตรง 7 ปัจจ" loading="lazy"><figcaption>ภาพอธิบายหน้า 4: วิเคราะห์ระบบท่อ 4 องค์ประกอบ ก่อนเลือก Centrifugal Pump ให้ตรง 7 ปัจจ</figcaption></figure>
+<figure class="fig"><img src="img/pump-system-analysis-selection/p05.jpg" alt="ภาพอธิบายหน้า 5: วิเคราะห์ระบบท่อ 4 องค์ประกอบ ก่อนเลือก Centrifugal Pump ให้ตรง 7 ปัจจ" loading="lazy"><figcaption>ภาพอธิบายหน้า 5: วิเคราะห์ระบบท่อ 4 องค์ประกอบ ก่อนเลือก Centrifugal Pump ให้ตรง 7 ปัจจ</figcaption></figure>
+<figure class="fig"><img src="img/pump-system-analysis-selection/p06.jpg" alt="ภาพอธิบายหน้า 6: วิเคราะห์ระบบท่อ 4 องค์ประกอบ ก่อนเลือก Centrifugal Pump ให้ตรง 7 ปัจจ" loading="lazy"><figcaption>ภาพอธิบายหน้า 6: วิเคราะห์ระบบท่อ 4 องค์ประกอบ ก่อนเลือก Centrifugal Pump ให้ตรง 7 ปัจจ</figcaption></figure>
+<figure class="fig"><img src="img/pump-system-analysis-selection/p07.jpg" alt="ภาพอธิบายหน้า 7: วิเคราะห์ระบบท่อ 4 องค์ประกอบ ก่อนเลือก Centrifugal Pump ให้ตรง 7 ปัจจ" loading="lazy"><figcaption>ภาพอธิบายหน้า 7: วิเคราะห์ระบบท่อ 4 องค์ประกอบ ก่อนเลือก Centrifugal Pump ให้ตรง 7 ปัจจ</figcaption></figure>
+<figure class="fig"><img src="img/pump-system-analysis-selection/p08.jpg" alt="ภาพอธิบายหน้า 8: วิเคราะห์ระบบท่อ 4 องค์ประกอบ ก่อนเลือก Centrifugal Pump ให้ตรง 7 ปัจจ" loading="lazy"><figcaption>ภาพอธิบายหน้า 8: วิเคราะห์ระบบท่อ 4 องค์ประกอบ ก่อนเลือก Centrifugal Pump ให้ตรง 7 ปัจจ</figcaption></figure>
+<figure class="fig"><img src="img/pump-system-analysis-selection/p09.jpg" alt="ภาพอธิบายหน้า 9: วิเคราะห์ระบบท่อ 4 องค์ประกอบ ก่อนเลือก Centrifugal Pump ให้ตรง 7 ปัจจ" loading="lazy"><figcaption>ภาพอธิบายหน้า 9: วิเคราะห์ระบบท่อ 4 องค์ประกอบ ก่อนเลือก Centrifugal Pump ให้ตรง 7 ปัจจ</figcaption></figure>
+<figure class="fig"><img src="img/pump-system-analysis-selection/p10.jpg" alt="ภาพอธิบายหน้า 10: วิเคราะห์ระบบท่อ 4 องค์ประกอบ ก่อนเลือก Centrifugal Pump ให้ตรง 7 ปัจจ" loading="lazy"><figcaption>ภาพอธิบายหน้า 10: วิเคราะห์ระบบท่อ 4 องค์ประกอบ ก่อนเลือก Centrifugal Pump ให้ตรง 7 ปัจจ</figcaption></figure>
+<figure class="fig"><img src="img/pump-system-analysis-selection/p11.jpg" alt="ภาพอธิบายหน้า 11: วิเคราะห์ระบบท่อ 4 องค์ประกอบ ก่อนเลือก Centrifugal Pump ให้ตรง 7 ปัจจ" loading="lazy"><figcaption>ภาพอธิบายหน้า 11: วิเคราะห์ระบบท่อ 4 องค์ประกอบ ก่อนเลือก Centrifugal Pump ให้ตรง 7 ปัจจ</figcaption></figure>
+<figure class="fig"><img src="img/pump-system-analysis-selection/p12.jpg" alt="ภาพอธิบายหน้า 12: วิเคราะห์ระบบท่อ 4 องค์ประกอบ ก่อนเลือก Centrifugal Pump ให้ตรง 7 ปัจจ" loading="lazy"><figcaption>ภาพอธิบายหน้า 12: วิเคราะห์ระบบท่อ 4 องค์ประกอบ ก่อนเลือก Centrifugal Pump ให้ตรง 7 ปัจจ</figcaption></figure>
+<h2 id="h-คำถามที่พบบ่อย">คำถามที่พบบ่อย</h2>
+<h3>ก่อนเลือก Centrifugal Pump ต้องวิเคราะห์ระบบท่อองค์ประกอบหลักกี่ประการ และมีปัจจัยชี้ขาดบน Pump Data Sheet กี่ประการ?</h3>
+<p>ต้องประเมินองค์ประกอบหลักของระบบ 4 ประการ ได้แก่ โครงสร้างการจัดวางระบบท่อ การเปลี่ยนแปลงระดับความสูงตลอดแนวท่อ แรงดันด้านจ่ายที่ป้อนเข้าสู่ปั๊ม และแรงดันที่ต้องการ ณ จุดปลายทาง. ข้อมูลจากการวิเคราะห์ระบบจะถูกกลั่นกรองลงใน Pump Data Sheet โดยมีปัจจัยหลัก 7 ประการ ได้แก่ ช่วงอัตราการไหล ค่า Differential Head ที่ต้องการ ค่า NPSHA ลักษณะกราฟ H-Q ความเร็วรอบของปั๊ม คุณสมบัติของของเหลว และรูปแบบโครงสร้าง.</p>
+<h3>ค่า NPSHA ตามบทความนิยามอย่างไร และมีความสำคัญอย่างไร?</h3>
+<p>บทความให้นิยาม NPSHA ว่าเป็นค่า Total Suction Head ในหน่วยฟุตของของเหลวสัมบูรณ์ที่วัด ณ หน้าแปลนทางดูดและอ้างอิงกับระดับอ้างอิง แล้วลบออกด้วยค่าความดันไอของของเหลวในหน่วยฟุตสัมบูรณ์. ค่า NPSHA มีความสำคัญต่อความน่าเชื่อถือในการทำงานของปั๊ม เพื่อป้องกันไม่ให้ของเหลวระเหยกลายเป็นไอภายในบริเวณทางดูดจนเกิดความเสียหายต่อใบพัด.</p>
+<h3>กราฟ H-Q แบบ Continuously Rising กับ Unstable (Hooked) ต่างกันอย่างไร?</h3>
+<p>กราฟแบบ Continuously Rising มีเฮดเพิ่มขึ้นอย่างต่อเนื่องเมื่ออัตราการไหลลดลงจนถึงจุดปิดวาล์วหรือ Zero Flow/Shutoff. ส่วนกราฟแบบ Unstable หรือ Hooked มีจุดเฮดสูงสุดอยู่ที่อัตราการไหลค่าหนึ่งที่มากกว่าศูนย์ ไม่ได้อยู่ที่อัตราการไหลเป็นศูนย์ และช่วงระหว่างจุดปิดวาล์วถึงยอดกราฟมีลักษณะหักลง.</p>
+<figure class="poster"><a href="img/pump-system-analysis-selection.jpg" target="_blank" rel="noopener"><img src="img/pump-system-analysis-selection.jpg" alt="โปสเตอร์สรุป: วิเคราะห์ระบบท่อ 4 องค์ประกอบ ก่อนเลือก Centrifugal Pump ให้ตรง 7 ปัจจัย" loading="lazy"></a><figcaption>โปสเตอร์สรุปบทความ — คลิกเพื่อเปิดรูปเต็ม</figcaption></figure>
+<!-- /prose -->
+<div class="authorbox">
+<div class="av">ป</div>
+<div>
+<h4>ปฏิภาณ สุขเสงี่ยม</h4>
+<p>Product Manager — EPS, Siamraj Public Company Limited — เขียนจากงานเลือกปั๊มและแก้ปัญหาหน้างานจริง</p>
+</div></div>
+<div class="cta-art">
+<h3>ให้ทีมวิศวกรช่วยตรวจระบบคุณไหม</h3>
+<p>ส่งข้อมูลท่อดูด ระดับน้ำ และอัตราการไหลมาให้ทีมวิศวกร FlowCore ตรวจ NPSH กับจุดทำงานให้ — ตอบกลับภายในวันทำการ</p>
+<a class="btn-art" href="../index.html#contact">ขอใบเสนอราคา</a>
+<a class="alt" href="../selector.html">ลองเลือกปั๊มเอง</a>
+</div>
+<div class="tags"><span>Centrifugal Pump</span><span>System Analysis</span><span>Pump Selection</span><span>Pump Data Sheet</span><span>NPSHA</span><span>Cavitation</span><span>H-Q Curve</span><span>เลือกปั๊ม &amp; Hydraulics</span></div>
+</article>
+<aside class="toc"><b>ในบทความนี้</b><a href="#h-1-การวิเคราะห์ระบบท่อ-จุดตั้งต้นของผู้ใช้งานสู่การจัดทำ-pump">1. การวิเคราะห์ระบบท่อ: จุดตั้งต้นของผู้ใช้งานสู่การจัดทำ Pump Data Sheet</a><a href="#h-2-การหาค่า-differential-head-และ-npsha-เพื่อกำหนดเงื่อนไขทาง">2. การหาค่า Differential Head และ NPSHA เพื่อกำหนดเงื่อนไขทางชลศาสตร์</a><a href="#h-3-ลักษณะของกราฟ-head-capacity-curve-continuously-rising-เทีย">3. ลักษณะของกราฟ Head-Capacity Curve: Continuously Rising เทียบกับ Unstable (Hooked) Curves</a><a href="#h-4-อิทธิพลของความเร็วรอบและคุณสมบัติของของเหลวต่อสมรรถนะและกำ">4. อิทธิพลของความเร็วรอบและคุณสมบัติของของเหลวต่อสมรรถนะและกำลังขับ</a><a href="#h-5-รูปแบบโครงสร้าง-construction-และกระบวนการคัดเลือกปั๊ม-pump">5. รูปแบบโครงสร้าง (Construction) และกระบวนการคัดเลือกปั๊ม (Pump Selection)</a><a href="#h-6-กรอบความรับผิดชอบร่วมระหว่างผู้ใช้งานและผู้ผลิตในการคัดเลื">6. กรอบความรับผิดชอบร่วมระหว่างผู้ใช้งานและผู้ผลิตในการคัดเลือกปั๊ม</a><a href="#h-ภาพอธิบาย-12-หน้า">ภาพอธิบาย 12 หน้า</a><a href="#h-คำถามที่พบบ่อย">คำถามที่พบบ่อย</a><div class="peers"><b>บทความในหมวดเดียวกัน</b><a href="pump-operating-efficiency.html">เพิ่มประสิทธิภาพปั๊มทั้งระบบ: จุดที่เสียไฟจริงและวิธีดึงกลับ</a><a href="hydraulic-selection-reliability.html">เลือกคุณสมบัติทางชลศาสตร์เพื่อยืดอายุปั๊ม: BEP, NPSH และสภาวะวิกฤต</a><a href="pump-system-lcc.html">LCC ของระบบปั๊ม: ทำไมปั๊มราคาถูกถึงแพงที่สุดเมื่อคิดทั้งอายุ</a><a href="specific-speed-modeling-laws.html">ถอดรหัส Specific Speed ที่ 1 GPM/1 ft: ใช้ Affinity Law เลือก Impeller อย่างไร</a></div></aside>
+</div>
+<section class="related"><div class="wrap"><h2>บทความที่เกี่ยวข้อง</h2><div class="rel-grid"><a class="relcard" href="pump-system-lcc.html"><span>เลือกปั๊ม &amp; Hydraulics</span><b>LCC ของระบบปั๊ม: ทำไมปั๊มราคาถูกถึงแพงที่สุดเมื่อคิดทั้งอายุ</b></a><a class="relcard" href="specific-speed-modeling-laws.html"><span>เลือกปั๊ม &amp; Hydraulics</span><b>ถอดรหัส Specific Speed ที่ 1 GPM/1 ft: ใช้ Affinity Law เลือก Impeller อย่างไร</b></a><a class="relcard" href="hydraulic-selection-reliability.html"><span>เลือกปั๊ม &amp; Hydraulics</span><b>เลือกคุณสมบัติทางชลศาสตร์เพื่อยืดอายุปั๊ม: BEP, NPSH และสภาวะวิกฤต</b></a></div></div></section>
+
+<footer>
+  <div class="wrap">
+    <div class="fbottom" style="border-top:1px solid var(--line);margin-top:40px;padding:22px 0;font-size:13px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px">
+      <span>© 2026 Siamraj Public Company Limited · FlowCore</span>
+      <span>ตัวเลขเส้นโค้งอ้างอิงจากผลทดสอบผู้ผลิต · ควรยืนยันด้วยโปรแกรมเลือกปั๊ม</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>คำนวณ Discharge Pressure ระบบปั๊ม 2 ต้นทางส่ง 1 ปลายทางอย่างไร | Pump Guru — FlowCore</title>
+<meta name="description" content="สรุปวิธี Pump Sizing ระบบComplex: Open Transfer 2 ต้นทางส่ง 1 ปลายทาง และ Closed Circulating คำนวณ Discharge Pressure กับ Operating Head Range ด้วยมือ แปลงเป็น ft of liquid หรือ psi เทียบ Datum ที่ Shaft Centerline ก่อนตรวจด้วย Expert Pipe Network Program ช่วยตรวจสมมติฐานและผลซอฟต์แวร์">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+<style>
+.art-hero{padding:44px 0 8px;background:linear-gradient(180deg,#F4F7F9 0%,#fff 100%);border-bottom:1px solid var(--line)}
+.art-hero .eyebrow{display:inline-block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--aqua);font-weight:600;margin-bottom:12px}
+.art-hero h1{font-size:clamp(26px,3.4vw,40px);line-height:1.28;max-width:900px;color:var(--navy)}
+.art-meta{display:flex;flex-wrap:wrap;gap:18px;margin-top:18px;font-size:13px;color:var(--muted)}
+.art-meta .pill{background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-weight:600;color:var(--navy)}
+.crumb{font-size:13px;color:var(--muted);padding:16px 0 0}
+.crumb a{color:var(--blue)}
+.art-wrap{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:48px;padding:36px 0 64px;align-items:start}
+@media(max-width:900px){.art-wrap{grid-template-columns:1fr;gap:24px} aside.toc{display:none}}
+article.prose{min-width:0;max-width:760px;font-size:16.5px}
+article.prose h2{margin:38px 0 14px;font-size:clamp(20px,2.2vw,26px);line-height:1.35;color:var(--navy);scroll-margin-top:90px}
+article.prose h3{margin:26px 0 10px;font-size:18px;color:var(--navy)}
+article.prose p{margin:0 0 16px}
+article.prose>p:first-of-type{font-size:17.5px;background:#F4F7F9;border-left:3px solid var(--aqua);padding:16px 20px;border-radius:0 4px 4px 0}
+article.prose ul,article.prose ol{margin:0 0 18px 22px}
+article.prose li{margin-bottom:8px}
+article.prose blockquote{margin:0 0 18px;padding:12px 18px;border-left:3px solid var(--blue-brand);background:#F4F7F9;color:#33475a}
+article.prose code{font-family:"IBM Plex Mono",monospace;font-size:.92em;background:#EEF3F7;padding:1px 6px;border-radius:3px}
+article.prose pre{background:#0F2233;color:#E8F0F6;padding:16px;border-radius:5px;overflow-x:auto;margin:0 0 18px}
+article.prose pre code{background:none;color:inherit;padding:0}
+.tblwrap{overflow-x:auto;max-width:100%;margin:0 0 22px;border:1px solid var(--line);border-radius:5px}
+article.prose table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:420px}
+article.prose th{background:var(--navy);color:#fff;text-align:left;padding:10px 14px;font-weight:600}
+article.prose td{padding:9px 14px;border-top:1px solid var(--line)}
+article.prose tbody tr:nth-child(even){background:#FAFCFD}
+aside.toc{position:sticky;top:96px;font-size:13.5px;border-left:1px solid var(--line);padding-left:18px}
+aside.toc b{display:block;margin-bottom:10px;color:var(--navy);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+aside.toc a{display:block;padding:5px 0;color:var(--muted);line-height:1.45;border-left:2px solid transparent;padding-left:10px;margin-left:-12px}
+aside.toc a:hover{color:var(--blue);border-left-color:var(--aqua)}
+.authorbox{margin:40px 0 0;padding:20px;border:1px solid var(--line);border-radius:6px;background:#fff;display:flex;gap:16px;align-items:flex-start}
+.authorbox .av{flex:0 0 52px;height:52px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:18px}
+.authorbox h4{font-size:15px;color:var(--navy);margin-bottom:4px}
+.authorbox p{font-size:13.5px;color:var(--muted);margin:0}
+.cta-art{margin:36px 0 0;padding:26px;border-radius:6px;background:var(--navy);color:#fff}
+.cta-art h3{color:#fff;margin:0 0 8px;font-size:20px}
+.cta-art p{color:#C9D6E2;font-size:14.5px;margin:0 0 16px}
+.cta-art .btn-art{display:inline-flex;align-items:center;height:42px;padding:0 20px;border-radius:4px;background:var(--aqua);color:#fff;font-weight:600;font-size:14.5px;margin-right:10px}
+.cta-art a.alt{color:#fff;text-decoration:underline;font-size:14.5px}
+.tags{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-size:12.5px;background:#EEF3F7;color:#33475a;border-radius:999px;padding:4px 12px}
+.art-band{background:#EEF3F7;border-bottom:1px solid var(--line);overflow:hidden}
+.art-band img{display:block;width:100%;height:clamp(190px,26vw,360px);object-fit:cover;object-position:center 18%}
+.poster{margin:40px 0 0;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fff}
+.poster img{display:block;width:100%;height:auto}
+.poster figcaption{font-size:13px;color:var(--muted);padding:10px 14px;border-top:1px solid var(--line);background:#FAFCFD}
+.fig{margin:0 0 22px}
+.fig img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:5px}
+.fig figcaption{font-size:13px;color:var(--muted);padding-top:8px}
+.peers{margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+.peers b{display:block;margin-bottom:8px;color:var(--navy);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.peers a{display:block;padding:4px 0;color:var(--muted);font-size:13px;line-height:1.45}
+.peers a:hover{color:var(--blue)}
+.related{padding:26px 0 10px;border-top:1px solid var(--line)}
+.related h2{font-size:clamp(19px,2.2vw,24px);color:var(--navy);margin:28px 0 16px}
+.rel-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.relcard{display:block;border:1px solid var(--line);border-radius:6px;background:#fff;padding:16px 18px;transition:border-color .18s,box-shadow .18s}
+.relcard span{display:block;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--aqua);font-weight:600;margin-bottom:6px}
+.relcard b{display:block;font-size:15px;line-height:1.45;color:var(--navy);font-weight:600}
+.relcard:hover{border-color:var(--blue-brand);box-shadow:0 6px 20px rgba(16,28,46,.08)}
+@media(max-width:640px){.rel-grid{grid-template-columns:1fr}}
+</style>
+<!-- calc-assets -->
+<!-- ai-layer:start (generated by scripts/build_ai_layer.py) -->
+<!-- AI/LLM layer: llms.txt · llms-full.txt · md/ · JSON-LD -->
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta name="author" content="Siamraj Public Company Limited">
+<link rel="alternate" type="text/markdown" href="../md/guru/pump-sizing-complex-systems.md">
+<link rel="canonical" href="https://www.flowcore-waterpump.com/guru/pump-sizing-complex-systems.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="FlowCore — Siamraj PLC">
+<meta property="og:title" content="คำนวณ Discharge Pressure ระบบปั๊ม 2 ต้นทางส่ง 1 ปลายทางอย่างไร | Pump Guru — FlowCore">
+<meta property="og:description" content="สรุปวิธี Pump Sizing ระบบComplex: Open Transfer 2 ต้นทางส่ง 1 ปลายทาง และ Closed Circulating คำนวณ Discharge Pressure กับ Operating Head Range ด้วยมือ แปลงเป็น ft of liquid หรือ psi เทียบ Datum ที่ Shaft Centerline ก่อนตรวจด้วย Expert Pipe Network Program ช่วยตรวจสมมติฐานและผลซอฟต์แวร์">
+<meta property="og:url" content="https://www.flowcore-waterpump.com/guru/pump-sizing-complex-systems.html">
+<meta property="og:image" content="https://www.flowcore-waterpump.com/guru/img/pump-sizing-complex-systems.jpg">
+<meta name="twitter:image" content="https://www.flowcore-waterpump.com/guru/img/pump-sizing-complex-systems.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="คำนวณ Discharge Pressure ระบบปั๊ม 2 ต้นทางส่ง 1 ปลายทางอย่างไร | Pump Guru — FlowCore">
+<meta name="twitter:description" content="สรุปวิธี Pump Sizing ระบบComplex: Open Transfer 2 ต้นทางส่ง 1 ปลายทาง และ Closed Circulating คำนวณ Discharge Pressure กับ Operating Head Range ด้วยมือ แปลงเป็น ft of liquid หรือ psi เทียบ Datum ที่ Shaft Centerline ก่อนตรวจด้วย Expert Pipe Network Program ช่วยตรวจสมมติฐานและผลซอฟต์แวร์">
+<link rel="alternate" type="application/rss+xml" title="Pump Guru — FlowCore" href="https://www.flowcore-waterpump.com/feed.xml">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://www.flowcore-waterpump.com/#organization",
+   "name": "Siamraj Public Company Limited",
+   "alternateName": "FlowCore",
+   "email": "pump@siamrajplc.com",
+   "telephone": "02 743 5010",
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "289/9 Moo 10, Old Rain Way Road, Samrong, Phrapradaeng, Samutprakarn 10130",
+    "addressLocality": "Samut Prakan",
+    "addressCountry": "TH"
+   },
+   "contactPoint": {
+    "@type": "ContactPoint",
+    "telephone": "+66 2743 5010",
+    "contactType": "customer service",
+    "areaServed": "TH",
+    "availableLanguage": [
+     "th",
+     "en"
+    ]
+   },
+   "sameAs": [
+    "https://www.siamrajpump.com/",
+    "https://www.siamrajplc.com/",
+    "https://line.me/R/ti/p/@922hjfkh"
+   ],
+   "url": "https://www.flowcore-waterpump.com/"
+  },
+  {
+   "@type": "BlogPosting",
+   "headline": "คำนวณ Discharge Pressure ระบบปั๊ม 2 ต้นทางส่ง 1 ปลายทางอย่างไร",
+   "description": "สรุปวิธี Pump Sizing ระบบComplex: Open Transfer 2 ต้นทางส่ง 1 ปลายทาง และ Closed Circulating คำนวณ Discharge Pressure กับ Operating Head Range ด้วยมือ แปลงเป็น ft of liquid หรือ psi เทียบ Datum ที่ Shaft Centerline ก่อนตรวจด้วย Expert Pipe Network Program ช่วยตรวจสมมติฐานและผลซอฟต์แวร์",
+   "inLanguage": "th-TH",
+   "datePublished": "2026-12-19",
+   "dateModified": "2026-12-19",
+   "author": {
+    "@type": "Person",
+    "name": "ปฏิภาณ สุขเสงี่ยม",
+    "jobTitle": "Product Manager — EPS, Siamraj Public Company Limited",
+    "worksFor": {
+     "@id": "https://www.flowcore-waterpump.com/#organization"
+    }
+   },
+   "publisher": {
+    "@id": "https://www.flowcore-waterpump.com/#organization"
+   },
+   "articleSection": "เลือกปั๊ม & Hydraulics",
+   "keywords": "คำนวณ Discharge Pressure ของระบบปั๊ม 2 ต้นทางส่ง 1 ปลายทาง อย่างไร",
+   "isPartOf": {
+    "@id": "https://www.flowcore-waterpump.com/guru/#blog"
+   },
+   "audience": {
+    "@type": "Audience",
+    "audienceType": "Thai engineers and maintenance technicians",
+    "geographicArea": {
+     "@type": "Country",
+     "name": "Thailand"
+    }
+   },
+   "about": [
+    {
+     "@type": "Thing",
+     "name": "Centrifugal pump"
+    },
+    {
+     "@type": "Thing",
+     "name": "Net positive suction head"
+    }
+   ],
+   "image": [
+    "https://www.flowcore-waterpump.com/guru/img/pump-sizing-complex-systems.jpg"
+   ],
+   "@id": "https://www.flowcore-waterpump.com/guru/pump-sizing-complex-systems.html#article",
+   "url": "https://www.flowcore-waterpump.com/guru/pump-sizing-complex-systems.html",
+   "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://www.flowcore-waterpump.com/guru/pump-sizing-complex-systems.html"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "inLanguage": "th-TH",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "ระบบ 2 ต้นทางส่ง 1 ปลายทาง คำนวณ Discharge Pressure เมื่อ Pump #1 และ Pump #2 ทำงานพร้อมกันอย่างไร",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "ในสภาวะที่ Pump #1 และ Pump #2 ทำงานพร้อมกัน ให้คำนวณ F3 ที่อัตราไหลรวม Q1 + Q2 แล้วใช้ P1 = P3 + F3 + F1 + (Z3 - Z1) และ P2 = P3 + F3 + F2 + (Z3 - Z2) ตัวอย่างในบทความใช้ P3 = 30 psi (69.3 ft), Q1 = 200 GPM, Q2 = 50 GPM และเลือก Pipe 1 = 3.5 นิ้ว, Pipe 2 = 1.5 นิ้ว, Pipe 3 = 4.0 นิ้ว"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "ทำไมจึงควรออกแบบให้ Pipe 1 และ Pipe 2 มี Friction Loss ใกล้เคียงกัน",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "การออกแบบให้ Pipe 1 และ Pipe 2 มี Friction Loss ใกล้เคียงกันช่วยให้ผลกระทบต่อ Total Head เมื่อ Pump ตัวใดตัวหนึ่งหยุดทำงานมีค่าน้อยที่สุด ในตัวอย่างของบทความ ผลต่างของ Head ระหว่างเดินเครื่องเดี่ยวกับเดินเครื่องคู่มีเพียง 2–4% โดย Q2 เปลี่ยนแปลงเป็น 50–60 GPM และ Q1 เป็น 230–237 GPM"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "เมื่อเลือก Centrifugal Pump หลายตัวร่วมกัน ควรพิจารณา Performance Curve อย่างไร",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "ควรเลือก Pump ที่มี Performance Curve ใกล้เคียงกัน เช่น หาก Pump ตัวหนึ่งมี Total Head ลดลง 50% จาก Shutoff Head ที่ Zero Flow ไปยัง Best Efficiency Flow ตัวอื่นก็ควรมีสัดส่วนใกล้เคียงกัน นอกจากนี้ ควรเลือกขนาดของ Pump ที่มีอัตราไหลสูงกว่า (Larger Flow Pumps) ก่อน แล้วจึงเลือก Pump ที่มีอัตราไหลต่ำกว่า (Smaller Flow Units)"
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://www.flowcore-waterpump.com/index.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Pump Guru — คำนวณ Discharge Pressure ระบบปั๊ม 2 ต้นทางส่ง 1 ปลายทางอย่างไร",
+     "item": "https://www.flowcore-waterpump.com/guru/pump-sizing-complex-systems.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<!-- ai-layer:end -->
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="../index.html"><img src="../flowcore-logo.png" alt="FlowCore"></a>
+    <nav class="nav-links">
+      <a href="../index.html#products">ผลิตภัณฑ์</a>
+      <a href="../selector.html">โปรแกรมเลือกปั๊ม</a>
+      <a href="../tdh.html">คำนวณ TDH</a>
+      <a href="index.html">Pump Guru</a>
+      <a href="calculators.html">เครื่องมือคำนวณ</a>
+      <a href="../index.html#contact">ติดต่อ</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-ghost" href="../index.html#contact">ขอใบเสนอราคา</a>
+      <a class="btn btn-primary" href="../selector.html">เลือกปั๊ม</a>
+    </div>
+  </div>
+</header>
+
+<div class="art-hero"><div class="wrap">
+<div class="crumb"><a href="../index.html">หน้าแรก</a> › <a href="index.html">Pump Guru</a> › <a href="index.html#c-sizing">เลือกปั๊ม &amp; Hydraulics</a></div>
+<span class="eyebrow" style="margin-top:18px">เลือกปั๊ม &amp; Hydraulics</span>
+<h1>คำนวณ Discharge Pressure ระบบปั๊ม 2 ต้นทางส่ง 1 ปลายทางอย่างไร</h1>
+<div class="art-meta">
+<span class="pill">เลือกปั๊ม &amp; Hydraulics</span>
+<span>อ่านประมาณ 17 นาที</span>
+<span>โดย ปฏิภาณ สุขเสงี่ยม</span>
+<span>ปรับปรุง 2026-12-19</span>
+</div>
+</div></div>
+
+<div class="wrap art-wrap">
+<article class="prose">
+<blockquote><strong>ข้อแนะนำการใช้งานและคำศัพท์เฉพาะ:</strong> เอกสารฉบับนี้คงคำศัพท์เฉพาะทางวิศวกรรมและชื่ออุปกรณ์เป็นภาษาอังกฤษแบบทับศัพท์ (เช่น <em>Multi-Source Single-Destination</em>, <em>Friction Loss</em>, <em>Shutoff Head</em>, <em>Best Efficiency Point (BEP)</em>, <em>Flow Control Valve (FCV)</em>, <em>Relief Valve (RV)</em>, <em>Variable Speed Pump</em>) เพื่อความถูกต้องในการสื่อสารและอ้างอิงร่วมกับคู่มือต้นฉบับ</blockquote>
+<p>สรุปเนื้อหาจากบทความชุด <strong>Sizing Pumps for Complex Systems: Part I–III</strong> โดย <em>J. Robert Krebs, P.E.</em> จากเอกสาร <em>Pump &amp; System Troubleshooting.pdf</em> (หน้า 71–74) ซึ่งอธิบายแนวทางการคำนวณหา <strong>Discharge Pressure</strong> และ <strong>Operating Head Range</strong> ด้วยวิธีคำนวณด้วยมือ (Manual Approach) สำหรับระบบท่อที่มีความซับซ้อนทั้งแบบ <strong>Open Transfer Systems</strong> และ <strong>Closed Circulating Systems</strong> เพื่อใช้เป็นฐานในการเลือกขนาด <strong>Pump</strong> และ <strong>Pipe Size</strong> ก่อนนำไปตรวจสอบด้วยซอฟต์แวร์วิเคราะห์โครงข่ายท่อ (<strong>Expert Pipe Network Program</strong>)</p>
+<hr>
+<h2 id="h-1-ภาพรวมและหลักการวิเคราะห์-complex-systems">1. ภาพรวมและหลักการวิเคราะห์ Complex Systems</h2>
+<p>ในงานออกแบบระบบปั๊มจริง ระบบแบบ <strong>Single-Source Single-Destination Open Transfer</strong> มักพบได้น้อยมาก ในทางปฏิบัติมักเป็นระบบที่ซับซ้อนกว่านั้น แบ่งออกเป็น 2 ประเภทหลัก คือ:</p>
+<ol><li><strong>Open / Transfer Systems:</strong> ระบบสูบส่งถ่ายของเหลวจากต้นทางไปยังปลายทาง (อาจมีหลายต้นทางหรือหลายปลายทาง)</li><li><strong>Closed / Circulating Systems:</strong> ระบบสูบหมุนเวียนของเหลว (เช่น ระบบ <strong>Chilled Water</strong> หรือ <strong>Heat Transfer Liquid</strong>) ที่ส่งของเหลวจากแหล่งควบคุมอุณหภูมิไปยังจุดแลกเปลี่ยนความร้อนแล้วไหลกลับสู่ต้นทาง</li></ol>
+<p><strong>หลักการสำคัญของการคำนวณด้วยมือ:</strong></p>
+<ul><li>แม้ซอฟต์แวร์คำนวณโครงข่ายท่อ (<strong>Expert Pipe Network Program</strong>) จะทำงานได้รวดเร็วเมื่อระบบมีความซับซ้อนสูง แต่การเข้าใจวิธีคำนวณด้วยมือจะช่วยสร้างความมั่นใจในการตรวจสอบข้อมูลนำเข้าและวิเคราะห์ผลลัพธ์จากซอฟต์แวร์ได้ถูกต้อง</li><li><strong>Suction Side Friction Losses</strong> มักถูกตัดออก (ถือว่ามีน้อยมากหรือมีแรงดันเพียงพอส่งเข้าด้านดูดของ Pump) ในการวิเคราะห์เบื้องต้น ส่วน <strong>Source Pressure</strong> ที่สูงกว่าบรรยากาศต้องนำมาคิดรวมด้วย</li><li>ค่าแรงดันและความสูงทั้งหมดต้องแปลงให้อยู่ในหน่วยเดียวกัน (เช่น <strong>ft of liquid flowing</strong> หรือ <strong>psi</strong>) และอ้างอิงเทียบกับระดับ <strong>Datum Reference Elevation</strong> (โดยทั่วไปคือระดับ <strong>Shaft Centerline</strong> ของ Pump)</li></ul>
+<hr>
+<h2 id="h-ตารางสรุปตัวเลขทั้ง-3-part">ตารางสรุปตัวเลขทั้ง 3 Part</h2>
+<div class="tblwrap"><table><thead><tr><th>Part</th><th>ประเภทระบบ</th><th>ข้อมูลตั้งต้น</th><th>ขนาดท่อ / อุปกรณ์</th><th>ผลลัพธ์สำคัญ</th></tr></thead><tbody><tr><td>I</td><td>Open Transfer — 2 ต้นทาง → 1 ปลายทาง</td><td>Q1 = 200 GPM · Q2 = 50 GPM · P3 = 30 psi (69.3 ft) · น้ำ 60°F · Z1 = Z2 = Z3 = 0</td><td>Pipe 1 = 3.5 in. (300 ft) · Pipe 2 = 1.5 in. (100 ft) · Pipe 3 = 4.0 in. (300 ft)</td><td>Head ต่างกันเพียง 2–4% ระหว่างเดินเดี่ยว/คู่ · Q2 = 50–60 GPM · Q1 = 230–237 GPM</td></tr><tr><td>II</td><td>Open Transfer — 4 ต้นทาง → 1 ปลายทาง</td><td>Q1–Q4 = 50 / 100 / 200 / 300 GPM (รวม 650 GPM) · P5 = 69.3 ft</td><td>Pipe 1 200 ft · Pipe 2 100 ft (2 in.) · Pipe 3 200 ft (2.5 in.) · Pipe 4 100 ft (3 in.) · Pipe 5 400 ft (6 in.) · Pipe 6 200 ft (4 in.) · Pipe 7 500 ft (6 in.)</td><td>F3 คิดจาก Q1+Q2 · F7 คิดจาก Q1+Q2+Q3+Q4 · Pump 2 หยุด → F3/F5/F7 ไม่รวม Q2</td></tr><tr><td>III</td><td>Closed / Circulating — 1 ต้นทาง → 3 ปลายทาง (A, B, C)</td><td>ระบบปิดแบบหมุนเวียน (Chilled Water / Heat Transfer Liquid) · ปลายทาง A/B/C แบบ Batch หรือ Continuous</td><td>FCV ที่แต่ละปลายทาง + RV Bypass กลับด้านดูดที่ Set Pressure</td><td>หา Flow จาก Maximum Energy Requirement (BTU/hr), Thermal Capacity และ ΔT ที่ยอมรับได้</td></tr></tbody></table></div>
+<h2 id="h-2-part-i-ระบบ-multi-source-single-destination-2-pump-station">2. Part I: ระบบ Multi-Source Single-Destination (2 Pump Stations)</h2>
+<p>ระบบตัวอย่างในตอนที่ 1 เป็นระบบ <strong>Open Transfer</strong> ที่มี <strong>2 ต้นทางส่งไปยัง 1 ปลายทาง</strong> (เช่น ระบบ <strong>Blending</strong> หรือ <strong>Injection System</strong> สำหรับการทำ <em>pH Balancing</em>, <em>Polymer Feed Addition</em> หรือการเติม <em>Blending Agents</em>) ซึ่งใช้ <strong>Centrifugal Pump</strong>, <strong>Positive Displacement (PD) Pump</strong> หรือทั้งสองแบบร่วมกัน</p>
+<h3>ตัวแปรหลักในระบบ (2-Source System)</h3>
+<ul><li><strong>Flow Rates:</strong> <code>Q1</code>, <code>Q2</code></li><li><strong>Pump Discharge Pressures:</strong> <code>P1</code>, <code>P2</code></li><li><strong>Destination Pressure:</strong> <code>P3</code></li><li><strong>Liquid Elevation Differences:</strong> <code>Z1, Z2, Z3</code> (วัดจาก Datum Reference Elevation)</li><li><strong>Pipe Friction Losses:</strong> <code>F1, F2, F3</code> (อ้างอิงค่าจาก <em>Cameron Hydraulic Data</em> สำหรับท่อใหม่ Schedule 40)</li></ul>
+<h3>สมการคำนวณ Discharge Pressure ใน 3 สภาวะการทำงาน</h3>
+<ol><li><strong>สภาวะ A: Pump #1 และ Pump #2 ทำงานพร้อมกัน</strong> (คำนวณ <code>F3</code> ที่อัตราไหลรวม <code>Q1 + Q2</code>)</li></ol>
+<pre><code>P1 = P3 + F3 + F1 + (Z3 - Z1)</code></pre>
+<pre><code>P2 = P3 + F3 + F2 + (Z3 - Z2)</code></pre>
+<ol><li><strong>สภาวะ B: Pump #1 ทำงาน, Pump #2 หยุด</strong> (คำนวณ <code>F3</code> ที่อัตราไหล <code>Q1</code>)</li></ol>
+<pre><code>P1 = P3 + F3 + F1 + (Z3 - Z1)</code></pre>
+<pre><code>P2 = P3 + F3 + (Z3 - Z2)</code></pre>
+<ol><li><strong>สภาวะ C: Pump #1 หยุด, Pump #2 ทำงาน</strong> (คำนวณ <code>F3</code> ที่อัตราไหล <code>Q2</code>)</li></ol>
+<pre><code>P1 = P3 + F3 + (Z3 - Z1)</code></pre>
+<pre><code>P2 = P3 + F3 + F2 + (Z3 - Z2)</code></pre>
+<h3>ตัวอย่างโจทย์และผลเฉลย (Part I Solution)</h3>
+<ul><li><strong>ข้อมูลตั้งต้น:</strong> ของเหลวคือน้ำที่ 60°F, <code>Z1 = Z2 = Z3 = 0</code>, <code>P3 = 30 psi\ (69.3 ft)</code></li><li><strong>Pipe 1:</strong> ยาว 300 ft, อัตราไหล <code>Q1 = 200 GPM</code></li><li><strong>Pipe 2:</strong> ยาว 100 ft, อัตราไหล <code>Q2 = 50 GPM</code></li><li><strong>Pipe 3:</strong> ยาว 300 ft (ท่อร่วมปลายทาง)</li><li><strong>การเลือกขนาดท่อ (Schedule 40) ที่เหมาะสม:</strong></li><li>เลือก <strong>Pipe 1 = 3.5 นิ้ว</strong>, <strong>Pipe 2 = 1.5 นิ้ว</strong>, และ <strong>Pipe 3 = 4.0 นิ้ว</strong></li><li><strong>หลักการสำคัญในการ Sizing:</strong></li><li>วิศวกรสามารถปรับลดช่วงแรงดันใช้งาน (<strong>Operating Head Range</strong>) ของ Pump ได้โดยการเลือกขนาดท่อที่เหมาะสม (แม้ความยาวท่อและอัตราไหลจะถูกกำหนดตายตัวโดยระบบ)</li><li>การออกแบบให้ <strong>Pipe 1 และ Pipe 2 มี Friction Loss ใกล้เคียงกัน</strong> จะช่วยให้ผลกระทบต่อ <strong>Total Head</strong> เมื่อ Pump ตัวใดตัวหนึ่งหยุดทำงานมีค่าน้อยที่สุด</li><li>จากการทดสอบด้วย <strong>Pump Curves</strong> ในตัวอย่างนี้ พบว่าผลต่างของ Head ระหว่างเดินเครื่องเดี่ยวกับเดินเครื่องคู่มีเพียง <strong>2–4%</strong> โดยอัตราไหลเปลี่ยนแปลงเล็กน้อยเป็น <strong>50–60 GPM</strong> สำหรับ Pump 2 และ <strong>230–237 GPM</strong> สำหรับ Pump 1</li><li><strong>ข้อแนะนำในการเลือก Centrifugal Pump ร่วมกัน:</strong></li><li>ควรเลือก Pump ที่มีลักษณะ <strong>Performance Curve</strong> ใกล้เคียงกัน (เช่น หาก Pump ตัวหนึ่งมี Total Head ลดลง 50% จาก <strong>Shutoff Head</strong> ที่ Zero Flow ไปยัง <strong>Best Efficiency Flow</strong> ตัวอื่นก็ควรมีสัดส่วนใกล้เคียงกัน)</li><li>ควรเลือกขนาดของ <strong>Pump ที่มีอัตราไหลสูงกว่า (Larger Flow Pumps)</strong> ก่อน แล้วจึงเลือก <strong>Pump ที่มีอัตราไหลต่ำกว่า (Smaller Flow Units)</strong></li></ul>
+<hr>
+<h2 id="h-3-part-ii-ระบบ-multi-source-single-destination-4-pump-statio">3. Part II: ระบบ Multi-Source Single-Destination (4 Pump Stations)</h2>
+<p>เมื่อขยายระบบจาก 2 ต้นทางเป็น <strong>4 ต้นทางส่งไปยัง 1 ปลายทาง</strong> (เช่น ระบบ <strong>Wastewater Pumping</strong> ที่มีการต่อขยายสถานีสูบน้ำ PS2, PS3 และ PS4 เพิ่มเข้ากับท่อส่งหลักเดิมของ PS1) การเพิ่มแต่ละ <strong>Pump Station (PS)</strong> จะส่งผลกระทบต่อจุดทำงานของ PS ที่เดินเครื่องอยู่ก่อนแล้ว และอาจต้องปรับเปลี่ยนอุปกรณ์หรือขนาดท่อ</p>
+<h3>สมการคำนวณ Discharge Pressure (4-Source System)</h3>
+<p>อ้างอิงท่อส่งหลักที่เชื่อมรวมกัน (Pipes 1, 3, 5, 7) และท่อย่อยจากแต่ละสถานี (Pipes 2, 4, 6):</p>
+<pre><code>EQN 1: P1 = P5 + F7 + F5 + F3 + F1 + (Z5 - Z1)^*</code></pre>
+<pre><code>EQN 2: P2 = P5 + F7 + F5 + F3 + F2 + (Z5 - Z2)^*</code></pre>
+<pre><code>EQN 3: P3 = P5 + F7 + F5 + F4 + (Z5 - Z3)^*</code></pre>
+<pre><code>EQN 4: P4 = P5 + F7 + F6 + (Z5 - Z4)^*</code></pre>
+<p><em>\</em>หมายเหตุ: ค่า Discharge Pressure ของ Pump ทุกตัวต้องปรับแก้เทียบกับระดับ <strong>Pump Centerline</strong>*</p>
+<h3>ข้อมูลระบบตัวอย่าง (4-Source System)</h3>
+<ul><li><strong>Pipe Lengths &amp; Sizes:</strong></li><li>Pipe 1 (200 ft), Pipe 2 (100 ft, 2 in.), Pipe 3 (200 ft, 2.5 in.), Pipe 4 (100 ft, 3 in.), Pipe 5 (400 ft, 6 in.), Pipe 6 (200 ft, 4 in.), Pipe 7 (500 ft, 6 in.)</li><li><strong>Flows &amp; Conditions:</strong> น้ำที่ 60°F, <code>Q1 = 50 GPM</code>, <code>Q2 = 100 GPM</code>, <code>Q3 = 200 GPM</code>, <code>Q4 = 300 GPM</code>, <code>P5 = 69.3 ft</code></li></ul>
+<h3>หลักการคำนวณ Friction Loss ในท่อร่วม</h3>
+<ul><li><strong>Friction Loss</strong> ในท่อแต่ละช่วงต้องคำนวณจาก <strong>ผลรวมของอัตราไหลจริงที่ผ่านท่อเส้นนั้นในสภาวะที่พิจารณา</strong> เช่น:</li><li>หากทุกสถานีทำงานพร้อมกัน: <code>F7</code> คำนวณจาก <code>Q1 + Q2 + Q3 + Q4</code> และ <code>F3</code> คำนวณจาก <code>Q1 + Q2</code></li><li>หาก <strong>Pump 2 หยุดทำงาน</strong> (เดินเครื่องเฉพาะ Pump 1, 3, 4): ค่า <code>F3, F5, F7</code> จะคำนวณโดย <strong>ไม่รวม <code>Q2</code></strong> และแรงดันที่จุด <code>P2</code> จะเท่ากับแรงดัน ณ จุดบรรจบของท่อ 2 และ 3 คือ <code>P5 + F7 + F5 + F3 + (Z5 - Z2)</code> (ปรับแก้ <code>Z2</code> เทียบกับ Centerline ของ Pump 2)</li><li>สำหรับระบบที่มี 4 สถานีขึ้นไป การปรับสมดุลอัตราไหลและเลือกขนาดท่อจะซับซ้อนมาก การใช้ <strong>Expert Pipe Network Program</strong> ร่วมกับการวิเคราะห์สมการด้วยมือจะให้ผลลัพธ์ที่สอดคล้องและแม่นยำ</li></ul>
+<hr>
+<h2 id="h-4-part-iii-ระบบ-closed-circulating-systems-single-source-mul">4. Part III: ระบบ Closed / Circulating Systems (Single-Source Multi-Destination)</h2>
+<p>ตอนที่ 3 ศึกษาการทำ Pump Sizing ใน <strong>ระบบปิดแบบหมุนเวียน (Closed / Circulating System)</strong> ที่มี 1 ต้นทางส่งไปยังหลายปลายทาง (Destinations A, B และ C) แล้วไหลกลับสู่ต้นทาง เช่น ระบบ <strong>Chilled Water Systems</strong> หรือระบบ <strong>Heat Transfer Liquid</strong></p>
+<h3>โครงสร้างและการทำงานของระบบตัวอย่าง</h3>
+<ul><li><strong>Destinations A, B, C:</strong> เป็นถังกระบวนการแบบ Batch หรือ Continuous Flow ที่เหมือนกัน (Identical)</li><li><strong>Flow Control Valve (FCV):</strong> ติดตั้งที่แต่ละปลายทางเพื่อควบคุมอัตราการไหลให้สอดคล้องกับความต้องการพลังงานความร้อน/เย็นของกระบวนการ</li><li><strong>Relief Valve (RV):</strong> ทำหน้าที่ <strong>Bypass</strong> อัตราการไหลส่วนเกินกลับสู่ด้านดูดที่ความดันตั้งค่า (<strong>Set Pressure</strong>)</li></ul>
+<h3>ขั้นตอนการ Sizing Flow Rate และ Head</h3>
+<ol><li><strong>การหา Flow Rate:</strong> เริ่มคำนวณจาก <strong>Maximum Energy Requirement (BTU/hr)</strong>, <strong>Thermal Capacity</strong> ของของเหลว, และ <strong>Allowable Temperature Gradient</strong> (<code>ΔT</code>) ที่ยอมรับได้</li><li><strong>การหา Total Head Requirement (กรณีไม่คิด Elevation Head Differentials):</strong></li><li><strong>เมื่อเปิดใช้งานเฉพาะปลายทาง C เพียงจุดเดียว:</strong> แรงดันที่เกจ <code>P1</code> จะเท่ากับผลรวมของ Friction Loss ตลอดเส้นทางที่อัตราไหลของ Pump (รวมแรงดัน <strong>Bypass Flow Pressure</strong> จาก <strong>Relief Valve (RV)</strong>):</li></ol>
+<pre><code>P1 = F11 + F10 + F9 + F8 + F7 + F6 + F3 + F2 + F1</code></pre>
+<ul><li><strong>เมื่อปลายทางที่เหมือนกันทั้ง 3 จุด (A, B, C) ทำงานพร้อมกัน:</strong> จากประสบการณ์การคำนวณด้วยมือ พบว่าการนำ <strong>Boundary Friction Losses</strong> มาบวกกับ <strong>ค่าเฉลี่ยของ Destination Losses</strong> (รวม Pressure Drop ผ่าน RV หากทำงานอยู่) จะให้ผลลัพธ์ใกล้เคียงกับ <strong>Expert Network Software Program</strong> มาก:</li></ul>
+<pre><code>P1 = F11 + F10 + F9 + F8 + F7 + (F6 + F5 + F4)/3 + F3 + F2 + F1</code></pre>
+<ul><li><strong>กรณีปลายทางมี Friction Loss แตกต่างกันมาก:</strong> ให้ใช้ค่าของ <strong>หน่วยที่มี Friction Loss สูงสุด (Maximum Loss Unit)</strong> เป็นตัวกำหนด <strong>Greatest Head Requirement</strong></li></ul>
+<h3>Constant Speed vs. Variable Speed Pumping ในระบบปิด</h3>
+<ul><li><strong>Constant Speed Operation:</strong> เมื่อมีปลายทางเปิดใช้งานเพียงจุดเดียว หรือทำงานต่ำกว่าอัตราไหลสูงสุด <strong>Relief Valve (RV)</strong> จะต้อง Bypass ของเหลวปริมาณมากตลอดเวลา ทำให้ Pump ต้องทำงานที่อัตราไหล แรงดัน และ <strong>Horsepower</strong> คงที่อยู่ตลอด ซึ่งสิ้นเปลืองพลังงาน</li><li><strong>Variable Speed Pumping System:</strong> ระบบปิดแบบหลายปลายทางเหมาะอย่างยิ่งสำหรับ <strong>Variable Speed Pump</strong> โดยให้ระบบควบคุมความเร็วรอบมอเตอร์ตรวจจับความต้องการรวมของ <strong>FCV</strong> แล้วปรับความเร็วรอบของ Pump ตามความต้องการจริง (<strong>Demand</strong>) ซึ่งจะช่วย <strong>ลดกำลังงาน (Pump Power) ลงได้อย่างมาก</strong></li></ul>
+<hr>
+<h2 id="h-สรุปแนวทางปฏิบัติสำคัญ-key-takeaways">สรุปแนวทางปฏิบัติสำคัญ (Key Takeaways)</h2>
+<ol><li><strong>ลดความแปรผันของ Head ด้วย Pipe Sizing:</strong> ในระบบ Multi-Source การปรับขนาดท่อสาขาให้มี <strong>Friction Loss</strong> ใกล้เคียงกันช่วยให้ Pump ทำงานได้เสถียรแม้มี Pump ตัวอื่นหยุดทำงาน</li><li><strong>คัดเลือก Pump Curve ให้สอดคล้องกัน:</strong> เลือก Pump ที่มีความชันของเส้นกราฟ (Shutoff to BEP) ใกล้เคียงกัน และเริ่มต้นเลือกจาก Pump ขนาดใหญ่ก่อน</li><li><strong>ใช้สูตรเฉลี่ยสำหรับปลายทางเหมือนกันในระบบปิด:</strong> ค่า Boundary Losses + ค่าเฉลี่ย Destination Losses ใช้ประมาณค่า Head ด้วยมือได้อย่างแม่นยำสำหรับงานเบื้องต้น ก่อนยืนยันด้วยซอฟต์แวร์</li><li><strong>พิจารณา Variable Speed Drive สำหรับระบบที่มี Demand เปลี่ยนแปลง:</strong> ช่วยหลีกเลี่ยงการสูญเสียพลังงานจากการ Bypass ผ่าน Relief Valve ในระบบ Closed Loop</li></ol>
+<h2 id="h-คำถามที่พบบ่อย">คำถามที่พบบ่อย</h2>
+<h3>ระบบ 2 ต้นทางส่ง 1 ปลายทาง คำนวณ Discharge Pressure เมื่อ Pump #1 และ Pump #2 ทำงานพร้อมกันอย่างไร</h3>
+<p>ในสภาวะที่ Pump #1 และ Pump #2 ทำงานพร้อมกัน ให้คำนวณ F3 ที่อัตราไหลรวม Q1 + Q2 แล้วใช้ P1 = P3 + F3 + F1 + (Z3 - Z1) และ P2 = P3 + F3 + F2 + (Z3 - Z2) ตัวอย่างในบทความใช้ P3 = 30 psi (69.3 ft), Q1 = 200 GPM, Q2 = 50 GPM และเลือก Pipe 1 = 3.5 นิ้ว, Pipe 2 = 1.5 นิ้ว, Pipe 3 = 4.0 นิ้ว</p>
+<h3>ทำไมจึงควรออกแบบให้ Pipe 1 และ Pipe 2 มี Friction Loss ใกล้เคียงกัน</h3>
+<p>การออกแบบให้ Pipe 1 และ Pipe 2 มี Friction Loss ใกล้เคียงกันช่วยให้ผลกระทบต่อ Total Head เมื่อ Pump ตัวใดตัวหนึ่งหยุดทำงานมีค่าน้อยที่สุด ในตัวอย่างของบทความ ผลต่างของ Head ระหว่างเดินเครื่องเดี่ยวกับเดินเครื่องคู่มีเพียง 2–4% โดย Q2 เปลี่ยนแปลงเป็น 50–60 GPM และ Q1 เป็น 230–237 GPM</p>
+<h3>เมื่อเลือก Centrifugal Pump หลายตัวร่วมกัน ควรพิจารณา Performance Curve อย่างไร</h3>
+<p>ควรเลือก Pump ที่มี Performance Curve ใกล้เคียงกัน เช่น หาก Pump ตัวหนึ่งมี Total Head ลดลง 50% จาก Shutoff Head ที่ Zero Flow ไปยัง Best Efficiency Flow ตัวอื่นก็ควรมีสัดส่วนใกล้เคียงกัน นอกจากนี้ ควรเลือกขนาดของ Pump ที่มีอัตราไหลสูงกว่า (Larger Flow Pumps) ก่อน แล้วจึงเลือก Pump ที่มีอัตราไหลต่ำกว่า (Smaller Flow Units)</p>
+<figure class="poster"><a href="img/pump-sizing-complex-systems.jpg" target="_blank" rel="noopener"><img src="img/pump-sizing-complex-systems.jpg" alt="โปสเตอร์สรุป: คำนวณ Discharge Pressure ระบบปั๊ม 2 ต้นทางส่ง 1 ปลายทางอย่างไร" loading="lazy"></a><figcaption>โปสเตอร์สรุปบทความ — คลิกเพื่อเปิดรูปเต็ม</figcaption></figure>
+<!-- /prose -->
+<div class="authorbox">
+<div class="av">ป</div>
+<div>
+<h4>ปฏิภาณ สุขเสงี่ยม</h4>
+<p>Product Manager — EPS, Siamraj Public Company Limited — เขียนจากงานเลือกปั๊มและแก้ปัญหาหน้างานจริง</p>
+</div></div>
+<div class="cta-art">
+<h3>ให้ทีมวิศวกรช่วยตรวจระบบคุณไหม</h3>
+<p>ส่งข้อมูลท่อดูด ระดับน้ำ และอัตราการไหลมาให้ทีมวิศวกร FlowCore ตรวจ NPSH กับจุดทำงานให้ — ตอบกลับภายในวันทำการ</p>
+<a class="btn-art" href="../index.html#contact">ขอใบเสนอราคา</a>
+<a class="alt" href="../selector.html">ลองเลือกปั๊มเอง</a>
+</div>
+<div class="tags"><span>Pump Sizing</span><span>Complex Systems</span><span>Discharge Pressure</span><span>Operating Head Range</span><span>Open Transfer System</span><span>Closed Circulating System</span><span>เลือกปั๊ม &amp; Hydraulics</span></div>
+</article>
+<aside class="toc"><b>ในบทความนี้</b><a href="#h-1-ภาพรวมและหลักการวิเคราะห์-complex-systems">1. ภาพรวมและหลักการวิเคราะห์ Complex Systems</a><a href="#h-ตารางสรุปตัวเลขทั้ง-3-part">ตารางสรุปตัวเลขทั้ง 3 Part</a><a href="#h-2-part-i-ระบบ-multi-source-single-destination-2-pump-station">2. Part I: ระบบ Multi-Source Single-Destination (2 Pump Stations)</a><a href="#h-3-part-ii-ระบบ-multi-source-single-destination-4-pump-statio">3. Part II: ระบบ Multi-Source Single-Destination (4 Pump Stations)</a><a href="#h-4-part-iii-ระบบ-closed-circulating-systems-single-source-mul">4. Part III: ระบบ Closed / Circulating Systems (Single-Source Multi-Destination)</a><a href="#h-สรุปแนวทางปฏิบัติสำคัญ-key-takeaways">สรุปแนวทางปฏิบัติสำคัญ (Key Takeaways)</a><a href="#h-คำถามที่พบบ่อย">คำถามที่พบบ่อย</a><div class="peers"><b>บทความในหมวดเดียวกัน</b><a href="pump-operating-efficiency.html">เพิ่มประสิทธิภาพปั๊มทั้งระบบ: จุดที่เสียไฟจริงและวิธีดึงกลับ</a><a href="hydraulic-selection-reliability.html">เลือกคุณสมบัติทางชลศาสตร์เพื่อยืดอายุปั๊ม: BEP, NPSH และสภาวะวิกฤต</a><a href="pump-system-lcc.html">LCC ของระบบปั๊ม: ทำไมปั๊มราคาถูกถึงแพงที่สุดเมื่อคิดทั้งอายุ</a><a href="pump-system-analysis-selection.html">วิเคราะห์ระบบท่อ 4 องค์ประกอบ ก่อนเลือก Centrifugal Pump ให้ตรง 7 ปัจจัย</a></div></aside>
+</div>
+<section class="related"><div class="wrap"><h2>บทความที่เกี่ยวข้อง</h2><div class="rel-grid"><a class="relcard" href="pump-operating-efficiency.html"><span>เลือกปั๊ม &amp; Hydraulics</span><b>เพิ่มประสิทธิภาพปั๊มทั้งระบบ: จุดที่เสียไฟจริงและวิธีดึงกลับ</b></a><a class="relcard" href="pump-selection-basics.html"><span>เลือกปั๊ม &amp; Hydraulics</span><b>เลือก Pump เบื้องต้นจาก 3 Design Parameters ก่อนกำหนด Operating Point อย่างไร</b></a><a class="relcard" href="hydraulic-selection-reliability.html"><span>เลือกปั๊ม &amp; Hydraulics</span><b>เลือกคุณสมบัติทางชลศาสตร์เพื่อยืดอายุปั๊ม: BEP, NPSH และสภาวะวิกฤต</b></a></div></div></section>
+
+<footer>
+  <div class="wrap">
+    <div class="fbottom" style="border-top:1px solid var(--line);margin-top:40px;padding:22px 0;font-size:13px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px">
+      <span>© 2026 Siamraj Public Company Limited · FlowCore</span>
+      <span>ตัวเลขเส้นโค้งอ้างอิงจากผลทดสอบผู้ผลิต · ควรยืนยันด้วยโปรแกรมเลือกปั๊ม</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

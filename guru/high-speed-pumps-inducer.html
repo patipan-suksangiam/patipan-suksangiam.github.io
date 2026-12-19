@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ปั๊มความเร็วรอบสูง Partial Emission: มุมกรวย 10° กับ Inducer ลด NPSHR อย่างไร | Pump Guru — FlowCore</title>
+<meta name="description" content="เจาะหลักการปั๊มความเร็วรอบสูงแบบ Partial Emission ที่ใช้ใบพัดเปิดกับ Conical Diffuser มุมกรวย 10° และทางออก 1 ช่อง สร้าง Head สูงใน Single-Stage พร้อมบทบาท Inducer ต่อ NPSHR เสถียรภาพสมรรถนะ และพลศาสตร์เพลาที่ความเร็วสูง ช่วยให้วิศวกรประเมินการออกแบบและความเสี่ยงได้จริง">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css">
+<style>
+.art-hero{padding:44px 0 8px;background:linear-gradient(180deg,#F4F7F9 0%,#fff 100%);border-bottom:1px solid var(--line)}
+.art-hero .eyebrow{display:inline-block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--aqua);font-weight:600;margin-bottom:12px}
+.art-hero h1{font-size:clamp(26px,3.4vw,40px);line-height:1.28;max-width:900px;color:var(--navy)}
+.art-meta{display:flex;flex-wrap:wrap;gap:18px;margin-top:18px;font-size:13px;color:var(--muted)}
+.art-meta .pill{background:#fff;border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-weight:600;color:var(--navy)}
+.crumb{font-size:13px;color:var(--muted);padding:16px 0 0}
+.crumb a{color:var(--blue)}
+.art-wrap{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:48px;padding:36px 0 64px;align-items:start}
+@media(max-width:900px){.art-wrap{grid-template-columns:1fr;gap:24px} aside.toc{display:none}}
+article.prose{min-width:0;max-width:760px;font-size:16.5px}
+article.prose h2{margin:38px 0 14px;font-size:clamp(20px,2.2vw,26px);line-height:1.35;color:var(--navy);scroll-margin-top:90px}
+article.prose h3{margin:26px 0 10px;font-size:18px;color:var(--navy)}
+article.prose p{margin:0 0 16px}
+article.prose>p:first-of-type{font-size:17.5px;background:#F4F7F9;border-left:3px solid var(--aqua);padding:16px 20px;border-radius:0 4px 4px 0}
+article.prose ul,article.prose ol{margin:0 0 18px 22px}
+article.prose li{margin-bottom:8px}
+article.prose blockquote{margin:0 0 18px;padding:12px 18px;border-left:3px solid var(--blue-brand);background:#F4F7F9;color:#33475a}
+article.prose code{font-family:"IBM Plex Mono",monospace;font-size:.92em;background:#EEF3F7;padding:1px 6px;border-radius:3px}
+article.prose pre{background:#0F2233;color:#E8F0F6;padding:16px;border-radius:5px;overflow-x:auto;margin:0 0 18px}
+article.prose pre code{background:none;color:inherit;padding:0}
+.tblwrap{overflow-x:auto;max-width:100%;margin:0 0 22px;border:1px solid var(--line);border-radius:5px}
+article.prose table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:420px}
+article.prose th{background:var(--navy);color:#fff;text-align:left;padding:10px 14px;font-weight:600}
+article.prose td{padding:9px 14px;border-top:1px solid var(--line)}
+article.prose tbody tr:nth-child(even){background:#FAFCFD}
+aside.toc{position:sticky;top:96px;font-size:13.5px;border-left:1px solid var(--line);padding-left:18px}
+aside.toc b{display:block;margin-bottom:10px;color:var(--navy);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+aside.toc a{display:block;padding:5px 0;color:var(--muted);line-height:1.45;border-left:2px solid transparent;padding-left:10px;margin-left:-12px}
+aside.toc a:hover{color:var(--blue);border-left-color:var(--aqua)}
+.authorbox{margin:40px 0 0;padding:20px;border:1px solid var(--line);border-radius:6px;background:#fff;display:flex;gap:16px;align-items:flex-start}
+.authorbox .av{flex:0 0 52px;height:52px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:18px}
+.authorbox h4{font-size:15px;color:var(--navy);margin-bottom:4px}
+.authorbox p{font-size:13.5px;color:var(--muted);margin:0}
+.cta-art{margin:36px 0 0;padding:26px;border-radius:6px;background:var(--navy);color:#fff}
+.cta-art h3{color:#fff;margin:0 0 8px;font-size:20px}
+.cta-art p{color:#C9D6E2;font-size:14.5px;margin:0 0 16px}
+.cta-art .btn-art{display:inline-flex;align-items:center;height:42px;padding:0 20px;border-radius:4px;background:var(--aqua);color:#fff;font-weight:600;font-size:14.5px;margin-right:10px}
+.cta-art a.alt{color:#fff;text-decoration:underline;font-size:14.5px}
+.tags{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px}
+.tags span{font-size:12.5px;background:#EEF3F7;color:#33475a;border-radius:999px;padding:4px 12px}
+.art-band{background:#EEF3F7;border-bottom:1px solid var(--line);overflow:hidden}
+.art-band img{display:block;width:100%;height:clamp(190px,26vw,360px);object-fit:cover;object-position:center 18%}
+.poster{margin:40px 0 0;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fff}
+.poster img{display:block;width:100%;height:auto}
+.poster figcaption{font-size:13px;color:var(--muted);padding:10px 14px;border-top:1px solid var(--line);background:#FAFCFD}
+.fig{margin:0 0 22px}
+.fig img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:5px}
+.fig figcaption{font-size:13px;color:var(--muted);padding-top:8px}
+.peers{margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+.peers b{display:block;margin-bottom:8px;color:var(--navy);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.peers a{display:block;padding:4px 0;color:var(--muted);font-size:13px;line-height:1.45}
+.peers a:hover{color:var(--blue)}
+.related{padding:26px 0 10px;border-top:1px solid var(--line)}
+.related h2{font-size:clamp(19px,2.2vw,24px);color:var(--navy);margin:28px 0 16px}
+.rel-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.relcard{display:block;border:1px solid var(--line);border-radius:6px;background:#fff;padding:16px 18px;transition:border-color .18s,box-shadow .18s}
+.relcard span{display:block;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--aqua);font-weight:600;margin-bottom:6px}
+.relcard b{display:block;font-size:15px;line-height:1.45;color:var(--navy);font-weight:600}
+.relcard:hover{border-color:var(--blue-brand);box-shadow:0 6px 20px rgba(16,28,46,.08)}
+@media(max-width:640px){.rel-grid{grid-template-columns:1fr}}
+</style>
+<!-- calc-assets -->
+<!-- ai-layer:start (generated by scripts/build_ai_layer.py) -->
+<!-- AI/LLM layer: llms.txt · llms-full.txt · md/ · JSON-LD -->
+<meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1">
+<meta name="author" content="Siamraj Public Company Limited">
+<link rel="alternate" type="text/markdown" href="../md/guru/high-speed-pumps-inducer.md">
+<link rel="canonical" href="https://www.flowcore-waterpump.com/guru/high-speed-pumps-inducer.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="FlowCore — Siamraj PLC">
+<meta property="og:title" content="ปั๊มความเร็วรอบสูง Partial Emission: มุมกรวย 10° กับ Inducer ลด NPSHR อย่างไร | Pump Guru — FlowCore">
+<meta property="og:description" content="เจาะหลักการปั๊มความเร็วรอบสูงแบบ Partial Emission ที่ใช้ใบพัดเปิดกับ Conical Diffuser มุมกรวย 10° และทางออก 1 ช่อง สร้าง Head สูงใน Single-Stage พร้อมบทบาท Inducer ต่อ NPSHR เสถียรภาพสมรรถนะ และพลศาสตร์เพลาที่ความเร็วสูง ช่วยให้วิศวกรประเมินการออกแบบและความเสี่ยงได้จริง">
+<meta property="og:url" content="https://www.flowcore-waterpump.com/guru/high-speed-pumps-inducer.html">
+<meta property="og:image" content="https://www.flowcore-waterpump.com/guru/img/high-speed-pumps-inducer.jpg">
+<meta name="twitter:image" content="https://www.flowcore-waterpump.com/guru/img/high-speed-pumps-inducer.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ปั๊มความเร็วรอบสูง Partial Emission: มุมกรวย 10° กับ Inducer ลด NPSHR อย่างไร | Pump Guru — FlowCore">
+<meta name="twitter:description" content="เจาะหลักการปั๊มความเร็วรอบสูงแบบ Partial Emission ที่ใช้ใบพัดเปิดกับ Conical Diffuser มุมกรวย 10° และทางออก 1 ช่อง สร้าง Head สูงใน Single-Stage พร้อมบทบาท Inducer ต่อ NPSHR เสถียรภาพสมรรถนะ และพลศาสตร์เพลาที่ความเร็วสูง ช่วยให้วิศวกรประเมินการออกแบบและความเสี่ยงได้จริง">
+<link rel="alternate" type="application/rss+xml" title="Pump Guru — FlowCore" href="https://www.flowcore-waterpump.com/feed.xml">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://www.flowcore-waterpump.com/#organization",
+   "name": "Siamraj Public Company Limited",
+   "alternateName": "FlowCore",
+   "email": "pump@siamrajplc.com",
+   "telephone": "02 743 5010",
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "289/9 Moo 10, Old Rain Way Road, Samrong, Phrapradaeng, Samutprakarn 10130",
+    "addressLocality": "Samut Prakan",
+    "addressCountry": "TH"
+   },
+   "contactPoint": {
+    "@type": "ContactPoint",
+    "telephone": "+66 2743 5010",
+    "contactType": "customer service",
+    "areaServed": "TH",
+    "availableLanguage": [
+     "th",
+     "en"
+    ]
+   },
+   "sameAs": [
+    "https://www.siamrajpump.com/",
+    "https://www.siamrajplc.com/",
+    "https://line.me/R/ti/p/@922hjfkh"
+   ],
+   "url": "https://www.flowcore-waterpump.com/"
+  },
+  {
+   "@type": "BlogPosting",
+   "headline": "ปั๊มความเร็วรอบสูง Partial Emission: มุมกรวย 10° กับ Inducer ลด NPSHR อย่างไร",
+   "description": "เจาะหลักการปั๊มความเร็วรอบสูงแบบ Partial Emission ที่ใช้ใบพัดเปิดกับ Conical Diffuser มุมกรวย 10° และทางออก 1 ช่อง สร้าง Head สูงใน Single-Stage พร้อมบทบาท Inducer ต่อ NPSHR เสถียรภาพสมรรถนะ และพลศาสตร์เพลาที่ความเร็วสูง ช่วยให้วิศวกรประเมินการออกแบบและความเสี่ยงได้จริง",
+   "inLanguage": "th-TH",
+   "datePublished": "2026-12-19",
+   "dateModified": "2026-12-19",
+   "author": {
+    "@type": "Person",
+    "name": "ปฏิภาณ สุขเสงี่ยม",
+    "jobTitle": "Product Manager — EPS, Siamraj Public Company Limited",
+    "worksFor": {
+     "@id": "https://www.flowcore-waterpump.com/#organization"
+    }
+   },
+   "publisher": {
+    "@id": "https://www.flowcore-waterpump.com/#organization"
+   },
+   "articleSection": "เลือกปั๊ม & Hydraulics",
+   "keywords": "ปั๊ม Partial Emission ใช้ Conical Diffuser มุมกรวย 10° ช่วยลด NPSHR อย่างไร",
+   "isPartOf": {
+    "@id": "https://www.flowcore-waterpump.com/guru/#blog"
+   },
+   "audience": {
+    "@type": "Audience",
+    "audienceType": "Thai engineers and maintenance technicians",
+    "geographicArea": {
+     "@type": "Country",
+     "name": "Thailand"
+    }
+   },
+   "about": [
+    {
+     "@type": "Thing",
+     "name": "Centrifugal pump"
+    },
+    {
+     "@type": "Thing",
+     "name": "Net positive suction head"
+    }
+   ],
+   "image": [
+    "https://www.flowcore-waterpump.com/guru/img/high-speed-pumps-inducer.jpg"
+   ],
+   "@id": "https://www.flowcore-waterpump.com/guru/high-speed-pumps-inducer.html#article",
+   "url": "https://www.flowcore-waterpump.com/guru/high-speed-pumps-inducer.html",
+   "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://www.flowcore-waterpump.com/guru/high-speed-pumps-inducer.html"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "inLanguage": "th-TH",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "ทำไมปั๊มแบบ Barske จึงนิยมใช้ท่อกระจายความดันทรงกรวยที่มีมุมกรวย 10°",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "ท่อกระจายความดันทรงกรวยมีพื้นที่ผิวเปียกน้อยที่สุดเมื่อเทียบกับรูปทรงอื่น จึงช่วยลดการสูญเสียจากแรงเสียดทานและให้ประสิทธิภาพการฟื้นฟูแรงดันสูง มุมกรวย 10° เป็นจุดสมดุลระหว่างการแปลงพลังงานจลน์เป็นแรงดันสถิตกับความยาวของท่อกรวยที่เหมาะสมต่อการติดตั้ง"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "ใบพัดแบบ Barske สร้างสัมประสิทธิ์แรงดันได้สูงเพียงใด และมีเงื่อนไขเรขาคณิตสำคัญอะไร",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "ใบพัดแบบ Barske ใช้ใบพัดแบบเปิดที่มีครีบใบพัดแนวรัศมีตรงและมีความสูงปลายใบพัด b2 เท่ากับหรือมากกว่าเส้นผ่านศูนย์กลางคอคอดทางออก dt เล็กน้อย โครงสร้างนี้สามารถสร้างสัมประสิทธิ์แรงดัน psi ได้สูงถึง 0.70 ถึง 0.75 และไม่จำเป็นต้องปรับมุมครีบให้สอดคล้องกับแนวการไหลเข้า ตราบใดที่พื้นที่หน้าตัดบริเวณตาใบพัดไม่น้อยกว่าพื้นที่หน้าตัดของท่อดูด"
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "กราฟสมรรถนะของปั๊ม Barske มีเสถียรภาพและจุด Cutoff อย่างไร",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "กราฟสมรรถนะของปั๊มแบบ Barske มีลักษณะเป็น Unstable หรือ Humped Curve โดยมียอดสูงกว่าจุดออกแบบเล็กน้อยที่ประมาณ 50% ของอัตราการไหลออกแบบ และค่า Shutoff Head ใกล้เคียงกับ Design Head จุด Cutoff ซึ่งแรงดันเป็นศูนย์เกิดขึ้นที่ประมาณ 130% ของ Design Flow และแรงดันด้านดูดที่สูงมากจะเลื่อนจุด Cutoff ไปยังอัตราการไหลที่สูงขึ้น"
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://www.flowcore-waterpump.com/index.html"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Pump Guru — ปั๊มความเร็วรอบสูง Partial Emission: มุมกรวย 10° กับ Inducer ลด NPSHR อย่างไร",
+     "item": "https://www.flowcore-waterpump.com/guru/high-speed-pumps-inducer.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+<!-- ai-layer:end -->
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="../index.html"><img src="../flowcore-logo.png" alt="FlowCore"></a>
+    <nav class="nav-links">
+      <a href="../index.html#products">ผลิตภัณฑ์</a>
+      <a href="../selector.html">โปรแกรมเลือกปั๊ม</a>
+      <a href="../tdh.html">คำนวณ TDH</a>
+      <a href="index.html">Pump Guru</a>
+      <a href="calculators.html">เครื่องมือคำนวณ</a>
+      <a href="../index.html#contact">ติดต่อ</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-ghost" href="../index.html#contact">ขอใบเสนอราคา</a>
+      <a class="btn btn-primary" href="../selector.html">เลือกปั๊ม</a>
+    </div>
+  </div>
+</header>
+
+<div class="art-hero"><div class="wrap">
+<div class="crumb"><a href="../index.html">หน้าแรก</a> › <a href="index.html">Pump Guru</a> › <a href="index.html#c-sizing">เลือกปั๊ม &amp; Hydraulics</a></div>
+<span class="eyebrow" style="margin-top:18px">เลือกปั๊ม &amp; Hydraulics</span>
+<h1>ปั๊มความเร็วรอบสูง Partial Emission: มุมกรวย 10° กับ Inducer ลด NPSHR อย่างไร</h1>
+<div class="art-meta">
+<span class="pill">เลือกปั๊ม &amp; Hydraulics</span>
+<span>อ่านประมาณ 34 นาที</span>
+<span>โดย ปฏิภาณ สุขเสงี่ยม</span>
+<span>ปรับปรุง 2026-12-19</span>
+</div>
+</div></div>
+
+<div class="wrap art-wrap">
+<article class="prose">
+<p>ปั๊มหอยโข่งความเร็วรอบสูงแบบการปล่อยของเหลวบางส่วน (Partial Emission หรือ P.E. Pumps) ถือเป็นจุดเปลี่ยนสำคัญทางวิศวกรรมชลศาสตร์ที่ท้าทายกรอบการออกแบบปั๊มแบบดั้งเดิม (Full Emission หรือ F.E. Pumps) โดยอาศัยการเพิ่มความเร็วรอบเพื่อสร้างแรงดันส่ง (Head) สูงในขั้นตอนเดียว (Single-Stage) ด้วยขนาดตัวเรือนที่กะทัดรัด ลดจำนวนใบพัดหลายขั้น (Multi-Stage) และลดความซับซ้อนของการบำรุงรักษา อย่างไรก็ตาม การทำงานที่ความเร็วรอบสูงส่งผลโดยตรงต่อความต้องการแรงดันดูดสุทธิ (NPSHR) เสถียรภาพของกราฟสมรรถนะ เสียงรบกวนความถี่สูง และพลศาสตร์ของเพลาและตลับลูกปืน เอกสารฉบับนี้สังเคราะห์หลักการออกแบบ พารามิเตอร์ไร้มิติ เทคโนโลยี Inducer และวิวัฒนาการของโครงสร้าง Concentric Bowl ตามเนื้อหาในบทที่ 11 (<em>High Speed Pumps</em> โดย Edward Gravelle) ร่วมกับหลักการด้านกลศาสตร์โรเตอร์และการหล่อลื่นความเร็วสูงจากบทที่ 12, 18 และ 20 ของหนังสือ <em>Centrifugal Pumps: Design and Application</em> เพื่อใช้เป็นกรอบอ้างอิงเชิงปฏิบัติสำหรับวิศวกร</p>
+<hr>
+<h2 id="h-1-หลักการและทฤษฎี-partial-emission-และ-barske-type-pump">1. หลักการและทฤษฎี Partial Emission และ Barske-Type Pump</h2>
+<p>ปั๊มความเร็วรอบสูงในกลุ่ม Partial Emission ฉีกแนวจากทฤษฎีใบพัดแบบโค้งลู่หลัง (Backswept) และเรือนปั๊มรูปก้นหอย (Spiral Volute) โดยหันมาใช้โครงสร้างที่เรียบง่ายแต่สามารถสร้างสัมประสิทธิ์แรงดัน (Head Coefficient) ได้สูงกว่าปั๊มทั่วไปในพิกัดอัตราการไหลต่ำถึงปานกลาง</p>
+<h3>1.1 สถาปัตยกรรมโครงสร้าง Barske-Type Pump</h3>
+<p>ต้นแบบสำคัญของปั๊มกลุ่มนี้คือปั๊มแบบ Barske ซึ่งประกอบด้วย <strong>ใบพัดแบบเปิด (Open Impeller)</strong> ที่หมุนอยู่ภายในตัวเรือนที่คว้านเป็นทรงกระบอกร่วมศูนย์ (Concentric Bore) กับแนวแกนเพลาของใบพัด และมีช่องทางออกเพียงช่องเดียว (Single Emission Throat) เชื่อมต่อกับ <strong>ท่อกระจายความดันทรงกรวย (Conical Diffuser)</strong> ที่วางตัวในแนวสัมผัส (Tangential) กับขอบในของตัวเรือน</p>
+<p>การเลือกใช้ Conical Diffuser มีเหตุผลทางชลศาสตร์ที่ชัดเจน คือ ท่อทรงกรวยมีพื้นที่ผิวเปียก (Wetted Area) น้อยที่สุดเมื่อเทียบกับรูปทรงอื่น จึงช่วยลดการสูญเสียจากแรงเสียดทานและให้ประสิทธิภาพการฟื้นฟูแรงดัน (Recovery Efficiency) สูง โดยมุมกรวย (Cone Angle) ที่นิยมใช้ทั่วไปคือ <strong><code>10°</code></strong> ซึ่งเป็นจุดสมดุลระหว่างศักยภาพในการแปลงพลังงานจลน์เป็นแรงดันสถิตกับความยาวของท่อกรวยที่เหมาะสมต่อการติดตั้ง</p>
+<h3>1.2 เรขาคณิตใบพัดและกลไกการแปลงพลังงาน</h3>
+<p>จุดต่างที่ชัดเจนที่สุดของใบพัดแบบ Barske เมื่อเทียบกับใบพัดปั๊มหอยโข่งทั่วไป คือการใช้ <strong>ครีบใบพัดแนวรัศมีตรง (Plain Radial Blades)</strong> ที่มีความสูงของครีบมากเป็นพิเศษ โดยกำหนดให้ความสูงปลายใบพัด (<code>b2</code>) มีค่าเท่ากับหรือมากกว่าเส้นผ่านศูนย์กลางคอคอดทางออก (<code>dt</code>) เล็กน้อย</p>
+<p>ในการออกแบบใบพัดแบบ Barske ไม่จำเป็นต้องปรับมุมครีบใบพัดให้สอดคล้องกับแนวการไหลเข้า (Inlet Flow Streamlines) แต่อย่างใด มุมครีบ (<code>β</code>) ไม่ใช่ตัวแปรวิกฤต ตราบใดที่พื้นที่หน้าตัดการไหลบริเวณตาใบพัด (Impeller Eye) มีขนาดไม่น้อยกว่าพื้นที่หน้าตัดของท่อดูด (Suction Passage) โครงสร้างใบพัดทรงสูงแนวรัศมีตรงนี้สามารถสร้างสัมประสิทธิ์แรงดัน (<code>psi</code>) ได้สูงถึง <strong>0.70 ถึง 0.75</strong></p>
+<p>พลังงานจลน์ในอุดมคติที่ใบพัดสร้างขึ้นคือเฮดความเร็ว (Velocity Head) ตามสมการ <code>u2^2/2g</code> ซึ่งจะถูกแปลงเป็นเฮดสถิต (Static Head) ผ่านกลไกหลักสองประการ ได้แก่ <strong>การฟื้นฟูแรงดันด้วยการแพร่กระจาย (Diffusion Recovery)</strong> และ <strong>การฟื้นฟูแรงดันแบบปิโตต์ (Pitot Recovery)</strong> เมื่ออัตราการไหลลดลง ศักยภาพของ Diffusion Recovery จะลดลง ในขณะที่ศักยภาพของ Pitot Recovery จะเพิ่มขึ้นแทน หากไม่มีกลไก Pitot Recovery สัมประสิทธิ์แรงดันที่จุดปิดวาล์ว (Shutoff Head Coefficient) จะลดลงเหลือเพียง <code>psi = 0.5</code> เท่านั้น</p>
+<h3>1.3 พฤติกรรมกราฟสมรรถนะและลักษณะ Unstable Curve</h3>
+<p>ลักษณะกราฟสมรรถนะ (<code>H–Q</code> Curve) ของปั๊มแบบ Barske มีพฤติกรรมเฉพาะตัวที่วิศวกรระบบต้องทำความเข้าใจก่อนนำไปใช้งานร่วมกับระบบท่อ ดังสรุปองค์ประกอบและแนวโน้มสำคัญในตารางต่อไปนี้</p>
+<div class="tblwrap"><table><thead><tr><th>พารามิเตอร์ / ลักษณะเด่น</th><th>ค่าและพฤติกรรมใน Barske-Type Pump</th><th>นัยสำคัญต่อการใช้งาน</th></tr></thead><tbody><tr><td><strong>เรือนปั๊มและทางออก</strong></td><td>Concentric Bore + Single Emission Throat</td><td>ลดความซับซ้อนในการผลิตและการคว้านขึ้นรูป</td></tr><tr><td><strong>Conical Diffuser</strong></td><td>มุมกรวยมาตรฐาน <code>10°</code></td><td>พื้นที่ผิวเปียกต่ำสุด ให้การฟื้นฟูแรงดันสูง</td></tr><tr><td><strong>ครีบใบพัด</strong></td><td>Open Impeller, Plain Radial Blades (<code>b2 ≥ dt</code>)</td><td>สร้าง Head Coefficient สูง (<code>psi = 0.70–0.75</code>)</td></tr><tr><td><strong>Shutoff Head (<code>Q = 0</code>)</strong></td><td>มีค่าใกล้เคียงกับ Design Head</td><td>กราฟมียอดสูงกว่าจุดออกแบบเล็กน้อยที่ ~50% Flow</td></tr><tr><td><strong>เสถียรภาพของกราฟ</strong></td><td>Unstable / Humped Curve</td><td>ไม่เหมาะกับการเดินเครื่องขนานหลายตัวหากไม่มีการปรับปรุง</td></tr><tr><td><strong>Cutoff Flow (<code>H = 0</code>)</strong></td><td>เกิดขึ้นที่ประมาณ <strong>130%</strong> ของ Design Flow</td><td>แรงดันด้านดูดที่สูงมากจะเลื่อนจุด Cutoff ไปยังอัตราไหลที่สูงขึ้น</td></tr></tbody></table></div>
+<p>แม้ว่ากราฟแบบ Unstable Curve (จุดสูงสุดอยู่บริเวณครึ่งหนึ่งของอัตราการไหลออกแบบ แทนที่จะสูงขึ้นต่อเนื่องจนถึงจุด Shutoff) มักถูกมองว่าไม่พึงประสงค์ในงานปั๊มทั่วไปตามหลักเกณฑ์ในบทที่ 1 โดยเฉพาะเมื่อต้องเดินเครื่องปั๊มหลายตัวขนานกัน แต่ในทางปฏิบัติ ปั๊มแบบ Partial Emission หลายพันเครื่องสามารถทำงานได้อย่างน่าพอใจในระบบเดี่ยวหรือระบบที่ควบคุมอัตราการไหลอย่างเหมาะสม ทั้งนี้ การตัดสินใจเลือกใช้ปั๊มลักษณะนี้เทียบกับปั๊มแบบดั้งเดิมจำเป็นต้องประเมินผ่านพารามิเตอร์ไร้มิติอย่าง Specific Speed และ Suction Specific Speed เป็นลำดับถัดไป</p>
+<hr>
+<h2 id="h-2-ความสัมพันธ์ของ-specific-speed-ns-และ-suction-specific-spe">2. ความสัมพันธ์ของ Specific Speed (<code>Ns</code>) และ Suction Specific Speed (<code>Ss</code>) ที่ความเร็วรอบสูง</h2>
+<p>การประเมินขอบเขตความเหมาะสมระหว่างปั๊มความเร็วรอบสูงแบบ Partial Emission (P.E.) และปั๊มแบบดั้งเดิม (F.E.) จำเป็นต้องใช้พารามิเตอร์ไร้มิติสองตัวร่วมกัน คือ Specific Speed (<code>Ns</code>) สำหรับด้านสมรรถนะและประสิทธิภาพ และ Suction Specific Speed (<code>Ss</code>) สำหรับขีดความสามารถในการต้านทานการเกิดโพรงอากาศ</p>
+<h3>2.1 ประสิทธิภาพเชิงเปรียบเทียบระหว่าง P.E. และ F.E. บนแผนภาพ <code>Ns–η</code></h3>
+<p>เนื่องจากปั๊มแบบ P.E. ทำงานในช่วงความเร็วรอบที่กว้างมาก การใช้พารามิเตอร์อัตราการไหลเป็นตัวเทียบขนาดบนแผนภาพ <code>Ns–η</code> จึงไม่เหมาะสมเท่ากับการใช้ <strong>เส้นผ่านศูนย์กลางใบพัด (Impeller Diameter)</strong> เป็นพารามิเตอร์เทียบขนาด จากการเปรียบเทียบข้อมูลทดสอบที่ความเร็วรอบ 3,600 RPM กับฐานข้อมูลปั๊ม <code>Ns</code> ต่ำของ Karassik พบว่า <strong>ปั๊มแบบ P.E. มีประสิทธิภาพเหนือกว่าปั๊มแบบ F.E. อย่างชัดเจนในช่วง Specific Speed ต่ำ และอัตราการไหลต่ำถึงปานกลาง</strong></p>
+<p>สำหรับปั๊มแบบ Concentric Bowl ประสิทธิภาพสูงสุดจะเกิดขึ้นที่ประมาณ <strong><code>Ns = 800</code></strong> และประสิทธิภาพจะเริ่มลดลงเมื่อ <code>Ns</code> สูงขึ้นกว่าจุดนี้ สาเหตุเกิดจากเมื่อ <code>Ns</code> เพิ่มขึ้น ช่องทางเข้าและช่องทางออกของปั๊มจะขยายขนาดจนเกิดการซ้อนทับกัน (Overlap) ส่งผลให้สัมประสิทธิ์แรงดันและประสิทธิภาพลดลง ปรากฏการณ์นี้เองที่เป็นเส้นแบ่งขอบเขตการใช้งานระหว่างปั๊มแบบ P.E. และ F.E. นอกจากนี้ ในช่วง <code>Ns</code> ต่ำมากแม้จะต้องยอมเสียสละประสิทธิภาพไปบ้าง แต่ปั๊ม P.E. ยังคงมีความคุ้มค่าเหนือกว่าในงานกำลังขับปานกลางหรือบริการแบบเดินเครื่องเป็นช่วงๆ (Intermittent / Low-Usage) ด้วยความเรียบง่าย ต้นทุนเริ่มต้นต่ำ และการซ่อมบำรุงที่รวดเร็ว</p>
+<h3>2.2 Suction Specific Speed (<code>Ss</code>) และ Thoma Cavitation Parameter (<code>σ</code>)</h3>
+<p>แม้ว่าปั๊มแบบ P.E. จะใช้ใบพัดแนวรัศมีตรงที่ไม่สอดคล้องกับแนวการไหลเข้า แต่ผลทดสอบชี้ว่าค่า Suction Specific Speed ของปั๊ม P.E. อยู่ในช่วง <strong><code>Ss = 7,500 ถึง 10,000</code></strong> ซึ่งเทียบเท่ากับปั๊มแบบ Single-Suction Overhung ที่มี <code>Ns</code> สูงกว่าและใช้รูปทรงทางเข้าที่ซับซ้อนกว่า โดยค่า <code>Ss</code> ที่สูงกว่ามักสัมพันธ์กับอัตราการไหลที่ต่ำกว่า</p>
+<p>เมื่อจัดรูปสมการ Specific Speed และ Suction Specific Speed เพื่อหาค่า NPSHR ในรูปของเฮด (<code>H</code>) จะได้ความสัมพันธ์ผ่าน <strong>พารามิเตอร์การเกิดโพรงอากาศของโธมา (Thoma Cavitation Parameter, <code>σ</code>)</strong> ซึ่งนิยามให้ NPSHR เป็นสัดส่วนของเฮดทั้งหมดของปั๊ม โดยมีค่าเป็นฟังก์ชันของอัตราส่วนระหว่าง Specific Speed ต่อ Suction Specific Speed (<code>Ns / Ss</code>) ความสัมพันธ์นี้แสดงให้เห็นข้อเท็จจริงสำคัญสองประการ:</p>
+<ol><li><strong>ผลกระทบของการเพิ่มความเร็วรอบ</strong>: การเพิ่มความเร็วรอบทำให้ความต้องการ NPSHR สูงขึ้นอย่างมาก</li><li><strong>การชดเชยด้วย <code>Ns</code> ต่ำ</strong>: การที่ปั๊มความเร็วรอบสูงมักทำงานในย่าน <code>Ns</code> ต่ำ ช่วยชดเชยค่า <code>σ</code> ลงได้ในระดับหนึ่ง ทำให้สัดส่วน NPSHR ต่อเฮดทั้งหมดไม่สูงเกินขีดจำกัด</li></ol>
+<h3>2.3 อิทธิพลของขนาดตาใบพัดและความเสี่ยงจากการระบุ NPSHA ต่ำเกินจริง</h3>
+<p>ขนาดเส้นผ่านศูนย์กลางตาใบพัด (Inlet Eye Size) ส่งผลกระทบต่อประสิทธิภาพของปั๊มโดยตรง แต่ในขณะเดียวกัน สมการขยายผลของ NPSHR (สมการที่ 11-17 ในหนังสืออ้างอิง) แสดงให้เห็นว่า <strong>ขนาดตาใบพัดส่งผลต่อค่า NPSHR ในอัตรายกกำลังสี่ (Fourth-Power Function)</strong> ดังนั้น การปรับลดขนาดตาใบพัดเพื่อเพิ่มประสิทธิภาพจึงทำได้ก็ต่อเมื่อระบบมีค่า NPSHA เพียงพอรองรับเท่านั้น</p>
+<blockquote><strong>ข้อควรระวังสำหรับผู้ใช้งาน</strong>: การระบุค่า NPSHA ในเอกสารกำหนดสเปก (Data Sheet) แบบอนุรักษ์นิยมมากเกินไป (Understated NPSHA) อาจส่งผลเสียย้อนกลับต่อผู้ใช้งานเอง เนื่องจากผู้ผลิตจำเป็นต้องออกแบบปั๊มให้ผ่านเกณฑ์ NPSHA ที่ระบุไว้ ซึ่งอาจบีบบังคับให้ต้องลดความเร็วรอบลง หรือเปลี่ยนไปใช้ปั๊มหลายขั้นที่มีขนาดใหญ่ขึ้น ส่งผลให้ประสิทธิภาพลดลงและต้นทุนการจัดซื้อสูงขึ้นโดยไม่จำเป็น</blockquote>
+<p>เมื่อความเร็วรอบสูงขึ้นจนข้อจำกัดด้าน NPSHA ของระบบไม่สามารถรองรับได้ด้วยใบพัดปกติเพียงอย่างเดียว การติดตั้ง Inducer ด้านหน้าใบพัดหลักจึงกลายเป็นกลไกสำคัญในการขยายขีดความสามารถด้านการดูดของปั๊ม</p>
+<hr>
+<h2 id="h-3-การออกแบบและการใช้-inducer-เพื่อลด-npshr-และเกณฑ์-brumfiel">3. การออกแบบและการใช้ Inducer เพื่อลด NPSHR และเกณฑ์ Brumfield Criterion</h2>
+<p>เมื่อต้องการปลดล็อกขีดความสามารถของปั๊มความเร็วรอบสูงในสภาวะที่ระบบมี NPSHA จำกัด ปั๊มจำเป็นต้องพึ่งพาอุปกรณ์เสริมด้านดูดที่เรียกว่า <strong>Inducer</strong> ซึ่งช่วยขยายขอบเขตการทำงานของปั๊มความเร็วรอบสูงให้พ้นจากข้อจำกัดด้านโพรงอากาศ</p>
+<h3>3.1 หลักการทำงานและคุณลักษณะของ Inducer</h3>
+<p><strong>Inducer</strong> คืออุปกรณ์สูบส่งแบบไหลตามแนวแกน (Axial Flow) ที่มีค่า Specific Speed สูงในช่วง <strong><code>Ns = 4,000 ถึง 9,000</code></strong> ติดตั้งแบบอนุกรม (Series-Mounted) อยู่ด้านหน้าของใบพัดหลักแนวรัศมี (Radial Stage) เพื่อเพิ่มแรงดันให้ของเหลวก่อนเข้าสู่ตาใบพัดหลัก ลักษณะทางกายภาพของ Inducer ประกอบด้วยครีบใบพัดจำนวนน้อย มุมทางเข้าที่ลาดตื้น (Shallow Inlet Blade Angles) และรูปทรงทางชลศาสตร์ที่ออกแบบอย่างประณีต</p>
+<p>การใช้งาน Inducer เชิงพาณิชย์โดยทั่วไปสามารถยกระดับค่า Suction Specific Speed ขึ้นไปอยู่ที่ระดับ <strong><code>Ss = 20,000 ถึง 24,000</code></strong> ซึ่งช่วย <strong>ลดค่า NPSHR ลงได้สูงสุดถึง 80%</strong> เมื่อเทียบกับปั๊มที่ไม่มี Inducer ทั้งนี้ ตระกูล Inducer ที่พัฒนาขึ้นสำหรับปั๊มแบบ P.E. (เช่น ตระกูล Sundstrand) มีขนาดเส้นผ่านศูนย์กลางตั้งแต่ <strong>1.25 ถึง 3.5 นิ้ว</strong> ครอบคลุมช่วงอัตราส่วนการไหลต่อความเร็วรอบตั้งแต่ <strong><code>Q/N = 0.0005 ถึง 0.1</code></strong></p>
+<h3>3.2 ลักษณะกราฟ Breakdown (Sharp vs. Gentle Breakdown)</h3>
+<p>ในการทดสอบและออกแบบ Inducer คุณลักษณะการตกของแรงดันเมื่อเกิดโพรงอากาศ (Breakdown Characteristic) มีความสำคัญอย่างยิ่งต่อค่า NPSHR ที่เกณฑ์การสูญเสียเฮด 3% (3% Head Depression Level) ของชุด Inducer ร่วมกับใบพัดหลัก เนื่องจากระดับเส้น 3% บนกราฟ Head-Rise ของ Inducer จะแปรผันตามเฮดของปั๊มหลักที่นำไปต่อพ่วงด้วย:</p>
+<ul><li><strong>Sharp Breakdown</strong>: กราฟแรงดันคงที่จนกระทั่งถึงจุดวิกฤตแล้วจึงตกลงอย่างเฉียบพลัน เป็นลักษณะที่พึงประสงค์เพราะให้ค่า NPSHR ที่ต่ำและแม่นยำกว่า</li><li><strong>Gentle Breakdown</strong>: กราฟค่อยๆ ลาดตกลงอย่างช้าๆ ส่งผลให้ค่า NPSHR ที่จุด 3% Head Depression สูงกว่าแบบ Sharp Breakdown อย่างมีนัยสำคัญ โดยปั๊มที่มีเฮดรวมต่ำ (Lower Head Units) จะได้รับผลกระทบด้าน NPSHR จาก Inducer แบบ Gentle Breakdown รุนแรงกว่าปั๊มที่มีเฮดสูงเมื่อใช้ Inducer ตัวเดียวกัน เพราะสัดส่วนการตกของเฮด 3% จากปั๊มหลักจะไปตัดกับช่วงที่กราฟ Inducer กำลังลาดลงในโซนที่ต้องการ NPSH สูงกว่า</li></ul>
+<h3>3.3 ขีดจำกัดการกัดกร่อนจากโพรงอากาศและเกณฑ์ Brumfield Criterion</h3>
+<p>แม้ Inducer จะช่วยลด NPSHR ของปั๊มหลักได้มาก แต่ตัว Inducer เองก็ต้องทำงานภายใต้สภาวะความดันต่ำและมีขีดจำกัดด้านการกัดกร่อนจากโพรงอากาศ (Cavitation Erosion) ในระยะยาว ขีดจำกัดนี้สัมพันธ์กับความเร็วปลายครีบ (Tip Speed), ความถ่วงจำเพาะของของเหลว (Specific Gravity) และค่าคงที่ <code>K</code> ที่ได้จากการทดลอง ซึ่งแปรผันตามรูปทรงชลศาสตร์และวัสดุที่ใช้ โดยทั่วไป <strong>สเตนเลสสตีล 316 (316 Stainless Steel)</strong> ให้ความต้านทานการกัดกร่อนจากโพรงอากาศในระดับ "ดี" (Good) แต่ในงานความเร็วรอบสูงมากอาจต้องเลือกใช้วัสดุที่ทนทานยิ่งขึ้น</p>
+<p>สำหรับแนวทางการออกแบบเชิงปฏิบัติ <strong>เกณฑ์ Brumfield Criterion</strong> ถูกนำมาใช้เป็นกรอบอ้างอิงสำคัญในการประเมินขีดความสามารถด้านการดูดของ Inducer โดยประเด็นสำคัญที่วิศวกรต้องเข้าใจเกี่ยวกับเกณฑ์นี้ ได้แก่:</p>
+<ol><li><strong>นิยามที่แท้จริงของ Brumfield</strong>: เกณฑ์นี้ไม่ได้เป็นตัวแทนของ Inducer ในอุดมคติ (เช่น ใบพัดที่บางเฉียบเหมือนกระดาษหรือขอบคมกริบ) แต่เป็น <strong>"จุดเหมาะสมเชิงปฏิบัติ" (Useful Optimum)</strong> ที่เชื่อมโยงความคาดหวังด้านสมรรถนะการดูดที่สมเหตุสมผลเข้ากับสัมประสิทธิ์การไหลเข้า (Inlet Flow Coefficient)</li><li><strong>โอกาสในการออกแบบเหนือเกณฑ์</strong>: Inducer ที่ได้รับการออกแบบอย่างดีสามารถทำสมรรถนะด้านการดูดได้ <strong>สูงกว่า</strong> เกณฑ์ Brumfield</li><li><strong>สภาวะที่ไม่ต้องแลกเปลี่ยนสมรรถนะ (No Tradeoff Required)</strong>: การประนีประนอมระหว่างสมรรถนะกับโพรงอากาศไม่จำเป็นต้องเกิดขึ้นเสมอไป เพราะในกรณีที่เดินเครื่องด้วยความเร็วรอบปานกลาง ใช้ Inducer ขนาดเล็ก หรือสูบของเหลวที่มีความถ่วงจำเพาะต่ำ ปั๊มอาจทำงานอยู่ในย่านที่ห่างไกลจากความเสี่ยงเรื่องโพรงอากาศโดยสิ้นเชิง</li></ol>
+<p>นอกเหนือจากการลด NPSHR ด้วย Inducer แล้ว วิวัฒนาการของปั๊มแบบ Concentric Bowl ยังมุ่งแก้ปัญหาด้านประสิทธิภาพ รูปทรงกราฟ และเสียงรบกวนของใบพัดหลักควบคู่กันไป</p>
+<hr>
+<h2 id="h-4-วิวัฒนาการการออกแบบ-concentric-bowl-และ-high-solidity-impe">4. วิวัฒนาการการออกแบบ Concentric Bowl และ High-Solidity Impellers</h2>
+<p>นอกเหนือจากการใช้ Inducer เพื่อลด NPSHR แล้ว การพัฒนาปั๊มความเร็วรอบสูงแบบ Concentric Bowl ยังมุ่งเน้นการแก้จุดอ่อนดั้งเดิม 3 ประการ ได้แก่ ประสิทธิภาพ รูปทรงของกราฟสมรรถนะ และระดับเสียงรบกวน</p>
+<h3>4.1 การปรับขนาดตาใบพัด (Inlet Eye Diameter Optimization)</h3>
+<p>การวิเคราะห์เชิงทฤษฎีและการทดสอบยืนยันว่า การเลือกขนาดเส้นผ่านศูนย์กลางตาใบพัดที่จุดเหมาะสม (Optimum Eye Sizing) สามารถ <strong>เพิ่มประสิทธิภาพของปั๊มขึ้นได้ประมาณ 4 จุด (4 Percentage Points)</strong> เมื่อเทียบกับการใช้ตาใบพัดขนาดใหญ่กว่าปกติราว 2 เท่าที่มักนิยมใช้เพื่อลด NPSHR เนื่องจากขนาดตาใบพัดส่งผลต่อ NPSHR แบบยกกำลังสี่ การลดขนาดตาใบพัดเพื่อเอาประสิทธิภาพจึงทำได้จำกัดในขั้นแรก แต่สำหรับ <strong>ปั๊มที่ไม่มี Inducer และมี NPSHA เหลือเฟือ</strong> หรือใน <strong>ใบพัดขั้นที่ 2 (Stage 2)</strong> ของปั๊มแบบต่ออนุกรม ควรออกแบบขนาดตาใบพัดให้ใกล้เคียงจุดเหมาะสมเสมอเพื่อเก็บเกี่ยวประสิทธิภาพสูงสุด</p>
+<h3>4.2 High-Solidity Impellers และกลไกการสร้าง Stable Curve</h3>
+<p>ความก้าวหน้าสำคัญในการแก้ปัญหา Unstable Curve ของปั๊มใบพัดแนวรัศมีตรง คือการใช้ <strong>ใบพัดความหนาแน่นครีบสูง (High-Solidity Impellers)</strong> ซึ่งทำได้โดยการเพิ่มจำนวนครีบใบพัดเพื่อเพิ่มอัตราส่วนระหว่างความยาวคอร์ดของครีบต่อระยะห่างระหว่างครีบ (Chord Length to Blade Spacing)</p>
+<p>หลักการออกแบบที่ต้องยึดถืออย่างเคร่งครัดสำหรับ High-Solidity Impellers ในปั๊ม P.E. คือ <strong>ครีบใบพัดทุกครีบต้องยื่นเข้าไปในตาใบพัดเท่ากันทั้งหมด (Equal Penetration)</strong> ห้ามใช้ครีบสั้นสลับยาว (Splitter Geometry หรือ Alternating-Length Blades) เหมือนในเครื่องจักรเทอร์โบทั่วไป เพราะครีบที่ยาวกว่าจะเข้าควบคุมการไหลจนหมด ทำให้ไม่ได้รับประโยชน์จากการกระจายภาระ</p>
+<p>การเพิ่ม Solidity ช่วยแก้ปัญหาได้สองด้านพร้อมกัน:</p>
+<ul><li><strong>ด้านรูปทรงกราฟ (<code>H–Q</code> Curve)</strong>: High-Solidity Radial-Bladed Impeller สามารถสร้าง <strong>กราฟที่มีความชันเพิ่มขึ้นต่อเนื่องจนถึงจุด Shutoff (Stable Curve)</strong> ได้ โดยไม่จำเป็นต้องใช้ใบพัดแบบโค้งลู่หลัง (Backswept) ทั้งนี้เนื่องจากจำนวนครีบที่มากขึ้นช่วยเพิ่มประสิทธิภาพของ <strong>Pitot Recovery</strong> ที่อัตราการไหลต่ำ</li><li><strong>การปรับจูนกราฟด้วยเส้นผ่านศูนย์กลางภายในครีบ (<code>D1</code>)</strong>: ผู้ออกแบบสามารถกำหนดบุคลิกของกราฟได้ผ่านขนาด <code>D1</code> กล่าวคือ หากกำหนดให้ <code>D1</code> ใหญ่กว่าเส้นผ่านศูนย์กลางของ Inducer อย่างชัดเจน จะได้กราฟแบบ Rising Curve ที่เสถียร ในทางกลับกัน การเลือก <code>D1</code> ที่เล็กลง (ครีบยื่นลึกเข้าไปในตาใบพัดมากขึ้น) จะให้ Design Head และประสิทธิภาพสูงขึ้นเล็กน้อย แต่กราฟจะค่อนข้างแบนราบ (Flat Curve) โดยค่า Shutoff Head จะยังคงเท่าเดิม เสมือนกราฟ <strong>"หมุนพับ" (Hinge) รอบจุด Shutoff</strong></li></ul>
+<h3>4.3 กลไกและการลดเสียงรบกวนในปั๊มความเร็วรอบสูง</h3>
+<p>ด้วยความหนาแน่นของกำลังงานที่สูงในตัวเรือนขนาดกะทัดรัด เสียงรบกวนจึงเป็นปัญหาสำคัญในปั๊มความเร็วรอบสูง การศึกษาพบว่าเสียงรบกวนมีต้นกำเนิดจากชลศาสตร์ที่ <strong>ความถี่การผ่านของครีบใบพัด (Blade Pass Frequency)</strong> ซึ่งเกิดจากการแบ่งชั้นของการไหล (Flow Stratification) อย่างรุนแรงภายในใบพัด ทำให้เกิดลำของเหลวความเร็วสูง (Flow Jets) พุ่งออกจากด้านรับแรงดันของแต่ละครีบที่ปลายใบพัดไปกระทบกับความไม่สม่ำเสมอเชิงเรขาคณิตบริเวณทางออก ก่อให้เกิดคลื่นความดันกระแทกผนังเรือนปั๊มและแผ่กระจายเป็นเสียง</p>
+<p>เนื่องจากเสียงสามารถส่งผ่านได้ทั้งทางโครงสร้างโลหะและทางของไหล การแก้ปัญหาด้วยฉนวนหุ้มเสียง (Lagging) หรือตู้ครอบ (Enclosures) จึงไม่ใช่วิธีที่คุ้มค่า เพราะต้องหุ้มทั้งระบบตั้งแต่ปั๊ม ต้นกำลัง ฐานแท่น ไปจนถึงระบบท่อ วิธีแก้ปัญหาที่ต้นเหตุที่มีประสิทธิผลมากที่สุดคือการใช้ <strong>High-Solidity Impellers</strong> เพื่อลดการแบ่งชั้นของการไหลและแบ่งภาระกำลังงานให้กระจายตัวสม่ำเสมอบนครีบใบพัดจำนวนมากขึ้น เมื่อองค์ประกอบทางชลศาสตร์ได้รับการปรับปรุงให้เสถียรแล้ว ความท้าทายถัดไปคือการจัดการด้านกลศาสตร์ของชิ้นส่วนหมุนความเร็วสูง</p>
+<hr>
+<h2 id="h-5-ข้อพิจารณาด้านโครงสร้างและกลศาสตร์ความเร็วรอบสูง-configura">5. ข้อพิจารณาด้านโครงสร้างและกลศาสตร์ความเร็วรอบสูง (Configuration, Gears, Lubrication และ Shaft Dynamics)</h2>
+<p>การทำงานที่ความเร็วรอบสูงกว่า 3,600 RPM ไปจนถึงระดับ 7,000–8,000 RPM หรือสูงกว่านั้น นำมาซึ่งความท้าทายทางกลศาสตร์ที่แตกต่างจากปั๊มมาตรฐานอย่างสิ้นเชิง ทั้งในด้านการจัดวางโครงสร้าง ชุดเกียร์เพิ่มความเร็ว ตลับลูกปืน ระบบหล่อลื่น และพลศาสตร์ของเพลา</p>
+<blockquote><strong>หมายเหตุขอบเขตข้อมูลอ้างอิง</strong>: ในข้อมูลต้นฉบับที่สืบค้นได้ บทที่ 11 มีหัวข้อย่อย <em>Design Configuration Options</em> รวมถึง <em>Other High-Speed Considerations</em> (ได้แก่ Gears, Bearings, Lubrication และ Shaft Dynamics ในหน้า 197–204) ปรากฏอยู่ในสารบัญและดัชนีของหนังสือ แต่เนื้อหาเชิงรายละเอียดเฉพาะหน้าดังกล่าวไม่ได้รวมอยู่ในชุดข้อความที่สืบค้นได้โดยตรง ดังนั้น เนื้อหาด้านล่างจึงสังเคราะห์หลักการทางวิศวกรรมความเร็วรอบสูงที่ปรากฏจริงในบทที่ 12, 18 และ 20 ของหนังสือเล่มเดียวกัน</blockquote>
+<h3>5.1 การขยายตัวของใบพัดและซีลวงแหวนจากแรงเหวี่ยงหนีศูนย์กลาง</h3>
+<p>ในปั๊มความเร็วรอบสูง แรงเหวี่ยงหนีศูนย์กลาง (Centrifugal Forces) ร่วมกับแรงดันและแรงสวมอัด (Shrink Fit) ทำให้เกิดการขยายตัวในแนวรัศมีของใบพัดอย่างมีนัยสำคัญ โดยเฉพาะการขยายตัวบริเวณซีลตาใบพัด (Impeller Eye Seal) เมื่อความเร็วรอบเพิ่มขึ้น ช่องว่างของ Annular Seal จะแคบลง ส่งผลให้การสูญเสียจากการรั่วไหลภายใน (Leakage Loss) ลดลงเมื่อเทียบเป็นสัดส่วนของกำลังขับ และช่วยเพิ่มประสิทธิภาพของปั๊มได้ชัดเจนในกลุ่ม <code>Ns</code> ต่ำ (ตัวอย่างในบทที่ 12 แสดงให้เห็นว่าปั๊ม <code>Ns = 1,010</code> เมื่อเพิ่มความเร็วรอบจาก 2,950 RPM เป็น 7,000 RPM มีประสิทธิภาพเพิ่มขึ้นถึง 6 จุด จาก 49% เป็น 55%)</p>
+<h3>5.2 การหล่อลื่นและตลับลูกปืนสำหรับความเร็วรอบสูง</h3>
+<p>บทที่ 20 ชี้ให้เห็นข้อจำกัดสำคัญของการหล่อลื่นตลับลูกปืนแบบกลิ้ง (Rolling Element Bearings) ที่ความเร็วรอบสูงมากว่า <strong>การหล่อลื่นด้วยจาระบีไม่เหมาะสม</strong> เนื่องจากไม่สามารถระบายความร้อนที่เกิดขึ้นอย่างรวดเร็วได้ทัน แม้ว่าในเชิงทฤษฎีน้ำมันเพียง 1/1,000 หยด (ความหนืด 300 SUS ที่ <code>100°F</code>) จะเพียงพอต่อการหล่อลื่นตลับลูกปืนขนาดรู 50 มม. ที่ 3,600 RPM ได้นาน 1 ชั่วโมง แต่ในทางปฏิบัติจำเป็นต้องใช้น้ำมันปริมาณมากกว่านั้นมากเพื่อทำหน้าที่ <strong>ระบายความร้อน</strong></p>
+<p>นอกจากนี้ ที่ความเร็วรอบสูงมาก ตลับลูกปืนมีแนวโน้มที่จะผลักไส (Reject) ไม่ให้น้ำมันจากระบบ Flood หรือ Oil Jet ทั่วไปไหลเข้าสู่ภายในได้เพียงพอ แนวทางแก้ไขที่ระบุไว้สำหรับงานความเร็วรอบสูงและภาระหนัก ได้แก่:</p>
+<ul><li><strong>High-Velocity Oil Jets</strong>: การฉีดน้ำมันความเร็วสูงจากหลายหัวฉีดทั้งสองด้านของตลับลูกปืน โดยเล็งลำน้ำมันเข้าสู่ช่องว่างระหว่างรูของกรงลูกปืน (Cage Bore) กับขอบนอกของวงแหวนใน (Inner Ring O.D.) พร้อมออกแบบท่อระบายน้ำมันกลับ (Scavenging Drains) ที่เพียงพอเพื่อป้องกันการตีน้ำมันจนเกิดความร้อนสะสม</li><li><strong>Under-Race Lubrication</strong>: การใช้ตลับลูกปืนที่มีวงแหวนในแบบผ่าซีกพร้อมร่องน้ำมัน (Split Inner Ring with Oil Slots) เพื่อบังคับให้น้ำมันไหลเข้าสู่ผิวสัมผัสและระบายความร้อนวงแหวนในได้โดยตรง</li><li><strong>Oil Mist Lubrication</strong>: ระบบหล่อลื่นด้วยละอองน้ำมันจากศูนย์กลางโดยใช้อากาศอัดที่ความดันต่ำประมาณ 20 นิ้วน้ำ (<code>≈ 500 mm H2O</code>) ผ่านหัวฉีด Reclassifier เพื่อจ่ายน้ำมันอย่างต่อเนื่อง</li></ul>
+<h3>5.3 พลศาสตร์ของเพลา (Shaft Dynamics) และเสถียรภาพโรเตอร์</h3>
+<p>ตามหลักการในบทที่ 12 และบทที่ 18 ปั๊มความเร็วรอบสูงจำเป็นต้องผ่านการตรวจสอบทางพลศาสตร์ของโรเตอร์ (Rotordynamic Audit) อย่างเข้มงวดมากกว่าปั๊มทั่วไป โดยต้องพิจารณาทั้ง:</p>
+<ol><li><strong>ความเร็ววิกฤต (Lateral Critical Speeds)</strong>: ต้องคำนวณทั้งแบบ Dry Rotor และ Wet Rotor โดยรวมความแข็งเกร็งและการหน่วง (Stiffness and Damping) จากฟิล์มของเหลวในซีลช่องว่างแคบ (Lomakin Effect) และตลับลูกปืนแบบ Oil Film เพื่อหลีกเลี่ยงการทำงานใกล้ความเร็ววิกฤต</li><li><strong>เสถียรภาพโรเตอร์ (Rotor Stability)</strong>: การวิเคราะห์ค่า Logarithmic Decrement (Log Dec) เพื่อป้องกันการสั่นสะเทือนแบบกระตุ้นตัวเอง (Self-Excited Instability) เช่น Oil Whirl หรือ Half-Speed Whirl ซึ่งอาจเกิดขึ้นอย่างรวดเร็วมากในช่วงสตาร์ทอัพของปั๊มความเร็วรอบสูง (Pump Instability Problem) ทั้งนี้ การจัดวางใบพัดมีผลอย่างมากต่อเสถียรภาพ ดังตัวอย่างการวิเคราะห์ปั๊ม 8,000 RPM ในบทที่ 12 ที่พบว่าการจัดวางแบบ <strong>Opposed Impellers</strong> สามารถเดินเครื่องได้อย่างเสถียรโดยไม่เกิด Subsynchronous Whirling ได้สูงถึง 14,000 RPM ในขณะที่แบบ <strong>Inline Impellers</strong> มีเสถียรภาพถึงเพียง 8,000 RPM เท่านั้น เนื่องจากแบบ Opposed มี Center Bushing ที่สร้าง Lomakin Effect ช่วยเสริมเสถียรภาพได้อย่างมีนัยสำคัญ</li><li><strong>แรงกระตุ้นทางชลศาสตร์</strong>: ปฏิสัมพันธ์ระหว่างปลายครีบใบพัดกับขอบตัวเรือน รวมถึงแรงไม่สมดุลจากโพรงอากาศหรือการไหลที่ต่ำกว่า 50% BEP ล้วนเป็นแหล่งกำเนิดความสั่นสะเทือนที่อาจนำไปสู่ความเสียหายจากความล้า (Fatigue Failure) ของเพลาได้</li></ol>
+<hr>
+<h2 id="h-6-แนวทางปฏิบัติและกรอบการตัดสินใจเชิงวิศวกรรม">6. แนวทางปฏิบัติและกรอบการตัดสินใจเชิงวิศวกรรม</h2>
+<p>การประยุกต์ใช้ปั๊มความเร็วรอบสูงและ Inducer ให้ประสบความสำเร็จไม่ได้ขึ้นอยู่กับการเพิ่มความเร็วรอบเพียงอย่างเดียว แต่ต้องอาศัยการประสานสมดุลระหว่างข้อจำกัดทางชลศาสตร์และกลศาสตร์ตามแนวทางปฏิบัติต่อไปนี้</p>
+<ul><li><strong>คัดเลือกประเภทปั๊มตามขอบเขต <code>Ns</code></strong>: พิจารณาใช้ Partial Emission (Concentric Bowl) ในช่วง <code>Ns</code> ต่ำ (จุดประสิทธิภาพสูงสุดราว <code>Ns = 800</code>) และอัตราการไหลต่ำถึงปานกลาง ซึ่งให้ความคุ้มค่าด้านต้นทุนและความง่ายในการซ่อมบำรุงเหนือกว่าปั๊มหลายขั้นแบบดั้งเดิม</li><li><strong>ระบุค่า NPSHA ตามความเป็นจริงและเลือกใช้ Inducer เมื่อจำเป็น</strong>: หลีกเลี่ยงการเผื่อ Safety Margin จนทำให้ NPSHA ต่ำเกินจริง หากระบบมี NPSHA ต่ำ ให้ใช้ Inducer (<code>Ns = 4,000–9,000</code>, <code>Ss = 20,000–24,000</code>) ที่มีลักษณะ Sharp Breakdown และตรวจสอบขีดจำกัด Cavitation Erosion ตามเกณฑ์ความเร็วปลายครีบและวัสดุ (เช่น 316 SS)</li><li><strong>ปรับแต่งใบพัดตามความต้องการของระบบท่อ</strong>: หากต้องการกราฟแบบ Rising Curve ที่เสถียรและลดเสียงรบกวน ให้เลือกใช้ High-Solidity Impeller ที่ครีบทุกตัวสอดลึกเข้าตาใบพัดเท่ากัน (ห้ามใช้ Splitter) และกำหนด <code>D1</code> ให้ใหญ่กว่าเส้นผ่านศูนย์กลาง Inducer ส่วนขั้นที่ไม่มีข้อจำกัดด้าน NPSHA ให้ปรับขนาดตาใบพัดเข้าใกล้จุดเหมาะสมเพื่อรับประสิทธิภาพเพิ่มอีก ~4%</li><li><strong>วางระบบหล่อลื่นและตรวจสอบ Rotordynamics</strong>: สำหรับเครื่องจักรความเร็วรอบสูง ต้องออกแบบระบบหล่อลื่นแบบ High-Velocity Oil Jet หรือ Under-Race เพื่อการระบายความร้อนที่มีประสิทธิภาพ และดำเนินการศึกษา Lateral Critical Speed ร่วมกับ Rotor Stability Analysis เพื่อป้องกันความเสียหายในช่วงสตาร์ทอัพและการเดินเครื่องต่อเนื่อง</li></ul>
+<h2 id="h-ภาพอธิบาย-12-หน้า">ภาพอธิบาย 12 หน้า</h2>
+<p>ภาพชุดนี้สรุปเนื้อหาบทความ «ปั๊มความเร็วรอบสูง Partial Emission» ทีละหน้า — เปิดดูประกอบกับตัวเลขในตารางด้านบนได้เลย</p>
+<figure class="fig"><img src="img/high-speed-pumps-inducer/p01.jpg" alt="ภาพอธิบายหน้า 1: ปั๊มความเร็วรอบสูง Partial Emission" loading="lazy"><figcaption>ภาพอธิบายหน้า 1: ปั๊มความเร็วรอบสูง Partial Emission</figcaption></figure>
+<figure class="fig"><img src="img/high-speed-pumps-inducer/p02.jpg" alt="ภาพอธิบายหน้า 2: ปั๊มความเร็วรอบสูง Partial Emission" loading="lazy"><figcaption>ภาพอธิบายหน้า 2: ปั๊มความเร็วรอบสูง Partial Emission</figcaption></figure>
+<figure class="fig"><img src="img/high-speed-pumps-inducer/p03.jpg" alt="ภาพอธิบายหน้า 3: ปั๊มความเร็วรอบสูง Partial Emission" loading="lazy"><figcaption>ภาพอธิบายหน้า 3: ปั๊มความเร็วรอบสูง Partial Emission</figcaption></figure>
+<figure class="fig"><img src="img/high-speed-pumps-inducer/p04.jpg" alt="ภาพอธิบายหน้า 4: ปั๊มความเร็วรอบสูง Partial Emission" loading="lazy"><figcaption>ภาพอธิบายหน้า 4: ปั๊มความเร็วรอบสูง Partial Emission</figcaption></figure>
+<figure class="fig"><img src="img/high-speed-pumps-inducer/p05.jpg" alt="ภาพอธิบายหน้า 5: ปั๊มความเร็วรอบสูง Partial Emission" loading="lazy"><figcaption>ภาพอธิบายหน้า 5: ปั๊มความเร็วรอบสูง Partial Emission</figcaption></figure>
+<figure class="fig"><img src="img/high-speed-pumps-inducer/p06.jpg" alt="ภาพอธิบายหน้า 6: ปั๊มความเร็วรอบสูง Partial Emission" loading="lazy"><figcaption>ภาพอธิบายหน้า 6: ปั๊มความเร็วรอบสูง Partial Emission</figcaption></figure>
+<figure class="fig"><img src="img/high-speed-pumps-inducer/p07.jpg" alt="ภาพอธิบายหน้า 7: ปั๊มความเร็วรอบสูง Partial Emission" loading="lazy"><figcaption>ภาพอธิบายหน้า 7: ปั๊มความเร็วรอบสูง Partial Emission</figcaption></figure>
+<figure class="fig"><img src="img/high-speed-pumps-inducer/p08.jpg" alt="ภาพอธิบายหน้า 8: ปั๊มความเร็วรอบสูง Partial Emission" loading="lazy"><figcaption>ภาพอธิบายหน้า 8: ปั๊มความเร็วรอบสูง Partial Emission</figcaption></figure>
+<figure class="fig"><img src="img/high-speed-pumps-inducer/p09.jpg" alt="ภาพอธิบายหน้า 9: ปั๊มความเร็วรอบสูง Partial Emission" loading="lazy"><figcaption>ภาพอธิบายหน้า 9: ปั๊มความเร็วรอบสูง Partial Emission</figcaption></figure>
+<figure class="fig"><img src="img/high-speed-pumps-inducer/p10.jpg" alt="ภาพอธิบายหน้า 10: ปั๊มความเร็วรอบสูง Partial Emission" loading="lazy"><figcaption>ภาพอธิบายหน้า 10: ปั๊มความเร็วรอบสูง Partial Emission</figcaption></figure>
+<figure class="fig"><img src="img/high-speed-pumps-inducer/p11.jpg" alt="ภาพอธิบายหน้า 11: ปั๊มความเร็วรอบสูง Partial Emission" loading="lazy"><figcaption>ภาพอธิบายหน้า 11: ปั๊มความเร็วรอบสูง Partial Emission</figcaption></figure>
+<figure class="fig"><img src="img/high-speed-pumps-inducer/p12.jpg" alt="ภาพอธิบายหน้า 12: ปั๊มความเร็วรอบสูง Partial Emission" loading="lazy"><figcaption>ภาพอธิบายหน้า 12: ปั๊มความเร็วรอบสูง Partial Emission</figcaption></figure>
+<h2 id="h-คำถามที่พบบ่อย">คำถามที่พบบ่อย</h2>
+<h3>ทำไมปั๊มแบบ Barske จึงนิยมใช้ท่อกระจายความดันทรงกรวยที่มีมุมกรวย 10°</h3>
+<p>ท่อกระจายความดันทรงกรวยมีพื้นที่ผิวเปียกน้อยที่สุดเมื่อเทียบกับรูปทรงอื่น จึงช่วยลดการสูญเสียจากแรงเสียดทานและให้ประสิทธิภาพการฟื้นฟูแรงดันสูง มุมกรวย 10° เป็นจุดสมดุลระหว่างการแปลงพลังงานจลน์เป็นแรงดันสถิตกับความยาวของท่อกรวยที่เหมาะสมต่อการติดตั้ง</p>
+<h3>ใบพัดแบบ Barske สร้างสัมประสิทธิ์แรงดันได้สูงเพียงใด และมีเงื่อนไขเรขาคณิตสำคัญอะไร</h3>
+<p>ใบพัดแบบ Barske ใช้ใบพัดแบบเปิดที่มีครีบใบพัดแนวรัศมีตรงและมีความสูงปลายใบพัด b2 เท่ากับหรือมากกว่าเส้นผ่านศูนย์กลางคอคอดทางออก dt เล็กน้อย โครงสร้างนี้สามารถสร้างสัมประสิทธิ์แรงดัน psi ได้สูงถึง 0.70 ถึง 0.75 และไม่จำเป็นต้องปรับมุมครีบให้สอดคล้องกับแนวการไหลเข้า ตราบใดที่พื้นที่หน้าตัดบริเวณตาใบพัดไม่น้อยกว่าพื้นที่หน้าตัดของท่อดูด</p>
+<h3>กราฟสมรรถนะของปั๊ม Barske มีเสถียรภาพและจุด Cutoff อย่างไร</h3>
+<p>กราฟสมรรถนะของปั๊มแบบ Barske มีลักษณะเป็น Unstable หรือ Humped Curve โดยมียอดสูงกว่าจุดออกแบบเล็กน้อยที่ประมาณ 50% ของอัตราการไหลออกแบบ และค่า Shutoff Head ใกล้เคียงกับ Design Head จุด Cutoff ซึ่งแรงดันเป็นศูนย์เกิดขึ้นที่ประมาณ 130% ของ Design Flow และแรงดันด้านดูดที่สูงมากจะเลื่อนจุด Cutoff ไปยังอัตราการไหลที่สูงขึ้น</p>
+<figure class="poster"><a href="img/high-speed-pumps-inducer.jpg" target="_blank" rel="noopener"><img src="img/high-speed-pumps-inducer.jpg" alt="โปสเตอร์สรุป: ปั๊มความเร็วรอบสูง Partial Emission: มุมกรวย 10° กับ Inducer ลด NPSHR อย่างไร" loading="lazy"></a><figcaption>โปสเตอร์สรุปบทความ — คลิกเพื่อเปิดรูปเต็ม</figcaption></figure>
+<!-- /prose -->
+<div class="authorbox">
+<div class="av">ป</div>
+<div>
+<h4>ปฏิภาณ สุขเสงี่ยม</h4>
+<p>Product Manager — EPS, Siamraj Public Company Limited — เขียนจากงานเลือกปั๊มและแก้ปัญหาหน้างานจริง</p>
+</div></div>
+<div class="cta-art">
+<h3>ให้ทีมวิศวกรช่วยตรวจระบบคุณไหม</h3>
+<p>ส่งข้อมูลท่อดูด ระดับน้ำ และอัตราการไหลมาให้ทีมวิศวกร FlowCore ตรวจ NPSH กับจุดทำงานให้ — ตอบกลับภายในวันทำการ</p>
+<a class="btn-art" href="../index.html#contact">ขอใบเสนอราคา</a>
+<a class="alt" href="../selector.html">ลองเลือกปั๊มเอง</a>
+</div>
+<div class="tags"><span>High Speed Pump</span><span>Partial Emission</span><span>Inducer</span><span>Conical Diffuser</span><span>NPSHR</span><span>Barske Pump</span><span>Single-Stage</span><span>เลือกปั๊ม &amp; Hydraulics</span></div>
+</article>
+<aside class="toc"><b>ในบทความนี้</b><a href="#h-1-หลักการและทฤษฎี-partial-emission-และ-barske-type-pump">1. หลักการและทฤษฎี Partial Emission และ Barske-Type Pump</a><a href="#h-2-ความสัมพันธ์ของ-specific-speed-ns-และ-suction-specific-spe">2. ความสัมพันธ์ของ Specific Speed (<code>Ns</code>) และ Suction Specific Speed (<code>Ss</code>) ที่ความเร็วรอบสูง</a><a href="#h-3-การออกแบบและการใช้-inducer-เพื่อลด-npshr-และเกณฑ์-brumfiel">3. การออกแบบและการใช้ Inducer เพื่อลด NPSHR และเกณฑ์ Brumfield Criterion</a><a href="#h-4-วิวัฒนาการการออกแบบ-concentric-bowl-และ-high-solidity-impe">4. วิวัฒนาการการออกแบบ Concentric Bowl และ High-Solidity Impellers</a><a href="#h-5-ข้อพิจารณาด้านโครงสร้างและกลศาสตร์ความเร็วรอบสูง-configura">5. ข้อพิจารณาด้านโครงสร้างและกลศาสตร์ความเร็วรอบสูง (Configuration, Gears, Lubrication และ Shaft Dynamics)</a><a href="#h-6-แนวทางปฏิบัติและกรอบการตัดสินใจเชิงวิศวกรรม">6. แนวทางปฏิบัติและกรอบการตัดสินใจเชิงวิศวกรรม</a><a href="#h-ภาพอธิบาย-12-หน้า">ภาพอธิบาย 12 หน้า</a><a href="#h-คำถามที่พบบ่อย">คำถามที่พบบ่อย</a><div class="peers"><b>บทความในหมวดเดียวกัน</b><a href="pump-operating-efficiency.html">เพิ่มประสิทธิภาพปั๊มทั้งระบบ: จุดที่เสียไฟจริงและวิธีดึงกลับ</a><a href="hydraulic-selection-reliability.html">เลือกคุณสมบัติทางชลศาสตร์เพื่อยืดอายุปั๊ม: BEP, NPSH และสภาวะวิกฤต</a><a href="pump-system-lcc.html">LCC ของระบบปั๊ม: ทำไมปั๊มราคาถูกถึงแพงที่สุดเมื่อคิดทั้งอายุ</a><a href="pump-system-analysis-selection.html">วิเคราะห์ระบบท่อ 4 องค์ประกอบ ก่อนเลือก Centrifugal Pump ให้ตรง 7 ปัจจัย</a></div></aside>
+</div>
+<section class="related"><div class="wrap"><h2>บทความที่เกี่ยวข้อง</h2><div class="rel-grid"><a class="relcard" href="double-case-pumps-hprt.html"><span>เลือกปั๊ม &amp; Hydraulics</span><b>ปั๊ม Double-Case กับ HPRT: รับแรงดัน 4,000 psi และกู้คืนพลังงานอย่างไร</b></a><a class="relcard" href="double-suction-side-suction-design.html"><span>เลือกปั๊ม &amp; Hydraulics</span><b>ออกแบบ Side-Suction Passage ปั๊ม Double-Suction ให้ NPSHR ต่ำ รับ 700–1,000 GPM</b></a><a class="relcard" href="pipeline-waterflood-co2-pumps.html"><span>เลือกปั๊ม &amp; Hydraulics</span><b>เจาะ Pipeline Pumps 40,000 แรงม้า: 7 การสูญเสียที่กำหนดค่าไฟ $1,000/แรงม้า/ปี</b></a></div></div></section>
+
+<footer>
+  <div class="wrap">
+    <div class="fbottom" style="border-top:1px solid var(--line);margin-top:40px;padding:22px 0;font-size:13px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px">
+      <span>© 2026 Siamraj Public Company Limited · FlowCore</span>
+      <span>ตัวเลขเส้นโค้งอ้างอิงจากผลทดสอบผู้ผลิต · ควรยืนยันด้วยโปรแกรมเลือกปั๊ม</span>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
