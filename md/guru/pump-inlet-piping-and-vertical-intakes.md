@@ -60,19 +60,19 @@ role: Product Manager — EPS, Siamraj Public Company Limited
 การวางตำแหน่งและออกแบบบ่อสูบ (**Sump Layout**) สำหรับ **Vertical Turbine Pump**, **Mixed Flow Pump** และ **Axial Flow Pump** มีผลโดยตรงต่อสมรรถนะและอายุการใช้งานของปั๊ม
 
 ### 2.1 เกณฑ์การออกแบบ Sump และระยะจม (Submergence)
-เกณฑ์มาตรฐานในคู่มืออ้างอิงจาก **Maximum Bell Entrance Velocity = 6 ft/s** (ต้องปรับสัดส่วนตามขนาด **Pump Bell Diameter, \\(D\\)** ของผู้ผลิตแต่ละราย) และแนวทางของ **U.S. Army Corps of Engineers Design Guide**:
+เกณฑ์มาตรฐานในคู่มืออ้างอิงจาก **Maximum Bell Entrance Velocity = 6 ft/s** (ต้องปรับสัดส่วนตามขนาด **Pump Bell Diameter, `D`** ของผู้ผลิตแต่ละราย) และแนวทางของ **U.S. Army Corps of Engineers Design Guide**:
 
-- **ระยะจมที่แนะนำ (Recommended Submergence, \\(S\\)):**
-  - **Storm Water & Flood Control Pumps:** แนะนำ \\(S \ge 1.25D\\) โดยต้องติดตั้ง **Vortex Suppressor Beam** ร่วมด้วย
-  - **Continuous Service Pumps:** แนะนำให้เพิ่มระยะจมเป็น **\\(S \ge 1.75D\\)**
+- **ระยะจมที่แนะนำ (Recommended Submergence, `S`):**
+  - **Storm Water & Flood Control Pumps:** แนะนำ `S ≥ 1.25D` โดยต้องติดตั้ง **Vortex Suppressor Beam** ร่วมด้วย
+  - **Continuous Service Pumps:** แนะนำให้เพิ่มระยะจมเป็น **`S ≥ 1.75D`**
 - **Dimensionless Flow Ratio:** อัตราการไหลไร้มิติผ่านปั๊มแต่ละตัวไม่ควรเกิน **0.40**
-- **การแก้ปัญหาเมื่อ Submergence ต่ำกว่าเกณฑ์:** ต้อง **ขยายขนาด Bell Diameter (\\(D\\))** ให้ใหญ่ขึ้น
-  - ตัวอย่าง: เพื่อให้สอดคล้องกับระยะจม \\(1.25D\\) ควรขยายขนาด Bell เพื่อลด **Average Entrance Velocity** ลงเหลือประมาณ **3.3 ft/s** ซึ่งมีต้นทุนเพิ่มขึ้นต่ำมากเมื่อเทียบกับความเสถียรและอายุการใช้งานที่ได้
+- **การแก้ปัญหาเมื่อ Submergence ต่ำกว่าเกณฑ์:** ต้อง **ขยายขนาด Bell Diameter (`D`)** ให้ใหญ่ขึ้น
+  - ตัวอย่าง: เพื่อให้สอดคล้องกับระยะจม `1.25D` ควรขยายขนาด Bell เพื่อลด **Average Entrance Velocity** ลงเหลือประมาณ **3.3 ft/s** ซึ่งมีต้นทุนเพิ่มขึ้นต่ำมากเมื่อเทียบกับความเสถียรและอายุการใช้งานที่ได้
 - **สัดส่วนระยะเคลียร์แลนซ์หลักใน Sump Layout:**
   - **Approach Velocity** ในรางเข้าบ่อสูบ: แนะนำให้ต่ำประมาณ **1 ft/sec**
-  - **Floor Clearance** (ระยะห่างจากขอบล่างของ Suction Bell ถึงพื้นบ่อ): **\\(0.5D\\)**
-  - **Vortex Suppressor Beam:** ขนาดหน้าตัด **\\(0.5D\\)** วางห่างจากแนวกึ่งกลางปั๊ม **\\(1.5D\\)** และอยู่สูงจากขอบล่างของ Bell **\\(1.0D\\)** (ใต้ระดับ **Minimum Water Level** ที่ระยะ \\(S = 1.25D\\))
-  - **รูปทรงผนังบ่อสูบ (Pump Bay & Divider Walls):** ใช้ผนังกั้นช่องสูบ (**Divider Walls**) และปรับมุมทางเข้าด้วย **Curved (Wing) Wall** (รัศมี \\(R = 2D\\)) หรือ **45° Wing Wall** (มุม \\(135^\circ\\)) เพื่อจัดระเบียบการไหลเข้าสู่ Pump Bay
+  - **Floor Clearance** (ระยะห่างจากขอบล่างของ Suction Bell ถึงพื้นบ่อ): **`0.5D`**
+  - **Vortex Suppressor Beam:** ขนาดหน้าตัด **`0.5D`** วางห่างจากแนวกึ่งกลางปั๊ม **`1.5D`** และอยู่สูงจากขอบล่างของ Bell **`1.0D`** (ใต้ระดับ **Minimum Water Level** ที่ระยะ `S = 1.25D`)
+  - **รูปทรงผนังบ่อสูบ (Pump Bay & Divider Walls):** ใช้ผนังกั้นช่องสูบ (**Divider Walls**) และปรับมุมทางเข้าด้วย **Curved (Wing) Wall** (รัศมี `R = 2D`) หรือ **45° Wing Wall** (มุม `135°`) เพื่อจัดระเบียบการไหลเข้าสู่ Pump Bay
 
 ### 2.2 การเกิด Vortex และแนวทางแก้ไข (Vortices)
 หลักการสำคัญคือ **Vortex ใช้พลังงานน้อยมากในการก่อตัว ดังนั้นจึงใช้พลังงานน้อยมากในการกำจัดเช่นกัน**

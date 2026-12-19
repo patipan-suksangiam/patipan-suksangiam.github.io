@@ -64,11 +64,7 @@ h2 = (q2/q1)^2 × (h1 - hs) + hs
 ในระบบหน่วยสหรัฐฯ กำลังงานที่ปั๊มใช้คำนวณได้จาก:
 ```
 HP = (H × Q × S.G.)/(3960 × η)
-```
-โดยที่ \(H\) = Total Dynamic Head (feet), \(Q\) = Flow Rate (gpm), \(S.G.\) = Specific Gravity และ \(\eta\) = Pump Efficiency (ทศนิยม)
-
-* **Specific Speed (\(N_s\)):** เป็นตัวแปรที่เชื่อมโยงสมรรถนะของปั๊มเข้ากับรูปทรงของ **Impeller** (ตั้งแต่ **Radial Flow** ที่ \(N_s\) ต่ำ ไปจนถึง **Axial Flow** ที่ \(N_s\) สูง)
-  ```
+```โดยที่ \(H\) = Total Dynamic Head (feet), \(Q\) = Flow Rate (gpm), \(S.G.\) = Specific Gravity และ \(η\) = Pump Efficiency (ทศนิยม) * **Specific Speed (\(Ns\)):** เป็นตัวแปรที่เชื่อมโยงสมรรถนะของปั๊มเข้ากับรูปทรงของ **Impeller** (ตั้งแต่ **Radial Flow** ที่ \(Ns\) ต่ำ ไปจนถึง **Axial Flow** ที่ \(Ns\) สูง)```
 Ns = (N × Q^0.5)/H^0.75
 ```
 * โดยทั่วไป ปั๊มที่มีขนาดใหญ่ขึ้นและมีจุดทำงานใกล้ **BEP** จะให้ **Hydraulic Efficiency** สูงกว่า และใช้พลังงานน้อยที่สุด
